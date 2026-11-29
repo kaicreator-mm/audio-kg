@@ -1,6 +1,6 @@
 # 文档索引
 
-状态：DRAFT，v0.1.0 intake；尚未完成 L1/L2 freeze。
+当前导航：v0.1.0 L1/L2 已限定冻结，T07 已限定验收并合并；[最终收口 Issue #107](https://github.com/kaicreator-mm/audio-kg/issues/107) 与实际版本裁决为当前状态权威。以下按历史研究检查点累积，历史 DRAFT、未冻结及阻塞描述不代表现行状态。当前入口：[L1](product/calibration/l1-freeze-record.md)、[L2](architecture/l2-freeze-record.md)、[集成覆盖](../queries/integration/coverage.json)、[T07 独立评分](validation/integration/independent-score-summary.json)。候选不等于知识准入、权利或发布。
 
 1. [研究背景与生态分析](research/music-vocal-ai-landscape.md)：前序讨论的结论、现有技术与候选来源，明确证据状态。
 2. [领域范围与知识需求](product/knowledge-scope.md)：知识资产定位、分类、边界及能力问题。
