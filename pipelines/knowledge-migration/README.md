@@ -8,3 +8,11 @@ python -B pipelines/knowledge-migration/catalog.py query --language my --context
 python -B -m unittest discover -s pipelines/knowledge-migration -v
 ```
 W1 row schema in TSV: exact claim ref, role, review-scope kind, controlled concepts, verification target, required candidate inputs, scope conditions, independent reference conditions, task-intent/restricted-use conditions, candidate proxy (NONE for all new rows), proposed split facet names. None of the new fields are verified observations; no actual production capability is implied. Existing R10 pilot mappings are reused by identity and kept separate from 55 proposed rows. No actual runtime stage dispatch, model loading, fact or rights admission. A query matches controlled concepts only. Multi-context arguments request source-review topics; they do not establish actual cultural or linguistic properties. Insufficient evidence remains insufficient; a required unmigrated claim blocks review candidate closure. Raw records and original relations are retained unchanged, including external dependency evidence. Refer to docs/architecture/v020/migration/g05-batch-plan.md and #166. No generated full export committed (rebuild on demand).
+
+## W1-R2: selected target requirements
+```sh
+python -B pipelines/knowledge-migration/catalog.py describe K13-CL-LA15@1 --variant rhyme_jaccard
+python -B pipelines/knowledge-migration/catalog.py describe K16-CL-MU25@1 --variant record
+python -B pipelines/knowledge-migration/catalog.py query --language my singing_synthesis
+```
+The /2 catalog exposes a registered concept vocabulary and explicitly authored per-claim target variants. Source review, normative/numeric/representation premises, independent reference, declared scope, task-change intent and specific-use authority are distinct. `REQUIRED_UNKNOWN` means an obligation is selected but not verified; `NOT_REQUIRED_FOR_SELECTED_TARGET` does not mean approved, false or satisfied. The API takes no receipt, candidate facts or self-attested approval. Seven pilot mappings use their original exact R10 contract; variant selector only applies to 55 new proposed mappings. Candidate inputs are a claim-level inventory, not a complete per-variant execution contract. No producer, symbolic calculator or external evidence validation is implemented by this catalog. See #168.

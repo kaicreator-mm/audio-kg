@@ -1,5 +1,6 @@
 """G05 candidate mapping catalog. Read-only, no runtime dispatch or fact admission."""
 import argparse,collections,hashlib,json,pathlib,re,sys,unicodedata
+import target_contracts as tc
 HERE=pathlib.Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 OWNERS=('K13','K16')
@@ -38,25 +39,26 @@ def restore(view):
     need(sha(value.encode())==view['sha256'],'source text drift')
     return value
 def read_mappings(path):
-    result={}
+    result={};registry=tc.registry();variants=tc.variant_rows()
     for line in path.read_text().splitlines():
         if not line or line.startswith('#'):continue
         i,role,scope,concepts,target,inputs,scopes,refs,authority,proxy,splits=line.split('|')
-        need(i not in result and role in ROLES and scope in SCOPES and bool(tokens(target)),'mapping identity')
+        need(i not in result and role in ROLES and scope in SCOPES and len(tokens(target))==1,'mapping identity')
         cs=tokens(concepts);ins=tokens(inputs);sc=tokens(scopes);rs=tokens(refs);auth=tokens(authority);proxies=tokens(proxy)
         need(cs and ins and sc and rs and not proxies,'mapping requirements/unsupported producer')
-        # Every new W1 task uses external or unimplemented inputs; no default
-        # claim of a producer. Reference and authority are different obligations.
-        intent=[v for v in auth if i.startswith('K13-') and v in ('rewrite_permission','new_creation_permission','adaptation_permission')]
-        authority=[v for v in auth if v not in intent]
-        conditions=[{'kind':v,'category':cat,'phase':phase,'state':'UNKNOWN','implementation':'EXTERNAL_OR_UNIMPLEMENTED'}
-            for cat,phase,vals in [('DOMAIN_SCOPE','TARGET_SCOPE',sc),('INDEPENDENT_REFERENCE','TARGET_VERIFICATION',rs),('TASK_INTENT','TASK_CHANGE_ONLY',intent),('AUTHORITY','RESTRICTED_USE_ONLY',authority)] for v in vals]
+        split=tokens(splits,';')
+        need(bool(split),'nonempty proposed split required')
+        need(set(cs)<=set(registry),'unregistered controlled concept')
+        need(i in variants,'missing target variant row')
+        conditions,specs=tc.contract(i,sc,rs,auth,variants[i])
         result[i]={'mapping_origin':'W1_PROPOSED','role':role,'concepts':cs,
           'scope':{'kind':scope,'languages': ['my'] if scope in ('MYANMAR_SPEECH','MYANMAR_HISTORICAL') else list(LANGS),
                    'usage':'COMPARATIVE_REFERENCE_ONLY' if role=='REPORTED_RESEARCH' or scope not in ('GENERAL_METHOD','LANGUAGE_TASK') else 'REVIEW_GUIDANCE_ONLY',
                    'declared_context_not_verified':True},
-          'candidate_inputs':ins,'candidate_proxies':proxies,'verification_target':target,'conditions':conditions,
-          'split_proposal':tokens(splits,';'),'split_status':'PROPOSED_EXPERT_REVIEW','symbolic_operation':None,'execution':'UNIMPLEMENTED_REVIEW_ONLY','acceptedClaims':0}
+          'candidate_inputs':ins,'candidate_proxies':proxies,'verification_target':target,'conditions':conditions,'target_variants':specs,
+          'split_proposal':split,'split_status':'PROPOSED_EXPERT_REVIEW','symbolic_operation':None,'execution':'UNIMPLEMENTED_REVIEW_ONLY','acceptedClaims':0}
+    need(set(result)==set(variants),'variant row coverage')
+    need(len({v['verification_target'] for v in result.values()})==len(result),'duplicate verification target')
     return result
 def build(root=ROOT,mappings_path=None):
     root=pathlib.Path(root);idx=pinned(root,'queries/integration/controller-input.json');cov=pinned(root,'queries/integration/coverage.json');pilot=pinned(root,'pipelines/music-analysis/knowledge-consumption-overlay.json')
@@ -137,11 +139,11 @@ def build(root=ROOT,mappings_path=None):
     # Preserve complete requires edge records even for cross-domain closure.
     dep_edges=[e for e in edges if e['type']=='requires' and e['from'] in closure]
     raw.update(e['condition'] for e in dep_edges)
-    return {'format':'audio-kg-g05-candidate-catalog/1','status':'CANDIDATE_MAPPING_REVIEW_REQUIRED','acceptedClaims':0,
+    return {'format':'audio-kg-g05-candidate-catalog/2','status':'CANDIDATE_MAPPING_REVIEW_REQUIRED','acceptedClaims':0,
         'base':BASE,'tree':TREE,'owners':list(OWNERS),'packids':packids,'pilot_sha256':PILOT_SHA,'claims':claimmap,
         'records':{i:rec[i] for i in sorted(raw)},'edges':relevant_edges,'bindings':relevant_bindings,
         'required_closure':dep_nodes,'required_edges':dep_edges,'closure_support_edges':[e for e in edges if e['from'] in closure and e['type']=='supported_by'],'external_required_mappings':external,
-        'source_claim_count':1024,'dispatch_authorized':False,'rights_authorized':False}
+        'concept_registry':tc.registry(),'source_claim_count':1024,'dispatch_authorized':False,'rights_authorized':False}
 def concepts(mapping):
     return mapping['semantic']['concepts'] if mapping['mapping_origin']=='R10_PILOT_EXACT' else mapping['concepts']
 def scope_status(mapping,language,contexts):
@@ -162,7 +164,7 @@ def query(catalog,requested,language,context='UNSPECIFIED',match='all'):
     contexts=set(ctx)
     need(isinstance(requested,list) and 1<=len(requested)<=4 and all(isinstance(x,str) and len(x)<=80 for x in requested),'query bounds')
     wanted={unicodedata.normalize('NFKC',x).strip().casefold() for x in requested}
-    known={v for c in catalog['claims'].values() for v in concepts(c['mapping'])}
+    known=set(catalog['concept_registry'])
     need(wanted<=known and '' not in wanted,'unknown controlled concept')
     roots=sorted(i for i,c in catalog['claims'].items() if (wanted<=set(concepts(c['mapping'])) if match=='all' else bool(wanted&set(concepts(c['mapping'])))))
     nodes=catalog['required_closure'];states={};active=set()
@@ -183,7 +185,7 @@ def query(catalog,requested,language,context='UNSPECIFIED',match='all'):
         'concepts':sorted(wanted),'matched_roots':roots,'review_roots':[i for i in roots if states[i]=='INSUFFICIENT_EVIDENCE'],
         'root_states':{i:states[i] for i in roots},'dependency_states':states,
         'acceptedClaims':0,'dispatch_authorized':False,'rights_authorized':False}
-def describe(catalog,i):
+def describe(catalog,i,variant=None):
     need(i in catalog['claims'],'claim outside migrated owners')
     row=catalog['claims'][i];m=row['mapping'];pilot=m['mapping_origin']=='R10_PILOT_EXACT'
     spec=m['semantic']['goal_contract'] if pilot else m
@@ -192,7 +194,7 @@ def describe(catalog,i):
         'mapping':m,'source_records':[catalog['records'][j] for j in row['source_refs']],
         'evidence_records':[catalog['records'][j] for j in row['evidence_refs']],
         'case_view_refs':row['case_view_refs'],'case_binding_ids':row['case_binding_ids'],
-        'goal':spec['verification_target'],'candidate_inputs':[{'kind':k,'state':'UNMEASURED_OR_UNAVAILABLE'} for k in inputs],
+        'selected_target':tc.evaluate(m,variant) if variant is not None else None,'candidate_inputs_scope':'CLAIM_LEVEL_INVENTORY_NOT_VARIANT_REQUIRED_INPUTS','goal':spec['verification_target'],'candidate_inputs':[{'kind':k,'state':'UNMEASURED_OR_UNAVAILABLE'} for k in inputs],
         'conditions':spec['conditions'],'scope':m['scope'],'required_claim_refs':row['requires'],
         'route':'EXTERNAL_OR_UNIMPLEMENTED_REVIEW_ONLY','acceptedClaims':0,'dispatch_authorized':False,'rights_authorized':False}
 def summary(c):
@@ -207,8 +209,8 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,default=ROOT);s=p.add_subparsers(dest='command',required=True)
     s.add_parser('summary');s.add_parser('export')
     q=s.add_parser('query');q.add_argument('--language',required=True);q.add_argument('--context',action='append');q.add_argument('--match',default='all');q.add_argument('concepts',nargs='+')
-    d=s.add_parser('describe');d.add_argument('claim')
+    d=s.add_parser('describe');d.add_argument('claim');d.add_argument('--variant')
     a=p.parse_args();c=build(a.root)
-    out=summary(c) if a.command=='summary' else c if a.command=='export' else describe(c,a.claim) if a.command=='describe' else query(c,a.concepts,a.language,a.context or 'UNSPECIFIED',a.match)
+    out=summary(c) if a.command=='summary' else c if a.command=='export' else describe(c,a.claim,a.variant) if a.command=='describe' else query(c,a.concepts,a.language,a.context or 'UNSPECIFIED',a.match)
     print(json.dumps(out,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False))
 if __name__=='__main__':main()

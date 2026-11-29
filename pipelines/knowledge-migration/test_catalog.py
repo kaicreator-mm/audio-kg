@@ -49,7 +49,9 @@ class Catalog(unittest.TestCase):
             self.assertEqual(d['claim'],self.records[i])
             if row['mapping']['mapping_origin']=='W1_PROPOSED':
                 self.assertNotIn(d['goal'],targets);targets.add(d['goal'])
-                self.assertTrue({'DOMAIN_SCOPE','INDEPENDENT_REFERENCE'}<={x['category'] for x in d['conditions']})
+                self.assertIn('SOURCE_PROVENANCE',{x['category'] for x in d['conditions']})
+                self.assertTrue({'DOMAIN_SCOPE','REPRESENTATION_OR_NUMERIC_PREMISE'}&{x['category'] for x in d['conditions']})
+                self.assertTrue({'SOURCE','VERIFY','PREMISE','INTENT','AUTHORITY'}>={v['kind'] for v in row['mapping']['target_variants'].values()})
                 self.assertTrue(all(x['state']=='UNKNOWN' and x['implementation']=='EXTERNAL_OR_UNIMPLEMENTED' for x in d['conditions']))
                 self.assertTrue(all(x['phase']=='RESTRICTED_USE_ONLY' for x in d['conditions'] if x['category']=='AUTHORITY'))
                 self.assertEqual(row['mapping']['candidate_proxies'],[])
