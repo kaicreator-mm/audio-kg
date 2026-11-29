@@ -25,7 +25,10 @@ class Multilingual(unittest.TestCase):
         for c in ('my','zh','en','ja'):
             p=self.profile(c);lang=lp.language(p)
             for model,language,target in [('whisper-large-v3',lang['whisper'],None),('omniASR_CTC_1B_v2','UNCONDITIONED',lang['omni'])]:
-                x={'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','model':model,'language':language,'target_language':target,'segments':[{'start':0,'end':1,'text':'test','avg_logprob':-.1,'no_speech_prob':.1,'compression_ratio':1}]}
+                segment={'start':0,'end':1,'text':'test'}
+                x={'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','model':model,'language':language,'time_kind':'decoder_segment_candidate' if model=='whisper-large-v3' else 'input_chunk_only','segments':[segment]}
+                if model=='whisper-large-v3':segment.update(avg_logprob=-.1,no_speech_prob=.1,compression_ratio=1)
+                else:x['target_language']=target
                 self.assertEqual(unified.transcript(x,2,model,p),x)
                 q=self.profile('en' if c!='en' else 'my')
                 with self.assertRaises(ValueError):unified.transcript(x,2,model,q)

@@ -13,4 +13,4 @@ PY="$HOME/miniconda3/envs/mt-pruning/bin/python"
 [[ -x "$ROOT/venv/bin/python" ]] || "$PY" -m venv "$ROOT/venv"
 "$ROOT/venv/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: -r requirements-cpu.txt
 "$ROOT/venv/bin/python" -m pip check
-"$ROOT/venv/bin/python" -B -m unittest -v test_unified.py test_multilingual.py test_knowledge_runtime.py test_knowledge_audio.py test_knowledge_semantic.py
+"$ROOT/venv/bin/python" -B -m unittest -v test_unified.py test_multilingual.py test_knowledge_runtime.py test_knowledge_audio.py test_knowledge_semantic.py test_r5_remediation.py test_r7_remediation.py

@@ -4,8 +4,18 @@ from zoneinfo import ZoneInfo
 from datetime import datetime
 LANGUAGES={'my':('my','mya_Mymr','Mymr'),'zh':('zh','cmn_Hans','Hans'),'en':('en','eng_Latn','Latn'),'ja':('ja','jpn_Jpan','Jpan')}
 FIELDS={'id','remote','language','culture','timezone','start_hour','end_hour','namespace','knowledge','asr_backends'}
+ANALYSIS_TARGETS={
+    'harmony_structure':('triad_candidate','native_tuning'),
+    'production':('level_proxies','calibrated_loudness'),
+    'vocal_pitch':('pitch_candidate','verified_voicing'),
+    'asr':('text_candidate','word_alignment'),
+    'association':('chunk_association','syllable_alignment'),
+}
 def validate(p):
-    if not isinstance(p,dict) or set(p)!=FIELDS:raise ValueError('profile fields')
+    if not isinstance(p,dict) or not FIELDS<=set(p)<=FIELDS|{'analysis_targets'}:raise ValueError('profile fields')
+    targets=p.get('analysis_targets',{})
+    if not isinstance(targets,dict) or any(k not in ANALYSIS_TARGETS or v not in ANALYSIS_TARGETS[k] for k,v in targets.items()):raise ValueError('analysis target')
+    if targets and not p['knowledge']:raise ValueError('analysis targets require knowledge gate')
     if not isinstance(p['id'],str) or not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,63}',p['id']):raise ValueError('profile id')
     if p['language'] not in LANGUAGES:raise ValueError('unsupported language adapter')
     if not isinstance(p['remote'],str) or not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]*:[^\x00-\x1f]+',p['remote']) or '..' in pathlib.PurePosixPath(p['remote'].split(':',1)[1]).parts:raise ValueError('remote')

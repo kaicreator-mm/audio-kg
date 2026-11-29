@@ -5,6 +5,7 @@ A future admission authority can pin independent receipts. Production registry e
 import json,sqlite3,pathlib
 from . import runtime as kr
 from .conditions import available,for_rule
+from .targets import present,evaluate
 APPROVED_REPLAY_RECEIPTS=frozenset()
 def digest(obj):return kr.sha(kr.canonical(obj).encode())
 def snapshot(db,bundle,profile,content_sha,context_identity,expected_mode=None,expected_backends=None,expected_config=None):
@@ -35,7 +36,7 @@ def snapshot(db,bundle,profile,content_sha,context_identity,expected_mode=None,e
         p,stage_inputs=integrity.read(db,content_sha,n,entry['identity'],identity)
         plan=kr.method_plan(bundle,profile,n,mode,backends,obs)
         if plan!=inputs['plans'][n] or stage_inputs.get('knowledge_method')!=plan or stage_inputs.get('knowledge_profile')!=profile or stage_inputs.get('duration_s')!=duration or digest(p)!=entry['payload_sha256']:raise ValueError("historical measurement/plan drift")
-        if plan['route'] not in ('RUN_BOUNDED_CANDIDATE','DEFERRED_MISSING_CANDIDATE_INPUT'):raise ValueError("historical method prohibited")
+        if plan['route'] not in ('RUN_BOUNDED_CANDIDATE','DEFERRED_MISSING_CANDIDATE_INPUT','SKIP_KNOWN_SILENCE'):raise ValueError("historical method prohibited")
         if n in ('acoustic','harmony_structure','production'):expected_inputs=cpu
         elif n=='separation':expected_inputs={'model':cfg['models']['demucs_whisper_receipt'],'stems':p['stems']}
         else:
@@ -48,10 +49,10 @@ def snapshot(db,bundle,profile,content_sha,context_identity,expected_mode=None,e
             else:
                 backend=n.split('_',1)[1]
                 expected_inputs={'pitch':obs['vocal_pitch']['identity'],'asr':obs['asr_'+backend]['identity'],'language':lp.language(profile)}
-        expected_inputs=expected_inputs|{'knowledge_method':plan,'knowledge_profile':profile,'duration_s':duration}
+        expected_inputs=expected_inputs|{'knowledge_method':plan,'knowledge_profile':profile,'duration_s':duration,'plan_config_sha256':digest(cfg),'ordinal':len(obs),'prior_measurements':{m:{'identity':r['identity'],'payload_sha256':digest(r['payload'])} for m,r in obs.items()}}
         if stage_inputs!=expected_inputs:raise ValueError("historical stage inputs/config drift")
         kr.validate_observation(n,p,profile,duration,plan)
-        kr.observation.validate_association_sources(n,p,obs)
+        kr.observation.validate_cross(n,p,obs)
         if n.startswith('association_'):
             backend=n.split('_',1)[1]
             if stage_inputs.get('pitch')!=obs['vocal_pitch']['identity'] or stage_inputs.get('asr')!=obs['asr_'+backend]['identity']:raise ValueError("association source binding drift")
@@ -85,7 +86,7 @@ def assess(db,bundle,profile,content_sha,context_identity,expected_snapshot_sha2
     if digest(binding)!=expected_snapshot_sha256:raise ValueError("snapshot drift")
     if not isinstance(receipts,(tuple,list)) or len(receipts)>44:raise ValueError("receipt bounds")
     if kr.APPROVED_REFERENCE_DIGESTS:raise RuntimeError("LEGACY_REFERENCE_ADMISSION_DISABLED")
-    found=available(obs,content_sha)
+    found=available(obs,content_sha,profile)
     from . import integrity
     from unified import identity
     _,original=integrity.read(db,content_sha,'knowledge_context',context_identity,identity)
@@ -94,19 +95,25 @@ def assess(db,bundle,profile,content_sha,context_identity,expected_snapshot_sha2
     for rule in result["review_rules"]:
         stage=rule["observation_stage"]
         if stage is None:continue
-        scoped=for_rule(obs,stage,content_sha);allowed=set(rule["review_refs"]);states={}
+        scoped=for_rule(obs,stage,content_sha,profile);allowed=set(rule["review_refs"]);states={}
         def walk(i):
             if i in states:return states[i]
             c=bundle["claims"][i];scope=c["scope"];spec=c["semantic"]
             deps=[walk(j) for j in c["requires"]]
             if rule["claim_states"][i]=="NOT_APPLICABLE" or "NOT_APPLICABLE" in deps:status="NOT_APPLICABLE"
-            elif i not in allowed or scope["usage"]!="REVIEW_GUIDANCE_ONLY" or scope["tradition"] is not None or scope["vocal_mode"] is not None or not set(spec["candidate_inputs"])<=set(scoped) or any(x!="APPLICABLE" for x in deps):status="INSUFFICIENT_EVIDENCE"
+            elif i not in allowed or scope["usage"]!="REVIEW_GUIDANCE_ONLY" or scope["tradition"] is not None or scope["vocal_mode"] is not None or not all(present(scoped,k) for k in spec["candidate_inputs"]) or any(x!="APPLICABLE" for x in deps):status="INSUFFICIENT_EVIDENCE"
             else:
                 matches=[j for j,v in enumerate(receipts) if isinstance(v,(tuple,list)) and len(v)==2 and qualified(v[0],v[1],binding,stage,i,spec["typed_contract"]["reference_dimensions"])]
                 used.update(matches);status="APPLICABLE" if matches else "INSUFFICIENT_EVIDENCE"
             states[i]=status;return status
         for i in rule["claim_states"]:walk(i)
         rule["replay_advisory_states"]=states
+        # Proposed goals and edge roles are independently reviewable, but not
+        # adopted as an alternative proof path through the original graph.
+        rule["proposed_goal_results"]={i:evaluate(bundle["claims"][i],"VERIFY_TARGET",scoped,profile["language"],rule["claim_states"][i],original['mode'],original['backends']) for i in allowed}
+        rule["proposed_dependency_conditions"]={i:[{"to":e["to"],"role":e["role"],
+            "proposed_condition":"TARGET_METRIC_REQUIRED" if e["role"]=="NECESSARY_METRIC_PREMISE" else "CONDITIONAL_ON_TARGET_OR_REPRESENTATION" if e["role"].startswith(("CONDITIONAL","REPRESENTATION")) else "BACKGROUND_OR_DEFINITION_NOT_SAME_STAGE_OBSERVATION",
+            "effective":"REQUIRED_UNCHANGED_PENDING_INDEPENDENT_ADOPTION"} for e in bundle["claims"][i]["semantic"]["typed_contract"]["proposed_edges"]] for i in allowed}
         rule["replay_dependency_dispositions"]={i:[dict(e,dependency_state=states[e["to"]],
             route=("ORIGINAL_REQUIRED_PENDING_ROLE_REVIEW" if e["role"]!="NECESSARY_METRIC_PREMISE" else "REQUIRED_METRIC_ADVISORY")) for e in bundle["claims"][i]["semantic"]["typed_contract"]["proposed_edges"]] for i in states}
     return {"format":"audio-kg-reference-replay-candidate/3","status":"REVIEW_REQUIRED_PINNED_REFERENCE_PRESENT" if used else "REVIEW_REQUIRED_NO_APPROVED_REFERENCE",

@@ -67,6 +67,8 @@ def compile(root):
         claims[i]["semantic"]=annotate_semantics(i,claims[i])
         from .predicates import annotate as predicate_annotate
         claims[i]["semantic"]["typed_contract"]=predicate_annotate(i,claims[i])
+        from .targets import annotate as target_annotate
+        claims[i]["semantic"]["goal_contract"]=target_annotate(i,claims[i])
     return {"format":"audio-kg-consumption-overlay/2","status":"CANDIDATE_RESEARCH_ONLY","acceptedClaims":0,"base":BASE,"tree":TREE,"packids":packids,"policies":policies,"claims":claims}
 if __name__=="__main__":
     d=compile(sys.argv[1]);pathlib.Path(sys.argv[2]).write_text(json.dumps(d,ensure_ascii=False,sort_keys=True,indent=2)+"\n")

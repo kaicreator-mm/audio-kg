@@ -40,7 +40,7 @@ class TestPipeline(unittest.TestCase):
     def test_stem_activity(self):
         p=self.wav('stem',np.ones(22050)*.2);r=features.arrangement({'vocals':p});self.assertAlmostEqual(r['stems']['vocals']['rms'],.2,places=3)
     def test_transcript(self):
-        x={'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','model':'omniASR_CTC_1B_v2','language':'UNCONDITIONED','target_language':'mya_Mymr','segments':[{'start':0,'end':1,'text':'မြန်မာ'}]};self.assertEqual(unified.transcript(x,2,x['model']),x);x['segments'][0]['end']=100
+        x={'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','model':'omniASR_CTC_1B_v2','language':'UNCONDITIONED','target_language':'mya_Mymr','time_kind':'input_chunk_only','segments':[{'start':0,'end':1,'text':'မြန်မာ'}]};self.assertEqual(unified.transcript(x,2,x['model']),x);x['segments'][0]['end']=100
         with self.assertRaises(ValueError):unified.transcript(x,2,x['model'])
     def test_aggregate_selected_identity(self):
         for i in range(3):unified.stage(self.db,str(i),str(i),'harmony_structure',{'v':1},lambda i=i:{'vector':[float(i)]*40,'chord_windows':[{'label':'C:maj'}]})
@@ -78,7 +78,7 @@ class TestPipeline(unittest.TestCase):
             else:
                 seg={'start':0.,'end':2.,'text':'မြန်မာ'}
                 if action=='whisper':seg.update(avg_logprob=-.2,no_speech_prob=.1,compression_ratio=1.)
-                q={'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','model':'whisper-large-v3' if action=='whisper' else 'omniASR_CTC_1B_v2','language':'my' if action=='whisper' else 'UNCONDITIONED','target_language':'mya_Mymr','segments':[seg]};dst.write_text(json.dumps(q))
+                q={'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','model':'whisper-large-v3' if action=='whisper' else 'omniASR_CTC_1B_v2','language':'my' if action=='whisper' else 'UNCONDITIONED','time_kind':'decoder_segment_candidate' if action=='whisper' else 'input_chunk_only','segments':[seg]};q.update({'target_language':'mya_Mymr'} if action=='omni' else {});dst.write_text(json.dumps(q))
         with patch('unified.guard'),patch('unified.worker',side_effect=worker):unified.track(self.db,'source',p,work,x,cfg)
         self.assertEqual(calls,['separate','omni','whisper']);self.assertEqual(self.db.execute('SELECT count(*) FROM stage').fetchone()[0],10)
     def test_stereo_proxy(self):

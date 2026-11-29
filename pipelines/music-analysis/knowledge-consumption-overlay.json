@@ -87,6 +87,57 @@
           "frequency"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "SYMBOLIC_OPERATION",
+              "kind": "frequency_unit",
+              "phase": "SYMBOLIC_VALUE_PREMISE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "SYMBOLIC_OPERATION",
+              "kind": "positive_frequency_pair",
+              "phase": "SYMBOLIC_VALUE_PREMISE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "SYMBOLIC_OPERATION",
+              "kind": "direction",
+              "phase": "SYMBOLIC_VALUE_PREMISE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "same_frequency_unit",
+          "sufficient_for_fact": false,
+          "symbolic_operation": "signed_cents",
+          "target_conditions": [
+            "positive_frequency_pair",
+            "direction"
+          ],
+          "verification_target": "signed_frequency_ratio",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "positive_same_unit_frequency_pair"
         ],
@@ -349,6 +400,57 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "SYMBOLIC_OPERATION",
+              "kind": "reference_frequency_unit",
+              "phase": "SYMBOLIC_VALUE_PREMISE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "SYMBOLIC_OPERATION",
+              "kind": "positive_reference",
+              "phase": "SYMBOLIC_VALUE_PREMISE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "SYMBOLIC_OPERATION",
+              "kind": "finite_offset",
+              "phase": "SYMBOLIC_VALUE_PREMISE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "same_frequency_unit",
+          "sufficient_for_fact": false,
+          "symbolic_operation": "inverse_cents",
+          "target_conditions": [
+            "positive_reference",
+            "finite_offset"
+          ],
+          "verification_target": "inverse_frequency_ratio",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "positive_reference_and_offset"
         ],
@@ -644,6 +746,76 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "native_label",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "reference_frequency",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "performer_context",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "mapping_rule",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "tolerance",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "native_tuning",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "native_label",
+            "reference_frequency",
+            "performer_context",
+            "mapping_rule",
+            "tolerance"
+          ],
+          "verification_target": "native_mapping_preservation",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "native_labels_reference_performer_and_tolerance"
         ],
@@ -1159,6 +1331,57 @@
           "functional_tonality"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "functional_tonal_model",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "key",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "progression",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "functional_tonal_model",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "key",
+            "progression"
+          ],
+          "verification_target": "functional_progression",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "specified_functional_tonal_model"
         ],
@@ -1642,6 +1865,66 @@
           "voicing"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "SYMBOLIC_OPERATION",
+              "kind": "tertian_model",
+              "phase": "SYMBOLIC_OR_INDEPENDENT_TARGET",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "SYMBOLIC_OPERATION",
+              "kind": "root",
+              "phase": "SYMBOLIC_OR_INDEPENDENT_TARGET",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "bass",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "VOICING_OR_INVERSION_TARGET_ONLY",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "register",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "VOICING_OR_INVERSION_TARGET_ONLY",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "tertian_model",
+          "sufficient_for_fact": false,
+          "symbolic_operation": "tertian_pitch_class_identity",
+          "target_conditions": [
+            "root",
+            "bass",
+            "register"
+          ],
+          "verification_target": "tertian_chord_structure",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "specified_tertian_structure_and_root"
         ],
@@ -1906,6 +2189,75 @@
           "rhythm"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "style",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "intent",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "hard_constraints",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "matched_alternatives",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "listening_evaluation",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "declared_style",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "intent",
+            "hard_constraints",
+            "matched_alternatives",
+            "listening_evaluation"
+          ],
+          "verification_target": "matched_composition_comparison",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "style_intent_and_matched_comparison"
         ],
@@ -2415,6 +2767,84 @@
           "melody"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "language",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "dialect",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "surface_reading",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "syllable_alignment",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "meaning",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "intelligibility",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "language_and_surface_prosody",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "dialect",
+            "surface_reading",
+            "syllable_alignment",
+            "meaning",
+            "intelligibility"
+          ],
+          "verification_target": "language_specific_direction_prescreen",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "language_tone_targets_surface_reading_and_meaning"
         ],
@@ -2930,6 +3360,72 @@
           "myanmar_tradition"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": true,
+          "conditions": [
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "historical_author",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "year",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "tradition",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "repertoire",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "source_locator",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my"
+            ],
+            "tradition": "MYANMAR_TRADITION_VERIFIED",
+            "usage": "COMPARATIVE_REFERENCE_ONLY",
+            "vocal_mode": "singing"
+          },
+          "scope_discriminator": "specific_historical_tradition",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "historical_author",
+            "year",
+            "repertoire",
+            "source_locator"
+          ],
+          "verification_target": "historical_tone_two_observation",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "specific_1981_tradition_and_repertoire"
         ],
@@ -3398,6 +3894,66 @@
           "harmony"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "chord_identity",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "register",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "voicing",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "instrument",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "chord_identity",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "register",
+            "voicing",
+            "instrument"
+          ],
+          "verification_target": "register_and_voicing_comparison",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "independent_register_and_voicing_reference"
         ],
@@ -3871,6 +4427,66 @@
           "pitch"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "periodicity",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "window",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "nonzero_components",
+              "phase": "TARGET_MODEL_OR_VALUE_PREMISE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "filter_model",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "specified_filter_model",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "periodicity",
+            "window",
+            "nonzero_components"
+          ],
+          "verification_target": "periodicity_vs_spectral_peak",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "stable_periodicity_and_filter_conditions"
         ],
@@ -4156,6 +4772,58 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "window",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "periodicity",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "stability_criterion",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "window_stability_criterion",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "window",
+            "periodicity",
+            "stability_criterion"
+          ],
+          "verification_target": "periodicity_classification",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "independent_window_periodicity_reference"
         ],
@@ -4636,6 +5304,67 @@
           "phonology"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "transcript"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "language",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "dialect",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "transcription_level",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "phonetic_reference",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "language_transcription_level",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "dialect",
+            "phonetic_reference"
+          ],
+          "verification_target": "transcription_layer_discrimination",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "language_and_transcription_level_reference"
         ],
@@ -4908,6 +5637,81 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "pitch_frames"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "window",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "voicing",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "periodicity",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "estimator_reliability",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "independent_voicing",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "window",
+            "voicing",
+            "periodicity",
+            "estimator_reliability"
+          ],
+          "verification_target": "voicing_and_f0_applicability",
+          "verification_variants": {
+            "f0_reliability": [
+              "window",
+              "voicing",
+              "periodicity",
+              "estimator_reliability"
+            ],
+            "periodicity_applicability": [
+              "window",
+              "voicing",
+              "periodicity"
+            ]
+          }
+        },
         "reference_conditions": [
           "independent_voicing_and_periodicity_reference"
         ],
@@ -5417,6 +6221,84 @@
           "phonology"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "language",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "dialect",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "syllable_alignment",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "duration",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "prosodic_function",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "meaning",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "language_and_surface_prosody",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "dialect",
+            "syllable_alignment",
+            "duration",
+            "prosodic_function",
+            "meaning"
+          ],
+          "verification_target": "syllable_prosodic_function",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "language_specific_prosody_and_meaning_reference"
         ],
@@ -5885,6 +6767,79 @@
           "pitch"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "SYMBOLIC_OPERATION",
+              "kind": "fundamental",
+              "phase": "SYMBOLIC_OR_INDEPENDENT_TARGET",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "partial_series",
+              "phase": "TARGET_MODEL_OR_VALUE_PREMISE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "mathematical_period",
+              "phase": "TARGET_MODEL_OR_VALUE_PREMISE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "perception_reference",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "fundamental_partial_series",
+          "sufficient_for_fact": false,
+          "symbolic_operation": "harmonic_ratio_with_declared_tolerance",
+          "target_conditions": [
+            "fundamental",
+            "partial_series",
+            "mathematical_period",
+            "perception_reference"
+          ],
+          "verification_target": "harmonic_index_vs_perceptual_pitch",
+          "verification_variants": {
+            "harmonic_number": [
+              "fundamental",
+              "partial_series"
+            ],
+            "mathematical_period": [
+              "mathematical_period",
+              "partial_series"
+            ],
+            "perceptual_pitch": [
+              "perception_reference"
+            ]
+          }
+        },
         "reference_conditions": [
           "fundamental_partial_series_and_perception_reference"
         ],
@@ -6383,6 +7338,66 @@
           "stationarity"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "window_support",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "event_identity",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "time_origin",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "SYMBOLIC_PREMISE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "stochastic_process_model",
+              "phase": "TARGET_MODEL_OR_VALUE_PREMISE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "stochastic_process_model",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "window_support",
+            "event_identity",
+            "time_origin"
+          ],
+          "verification_target": "stationarity_not_window_similarity",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "window_support_time_origin_and_independent_process_assumptions"
         ],
@@ -6901,6 +7916,87 @@
           "evaluation"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "estimated_stems"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "dataset",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "version",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "source_categories",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "timebase",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "channels",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "clean_reference",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "dataset_source_definition",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "dataset",
+            "version",
+            "source_categories",
+            "timebase",
+            "channels",
+            "clean_reference"
+          ],
+          "verification_target": "source_reference_and_mixture_consistency",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "dataset_source_category_version_and_clean_reference"
         ],
@@ -7405,6 +8501,69 @@
           "evaluation"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "estimated_stems"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "clean_target",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "interference",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "artifact_reference",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "timebase",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "matched_source_reference",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "clean_target",
+            "interference",
+            "artifact_reference",
+            "timebase"
+          ],
+          "verification_target": "target_interference_artifact_separation",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "clean_target_interference_and_artifact_reference"
         ],
@@ -7667,6 +8826,78 @@
           "arrangement"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "content_identity"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "object_id",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "source_id",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "region",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "render_id",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "version",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "object_not_content_identity",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "object_id",
+            "source_id",
+            "region",
+            "render_id",
+            "version"
+          ],
+          "verification_target": "stable_asset_object_identity",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "object_source_region_render_identity_reference"
         ],
@@ -8155,6 +9386,81 @@
           "performance"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": true,
+          "candidate_proxies": [
+            "pitch_frames"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "original_pitch",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "target_pitch",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "expression",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "authorized_edit",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "EDIT_TARGET_ONLY",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "authorized_edit_intent",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "original_pitch",
+            "target_pitch",
+            "expression",
+            "authorized_edit"
+          ],
+          "verification_target": "pitch_edit_expression_preservation",
+          "verification_variants": {
+            "authorized_edit": [
+              "original_pitch",
+              "target_pitch",
+              "expression",
+              "authorized_edit"
+            ],
+            "pitch_expression_comparison": [
+              "original_pitch",
+              "target_pitch",
+              "expression"
+            ]
+          }
+        },
         "reference_conditions": [
           "authorized_original_pitch_and_expression_reference"
         ],
@@ -8636,6 +9942,108 @@
           "production"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "level_proxies"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "standard_version",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "calibration",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "integrated_loudness",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "sample_peak",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "true_peak",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "lra",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "calibrated_metric_definition",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "standard_version",
+            "calibration",
+            "integrated_loudness",
+            "sample_peak",
+            "true_peak",
+            "lra"
+          ],
+          "verification_target": "distinct_calibrated_level_metrics",
+          "verification_variants": {
+            "integrated_loudness": [
+              "standard_version",
+              "calibration",
+              "integrated_loudness"
+            ],
+            "lra": [
+              "standard_version",
+              "calibration",
+              "lra"
+            ],
+            "sample_peak": [
+              "standard_version",
+              "calibration",
+              "sample_peak"
+            ],
+            "true_peak": [
+              "standard_version",
+              "calibration",
+              "true_peak"
+            ]
+          }
+        },
         "reference_conditions": [
           "calibrated_integrated_loudness_peak_and_lra_reference"
         ],
@@ -8930,6 +10338,78 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "content_identity"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "path",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "object_id",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "content_id",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "version",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "dependency",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "object_not_content_identity",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "path",
+            "object_id",
+            "content_id",
+            "version",
+            "dependency"
+          ],
+          "verification_target": "versioned_asset_dependency",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "path_object_version_and_dependency_reference"
         ],
@@ -9502,6 +10982,69 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "level_proxies"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "bs1770_version",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "gating",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "lra_window",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "calibration",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "bs1770_r128_model",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "bs1770_version",
+            "gating",
+            "lra_window",
+            "calibration"
+          ],
+          "verification_target": "standard_loudness_gating_and_lra",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "bs1770_gating_r128_lra_calibrated_reference"
         ],
@@ -10091,6 +11634,69 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "pitch_frames"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "reference_f0",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "time_alignment",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "voicing",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "cents_tolerance",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "voiced_time_aligned_reference",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "reference_f0",
+            "time_alignment",
+            "voicing",
+            "cents_tolerance"
+          ],
+          "verification_target": "octave_sensitive_pitch_evaluation",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "time_aligned_f0_voicing_and_cents_tolerance"
         ],
@@ -10626,6 +12232,91 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "chord_candidates"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "chord_vocabulary",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "reference_root",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "quality",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "bass",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "unknown_mask",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "declared_chord_vocabulary",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "reference_root",
+            "quality",
+            "bass",
+            "unknown_mask"
+          ],
+          "verification_target": "chord_root_quality_bass_and_unknown_evaluation",
+          "verification_variants": {
+            "inversion": [
+              "chord_vocabulary",
+              "reference_root",
+              "quality",
+              "bass",
+              "unknown_mask"
+            ],
+            "root_quality": [
+              "chord_vocabulary",
+              "reference_root",
+              "quality",
+              "unknown_mask"
+            ]
+          }
+        },
         "reference_conditions": [
           "independent_root_quality_bass_and_unknown_labels"
         ],
@@ -11165,6 +12856,87 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "note_candidates"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "reference_onset",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "offset",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "pitch",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "time_alignment",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "matching",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "tolerance",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "declared_event_matching",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "reference_onset",
+            "offset",
+            "pitch",
+            "time_alignment",
+            "matching",
+            "tolerance"
+          ],
+          "verification_target": "onset_offset_pitch_matching",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "independent_onset_offset_pitch_and_tolerance"
         ],
@@ -11734,6 +13506,79 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "stem_activity"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "partial_label_mask",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "event_id",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "voice_id",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "instrument_reference",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "fixed_event_identity",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "partial_label_mask",
+            "event_id",
+            "voice_id",
+            "instrument_reference"
+          ],
+          "verification_target": "partial_instrument_and_fixed_voice_evaluation",
+          "verification_variants": {
+            "fixed_voice_identity": [
+              "event_id",
+              "voice_id",
+              "instrument_reference"
+            ],
+            "partial_instrument_labels": [
+              "partial_label_mask",
+              "instrument_reference"
+            ]
+          }
+        },
         "reference_conditions": [
           "partial_label_mask_fixed_event_voice_reference"
         ],
@@ -12316,6 +14161,95 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": true,
+          "candidate_proxies": [
+            "transcript"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "text_reference",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "tokenization",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "time_reference",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "event_identity",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "EDITABLE_EXPORT_TARGET_ONLY",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "export_authorization",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "EDITABLE_EXPORT_TARGET_ONLY",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "language_tokenization_and_timebase",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "text_reference",
+            "tokenization",
+            "time_reference",
+            "event_identity",
+            "export_authorization"
+          ],
+          "verification_target": "text_time_editable_identity_evaluation",
+          "verification_variants": {
+            "editable_export": [
+              "text_reference",
+              "tokenization",
+              "time_reference",
+              "event_identity",
+              "export_authorization"
+            ],
+            "text_accuracy": [
+              "text_reference",
+              "tokenization"
+            ],
+            "word_time_accuracy": [
+              "text_reference",
+              "tokenization",
+              "time_reference"
+            ]
+          }
+        },
         "reference_conditions": [
           "independent_text_time_and_editable_event_identity_reference"
         ],
@@ -12907,6 +14841,86 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "transcript"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "language",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "native_listener",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "pronunciation",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "meaning",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "expression",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "timbre",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "language_listener_scope",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "native_listener",
+            "pronunciation",
+            "meaning",
+            "expression",
+            "timbre"
+          ],
+          "verification_target": "native_listener_and_expression_evaluation",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "native_listener_pronunciation_expression_timbre_reference"
         ],
@@ -13452,6 +15466,79 @@
           "provenance"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": true,
+          "candidate_proxies": [
+            "estimated_stems",
+            "content_identity"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "source_identity",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "stage_version",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "clean_reference",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "isolation",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "authorization",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "authorized_matched_isolation",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "source_identity",
+            "stage_version",
+            "clean_reference",
+            "isolation",
+            "authorization"
+          ],
+          "verification_target": "stage_error_attribution",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "authorized_clean_reference_isolated_stage_comparison"
         ],
@@ -13970,6 +16057,91 @@
           "phonology"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": true,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "language",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "speech",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "stimulus_design",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "listener_sample",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "phonation",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "duration",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "f0",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my"
+            ],
+            "tradition": null,
+            "usage": "COMPARATIVE_REFERENCE_ONLY",
+            "vocal_mode": "speech"
+          },
+          "scope_discriminator": "specific_speech_stimulus",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "language",
+            "speech",
+            "stimulus_design",
+            "listener_sample",
+            "phonation",
+            "duration",
+            "f0"
+          ],
+          "verification_target": "burmese_speech_multicue_study",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "burmese_speech_multi_cue_perception_reference"
         ],
@@ -14576,6 +16748,73 @@
             "proposal": "REVIEW_SPEECH_BACKGROUND_VS_SINGING_PREMISE"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": true,
+          "conditions": [
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "historical_author",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "tradition",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "repertoire",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "lexical_reference",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "melodic_reference",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my"
+            ],
+            "tradition": "MYANMAR_TRADITION_VERIFIED",
+            "usage": "COMPARATIVE_REFERENCE_ONLY",
+            "vocal_mode": "singing"
+          },
+          "scope_discriminator": "specific_historical_tradition",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "historical_author",
+            "tradition",
+            "repertoire",
+            "lexical_reference",
+            "melodic_reference"
+          ],
+          "verification_target": "historical_lexical_melody_risk",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "specific_tradition_and_lexical_melodic_reference"
         ],
@@ -15120,6 +17359,82 @@
           "phonology"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": true,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "script",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "language",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "dialect",
+              "phase": "DECLARED_OR_INDEPENDENT_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "unicode_version",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "dictionary_version",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "span_identity",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my"
+            ],
+            "tradition": null,
+            "usage": "COMPARATIVE_REFERENCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "script_and_dictionary_scope",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "script",
+            "language",
+            "dialect",
+            "unicode_version",
+            "dictionary_version",
+            "span_identity"
+          ],
+          "verification_target": "reversible_script_language_layers",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "script_language_mapping_dictionary_version_reference"
         ],
@@ -15744,6 +18059,73 @@
             "proposal": "SPLIT_GENERAL_AND_HISTORICAL_THEN_REVIEW_COMPARATIVE_EVIDENCE"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": true,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "study_language",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "surface_reading",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "melody_direction",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "meaning",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "intelligibility",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my"
+            ],
+            "tradition": null,
+            "usage": "COMPARATIVE_REFERENCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "en_zh_study_vs_myanmar_background",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "study_language",
+            "surface_reading",
+            "melody_direction",
+            "meaning",
+            "intelligibility"
+          ],
+          "verification_target": "language_specific_melodic_direction_study",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "language_specific_surface_tone_and_intelligibility_reference"
         ],
@@ -16123,6 +18505,58 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": true,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "contribution_role",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "asset_identity",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "rights_document",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "object_contribution_scope",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "contribution_role",
+            "asset_identity",
+            "rights_document"
+          ],
+          "verification_target": "role_vs_economic_rights",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "independent_role_and_rights_documentation"
         ],
@@ -16407,6 +18841,96 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [
+            "content_identity"
+          ],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "work",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "take",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "stem",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "project",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "mix",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "file",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "content_identity",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "asset_object_scope",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "work",
+            "take",
+            "stem",
+            "project",
+            "mix",
+            "file",
+            "content_identity"
+          ],
+          "verification_target": "work_take_stem_project_mix_identity",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "work_take_stem_project_mix_file_identity_reference"
         ],
@@ -16525,7 +19049,7 @@
               "unknown": "INSUFFICIENT_EVIDENCE"
             },
             {
-              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "category": "PROVENANCE",
               "kind": "project",
               "predicate": "INDEPENDENT_DIMENSION_REVIEW",
               "required_for": "ADVISORY_TARGET_VERIFICATION",
@@ -16745,6 +19269,103 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": true,
+          "candidate_proxies": [],
+          "comparison_only": true,
+          "conditions": [
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "subject",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "project",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "operator",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "use",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "territory",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "term",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "audience",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "approval",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "COMPARATIVE_REFERENCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "specific_authorization_scope",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "subject",
+            "project",
+            "operator",
+            "use",
+            "territory",
+            "term",
+            "audience",
+            "approval"
+          ],
+          "verification_target": "specific_contract_rights",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "subject_project_operator_use_territory_term_audience_approval"
         ],
@@ -17076,6 +19697,94 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": true,
+          "candidate_proxies": [],
+          "comparison_only": true,
+          "conditions": [
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "subject",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "project",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "operator",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "local_use",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "term",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "audience",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "approval",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "COMPARATIVE_REFERENCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "specific_authorization_scope",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "subject",
+            "project",
+            "operator",
+            "local_use",
+            "term",
+            "audience",
+            "approval"
+          ],
+          "verification_target": "specific_local_operator_permission",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "exact_subject_project_operator_local_use_term_audience_approval"
         ],
@@ -17693,6 +20402,67 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": true,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "data_flow",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "linkability",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "access_scope",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "aggregation",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "specific_data_flow",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "data_flow",
+            "linkability",
+            "access_scope",
+            "aggregation"
+          ],
+          "verification_target": "linkability_and_access_scope",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "linkability_and_access_scope_reference"
         ],
@@ -18308,6 +21078,76 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": true,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "data_flow",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "source_qualification",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "derivation",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "version",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "RIGHTS_CONTEXT_NOT_AUTHORIZATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "rights",
+              "phase": "AUTHORITY_SEPARATE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "specific_derivation_graph",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "data_flow",
+            "source_qualification",
+            "derivation",
+            "version",
+            "rights"
+          ],
+          "verification_target": "source_qualification_propagation",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "source_qualification_and_derivation_chain_reference"
         ],
@@ -18821,6 +21661,67 @@
           "similarity"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "similarity_reference",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "dated_contact",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "adaptation",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "source_reliability",
+              "phase": "INDEPENDENT_PROVENANCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "dated_contact_scope",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "similarity_reference",
+            "dated_contact",
+            "adaptation",
+            "source_reliability"
+          ],
+          "verification_target": "similarity_vs_historical_influence",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "dated_reliable_contact_or_adaptation_evidence"
         ],
@@ -19312,6 +22213,58 @@
           "identity"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": false,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "work_context",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "community_self_identification",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "identity_boundary",
+              "phase": "INDEPENDENT_TARGET_REFERENCE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "REVIEW_GUIDANCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "documented_community_context",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "work_context",
+            "community_self_identification",
+            "identity_boundary"
+          ],
+          "verification_target": "work_context_vs_person_identity",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "community_self_identification_or_documented_work_context"
         ],
@@ -19848,6 +22801,73 @@
             "proposal": "RETAIN_PENDING_REVIEW"
           }
         ],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": true,
+          "conditions": [
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "instrument",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "repertoire",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "native_reference",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "athan_context",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "PROVENANCE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "source_quality",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my"
+            ],
+            "tradition": "MYANMAR_TRADITION_VERIFIED",
+            "usage": "COMPARATIVE_REFERENCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "specific_instrument_tradition",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "instrument",
+            "repertoire",
+            "native_reference",
+            "athan_context",
+            "source_quality"
+          ],
+          "verification_target": "native_tuning_and_athan_scope",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "instrument_repertoire_athan_usage_and_native_reference"
         ],
@@ -20391,6 +23411,76 @@
           "culture"
         ],
         "dependency_dispositions": [],
+        "goal_contract": {
+          "authorization_target": false,
+          "candidate_proxies": [],
+          "comparison_only": true,
+          "conditions": [
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "listener_population",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "stimuli",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "task",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "METHOD_OR_INDEPENDENT_OBSERVATION",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "statistic",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            },
+            {
+              "category": "DOMAIN_SCOPE",
+              "implementation": "EXTERNAL_OR_UNIMPLEMENTED",
+              "kind": "study_scope",
+              "phase": "COMPARATIVE_SOURCE_SCOPE",
+              "required_when": "TARGET_VERIFICATION",
+              "unknown": "BLOCK_THIS_TARGET_NOT_CANDIDATE_COLLECTION"
+            }
+          ],
+          "scope": {
+            "languages": [
+              "my",
+              "zh",
+              "en",
+              "ja"
+            ],
+            "tradition": null,
+            "usage": "COMPARATIVE_REFERENCE_ONLY",
+            "vocal_mode": null
+          },
+          "scope_discriminator": "specific_study_population",
+          "sufficient_for_fact": false,
+          "symbolic_operation": null,
+          "target_conditions": [
+            "listener_population",
+            "stimuli",
+            "task",
+            "statistic",
+            "study_scope"
+          ],
+          "verification_target": "population_specific_listener_statistic",
+          "verification_variants": {}
+        },
         "reference_conditions": [
           "matched_listener_population_stimuli_and_task"
         ],

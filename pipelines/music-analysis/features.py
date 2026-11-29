@@ -5,6 +5,7 @@ import unicodedata
 import numpy as np
 import librosa
 from acoustic import decode, measure, command, probe, SR
+from knowledge_consumption.pitch_summary import summarize
 
 HOP=512
 NAMES=('C','C#','D','D#','E','F','F#','G','G#','A','A#','B')
@@ -12,6 +13,8 @@ NAMES=('C','C#','D','D#','E','F','F#','G','G#','A','A#','B')
 def basic(path):
     out=measure(path); y=decode(path);dur=len(y)/SR
     # Grid candidate from audio; not annotated meter or downbeat sequence.
+    if out['signal_quality']=='NEAR_SILENCE':
+        out['beat_grid_candidate']={'tempo_bpm':None,'times_s':[],'meter':None};return out
     onset=librosa.onset.onset_strength(y=y,sr=SR,hop_length=HOP)
     tempo,beats=librosa.beat.beat_track(onset_envelope=onset,sr=SR,hop_length=HOP)
     bpm=float(np.asarray(tempo).reshape(-1)[0]); times=librosa.frames_to_time(beats,sr=SR,hop_length=HOP)
@@ -89,23 +92,8 @@ def pitch(path):
             t=(i+j*HOP+1024)/SR
             if e<.005 or not math.isfinite(float(f)) or t>=dur:continue
             result.append([round(t,4),round(float(f),3),round(float(e),5)])
-    # Pitch excursion descriptors over 1-s windows; never automatically label technique.
-    groups={}
-    for t,f,e in result:groups.setdefault(int(t),[]).append(f)
-    windows=[]
-    for t,fs in groups.items():
-        m=np.asarray(fs);windows.append({'start_s':t,'end_s':min(t+1,dur),'median_hz':float(np.median(m)),'span_semitones':float(12*np.log2(np.max(m)/np.min(m))),'samples':len(fs)})
-    # Quantized semitone runs; do not treat glissandi, pitch ornaments or gaps as transcribed notes.
-    notes=[];current=None
-    for t,f,e in result:
-        m=int(round(69+12*np.log2(f/440)))
-        if current and current['midi']==m and t-current['last_s']<=HOP/SR*1.6:
-            current['last_s']=t;current['count']+=1
-        else:
-            if current and current['count']>=5:notes.append({'midi':current['midi'],'start_s':current['start_s'],'end_s':min(dur,current['last_s']+HOP/SR),'frames':current['count']})
-            current={'midi':m,'start_s':t,'last_s':t,'count':1}
-    if current and current['count']>=5:notes.append({'midi':current['midi'],'start_s':current['start_s'],'end_s':min(dur,current['last_s']+HOP/SR),'frames':current['count']})
-    return {'status':'UNVERIFIED_F0_CANDIDATE','note_candidates':notes,'frame_schema' :['time_s','hz','rms'],'frames':result,'windows':windows,'limitations':['YIN on estimated vocal stem; energy gate not voiced probability','quantized semitone runs are candidates only, no verified notes/vibrato/technique','chunk edge and octave errors possible']}
+    notes,windows=summarize(result,dur)
+    return {'status':'UNVERIFIED_F0_CANDIDATE','decoded_seconds':dur,'note_candidates':notes,'frame_schema' :['time_s','hz','rms'],'frames':result,'windows':windows,'limitations':['YIN on estimated vocal stem; energy gate not voiced probability','quantized semitone runs are candidates only, no verified notes/vibrato/technique','chunk edge and octave errors possible']}
 
 def arrangement(stems):
     results={}

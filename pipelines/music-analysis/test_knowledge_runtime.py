@@ -9,9 +9,17 @@ class Runtime(unittest.TestCase):
     @classmethod
     def setUpClass(cls):cls.k=kr.load()
     def profile(self,l):return lp.load(HERE/'profiles'/f'{l}.json')
-    def payloads(self,text='test',frames=None,language='en'):
-        stems={n:{'rms':.1,'windows':[{'start_s':0,'end_s':1,'rms':.1}]} for n in ('vocals','bass','drums','other')}
-        return {'acoustic':{'status':'OBSERVATION_ONLY','rms_linear':.1,'peak_linear':.2,'decoded_seconds':1.},'harmony_structure':{'status':'CANDIDATE','chord_windows':[],'boundary_candidates_s':[],'repetition_pairs':[],'vector':[0.]*40},'production':{'status':'MEASUREMENT_PROXY','crest_factor':2.,'one_second_rms_p10_p90_db':0.,'stereo':None},'separation':{'status':'ESTIMATED_STEMS','stems':{n:'a'*64 for n in stems},'duration_s':3.},'arrangement':{'status':'ESTIMATED_STEM_ACTIVITY','stems':stems},'vocal_pitch':{'status':'UNVERIFIED_F0_CANDIDATE','frames':[[.5,440.,.1]] if frames is None else frames,'note_candidates':[],'windows':[]},'asr_omni':{'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','model':'omniASR_CTC_1B_v2','language':'UNCONDITIONED','target_language':lp.language(self.profile(language))['omni'],'segments':[{'start':0.,'end':1.,'text':text}]}}
+    def payloads(self,text='test',frames=None,language='en',duration=3.):
+        from knowledge_consumption.pitch_summary import summarize
+        frames=[[.5,440.,.1]] if frames is None else frames
+        notes,windows=summarize(frames,duration)
+        stems={n:{'rms':.1,'windows':[{'start_s':0,'end_s':duration,'rms':.1}]} for n in ('vocals','bass','drums','other')}
+        return {'acoustic':{'status':'OBSERVATION_ONLY','profile':'music-acoustic-v2','provenance':{k:'fixture' for k in ('ffmpeg','librosa','numpy','scipy')},'source_audio':{'duration_s':duration,'sample_rate':22050,'channels':1,'codec':'pcm_s16le'},'rms_linear':.1,'peak_linear':.2,'decoded_seconds':duration,'analysis_sample_rate':22050,'signal_quality':'ANALYZED','near_full_scale_fraction':0.,'pitch_class_distribution':None,'tempo_candidate_bpm':None,'tonal_candidates':None,'segments':[{'start_s':0.,'end_s':duration,'spectral_centroid_hz_mean':440.,'chroma_distribution':None}],'limitations':['synthetic mock'],'beat_grid_candidate':{'tempo_bpm':None,'times_s':[],'meter':None}},
+         'harmony_structure':{'status':'CANDIDATE','chord_windows':[{'start_s':0.,'end_s':1.,'label':None,'similarity':.1,'margin':.01}],'boundary_candidates_s':[],'repetition_pairs':[],'vector':[0.]*40,'embedding_kind':'handcrafted_mfcc_chroma_v1'},
+         'production':{'status':'MEASUREMENT_PROXY','crest_factor':2.,'one_second_rms_p10_p90_db':0.,'stereo':None},
+         'separation':{'status':'ESTIMATED_STEMS','stems':{n:'a'*64 for n in stems},'duration_s':duration},'arrangement':{'status':'ESTIMATED_STEM_ACTIVITY','stems':stems},
+         'vocal_pitch':{'status':'UNVERIFIED_F0_CANDIDATE','frames':frames,'decoded_seconds':duration,'frame_schema':['time_s','hz','rms'],'note_candidates':notes,'windows':windows},
+         'asr_omni':{'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','model':'omniASR_CTC_1B_v2','language':'UNCONDITIONED','target_language':lp.language(self.profile(language))['omni'],'time_kind':'input_chunk_only','segments':[{'start':0.,'end':1.,'text':text}]}}
     def obs(self,text='test',frames=None,language='en'):return {k:{'identity':'a'*64,'payload':v} for k,v in self.payloads(text,frames,language).items()}
     def test_method_decisions(self):
         for l in ('my','zh','en','ja'):
@@ -80,7 +88,7 @@ class Runtime(unittest.TestCase):
                 root=P(td);src=root/'fixture.wav';src.write_bytes(b'synthetic fixture')
                 x=types.SimpleNamespace(mode='cpu',root=root,date=None,profile=self.profile(l),knowledge=self.k,asr=[])
                 db=unified.open_db(root/'db.sqlite')
-                f=types.SimpleNamespace(basic=lambda p:self.payloads()['acoustic'],harmonic_structure=lambda p:self.payloads()['harmony_structure'],production=lambda p:self.payloads()['production'])
+                f=types.SimpleNamespace(basic=lambda p:self.payloads(duration=1.)['acoustic'],harmonic_structure=lambda p:self.payloads()['harmony_structure'],production=lambda p:self.payloads()['production'])
                 with patch.dict(sys.modules,{'features':f}),patch('unified.acoustic.probe',return_value={'duration_s':1.}),patch('unified.guard'):
                     h=unified.track(db,'fixture',src,root,x,{'cpu_packages':{},'ffmpeg':'fixture'})
                 row=json.loads(db.execute("SELECT payload FROM stage WHERE content_sha=? AND name='knowledge_context'",(h,)).fetchone()[0])

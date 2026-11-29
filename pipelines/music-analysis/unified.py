@@ -43,6 +43,7 @@ def stage(db,source,h,name,inputs,fn,validator=None):
         try:
             out,stored_inputs=integrity.read(db,h,name,key,identity)
             if stored_inputs!=inputs:raise ValueError("stage input drift")
+            integrity.check_history(db,h,name,key,out,identity)
             if validator:validator(out)
         except Exception as e:
             with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'FAILED',type(e).__name__,time.time()))
@@ -52,30 +53,18 @@ def stage(db,source,h,name,inputs,fn,validator=None):
     try:
         out=fn()
         if validator:validator(out)
+        integrity.check_history(db,h,name,key,out,identity)
         data=canonical(out)
         with db:
-            db.execute('INSERT INTO stage VALUES(?,?,?,?)',(h,name,key,data));db.execute('INSERT INTO stage_binding VALUES(?,?,?,?,?)',(h,name,key,canonical(inputs),integrity.digest(out)));db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'DONE',None,time.time()))
+            db.execute('INSERT INTO stage VALUES(?,?,?,?)',(h,name,key,data));db.execute('INSERT INTO stage_binding VALUES(?,?,?,?,?)',(h,name,key,canonical(inputs),integrity.digest(out)));integrity.anchor(db,h,name,key,source,inputs,out);db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'DONE',None,time.time()))
         return out,key
     except Exception as e:
         with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'FAILED',type(e).__name__,time.time()))
         raise
 
 def transcript(x,duration,model,profile=DEFAULT_PROFILE):
-    lang=lp.language(profile)
-    if x.get('status')!='UNVERIFIED_SINGING_ASR_CANDIDATE' or x.get('model')!=model or not isinstance(x.get('segments'),list):raise ValueError('transcript schema')
-    if model=='whisper-large-v3' and x.get('language')!=lang['whisper']:raise ValueError('unexpected language')
-    if model=='omniASR_CTC_1B_v2' and (x.get('language')!='UNCONDITIONED' or x.get('target_language')!=lang['omni']):raise ValueError('unexpected CTC conditioning')
-    prev=0.
-    for s in x['segments']:
-        if any(type(s[k]) not in (float,int) for k in ('start','end')):raise ValueError('timestamp type')
-        a,b=float(s['start']),float(s['end'])
-        if not (math.isfinite(a) and math.isfinite(b) and 0<=a<=b<=duration+1 and a>=prev-.5 and isinstance(s['text'],str)):raise ValueError('invalid segment')
-        if model=='whisper-large-v3':
-            for k in ('avg_logprob','no_speech_prob','compression_ratio'):
-                if not math.isfinite(float(s[k])):raise ValueError('invalid diagnostic')
-            if not 0<=s['no_speech_prob']<=1:raise ValueError('invalid probability')
-        prev=a
-    return x
+    if model not in ('whisper-large-v3','omniASR_CTC_1B_v2'):raise ValueError('unsupported transcript model')
+    return kr.validate_observation('asr_whisper' if model=='whisper-large-v3' else 'asr_omni',x,profile,duration)
 
 def guard(root,day,gpu=False,profile=DEFAULT_PROFILE):
     if shutil.disk_usage(root).free<12*1024**3:raise RuntimeError('DISK_GUARD')
@@ -102,17 +91,19 @@ def track(db,source_id,src,work,x,config):
         if knowledge is None:return None
         plan=kr.method_plan(knowledge,profile,name,x.mode,getattr(x,'asr',[]),kr.from_db(db,h,measured,profile,dur))
         plans[name]=plan
-        if plan['route'] not in ('RUN_BOUNDED_CANDIDATE','DEFERRED_MISSING_CANDIDATE_INPUT'):
+        if plan['route'] not in ('RUN_BOUNDED_CANDIDATE','DEFERRED_MISSING_CANDIDATE_INPUT','SKIP_KNOWN_SILENCE'):
             raise ValueError('knowledge method precondition: '+plan['route'])
         return plan
     def record(name,inputs,fn):
         plan=plans.get(name) or prepare(name)
+        if plan is not None and plan['route']=='SKIP_KNOWN_SILENCE':
+            fn=lambda:{'status':'NEAR_SILENCE','chord_windows':[],'boundary_candidates_s':[],'repetition_pairs':[]}
         if plan is not None and plan['route']=='DEFERRED_MISSING_CANDIDATE_INPUT':
             fn=lambda:{'status':'DEFERRED_MISSING_CANDIDATE_INPUT','reason':plan['reason'],'segments':[],'syllable_alignment':None}
-        if plan is not None:inputs=inputs|{'knowledge_method':plan,'knowledge_profile':profile,'duration_s':dur}
+        if plan is not None:inputs=inputs|{'knowledge_method':plan,'knowledge_profile':profile,'duration_s':dur,'plan_config_sha256':integrity.digest(config),'ordinal':len(measured),'prior_measurements':{n:{'identity':r['identity'],'payload_sha256':integrity.digest(r['payload'])} for n,r in measured.items()}}
         def validate_candidate(out):
             kr.validate_observation(name,out,profile,dur,plan)
-            kr.observation.validate_association_sources(name,out,measured)
+            kr.observation.validate_cross(name,out,measured)
         out,key=stage(db,source_id,h,name,inputs,fn,validator=validate_candidate if knowledge is not None else None);measured[name]={'identity':key,'payload':out};return out,key
     def interpret():
         if knowledge is not None:
@@ -125,7 +116,10 @@ def track(db,source_id,src,work,x,config):
             stage(db,source_id,h,'knowledge_context',inputs,lambda:expected,validator=validate_context)
             return identity('knowledge_context',inputs)
     h=acoustic.digest(src);dur=acoustic.probe(src)['duration_s'];cpu=config['cpu_packages']|{'ffmpeg':config['ffmpeg']}
-    with db:db.execute('INSERT OR REPLACE INTO source VALUES(?,?)',(source_id,h))
+    with db:
+        previous=db.execute('SELECT content_sha FROM source WHERE source_id=?',(source_id,)).fetchone()
+        if previous and previous[0]!=h:raise ValueError('source content drift')
+        db.execute('INSERT OR IGNORE INTO source VALUES(?,?)',(source_id,h))
     guard(x.root,x.date,profile=profile)
     record('acoustic',cpu,lambda:f.basic(src));record('harmony_structure',cpu,lambda:f.harmonic_structure(src));record('production',cpu,lambda:f.production(src))
     if x.mode=='cpu':x.last_context_identity=interpret();return h

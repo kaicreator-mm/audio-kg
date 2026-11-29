@@ -130,14 +130,15 @@ def annotate(ref,c):
     inputs=[{'kind':k,'predicate':'VALIDATED_CANDIDATE_PRESENT','tool':TOOLS.get(k,(None,None))[0],
              'resource':TOOLS.get(k,(None,None))[1],'implementation':'CANDIDATE_PROXY_AVAILABLE' if k in TOOLS else 'UNIMPLEMENTED_OR_EXTERNAL_REFERENCE','required_for':'TARGET_VERIFICATION','unknown':'DEFER_OR_REQUEST_REFERENCE'}
             for k in c['semantic']['candidate_inputs']]
-    return {'role':role,'candidate_inputs':inputs,'reference_dimensions':[{'kind':k,'predicate':'INDEPENDENT_DIMENSION_REVIEW','category':dimension_kind(k),'required_for':'ADVISORY_TARGET_VERIFICATION','unknown':'INSUFFICIENT_EVIDENCE'} for k in dimensions],
+    return {'role':role,'candidate_inputs':inputs,'reference_dimensions':[{'kind':k,'predicate':'INDEPENDENT_DIMENSION_REVIEW','category':('PROVENANCE' if ref=='K15-CL-GV07@1' and k=='project' else dimension_kind(k)),'required_for':'ADVISORY_TARGET_VERIFICATION','unknown':'INSUFFICIENT_EVIDENCE'} for k in dimensions],
       'scope_gate':'LANGUAGE_AND_ORIGINAL_CLOSURE','effective_scope':c['scope'],'candidate_partitions':PARTITIONS.get(ref,[]),'partition_status':'PROPOSED_NOT_ADOPTED','collection_gate':'EXPLICIT_BOUNDED_METHOD_AND_STAGE_PREREQUISITES',
       'sufficient_for_fact':False,'execution_authority':'NONE',
       'proposed_edges':[{'to':e['to'],'role':EDGE_ROLES[ref,e['to']],'effective':'REQUIRED_UNCHANGED'} for e in c['required_edges']]}
 def advice(contract,found,mode,backends,observed=()):
     out=[]
     for p in contract['candidate_inputs']:
-        if p['kind'] in found:continue
+        from .targets import present
+        if present(found,p['kind']):continue
         tool=p['tool'];resource=p['resource']
         enabled=tool is not None and (resource=='cpu' or mode=='gpu') and (tool!='asr' or bool(backends))
         already_measured=tool in observed or tool=='asr' and any(n.startswith('asr_') for n in observed)
@@ -148,17 +149,17 @@ def compute_cents(ref,inputs):
     """Explicit deterministic symbolic calculation; does not mark observation as true."""
     def finite(x):return type(x) in (int,float) and math.isfinite(x)
     if ref=='K01-CL-02-04-01@1':
-        if set(inputs)!={'f1','f2','unit'} or not isinstance(inputs['unit'],str) or not inputs['unit'].strip() or not all(finite(inputs[k]) and inputs[k]>0 for k in ('f1','f2')):raise ValueError('frequency premise')
+        if set(inputs)!={'f1','f2','unit'} or inputs['unit'] not in ('Hz','kHz','MHz') or not all(finite(inputs[k]) and inputs[k]>0 for k in ('f1','f2')):raise ValueError('frequency premise')
         result=1200*(math.log2(inputs['f2'])-math.log2(inputs['f1']))
     elif ref=='K01-CL-02-04-02@1':
-        if set(inputs)!={'f1','cents','unit'} or not isinstance(inputs['unit'],str) or not inputs['unit'].strip() or not finite(inputs['f1']) or inputs['f1']<=0 or not finite(inputs['cents']):raise ValueError('inverse premise')
+        if set(inputs)!={'f1','cents','unit'} or inputs['unit'] not in ('Hz','kHz','MHz') or not finite(inputs['f1']) or inputs['f1']<=0 or not finite(inputs['cents']):raise ValueError('inverse premise')
         try:result=2**(math.log2(inputs['f1'])+inputs['cents']/1200)
         except OverflowError:raise ValueError('inverse range') from None
         if not finite(result) or result<=0:raise ValueError('inverse range')
     else:raise ValueError('unsupported symbolic method')
     return {'status':'SYMBOLIC_RESULT_ONLY','value':result,'acceptedClaims':0,'dispatch_authorized':False}
 
-def decide(claim,found,mode,backends,scope_state,observed=()):
+def decide(claim,found,mode,backends,scope_state,observed=(),language=None):
     c=claim['semantic']['typed_contract'];role=c['role']
     pending=advice(c,found,mode,backends,observed)
     if scope_state=='NOT_APPLICABLE':route='OUT_OF_SCOPE';pending=[]
@@ -170,5 +171,7 @@ def decide(claim,found,mode,backends,scope_state,observed=()):
         route='NEED_CANDIDATE_INPUTS'
     else:
         route='NEED_INDEPENDENT_REFERENCE'
-    return {'route':route,'role':role,'supplemental_actions':pending,'reference_dimensions':[dict(x,state='INDEPENDENT_REVIEW_REQUIRED') for x in c['reference_dimensions']],
+    from .targets import evaluate
+    language=language or claim['scope']['languages'][0]
+    return {'route':route,'role':role,'target_decisions':{g:evaluate(claim,g,found,language,scope_state,mode,backends) for g in ('COLLECT_CANDIDATE','VERIFY_TARGET','SYMBOLIC','CHECK_AUTHORIZATION')},'supplemental_actions':pending,'reference_dimensions':[dict(x,state='INDEPENDENT_REVIEW_REQUIRED') for x in c['reference_dimensions']],
         'execution_authority':'NONE','fact_admission':'NONE','candidate_collection_is_verification':False,'dependency_review':[dict(e,verification_route='PROPOSED_EDGE_ROLE_REQUIRES_REVIEW' if e['role']!='NECESSARY_METRIC_PREMISE' else 'REQUIRED_METRIC_REFERENCE') for e in c['proposed_edges']]}

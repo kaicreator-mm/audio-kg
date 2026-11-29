@@ -32,7 +32,7 @@ class Semantic(unittest.TestCase):
         for q in (['unknown'],[],['歌词']*5):
             with self.assertRaises(ValueError):sem.query(self.k,q,'en')
     def test_candidate_input_boundary(self):
-        obs={'vocal_pitch':{'identity':'a'*64,'payload':{'frames':[[.5,440,.1]]}},'asr_omni':{'identity':'b'*64,'payload':{'segments':[{'start':0,'end':1,'text':'test'}]}}}
+        obs={k:v for k,v in fixtures.Runtime().obs().items() if k in ('vocal_pitch','asr_omni')}
         found=available(obs,'c'*64)
         self.assertEqual(set(found),{'pitch_frames','transcript','content_identity'})
         c=claim_conditions(self.k['claims']['K05-CL-VS20@1'],found)
@@ -43,7 +43,7 @@ class Semantic(unittest.TestCase):
         obs['asr_omni']['payload']['segments'][0]['text']=' '
         self.assertNotIn('transcript',available(obs))
     def test_asr_backend_observation_isolation(self):
-        obs={'asr_omni':{'identity':'a'*64,'payload':{'segments':[{'start':0,'end':1,'text':'ok'}]}},'asr_whisper':{'identity':'b'*64,'payload':{'segments':[]}}}
+        obs={'asr_omni':fixtures.Runtime().obs()['asr_omni'],'asr_whisper':{'identity':'b'*64,'payload':{'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','model':'whisper-large-v3','language':'en','time_kind':'decoder_segment_candidate','segments':[]}}}
         self.assertIn('transcript',for_rule(obs,'association_omni','c'*64))
         self.assertNotIn('transcript',for_rule(obs,'association_whisper','c'*64))
     def test_scope_edge_disposition(self):
@@ -53,7 +53,7 @@ class Semantic(unittest.TestCase):
         self.assertNotIn('K13-CL-LA13@1',sem.query(self.k,['lexical_tone'],'zh')['review_refs'])
     def actual_context(self,db,profile,root):
         src=root/'fixture.wav';src.write_bytes(b'R5 synthetic mock')
-        payloads=fixtures.Runtime().payloads()
+        payloads=fixtures.Runtime().payloads(duration=1.)
         f=types.SimpleNamespace(basic=lambda p:payloads['acoustic'],harmonic_structure=lambda p:payloads['harmony_structure'],production=lambda p:payloads['production'])
         x=types.SimpleNamespace(mode='cpu',root=root,date=None,profile=profile,knowledge=self.k,asr=[])
         with patch.dict(sys.modules,{'features':f}),patch('unified.acoustic.probe',return_value={'duration_s':1.}),patch('unified.guard'):
