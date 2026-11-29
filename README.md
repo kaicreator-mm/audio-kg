@@ -1,11 +1,13 @@
 # Audio-KG
 
-音乐与声乐领域知识图谱。先研究并构建可追溯、可推理的专业知识资产，再考虑下游音乐 Agent / Domain Harness。
+音乐与声乐领域的可追溯、可推理知识图谱。知识资产先行，面向人、LLM 和未来音乐领域应用，不依赖任何特定模型或 SDK。
 
-项目处于初始化与 L1 研究阶段；没有可用的图谱版本、运行时或模型。
+- 主线：[Issue #1](https://github.com/kaicreator-mm/audio-kg/issues/1)
+- 冻结 L1：[范围冻结记录](docs/product/calibration/l1-freeze-record.md)；冻结 L2：[架构冻结记录](docs/architecture/l2-freeze-record.md)
+- 当前版本收口：[Issue #107](https://github.com/kaicreator-mm/audio-kg/issues/107)
+- [19 域集成检索入口](queries/integration/controller-input.json)；[覆盖证据](queries/integration/coverage.json)；[真实 LLM 对照评分](docs/validation/integration/independent-score-summary.json)
+- [文档入口](docs/README.md)
+- [Agent 入口](AGENTS.md)
+- [ADS pin](.dev-standard/VERSION)
 
-- 主线：[Issue #1](https://github.com/kaicreator-mm/audio-kg/issues/1)。
-- 当前 L1 研究：[Issue #3](https://github.com/kaicreator-mm/audio-kg/issues/3)。
-- 研究文档：[version/v0.1.0 文档入口](https://github.com/kaicreator-mm/audio-kg/blob/version/v0.1.0/docs/README.md)。
-
-采用 ADS v4.19.0；后续在版本分支中提交研究、设计与知识资产。
+v0.1.0：L1/L2 已限定冻结，19 域正式候选与 T07 集成及实际 LLM 对照实验已限定验收；最终状态以 #107 与版本发布裁决为准。知识仍为 CANDIDATE，acceptedClaims=0，来源权利 UNKNOWN_NO_IMPORT；不代表已发布、可运行生产系统或实际音频验证。根目录可使用 Node 执行有限候选验证，具体入口见各模块和集成证据；无生产安装或部署声明。
