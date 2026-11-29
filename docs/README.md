@@ -328,3 +328,5 @@ G04 [R9独立PASS](https://github.com/kaicreator-mm/audio-kg/pull/79#issuecommen
 
 ## 当前正式建设阶段 G07
 [L2 冻结](architecture/l2-freeze-record.md)；G06 exact独立PASS合并后冻结有限架构；[规划DAG](implementation/v0.1.0/TASK_DAG.md)、[Task Packs](implementation/v0.1.0/TASK_PACKS.json) rev1；#85负责native materialization，#86 F00修复RV04并建立最小知识验证入口，#87–105十九域，#106综合真实LLM验证，#107最终验收。规划文件不表示当前live状态；以各Issue native依赖/metadata/claim/证据为准。历史“L2未冻结”仅对应旧检查点，G07不等于内容已接受。无生产DB/应用，15 OPEN/28 SPLIT_OPEN继续逐项约束准入。
+
+- [v0.2.0 知识消费优化候选（#157）](architecture/v020/knowledge-consumption-pilot.md)：有界试点与未验证边界；非冻结/发布。
