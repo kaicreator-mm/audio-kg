@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Private per-track stage pipeline, bounded batches; no automatic claims."""
+import argparse,contextlib,fcntl,hashlib,importlib.metadata as md,json,math,os,pathlib,shutil,sqlite3,subprocess,sys,tempfile,time
+from collections import Counter
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import acoustic, language_profile as lp, knowledge_bridge as kb
+P=pathlib.Path; HERE=P(__file__).resolve().parent
+PROFILE='music-analysis-v2'
+DEFAULT_PROFILE=lp.load(HERE/'profiles/my.json')
+REMOTE=DEFAULT_PROFILE['remote'] # legacy fixture alias, never runtime source
+
+def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,allow_nan=False,separators=(',',':'))
+def hash_json(x):return hashlib.sha256(canonical(x).encode()).hexdigest()
+def run(args,timeout=180):return subprocess.run([str(x) for x in args],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout).stdout
+
+def open_db(path):
+    db=sqlite3.connect(path,timeout=30);db.execute('PRAGMA journal_mode=WAL');db.execute('PRAGMA foreign_keys=ON');db.executescript('''CREATE TABLE IF NOT EXISTS stage (content_sha TEXT NOT NULL,name TEXT NOT NULL,identity TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(content_sha,name,identity));CREATE TABLE IF NOT EXISTS source (source_id TEXT PRIMARY KEY,content_sha TEXT NOT NULL);CREATE TABLE IF NOT EXISTS attempt(source_id TEXT NOT NULL,stage TEXT NOT NULL,status TEXT NOT NULL,error TEXT,updated REAL NOT NULL,PRIMARY KEY(source_id,stage));CREATE TABLE IF NOT EXISTS completion (source_id TEXT NOT NULL,plan TEXT NOT NULL,content_sha TEXT NOT NULL,PRIMARY KEY(source_id,plan));''');return db
+
+def valid_hash(s):return isinstance(s,str) and len(s)==64 and all(x in '0123456789abcdef' for x in s)
+def validated_manifest(m,profile=DEFAULT_PROFILE):
+    remote=profile['remote']
+    if m.get('profile')!='music-acoustic-v2' or m.get('remote')!=remote or not isinstance(m.get('audio'),list):raise ValueError('manifest identity')
+    ids=set(); paths=set();groups={}
+    for r in m['audio']:
+        p=r['path'];q=pathlib.PurePosixPath(p);size=r['size'];s=r['id']
+        if q.is_absolute() or '..' in q.parts or any(ord(c)<32 for c in p) or q.suffix.lower() not in acoustic.AUDIO_EXT or not isinstance(size,int) or size<0 or not valid_hash(s) or s in ids or p in paths:raise ValueError('invalid manifest entry')
+        expected=acoustic.stable_hash(remote+'\0'+p+'\0'+str(size)+'\0'+str(r['mtime'] or ''))
+        if s!=expected:raise ValueError('manifest record drift')
+        ids.add(s);paths.add(p);groups.setdefault(str(q.parent),[]).append(r)
+    ordered=[]
+    for i in range(max(map(len,groups.values()),default=0)):
+        ordered.extend(g[i] for _,g in sorted(groups.items(),key=lambda kv:acoustic.stable_hash(kv[0])) if i<len(g))
+    return ordered
+
+def read_receipt(p):
+    x=json.loads(p.read_text());return hash_json(x)
+def identity(name,inputs):return hash_json({'profile':PROFILE,'stage':name,'code':acoustic.digest(HERE/'SHA256SUMS') if (HERE/'SHA256SUMS').is_file() else hash_json({p.name:acoustic.digest(p) for p in HERE.glob('*.py')}),'inputs':inputs})
+def stage(db,source,h,name,inputs,fn):
+    key=identity(name,inputs);hit=db.execute('SELECT payload FROM stage WHERE content_sha=? AND name=? AND identity=?',(h,name,key)).fetchone()
+    if hit:
+        with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'REUSED',None,time.time()))
+        return json.loads(hit[0]),key
+    try:
+        out=fn();data=canonical(out)
+        with db:
+            db.execute('INSERT INTO stage VALUES(?,?,?,?)',(h,name,key,data));db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'DONE',None,time.time()))
+        return out,key
+    except Exception as e:
+        with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'FAILED',type(e).__name__,time.time()))
+        raise
+
+def transcript(x,duration,model,profile=DEFAULT_PROFILE):
+    lang=lp.language(profile)
+    if x.get('status')!='UNVERIFIED_SINGING_ASR_CANDIDATE' or x.get('model')!=model or not isinstance(x.get('segments'),list):raise ValueError('transcript schema')
+    if model=='whisper-large-v3' and x.get('language')!=lang['whisper']:raise ValueError('unexpected language')
+    if model=='omniASR_CTC_1B_v2' and (x.get('language')!='UNCONDITIONED' or x.get('target_language')!=lang['omni']):raise ValueError('unexpected CTC conditioning')
+    prev=0.
+    for s in x['segments']:
+        if any(type(s[k]) not in (float,int) for k in ('start','end')):raise ValueError('timestamp type')
+        a,b=float(s['start']),float(s['end'])
+        if not (math.isfinite(a) and math.isfinite(b) and 0<=a<=b<=duration+1 and a>=prev-.5 and isinstance(s['text'],str)):raise ValueError('invalid segment')
+        if model=='whisper-large-v3':
+            for k in ('avg_logprob','no_speech_prob','compression_ratio'):
+                if not math.isfinite(float(s[k])):raise ValueError('invalid diagnostic')
+            if not 0<=s['no_speech_prob']<=1:raise ValueError('invalid probability')
+        prev=a
+    return x
+
+def guard(root,day,gpu=False,profile=DEFAULT_PROFILE):
+    if shutil.disk_usage(root).free<12*1024**3:raise RuntimeError('DISK_GUARD')
+    if not lp.open_window(profile,day):raise RuntimeError('WINDOW_CLOSED')
+    if gpu and not acoustic.gpu_idle():raise RuntimeError('GPU_BUSY_OR_UNKNOWN')
+
+def worker(python,action,modelroot,src,dst,root,day,profile=DEFAULT_PROFILE):
+    guard(root,day,True,profile)
+    run([python,HERE/'workers.py',action,modelroot,src,dst,'--language',profile['language']],900)
+
+def transcode(src,dst,sr,channels):
+    run(['ffmpeg','-nostdin','-v','error','-i',src,'-map','0:a:0','-t','600','-ac',str(channels),'-ar',str(sr),'-c:a','pcm_s16le',dst],180)
+
+def plan_config(x):
+    models={}
+    if x.gpu_root:models['demucs_whisper_receipt']=read_receipt(x.gpu_root/'model-receipt.json')
+    if x.omni_root:models['omni_receipt']=read_receipt(x.omni_root/'omni-receipt.json')
+    return {'mode':x.mode,'asr':x.asr,'models':models,'profile':x.profile,'knowledge_bundle_sha256':x.knowledge['sha256'] if x.knowledge else None,'cpu_packages':{k:md.version(k) for k in ('numpy','scipy','librosa','soundfile','numba','llvmlite')},'ffmpeg':run(['ffmpeg','-version']).decode().splitlines()[0]}
+
+def track(db,source_id,src,work,x,config):
+    import features as f
+    profile=getattr(x,'profile',DEFAULT_PROFILE); lang=lp.language(profile); knowledge=getattr(x,'knowledge',None); measured={}
+    def record(name,inputs,fn):
+        out,key=stage(db,source_id,h,name,inputs,fn);measured[name]={'identity':key,'payload':out};return out,key
+    def interpret():
+        if knowledge is not None:
+            inputs={'bundle':knowledge['sha256'],'language':lang,'culture':profile['culture'],'namespace':profile['namespace'],'measurements':{n:r['identity'] for n,r in measured.items()}}
+            stage(db,source_id,h,'knowledge_context',inputs,lambda:kb.interpret(knowledge,profile,measured))
+    h=acoustic.digest(src);dur=acoustic.probe(src)['duration_s'];cpu=config['cpu_packages']|{'ffmpeg':config['ffmpeg']}
+    with db:db.execute('INSERT OR REPLACE INTO source VALUES(?,?)',(source_id,h))
+    guard(x.root,x.date,profile=profile)
+    record('acoustic',cpu,lambda:f.basic(src));record('harmony_structure',cpu,lambda:f.harmonic_structure(src));record('production',cpu,lambda:f.production(src))
+    if x.mode=='cpu':interpret();return h
+    # Work directory owned solely by this track. Recreate temporary stems if later stage failed;
+    # successful database stages are reused, not treated as complete whole tracks.
+    inp=work/'track.wav';transcode(src,inp,44100,2);out=work/'separated';out.mkdir()
+    worker(x.gpu_root/'venv/bin/python','separate',x.gpu_root,inp,out,x.root,x.date,profile)
+    stems={name:out/'955717e8'/'track'/(name+'.wav') for name in ('vocals','bass','drums','other')}
+    if any(not p.is_file() or abs(acoustic.probe(p)['duration_s']-dur)>.5 for p in stems.values()):raise ValueError('invalid stem output')
+    stemhash={k:acoustic.digest(p) for k,p in stems.items()};si={'model':config['models']['demucs_whisper_receipt'],'stems':stemhash}
+    record('separation',si,lambda:{'status':'ESTIMATED_STEMS','stems':stemhash,'duration_s':dur})
+    guard(x.root,x.date,profile=profile);record('arrangement',cpu|si,lambda:f.arrangement(stems))
+    p,pk=record('vocal_pitch',cpu|si,lambda:f.pitch(stems['vocals']))
+    for model in x.asr:
+        mid='whisper-large-v3' if model=='whisper' else 'omniASR_CTC_1B_v2';root=x.gpu_root if model=='whisper' else x.omni_root
+        def infer():
+            dest=work/(model+'.json');audio=work/'vocal16.wav'
+            if not audio.exists():transcode(stems['vocals'],audio,16000,1)
+            worker(root/'venv/bin/python',model,root,audio,dest,x.root,x.date,profile)
+            return transcript(json.loads(dest.read_text()),dur,mid,profile)
+        tr,tk=record('asr_'+model,si|{'language':lang,'asr_model':config['models']['demucs_whisper_receipt' if model=='whisper' else 'omni_receipt']},infer)
+        record('association_'+model,{'pitch':pk,'asr':tk,'language':lang},lambda:f.link_text_pitch(tr,p))
+    interpret();return h
+
+def smoke_receipt_path(x,pid):return x.root/('synthetic-gpu-'+pid+'.json')
+def require_smoke(x,pid):
+    p=smoke_receipt_path(x,pid)
+    if not p.is_file() or json.loads(p.read_text())!={'status':'GPU_SYNTHETIC_SMOKE_PASSED','plan_identity':pid}:raise RuntimeError('GPU_SMOKE_REQUIRED')
+def synthetic_smoke(x,cfg,pid,work):
+    import numpy as np
+    import soundfile as sf
+    # Non-song synthetic test, isolated DB; does not contribute to corpus or accuracy.
+    with tempfile.TemporaryDirectory(prefix='smoke-',dir=work) as td:
+        td=P(td);src=td/'synthetic.wav';t=np.arange(6*22050)/22050
+        sf.write(src,.15*np.sin(2*np.pi*440*t)+.05*np.sin(2*np.pi*220*t),22050)
+        with contextlib.closing(open_db(td/'smoke.sqlite')) as db:track(db,'synthetic',src,td,x,cfg)
+    p=smoke_receipt_path(x,pid);tmp=p.with_suffix('.part');tmp.write_text(canonical({'status':'GPU_SYNTHETIC_SMOKE_PASSED','plan_identity':pid}));os.replace(tmp,p)
+    print(canonical({'status':'GPU_SYNTHETIC_SMOKE_PASSED','plan_identity':pid,'accuracy_validated':False}),flush=True)
+    return 0
+
+def bind_profile(root,profile):
+    p=root/'profile.identity.json';data=canonical(profile)
+    if p.exists():
+        if p.read_text()!=data:raise ValueError('runtime profile mismatch; use separate private root')
+    else:
+        if (root/'observations.private.sqlite').exists():raise ValueError('unbound legacy DB; use fresh runtime root')
+        with p.open('x',encoding='utf-8') as f:f.write(data)
+
+def batch(x):
+    x.root.mkdir(parents=True,exist_ok=True);os.chmod(x.root,0o700);work=x.root/'work';work.mkdir(exist_ok=True)
+    with open(x.root/'pipeline.lock','a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        bind_profile(x.root,x.profile)
+        # Cooperate with both previously deployed runners; external GPU jobs need owner coordination.
+        with contextlib.ExitStack() as stack:
+            if x.mode=='gpu':
+                for p in (x.gpu_root/'gpu.lock',P.home()/'audio-kg-mm-pilot-v1/pilot.lock'):
+                    if not p.parent.is_dir():raise ValueError('missing legacy lock parent')
+                    fd=stack.enter_context(open(p,'a'));fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            guard(x.root,x.date,x.mode=='gpu',x.profile);cfg=plan_config(x);pid=identity('plan',cfg)
+            if x.synthetic_smoke:return synthetic_smoke(x,cfg,pid,work)
+            if x.mode=='gpu':require_smoke(x,pid)
+            db=stack.enter_context(contextlib.closing(open_db(x.root/'observations.private.sqlite')))
+            ordered=validated_manifest(json.loads(x.manifest.read_text()),x.profile);stats=Counter();attempt=0
+            for r in ordered:
+                if attempt>=x.limit:break
+                if db.execute('SELECT 1 FROM completion WHERE source_id=? AND plan=?',(r['id'],pid)).fetchone():continue
+                guard(x.root,x.date,x.mode=='gpu',x.profile)
+                if not 0<r['size']<=acoustic.MAX_BYTES:stats['OUT_OF_PROFILE']+=1;continue
+                attempt+=1
+                try:
+                    with tempfile.TemporaryDirectory(prefix='track-',dir=work) as d:
+                        d=P(d);src=d/('source'+P(r['path']).suffix.lower());run(['rclone','copyto','--no-traverse','--retries','1','--low-level-retries','1',x.profile['remote'].rstrip('/')+'/'+r['path'],src],180)
+                        if src.stat().st_size!=r['size']:raise ValueError('source size drift')
+                        h=track(db,r['id'],src,d,x,cfg)
+                        with db:db.execute('INSERT INTO completion VALUES(?,?,?)',(r['id'],pid,h))
+                    stats['DONE']+=1
+                except Exception as e:
+                    with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(r['id'],'track','FAILED',type(e).__name__,time.time()))
+                    stats['FAILED']+=1;print(canonical({'attempts':attempt,'counts':dict(stats),'error_type':type(e).__name__}),flush=True)
+                    if x.mode=='gpu':break
+                print(canonical({'attempts':attempt,'counts':dict(stats)}),flush=True)
+            print(canonical({'status':'BOUNDED_BATCH_FINISHED' if not stats['FAILED'] else 'BATCH_WITH_ERRORS','selected':attempt,'counts':dict(stats),'plan_identity':pid}),flush=True)
+            return int(bool(stats['FAILED']))
+
+def main():
+    os.umask(0o077);a=argparse.ArgumentParser();a.add_argument('--root',type=P,required=True);a.add_argument('--profile',type=P,required=True);a.add_argument('--knowledge-bundle',type=P);a.add_argument('--manifest',type=P);a.add_argument('--synthetic-smoke',action='store_true');a.add_argument('--mode',choices=['cpu','gpu'],default='cpu');a.add_argument('--gpu-root',type=P);a.add_argument('--omni-root',type=P);a.add_argument('--asr',nargs='*',choices=['whisper','omni'],default=None);a.add_argument('--date');a.add_argument('--limit',type=int,default=5);x=a.parse_args()
+    x.profile=lp.load(x.profile)
+    if x.asr is None:x.asr=x.profile['asr_backends'] if x.mode=='gpu' else []
+    if not set(x.asr)<=set(x.profile['asr_backends']):a.error('ASR backend not enabled by profile')
+    if not x.profile['knowledge'] and x.knowledge_bundle:a.error('knowledge disabled by profile')
+    x.knowledge=kb.load(x.knowledge_bundle) if x.profile['knowledge'] else None
+    if x.knowledge:kb.preflight(x.knowledge,x.profile,x.mode,x.asr)
+    if not 1<=x.limit<=50 or len(set(x.asr))!=len(x.asr):a.error('invalid limit/model set')
+    if x.synthetic_smoke and x.mode!='gpu':a.error('GPU smoke requires GPU mode')
+    if not x.synthetic_smoke and not x.manifest:a.error('manifest required for corpus processing')
+    if x.mode=='gpu' and (not x.date or not x.gpu_root or ('omni' in x.asr and not x.omni_root) or (x.omni_root and 'omni' not in x.asr)):a.error('GPU date and model roots required')
+    if x.mode=='cpu' and (x.asr or x.gpu_root or x.omni_root):a.error('GPU models require GPU mode')
+    raise SystemExit(batch(x))
+if __name__=='__main__':main()

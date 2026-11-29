@@ -1,0 +1,2281 @@
+{
+  "format": "audio-kg-music-context/1",
+  "status": "CANDIDATE_ONLY_NOT_ACCEPTED",
+  "acceptedClaims": 0,
+  "kgBase": "7d4068980b750af2beaa97665219e2d950b3cc9e",
+  "kgTree": "cda3bac9c7b3ee9070dc7cfa610e7ce8f6b58338",
+  "validatedOwners": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "K08",
+    "K09",
+    "K10",
+    "K11",
+    "K12",
+    "K13",
+    "K14",
+    "K15",
+    "K16",
+    "K17",
+    "K18",
+    "K19"
+  ],
+  "policySha256": "67392f4146e3ca8c6a4c287b35f7be74a9d7d11cb7f4f6d418a16bf538d934f4",
+  "policy": {
+    "acoustic": {
+      "roots": [
+        "K07-CL-AC05@1",
+        "K07-CL-AC32@1"
+      ],
+      "guard": "Separate spectral peaks, mathematical F0, perceived pitch and finite-window observations; no proof of stationarity."
+    },
+    "harmony_structure": {
+      "roots": [
+        "K01-CL-05-11-01@1",
+        "K01-CL-05-05-01@1",
+        "K10-CL-EV07@1",
+        "K16-CL-MU22@1"
+      ],
+      "guard": "Triad, chord function, bass and tuning are separate; candidate labels are not verified harmony or culture-specific tuning."
+    },
+    "production": {
+      "roots": [
+        "K09-CL-MP16@1",
+        "K09-CL-MP40@1"
+      ],
+      "guard": "Do not report proxy dynamics as BS.1770 loudness, LRA or true peak."
+    },
+    "separation": {
+      "roots": [
+        "K08-CL-DA22@1",
+        "K08-CL-DA23@1",
+        "K11-CL-AM21@1",
+        "K15-CL-GV21@1"
+      ],
+      "guard": "Require independent clean references or authorized listening; estimated stems are not true isolated sources; rights remain unknown."
+    },
+    "arrangement": {
+      "roots": [
+        "K03-CL-AR23@1",
+        "K10-CL-EV11@1"
+      ],
+      "guard": "Source-category energy is not instrument identification, actual voicing or arrangement transcription."
+    },
+    "vocal_pitch": {
+      "roots": [
+        "K05-CL-VS08@1",
+        "K09-CL-MP08@1",
+        "K10-CL-EV03@1",
+        "K10-CL-EV10@1"
+      ],
+      "guard": "F0 and note candidates need voicing and octave evaluation; no vocal technique, laryngeal mechanism or health inference."
+    },
+    "asr": {
+      "roots": [
+        "K05-CL-VS19@1",
+        "K10-CL-EV12@1",
+        "K10-CL-EV17@1",
+        "K15-CL-GV21@1"
+      ],
+      "guard": "Require independent human text references; text accuracy, timing, pronunciation and rights are distinct."
+    },
+    "association": {
+      "roots": [
+        "K05-CL-VS21@1",
+        "K02-CL-CO-35@1",
+        "K10-CL-EV12@1",
+        "K13-CL-LA13@1"
+      ],
+      "guard": "Chunk/pitch association is not forced alignment or lexical tone evidence; language-specific reference is required."
+    },
+    "association_my": {
+      "roots": [
+        "K13-CL-LA02@1",
+        "K13-CL-LA03@1",
+        "K13-CL-LA11@1",
+        "K02-CL-CO-36@1"
+      ],
+      "guard": "Myanmar speech tone depends on multiple cues; historical traditional examples are not modern singing rules; preserve Unicode and separate text, syllable, phoneme and display."
+    },
+    "corpus": {
+      "roots": [
+        "K16-CL-MU03@1",
+        "K16-CL-MU16@1",
+        "K17-CL-MC22@1",
+        "K15-CL-GV20@1"
+      ],
+      "guard": "Similarity is not influence, language is not culture or identity, preferences require matched listeners; no private corpus export or training permission inferred."
+    }
+  },
+  "claims": {
+    "K01-CL-02-04-01@1": {
+      "owner": "K01",
+      "status": "CANDIDATE",
+      "statement": "任意两个同单位正频率的有向音分差c=1200log2(f2/f1)；正负取决于方向，零表示比为1，不要求十二平均律。",
+      "condition": "适用谓词：c=1200log2(f2/f1)，频率均正且同单位；符号表示方向；音分是频率比的对数表达，不以12TET调律为必要条件；按明确规则、参考和输入检验；案例的具体条件独立列出。",
+      "limits": "音分是频率比的对数表达，不以12TET调律为必要条件；音分是频率比的对数表达，不以12TET调律为必要条件；只在声明数学对象和前提下使用；计算不推出实测；仅声明的符号/理论或研究范围，不作真实测量、实际工具权限、普遍风格或自动接受。",
+      "sources": [
+        {
+          "ref": "S022@1",
+          "locator": "docs/research/source-qualification-wave1.md:8",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": []
+    },
+    "K01-CL-02-04-02@1": {
+      "owner": "K01",
+      "status": "CANDIDATE",
+      "statement": "给定正参考f1和音分c，反算f2=f1·2^(c/1200)；没有参考时只确定比例而非唯一绝对频率。",
+      "condition": "适用谓词：给定f1和c，f2=f1·2^(c/1200)；无参考不能求唯一绝对频率；参考与比例明确；按明确规则、参考和输入检验；案例的具体条件独立列出。",
+      "limits": "参考与比例明确；参考与比例明确；只在声明数学对象和前提下使用；计算不推出实测；仅声明的符号/理论或研究范围，不作真实测量、实际工具权限、普遍风格或自动接受。",
+      "sources": [
+        {
+          "ref": "S022@1",
+          "locator": "docs/research/source-qualification-wave1.md:8",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K01-CL-02-04-01@1"
+      ],
+      "cases": []
+    },
+    "K01-CL-02-06-01@1": {
+      "owner": "K01",
+      "status": "CANDIDATE",
+      "statement": "原始频率、原名称、参考、演奏者标识及映射规则独立保留；量化误差为原值音分减目标音分，多对一映射不能仅由目标标签恢复原值或文化名称。",
+      "condition": "适用谓词：原生调律、参考音、演奏者与条件保留；近似映射同时保存误差及原始值；量化规则和容差由任务指定；按明确规则、参考和输入检验；案例的具体条件独立列出。",
+      "limits": "量化规则和容差由任务指定；S133仅特定传统乐器背景，不作匿名模型测量；原值、误差、参考及演奏者标识为项目表示契约，R2-L01/R3-T02。；仅声明的符号/理论或研究范围，不作真实测量、实际工具权限、普遍风格或自动接受。 额外补证入口仍在源路由账本，非F00直接边；本命题不以未绑定来源证明更强命题。",
+      "sources": [
+        {
+          "ref": "S022@1",
+          "locator": "docs/research/source-qualification-wave1.md:8",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K01-CL-02-04-01@1",
+        "K01-CL-02-04-02@1"
+      ],
+      "cases": []
+    },
+    "K01-CL-05-05-01@1": {
+      "owner": "K01",
+      "status": "CANDIDATE",
+      "statement": "在指定功能调性模型，ii→V→I可分别作前属、属、主候选；功能依据实际调性与进行而非孤立和弦名。",
+      "condition": "适用谓词：给定调性和进行语境区分主、前属、属功能候选；教材功能模型，非跨文化普遍；按明确规则、参考和输入检验；案例的具体条件独立列出。",
+      "limits": "教材功能模型，非跨文化普遍；教材功能模型，非跨文化普遍；仅提出条件性候选，需上下文，拒绝唯一归因；仅声明的符号/理论或研究范围，不作真实测量、实际工具权限、普遍风格或自动接受。",
+      "sources": [
+        {
+          "ref": "S174@1",
+          "locator": "docs/research/source-qualification-theory-depth.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K01-V-05-05-01-MAIN-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "给定题设：C大调、课堂功能模型、明确句末Dm–G–C。构造或判断：给定调性和进行语境区分主、前属、属功能候选；给出限定结果。",
+          "answer": "ii为前属、V为属、I为主功能候选",
+          "explanation": "正向依据：在指定功能调性模型，ii→V→I可分别作前属、属、主候选；功能依据实际调性与进行而非孤立和弦名。；在题定条件内据此得到所列期望结果。"
+        },
+        {
+          "ref": "K01-V-05-05-01-MAIN-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "给定题设：C大调、课堂功能模型、明确句末Dm–G–C。以下为待审反例/边界描述，不是已证事实：「把Dm–G–C都标主功能」。指出错误或越界条件。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或越界结论。理由：题定C调Dm–G–C的ii、V、I分别支持前属、属、主；不是三个主功能。"
+        },
+        {
+          "ref": "K01-V-05-05-01-MAIN-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "给定C调，需前属–属–主的传统课堂候选，构造一例。",
+          "answer": "Dm–G–C（ii–V–I），非唯一可行进行。",
+          "explanation": "反向核验依据：在指定功能调性模型，ii→V→I可分别作前属、属、主候选；功能依据实际调性与进行而非孤立和弦名。；针对本反向题设，Dm–G–C（ii–V–I），非唯一可行进行。。不把候选解释提升为唯一历史原因。"
+        },
+        {
+          "ref": "K01-V-05-05-01-MAIN-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "孤立Dm，调性和后续不明，能唯一指定功能吗？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝无证据强推，必要时保留未知或多解。理由：孤立Dm在不同调中角色不同，须知调性和实际前后进行。"
+        }
+      ]
+    },
+    "K01-CL-05-11-01@1": {
+      "owner": "K01",
+      "status": "CANDIDATE",
+      "statement": "传统三度叠置三和弦由根、三、五音构成，已知根音的排列变换不改变结构身份；另存低音、转位、音区。",
+      "condition": "适用谓词：三度叠置的三和弦以根、三、五音表示；排列不同不改变指定结构；传统三度叠置；不把任意三音集合当三和弦；按明确规则、参考和输入检验；案例的具体条件独立列出。",
+      "limits": "传统三度叠置；不把任意三音集合当三和弦；传统三度叠置；不把任意三音集合当三和弦；限定教材或定义条件；不推广跨风格；仅声明的符号/理论或研究范围，不作真实测量、实际工具权限、普遍风格或自动接受。",
+      "sources": [
+        {
+          "ref": "S210@1",
+          "locator": "docs/research/source-qualification-theory-advanced.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K01-V-05-11-01-MAIN-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "给定题设：指定根音C、传统三度叠置三和弦。构造或判断：三度叠置的三和弦以根、三、五音表示；排列不同不改变指定结构；给出限定结果。",
+          "answer": "C E G与E G C属于同指定C大三结构，转位/音区另记",
+          "explanation": "正向依据：传统三度叠置三和弦由根、三、五音构成，已知根音的排列变换不改变结构身份；另存低音、转位、音区。；在题定条件内据此得到所列期望结果。"
+        },
+        {
+          "ref": "K01-V-05-11-01-MAIN-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "给定题设：指定根音C、传统三度叠置三和弦。以下为待审反例/边界描述，不是已证事实：「排列变化必改变根音或和弦性质」。指出错误或越界条件。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或越界结论。理由：已指定C根时C E G与E G C同三和弦结构；改变的是低音/排列而非必然改根。"
+        },
+        {
+          "ref": "K01-V-05-11-01-MAIN-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "给E3 G3 C4且已知根C，核成员及实际转位。",
+          "answer": "E是三音、G五音、C根；E最低，为一转。",
+          "explanation": "反向核验依据：传统三度叠置三和弦由根、三、五音构成，已知根音的排列变换不改变结构身份；另存低音、转位、音区。；针对本反向题设，E是三音、G五音、C根；E最低，为一转。。不把候选解释提升为唯一历史原因。"
+        },
+        {
+          "ref": "K01-V-05-11-01-MAIN-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "任意三个音而根/语境未知，能唯一确定根音吗？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝无证据强推，必要时保留未知或多解。理由：任意三个音未必为三度叠置，缺根和拼写不能唯一判结构。"
+        }
+      ]
+    },
+    "K02-CL-CO-04@1": {
+      "owner": "K02",
+      "status": "CANDIDATE",
+      "statement": "多方案比较保留特征、总长、和声及硬条件，实际审美另验。",
+      "condition": "限定专业谓词：S067：按意图比较多个可行方向，明确和声/节奏选择及适用风格；来源条件：S067：按意图比较多个可行方向，明确和声/节奏选择及适用风格；各方向题设独立。",
+      "limits": "无听评不能从结构唯一推出情绪或风格归属；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S067@1",
+          "locator": "docs/research/source-qualification-creative-performance.md:7",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S315@1",
+          "locator": "docs/research/source-qualification-composition-r2.md:14",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": []
+    },
+    "K02-CL-CO-35@1": {
+      "owner": "K02",
+      "status": "CANDIDATE",
+      "statement": "声调端点及旋律方向只是语种条件预筛，声明表层读法与语义优先。",
+      "condition": "限定专业谓词：S307 §§2.4–2.6；给定语言调目标的相邻方向只作候选特征；不混同听觉自然度/可懂度；来源条件：S307 §§2.4–2.6；给定语言调目标的相邻方向只作候选特征；不混同听觉自然度/可懂度；各方向题设独立。",
+      "limits": "未提供真实词/语种规则/听评，不裁定实际粤语或缅语歌曲；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S307@1",
+          "locator": "docs/research/source-qualification-composition-r2.md:6",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S328@1",
+          "locator": "docs/research/source-qualification-composition-r5.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K02-V-CO-35-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "普通话M↑ C4→E4锁定，早安21/55、你好35/213、您好35/213，选晨间允许改词候选。",
+          "answer": "早安1→5同向；你好/您好5→3反向，偏离可待听。",
+          "explanation": "限定核验依据：声调端点及旋律方向只是语种条件预筛，声明表层读法与语义优先。；本题答案：早安1→5同向；你好/您好5→3反向，偏离可待听。"
+        },
+        {
+          "ref": "K02-V-CO-35-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "你好按词汇213/213判平或同向保证可懂？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：须核变调与表层；方向不等听辨。"
+        },
+        {
+          "ref": "K02-V-CO-35-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "若必须保敬称您且M↑冻结？",
+          "answer": "有限词表无严格同向解，申请M↓或确认偏离。",
+          "explanation": "限定核验依据：声调端点及旋律方向只是语种条件预筛，声明表层读法与语义优先。；本题答案：有限词表无严格同向解，申请M↓或确认偏离。"
+        },
+        {
+          "ref": "K02-V-CO-35-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "下降端点能唯一恢复你好/您好？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：多词同方向；母语听评未知。"
+        }
+      ]
+    },
+    "K02-CL-CO-36@1": {
+      "owner": "K02",
+      "status": "CANDIDATE",
+      "statement": "传统tone two与dyan观察限定于作者历史语境，非现代缅语固定音高。",
+      "condition": "限定专业谓词：S144 1981传统例；短降调与伴奏支撑属于作者特定曲目观察，不能由此决定现代音高映射；来源条件：S144 1981传统例；短降调与伴奏支撑属于作者特定曲目观察，不能由此决定现代音高映射；各方向题设独立。",
+      "limits": "无真实谱/录音/现代语言分析不生成具体缅词音符处方；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S144@1",
+          "locator": "docs/research/source-qualification-composition-r2.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K02-V-CO-36-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "匿名所研tone two，A有作者dyan候选B无，裁定。",
+          "answer": "A支持该历史条件候选，B不支持；实测未知。",
+          "explanation": "限定核验依据：传统tone two与dyan观察限定于作者历史语境，非现代缅语固定音高。；本题答案：A支持该历史条件候选，B不支持；实测未知。"
+        },
+        {
+          "ref": "K02-V-CO-36-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "tone two固定西方音名？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：历史术语非现代普遍音高。"
+        },
+        {
+          "ref": "K02-V-CO-36-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "查具体传统什么？",
+          "answer": "曲目、伴奏、文本及S144。",
+          "explanation": "限定核验依据：传统tone two与dyan观察限定于作者历史语境，非现代缅语固定音高。；本题答案：曲目、伴奏、文本及S144。"
+        },
+        {
+          "ref": "K02-V-CO-36-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "能推出所有现代歌？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：历史观察限定特定传统及作者术语，现代语料未证。"
+        }
+      ]
+    },
+    "K03-CL-AR23@1": {
+      "owner": "K03",
+      "status": "CANDIDATE",
+      "statement": "同和弦音级集合可有不同注册和配置。",
+      "condition": "限定专业谓词：同和弦集合不同配置；来源条件：S344；各方向题设独立。",
+      "limits": "和弦标签不决定唯一键位；手型和实际音色仍需确认。；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S344@1",
+          "locator": "docs/research/source-qualification-arrangement-r2.md:13",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K03-V-AR23-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "C9 A=C3 E3 B♭3 D4 G4，B=C3 B♭3 D4 E4 G4，比较。",
+          "answer": "集合及根音相同，配置不同；B上部跨度9。",
+          "explanation": "限定核验依据：同和弦音级集合可有不同注册和配置。；本题答案：集合及根音相同，配置不同；B上部跨度9。"
+        },
+        {
+          "ref": "K03-V-AR23-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "均是严格C7四音？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：含九音D且五音配置。"
+        },
+        {
+          "ref": "K03-V-AR23-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "同集合间距不同说明？",
+          "answer": "voicing变化非必根音变化。",
+          "explanation": "限定核验依据：同和弦音级集合可有不同注册和配置。；本题答案：voicing变化非必根音变化。"
+        },
+        {
+          "ref": "K03-V-AR23-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "和弦标签唯一键位？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：手型、注册及分配可多解。"
+        }
+      ]
+    },
+    "K05-CL-VS08@1": {
+      "owner": "K05",
+      "status": "CANDIDATE",
+      "statement": "周期由重复性及非零分量决定，而非最高幅度谱峰；保留基频时滤波不改变该周期。",
+      "condition": "限定专业谓词：辐射声周期与最大谱峰；来源条件：S045/S405；各方向题设独立。",
+      "limits": "合成声学周期不是实际喉部观察；复杂非周期声音另核。；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S045@1",
+          "locator": "docs/research/source-qualification-vocal-science-r1.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S405@1",
+          "locator": "docs/research/source-qualification-vocal-science-r1.md:13",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K05-V-VS08-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "5ms周期，滤波后400Hz最强但200保留，周期？",
+          "answer": "5ms、200Hz。",
+          "explanation": "限定核验依据：周期由重复性及非零分量决定，而非最高幅度谱峰；保留基频时滤波不改变该周期。；本题答案：5ms、200Hz。"
+        },
+        {
+          "ref": "K05-V-VS08-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "最强400即F0=400？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：200非零使最小周期仍5ms。"
+        },
+        {
+          "ref": "K05-V-VS08-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "200/400均非零时怎样核F0？",
+          "answer": "共同周期及自相似200Hz。",
+          "explanation": "限定核验依据：周期由重复性及非零分量决定，而非最高幅度谱峰；保留基频时滤波不改变该周期。；本题答案：共同周期及自相似200Hz。"
+        },
+        {
+          "ref": "K05-V-VS08-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "可由声学F0直接确认生理振动？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：缺独立喉部观察。"
+        }
+      ]
+    },
+    "K05-CL-VS11@1": {
+      "owner": "K05",
+      "status": "CANDIDATE",
+      "statement": "有稳定重复周期、较长重复周期和未定义稳定周期应分开标注，不能由此诊断机制。",
+      "condition": "限定专业谓词：周期及无稳定周期分类；来源条件：S045/S406；各方向题设独立。",
+      "limits": "不把合成次谐波例诊断为声带病理或唯一发声机制。；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S045@1",
+          "locator": "docs/research/source-qualification-vocal-science-r1.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S406@1",
+          "locator": "docs/research/source-qualification-vocal-science-r1.md:14",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K05-CL-VS08@1"
+      ],
+      "cases": []
+    },
+    "K05-CL-VS19@1": {
+      "owner": "K05",
+      "status": "CANDIDATE",
+      "statement": "IPA音值符号、字母及语言音位不同，语种与转写层级须声明。",
+      "condition": "限定专业谓词：IPA音值与字母/音位；来源条件：S049/S404；各方向题设独立。",
+      "limits": "符号不能确认真实发音，更不能由英语规则套缅语。；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S049@1",
+          "locator": "docs/research/source-qualification-vocal-digital.md:11",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S404@1",
+          "locator": "docs/research/source-qualification-vocal-science-r1.md:12",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K05-V-VS19-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "[p]/[b]符号与字母p/b的区别？",
+          "answer": "典型音值描述；字母和音位映射依语种。",
+          "explanation": "限定核验依据：IPA音值符号、字母及语言音位不同，语种与转写层级须声明。；本题答案：典型音值描述；字母和音位映射依语种。"
+        },
+        {
+          "ref": "K05-V-VS19-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "直接套英语字母音值到缅语？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：语言映射未证。"
+        },
+        {
+          "ref": "K05-V-VS19-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "实际读音与拼写不同怎么核？",
+          "answer": "语言、方言、音位及表层语音。",
+          "explanation": "限定核验依据：IPA音值符号、字母及语言音位不同，语种与转写层级须声明。；本题答案：语言、方言、音位及表层语音。"
+        },
+        {
+          "ref": "K05-V-VS19-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "音标能证明真实发音准确？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：没有实际观察。"
+        }
+      ]
+    },
+    "K05-CL-VS20@1": {
+      "owner": "K05",
+      "status": "CANDIDATE",
+      "statement": "无稳定周期的无声窗不能计算适用F0；有声判断与估计可靠性分别核。",
+      "condition": "限定专业谓词：无声辅音窗不适用F0；来源条件：S404/S047；各方向题设独立。",
+      "limits": "实际清浊可随语境变化；无F0也可能是估计失败或背景。；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S047@1",
+          "locator": "docs/research/source-qualification-vocal-science-r1.md:7",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S404@1",
+          "locator": "docs/research/source-qualification-vocal-science-r1.md:12",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K05-CL-VS11@1"
+      ],
+      "cases": []
+    },
+    "K05-CL-VS21@1": {
+      "owner": "K05",
+      "status": "CANDIDATE",
+      "statement": "音节时长、词重音、声调与意义须语言特定证据，不能从单一时长逆推。",
+      "condition": "限定专业谓词：音节时长与韵律语种条件；来源条件：S049/S404；各方向题设独立。",
+      "limits": "时长或单一F0不足以推出语言特定韵律；不声称实际缅语分析。；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S049@1",
+          "locator": "docs/research/source-qualification-vocal-digital.md:11",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S404@1",
+          "locator": "docs/research/source-qualification-vocal-science-r1.md:12",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K05-V-VS21-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "[0,200)与[200,500)ms，比较时长。",
+          "answer": "200/300ms；语义及重音未知。",
+          "explanation": "限定核验依据：音节时长、词重音、声调与意义须语言特定证据，不能从单一时长逆推。；本题答案：200/300ms；语义及重音未知。"
+        },
+        {
+          "ref": "K05-V-VS21-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "长300ms必为词重音？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：语言规则及其它线索未知。"
+        },
+        {
+          "ref": "K05-V-VS21-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "若时长更长但F0更低，怎样分析？",
+          "answer": "结合语种、边界、强度及母语判断。",
+          "explanation": "限定核验依据：音节时长、词重音、声调与意义须语言特定证据，不能从单一时长逆推。；本题答案：结合语种、边界、强度及母语判断。"
+        },
+        {
+          "ref": "K05-V-VS21-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "时长能确定实际缅语词义？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：不可，需独立语言证据。"
+        }
+      ]
+    },
+    "K07-CL-AC05@1": {
+      "owner": "K07",
+      "status": "CANDIDATE",
+      "statement": "谐波序号相对于指定基频的整数倍；泛音序号依已知完整分音或模态系列按基频以上的次序。最大谱峰、数学基本频率与感知音高并非同一量。",
+      "condition": "谐波编号需指定基频，泛音编号需已知完整模态/分音系列，数学周期需精确非零频率；分别核适用条件，理想管须区分开开/闭开边界。",
+      "limits": "缺谱线时不能以观测排序替代完整系列；非整数比或感知音高需独立证据。",
+      "sources": [
+        {
+          "ref": "S031@1",
+          "locator": "docs/research/source-qualification-foundation.md:10",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S035@1",
+          "locator": "docs/research/source-qualification-foundation.md:14",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S036@1",
+          "locator": "docs/research/source-qualification-foundation.md:15",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S424@1",
+          "locator": "docs/research/source-qualification-vocal-science-r3.md:4",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K07-V-AC05-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "200/400/600Hz谱且400最大，开开管和闭开管第一泛音分别是什么？",
+          "answer": "合成x=cos(2π200t)+2cos(2π400t)+cos(2π600t)，基本周期5ms，最大峰400Hz是二次谐波；谐波按基频整数倍编号，泛音按指定完整模式/分音系列中基频以上从低到高编号。理想开开管f1=340Hz第一泛音680Hz=第二谐波；闭开管f1=170Hz第一泛音510Hz=第三谐波（AC10）。去200后400/600仍共同周期5ms。",
+          "explanation": "谐波序号相对于指定基频的整数倍；泛音序号依已知完整分音或模态系列按基频以上的次序。最大谱峰、数学基本频率与感知音高并非同一量。"
+        },
+        {
+          "ref": "K07-V-AC05-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "审查推断是否成立：200/400/600Hz谱且400最大，开开管和闭开管第一泛音分别是什么？",
+          "answer": "第一泛音必第二谐波，最大峰必F0；缺基频谱线就认定基频消失。",
+          "explanation": "拒绝此误用。缺谱线时不能以观测排序替代完整系列；非整数比或感知音高需独立证据。"
+        },
+        {
+          "ref": "K07-V-AC05-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "仅有400/600或400/800两谱线，可推出数学周期和指定谐波编号吗？",
+          "answer": "先核模式系列、基频和非零谱线；确定开闭管边界才可判泛音序号，已知缺线不能把观察排序当完整模态排序。",
+          "explanation": "由候选观察回查模型、条件及独立证据，不自动得逻辑逆命题。谐波编号需指定基频，泛音编号需已知完整模态/分音系列，数学周期需精确非零频率；分别核适用条件，理想管须区分开开/闭开边界。"
+        },
+        {
+          "ref": "K07-V-AC05-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "缺少条件或逆推不唯一时：仅有400/600或400/800两谱线，可推出数学周期和指定谐波编号吗？",
+          "answer": "非整数倍分音不一定是该基频的谐波；只有400/800时数学基本周期2.5ms，未知完整系列/感知/源时不得随意编号。",
+          "explanation": "拒绝超范围逆推。缺谱线时不能以观测排序替代完整系列；非整数比或感知音高需独立证据。"
+        }
+      ]
+    },
+    "K07-CL-AC32@1": {
+      "owner": "K07",
+      "status": "CANDIDATE",
+      "statement": "时间局部观察与统计平稳性不同：裁窗会改变可见事件，WSS要求模型均值恒定且相关仅依滞后，单次有限时频表示只能检验相容性不能证明生成过程。",
+      "condition": "明确事件ID、实际窗口支持、时间原点及独立随机生成假设。",
+      "limits": "漏事件不等不存在，泄漏不是新增源；一次估计不能证明/排除WSS。",
+      "sources": [
+        {
+          "ref": "S455@1",
+          "locator": "docs/research/source-qualification-acoustics-r1.md:13",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S457@1",
+          "locator": "docs/research/source-qualification-acoustics-r2.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S467@1",
+          "locator": "docs/research/source-qualification-acoustics-r5.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S468@1",
+          "locator": "docs/research/source-qualification-acoustics-r5.md:6",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K07-V-AC32-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "双脉冲相隔5样本，截首4样本会发生什么？比较统计过程条件。",
+          "answer": "x[0..7]=[1,0,0,0,0,1,0,0]两确定性脉冲相隔5样本，首4样本仅一个。时间域事件/局部能量和时频谱可随窗变；单个全局DFT幅度不带时间索引，不能判统计平稳。R5 RV01给出同一随机模型的不同有限实现及方差变化反例。",
+          "explanation": "时间局部观察与统计平稳性不同：裁窗会改变可见事件，WSS要求模型均值恒定且相关仅依滞后，单次有限时频表示只能检验相容性不能证明生成过程。"
+        },
+        {
+          "ref": "K07-V-AC32-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "审查推断是否成立：双脉冲相隔5样本，截首4样本会发生什么？比较统计过程条件。",
+          "answer": "裁窗漏事件即不存在；谱泄漏即新增源；全局幅度谱平坦便认定WSS。",
+          "explanation": "拒绝此误用。漏事件不等不存在，泄漏不是新增源；一次估计不能证明/排除WSS。"
+        },
+        {
+          "ref": "K07-V-AC32-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "全局谱平坦或不同窗方差，能否证明WSS？",
+          "answer": "核事件ID、窗口支持、时间局部表示；WSS须均值恒定且相关只依滞后，有限观察只能检验相容性，非证明。",
+          "explanation": "由候选观察回查模型、条件及独立证据，不自动得逻辑逆命题。明确事件ID、实际窗口支持、时间原点及独立随机生成假设。"
+        },
+        {
+          "ref": "K07-V-AC32-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "缺少条件或逆推不唯一时：全局谱平坦或不同窗方差，能否证明WSS？",
+          "answer": "不把确定性非周期/瞬态等同随机；K08实际DSP另证。",
+          "explanation": "拒绝超范围逆推。漏事件不等不存在，泄漏不是新增源；一次估计不能证明/排除WSS。"
+        }
+      ]
+    },
+    "K08-CL-DA22@1": {
+      "owner": "K08",
+      "status": "CANDIDATE",
+      "statement": "混合一致性不等源分离真值；数据集编码、源类别和版本必须匹配评价目标。",
+      "condition": "限定专业谓词：混合源类别；来源条件：S064/S473；各方向题设独立。",
+      "limits": "未下载真实数据集或验证许可/运行模型。；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S064@1",
+          "locator": "docs/research/source-qualification-vocal-digital.md:26",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S473@1",
+          "locator": "docs/research/source-qualification-digital-audio-r1.md:7",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K08-V-DA22-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "m=[1,1]给两种两源分解。",
+          "answer": "[1,0]+[0,1]或[.5,.5]+[.5,.5]。",
+          "explanation": "限定核验依据：混合一致性不等源分离真值；数据集编码、源类别和版本必须匹配评价目标。；本题答案：[1,0]+[0,1]或[.5,.5]+[.5,.5]。"
+        },
+        {
+          "ref": "K08-V-DA22-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "分离输出相加等于m就称原轨恢复？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：多种分解相容。"
+        },
+        {
+          "ref": "K08-V-DA22-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "已知MUSDB18与HQ名称，比较前需核？",
+          "answer": "实际版本、编码及参考/类别，AAC样本不必严格相加。",
+          "explanation": "限定核验依据：混合一致性不等源分离真值；数据集编码、源类别和版本必须匹配评价目标。；本题答案：实际版本、编码及参考/类别，AAC样本不必严格相加。"
+        },
+        {
+          "ref": "K08-V-DA22-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "未下载能声称数据集许可和模型评分已验？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：实际访问、权利及执行未知。"
+        }
+      ]
+    },
+    "K08-CL-DA23@1": {
+      "owner": "K08",
+      "status": "CANDIDATE",
+      "statement": "分离候选的目标保留、干扰泄漏及额外误差必须分别评价；无泄漏不等良好恢复。",
+      "condition": "限定专业谓词：泄漏与目标损失；来源条件：S064/S467；各方向题设独立。",
+      "limits": "二维合成向量仅说明关系，非实际BSS指标。；仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。",
+      "sources": [
+        {
+          "ref": "S064@1",
+          "locator": "docs/research/source-qualification-vocal-digital.md:26",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S467@1",
+          "locator": "docs/research/source-qualification-acoustics-r5.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K08-V-DA23-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "s=[1,0],n=[0,1],A=[.8,.2],B=[0,0]，比较。",
+          "answer": "A目标衰减和泄漏；B无泄漏但目标丢失。",
+          "explanation": "限定核验依据：分离候选的目标保留、干扰泄漏及额外误差必须分别评价；无泄漏不等良好恢复。；本题答案：A目标衰减和泄漏；B无泄漏但目标丢失。"
+        },
+        {
+          "ref": "K08-V-DA23-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "只按泄漏最小选B为最佳？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：B丢失全部目标，指标目标不完整。"
+        },
+        {
+          "ref": "K08-V-DA23-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "若A目标分量.8且干扰.2，需怎样评价？",
+          "answer": "核参考与投影、幅度目标、残差和听评。",
+          "explanation": "限定核验依据：分离候选的目标保留、干扰泄漏及额外误差必须分别评价；无泄漏不等良好恢复。；本题答案：核参考与投影、幅度目标、残差和听评。"
+        },
+        {
+          "ref": "K08-V-DA23-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "仅混合可报参考型SDR？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：没有独立真实源，不能。"
+        }
+      ]
+    },
+    "K09-CL-MP01@1": {
+      "owner": "K09",
+      "status": "CANDIDATE",
+      "statement": "工程对象、轨道、region、源素材与渲染须分别有稳定身份，源内容hash与路径不是同一字段。",
+      "condition": "限定专业谓词：稳定对象及源/工程区间；来源条件：S086/S487；各方向题设独立。",
+      "limits": "合成对象非真实DAW项目。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S086@1",
+          "locator": "docs/research/source-qualification-production-evaluation.md:7",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S487@1",
+          "locator": "docs/research/source-qualification-production-r1.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": []
+    },
+    "K09-CL-MP08@1": {
+      "owner": "K09",
+      "status": "CANDIDATE",
+      "statement": "音高修正需区分中心音高、音分偏移、颤音/滑音保护与原始演唱。",
+      "condition": "限定专业谓词：中心音高与表现保护；来源条件：S491/S475；各方向题设独立。",
+      "limits": "理论目标不代表实际算法或个人能力。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S475@1",
+          "locator": "docs/research/source-qualification-digital-audio-r1.md:9",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S491@1",
+          "locator": "docs/research/source-qualification-production-r1.md:9",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K09-V-MP08-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "中心430Hz目标440Hz，且相对中心±30cent颤音要保留，候选如何表达？",
+          "answer": "建立独立修正候选并记录目标中心、原估计和受保护偏移。",
+          "explanation": "限定核验依据：音高修正需区分中心音高、音分偏移、颤音/滑音保护与原始演唱。；本题答案：建立独立修正候选并记录目标中心、原估计和受保护偏移。"
+        },
+        {
+          "ref": "K09-V-MP08-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "把所有音高变化拉平即更准确？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：会破坏颤音、滑音和表达性变化。"
+        },
+        {
+          "ref": "K09-V-MP08-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何避免修正覆盖原始演唱？",
+          "answer": "原始轨只读，修正版本独立并记录算法/区间。",
+          "explanation": "限定核验依据：音高修正需区分中心音高、音分偏移、颤音/滑音保护与原始演唱。；本题答案：原始轨只读，修正版本独立并记录算法/区间。"
+        },
+        {
+          "ref": "K09-V-MP08-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "修正结果能证明歌唱能力提高？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：算法输出不是学习或演唱能力证据。"
+        }
+      ]
+    },
+    "K09-CL-MP16@1": {
+      "owner": "K09",
+      "status": "CANDIDATE",
+      "statement": "Integrated loudness、sample peak、true peak和LRA是不同指标与测量定义。",
+      "condition": "限定专业谓词：综合响度及峰/LRA；来源条件：S495/S483；各方向题设独立。",
+      "limits": "题设指标非实际测量，R128全文后续补。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S483@1",
+          "locator": "docs/research/source-qualification-digital-audio-r2.md:9",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S495@1",
+          "locator": "docs/research/source-qualification-production-r1.md:13",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K09-V-MP16-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "报告−23 LUFS、sample peak−2dBFS、true peak−.5dBTP、LRA7LU，能互相替代吗？",
+          "answer": "不能；各自描述不同测量维度。",
+          "explanation": "限定核验依据：Integrated loudness、sample peak、true peak和LRA是不同指标与测量定义。；本题答案：不能；各自描述不同测量维度。"
+        },
+        {
+          "ref": "K09-V-MP16-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "达到一个LUFS就完整符合R128？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：标准还涉及节目类型、峰值、门控、测量和metadata。"
+        },
+        {
+          "ref": "K09-V-MP16-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何审计报告？",
+          "answer": "记录标准版本、通道、测量区间、门控、峰值与LRA算法。",
+          "explanation": "限定核验依据：Integrated loudness、sample peak、true peak和LRA是不同指标与测量定义。；本题答案：记录标准版本、通道、测量区间、门控、峰值与LRA算法。"
+        },
+        {
+          "ref": "K09-V-MP16-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "LUFS等于SPL？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：一个是数字节目响度度量，一个是声压级。"
+        }
+      ]
+    },
+    "K09-CL-MP25@1": {
+      "owner": "K09",
+      "status": "CANDIDATE",
+      "statement": "稳定内容身份与文件路径、工程位置和派生版本必须分离。",
+      "condition": "限定专业谓词：内容身份与依赖；来源条件：S086/S487/S499；各方向题设独立。",
+      "limits": "合成对象；hash标识题设，不执行文件。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S086@1",
+          "locator": "docs/research/source-qualification-production-evaluation.md:7",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S487@1",
+          "locator": "docs/research/source-qualification-production-r1.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S499@1",
+          "locator": "docs/research/source-qualification-production-r2.md:7",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K09-CL-MP01@1"
+      ],
+      "cases": []
+    },
+    "K09-CL-MP40@1": {
+      "owner": "K09",
+      "status": "CANDIDATE",
+      "statement": "BS.1770综合响度门控与LRA统计不可用算术平均或峰均比替代。",
+      "condition": "限定专业谓词：R128仪表容差、BS1770严格门控及LRA；来源条件：S497/S498/S483/S507；各方向题设独立。",
+      "limits": "正文限定；非仪表、完整标准栈或实际测量合规。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S483@1",
+          "locator": "docs/research/source-qualification-digital-audio-r2.md:9",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S497@1",
+          "locator": "docs/research/source-qualification-production-r2.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S498@1",
+          "locator": "docs/research/source-qualification-production-r2.md:6",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S507@1",
+          "locator": "docs/research/source-qualification-production-r2.md:15",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K09-CL-MP16@1"
+      ],
+      "cases": [
+        {
+          "ref": "K09-V-MP40-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "门控块−70、−69、−20dB，绝对门排除−70后如何算？",
+          "answer": "先按绝对/相对门选有效400ms窗，再按能量计算；无有效块报告不可用。",
+          "explanation": "限定核验依据：BS.1770综合响度门控与LRA统计不可用算术平均或峰均比替代。；本题答案：先按绝对/相对门选有效400ms窗，再按能量计算；无有效块报告不可用。"
+        },
+        {
+          "ref": "K09-V-MP40-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "把LRA当最大峰减最小峰？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：LRA由门控后的短时响度分布定义。"
+        },
+        {
+          "ref": "K09-V-MP40-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何使用R128/BS.1770？",
+          "answer": "核版本、节目类型、窗口、门控、通道权重、峰和LRA。",
+          "explanation": "限定核验依据：BS.1770综合响度门控与LRA统计不可用算术平均或峰均比替代。；本题答案：核版本、节目类型、窗口、门控、通道权重、峰和LRA。"
+        },
+        {
+          "ref": "K09-V-MP40-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "仪表容差可扩大交付上限？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：测量容差与合同限值不同。"
+        }
+      ]
+    },
+    "K10-CL-EV03@1": {
+      "owner": "K10",
+      "status": "CANDIDATE",
+      "statement": "八度音高/音级区别；参考两个等长有声帧220Hz、估计440Hz；偏差1200cent，按半音50cent容差RPA=0、RCA=1（八度折叠），有声判定均正确。",
+      "condition": "限定专业谓词：八度音高/音级区别；来源条件：S099；各方向题设独立。",
+      "limits": "合成无边界误差，非库执行或艺术阈值。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S099@1",
+          "locator": "docs/research/source-qualification-production-evaluation.md:20",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K05-CL-VS20@1"
+      ],
+      "cases": [
+        {
+          "ref": "K10-V-EV03-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何依据该案例判断：八度音高/音级区别？",
+          "answer": "参考两个等长有声帧220Hz、估计440Hz；偏差1200cent，按半音50cent容差RPA=0、RCA=1（八度折叠），有声判定均正确。",
+          "explanation": "限定核验依据：八度音高/音级区别；参考两个等长有声帧220Hz、估计440Hz；偏差1200cent，按半音50cent容差RPA=0、RCA=1（八度折叠），有声判定均正确。；本题答案：参考两个等长有声帧220Hz、估计440Hz；偏差1200cent，按半音50cent容差RPA=0、RCA=1（八度折叠），有声判定均正确。"
+        },
+        {
+          "ref": "K10-V-EV03-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "以下推断是否成立：chroma高证明八度正确；默认容差就是演唱合格门槛。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：chroma高证明八度正确；默认容差就是演唱合格门槛。"
+        },
+        {
+          "ref": "K10-V-EV03-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "复核该判断必须核对哪些对象、参考、条件和证据？",
+          "answer": "核F0/倍频候选、参考时轴/调律、voicing及指标版本；不能由分数唯一定位原因。",
+          "explanation": "限定核验依据：八度音高/音级区别；参考两个等长有声帧220Hz、估计440Hz；偏差1200cent，按半音50cent容差RPA=0、RCA=1（八度折叠），有声判定均正确。；本题答案：核F0/倍频候选、参考时轴/调律、voicing及指标版本；不能由分数唯一定位原因。"
+        },
+        {
+          "ref": "K10-V-EV03-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "哪些缺失或边界条件会阻止进一步推断？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：合成无边界误差，非库执行或艺术阈值。"
+        }
+      ]
+    },
+    "K10-CL-EV07@1": {
+      "owner": "K10",
+      "status": "CANDIDATE",
+      "statement": "根音/性质/转位；C:maj和C:min根音同但第三音不同；C:maj/3与C:maj根音/三和弦相同而低音不同；无和弦N是已知标签，未知/未标注另存。",
+      "condition": "限定专业谓词：根音/性质/转位；来源条件：S102；各方向题设独立。",
+      "limits": "西方指定词汇例，功能理论K01，未运行解析器。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S102@1",
+          "locator": "docs/research/source-qualification-production-evaluation.md:23",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K02-CL-CO-04@1"
+      ],
+      "cases": [
+        {
+          "ref": "K10-V-EV07-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何依据该案例判断：根音/性质/转位？",
+          "answer": "C:maj和C:min根音同但第三音不同；C:maj/3与C:maj根音/三和弦相同而低音不同；无和弦N是已知标签，未知/未标注另存。",
+          "explanation": "限定核验依据：根音/性质/转位；C:maj和C:min根音同但第三音不同；C:maj/3与C:maj根音/三和弦相同而低音不同；无和弦N是已知标签，未知/未标注另存。；本题答案：C:maj和C:min根音同但第三音不同；C:maj/3与C:maj根音/三和弦相同而低音不同；无和弦N是已知标签，未知/未标注另存。"
+        },
+        {
+          "ref": "K10-V-EV07-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "以下推断是否成立：根音相同就等于和弦性质/转位/功能相同；未知当N。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：根音相同就等于和弦性质/转位/功能相同；未知当N。"
+        },
+        {
+          "ref": "K10-V-EV07-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "复核该判断必须核对哪些对象、参考、条件和证据？",
+          "answer": "核词汇、根音/音级/低音/功能语义、时段和缺失策略。",
+          "explanation": "限定核验依据：根音/性质/转位；C:maj和C:min根音同但第三音不同；C:maj/3与C:maj根音/三和弦相同而低音不同；无和弦N是已知标签，未知/未标注另存。；本题答案：核词汇、根音/音级/低音/功能语义、时段和缺失策略。"
+        },
+        {
+          "ref": "K10-V-EV07-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "哪些缺失或边界条件会阻止进一步推断？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：西方指定词汇例，功能理论K01，未运行解析器。"
+        }
+      ]
+    },
+    "K10-CL-EV10@1": {
+      "owner": "K10",
+      "status": "CANDIDATE",
+      "statement": "起止音高及offset；参考音符(0,1,440Hz)、估计(.03,1.4,440Hz)，题设起点窗.05s，音高50cent，offset窗max(.05,.2×1)=.2s；起点+音高命中但带offset条件失败。",
+      "condition": "限定专业谓词：起止音高及offset；来源条件：S104/S514；各方向题设独立。",
+      "limits": "不运行转录器；镜像仅协议线索。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S104@1",
+          "locator": "docs/research/source-qualification-production-evaluation.md:25",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S514@1",
+          "locator": "docs/research/source-qualification-evaluation-r1.md:11",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K09-CL-MP01@1"
+      ],
+      "cases": [
+        {
+          "ref": "K10-V-EV10-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何依据该案例判断：起止音高及offset？",
+          "answer": "参考音符(0,1,440Hz)、估计(.03,1.4,440Hz)，题设起点窗.05s，音高50cent，offset窗max(.05,.2×1)=.2s；起点+音高命中但带offset条件失败。",
+          "explanation": "限定核验依据：起止音高及offset；参考音符(0,1,440Hz)、估计(.03,1.4,440Hz)，题设起点窗.05s，音高50cent，offset窗max(.05,.2×1)=.2s；起点+音高命中但带offset条件失败。；本题答案：参考音符(0,1,440Hz)、估计(.03,1.4,440Hz)，题设起点窗.05s，音高50cent，offset窗max(.05,.2×1)=.2s；起点+音高命中但带offset条件失败。"
+        },
+        {
+          "ref": "K10-V-EV10-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "以下推断是否成立：帧级高或起点正确即完整音符/乐谱正确。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：帧级高或起点正确即完整音符/乐谱正确。"
+        },
+        {
+          "ref": "K10-V-EV10-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "复核该判断必须核对哪些对象、参考、条件和证据？",
+          "answer": "核参考/估计起止、音高、匹配协议/边界、一对一，乐谱节拍/声部/拼写另核。",
+          "explanation": "限定核验依据：起止音高及offset；参考音符(0,1,440Hz)、估计(.03,1.4,440Hz)，题设起点窗.05s，音高50cent，offset窗max(.05,.2×1)=.2s；起点+音高命中但带offset条件失败。；本题答案：核参考/估计起止、音高、匹配协议/边界、一对一，乐谱节拍/声部/拼写另核。"
+        },
+        {
+          "ref": "K10-V-EV10-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "哪些缺失或边界条件会阻止进一步推断？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：不运行转录器；镜像仅协议线索。"
+        }
+      ]
+    },
+    "K10-CL-EV11@1": {
+      "owner": "K10",
+      "status": "CANDIDATE",
+      "statement": "部分乐器标注与固定事件声部身份；参考某片段已标钢琴存在、鼓不存在、小提琴未知；估计钢琴和小提琴存在。已标两类钢琴TP/鼓TN，小提琴不得计FP；片段标签不代表每帧声部身份。 同窗[0,1)两事件e1声部A/钢琴440Hz、e2声部B/弦乐660Hz；正确与交换声部身份的候选均有音高/起止2/2、片段标签相同，但固定身份逐事件2/2与0/2。独立逐事件参考缺失则声部分数UNKNOWN。",
+      "condition": "限定专业谓词：部分乐器标注与固定事件声部身份；来源条件：S511/S508/S514；各方向题设独立。",
+      "limits": "不下载OpenMIC或运行识别，示例类名非实际样本。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S508@1",
+          "locator": "docs/research/source-qualification-evaluation-r1.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S511@1",
+          "locator": "docs/research/source-qualification-evaluation-r1.md:8",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S514@1",
+          "locator": "docs/research/source-qualification-evaluation-r1.md:11",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K09-CL-MP01@1"
+      ],
+      "cases": [
+        {
+          "ref": "K10-V-EV11-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何依据该案例判断：部分乐器标注与固定事件声部身份？",
+          "answer": "参考某片段已标钢琴存在、鼓不存在、小提琴未知；估计钢琴和小提琴存在。已标两类钢琴TP/鼓TN，小提琴不得计FP；片段标签不代表每帧声部身份。 同窗[0,1)两事件e1声部A/钢琴440Hz、e2声部B/弦乐660Hz；正确与交换声部身份的候选均有音高/起止2/2、片段标签相同，但固定身份逐事件2/2与0/2。独立逐事件参考缺失则声部分数UNKNOWN。",
+          "explanation": "限定核验依据：部分乐器标注与固定事件声部身份；参考某片段已标钢琴存在、鼓不存在、小提琴未知；估计钢琴和小提琴存在。已标两类钢琴TP/鼓TN，小提琴不得计FP；片段标签不代表每帧声部身份。 同窗[0,1)两事件e1声部A/钢琴440Hz、e2声部B/弦乐660Hz；正确与交换声部身份的候选均有音高/起止2/2、片段标签相同，但固定身份逐事件2/2与0/2。独立逐事件参考缺失则声部分数UNKNOWN。；本题答案：参考某片段已标钢琴存在、鼓不存在、小提琴未知；估计钢琴和小提琴存在。已标两类钢琴TP/鼓TN，小提琴不得计FP；片段标签不代表每帧声部身份。 同窗[0,1)两事件e1声部A/钢琴440Hz、e2声部B/弦乐660Hz；正确与交换声部身份的候选均有音高/起止2/2、片段标签相同，但固定身份逐事件2/2与0/2。独立逐事件参考缺失则声部分数UNKNOWN。"
+        },
+        {
+          "ref": "K10-V-EV11-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "以下推断是否成立：未标注乐器等于不存在；一个乐器标签证明无其它声部。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：未标注乐器等于不存在；一个乐器标签证明无其它声部。"
+        },
+        {
+          "ref": "K10-V-EV11-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "复核该判断必须核对哪些对象、参考、条件和证据？",
+          "answer": "核多标签、已标mask、片段/音符/声部粒度、遮蔽和独立参考。",
+          "explanation": "限定核验依据：部分乐器标注与固定事件声部身份；参考某片段已标钢琴存在、鼓不存在、小提琴未知；估计钢琴和小提琴存在。已标两类钢琴TP/鼓TN，小提琴不得计FP；片段标签不代表每帧声部身份。 同窗[0,1)两事件e1声部A/钢琴440Hz、e2声部B/弦乐660Hz；正确与交换声部身份的候选均有音高/起止2/2、片段标签相同，但固定身份逐事件2/2与0/2。独立逐事件参考缺失则声部分数UNKNOWN。；本题答案：核多标签、已标mask、片段/音符/声部粒度、遮蔽和独立参考。"
+        },
+        {
+          "ref": "K10-V-EV11-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "哪些缺失或边界条件会阻止进一步推断？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：不下载OpenMIC或运行识别，示例类名非实际样本。"
+        }
+      ]
+    },
+    "K10-CL-EV12@1": {
+      "owner": "K10",
+      "status": "CANDIDATE",
+      "statement": "文本/时间与可编辑音符歌词关系；原创占位词token a,b,c，文本预测完全一致WER=0；参考词起点[0,1,2]s、估计[.4,1.4,2.4]s，平均绝对起点误差.4s；文本与时间指标分开，音素/音节与词级另核。 另设120BPM四分音符拍0/时值2，稳定n1/n2、w1/w2（同文本也不同ID）、声部A/B、源与[0,1)时间，440Hz为题定A4；扁平导出可保留文本、音高与时间却丢失声部/歌词音符关系，WER0不证明可编辑。保护字段精确绑定才允许无损候选，声明且获授权的有损降级另立任务，不猜恢复。",
+      "condition": "限定专业谓词：文本/时间与可编辑音符歌词关系；来源条件：S512/S513/S514；各方向题设独立。",
+      "limits": "无真实歌词/录音/语种推断；镜像协议待原站复核。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S512@1",
+          "locator": "docs/research/source-qualification-evaluation-r1.md:9",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S513@1",
+          "locator": "docs/research/source-qualification-evaluation-r1.md:10",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S514@1",
+          "locator": "docs/research/source-qualification-evaluation-r1.md:11",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K09-CL-MP01@1"
+      ],
+      "cases": [
+        {
+          "ref": "K10-V-EV12-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何依据该案例判断：文本/时间与可编辑音符歌词关系？",
+          "answer": "原创占位词token a,b,c，文本预测完全一致WER=0；参考词起点[0,1,2]s、估计[.4,1.4,2.4]s，平均绝对起点误差.4s；文本与时间指标分开，音素/音节与词级另核。 另设120BPM四分音符拍0/时值2，稳定n1/n2、w1/w2（同文本也不同ID）、声部A/B、源与[0,1)时间，440Hz为题定A4；扁平导出可保留文本、音高与时间却丢失声部/歌词音符关系，WER0不证明可编辑。保护字段精确绑定才允许无损候选，声明且获授权的有损降级另立任务，不猜恢复。",
+          "explanation": "限定核验依据：文本/时间与可编辑音符歌词关系；原创占位词token a,b,c，文本预测完全一致WER=0；参考词起点[0,1,2]s、估计[.4,1.4,2.4]s，平均绝对起点误差.4s；文本与时间指标分开，音素/音节与词级另核。 另设120BPM四分音符拍0/时值2，稳定n1/n2、w1/w2（同文本也不同ID）、声部A/B、源与[0,1)时间，440Hz为题定A4；扁平导出可保留文本、音高与时间却丢失声部/歌词音符关系，WER0不证明可编辑。保护字段精确绑定才允许无损候选，声明且获授权的有损降级另立任务，不猜恢复。；本题答案：原创占位词token a,b,c，文本预测完全一致WER=0；参考词起点[0,1,2]s、估计[.4,1.4,2.4]s，平均绝对起点误差.4s；文本与时间指标分开，音素/音节与词级另核。 另设120BPM四分音符拍0/时值2，稳定n1/n2、w1/w2（同文本也不同ID）、声部A/B、源与[0,1)时间，440Hz为题定A4；扁平导出可保留文本、音高与时间却丢失声部/歌词音符关系，WER0不证明可编辑。保护字段精确绑定才允许无损候选，声明且获授权的有损降级另立任务，不猜恢复。"
+        },
+        {
+          "ref": "K10-V-EV12-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "以下推断是否成立：文本正确就证明歌词时间对齐及可编辑谱面正确。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：文本正确就证明歌词时间对齐及可编辑谱面正确。"
+        },
+        {
+          "ref": "K10-V-EV12-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "复核该判断必须核对哪些对象、参考、条件和证据？",
+          "answer": "核授权文本版本、分词/字符规则、单位ID、时间网格、输出符号及转换损失。",
+          "explanation": "限定核验依据：文本/时间与可编辑音符歌词关系；原创占位词token a,b,c，文本预测完全一致WER=0；参考词起点[0,1,2]s、估计[.4,1.4,2.4]s，平均绝对起点误差.4s；文本与时间指标分开，音素/音节与词级另核。 另设120BPM四分音符拍0/时值2，稳定n1/n2、w1/w2（同文本也不同ID）、声部A/B、源与[0,1)时间，440Hz为题定A4；扁平导出可保留文本、音高与时间却丢失声部/歌词音符关系，WER0不证明可编辑。保护字段精确绑定才允许无损候选，声明且获授权的有损降级另立任务，不猜恢复。；本题答案：核授权文本版本、分词/字符规则、单位ID、时间网格、输出符号及转换损失。"
+        },
+        {
+          "ref": "K10-V-EV12-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "哪些缺失或边界条件会阻止进一步推断？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：无真实歌词/录音/语种推断；镜像协议待原站复核。"
+        }
+      ]
+    },
+    "K10-CL-EV17@1": {
+      "owner": "K10",
+      "status": "CANDIDATE",
+      "statement": "发音理解表达音色；同一题设唱段A文本转录正确而发音清晰度未评价，B文本识别失败但母语听者尚未核；表达、音色、语义理解与发音应各自记录。",
+      "condition": "限定专业谓词：发音理解表达音色；来源条件：S515/S512/S513；各方向题设独立。",
+      "limits": "没有实际缅语/其它语种案例或人声；K13语言。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S512@1",
+          "locator": "docs/research/source-qualification-evaluation-r1.md:9",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S513@1",
+          "locator": "docs/research/source-qualification-evaluation-r1.md:10",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S515@1",
+          "locator": "docs/research/source-qualification-evaluation-r1.md:12",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K05-CL-VS08@1"
+      ],
+      "cases": [
+        {
+          "ref": "K10-V-EV17-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何依据该案例判断：发音理解表达音色？",
+          "answer": "同一题设唱段A文本转录正确而发音清晰度未评价，B文本识别失败但母语听者尚未核；表达、音色、语义理解与发音应各自记录。",
+          "explanation": "限定核验依据：发音理解表达音色；同一题设唱段A文本转录正确而发音清晰度未评价，B文本识别失败但母语听者尚未核；表达、音色、语义理解与发音应各自记录。；本题答案：同一题设唱段A文本转录正确而发音清晰度未评价，B文本识别失败但母语听者尚未核；表达、音色、语义理解与发音应各自记录。"
+        },
+        {
+          "ref": "K10-V-EV17-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "以下推断是否成立：非母语识别器低分即歌手咬字错误；音色推出身份或文化。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：非母语识别器低分即歌手咬字错误；音色推出身份或文化。"
+        },
+        {
+          "ref": "K10-V-EV17-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "复核该判断必须核对哪些对象、参考、条件和证据？",
+          "answer": "核语种/语言单位、风格目标、母语评价资格/协议与许可，缺真实听评UNKNOWN。",
+          "explanation": "限定核验依据：发音理解表达音色；同一题设唱段A文本转录正确而发音清晰度未评价，B文本识别失败但母语听者尚未核；表达、音色、语义理解与发音应各自记录。；本题答案：核语种/语言单位、风格目标、母语评价资格/协议与许可，缺真实听评UNKNOWN。"
+        },
+        {
+          "ref": "K10-V-EV17-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "哪些缺失或边界条件会阻止进一步推断？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：没有实际缅语/其它语种案例或人声；K13语言。"
+        }
+      ]
+    },
+    "K11-CL-AM21@1": {
+      "owner": "K11",
+      "status": "CANDIDATE",
+      "statement": "两阶段A分离→B转换，保留输入x、分离s、转换y及版本；若s已损目标，y失真可能继承或新生；有授权干净参考时做隔离对照，必要时重录或停止。",
+      "condition": "限定专业谓词：两阶段A分离→B转换，保留输入x、分离s、转换y及版本；若s已损目标，y失真可能继承或新生；有授权干净参考时做隔离对照，必要时重录或停止。；来源条件：S529/S118；各方向题设独立。",
+      "limits": "合成工作流，不执行。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S118@1",
+          "locator": "docs/research/source-qualification-ai-orchestration.md:17",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S529@1",
+          "locator": "docs/research/source-qualification-ai-models-r1.md:11",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K11-V-AM21-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "先分离再转换，若分离s已失真，如何追溯最终y的失真？",
+          "answer": "两阶段A分离→B转换，保留输入x、分离s、转换y及版本；若s已损目标，y失真可能继承或新生；有授权干净参考时做隔离对照，必要时重录或停止。",
+          "explanation": "限定核验依据：两阶段A分离→B转换，保留输入x、分离s、转换y及版本；若s已损目标，y失真可能继承或新生；有授权干净参考时做隔离对照，必要时重录或停止。；本题答案：两阶段A分离→B转换，保留输入x、分离s、转换y及版本；若s已损目标，y失真可能继承或新生；有授权干净参考时做隔离对照，必要时重录或停止。"
+        },
+        {
+          "ref": "K11-V-AM21-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "是否可以这样判断：最终伪影唯一归因SVC；不断重试必改善。？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：不能作该推断。限定证据及正确处理：两阶段A分离→B转换，保留输入x、分离s、转换y及版本；若s已损目标，y失真可能继承或新生；有授权干净参考时做隔离对照，必要时重录或停止。"
+        },
+        {
+          "ref": "K11-V-AM21-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "定位两阶段误差须保留哪些中间工件与版本？",
+          "answer": "核每阶段独立输入输出及保护、实际误差、资源和权利；失败保留。",
+          "explanation": "限定核验依据：两阶段A分离→B转换，保留输入x、分离s、转换y及版本；若s已损目标，y失真可能继承或新生；有授权干净参考时做隔离对照，必要时重录或停止。；本题答案：核每阶段独立输入输出及保护、实际误差、资源和权利；失败保留。"
+        },
+        {
+          "ref": "K11-V-AM21-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "没有授权参考能否继续做真实对照？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：现有条件不足以支持该推断。合成工作流，不执行。"
+        }
+      ]
+    },
+    "K13-CL-LA02@1": {
+      "owner": "K13",
+      "status": "CANDIDATE",
+      "statement": "口语声调可由F0轨迹、发声类型、时长及其他线索共同区分。Gruber的孤立音节感知实验以同一说话人多条件刺激测试10名缅语听者；某固定F0条件的判断仍受发声类型/时长影响，非只按绝对Hz分类。",
+      "condition": "限定专业谓词：口语声调可由F0轨迹、发声类型、时长及其他线索共同区分。Gruber的孤立音节感知实验以同一说话人多条件刺激测试10名缅语听者；某固定F0条件的判断仍受发声类型/时长影响，非只按绝对Hz分类。；来源条件：S137/S554/S139；各方向题设独立。",
+      "limits": "无语音测量、声带诊断或唱法处方；S139五调分析仅摘要。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S137@1",
+          "locator": "docs/research/source-qualification-culture-education-rights.md:10",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S139@1",
+          "locator": "docs/research/source-qualification-culture-education-rights.md:12",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S554@1",
+          "locator": "docs/research/source-qualification-localization-r1-r2.md:6",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K13-V-LA02-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "同F0的两个孤立音节发声类型与时长不同，可以唯一判调吗？",
+          "answer": "口语声调可由F0轨迹、发声类型、时长及其他线索共同区分。Gruber的孤立音节感知实验以同一说话人多条件刺激测试10名缅语听者；某固定F0条件的判断仍受发声类型/时长影响，非只按绝对Hz分类。",
+          "explanation": "限定核验依据：口语声调可由F0轨迹、发声类型、时长及其他线索共同区分。Gruber的孤立音节感知实验以同一说话人多条件刺激测试10名缅语听者；某固定F0条件的判断仍受发声类型/时长影响，非只按绝对Hz分类。；本题答案：口语声调可由F0轨迹、发声类型、时长及其他线索共同区分。Gruber的孤立音节感知实验以同一说话人多条件刺激测试10名缅语听者；某固定F0条件的判断仍受发声类型/时长影响，非只按绝对Hz分类。"
+        },
+        {
+          "ref": "K13-V-LA02-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "是否可据该题设作如下推断：给定200Hz即可判唯一词汇声调；把某研究阈值当全人群规则。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：拒绝该推断。口语声调可由F0轨迹、发声类型、时长及其他线索共同区分。Gruber的孤立音节感知实验以同一说话人多条件刺激测试10名缅语听者；某固定F0条件的判断仍受发声类型/时长影响，非只按绝对Hz分类。"
+        },
+        {
+          "ref": "K13-V-LA02-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "若听者辨调不同，应复核哪几类声音线索和实验条件？",
+          "answer": "同时记录音高轨迹、持续、发声类型、音节结构和语境；来源限定为口语；不同分类保留。",
+          "explanation": "限定核验依据：口语声调可由F0轨迹、发声类型、时长及其他线索共同区分。Gruber的孤立音节感知实验以同一说话人多条件刺激测试10名缅语听者；某固定F0条件的判断仍受发声类型/时长影响，非只按绝对Hz分类。；本题答案：同时记录音高轨迹、持续、发声类型、音节结构和语境；来源限定为口语；不同分类保留。"
+        },
+        {
+          "ref": "K13-V-LA02-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "若缺少上述逆向核验的实际对象、版本或条件，能否仍推出：给定200Hz即可判唯一词汇声调；把某研究阈值当全人群规则。",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：条件缺失不得强推。无语音测量、声带诊断或唱法处方；S139五调分析仅摘要。；需核：同时记录音高轨迹、持续、发声类型、音节结构和语境；来源限定为口语；不同分类保留。"
+        }
+      ]
+    },
+    "K13-CL-LA03@1": {
+      "owner": "K13",
+      "status": "CANDIDATE",
+      "statement": "词汇声调与歌曲音高有潜在冲突；Garfias 1981观察特定传统的伴奏与语词关系，明确无法量化每次词/曲支配程度。给定同一词音节配长音与短音两候选，口语线索仅提出歧义风险。",
+      "condition": "限定专业谓词：词汇声调与歌曲音高有潜在冲突；Garfias 1981观察特定传统的伴奏与语词关系，明确无法量化每次词/曲支配程度。给定同一词音节配长音与短音两候选，口语线索仅提出歧义风险。；来源条件：S144/S554；各方向题设独立。",
+      "limits": "历史研究不是现代全体歌手规律；无真实唱样。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S144@1",
+          "locator": "docs/research/source-qualification-composition-r2.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S554@1",
+          "locator": "docs/research/source-qualification-localization-r1-r2.md:6",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K13-CL-LA02@1"
+      ],
+      "cases": [
+        {
+          "ref": "K13-V-LA03-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "同一词音节配长音或短音，能否直接由口语音高选出正确歌唱版本？",
+          "answer": "词汇声调与歌曲音高有潜在冲突；Garfias 1981观察特定传统的伴奏与语词关系，明确无法量化每次词/曲支配程度。给定同一词音节配长音与短音两候选，口语线索仅提出歧义风险。",
+          "explanation": "限定核验依据：词汇声调与歌曲音高有潜在冲突；Garfias 1981观察特定传统的伴奏与语词关系，明确无法量化每次词/曲支配程度。给定同一词音节配长音与短音两候选，口语线索仅提出歧义风险。；本题答案：词汇声调与歌曲音高有潜在冲突；Garfias 1981观察特定传统的伴奏与语词关系，明确无法量化每次词/曲支配程度。给定同一词音节配长音与短音两候选，口语线索仅提出歧义风险。"
+        },
+        {
+          "ref": "K13-V-LA03-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "是否可据该题设作如下推断：口语下降必要求所有歌曲同一降音程；延长音节必不懂。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：拒绝该推断。词汇声调与歌曲音高有潜在冲突；Garfias 1981观察特定传统的伴奏与语词关系，明确无法量化每次词/曲支配程度。给定同一词音节配长音与短音两候选，口语线索仅提出歧义风险。"
+        },
+        {
+          "ref": "K13-V-LA03-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "唱词理解发生歧义，如何查原词、语境、旋律与歌唱证据？",
+          "answer": "保留原词、语种、曲种、音节边界和旋律/伴奏，比较实际歌唱专项证据、母语理解与语境。",
+          "explanation": "限定核验依据：词汇声调与歌曲音高有潜在冲突；Garfias 1981观察特定传统的伴奏与语词关系，明确无法量化每次词/曲支配程度。给定同一词音节配长音与短音两候选，口语线索仅提出歧义风险。；本题答案：保留原词、语种、曲种、音节边界和旋律/伴奏，比较实际歌唱专项证据、母语理解与语境。"
+        },
+        {
+          "ref": "K13-V-LA03-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "若缺少上述逆向核验的实际对象、版本或条件，能否仍推出：口语下降必要求所有歌曲同一降音程；延长音节必不懂。",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：条件缺失不得强推。历史研究不是现代全体歌手规律；无真实唱样。；需核：保留原词、语种、曲种、音节边界和旋律/伴奏，比较实际歌唱专项证据、母语理解与语境。"
+        }
+      ]
+    },
+    "K13-CL-LA11@1": {
+      "owner": "K13",
+      "status": "CANDIDATE",
+      "statement": "同一Myanmar文字可写Burmese、Karen等语言；Unicode17.0 §16.3.1表16-4仅现代缅语，其他语种需要扩展。原始串R、规范化串N、显示序列V、转写T、音节S和音素P用独立ID及对应关系；规范化不作词义或读音转换。 同NFC串可有不同原始序列、span与版本；查词还需词典版本/词ID、语言/方言与未知处理，见LA01；不按规范化串替换原文。",
+      "condition": "限定专业谓词：同一Myanmar文字可写Burmese、Karen等语言；Unicode17.0 §16.3.1表16-4仅现代缅语，其他语种需要扩展。原始串R、规范化串N、显示序列V、转写T、音节S和音素P用独立ID及对应关系；规范化不作词义或读音转换。 同NFC串可有不同原始序列、span与版本；查词还需词典版本/词ID、语言/方言与未知处理，见LA01；不按规范化串替换原文。；来源条件：S553/S137；各方向题设独立。",
+      "limits": "仅Unicode规范文档，不声称已实现分词、转写或母语校验。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S137@1",
+          "locator": "docs/research/source-qualification-culture-education-rights.md:10",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S553@1",
+          "locator": "docs/research/source-qualification-localization-r1-r2.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K13-V-LA11-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "相同Myanmar文字及NFC串能否推知语言、词义或原始编码？",
+          "answer": "同一Myanmar文字可写Burmese、Karen等语言；Unicode17.0 §16.3.1表16-4仅现代缅语，其他语种需要扩展。原始串R、规范化串N、显示序列V、转写T、音节S和音素P用独立ID及对应关系；规范化不作词义或读音转换。 同NFC串可有不同原始序列、span与版本；查词还需词典版本/词ID、语言/方言与未知处理，见LA01；不按规范化串替换原文。",
+          "explanation": "限定核验依据：同一Myanmar文字可写Burmese、Karen等语言；Unicode17.0 §16.3.1表16-4仅现代缅语，其他语种需要扩展。原始串R、规范化串N、显示序列V、转写T、音节S和音素P用独立ID及对应关系；规范化不作词义或读音转换。 同NFC串可有不同原始序列、span与版本；查词还需词典版本/词ID、语言/方言与未知处理，见LA01；不按规范化串替换原文。；本题答案：同一Myanmar文字可写Burmese、Karen等语言；Unicode17.0 §16.3.1表16-4仅现代缅语，其他语种需要扩展。原始串R、规范化串N、显示序列V、转写T、音节S和音素P用独立ID及对应关系；规范化不作词义或读音转换。 同NFC串可有不同原始序列、span与版本；查词还需词典版本/词ID、语言/方言与未知处理，见LA01；不按规范化串替换原文。"
+        },
+        {
+          "ref": "K13-V-LA11-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "是否可据该题设作如下推断：同一文字脚本即可用同一词典、声调规则；规范化结果可覆盖原词及来源。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：拒绝该推断。同一Myanmar文字可写Burmese、Karen等语言；Unicode17.0 §16.3.1表16-4仅现代缅语，其他语种需要扩展。原始串R、规范化串N、显示序列V、转写T、音节S和音素P用独立ID及对应关系；规范化不作词义或读音转换。 同NFC串可有不同原始序列、span与版本；查词还需词典版本/词ID、语言/方言与未知处理，见LA01；不按规范化串替换原文。"
+        },
+        {
+          "ref": "K13-V-LA11-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "查词失败时如何核语言、方言、词典版本和原始串映射？",
+          "answer": "语种/方言/转写版本缺失时保留候选，不按文字推语种；核人工词界、语言学音节及实际唱词差异。",
+          "explanation": "限定核验依据：同一Myanmar文字可写Burmese、Karen等语言；Unicode17.0 §16.3.1表16-4仅现代缅语，其他语种需要扩展。原始串R、规范化串N、显示序列V、转写T、音节S和音素P用独立ID及对应关系；规范化不作词义或读音转换。 同NFC串可有不同原始序列、span与版本；查词还需词典版本/词ID、语言/方言与未知处理，见LA01；不按规范化串替换原文。；本题答案：语种/方言/转写版本缺失时保留候选，不按文字推语种；核人工词界、语言学音节及实际唱词差异。"
+        },
+        {
+          "ref": "K13-V-LA11-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "若缺少上述逆向核验的实际对象、版本或条件，能否仍推出：同一文字脚本即可用同一词典、声调规则；规范化结果可覆盖原词及来源。",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：条件缺失不得强推。仅Unicode规范文档，不声称已实现分词、转写或母语校验。；需核：语种/方言/转写版本缺失时保留候选，不按文字推语种；核人工词界、语言学音节及实际唱词差异。"
+        }
+      ]
+    },
+    "K13-CL-LA13@1": {
+      "owner": "K13",
+      "status": "CANDIDATE",
+      "statement": "符号旋律[60,62,60]的两个相邻方向为上/下；目标音节词汇声调/语调描述T1、T2、T3并非MIDI值。S556英汉研究以词义/可唱性/可懂性为目标、非缅语；方向对齐指标仅候选筛选。",
+      "condition": "限定专业谓词：符号旋律[60,62,60]的两个相邻方向为上/下；目标音节词汇声调/语调描述T1、T2、T3并非MIDI值。S556英汉研究以词义/可唱性/可懂性为目标、非缅语；方向对齐指标仅候选筛选。；来源条件：S144/S556/S554；各方向题设独立。",
+      "limits": "符号方向是有限算例，未调用声学模型。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S144@1",
+          "locator": "docs/research/source-qualification-composition-r2.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S554@1",
+          "locator": "docs/research/source-qualification-localization-r1-r2.md:6",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S556@1",
+          "locator": "docs/research/source-qualification-localization-r1-r2.md:8",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K13-CL-LA03@1"
+      ],
+      "cases": [
+        {
+          "ref": "K13-V-LA13-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "旋律[60,62,60]方向如何描述，能否直接用英汉方向指标认定缅语唱法？",
+          "answer": "符号旋律[60,62,60]的两个相邻方向为上/下；目标音节词汇声调/语调描述T1、T2、T3并非MIDI值。S556英汉研究以词义/可唱性/可懂性为目标、非缅语；方向对齐指标仅候选筛选。",
+          "explanation": "限定核验依据：符号旋律[60,62,60]的两个相邻方向为上/下；目标音节词汇声调/语调描述T1、T2、T3并非MIDI值。S556英汉研究以词义/可唱性/可懂性为目标、非缅语；方向对齐指标仅候选筛选。；本题答案：符号旋律[60,62,60]的两个相邻方向为上/下；目标音节词汇声调/语调描述T1、T2、T3并非MIDI值。S556英汉研究以词义/可唱性/可懂性为目标、非缅语；方向对齐指标仅候选筛选。"
+        },
+        {
+          "ref": "K13-V-LA13-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "是否可据该题设作如下推断：相邻音符方向相同即词义必清；把普通话研究强制移植缅语。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：拒绝该推断。符号旋律[60,62,60]的两个相邻方向为上/下；目标音节词汇声调/语调描述T1、T2、T3并非MIDI值。S556英汉研究以词义/可唱性/可懂性为目标、非缅语；方向对齐指标仅候选筛选。"
+        },
+        {
+          "ref": "K13-V-LA13-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "若局部词曲方向相合，仍需哪些音内、音间及目标听者证据？",
+          "answer": "比较口语音系、目标语言实际唱法、跨音节/音内轮廓、节奏及伴奏，真实理解须目标人群验证。",
+          "explanation": "限定核验依据：符号旋律[60,62,60]的两个相邻方向为上/下；目标音节词汇声调/语调描述T1、T2、T3并非MIDI值。S556英汉研究以词义/可唱性/可懂性为目标、非缅语；方向对齐指标仅候选筛选。；本题答案：比较口语音系、目标语言实际唱法、跨音节/音内轮廓、节奏及伴奏，真实理解须目标人群验证。"
+        },
+        {
+          "ref": "K13-V-LA13-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "若缺少上述逆向核验的实际对象、版本或条件，能否仍推出：相邻音符方向相同即词义必清；把普通话研究强制移植缅语。",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：条件缺失不得强推。符号方向是有限算例，未调用声学模型。；需核：比较口语音系、目标语言实际唱法、跨音节/音内轮廓、节奏及伴奏，真实理解须目标人群验证。"
+        }
+      ]
+    },
+    "K15-CL-GV01@1": {
+      "owner": "K15",
+      "status": "CANDIDATE",
+      "statement": "P1作曲兼演唱、P2工程师、P3初始制作人，贡献分别关联W1/Take1/Session1。RIN §1区分发起制作与录音室制作，角色标签非经济权利证明。；P1作曲兼演唱、P2工程师、P3初始制作人，贡献分别关联W1/Take1/Session1。RIN §1区分发起制作与录音室制作，角色标签非经济权利证明。",
+      "condition": "限定专业谓词：P1作曲兼演唱、P2工程师、P3初始制作人，贡献分别关联W1/Take1/Session1。RIN §1区分发起制作与录音室制作，角色标签非经济权利证明。；来源条件：S564/S566；各方向题设独立。",
+      "limits": "RIN元数据不是权利登记或合同。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S564@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S566@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:7",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K09-CL-MP01@1"
+      ],
+      "cases": []
+    },
+    "K15-CL-GV07@1": {
+      "owner": "K15",
+      "status": "CANDIDATE",
+      "statement": "W1抽象作品，T1源take，B1伴奏stem，P1工程，M1混音，文件F1内容身份与路径分开；同名F2可不同哈希。；W1抽象作品，T1源take，B1伴奏stem，P1工程，M1混音，文件F1内容身份与路径分开；同名F2可不同哈希。",
+      "condition": "限定专业谓词：W1抽象作品，T1源take，B1伴奏stem，P1工程，M1混音，文件F1内容身份与路径分开；同名F2可不同哈希。；来源条件：S564/S570；各方向题设独立。",
+      "limits": "RIN文件引用不包含文件字节。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S564@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S570@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:11",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K09-CL-MP25@1"
+      ],
+      "cases": []
+    },
+    "K15-CL-GV14@1": {
+      "owner": "K15",
+      "status": "CANDIDATE",
+      "statement": "题设许可仅被授权主体ORG-J在项目J由明确获准操作者执行MM境内2027年1月至3月非商业公开原版，不覆盖翻译、训练或其他地域；§18复制/翻译改编/公开表演等区别。；题设许可仅被授权主体ORG-J在项目J由明确获准操作者执行MM境内2027年1月至3月非商业公开原版，不覆盖翻译、训练或其他地域；§18复制/翻译改编/公开表演等区别。",
+      "condition": "限定专业谓词：题设许可仅被授权主体ORG-J在项目J由明确获准操作者执行MM境内2027年1月至3月非商业公开原版，不覆盖翻译、训练或其他地域；§18复制/翻译改编/公开表演等区别。；来源条件：S566/S567；各方向题设独立。",
+      "limits": "实际法律和合同不在本例。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S566@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:7",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S567@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:8",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K15-CL-GV01@1",
+        "K15-CL-GV07@1"
+      ],
+      "cases": []
+    },
+    "K15-CL-GV17@1": {
+      "owner": "K15",
+      "status": "CANDIDATE",
+      "statement": "题设A明确许可ORG-J在项目J由OP-E本地试听合成，仅限有效期T及内部受众，未同意云上传、训练或公开。另一项目、主体或操作者即使对象与受众一致也需独立资格。；题设A明确许可ORG-J在项目J由OP-E本地试听合成，仅限有效期T及内部受众，未同意云上传、训练或公开。另一项目、主体或操作者即使对象与受众一致也需独立资格。",
+      "condition": "限定专业谓词：题设A明确许可ORG-J在项目J由OP-E本地试听合成，仅限有效期T及内部受众，未同意云上传、训练或公开。另一项目、主体或操作者即使对象与受众一致也需独立资格。；来源条件：S568/S569；各方向题设独立。",
+      "limits": "项目工程门禁，不是普遍法律规则。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S568@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:9",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S569@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:10",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K15-CL-GV14@1"
+      ],
+      "cases": []
+    },
+    "K15-CL-GV20@1": {
+      "owner": "K15",
+      "status": "CANDIDATE",
+      "statement": "姓名删除但声样可被识别、唯一映射表仍保留；应区分去标识、可链接标识和聚合统计，访问最小化。；姓名删除但声样可被识别、唯一映射表仍保留；应区分去标识、可链接标识和聚合统计，访问最小化。",
+      "condition": "限定专业谓词：姓名删除但声样可被识别、唯一映射表仍保留；应区分去标识、可链接标识和聚合统计，访问最小化。；来源条件：S569/S568；各方向题设独立。",
+      "limits": "无实际声样/匿名化证明。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S568@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:9",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S569@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:10",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K15-CL-GV14@1",
+        "K15-CL-GV17@1"
+      ],
+      "cases": [
+        {
+          "ref": "K15-V-GV20-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何依据该案例判断：姓名删除但声样可被识别、唯一映射表仍保留；应区分去标识、可链接标识和聚合统计，访问最小化。？",
+          "answer": "姓名删除但声样可被识别、唯一映射表仍保留；应区分去标识、可链接标识和聚合统计，访问最小化。",
+          "explanation": "限定核验依据：姓名删除但声样可被识别、唯一映射表仍保留；应区分去标识、可链接标识和聚合统计，访问最小化。；姓名删除但声样可被识别、唯一映射表仍保留；应区分去标识、可链接标识和聚合统计，访问最小化。；本题答案：姓名删除但声样可被识别、唯一映射表仍保留；应区分去标识、可链接标识和聚合统计，访问最小化。"
+        },
+        {
+          "ref": "K15-V-GV20-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "以下推断是否成立：删除姓名即匿名，允许公开全部声样。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：删除姓名即匿名，允许公开全部声样。"
+        },
+        {
+          "ref": "K15-V-GV20-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "复核该判断必须核对哪些对象、参考、条件和证据？",
+          "answer": "按用途记录必要数据、访问角色/期限/删除及例外，保留必要证据与安全限制。",
+          "explanation": "限定核验依据：姓名删除但声样可被识别、唯一映射表仍保留；应区分去标识、可链接标识和聚合统计，访问最小化。；姓名删除但声样可被识别、唯一映射表仍保留；应区分去标识、可链接标识和聚合统计，访问最小化。；本题答案：按用途记录必要数据、访问角色/期限/删除及例外，保留必要证据与安全限制。"
+        },
+        {
+          "ref": "K15-V-GV20-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "哪些缺失或边界条件会阻止进一步推断？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：无实际声样/匿名化证明。"
+        }
+      ]
+    },
+    "K15-CL-GV21@1": {
+      "owner": "K15",
+      "status": "CANDIDATE",
+      "statement": "D1→stem X→特征 F→标注 L→权重 M→输出 O；来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。；D1→stem X→特征 F→标注 L→权重 M→输出 O；来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。",
+      "condition": "限定专业谓词：D1→stem X→特征 F→标注 L→权重 M→输出 O；来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。；来源条件：S569/S567；各方向题设独立。",
+      "limits": "无真实训练、遗忘或法律裁定。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S567@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:8",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S569@1",
+          "locator": "docs/research/source-qualification-production-governance-r1-r2.md:10",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K15-CL-GV14@1",
+        "K15-CL-GV17@1"
+      ],
+      "cases": [
+        {
+          "ref": "K15-V-GV21-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "如何依据该案例判断：D1→stem X→特征 F→标注 L→权重 M→输出 O；来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。？",
+          "answer": "D1→stem X→特征 F→标注 L→权重 M→输出 O；来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。",
+          "explanation": "限定核验依据：D1→stem X→特征 F→标注 L→权重 M→输出 O；来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。；D1→stem X→特征 F→标注 L→权重 M→输出 O；来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。；本题答案：D1→stem X→特征 F→标注 L→权重 M→输出 O；来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。"
+        },
+        {
+          "ref": "K15-V-GV21-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "以下推断是否成立：转换为特征即自动无权利风险，删源即训练遗忘。",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：转换为特征即自动无权利风险，删源即训练遗忘。"
+        },
+        {
+          "ref": "K15-V-GV21-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "复核该判断必须核对哪些对象、参考、条件和证据？",
+          "answer": "逐派生对象记录证据、用途/分发及变更风险，模型技术K11另证。",
+          "explanation": "限定核验依据：D1→stem X→特征 F→标注 L→权重 M→输出 O；来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。；D1→stem X→特征 F→标注 L→权重 M→输出 O；来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。；本题答案：逐派生对象记录证据、用途/分发及变更风险，模型技术K11另证。"
+        },
+        {
+          "ref": "K15-V-GV21-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "哪些缺失或边界条件会阻止进一步推断？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：无真实训练、遗忘或法律裁定。"
+        }
+      ]
+    },
+    "K16-CL-MU03@1": {
+      "owner": "K16",
+      "status": "CANDIDATE",
+      "statement": "两个合成旋律动机相似但无接触证据，仅记相似；若另得带日期的改编记录且来源可靠，建立影响候选。",
+      "condition": "限定专业谓词：两个合成旋律动机相似但无接触证据，仅记相似；若另得带日期的改编记录且来源可靠，建立影响候选。；来源条件：S571/S574；各方向题设独立。",
+      "limits": "理论相似度K01/K10，不推直接历史因果。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S571@1",
+          "locator": "docs/research/source-qualification-musicology-r1-r2.md:5",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S574@1",
+          "locator": "docs/research/source-qualification-musicology-r1-r2.md:8",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K16-V-MU03-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "两首旋律有相似动机，但缺接触记录。应建立什么关系？",
+          "answer": "仅建立限定的相似关系；影响关系待有日期及可靠传播或改编证据。",
+          "explanation": "限定核验依据：两个合成旋律动机相似但无接触证据，仅记相似；若另得带日期的改编记录且来源可靠，建立影响候选。；本题答案：仅建立限定的相似关系；影响关系待有日期及可靠传播或改编证据。"
+        },
+        {
+          "ref": "K16-V-MU03-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "仅凭相似性能否断言作者借鉴或抄袭？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：不能；相似不等历史因果或权利裁决。"
+        },
+        {
+          "ref": "K16-V-MU03-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "某影响候选需回查什么？",
+          "answer": "来源、传播路径、日期、接触或改编记录及替代解释。",
+          "explanation": "限定核验依据：两个合成旋律动机相似但无接触证据，仅记相似；若另得带日期的改编记录且来源可靠，建立影响候选。；本题答案：来源、传播路径、日期、接触或改编记录及替代解释。"
+        },
+        {
+          "ref": "K16-V-MU03-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "无接触证据时如何处理方向与归因？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：保留未知，不由旋律相似逆推出方向或权利结论。"
+        }
+      ]
+    },
+    "K16-CL-MU16@1": {
+      "owner": "K16",
+      "status": "CANDIDATE",
+      "statement": "题设仅听到语言及相似音色，个体身份和社群自称UNKNOWN；文化标签描述作品或事件而非个人。",
+      "condition": "限定专业谓词：题设仅听到语言及相似音色，个体身份和社群自称UNKNOWN；文化标签描述作品或事件而非个人。；来源条件：S572/S584；各方向题设独立。",
+      "limits": "K15隐私权限；没有真实个人信息。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S572@1",
+          "locator": "docs/research/source-qualification-musicology-r1-r2.md:6",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S584@1",
+          "locator": "docs/research/source-qualification-musicology-r1-r2.md:18",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K16-V-MU16-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "一段录音有可辨语言和相似音色，但无当事人自称或身份记录。如何标注？",
+          "answer": "仅标有证据的作品或事件描述，个人身份、社群自称未知。",
+          "explanation": "限定核验依据：题设仅听到语言及相似音色，个体身份和社群自称UNKNOWN；文化标签描述作品或事件而非个人。；本题答案：仅标有证据的作品或事件描述，个人身份、社群自称未知。"
+        },
+        {
+          "ref": "K16-V-MU16-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "能否从语言及音色直接识别演奏者的族群身份？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：不能；这些是非唯一的声音线索，不是身份确认。"
+        },
+        {
+          "ref": "K16-V-MU16-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "若档案带身份字段，应回查什么？",
+          "answer": "字段主体、当事人陈述或合格记录、许可及适用范围。",
+          "explanation": "限定核验依据：题设仅听到语言及相似音色，个体身份和社群自称UNKNOWN；文化标签描述作品或事件而非个人。；本题答案：字段主体、当事人陈述或合格记录、许可及适用范围。"
+        },
+        {
+          "ref": "K16-V-MU16-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "缺身份及许可时可否为了完整数据库补填？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：不可；不推断身份及授权。"
+        }
+      ]
+    },
+    "K16-CL-MU22@1": {
+      "owner": "K16",
+      "status": "CANDIDATE",
+      "statement": "S577以西方音名加偏移描述竖琴示例，固定音高乐器选用不同音；S585文字仅提示athan语义需按使用场合核。映射为近似表示不是原生概念等价。",
+      "condition": "限定专业谓词：S577以西方音名加偏移描述竖琴示例，固定音高乐器选用不同音；S585文字仅提示athan语义需按使用场合核。映射为近似表示不是原生概念等价。；来源条件：S577/S585；各方向题设独立。",
+      "limits": "S585截图失败，仅待核线索；不用其证明具体术语。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S577@1",
+          "locator": "docs/research/source-qualification-musicology-r1-r2.md:11",
+          "rights": "UNKNOWN_NO_IMPORT"
+        },
+        {
+          "ref": "S585@1",
+          "locator": "docs/research/source-qualification-musicology-r1-r2.md:19",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [
+        "K01-CL-02-06-01@1"
+      ],
+      "cases": [
+        {
+          "ref": "K16-V-MU22-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "S577用西方音名和偏移描述调律，S585提示athan语境依赖，应如何映射？",
+          "answer": "S577以西方音名加偏移描述竖琴示例，固定音高乐器选用不同音；S585文字仅提示athan语义需按使用场合核。映射为近似表示不是原生概念等价。",
+          "explanation": "限定核验依据：S577以西方音名加偏移描述竖琴示例，固定音高乐器选用不同音；S585文字仅提示athan语义需按使用场合核。映射为近似表示不是原生概念等价。；本题答案：S577以西方音名加偏移描述竖琴示例，固定音高乐器选用不同音；S585文字仅提示athan语义需按使用场合核。映射为近似表示不是原生概念等价。"
+        },
+        {
+          "ref": "K16-V-MU22-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "是否可以这样判断：相同五声音列即同一调式、语义或仪式用途。？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：不能作该推断。限定证据及正确处理：S577以西方音名加偏移描述竖琴示例，固定音高乐器选用不同音；S585文字仅提示athan语义需按使用场合核。映射为近似表示不是原生概念等价。"
+        },
+        {
+          "ref": "K16-V-MU22-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "术语和音高映射需复核哪些参照和原生语义？",
+          "answer": "核参考音、原术语、实际音列、旋律/功能与解释主体，数值损失交K01。",
+          "explanation": "限定核验依据：S577以西方音名加偏移描述竖琴示例，固定音高乐器选用不同音；S585文字仅提示athan语义需按使用场合核。映射为近似表示不是原生概念等价。；本题答案：核参考音、原术语、实际音列、旋律/功能与解释主体，数值损失交K01。"
+        },
+        {
+          "ref": "K16-V-MU22-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "仅近似音高对应可否宣布原生术语等价？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：现有条件不足以支持该推断。S585截图失败，仅待核线索；不用其证明具体术语。"
+        }
+      ]
+    },
+    "K17-CL-MC22@1": {
+      "owner": "K17",
+      "status": "CANDIDATE",
+      "statement": "2016研究特定样本对合成/歌声和弦愉悦评分，Tsimane'未观察到同西方样本一致的协和偏好；粗糙度和区分任务是不同条件。",
+      "condition": "限定专业谓词：2016研究特定样本对合成/歌声和弦愉悦评分，Tsimane'未观察到同西方样本一致的协和偏好；粗糙度和区分任务是不同条件。；来源条件：S598；各方向题设独立。",
+      "limits": "不推广缅甸或群体个体本质。；仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。",
+      "sources": [
+        {
+          "ref": "S598@1",
+          "locator": "docs/research/source-qualification-music-cognition-r1-r2.md:16",
+          "rights": "UNKNOWN_NO_IMPORT"
+        }
+      ],
+      "requires": [],
+      "cases": [
+        {
+          "ref": "K17-V-MC22-FP@1",
+          "direction": "FORWARD",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "Tsimane'样本的协和愉悦评分不同于西方样本，如何区分粗糙度和辨别？",
+          "answer": "2016研究特定样本对合成/歌声和弦愉悦评分，Tsimane'未观察到同西方样本一致的协和偏好；粗糙度和区分任务是不同条件。",
+          "explanation": "限定核验依据：2016研究特定样本对合成/歌声和弦愉悦评分，Tsimane'未观察到同西方样本一致的协和偏好；粗糙度和区分任务是不同条件。；本题答案：2016研究特定样本对合成/歌声和弦愉悦评分，Tsimane'未观察到同西方样本一致的协和偏好；粗糙度和区分任务是不同条件。"
+        },
+        {
+          "ref": "K17-V-MC22-FN@1",
+          "direction": "FORWARD",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "是否可以这样判断：由不显著断言严格等效、听不出差异或所有人天然喜欢某和弦。？",
+          "answer": "REJECT_MISAPPLICATION_OR_OUT_OF_SCOPE",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：不能作该推断。限定证据及正确处理：2016研究特定样本对合成/歌声和弦愉悦评分，Tsimane'未观察到同西方样本一致的协和偏好；粗糙度和区分任务是不同条件。"
+        },
+        {
+          "ref": "K17-V-MC22-RP@1",
+          "direction": "REVERSE",
+          "polarity": "POSITIVE",
+          "role": "SCOPED_POSITIVE_SYNTHETIC",
+          "question": "偏好结果应回查哪些任务、刺激和样本？",
+          "answer": "核任务、样本、效应和不确定性；等效需预先界限与证据。",
+          "explanation": "限定核验依据：2016研究特定样本对合成/歌声和弦愉悦评分，Tsimane'未观察到同西方样本一致的协和偏好；粗糙度和区分任务是不同条件。；本题答案：核任务、样本、效应和不确定性；等效需预先界限与证据。"
+        },
+        {
+          "ref": "K17-V-MC22-RN@1",
+          "direction": "REVERSE",
+          "polarity": "NEGATIVE",
+          "role": "REJECTED_OR_UNSUPPORTED_NOT_FACT",
+          "question": "没有协和偏好能否证明不能辨别？",
+          "answer": "REJECT_UNSUPPORTED_INFERENCE_OR_RETAIN_UNKNOWN",
+          "explanation": "裁定：拒绝错误适用或无证据强推。理由：现有条件不足以支持该推断。不推广缅甸或群体个体本质。"
+        }
+      ]
+    }
+  }
+}
