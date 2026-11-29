@@ -1,0 +1,214 @@
+"""G05 candidate mapping catalog. Read-only, no runtime dispatch or fact admission."""
+import argparse,collections,hashlib,json,pathlib,re,sys,unicodedata
+HERE=pathlib.Path(__file__).resolve().parent
+ROOT=HERE.parents[1]
+OWNERS=('K13','K16')
+LANGS=('my','zh','en','ja')
+BASE='7d4068980b750af2beaa97665219e2d950b3cc9e'
+TREE='cda3bac9c7b3ee9070dc7cfa610e7ce8f6b58338'
+PILOT_SHA='393d18458d389c9b246e64d279051357015080318d40b58b23460ecbf84d8ec4'
+PINS={
+ 'queries/integration/coverage.json':'107d19111f0582fdda7bfae90accea4c141330a7b7f1d33027eb29324c2a3d31',
+ 'queries/integration/controller-input.json':'310b1be2c18b8d9e97eed87edc969d8b7c075e7077fdc3b1ff3c200d58437903',
+ 'pipelines/music-analysis/knowledge-consumption-overlay.json':PILOT_SHA,
+}
+SCOPES={'MYANMAR_SCRIPT','MYANMAR_HISTORICAL','MYANMAR_SPEECH','MYANMAR_CONTEXT','WESTERN_CATALOG','WESTERN_PHILOSOPHY','SPECIFIC_STUDY','MIXED_COMPARATIVE','GENERAL_METHOD','LANGUAGE_TASK'}
+CONTEXTS=SCOPES-{'GENERAL_METHOD','LANGUAGE_TASK','MIXED_COMPARATIVE'}|{'UNSPECIFIED'}
+ROLES={'METHOD','DECISION','REPORTED_RESEARCH'}
+def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def digest(x):return sha(canonical(x).encode())
+def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+def need(ok,msg):
+    if not ok:raise ValueError(msg)
+def ref(r):return r['id']+'@'+str(r['revision'])
+def pinned(root,path):
+    data=(root/path).read_bytes();need(sha(data)==PINS[path],'frozen input drift: '+path);return json.loads(data)
+def tokens(s,sep=','):
+    if s=='NONE':return []
+    a=s.split(sep);need(all(re.fullmatch('[a-z][a-z0-9_]*',x) for x in a) and len(set(a))==len(a),'invalid typed tokens');return a
+def text_view(value):
+    parts=re.split(r'([；;])',value);dictionary=[];positions=[]
+    for part in parts:
+        if part not in dictionary:dictionary.append(part)
+        positions.append(dictionary.index(part))
+    return {'dictionary':dictionary,'positions':positions,'sha256':sha(value.encode())}
+def restore(view):
+    value=''.join(view['dictionary'][i] for i in view['positions'])
+    need(sha(value.encode())==view['sha256'],'source text drift')
+    return value
+def read_mappings(path):
+    result={}
+    for line in path.read_text().splitlines():
+        if not line or line.startswith('#'):continue
+        i,role,scope,concepts,target,inputs,scopes,refs,authority,proxy,splits=line.split('|')
+        need(i not in result and role in ROLES and scope in SCOPES and bool(tokens(target)),'mapping identity')
+        cs=tokens(concepts);ins=tokens(inputs);sc=tokens(scopes);rs=tokens(refs);auth=tokens(authority);proxies=tokens(proxy)
+        need(cs and ins and sc and rs and not proxies,'mapping requirements/unsupported producer')
+        # Every new W1 task uses external or unimplemented inputs; no default
+        # claim of a producer. Reference and authority are different obligations.
+        intent=[v for v in auth if i.startswith('K13-') and v in ('rewrite_permission','new_creation_permission','adaptation_permission')]
+        authority=[v for v in auth if v not in intent]
+        conditions=[{'kind':v,'category':cat,'phase':phase,'state':'UNKNOWN','implementation':'EXTERNAL_OR_UNIMPLEMENTED'}
+            for cat,phase,vals in [('DOMAIN_SCOPE','TARGET_SCOPE',sc),('INDEPENDENT_REFERENCE','TARGET_VERIFICATION',rs),('TASK_INTENT','TASK_CHANGE_ONLY',intent),('AUTHORITY','RESTRICTED_USE_ONLY',authority)] for v in vals]
+        result[i]={'mapping_origin':'W1_PROPOSED','role':role,'concepts':cs,
+          'scope':{'kind':scope,'languages': ['my'] if scope in ('MYANMAR_SPEECH','MYANMAR_HISTORICAL') else list(LANGS),
+                   'usage':'COMPARATIVE_REFERENCE_ONLY' if role=='REPORTED_RESEARCH' or scope not in ('GENERAL_METHOD','LANGUAGE_TASK') else 'REVIEW_GUIDANCE_ONLY',
+                   'declared_context_not_verified':True},
+          'candidate_inputs':ins,'candidate_proxies':proxies,'verification_target':target,'conditions':conditions,
+          'split_proposal':tokens(splits,';'),'split_status':'PROPOSED_EXPERT_REVIEW','symbolic_operation':None,'execution':'UNIMPLEMENTED_REVIEW_ONLY','acceptedClaims':0}
+    return result
+def build(root=ROOT,mappings_path=None):
+    root=pathlib.Path(root);idx=pinned(root,'queries/integration/controller-input.json');cov=pinned(root,'queries/integration/coverage.json');pilot=pinned(root,'pipelines/music-analysis/knowledge-consumption-overlay.json')
+    need((cov['base'],cov['tree'])==(BASE,TREE) and len(idx['entries'])==len(cov['modules'])==19,'source inventory')
+    mod={m['owner']:m for m in cov['modules']};rec={};owners={};edges=[];bindings=[];packids={}
+    for item in idx['entries']:
+        mb=(root/item['manifest']).read_bytes();pb=(root/item['pack']).read_bytes();m=json.loads(mb);p=json.loads(pb);owner=p['owner'];c=mod[owner]
+        need(owner not in packids and blob(mb)==item['manifestBlob']==c['manifestBlob'] and blob(pb)==m['packBlob']==c['packBlob'],'pack drift')
+        packids[owner]={'packBlob':blob(pb),'manifestBlob':blob(mb)}
+        for r in p['records']:
+            i=ref(r);need(i not in rec,'duplicate record');rec[i]=r;owners[i]=owner
+        edges+=p['edges'];bindings+=p['bindings']
+    need(len(packids)==19 and sum(r['type']=='Claim' for r in rec.values())==1024,'source scope')
+    need(len({e['id'] for e in edges})==len(edges) and len({b['id'] for b in bindings})==len(bindings),'duplicate relation')
+    need(all(e['from'] in rec and e['to'] in rec and e['condition'] in rec for e in edges),'dangling edge')
+    need(all(b['view'] in rec and b['claim'] in rec and b['condition'] in rec for b in bindings),'dangling binding')
+    selected={i for i,r in rec.items() if r['type']=='Claim' and owners[i] in OWNERS}
+    reuse=selected&set(pilot['claims']);new=read_mappings(mappings_path or root/'pipelines/knowledge-migration/w1-mappings.tsv')
+    need(len(selected)==62 and len(reuse)==7 and set(new)==selected-reuse,'W1 mapping coverage')
+    # Preserve all frozen selected-owner records, plus all external references to
+    # those records and their source locators. Never reinterpret edge semantics.
+    owned={i for i in rec if owners[i] in OWNERS}
+    relevant_edges=[e for e in edges if e['from'] in owned or e['to'] in owned]
+    relevant_bindings=[b for b in bindings if b['view'] in owned or b['claim'] in selected]
+    required={i:sorted(e['to'] for e in edges if e['type']=='requires' and e['from']==i) for i,r in rec.items() if r['type']=='Claim'}
+    closure=set();active=set()
+    def visit(i):
+        need(i not in active,'required cycle')
+        if i in closure:return
+        need(i in required,'required target not claim')
+        active.add(i)
+        for j in required[i]:visit(j)
+        active.remove(i);closure.add(i)
+    for i in sorted(selected):visit(i)
+    raw=set(owned)|closure
+    for e in relevant_edges:raw.update((e['from'],e['to'],e['condition']))
+    for b in relevant_bindings:raw.update((b['view'],b['claim'],b['condition']))
+    groups={i:r for i,r in rec.items() if r['type']=='CaseGroup' and r['claim'] in selected}
+    views={i:r for i,r in rec.items() if r['type']=='CaseView' and r['group'] in groups}
+    view_bindings=[b for b in bindings if b['view'] in views]
+    need(len(groups)==62 and len(views)==248 and len(view_bindings)==324,'case coverage')
+    claimmap={}
+    for i in sorted(selected):
+        c=rec[i];need(c['status']=='CANDIDATE','claim status');ctx=rec[c['context']];raw.add(c['context'])
+        out=[e for e in edges if e['from']==i]
+        ev=[rec[e['to']] for e in out if e['type']=='supported_by'];need(ev and all(r['type']=='Evidence' for r in ev),'evidence')
+        src=sorted({s for e in ev for s in e['sources']});need(all(rec[s]['type']=='Source' and rec[s]['rights']=='UNKNOWN_NO_IMPORT' and all(k in rec[s] for k in ('grade','version','uri','locator','anchor')) for s in src),'source boundary')
+        raw.update(src);raw.update(ref(e) for e in ev)
+        gs=[j for j,g in groups.items() if g['claim']==i];vs=sorted(j for j,v in views.items() if v['group'] in gs)
+        need(len(gs)==1 and len(vs)==4,'case view cardinality')
+        for v in vs:
+            need(views[v]['evidenceKind']=='SYNTHETIC_EXPECTED_NOT_OBSERVED','case evidence')
+            bs=[b for b in view_bindings if b['view']==v and b['role']=='PRIMARY_TARGET']
+            need(len(bs)==1 and bs[0]['claim']==i,'case primary binding')
+        if i in reuse:
+            pc=pilot['claims'][i];need(pc['claim']==c and pc['context']==ctx and pc['requires']==required[i],'pilot drift')
+            mapping={'mapping_origin':'R10_PILOT_EXACT','pilot_sha256':PILOT_SHA,'pilot_ref':i,'scope':pc['scope'],'semantic':pc['semantic'],'annotation':pc['annotation'],'execution':'REVIEW_ONLY_IN_W1'}
+        else:
+            fields={'statement':c['statement'],'condition':ctx['condition'],'limits':c['limits']}
+            mapping=new[i]|{'original_kind':c['kind'],'source_views':{k:text_view(v) for k,v in fields.items()},
+              'exact_repeat_flags':{k:sorted({x for x in re.split(r'[；;]',v) if len(x.strip())>=12 and re.split(r'[；;]',v).count(x)>1}) for k,v in fields.items()},
+              'evidence_admission':'NONE','source_text_unchanged':True}
+        claimmap[i]={'claim_ref':i,'context_ref':c['context'],'source_refs':src,'evidence_refs':[ref(e) for e in ev],
+          'requires':required[i],'outgoing_edge_ids':[e['id'] for e in out],'case_group_refs':gs,'case_view_refs':vs,
+          'case_binding_ids':[b['id'] for b in view_bindings if b['view'] in vs],'mapping':mapping}
+    for i in closure:
+        raw.add(rec[i]['context'])
+        for e in edges:
+            if e['from']==i and e['type']=='supported_by':
+                raw.update((e['to'],e['condition']))
+    # Source locators belonging to externally referenced Evidence records are also
+    # retained; external records are not automatically migrated or approved.
+    for i in list(raw):
+        r=rec[i]
+        if r['type']=='Evidence':raw.update(r['sources'])
+    external={i:('R10_PILOT_EXACT' if i in pilot['claims'] else 'UNMIGRATED_REQUIRED') for i in sorted(closure-selected)}
+    dep_nodes={i:{'requires':required[i],'mapping':claimmap[i]['mapping'] if i in claimmap else {'mapping_origin':'R10_PILOT_EXACT','scope':pilot['claims'][i]['scope']} if i in pilot['claims'] else None} for i in sorted(closure)}
+    # Preserve complete requires edge records even for cross-domain closure.
+    dep_edges=[e for e in edges if e['type']=='requires' and e['from'] in closure]
+    raw.update(e['condition'] for e in dep_edges)
+    return {'format':'audio-kg-g05-candidate-catalog/1','status':'CANDIDATE_MAPPING_REVIEW_REQUIRED','acceptedClaims':0,
+        'base':BASE,'tree':TREE,'owners':list(OWNERS),'packids':packids,'pilot_sha256':PILOT_SHA,'claims':claimmap,
+        'records':{i:rec[i] for i in sorted(raw)},'edges':relevant_edges,'bindings':relevant_bindings,
+        'required_closure':dep_nodes,'required_edges':dep_edges,'closure_support_edges':[e for e in edges if e['from'] in closure and e['type']=='supported_by'],'external_required_mappings':external,
+        'source_claim_count':1024,'dispatch_authorized':False,'rights_authorized':False}
+def concepts(mapping):
+    return mapping['semantic']['concepts'] if mapping['mapping_origin']=='R10_PILOT_EXACT' else mapping['concepts']
+def scope_status(mapping,language,contexts):
+    if mapping is None:return 'UNMIGRATED_REQUIRED'
+    s=mapping['scope']
+    if language not in s['languages']:return 'NOT_APPLICABLE'
+    if mapping['mapping_origin']=='R10_PILOT_EXACT':
+        if s.get('tradition') and not contexts.intersection({'MYANMAR_HISTORICAL','MYANMAR_CONTEXT'}):return 'SCOPE_CONTEXT_REQUIRED'
+        if s.get('vocal_mode')=='speech' and 'MYANMAR_SPEECH' not in contexts:return 'SCOPE_CONTEXT_REQUIRED'
+        if s.get('vocal_mode')=='singing' and not contexts.intersection({'MYANMAR_HISTORICAL','MYANMAR_CONTEXT'}):return 'SCOPE_CONTEXT_REQUIRED'
+    else:
+        kind=s['kind']
+        if kind in CONTEXTS-{'UNSPECIFIED'} and kind not in contexts:return 'SCOPE_CONTEXT_REQUIRED'
+    return 'INSUFFICIENT_EVIDENCE'
+def query(catalog,requested,language,context='UNSPECIFIED',match='all'):
+    ctx=[context] if isinstance(context,str) else context
+    need(language in LANGS and isinstance(ctx,list) and 1<=len(ctx)<=len(CONTEXTS) and all(isinstance(x,str) and x in CONTEXTS for x in ctx) and len(set(ctx))==len(ctx) and ('UNSPECIFIED' not in ctx or len(ctx)==1) and match in ('all','any'),'query context')
+    contexts=set(ctx)
+    need(isinstance(requested,list) and 1<=len(requested)<=4 and all(isinstance(x,str) and len(x)<=80 for x in requested),'query bounds')
+    wanted={unicodedata.normalize('NFKC',x).strip().casefold() for x in requested}
+    known={v for c in catalog['claims'].values() for v in concepts(c['mapping'])}
+    need(wanted<=known and '' not in wanted,'unknown controlled concept')
+    roots=sorted(i for i,c in catalog['claims'].items() if (wanted<=set(concepts(c['mapping'])) if match=='all' else bool(wanted&set(concepts(c['mapping'])))))
+    nodes=catalog['required_closure'];states={};active=set()
+    def resolve(i):
+        need(i not in active,'cycle')
+        if i in states:return states[i]
+        need(i in nodes,'unresolved required edge');active.add(i);n=nodes[i]
+        deps={j:resolve(j) for j in n['requires']};own=scope_status(n['mapping'],language,contexts)
+        state=own
+        if own=='NOT_APPLICABLE' or 'NOT_APPLICABLE' in deps.values():state='NOT_APPLICABLE'
+        elif own=='UNMIGRATED_REQUIRED' or any(v in ('UNMIGRATED_REQUIRED','BLOCKED_DEPENDENCY_MAPPING') for v in deps.values()):state='BLOCKED_DEPENDENCY_MAPPING'
+        elif own=='SCOPE_CONTEXT_REQUIRED' or 'SCOPE_CONTEXT_REQUIRED' in deps.values():state='SCOPE_CONTEXT_REQUIRED'
+        active.remove(i);states[i]=state;return state
+    for i in roots:resolve(i)
+    # Only mapped, scope-compatible roots appear as review candidates. The
+    # diagnostic graph is not a set of usable premises.
+    return {'status':'CANDIDATE_REVIEW_ONLY','language':language,'declared_contexts':sorted(contexts),'context_verified':False,
+        'concepts':sorted(wanted),'matched_roots':roots,'review_roots':[i for i in roots if states[i]=='INSUFFICIENT_EVIDENCE'],
+        'root_states':{i:states[i] for i in roots},'dependency_states':states,
+        'acceptedClaims':0,'dispatch_authorized':False,'rights_authorized':False}
+def describe(catalog,i):
+    need(i in catalog['claims'],'claim outside migrated owners')
+    row=catalog['claims'][i];m=row['mapping'];pilot=m['mapping_origin']=='R10_PILOT_EXACT'
+    spec=m['semantic']['goal_contract'] if pilot else m
+    inputs=m['semantic']['candidate_inputs'] if pilot else m['candidate_inputs']
+    return {'claim_ref':i,'claim':catalog['records'][i],'context':catalog['records'][row['context_ref']],
+        'mapping':m,'source_records':[catalog['records'][j] for j in row['source_refs']],
+        'evidence_records':[catalog['records'][j] for j in row['evidence_refs']],
+        'case_view_refs':row['case_view_refs'],'case_binding_ids':row['case_binding_ids'],
+        'goal':spec['verification_target'],'candidate_inputs':[{'kind':k,'state':'UNMEASURED_OR_UNAVAILABLE'} for k in inputs],
+        'conditions':spec['conditions'],'scope':m['scope'],'required_claim_refs':row['requires'],
+        'route':'EXTERNAL_OR_UNIMPLEMENTED_REVIEW_ONLY','acceptedClaims':0,'dispatch_authorized':False,'rights_authorized':False}
+def summary(c):
+    return {'format':c['format'],'status':c['status'],'owners':c['owners'],'source_claim_count':c['source_claim_count'],
+        'mapped_claims':len(c['claims']),'new_mappings':sum(x['mapping']['mapping_origin']=='W1_PROPOSED' for x in c['claims'].values()),
+        'reused_pilot':sum(x['mapping']['mapping_origin']=='R10_PILOT_EXACT' for x in c['claims'].values()),
+        'case_views':sum(len(x['case_view_refs']) for x in c['claims'].values()),
+        'case_bindings':sum(len(x['case_binding_ids']) for x in c['claims'].values()),
+        'required_edges_selected':sum(len(x['requires']) for x in c['claims'].values()),
+        'external_required_mappings':c['external_required_mappings'],'catalog_sha256':digest(c),'acceptedClaims':0}
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,default=ROOT);s=p.add_subparsers(dest='command',required=True)
+    s.add_parser('summary');s.add_parser('export')
+    q=s.add_parser('query');q.add_argument('--language',required=True);q.add_argument('--context',action='append');q.add_argument('--match',default='all');q.add_argument('concepts',nargs='+')
+    d=s.add_parser('describe');d.add_argument('claim')
+    a=p.parse_args();c=build(a.root)
+    out=summary(c) if a.command=='summary' else c if a.command=='export' else describe(c,a.claim) if a.command=='describe' else query(c,a.concepts,a.language,a.context or 'UNSPECIFIED',a.match)
+    print(json.dumps(out,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False))
+if __name__=='__main__':main()
