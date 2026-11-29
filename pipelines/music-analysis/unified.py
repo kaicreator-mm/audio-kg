@@ -5,7 +5,7 @@ from collections import Counter
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import acoustic, language_profile as lp, knowledge_bridge as kb
-from knowledge_consumption import runtime as kr
+from knowledge_consumption import runtime as kr, integrity
 P=pathlib.Path; HERE=P(__file__).resolve().parent
 PROFILE='music-analysis-v2'
 DEFAULT_PROFILE=lp.load(HERE/'profiles/my.json')
@@ -16,7 +16,7 @@ def hash_json(x):return hashlib.sha256(canonical(x).encode()).hexdigest()
 def run(args,timeout=180):return subprocess.run([str(x) for x in args],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout).stdout
 
 def open_db(path):
-    db=sqlite3.connect(path,timeout=30);db.execute('PRAGMA journal_mode=WAL');db.execute('PRAGMA foreign_keys=ON');db.executescript('''CREATE TABLE IF NOT EXISTS stage (content_sha TEXT NOT NULL,name TEXT NOT NULL,identity TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(content_sha,name,identity));CREATE TABLE IF NOT EXISTS source (source_id TEXT PRIMARY KEY,content_sha TEXT NOT NULL);CREATE TABLE IF NOT EXISTS attempt(source_id TEXT NOT NULL,stage TEXT NOT NULL,status TEXT NOT NULL,error TEXT,updated REAL NOT NULL,PRIMARY KEY(source_id,stage));CREATE TABLE IF NOT EXISTS completion (source_id TEXT NOT NULL,plan TEXT NOT NULL,content_sha TEXT NOT NULL,PRIMARY KEY(source_id,plan));''');return db
+    db=sqlite3.connect(path,timeout=30);db.execute('PRAGMA journal_mode=WAL');db.execute('PRAGMA foreign_keys=ON');db.executescript('''CREATE TABLE IF NOT EXISTS stage (content_sha TEXT NOT NULL,name TEXT NOT NULL,identity TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(content_sha,name,identity));CREATE TABLE IF NOT EXISTS source (source_id TEXT PRIMARY KEY,content_sha TEXT NOT NULL);CREATE TABLE IF NOT EXISTS attempt(source_id TEXT NOT NULL,stage TEXT NOT NULL,status TEXT NOT NULL,error TEXT,updated REAL NOT NULL,PRIMARY KEY(source_id,stage));CREATE TABLE IF NOT EXISTS completion (source_id TEXT NOT NULL,plan TEXT NOT NULL,content_sha TEXT NOT NULL,PRIMARY KEY(source_id,plan));''');integrity.create(db);return db
 
 def valid_hash(s):return isinstance(s,str) and len(s)==64 and all(x in '0123456789abcdef' for x in s)
 def validated_manifest(m,profile=DEFAULT_PROFILE):
@@ -41,7 +41,8 @@ def stage(db,source,h,name,inputs,fn,validator=None):
     key=identity(name,inputs);hit=db.execute('SELECT payload FROM stage WHERE content_sha=? AND name=? AND identity=?',(h,name,key)).fetchone()
     if hit:
         try:
-            out=json.loads(hit[0])
+            out,stored_inputs=integrity.read(db,h,name,key,identity)
+            if stored_inputs!=inputs:raise ValueError("stage input drift")
             if validator:validator(out)
         except Exception as e:
             with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'FAILED',type(e).__name__,time.time()))
@@ -53,7 +54,7 @@ def stage(db,source,h,name,inputs,fn,validator=None):
         if validator:validator(out)
         data=canonical(out)
         with db:
-            db.execute('INSERT INTO stage VALUES(?,?,?,?)',(h,name,key,data));db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'DONE',None,time.time()))
+            db.execute('INSERT INTO stage VALUES(?,?,?,?)',(h,name,key,data));db.execute('INSERT INTO stage_binding VALUES(?,?,?,?,?)',(h,name,key,canonical(inputs),integrity.digest(out)));db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'DONE',None,time.time()))
         return out,key
     except Exception as e:
         with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'FAILED',type(e).__name__,time.time()))
@@ -99,7 +100,7 @@ def track(db,source_id,src,work,x,config):
     profile=getattr(x,'profile',DEFAULT_PROFILE); lang=lp.language(profile); knowledge=getattr(x,'knowledge',None); measured={}; plans={}
     def prepare(name):
         if knowledge is None:return None
-        plan=kr.method_plan(knowledge,profile,name,x.mode,getattr(x,'asr',[]),kr.from_db(db,h,measured))
+        plan=kr.method_plan(knowledge,profile,name,x.mode,getattr(x,'asr',[]),kr.from_db(db,h,measured,profile,dur))
         plans[name]=plan
         if plan['route'] not in ('RUN_BOUNDED_CANDIDATE','DEFERRED_MISSING_CANDIDATE_INPUT'):
             raise ValueError('knowledge method precondition: '+plan['route'])
@@ -108,18 +109,26 @@ def track(db,source_id,src,work,x,config):
         plan=plans.get(name) or prepare(name)
         if plan is not None and plan['route']=='DEFERRED_MISSING_CANDIDATE_INPUT':
             fn=lambda:{'status':'DEFERRED_MISSING_CANDIDATE_INPUT','reason':plan['reason'],'segments':[],'syllable_alignment':None}
-        if plan is not None:inputs=inputs|{'knowledge_method':plan}
-        out,key=stage(db,source_id,h,name,inputs,fn,validator=(lambda out:kr.validate_observation(name,out)) if knowledge is not None else None);measured[name]={'identity':key,'payload':out};return out,key
+        if plan is not None:inputs=inputs|{'knowledge_method':plan,'knowledge_profile':profile,'duration_s':dur}
+        def validate_candidate(out):
+            kr.validate_observation(name,out,profile,dur,plan)
+            kr.observation.validate_association_sources(name,out,measured)
+        out,key=stage(db,source_id,h,name,inputs,fn,validator=validate_candidate if knowledge is not None else None);measured[name]={'identity':key,'payload':out};return out,key
     def interpret():
         if knowledge is not None:
             refs={n:r for n,m in measured.items() if (r:=kr.reference_for(x.root,h,profile['language'],n,m['identity']))}
-            inputs={'bundle':knowledge['sha256'],'language':lang,'culture':profile['culture'],'namespace':profile['namespace'],'measurements':{n:r['identity'] for n,r in measured.items()},'reference_receipts':{n:r['receipt_sha256'] for n,r in refs.items()}}
-            stage(db,source_id,h,'knowledge_context',inputs,lambda:kr.review(knowledge,profile,kr.from_db(db,h,measured),plans,h,refs))
+            obs=kr.from_db(db,h,measured,profile,dur)
+            inputs={'format':'knowledge-context-binding/3','bundle':knowledge['sha256'],'profile':profile,'duration_s':dur,'mode':x.mode,'backends':list(x.asr),'config':config,'measurements':{n:{'identity':r['identity'],'payload_sha256':integrity.digest(r['payload'])} for n,r in obs.items()},'measurement_order':list(obs),'plans':plans,'reference_receipts':{n:r['receipt_sha256'] for n,r in refs.items()}}
+            expected=kr.review(knowledge,profile,obs,plans,h,refs,x.mode,x.asr)
+            def validate_context(actual):
+                if canonical(actual)!=canonical(expected):raise ValueError('knowledge context drift')
+            stage(db,source_id,h,'knowledge_context',inputs,lambda:expected,validator=validate_context)
+            return identity('knowledge_context',inputs)
     h=acoustic.digest(src);dur=acoustic.probe(src)['duration_s'];cpu=config['cpu_packages']|{'ffmpeg':config['ffmpeg']}
     with db:db.execute('INSERT OR REPLACE INTO source VALUES(?,?)',(source_id,h))
     guard(x.root,x.date,profile=profile)
     record('acoustic',cpu,lambda:f.basic(src));record('harmony_structure',cpu,lambda:f.harmonic_structure(src));record('production',cpu,lambda:f.production(src))
-    if x.mode=='cpu':interpret();return h
+    if x.mode=='cpu':x.last_context_identity=interpret();return h
     # Work directory owned solely by this track. Recreate temporary stems if later stage failed;
     # successful database stages are reused, not treated as complete whole tracks.
     inp=work/'track.wav';transcode(src,inp,44100,2);out=work/'separated';out.mkdir()
@@ -140,7 +149,7 @@ def track(db,source_id,src,work,x,config):
             return transcript(json.loads(dest.read_text()),dur,mid,profile)
         tr,tk=record('asr_'+model,si|{'language':lang,'asr_model':config['models']['demucs_whisper_receipt' if model=='whisper' else 'omni_receipt']},infer)
         record('association_'+model,{'pitch':pk,'asr':tk,'language':lang},lambda:f.link_text_pitch(tr,p,language=profile['language']))
-    interpret();return h
+    x.last_context_identity=interpret();return h
 
 def smoke_receipt_path(x,pid):return x.root/('synthetic-gpu-'+pid+'.json')
 def require_smoke(x,pid):
@@ -166,6 +175,17 @@ def bind_profile(root,profile):
         if (root/'observations.private.sqlite').exists():raise ValueError('unbound legacy DB; use fresh runtime root')
         with p.open('x',encoding='utf-8') as f:f.write(data)
 
+def verify_completion(db,source_id,pid,knowledge,profile,mode,backends,config):
+    row=db.execute('SELECT content_sha FROM completion WHERE source_id=? AND plan=?',(source_id,pid)).fetchone()
+    if not row:return False
+    if knowledge:
+        if pid!=identity('plan',config):raise ValueError('completion plan identity drift')
+        from knowledge_consumption import replay
+        original=db.execute('SELECT content_sha,context_identity FROM completion_binding WHERE source_id=? AND plan=?',(source_id,pid)).fetchone()
+        if not original or original[0]!=row[0] or db.execute('SELECT content_sha FROM source WHERE source_id=?',(source_id,)).fetchone()!=row:raise ValueError('completion binding missing/drift')
+        replay.snapshot(db,knowledge,profile,*original,expected_mode=mode,expected_backends=backends,expected_config=config)
+    return True
+
 def batch(x):
     x.root.mkdir(parents=True,exist_ok=True);os.chmod(x.root,0o700);work=x.root/'work';work.mkdir(exist_ok=True)
     with open(x.root/'pipeline.lock','a') as lock:
@@ -184,7 +204,7 @@ def batch(x):
             ordered=validated_manifest(json.loads(x.manifest.read_text()),x.profile);stats=Counter();attempt=0
             for r in ordered:
                 if attempt>=x.limit:break
-                if db.execute('SELECT 1 FROM completion WHERE source_id=? AND plan=?',(r['id'],pid)).fetchone():continue
+                if verify_completion(db,r['id'],pid,x.knowledge,x.profile,x.mode,x.asr,cfg):continue
                 guard(x.root,x.date,x.mode=='gpu',x.profile)
                 if not 0<r['size']<=acoustic.MAX_BYTES:stats['OUT_OF_PROFILE']+=1;continue
                 attempt+=1
@@ -193,7 +213,9 @@ def batch(x):
                         d=P(d);src=d/('source'+P(r['path']).suffix.lower());run(['rclone','copyto','--no-traverse','--retries','1','--low-level-retries','1',x.profile['remote'].rstrip('/')+'/'+r['path'],src],180)
                         if src.stat().st_size!=r['size']:raise ValueError('source size drift')
                         h=track(db,r['id'],src,d,x,cfg)
-                        with db:db.execute('INSERT INTO completion VALUES(?,?,?)',(r['id'],pid,h))
+                        with db:
+                            db.execute('INSERT INTO completion VALUES(?,?,?)',(r['id'],pid,h))
+                            if x.knowledge:db.execute('INSERT INTO completion_binding VALUES(?,?,?,?)',(r['id'],pid,h,x.last_context_identity))
                     stats['DONE']+=1
                 except Exception as e:
                     with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(r['id'],'track','FAILED',type(e).__name__,time.time()))

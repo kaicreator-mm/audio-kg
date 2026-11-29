@@ -1,4 +1,5 @@
-import copy,json,pathlib,tempfile,unittest
+import copy,json,pathlib,tempfile,unittest,types,sys
+import test_knowledge_runtime as fixtures
 from knowledge_consumption import runtime as kr,semantic as sem,replay
 from knowledge_consumption.conditions import available,claim_conditions,for_rule
 from knowledge_consumption.compile_overlay import MY
@@ -16,7 +17,7 @@ class Semantic(unittest.TestCase):
                 self.assertEqual(sem.restore(s['source_views'][key]),original)
             self.assertEqual([x['edge'] for x in s['dependency_dispositions']],c['required_edges'])
             self.assertTrue(all(x['effective']=='REQUIRED_UNCHANGED' for x in s['dependency_dispositions']))
-        self.assertEqual(sum(bool(c['semantic']['split_proposal']) for c in self.k['claims'].values()),28)
+        self.assertEqual(sum(bool(c['semantic']['split_proposal']) for c in self.k['claims'].values()),32)
         self.assertTrue(all(c['semantic']['split_proposal'] for c in self.k['claims'].values() if c['annotation']['granularity']=='MIXED_REVIEW'))
     def test_concept_discovery_not_stage_roots(self):
         for l in ('my','zh','en','ja'):
@@ -50,15 +51,20 @@ class Semantic(unittest.TestCase):
         self.assertEqual(r['effective'],'REQUIRED_UNCHANGED')
         self.assertIn('COMPARATIVE',r['proposal'])
         self.assertNotIn('K13-CL-LA13@1',sem.query(self.k,['lexical_tone'],'zh')['review_refs'])
+    def actual_context(self,db,profile,root):
+        src=root/'fixture.wav';src.write_bytes(b'R5 synthetic mock')
+        payloads=fixtures.Runtime().payloads()
+        f=types.SimpleNamespace(basic=lambda p:payloads['acoustic'],harmonic_structure=lambda p:payloads['harmony_structure'],production=lambda p:payloads['production'])
+        x=types.SimpleNamespace(mode='cpu',root=root,date=None,profile=profile,knowledge=self.k,asr=[])
+        with patch.dict(sys.modules,{'features':f}),patch('unified.acoustic.probe',return_value={'duration_s':1.}),patch('unified.guard'):
+            h=unified.track(db,'fixture',src,root,x,{'cpu_packages':{},'ffmpeg':'fixture'})
+        return h,x.last_context_identity
     def test_readonly_replay(self):
         with tempfile.TemporaryDirectory() as td:
             db=unified.open_db(P(td)/'db.sqlite');h='a'*64;profile=lp.load(HERE/'profiles/en.json')
             try:
-                payload,i=unified.stage(db,'s',h,'acoustic',{},lambda:{'status':'OBSERVATION_ONLY'})
-                obs={'acoustic':{'identity':i,'payload':payload}}
-                plan={'acoustic':kr.method_plan(self.k,profile,'acoustic','cpu',[],{})}
-                context=kr.review(self.k,profile,obs,plan,h)
-                _,c=unified.stage(db,'s',h,'knowledge_context',{},lambda:context)
+                h,c=self.actual_context(db,profile,P(td))
+                payload=json.loads(db.execute("SELECT payload FROM stage WHERE name='acoustic'").fetchone()[0])
                 db.execute('INSERT INTO completion VALUES(?,?,?)',('s','p',h));db.commit()
                 binding,_,_=replay.snapshot(db,self.k,profile,h,c);pin=replay.digest(binding)
                 before=list(db.iterdump())
@@ -69,20 +75,16 @@ class Semantic(unittest.TestCase):
                 wrong=profile|{'namespace':'music.other'}
                 with self.assertRaises(ValueError):replay.snapshot(db,self.k,wrong,h,c)
                 with db:db.execute("UPDATE stage SET payload=? WHERE content_sha=? AND name='acoustic'",(json.dumps(payload|{'x':2}),h))
-                with self.assertRaisesRegex(ValueError,'snapshot drift'):replay.assess(db,self.k,profile,h,c,pin)
+                with self.assertRaisesRegex(ValueError,'integrity drift'):replay.assess(db,self.k,profile,h,c,pin)
             finally:db.close()
     def test_replay_independent_claim_receipt_fixture(self):
         with tempfile.TemporaryDirectory() as td:
             db=unified.open_db(P(td)/'db.sqlite');h='a'*64;profile=lp.load(HERE/'profiles/en.json')
             try:
-                a,ai=unified.stage(db,'s',h,'acoustic',{},lambda:{'status':'OBSERVATION_ONLY'})
-                p,pi=unified.stage(db,'s',h,'production',{},lambda:{'status':'MEASUREMENT_PROXY','crest_factor':2.})
-                obs={'acoustic':{'identity':ai,'payload':a},'production':{'identity':pi,'payload':p}}
-                plans={n:kr.method_plan(self.k,profile,n,'cpu',[],{} if n=='acoustic' else {'acoustic':obs['acoustic']}) for n in obs}
-                _,ci=unified.stage(db,'s',h,'knowledge_context',{},lambda:kr.review(self.k,profile,obs,plans,h))
+                h,ci=self.actual_context(db,profile,P(td))
                 binding,_,_=replay.snapshot(db,self.k,profile,h,ci);pin=replay.digest(binding)
                 claim='K09-CL-MP16@1';ref=b'independent reference TEST FIXTURE only'
-                r={'format':'audio-kg-independent-reference/2','status':'INDEPENDENT_VERIFIED','snapshot_sha256':pin,'stage':'production','claim_ref':claim,'reference_sha256':kr.sha(ref),'reference_conditions':self.k['claims'][claim]['semantic']['reference_conditions'],'review_receipt':'SYNTHETIC_TEST_ONLY'}
+                r={'format':'audio-kg-independent-reference/3','status':'INDEPENDENT_VERIFIED','snapshot_sha256':pin,'stage':'production','claim_ref':claim,'reference_sha256':kr.sha(ref),'reference_conditions':sorted([{'kind':x['kind'],'category':x['category'],'status':'INDEPENDENTLY_CONFIRMED'} for x in self.k['claims'][claim]['semantic']['typed_contract']['reference_dimensions']],key=lambda x:x['kind']),'review_receipt':'SYNTHETIC_TEST_ONLY'}
                 raw=kr.canonical(r).encode();before=list(db.iterdump())
                 def states(result):return next(x['replay_advisory_states'] for x in result['review']['review_rules'] if x['policy']=='production')
                 self.assertEqual(states(replay.assess(db,self.k,profile,h,ci,pin,[(raw,ref)]))[claim],'INSUFFICIENT_EVIDENCE')
@@ -91,6 +93,10 @@ class Semantic(unittest.TestCase):
                     self.assertEqual(states(result)[claim],'APPLICABLE')
                     self.assertEqual(states(result)['K09-CL-MP40@1'],'INSUFFICIENT_EVIDENCE')
                     self.assertEqual(states(replay.assess(db,self.k,profile,h,ci,pin,[(raw,b'wrong')]))[claim],'INSUFFICIENT_EVIDENCE')
+                    for bad in [r|{'format':'audio-kg-independent-reference/2'},r|{'reference_conditions':r['reference_conditions'][:-1]},r|{'reference_conditions':[dict(x,status='UNKNOWN') for x in r['reference_conditions']]}]:
+                        wrong=kr.canonical(bad).encode()
+                        with patch.object(replay,'APPROVED_REPLAY_RECEIPTS',frozenset({kr.sha(wrong)})):
+                            self.assertEqual(states(replay.assess(db,self.k,profile,h,ci,pin,[(wrong,ref)]))[claim],'INSUFFICIENT_EVIDENCE')
                     self.assertFalse(result['reference_approval']);self.assertEqual(result['acceptedClaims'],0)
                 self.assertFalse(replay.APPROVED_REPLAY_RECEIPTS);self.assertEqual(list(db.iterdump()),before)
             finally:db.close()

@@ -4,7 +4,7 @@ from unittest.mock import patch
 import numpy as np
 import soundfile as sf
 import features,unified,language_profile as lp
-from knowledge_consumption import runtime as kr
+from knowledge_consumption import runtime as kr,replay
 from knowledge_consumption.compile_overlay import MY
 P=pathlib.Path;HERE=P(__file__).resolve().parent
 class KnowledgeAudio(unittest.TestCase):
@@ -27,8 +27,23 @@ class KnowledgeAudio(unittest.TestCase):
                         self.assertEqual(r['method_plans']['harmony_structure']['route'],'RUN_BOUNDED_CANDIDATE')
                         self.assertIn('K10-CL-EV07@1',r['method_plans']['harmony_structure']['knowledge_basis'])
                         self.assertTrue(all(not q['reference_verified'] for q in r['review_rules']))
+                        b,_,_=replay.snapshot(db,k,profile,h,x.last_context_identity)
+                        self.assertEqual(replay.assess(db,k,profile,h,x.last_context_identity,replay.digest(b))['acceptedClaims'],0)
                         if l!='my':
                             self.assertTrue(all(not MY&set(q['review_refs']) for q in r['review_rules']))
+    def test_real_silence_remains_missing(self):
+        k=kr.load()
+        with tempfile.TemporaryDirectory() as td:
+            root=P(td);src=root/'silence.wav';sf.write(src,np.zeros(22050*2),22050)
+            profile=lp.load(HERE/'profiles/en.json')
+            x=types.SimpleNamespace(mode='cpu',root=root,date=None,profile=profile,knowledge=k,asr=[])
+            with contextlib.closing(unified.open_db(root/'db.sqlite')) as db,patch('unified.guard'):
+                h=unified.track(db,'silence',src,root,x,{'cpu_packages':{'test':'synthetic'},'ffmpeg':'actual'})
+                b,old,_=replay.snapshot(db,k,profile,h,x.last_context_identity)
+                r=replay.assess(db,k,profile,h,x.last_context_identity,replay.digest(b))
+                self.assertNotIn('chord_candidates',r['candidate_inputs_available'])
+                self.assertNotIn('level_proxies',r['candidate_inputs_available'])
+                self.assertEqual(r['acceptedClaims'],0)
     def test_language_neutral_text_pitch(self):
         pitch={'frames':[[.5,440.,.1]]}
         for l,text in [('my','မြန်မာ'),('zh','中文'),('en','hello'),('ja','日本語')]:

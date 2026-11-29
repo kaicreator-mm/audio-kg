@@ -15,15 +15,15 @@ def available(observations,content_sha=None):
         # Candidate presence is not reference correctness. Only explicitly supported
         # fields are mapped; absence of other fields is never silently assumed.
         if stage=="vocal_pitch":
-            if nonempty_valid(p.get("frames"),lambda v:isinstance(v,list) and len(v)==3 and all(num(x) for x in v) and v[0]>=0 and v[1]>0 and v[2]>=0):add("pitch_frames",stage,i)
+            if nonempty_valid(p.get("frames"),lambda v:isinstance(v,list) and len(v)==3 and all(num(x) for x in v) and v[0]>=0 and 65<=v[1]<=1200 and v[2]>=.005):add("pitch_frames",stage,i)
             if nonempty_valid(p.get("note_candidates"),lambda v:span(v) and type(v.get("midi")) is int):add("note_candidates",stage,i)
         elif stage.startswith("asr_"):
             segments=p.get("segments")
             if isinstance(segments,list) and segments and all(isinstance(s,dict) and num(s.get("start")) and num(s.get("end")) and 0<=s["start"]<=s["end"] and isinstance(s.get("text"),str) for s in segments) and any(s["text"].strip() and s["start"]<s["end"] for s in segments):add("transcript",stage,i)
         elif stage=="harmony_structure":
-            if nonempty_valid(p.get("chord_windows"),lambda v:span(v) and (v.get("label") is None or isinstance(v["label"],str))) and any(v["label"] for v in p["chord_windows"]):add("chord_candidates",stage,i)
+            if p.get("status")!="NEAR_SILENCE" and nonempty_valid(p.get("chord_windows"),lambda v:span(v) and "label" in v and (v["label"] is None or isinstance(v["label"],str))) and any(v["label"] for v in p["chord_windows"]):add("chord_candidates",stage,i)
         elif stage=="production":
-            if any(num(p.get(k)) for k in ("crest_factor","one_second_rms_p10_p90_db")):add("level_proxies",stage,i)
+            if any(num(p.get(k)) and p[k]>=(1-1e-8 if k=="crest_factor" else 0) for k in ("crest_factor","one_second_rms_p10_p90_db")):add("level_proxies",stage,i)
         elif stage=="separation":
             stems=p.get("stems")
             if isinstance(stems,dict) and set(stems)=={"vocals","bass","drums","other"} and all(isinstance(x,str) and HEX.fullmatch(x) for x in stems.values()):add("estimated_stems",stage,i)
@@ -37,7 +37,7 @@ def claim_conditions(claim,found):
     # Unknown observation types are explicitly unmeasured, not rejected as false.
     inputs=[{"kind":k,"state":"CANDIDATE_PRESENT" if k in found else "UNMEASURED_OR_UNAVAILABLE","bindings":found.get(k,[])} for k in spec["candidate_inputs"]]
     return {"candidate_inputs":inputs,"reference_conditions":[{"kind":k,"state":"INDEPENDENT_REFERENCE_REQUIRED"} for k in spec["reference_conditions"]],
-            "scope":claim["scope"],"missing_candidate_inputs":[x["kind"] for x in inputs if x["state"]!="CANDIDATE_PRESENT"],"admission":"NONE"}
+            "typed_contract":spec["typed_contract"],"scope":claim["scope"],"missing_candidate_inputs":[x["kind"] for x in inputs if x["state"]!="CANDIDATE_PRESENT"],"admission":"NONE"}
 
 def for_rule(observations,stage,content_sha):
     """Do not satisfy one backend's transcript requirement using another backend."""

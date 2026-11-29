@@ -19,7 +19,7 @@ def annotate(i,c,claims,policies):
     facets=sorted(k for k,v in GROUPS.items() if i in v)
     duplicates={}
     for name,text in (("statement",c["claim"]["statement"]),("condition",c["context"]["condition"]),("limits",c["claim"]["limits"])):
-        parts=[x.strip() for x in re.split(r"[；;]",text) if len(x.strip())>=12]
+        parts=[x.strip() for x in re.split(r"[；;]",text) if x.strip()]
         repeated=sorted({v for v in parts if parts.count(v)>1})
         if repeated:duplicates[name]=repeated
     return {"facets":facets,"tasks":sorted(tasks),"source_kind":c["claim"]["kind"],

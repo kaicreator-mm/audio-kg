@@ -2,24 +2,25 @@
 import copy,json,pathlib,tempfile,types,unittest,sys
 from unittest.mock import patch
 import unified,language_profile as lp
-from knowledge_consumption import runtime as kr
+from knowledge_consumption import runtime as kr,replay
 from knowledge_consumption.compile_overlay import MY
 P=pathlib.Path;HERE=P(__file__).resolve().parent
 class Runtime(unittest.TestCase):
     @classmethod
     def setUpClass(cls):cls.k=kr.load()
     def profile(self,l):return lp.load(HERE/'profiles'/f'{l}.json')
-    def payloads(self,text='test',frames=None):
-        return {'acoustic':{'status':'OBSERVATION_ONLY'},'harmony_structure':{'status':'CANDIDATE'},'production':{'status':'MEASUREMENT_PROXY'},'separation':{'status':'ESTIMATED_STEMS'},'arrangement':{'status':'ESTIMATED_STEM_ACTIVITY'},'vocal_pitch':{'status':'UNVERIFIED_F0_CANDIDATE','frames':[[.5,440.,.1]] if frames is None else frames},'asr_omni':{'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','segments':[{'start':0.,'end':1.,'text':text}]}}
-    def obs(self,text='test',frames=None):return {k:{'identity':'a'*64,'payload':v} for k,v in self.payloads(text,frames).items()}
+    def payloads(self,text='test',frames=None,language='en'):
+        stems={n:{'rms':.1,'windows':[{'start_s':0,'end_s':1,'rms':.1}]} for n in ('vocals','bass','drums','other')}
+        return {'acoustic':{'status':'OBSERVATION_ONLY','rms_linear':.1,'peak_linear':.2,'decoded_seconds':1.},'harmony_structure':{'status':'CANDIDATE','chord_windows':[],'boundary_candidates_s':[],'repetition_pairs':[],'vector':[0.]*40},'production':{'status':'MEASUREMENT_PROXY','crest_factor':2.,'one_second_rms_p10_p90_db':0.,'stereo':None},'separation':{'status':'ESTIMATED_STEMS','stems':{n:'a'*64 for n in stems},'duration_s':3.},'arrangement':{'status':'ESTIMATED_STEM_ACTIVITY','stems':stems},'vocal_pitch':{'status':'UNVERIFIED_F0_CANDIDATE','frames':[[.5,440.,.1]] if frames is None else frames,'note_candidates':[],'windows':[]},'asr_omni':{'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','model':'omniASR_CTC_1B_v2','language':'UNCONDITIONED','target_language':lp.language(self.profile(language))['omni'],'segments':[{'start':0.,'end':1.,'text':text}]}}
+    def obs(self,text='test',frames=None,language='en'):return {k:{'identity':'a'*64,'payload':v} for k,v in self.payloads(text,frames,language).items()}
     def test_method_decisions(self):
         for l in ('my','zh','en','ja'):
             p=self.profile(l)
             self.assertEqual(kr.method_plan(self.k,p,'separation','cpu',[],{})['route'],'METHOD_NOT_ENABLED')
             self.assertEqual(kr.method_plan(self.k,p,'asr_omni','gpu',['omni'],{})['route'],'NEED_PREREQUISITES')
-            self.assertEqual(kr.method_plan(self.k,p,'association_omni','gpu',['omni'],self.obs())['route'],'RUN_BOUNDED_CANDIDATE')
+            self.assertEqual(kr.method_plan(self.k,p,'association_omni','gpu',['omni'],self.obs(language=l))['route'],'RUN_BOUNDED_CANDIDATE')
             for text,frames,reason in [(' ',None,'NO_NONEMPTY_TRANSCRIPT'),('x',[],'NO_PITCH_CANDIDATE_FRAMES'),('x',[[2.,440.,.1]],'NO_TEXT_PITCH_OVERLAP')]:
-                plan=kr.method_plan(self.k,p,'association_omni','gpu',['omni'],self.obs(text,frames))
+                plan=kr.method_plan(self.k,p,'association_omni','gpu',['omni'],self.obs(text,frames,language=l))
                 self.assertEqual(plan['route'],'DEFERRED_MISSING_CANDIDATE_INPUT');self.assertEqual(plan['reason'],reason)
                 self.assertFalse(plan['execution_authorized_by_knowledge'])
     def test_missing_method_basis(self):
@@ -66,10 +67,10 @@ class Runtime(unittest.TestCase):
     def test_measurement_binding(self):
         with tempfile.TemporaryDirectory() as td:
             db=unified.open_db(P(td)/'db.sqlite');h='a'*64
-            v,key=unified.stage(db,'fixture',h,'acoustic',{},lambda:{'status':'OBSERVATION_ONLY'})
+            v,key=unified.stage(db,'fixture',h,'acoustic',{},lambda:self.payloads()['acoustic'])
             self.assertEqual(kr.from_db(db,h,{'acoustic':{'identity':key,'payload':v}})['acoustic']['payload'],v)
             with self.assertRaisesRegex(ValueError,'drift'):kr.from_db(db,h,{'acoustic':{'identity':key,'payload':{'status':'MEASUREMENT_PROXY'}}})
-            with self.assertRaisesRegex(ValueError,'drift'):kr.from_db(db,'b'*64,{'acoustic':{'identity':key,'payload':v}})
+            with self.assertRaisesRegex(ValueError,'binding missing'):kr.from_db(db,'b'*64,{'acoustic':{'identity':key,'payload':v}})
             bad,key2=unified.stage(db,'fixture',h,'acoustic',{'variant':2},lambda:{'status':'HUMAN_VERIFIED'})
             with self.assertRaisesRegex(ValueError,'status'):kr.from_db(db,h,{'acoustic':{'identity':key2,'payload':bad}})
             db.close()
@@ -94,10 +95,10 @@ class Runtime(unittest.TestCase):
     def test_mock_gpu_actual_deferral(self):
         for l,text,frames,reason in [('my','မြန်မာ',[],'NO_PITCH_CANDIDATE_FRAMES'),('zh','中文',[[.5,440.,.1]],None),('en','',None,'NO_NONEMPTY_TRANSCRIPT'),('ja','日本語',[[2.,440.,.1]],'NO_TEXT_PITCH_OVERLAP')]:
             with self.subTest(language=l),tempfile.TemporaryDirectory() as td:
-                root=P(td);src=root/'fixture.wav';src.write_bytes(b'fixture');payload=self.payloads(text,frames)
+                root=P(td);src=root/'fixture.wav';src.write_bytes(b'fixture');payload=self.payloads(text,frames,l);payload['acoustic']['decoded_seconds']=3.
                 x=types.SimpleNamespace(mode='gpu',root=root,date='fixture',profile=self.profile(l),knowledge=self.k,asr=['omni'],gpu_root=root,omni_root=root)
                 db=unified.open_db(root/'db.sqlite');calls=[]
-                def associate(*args,**kwargs):calls.append(kwargs['language']);return {'status':'CHUNK_ASSOCIATION_ONLY','segments':[],'syllable_alignment':None}
+                def associate(*args,**kwargs):calls.append(kwargs['language']);return {'status':'CHUNK_ASSOCIATION_ONLY','segments':[{'start_s':0.,'end_s':1.,'text_codepoint_count':len(text),'language_declared':l,'pitch_samples':1,'median_hz':440.,'span_semitones':0.}],'syllable_alignment':None}
                 f=types.SimpleNamespace(basic=lambda p:payload['acoustic'],harmonic_structure=lambda p:payload['harmony_structure'],production=lambda p:payload['production'],arrangement=lambda p:payload['arrangement'],pitch=lambda p:payload['vocal_pitch'],link_text_pitch=associate)
                 def worker(py,action,modelroot,src,dst,runroot,day,profile):
                     if action=='separate':
@@ -112,6 +113,8 @@ class Runtime(unittest.TestCase):
                 self.assertEqual(a['status'],'DEFERRED_MISSING_CANDIDATE_INPUT' if reason else 'CHUNK_ASSOCIATION_ONLY')
                 self.assertEqual(calls,[] if reason else [l])
                 if reason:self.assertEqual(a['reason'],reason)
+                binding,_,_=replay.snapshot(db,self.k,x.profile,h,x.last_context_identity)
+                self.assertEqual(replay.assess(db,self.k,x.profile,h,x.last_context_identity,replay.digest(binding))['acceptedClaims'],0)
                 db.close()
     def test_exact_overlay(self):
         self.assertEqual(len(self.k['claims']),44)

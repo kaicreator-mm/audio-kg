@@ -44,8 +44,8 @@ K15-CL-GV01|rights,provenance|contribution_identity|independent_role_and_rights_
 K15-CL-GV07|rights,provenance|content_identity|work_take_stem_project_mix_file_identity_reference
 K15-CL-GV14|rights,authorization|authorization_document|subject_project_operator_use_territory_term_audience_approval
 K15-CL-GV17|rights,authorization|authorization_document|exact_subject_project_operator_local_use_term_audience_approval
-K15-CL-GV20|rights,privacy|data_flow|linkability_and_access_scope_reference
-K15-CL-GV21|rights,provenance|data_flow|source_qualification_and_derivation_chain_reference
+K15-CL-GV20|rights,privacy,data_flow|data_flow|linkability_and_access_scope_reference
+K15-CL-GV21|rights,provenance,data_flow|data_flow|source_qualification_and_derivation_chain_reference
 K16-CL-MU03|culture,similarity|similarity_candidate|dated_reliable_contact_or_adaptation_evidence
 K16-CL-MU16|culture,identity|language_observation|community_self_identification_or_documented_work_context
 K16-CL-MU22|tuning,culture,myanmar_tradition|native_frequency,mapping_rule|instrument_repertoire_athan_usage_and_native_reference
@@ -103,6 +103,10 @@ def restore(view):
     return s
 # Narrow expert-review proposals, not new claim IDs or admitted assertions.
 SPLITS={
+ "K01-CL-02-06-01@1":["representation_fidelity","quantization_method","cultural_non_equivalence"],
+ "K07-CL-AC05@1":["harmonic_index","overtone_index","mathematical_period","perceived_pitch","ideal_pipe_boundary"],
+ "K09-CL-MP16@1":["integrated_loudness","sample_peak","true_peak","lra","proxy_limit"],
+ "K17-CL-MC22@1":["study_population","stimulus_and_task","reported_statistic","non_generalization"],
  "K01-CL-05-05-01@1":["functional_model_scope","progression_example","isolated_label_limit"],
  "K02-CL-CO-04@1":["comparison_protocol","intent_and_hard_constraints","aesthetic_validation"],
  "K02-CL-CO-35@1":["direction_prescreen","surface_reading_condition","intelligibility_limit"],

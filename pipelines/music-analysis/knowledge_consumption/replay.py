@@ -7,41 +7,76 @@ from . import runtime as kr
 from .conditions import available,for_rule
 APPROVED_REPLAY_RECEIPTS=frozenset()
 def digest(obj):return kr.sha(kr.canonical(obj).encode())
-def snapshot(db,bundle,profile,content_sha,context_identity):
+def snapshot(db,bundle,profile,content_sha,context_identity,expected_mode=None,expected_backends=None,expected_config=None):
+    from unified import identity
+    from . import integrity
+    import language_profile as lp
     if not all(isinstance(x,str) and kr.HEX.fullmatch(x) for x in (content_sha,context_identity)):raise ValueError("invalid identity")
-    row=db.execute("SELECT payload FROM stage WHERE content_sha=? AND name='knowledge_context' AND identity=?",(content_sha,context_identity)).fetchone()
-    if not row:raise ValueError("context missing")
-    old=json.loads(row[0])
-    if old.get("status")!="CANDIDATE_KG_GUIDED_REVIEW_REQUIRED":raise ValueError("context status drift")
-    if old.get("kg_sha256")!=bundle["sha256"] or old.get("language")!=profile["language"] or old.get("namespace")!=profile["namespace"] or old.get("culture_declared")!=profile["culture"] or old.get("acceptedClaims")!=0:raise ValueError("context/profile drift")
-    observations={};seen=set()
-    for rule in old["review_rules"]:
-        n=rule["observation_stage"];i=rule["stage_identity"]
-        if n is None:continue
-        if n in seen:raise ValueError("duplicate observation binding")
-        seen.add(n)
-        r=db.execute("SELECT payload FROM stage WHERE content_sha=? AND name=? AND identity=?",(content_sha,n,i)).fetchone()
-        if not r:raise ValueError("observation missing")
-        observations[n]={"identity":i,"payload":json.loads(r[0])}
-    obs=kr.from_db(db,content_sha,observations)
-    if set(obs)!=set(old["method_plans"]):raise ValueError("plan/observation drift")
-    # Explicit expected snapshot digest from the reviewer must be checked before replay.
-    # Binds actual payload content in addition to stage keys (which are input identities).
+    lp.validate(profile)
+    old,inputs=integrity.read(db,content_sha,'knowledge_context',context_identity,identity)
+    fields={'format','bundle','profile','duration_s','mode','backends','config','measurements','measurement_order','plans','reference_receipts'}
+    if set(inputs)!=fields or inputs['format']!='knowledge-context-binding/3' or inputs['bundle']!=bundle['sha256'] or inputs['profile']!=profile or inputs['reference_receipts']!= {}:raise ValueError("context/profile binding drift")
+    mode,backends,duration,cfg=inputs['mode'],inputs['backends'],inputs['duration_s'],inputs['config']
+    if mode not in ('cpu','gpu') or not isinstance(backends,list) or len(backends)!=len(set(backends)) or not set(backends)<=set(profile['asr_backends']) or (mode=='cpu' and backends):raise ValueError("context plan drift")
+    if expected_mode is not None and mode!=expected_mode or expected_backends is not None and backends!=expected_backends:raise ValueError("completion plan drift")
+    if expected_config is not None and cfg!=expected_config:raise ValueError("completion config drift")
+    if not isinstance(cfg,dict) or not isinstance(cfg.get('cpu_packages'),dict) or not isinstance(cfg.get('ffmpeg'),str) or not kr.finite(duration) or not .5<=duration<=600:raise ValueError("historical config/duration drift")
+    if 'profile' in cfg and cfg['profile']!=profile or 'mode' in cfg and cfg['mode']!=mode or 'asr' in cfg and cfg['asr']!=backends or 'knowledge_bundle_sha256' in cfg and cfg['knowledge_bundle_sha256']!=bundle['sha256']:raise ValueError("historical config binding drift")
+    cpu=cfg['cpu_packages']|{'ffmpeg':cfg['ffmpeg']}
+    order=['acoustic','harmony_structure','production']
+    if mode=='gpu':
+        order+=['separation','arrangement','vocal_pitch']
+        for backend in backends:order+=['asr_'+backend,'association_'+backend]
+    if inputs['measurement_order']!=order or set(inputs['measurements'])!=set(order) or set(inputs['plans'])!=set(order):raise ValueError("context stage set drift")
+    obs={};plans={}
+    for n in order:
+        entry=inputs['measurements'][n]
+        if set(entry)!={'identity','payload_sha256'} or not kr.HEX.fullmatch(entry['identity']):raise ValueError("measurement identity drift")
+        p,stage_inputs=integrity.read(db,content_sha,n,entry['identity'],identity)
+        plan=kr.method_plan(bundle,profile,n,mode,backends,obs)
+        if plan!=inputs['plans'][n] or stage_inputs.get('knowledge_method')!=plan or stage_inputs.get('knowledge_profile')!=profile or stage_inputs.get('duration_s')!=duration or digest(p)!=entry['payload_sha256']:raise ValueError("historical measurement/plan drift")
+        if plan['route'] not in ('RUN_BOUNDED_CANDIDATE','DEFERRED_MISSING_CANDIDATE_INPUT'):raise ValueError("historical method prohibited")
+        if n in ('acoustic','harmony_structure','production'):expected_inputs=cpu
+        elif n=='separation':expected_inputs={'model':cfg['models']['demucs_whisper_receipt'],'stems':p['stems']}
+        else:
+            sep=obs['separation']['payload']
+            si={'model':cfg['models']['demucs_whisper_receipt'],'stems':sep['stems']}
+            if n in ('arrangement','vocal_pitch'):expected_inputs=cpu|si
+            elif n.startswith('asr_'):
+                backend=n.split('_',1)[1]
+                expected_inputs=si|{'language':lp.language(profile),'asr_model':cfg['models']['demucs_whisper_receipt' if backend=='whisper' else 'omni_receipt']}
+            else:
+                backend=n.split('_',1)[1]
+                expected_inputs={'pitch':obs['vocal_pitch']['identity'],'asr':obs['asr_'+backend]['identity'],'language':lp.language(profile)}
+        expected_inputs=expected_inputs|{'knowledge_method':plan,'knowledge_profile':profile,'duration_s':duration}
+        if stage_inputs!=expected_inputs:raise ValueError("historical stage inputs/config drift")
+        kr.validate_observation(n,p,profile,duration,plan)
+        kr.observation.validate_association_sources(n,p,obs)
+        if n.startswith('association_'):
+            backend=n.split('_',1)[1]
+            if stage_inputs.get('pitch')!=obs['vocal_pitch']['identity'] or stage_inputs.get('asr')!=obs['asr_'+backend]['identity']:raise ValueError("association source binding drift")
+        if n=='separation' and stage_inputs.get('stems')!=p.get('stems'):raise ValueError("separation source binding drift")
+        if n in ('arrangement','vocal_pitch') or n.startswith('asr_'):
+            sep=obs['separation']['payload']
+            if stage_inputs.get('stems')!=sep['stems']:raise ValueError("stem source binding drift")
+        obs[n]={'identity':entry['identity'],'payload':p};plans[n]=plan
+    expected=kr.review(bundle,profile,obs,plans,content_sha,mode=mode,backends=backends)
+    if kr.canonical(old)!=kr.canonical(expected):raise ValueError("historical context semantic drift")
     binding={"content_sha":content_sha,"context_identity":context_identity,"context_payload_sha256":digest(old),
-             "overlay_sha256":bundle["sha256"],"profile_sha256":digest(profile),
-             "measurements":{n:{"identity":r["identity"],"payload_sha256":digest(r["payload"])} for n,r in sorted(obs.items())}}
+             "original_inputs_sha256":digest(inputs),"overlay_sha256":bundle["sha256"],"profile_sha256":digest(profile),
+             "measurements":inputs['measurements']}
     return binding,old,obs
 def qualified(receipt,reference,binding,stage,claim,required):
-    """Pinned independent v2 receipt, exact payload/snapshot and per-claim conditions.
+    """Pinned independent v3 receipt, exact payload/snapshot and per-claim conditions.
     An approval registry entry is a separate authority decision, not a local assertion.
     """
     if not isinstance(receipt,bytes) or len(receipt)>1024*1024 or kr.sha(receipt) not in APPROVED_REPLAY_RECEIPTS:return False
     if not isinstance(reference,bytes) or len(reference)>8*1024**2:return False
     try:
         r=json.loads(receipt)
-        expected={"format":"audio-kg-independent-reference/2","status":"INDEPENDENT_VERIFIED",
+        expected={"format":"audio-kg-independent-reference/3","status":"INDEPENDENT_VERIFIED",
           "snapshot_sha256":digest(binding),"stage":stage,"claim_ref":claim,
-          "reference_sha256":kr.sha(reference),"reference_conditions":sorted(required)}
+          "reference_sha256":kr.sha(reference),"reference_conditions":sorted([{"kind":d["kind"],"category":d["category"],"status":"INDEPENDENTLY_CONFIRMED"} for d in required],key=lambda d:d["kind"])}
         return set(r)==set(expected)|{"review_receipt"} and all(r[k]==v for k,v in expected.items()) and isinstance(r["review_receipt"],str) and bool(r["review_receipt"].strip())
     except (ValueError,TypeError,KeyError):return False
 
@@ -51,7 +86,10 @@ def assess(db,bundle,profile,content_sha,context_identity,expected_snapshot_sha2
     if not isinstance(receipts,(tuple,list)) or len(receipts)>44:raise ValueError("receipt bounds")
     if kr.APPROVED_REFERENCE_DIGESTS:raise RuntimeError("LEGACY_REFERENCE_ADMISSION_DISABLED")
     found=available(obs,content_sha)
-    result=kr.review(bundle,profile,obs,old["method_plans"],content_sha,{})
+    from . import integrity
+    from unified import identity
+    _,original=integrity.read(db,content_sha,'knowledge_context',context_identity,identity)
+    result=kr.review(bundle,profile,obs,old["method_plans"],content_sha,{},original['mode'],original['backends'])
     used=set()
     for rule in result["review_rules"]:
         stage=rule["observation_stage"]
@@ -64,12 +102,14 @@ def assess(db,bundle,profile,content_sha,context_identity,expected_snapshot_sha2
             if rule["claim_states"][i]=="NOT_APPLICABLE" or "NOT_APPLICABLE" in deps:status="NOT_APPLICABLE"
             elif i not in allowed or scope["usage"]!="REVIEW_GUIDANCE_ONLY" or scope["tradition"] is not None or scope["vocal_mode"] is not None or not set(spec["candidate_inputs"])<=set(scoped) or any(x!="APPLICABLE" for x in deps):status="INSUFFICIENT_EVIDENCE"
             else:
-                matches=[j for j,v in enumerate(receipts) if isinstance(v,(tuple,list)) and len(v)==2 and qualified(v[0],v[1],binding,stage,i,spec["reference_conditions"])]
+                matches=[j for j,v in enumerate(receipts) if isinstance(v,(tuple,list)) and len(v)==2 and qualified(v[0],v[1],binding,stage,i,spec["typed_contract"]["reference_dimensions"])]
                 used.update(matches);status="APPLICABLE" if matches else "INSUFFICIENT_EVIDENCE"
             states[i]=status;return status
         for i in rule["claim_states"]:walk(i)
         rule["replay_advisory_states"]=states
-    return {"format":"audio-kg-reference-replay-candidate/2","status":"REVIEW_REQUIRED_PINNED_REFERENCE_PRESENT" if used else "REVIEW_REQUIRED_NO_APPROVED_REFERENCE",
+        rule["replay_dependency_dispositions"]={i:[dict(e,dependency_state=states[e["to"]],
+            route=("ORIGINAL_REQUIRED_PENDING_ROLE_REVIEW" if e["role"]!="NECESSARY_METRIC_PREMISE" else "REQUIRED_METRIC_ADVISORY")) for e in bundle["claims"][i]["semantic"]["typed_contract"]["proposed_edges"]] for i in states}
+    return {"format":"audio-kg-reference-replay-candidate/3","status":"REVIEW_REQUIRED_PINNED_REFERENCE_PRESENT" if used else "REVIEW_REQUIRED_NO_APPROVED_REFERENCE",
             "snapshot":binding,"snapshot_sha256":digest(binding),"ignored_unapproved_receipt_count":len(receipts)-len(used),
             "qualified_receipt_count":len(used),"prior_context_unchanged":True,"measurement_reexecution":False,"acceptedClaims":0,
             "reference_approval":False,"review":result,
