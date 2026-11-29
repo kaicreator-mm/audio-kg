@@ -60,8 +60,11 @@ def compile(root):
     policies={n:list(v["roots"]) for n,v in old["policy"].items()}
     # Explicit per-claim annotation, not a rewrite of Claim.kind or source assertions.
     from .annotations import annotate
+    from .semantic import annotate_semantics,CONTRACTS
+    need(set(CONTRACTS)==set(claims),"semantic contract coverage")
     for i in claims:
         claims[i]["annotation"]=annotate(i,claims[i],claims,policies)
+        claims[i]["semantic"]=annotate_semantics(i,claims[i])
     return {"format":"audio-kg-consumption-overlay/2","status":"CANDIDATE_RESEARCH_ONLY","acceptedClaims":0,"base":BASE,"tree":TREE,"packids":packids,"policies":policies,"claims":claims}
 if __name__=="__main__":
     d=compile(sys.argv[1]);pathlib.Path(sys.argv[2]).write_text(json.dumps(d,ensure_ascii=False,sort_keys=True,indent=2)+"\n")

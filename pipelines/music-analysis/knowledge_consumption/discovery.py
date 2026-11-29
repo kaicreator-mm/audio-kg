@@ -17,6 +17,16 @@ def discover(d,task,language,tradition=None):
     if tradition not in (None,"MYANMAR_TRADITION_VERIFIED","OTHER_VERIFIED"):raise ValueError("unknown tradition")
     c=d["claims"];roots=list(d["policies"][task])
     if task=="association" and language=="my":roots+=d["policies"]["association_my"]
+    out=resolve_roots(d,roots,language,tradition)
+    method,need=METHODS[task]
+    return out|{"task":task,"language":language,"status":"REVIEW_REQUIRED","method_candidate":method,
+            "missing_evidence":[need],"next_action":"REQUEST_INDEPENDENT_REFERENCE",
+            "dispatch_authorized":False,"acceptedClaims":0}
+
+def resolve_roots(d,roots,language,tradition=None):
+    if d["format"]!="audio-kg-consumption-overlay/2" or d["acceptedClaims"]!=0 or language not in LANGS:raise ValueError("overlay or language")
+    if tradition not in (None,"MYANMAR_TRADITION_VERIFIED","OTHER_VERIFIED"):raise ValueError("unknown tradition")
+    c=d["claims"]
     # Evaluate all dependencies including those of rejected roots, with explicit cycle detection.
     results={};active=set()
     def walk(i):
@@ -42,8 +52,4 @@ def discover(d,task,language,tradition=None):
     for i in roots:retain(i)
     visible=sorted(visible)
     blocked=sorted(i for i in roots if results[i]=="NOT_APPLICABLE")
-    method,need=METHODS[task]
-    return {"task":task,"language":language,"status":"REVIEW_REQUIRED","claim_states":results,
-            "review_refs":visible,"rejected_roots":blocked,"method_candidate":method,
-            "missing_evidence":[need],"next_action":"REQUEST_INDEPENDENT_REFERENCE",
-            "dispatch_authorized":False,"acceptedClaims":0}
+    return {"claim_states":results,"review_refs":visible,"rejected_roots":blocked}

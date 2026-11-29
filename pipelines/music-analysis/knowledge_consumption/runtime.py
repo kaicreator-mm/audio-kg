@@ -2,11 +2,12 @@
 import hashlib,json,math,pathlib,re
 from .compile_overlay import BASE,TREE,LANGS,MY
 from .discovery import discover
+from .conditions import for_rule,claim_conditions
 HERE=pathlib.Path(__file__).resolve().parents[1]
 # The actual reference authority is deliberately empty until an independently reviewed
 # exact receipt is admitted in a later change. No CLI/profile input can populate it.
 APPROVED_REFERENCE_DIGESTS=frozenset()
-OVERLAY_SHA="d2a87f625b28bd3704301103a39ef96a089efc7ba55388018f77e78c7c8b6b2f"
+OVERLAY_SHA="78c46d74d2f8b4726dbc65a7d051e72ceb0276b632f5eb01e7f4c533b8d527cb"
 HEX=re.compile(r"[a-f0-9]{64}")
 METHODS={
  "acoustic":("spectral_and_periodicity_candidates",()),
@@ -182,8 +183,10 @@ def method_plan(bundle,profile,stage,mode,backends,observations):
             "execution_authorized_by_knowledge":False,"discovery":disc}
 def review(bundle,profile,observations,plans,content_sha=None,references=None):
     references=references or {}
+    if references or APPROVED_REFERENCE_DIGESTS:raise RuntimeError("R3_FINE_GRAINED_REFERENCE_ADMISSION_REQUIRED")
     rules=[]
     for task in ["corpus",*observations]:
+        found=for_rule(observations,task,content_sha)
         k="corpus" if task=="corpus" else kind(task);d=discover(bundle,k,profile["language"])
         refs=d["review_refs"]
         ref=references.get(task)
@@ -193,6 +196,6 @@ def review(bundle,profile,observations,plans,content_sha=None,references=None):
         rules.append({"policy":k,"observation_stage":None if task=="corpus" else task,
           "stage_identity":None if task=="corpus" else observations[task]["identity"],
           "claim_states":states,"rejected_roots":d["rejected_roots"],
-          "review_refs":refs,"claim_conditions":[{"ref":i,"condition":bundle["claims"][i]["context"]["condition"],"limits":bundle["claims"][i]["claim"]["limits"],"source_refs":sorted(bundle["claims"][i]["sources"]),"usage":bundle["claims"][i]["scope"]["usage"]} for i in refs],
+          "review_refs":refs,"claim_conditions":[{"ref":i,"condition":bundle["claims"][i]["context"]["condition"],"limits":bundle["claims"][i]["claim"]["limits"],"source_refs":sorted(bundle["claims"][i]["sources"]),"usage":bundle["claims"][i]["scope"]["usage"],"structured":claim_conditions(bundle["claims"][i],found)} for i in refs],
           "reference_needed":REFERENCE_KINDS[k],"reference_verified":verified,"reference_receipt_sha256":sha(ref["raw"]) if verified else None})
     return {"status":"CANDIDATE_KG_GUIDED_REVIEW_REQUIRED","language":profile["language"],"namespace":profile["namespace"],"culture_declared":profile["culture"],"kg_sha256":bundle["sha256"],"kg_base":bundle["base"],"review_rules":rules,"method_plans":plans,"acceptedClaims":0,"unresolved":(["NO_INDEPENDENT_REFERENCE"] if not any(r["reference_verified"] for r in rules) else ["REFERENCE_COVERAGE_PARTIAL_OR_UNASSESSED"])+["NO_FORCED_ALIGNMENT","CULTURE_AND_RIGHTS_UNVERIFIED"],"prohibited_inference":["NO_AUTOMATIC_KNOWLEDGE_ADMISSION","NO_TRAINING_OR_PUBLIC_EXPORT_AUTHORIZATION"]}

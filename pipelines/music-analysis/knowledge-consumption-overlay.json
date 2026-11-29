@@ -78,6 +78,80 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "frequency_pair"
+        ],
+        "concepts": [
+          "cents",
+          "frequency"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "positive_same_unit_frequency_pair"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "适用谓词：c=1200log2(f2/f1)，频率均正且同单位",
+              "；",
+              "符号表示方向",
+              "音分是频率比的对数表达，不以12TET调律为必要条件",
+              "按明确规则、参考和输入检验",
+              "案例的具体条件独立列出。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            "sha256": "aac2afa4a3039523fc0745a4f1f573becf215efe27f39d09af2bbe4a67120919"
+          },
+          "limits": {
+            "dictionary": [
+              "音分是频率比的对数表达，不以12TET调律为必要条件",
+              "；",
+              "只在声明数学对象和前提下使用",
+              "计算不推出实测",
+              "仅声明的符号/理论或研究范围，不作真实测量、实际工具权限、普遍风格或自动接受。"
+            ],
+            "positions": [
+              0,
+              1,
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "b5ab2f40413cfb7622fbaa2cf6f96e145950196211b803782f670a383d778b81"
+          },
+          "statement": {
+            "dictionary": [
+              "任意两个同单位正频率的有向音分差c=1200log2(f2/f1)",
+              "；",
+              "正负取决于方向，零表示比为1，不要求十二平均律。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "b685fcf27d74f56f78678603d464ebc8f647d7db3936a912795c8b30d2bbfd52"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S022@1": {
           "accessDate": "UNKNOWN_EXACT_ACCESS_DATE (frozen historical record)",
@@ -193,6 +267,93 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "reference_frequency",
+          "cents_offset"
+        ],
+        "concepts": [
+          "cents",
+          "frequency"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K01-CTX-02-04-02@1",
+              "from": "K01-CL-02-04-02@1",
+              "id": "K01-E-02-04-02-REQUIRES-K01-CL-02-04-01",
+              "to": "K01-CL-02-04-01@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "positive_reference_and_offset"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "适用谓词：给定f1和c，f2=f1·2^(c/1200)",
+              "；",
+              "无参考不能求唯一绝对频率",
+              "参考与比例明确",
+              "按明确规则、参考和输入检验",
+              "案例的具体条件独立列出。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            "sha256": "1a5bc7f520d2d10ed9c175cea108798098cf9d7c3f9ee56f02147bcf77fef95f"
+          },
+          "limits": {
+            "dictionary": [
+              "参考与比例明确",
+              "；",
+              "只在声明数学对象和前提下使用",
+              "计算不推出实测",
+              "仅声明的符号/理论或研究范围，不作真实测量、实际工具权限、普遍风格或自动接受。"
+            ],
+            "positions": [
+              0,
+              1,
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "3966714a411df8b11ea46b6a5d41b1f3dc0b848b491b61f8f8c1cbde0efa0c62"
+          },
+          "statement": {
+            "dictionary": [
+              "给定正参考f1和音分c，反算f2=f1·2^(c/1200)",
+              "；",
+              "没有参考时只确定比例而非唯一绝对频率。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "2e3a843e7c37a1c8e9ddf118ada512f88e71255deefca8d215fffda8e01eb857"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S022@1": {
@@ -319,6 +480,106 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "native_frequency",
+          "mapping_rule"
+        ],
+        "concepts": [
+          "tuning",
+          "provenance",
+          "cents"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K01-CTX-02-06-01@1",
+              "from": "K01-CL-02-06-01@1",
+              "id": "K01-E-02-06-01-REQUIRES-K01-CL-02-04-01",
+              "to": "K01-CL-02-04-01@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          },
+          {
+            "edge": {
+              "condition": "K01-CTX-02-06-01@1",
+              "from": "K01-CL-02-06-01@1",
+              "id": "K01-E-02-06-01-REQUIRES-K01-CL-02-04-02",
+              "to": "K01-CL-02-04-02@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "native_labels_reference_performer_and_tolerance"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "适用谓词：原生调律、参考音、演奏者与条件保留",
+              "；",
+              "近似映射同时保存误差及原始值",
+              "量化规则和容差由任务指定",
+              "按明确规则、参考和输入检验",
+              "案例的具体条件独立列出。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            "sha256": "a5395bd40b53c309c3bb1b3f3d7addc93061c2050b95bd922d5cef692393cb62"
+          },
+          "limits": {
+            "dictionary": [
+              "量化规则和容差由任务指定",
+              "；",
+              "S133仅特定传统乐器背景，不作匿名模型测量",
+              "原值、误差、参考及演奏者标识为项目表示契约，R2-L01/R3-T02。",
+              "仅声明的符号/理论或研究范围，不作真实测量、实际工具权限、普遍风格或自动接受。 额外补证入口仍在源路由账本，非F00直接边",
+              "本命题不以未绑定来源证明更强命题。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            "sha256": "6b16e011464ffc5bb120769058295da7e88b358d6d6f40c959c6e3a4dd6786b9"
+          },
+          "statement": {
+            "dictionary": [
+              "原始频率、原名称、参考、演奏者标识及映射规则独立保留",
+              "；",
+              "量化误差为原值音分减目标音分，多对一映射不能仅由目标标签恢复原值或文化名称。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "82ce8dfa5d9b6514245a988fef57f7b1100850b6d62cc15212a75ca1c320ebb6"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S022@1": {
@@ -666,6 +927,79 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "chord_sequence",
+          "key_context"
+        ],
+        "concepts": [
+          "harmony",
+          "functional_tonality"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "specified_functional_tonal_model"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "适用谓词：给定调性和进行语境区分主、前属、属功能候选",
+              "；",
+              "教材功能模型，非跨文化普遍",
+              "按明确规则、参考和输入检验",
+              "案例的具体条件独立列出。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "aca7d502bb4a7d54fcb3cb325ccd413eace180a616dcdbd9a12948d2b3239aa0"
+          },
+          "limits": {
+            "dictionary": [
+              "教材功能模型，非跨文化普遍",
+              "；",
+              "仅提出条件性候选，需上下文，拒绝唯一归因",
+              "仅声明的符号/理论或研究范围，不作真实测量、实际工具权限、普遍风格或自动接受。"
+            ],
+            "positions": [
+              0,
+              1,
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "9268871751010e4946965321bd5291cac37b1a44916a96355c5f5b60183a5c36"
+          },
+          "statement": {
+            "dictionary": [
+              "在指定功能调性模型，ii→V→I可分别作前属、属、主候选",
+              "；",
+              "功能依据实际调性与进行而非孤立和弦名。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "f4edd565c770f6a28ba1a8bb6eba0a4f73384f6ea165ac4523e52df9bb42212b"
+          }
+        },
+        "split_proposal": [
+          "functional_model_scope",
+          "progression_example",
+          "isolated_label_limit"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S174@1": {
           "accessDate": "UNKNOWN_EXACT_ACCESS_DATE (frozen historical record)",
@@ -1011,6 +1345,89 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "chord_notes",
+          "root_bass"
+        ],
+        "concepts": [
+          "harmony",
+          "voicing"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "specified_tertian_structure_and_root"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "适用谓词：三度叠置的三和弦以根、三、五音表示",
+              "；",
+              "排列不同不改变指定结构",
+              "传统三度叠置",
+              "不把任意三音集合当三和弦",
+              "按明确规则、参考和输入检验",
+              "案例的具体条件独立列出。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5,
+              1,
+              6
+            ],
+            "sha256": "3d1352ca9c4e19ac82f60571d5a38e3ccdcfefcbb8f4ef61529dbbe09f3fd759"
+          },
+          "limits": {
+            "dictionary": [
+              "传统三度叠置",
+              "；",
+              "不把任意三音集合当三和弦",
+              "限定教材或定义条件",
+              "不推广跨风格",
+              "仅声明的符号/理论或研究范围，不作真实测量、实际工具权限、普遍风格或自动接受。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            "sha256": "6808a581e3c56f23b0c42b4160967cf7a682f4d716f4369e0689bfa5402bb5d3"
+          },
+          "statement": {
+            "dictionary": [
+              "传统三度叠置三和弦由根、三、五音构成，已知根音的排列变换不改变结构身份",
+              "；",
+              "另存低音、转位、音区。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "81b8bf1765617f2acd184af72c945bbcaadd77a83378b78864d1824b36ba548a"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S210@1": {
           "accessDate": "UNKNOWN_EXACT_ACCESS_DATE (frozen historical record)",
@@ -1119,6 +1536,68 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "alternatives",
+          "intent_constraints"
+        ],
+        "concepts": [
+          "composition",
+          "harmony",
+          "rhythm"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "style_intent_and_matched_comparison"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：S067：按意图比较多个可行方向，明确和声/节奏选择及适用风格",
+              "；",
+              "来源条件：S067：按意图比较多个可行方向，明确和声/节奏选择及适用风格",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "e0373c64f9ea6006ea89c01c778924aab739776724897525c269038aa9e0ac77"
+          },
+          "limits": {
+            "dictionary": [
+              "无听评不能从结构唯一推出情绪或风格归属",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "8b7ddfc5c3bdd7e8a6d9892f18b85a021581a707d4857a47b2e15e481a8a5eb2"
+          },
+          "statement": {
+            "dictionary": [
+              "多方案比较保留特征、总长、和声及硬条件，实际审美另验。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "757117d315a516e8faac6a546dac22d6bd08e8fbd63bad01675f8409ed505de5"
+          }
+        },
+        "split_proposal": [
+          "comparison_protocol",
+          "intent_and_hard_constraints",
+          "aesthetic_validation"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S067@1": {
@@ -1489,6 +1968,78 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "syllable_alignment",
+          "melodic_direction"
+        ],
+        "concepts": [
+          "lexical_tone",
+          "lyrics",
+          "melody"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "language_tone_targets_surface_reading_and_meaning"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：S307 §§2.4–2.6",
+              "；",
+              "给定语言调目标的相邻方向只作候选特征",
+              "不混同听觉自然度/可懂度",
+              "来源条件：S307 §§2.4–2.6",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              2,
+              1,
+              3,
+              1,
+              5
+            ],
+            "sha256": "c88b3b07155c1fbcf2b8dd8a8691e8adf5eeb4d42e775b3ea6b0ec95d2e1a426"
+          },
+          "limits": {
+            "dictionary": [
+              "未提供真实词/语种规则/听评，不裁定实际粤语或缅语歌曲",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "74bf2f962c96dce1166d7f99fcd969e055a131a6fd695d9017ac7a1fdcdba4ee"
+          },
+          "statement": {
+            "dictionary": [
+              "声调端点及旋律方向只是语种条件预筛，声明表层读法与语义优先。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "75d089af6bcd46d18e4a1225d890a4c7fb07e55360b4d16fb7084e0b1fef64e3"
+          }
+        },
+        "split_proposal": [
+          "direction_prescreen",
+          "surface_reading_condition",
+          "intelligibility_limit"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S307@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -1849,6 +2400,67 @@
         "usage": "COMPARATIVE_REFERENCE_ONLY",
         "vocal_mode": "singing"
       },
+      "semantic": {
+        "candidate_inputs": [
+          "historical_record"
+        ],
+        "concepts": [
+          "lexical_tone",
+          "myanmar_tradition"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "specific_1981_tradition_and_repertoire"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：S144 1981传统例",
+              "；",
+              "短降调与伴奏支撑属于作者特定曲目观察，不能由此决定现代音高映射",
+              "来源条件：S144 1981传统例",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              2,
+              1,
+              4
+            ],
+            "sha256": "fc58fe8961db92a70f0fe59cc9b7acdf4188a7aafafd5afc5bf2ed0a446103b9"
+          },
+          "limits": {
+            "dictionary": [
+              "无真实谱/录音/现代语言分析不生成具体缅词音符处方",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "656bbb4f4459d02016d5c0b1cd90ccaebaf33883a961ccd71cc539d26e05ef1a"
+          },
+          "statement": {
+            "dictionary": [
+              "传统tone two与dyan观察限定于作者历史语境，非现代缅语固定音高。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "e1be27a88c57e06a9611018f7d8f5547d88e47dc4cf8ad5b65c555395fc17b6d"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S144@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -2187,6 +2799,67 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "note_registers",
+          "chord_notes"
+        ],
+        "concepts": [
+          "voicing",
+          "arrangement",
+          "harmony"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "independent_register_and_voicing_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：同和弦集合不同配置",
+              "；",
+              "来源条件：S344",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "7ed5bca11fc56832e57d479c1935456c5ebdf6e689ce2b30b5b992e120cef7cc"
+          },
+          "limits": {
+            "dictionary": [
+              "和弦标签不决定唯一键位",
+              "；",
+              "手型和实际音色仍需确认。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "a4fd6b2ab88403898aa895e1f3ab122075c50198b878430ce2bec5562f23e037"
+          },
+          "statement": {
+            "dictionary": [
+              "同和弦音级集合可有不同注册和配置。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "71108ba2044a09bc9daf66d7000b1e8f7966ad3879ae7e2563cf76ed8b468930"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S344@1": {
@@ -2530,6 +3203,70 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "waveform",
+          "periodicity"
+        ],
+        "concepts": [
+          "frequency",
+          "pitch"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "stable_periodicity_and_filter_conditions"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：辐射声周期与最大谱峰",
+              "；",
+              "来源条件：S045/S405",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "df43d8e33ebcc4ed803c422dcbac39489413533119777ab919276b4550989c6e"
+          },
+          "limits": {
+            "dictionary": [
+              "合成声学周期不是实际喉部观察",
+              "；",
+              "复杂非周期声音另核。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "601f197142d41084ac89758598bb4374f76a8d0ad6ea0bb577553f1585b1cac2"
+          },
+          "statement": {
+            "dictionary": [
+              "周期由重复性及非零分量决定，而非最高幅度谱峰",
+              "；",
+              "保留基频时滤波不改变该周期。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "2bbd377e13c15657108de286191a3f1c4e102d80852db91c63805ec7a2d0aa50"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S045@1": {
           "accessDate": "UNKNOWN_EXACT_ACCESS_DATE (frozen qualification record dated 2026-11-26; inherited)",
@@ -2668,6 +3405,74 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "periodicity"
+        ],
+        "concepts": [
+          "frequency",
+          "pitch"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K05-CTX-VS11@1",
+              "from": "K05-CL-VS11@1",
+              "id": "K05-E-VS11-REQUIRES-K05-CL-VS08",
+              "to": "K05-CL-VS08@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "independent_window_periodicity_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：周期及无稳定周期分类",
+              "；",
+              "来源条件：S045/S406",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "063594b6f37f59a3e224e857d9268fd0590c8aa1dd00aeff63ef8f1fa450f95a"
+          },
+          "limits": {
+            "dictionary": [
+              "不把合成次谐波例诊断为声带病理或唯一发声机制。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "42dc320c6680402c9e115230eaf9a2b7471a1ee01f464cea6613fea47d47801b"
+          },
+          "statement": {
+            "dictionary": [
+              "有稳定重复周期、较长重复周期和未定义稳定周期应分开标注，不能由此诊断机制。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "faa01a39a1f19740d4f740a95b884a6ba37200e593c7f9d32e69c4948f6e668e"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S045@1": {
@@ -3032,6 +3837,62 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "transcript"
+        ],
+        "concepts": [
+          "lyrics",
+          "phonology"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "language_and_transcription_level_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：IPA音值与字母/音位",
+              "；",
+              "来源条件：S049/S404",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "5aa7eb640a079f4ab933881b693caa8da60b07d0ca0f51d3563cc6b29fc1277f"
+          },
+          "limits": {
+            "dictionary": [
+              "符号不能确认真实发音，更不能由英语规则套缅语。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "4b0351b9fba7ad35bda9ae98e257d3f88b6930aaf0407cf622702cbd788aeed0"
+          },
+          "statement": {
+            "dictionary": [
+              "IPA音值符号、字母及语言音位不同，语种与转写层级须声明。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "b8931c219fd9b1954fc1703c8ef319990b84f087f1bc36ee18d3b6047aeb20d6"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S049@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -3172,6 +4033,86 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "pitch_frames",
+          "voicing"
+        ],
+        "concepts": [
+          "pitch",
+          "phonology"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K05-CTX-VS20@1",
+              "from": "K05-CL-VS20@1",
+              "id": "K05-E-VS20-REQUIRES-K05-CL-VS11",
+              "to": "K05-CL-VS11@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "independent_voicing_and_periodicity_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：无声辅音窗不适用F0",
+              "；",
+              "来源条件：S404/S047",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "106dca6893f43c31f1a35a48b88bf955f81a3bc59cb4373eb06daeb06e2724db"
+          },
+          "limits": {
+            "dictionary": [
+              "实际清浊可随语境变化",
+              "；",
+              "无F0也可能是估计失败或背景。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "26cfc9fcd0a832f99a66448f5a87387bf826d2730b57debe789ba624e9932160"
+          },
+          "statement": {
+            "dictionary": [
+              "无稳定周期的无声窗不能计算适用F0",
+              "；",
+              "有声判断与估计可靠性分别核。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "2f2f60499d17653c1ffa2fab1c150039d75cddf1be47a55adea5b3b5603dcbc3"
+          }
+        },
+        "split_proposal": [
+          "periodicity_applicability",
+          "voicing_gate",
+          "estimate_reliability"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S047@1": {
@@ -3536,6 +4477,70 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "syllable_alignment",
+          "syllable_duration"
+        ],
+        "concepts": [
+          "lyrics",
+          "lexical_tone",
+          "phonology"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "language_specific_prosody_and_meaning_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：音节时长与韵律语种条件",
+              "；",
+              "来源条件：S049/S404",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "99ff49cb7e9f3a5c6db41874b505a009b149846c94eb07acaf90b59a4f17a71b"
+          },
+          "limits": {
+            "dictionary": [
+              "时长或单一F0不足以推出语言特定韵律",
+              "；",
+              "不声称实际缅语分析。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "b82a34668c1fb27d40d183043a3d5a80920e4808507cffcbf5ff8a0fabbf9420"
+          },
+          "statement": {
+            "dictionary": [
+              "音节时长、词重音、声调与意义须语言特定证据，不能从单一时长逆推。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "a3c1874301c7c79f34a815f17e2f1486925ade92fcf6fabfc31315a51b047e02"
+          }
+        },
+        "split_proposal": [
+          "language_specific_prosody",
+          "duration_evidence_limit"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S049@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -3855,6 +4860,64 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "waveform",
+          "spectrum"
+        ],
+        "concepts": [
+          "frequency",
+          "pitch"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "fundamental_partial_series_and_perception_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "谐波编号需指定基频，泛音编号需已知完整模态/分音系列，数学周期需精确非零频率",
+              "；",
+              "分别核适用条件，理想管须区分开开/闭开边界。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "0438894c4993b8092f98b3963639fd561058a65eda26274a18137388e92b0787"
+          },
+          "limits": {
+            "dictionary": [
+              "缺谱线时不能以观测排序替代完整系列",
+              "；",
+              "非整数比或感知音高需独立证据。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "616b9ca9667e4a353f79236025e44cc204e54389381df841876b0b5405ca56bb"
+          },
+          "statement": {
+            "dictionary": [
+              "谐波序号相对于指定基频的整数倍",
+              "；",
+              "泛音序号依已知完整分音或模态系列按基频以上的次序。最大谱峰、数学基本频率与感知音高并非同一量。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "11be91c10d53b2497ecbb8eccd711ba9ff2bd1d3fda6e8fb8d8b9ac3e74d5239"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S031@1": {
@@ -4219,6 +5282,55 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "window_event"
+        ],
+        "concepts": [
+          "acoustics",
+          "stationarity"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "window_support_time_origin_and_independent_process_assumptions"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "明确事件ID、实际窗口支持、时间原点及独立随机生成假设。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "e2893dd7b57db7e00eda60eef647fcea9a8fa831404c9d5ae91f8acee29edd15"
+          },
+          "limits": {
+            "dictionary": [
+              "漏事件不等不存在，泄漏不是新增源",
+              "；",
+              "一次估计不能证明/排除WSS。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "2eeb42ddbbf6a7b7cae32e91a6f5fbca15581e64a39c5cffbacf61a7eb4a2f7d"
+          },
+          "statement": {
+            "dictionary": [
+              "时间局部观察与统计平稳性不同：裁窗会改变可见事件，WSS要求模型均值恒定且相关仅依滞后，单次有限时频表示只能检验相容性不能证明生成过程。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "4441e73f1ad93a321e109ea9cd53c777daf0f843cc2a0fe802e91a2fe68cfc1c"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S455@1": {
@@ -4627,6 +5739,70 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "estimated_stems"
+        ],
+        "concepts": [
+          "separation",
+          "evaluation"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "dataset_source_category_version_and_clean_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：混合源类别",
+              "；",
+              "来源条件：S064/S473",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "05b35fa5e7d3b6817f26a46e7d5405cc1f3b29edc1504636860303bcc37ed4c5"
+          },
+          "limits": {
+            "dictionary": [
+              "未下载真实数据集或验证许可/运行模型。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "69cfa669e4e0ad197d742a64f01859bee3b5fbf268ee682f2b871541267724c1"
+          },
+          "statement": {
+            "dictionary": [
+              "混合一致性不等源分离真值",
+              "；",
+              "数据集编码、源类别和版本必须匹配评价目标。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "8115f0f5a2bbbc2a1746eec4fd6036ee8eeff88261606e60686c9e7e5e051b7a"
+          }
+        },
+        "split_proposal": [
+          "mixture_consistency",
+          "source_reference_contract",
+          "dataset_identity"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S064@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -4991,6 +6167,70 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "estimated_stems"
+        ],
+        "concepts": [
+          "separation",
+          "evaluation"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "clean_target_interference_and_artifact_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：泄漏与目标损失",
+              "；",
+              "来源条件：S064/S467",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "ac14c88c9eb7001d2ae085be7b7edfa598ac2fda64efec06f69b6c69e3c8a711"
+          },
+          "limits": {
+            "dictionary": [
+              "二维合成向量仅说明关系，非实际BSS指标。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、临床诊断、宿主或艺术质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "53339b5bf800bcafa1034fc063e17fdb6e243d4f15b2b95c1630030b9cc5e884"
+          },
+          "statement": {
+            "dictionary": [
+              "分离候选的目标保留、干扰泄漏及额外误差必须分别评价",
+              "；",
+              "无泄漏不等良好恢复。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "796592daf19ab445ab8d904f9ed2701badf69ce7198935ff56c492cd3ba8bad2"
+          }
+        },
+        "split_proposal": [
+          "target_retention",
+          "interference_leakage",
+          "artifact_error"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S064@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -5126,6 +6366,62 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "content_identity"
+        ],
+        "concepts": [
+          "provenance",
+          "arrangement"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "object_source_region_render_identity_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：稳定对象及源/工程区间",
+              "；",
+              "来源条件：S086/S487",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "4f7f552c63f62666a1077ab90bb8353b9e8317a293e3096ff679cacfd9cb1017"
+          },
+          "limits": {
+            "dictionary": [
+              "合成对象非真实DAW项目。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "bc6a3a4836ac172a9a90d7452238a644a4758ebe9da228111096b70838c2c963"
+          },
+          "statement": {
+            "dictionary": [
+              "工程对象、轨道、region、源素材与渲染须分别有稳定身份，源内容hash与路径不是同一字段。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "03f414bb1786b00498d2a6f75b47aab6d8f4a20dd7c127e6572329fa8ce41058"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S086@1": {
@@ -5490,6 +6786,62 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "pitch_frames"
+        ],
+        "concepts": [
+          "pitch",
+          "performance"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "authorized_original_pitch_and_expression_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：中心音高与表现保护",
+              "；",
+              "来源条件：S491/S475",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "7c8fb89488f15233d857613248f791b179d677266f836b22a7ee88ed8e93b5e2"
+          },
+          "limits": {
+            "dictionary": [
+              "理论目标不代表实际算法或个人能力。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "da4b2412524143904b37b99d48bbe758d619cacaa574baf38599f482a01451e6"
+          },
+          "statement": {
+            "dictionary": [
+              "音高修正需区分中心音高、音分偏移、颤音/滑音保护与原始演唱。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "a847894f6a0be0477ca9c05c4d0b6602af523a89e38953a3a45d68f565cecebb"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S475@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -5853,6 +7205,62 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "level_proxies"
+        ],
+        "concepts": [
+          "loudness",
+          "production"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "calibrated_integrated_loudness_peak_and_lra_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：综合响度及峰/LRA",
+              "；",
+              "来源条件：S495/S483",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "f62a127ccb2787c61298609569de22514795c3c9d4b8cbe36b68545774800fcb"
+          },
+          "limits": {
+            "dictionary": [
+              "题设指标非实际测量，R128全文后续补。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "c1eb3b2447e0e7714fb0146be2abc45fc7f156f12f523e9186ffd7d2fab30bb4"
+          },
+          "statement": {
+            "dictionary": [
+              "Integrated loudness、sample peak、true peak和LRA是不同指标与测量定义。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "074690ea47284bfd9fffdb435bedf848b8f1a29abb141bebdbc4c05fdbdd7dcc"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S483@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -5996,6 +7404,77 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "content_identity"
+        ],
+        "concepts": [
+          "provenance",
+          "production"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K09-CTX-MP25@1",
+              "from": "K09-CL-MP25@1",
+              "id": "K09-E-MP25-REQUIRES-K09-CL-MP01",
+              "to": "K09-CL-MP01@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "path_object_version_and_dependency_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：内容身份与依赖",
+              "；",
+              "来源条件：S086/S487/S499",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "2aab5e9eb004f8de2e66f65cfe73a2c3d3b35a20e5d72500c552ddd9f7a32fe9"
+          },
+          "limits": {
+            "dictionary": [
+              "合成对象",
+              "；",
+              "hash标识题设，不执行文件。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "d75a876406e98cefc3fa96cc5df922ebb023ab19b1550492c6d4e7bdcd28b20e"
+          },
+          "statement": {
+            "dictionary": [
+              "稳定内容身份与文件路径、工程位置和派生版本必须分离。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "0f01b74162dddba95a62718dcfcf9a7285a884734ec262cc58a9a0e2e85a12bf"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S086@1": {
@@ -6422,6 +7901,81 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "level_proxies"
+        ],
+        "concepts": [
+          "loudness",
+          "production"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K09-CTX-MP40@1",
+              "from": "K09-CL-MP40@1",
+              "id": "K09-E-MP40-REQUIRES-K09-CL-MP16",
+              "to": "K09-CL-MP16@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "bs1770_gating_r128_lra_calibrated_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：R128仪表容差、BS1770严格门控及LRA",
+              "；",
+              "来源条件：S497/S498/S483/S507",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "1560417f8c86c89be37b70533d6d748f6ee0a2f20de683a78841e3f3ac5f050c"
+          },
+          "limits": {
+            "dictionary": [
+              "正文限定",
+              "；",
+              "非仪表、完整标准栈或实际测量合规。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "7dd3f03e28598de1e3fd024865506a68d452e2a15e9e2c901951533d334ffaef"
+          },
+          "statement": {
+            "dictionary": [
+              "BS.1770综合响度门控与LRA统计不可用算术平均或峰均比替代。"
+            ],
+            "positions": [
+              0
+            ],
+            "sha256": "c12527b4a01cab4dc1f5c652898c3e4cc85e36efd992708b1ceb84e806e65598"
+          }
+        },
+        "split_proposal": [
+          "loudness_gating_definition",
+          "lra_statistics",
+          "proxy_non_equivalence"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S483@1": {
@@ -6868,6 +8422,86 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "pitch_frames",
+          "voicing"
+        ],
+        "concepts": [
+          "pitch",
+          "evaluation"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K10-CTX-EV03@1",
+              "from": "K10-CL-EV03@1",
+              "id": "K10-E-EV03-REQUIRES-K05-CL-VS20",
+              "to": "K05-CL-VS20@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "time_aligned_f0_voicing_and_cents_tolerance"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：八度音高/音级区别",
+              "；",
+              "来源条件：S099",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "0259eabcd501bd85f1ae0649f78bb9435576f9698fb7fdc964c7737b273c0a1d"
+          },
+          "limits": {
+            "dictionary": [
+              "合成无边界误差，非库执行或艺术阈值。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "10f494747f72686a78ae9c536131b3ecf303d4c98d82264107fe8b057090d817"
+          },
+          "statement": {
+            "dictionary": [
+              "八度音高/音级区别",
+              "；",
+              "参考两个等长有声帧220Hz、估计440Hz",
+              "偏差1200cent，按半音50cent容差RPA=0、RCA=1（八度折叠），有声判定均正确。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "f9d8066200f2d98a1cfe33748db3cfddb03fce06739b2d726920277e8d5734a2"
+          }
+        },
+        "split_proposal": [
+          "metric_definition",
+          "octave_error_fixture",
+          "voicing_precondition"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S099@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -7246,6 +8880,89 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "chord_candidates"
+        ],
+        "concepts": [
+          "harmony",
+          "evaluation"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K10-CTX-EV07@1",
+              "from": "K10-CL-EV07@1",
+              "id": "K10-E-EV07-REQUIRES-K02-CL-CO-04",
+              "to": "K02-CL-CO-04@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "independent_root_quality_bass_and_unknown_labels"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：根音/性质/转位",
+              "；",
+              "来源条件：S102",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "2458c2621f1682d1bedeab781e8898d571a9ef5c82448eba2a9af50b4b00e164"
+          },
+          "limits": {
+            "dictionary": [
+              "西方指定词汇例，功能理论K01，未运行解析器。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "3bcaf60238b16861aa7944792e72b194bcfecb0b6482eb26e34c267c11f13385"
+          },
+          "statement": {
+            "dictionary": [
+              "根音/性质/转位",
+              "；",
+              "C:maj和C:min根音同但第三音不同",
+              "C:maj/3与C:maj根音/三和弦相同而低音不同",
+              "无和弦N是已知标签，未知/未标注另存。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "d6c0c603da44900a09def0789e2233caf94e83ee3d38358ebc166de700fa1bae"
+          }
+        },
+        "split_proposal": [
+          "chord_label_dimensions",
+          "major_minor_fixture",
+          "inversion_fixture",
+          "known_absence_vs_unknown"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S102@1": {
@@ -7627,6 +9344,88 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "note_candidates"
+        ],
+        "concepts": [
+          "melody",
+          "evaluation"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K10-CTX-EV10@1",
+              "from": "K10-CL-EV10@1",
+              "id": "K10-E-EV10-REQUIRES-K09-CL-MP01",
+              "to": "K09-CL-MP01@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "independent_onset_offset_pitch_and_tolerance"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：起止音高及offset",
+              "；",
+              "来源条件：S104/S514",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "2409043a437463c19604a209bfea5ccade3ef3e0f25c48ef23ed64024a7f43f3"
+          },
+          "limits": {
+            "dictionary": [
+              "不运行转录器",
+              "；",
+              "镜像仅协议线索。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "a1ec8067780c6a19f155546370f5037ee34bd3856b2cc8cda2a10ba43fdb5c89"
+          },
+          "statement": {
+            "dictionary": [
+              "起止音高及offset",
+              "；",
+              "参考音符(0,1,440Hz)、估计(.03,1.4,440Hz)，题设起点窗.05s，音高50cent，offset窗max(.05,.2×1)=.2s",
+              "起点+音高命中但带offset条件失败。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "2ab3b649b3d032b9f390acb1a95944f2b63240f3060fb2a2b73f77b4bd8c7d42"
+          }
+        },
+        "split_proposal": [
+          "onset_pitch_metric",
+          "offset_metric",
+          "numeric_fixture"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S104@1": {
@@ -8031,6 +9830,93 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "stem_activity"
+        ],
+        "concepts": [
+          "arrangement",
+          "evaluation",
+          "voicing"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K10-CTX-EV11@1",
+              "from": "K10-CL-EV11@1",
+              "id": "K10-E-EV11-REQUIRES-K09-CL-MP01",
+              "to": "K09-CL-MP01@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "partial_label_mask_fixed_event_voice_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：部分乐器标注与固定事件声部身份",
+              "；",
+              "来源条件：S511/S508/S514",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "1f2e489d80efcd65ebb26d23572f1ebdf1522e99bda0462e617d41c6f774afb1"
+          },
+          "limits": {
+            "dictionary": [
+              "不下载OpenMIC或运行识别，示例类名非实际样本。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "6c3333a9be10a68fce218786d3df283d9931db3fc68a7ebb014cf57ef5b5ca9c"
+          },
+          "statement": {
+            "dictionary": [
+              "部分乐器标注与固定事件声部身份",
+              "；",
+              "参考某片段已标钢琴存在、鼓不存在、小提琴未知",
+              "估计钢琴和小提琴存在。已标两类钢琴TP/鼓TN，小提琴不得计FP",
+              "片段标签不代表每帧声部身份。 同窗[0,1)两事件e1声部A/钢琴440Hz、e2声部B/弦乐660Hz",
+              "正确与交换声部身份的候选均有音高/起止2/2、片段标签相同，但固定身份逐事件2/2与0/2。独立逐事件参考缺失则声部分数UNKNOWN。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            "sha256": "d69ad33876edf7038800fa667829f80a78ea10561c294eea036ac8fa94da3c1b"
+          }
+        },
+        "split_proposal": [
+          "partial_label_mask",
+          "fixed_voice_identity",
+          "two_event_fixture",
+          "unknown_reference"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S508@1": {
@@ -8459,6 +10345,97 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "transcript"
+        ],
+        "concepts": [
+          "lyrics",
+          "alignment",
+          "evaluation"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K10-CTX-EV12@1",
+              "from": "K10-CL-EV12@1",
+              "id": "K10-E-EV12-REQUIRES-K09-CL-MP01",
+              "to": "K09-CL-MP01@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "independent_text_time_and_editable_event_identity_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：文本/时间与可编辑音符歌词关系",
+              "；",
+              "来源条件：S512/S513/S514",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "d1b3e3f1ddf3c9c4444935376959374e883e842260ceb83860070a2048fb1e7e"
+          },
+          "limits": {
+            "dictionary": [
+              "无真实歌词/录音/语种推断",
+              "；",
+              "镜像协议待原站复核。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "d75a6c79d832721e8439eb9b762d44cb9b8c90d92b17b6395505df457f30fac2"
+          },
+          "statement": {
+            "dictionary": [
+              "文本/时间与可编辑音符歌词关系",
+              "；",
+              "原创占位词token a,b,c，文本预测完全一致WER=0",
+              "参考词起点[0,1,2]s、估计[.4,1.4,2.4]s，平均绝对起点误差.4s",
+              "文本与时间指标分开，音素/音节与词级另核。 另设120BPM四分音符拍0/时值2，稳定n1/n2、w1/w2（同文本也不同ID）、声部A/B、源与[0,1)时间，440Hz为题定A4",
+              "扁平导出可保留文本、音高与时间却丢失声部/歌词音符关系，WER0不证明可编辑。保护字段精确绑定才允许无损候选，声明且获授权的有损降级另立任务，不猜恢复。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            "sha256": "f73b80d3675fa354e11c9597d47e5ac2024adc497ffd340e866715d41baf69b5"
+          }
+        },
+        "split_proposal": [
+          "text_accuracy",
+          "time_accuracy",
+          "numeric_fixture",
+          "editable_event_identity",
+          "authorized_lossy_export"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S512@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -8884,6 +10861,90 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "transcript"
+        ],
+        "concepts": [
+          "lyrics",
+          "performance",
+          "evaluation"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K10-CTX-EV17@1",
+              "from": "K10-CL-EV17@1",
+              "id": "K10-E-EV17-REQUIRES-K05-CL-VS08",
+              "to": "K05-CL-VS08@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "native_listener_pronunciation_expression_timbre_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：发音理解表达音色",
+              "；",
+              "来源条件：S515/S512/S513",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "4cf4b90dc2af80d7fd43b2921dfb7c77eda3150736f3b076e098501d9327183f"
+          },
+          "limits": {
+            "dictionary": [
+              "没有实际缅语/其它语种案例或人声",
+              "；",
+              "K13语言。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "761bef22e62823382a663984b0aa57d0192ed38df81b737b2367661c1df1a773"
+          },
+          "statement": {
+            "dictionary": [
+              "发音理解表达音色",
+              "；",
+              "同一题设唱段A文本转录正确而发音清晰度未评价，B文本识别失败但母语听者尚未核",
+              "表达、音色、语义理解与发音应各自记录。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "27cc7d8d16d586b6df9ea8b9babe99d6b14547ee517e44bb1028656b3bf88d62"
+          }
+        },
+        "split_proposal": [
+          "text_accuracy",
+          "native_listener_pronunciation",
+          "expression_timbre",
+          "contrasting_fixture"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S512@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -9274,6 +11335,82 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "estimated_stems",
+          "content_identity"
+        ],
+        "concepts": [
+          "separation",
+          "production",
+          "provenance"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "authorized_clean_reference_isolated_stage_comparison"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：两阶段A分离→B转换，保留输入x、分离s、转换y及版本",
+              "；",
+              "若s已损目标，y失真可能继承或新生",
+              "有授权干净参考时做隔离对照，必要时重录或停止。",
+              "来源条件：S529/S118",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            "sha256": "62226f08bbd107a88026270663718f7f3425961d8de33023ff9ae25e8cfe4908"
+          },
+          "limits": {
+            "dictionary": [
+              "合成工作流，不执行。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "c0eea870234f33253d9f3604120eb84b6c135d1804c8a0478f4be08dfb2f169e"
+          },
+          "statement": {
+            "dictionary": [
+              "两阶段A分离→B转换，保留输入x、分离s、转换y及版本",
+              "；",
+              "若s已损目标，y失真可能继承或新生",
+              "有授权干净参考时做隔离对照，必要时重录或停止。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "7646eda08a83de4a822a95d002bed76eb98d2b0659a5e5ad83e0c696cf82096b"
+          }
+        },
+        "split_proposal": [
+          "stage_provenance",
+          "error_attribution",
+          "authorized_isolation",
+          "stop_or_remeasure"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S118@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -9637,6 +11774,78 @@
         "tradition": null,
         "usage": "COMPARATIVE_REFERENCE_ONLY",
         "vocal_mode": "speech"
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "pitch_frames",
+          "syllable_duration",
+          "phonation"
+        ],
+        "concepts": [
+          "lexical_tone",
+          "phonology"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "burmese_speech_multi_cue_perception_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：口语声调可由F0轨迹、发声类型、时长及其他线索共同区分。Gruber的孤立音节感知实验以同一说话人多条件刺激测试10名缅语听者",
+              "；",
+              "某固定F0条件的判断仍受发声类型/时长影响，非只按绝对Hz分类。",
+              "来源条件：S137/S554/S139",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "4bcc953953212cbfbce424c7c301c722358c48296d6cac04238884a4ce0a0d7b"
+          },
+          "limits": {
+            "dictionary": [
+              "无语音测量、声带诊断或唱法处方",
+              "；",
+              "S139五调分析仅摘要。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "eef876e3f5ddd03a3f003459c20a08be2317be8a7e45cbd17c5f68f91fb146a1"
+          },
+          "statement": {
+            "dictionary": [
+              "口语声调可由F0轨迹、发声类型、时长及其他线索共同区分。Gruber的孤立音节感知实验以同一说话人多条件刺激测试10名缅语听者",
+              "；",
+              "某固定F0条件的判断仍受发声类型/时长影响，非只按绝对Hz分类。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "dc9b6fa15a314d75de5ba471b418ce231f4851fb74a7cbff74a96d48b5574a29"
+          }
+        },
+        "split_proposal": [
+          "speech_multicue_principle",
+          "gruber_study_scope",
+          "no_absolute_hz_rule"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S137@1": {
@@ -10062,6 +12271,90 @@
         "usage": "COMPARATIVE_REFERENCE_ONLY",
         "vocal_mode": "singing"
       },
+      "semantic": {
+        "candidate_inputs": [
+          "historical_record",
+          "syllable_alignment"
+        ],
+        "concepts": [
+          "lexical_tone",
+          "myanmar_tradition",
+          "melody"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K13-CTX-LA03@1",
+              "from": "K13-CL-LA03@1",
+              "id": "K13-E-LA03-REQUIRES-K13-CL-LA02",
+              "to": "K13-CL-LA02@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "REVIEW_SPEECH_BACKGROUND_VS_SINGING_PREMISE"
+          }
+        ],
+        "reference_conditions": [
+          "specific_tradition_and_lexical_melodic_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：词汇声调与歌曲音高有潜在冲突",
+              "；",
+              "Garfias 1981观察特定传统的伴奏与语词关系，明确无法量化每次词/曲支配程度。给定同一词音节配长音与短音两候选，口语线索仅提出歧义风险。",
+              "来源条件：S144/S554",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "88591d9b3649b9ac03c0b9601275103c7d9991c6c3bcc57e7bbe176cfb47a4a5"
+          },
+          "limits": {
+            "dictionary": [
+              "历史研究不是现代全体歌手规律",
+              "；",
+              "无真实唱样。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "b3cdef4742c40d719e62b648a141dbfe0246bfff220044c17137a81b8ed9c7e3"
+          },
+          "statement": {
+            "dictionary": [
+              "词汇声调与歌曲音高有潜在冲突",
+              "；",
+              "Garfias 1981观察特定传统的伴奏与语词关系，明确无法量化每次词/曲支配程度。给定同一词音节配长音与短音两候选，口语线索仅提出歧义风险。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "71e07b72de47ee01c690336f6e1406e5a107419de17500ae71b06a5fcfef9f0d"
+          }
+        },
+        "split_proposal": [
+          "lexical_melody_risk",
+          "garfias_historical_observation",
+          "candidate_duration_example"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S144@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -10424,6 +12717,94 @@
         "tradition": null,
         "usage": "COMPARATIVE_REFERENCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "raw_text",
+          "normalized_text"
+        ],
+        "concepts": [
+          "unicode",
+          "lyrics",
+          "phonology"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "script_language_mapping_dictionary_version_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：同一Myanmar文字可写Burmese、Karen等语言",
+              "；",
+              "Unicode17.0 §16.3.1表16-4仅现代缅语，其他语种需要扩展。原始串R、规范化串N、显示序列V、转写T、音节S和音素P用独立ID及对应关系",
+              "规范化不作词义或读音转换。 同NFC串可有不同原始序列、span与版本",
+              "查词还需词典版本/词ID、语言/方言与未知处理，见LA01",
+              "不按规范化串替换原文。",
+              "来源条件：S553/S137",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5,
+              1,
+              6,
+              1,
+              7
+            ],
+            "sha256": "1fee3cd2b1de2042a9f442d8832b2ecfc2901270a11929fc219556bf32e453dc"
+          },
+          "limits": {
+            "dictionary": [
+              "仅Unicode规范文档，不声称已实现分词、转写或母语校验。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "c9e42be289d981ca3ead416de9b44405398ff00510dac7529952afe21939e476"
+          },
+          "statement": {
+            "dictionary": [
+              "同一Myanmar文字可写Burmese、Karen等语言",
+              "；",
+              "Unicode17.0 §16.3.1表16-4仅现代缅语，其他语种需要扩展。原始串R、规范化串N、显示序列V、转写T、音节S和音素P用独立ID及对应关系",
+              "规范化不作词义或读音转换。 同NFC串可有不同原始序列、span与版本",
+              "查词还需词典版本/词ID、语言/方言与未知处理，见LA01",
+              "不按规范化串替换原文。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            "sha256": "772aa276473d80faddaa2db207a9143e3e67ab4fa975f87ca4d27b205b58d37a"
+          }
+        },
+        "split_proposal": [
+          "script_vs_language",
+          "unicode_scope",
+          "reversible_text_layers",
+          "dictionary_identity"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S137@1": {
@@ -10828,6 +13209,94 @@
         "usage": "COMPARATIVE_REFERENCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "melodic_direction",
+          "syllable_alignment"
+        ],
+        "concepts": [
+          "lexical_tone",
+          "melody",
+          "alignment"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K13-CTX-LA13@1",
+              "from": "K13-CL-LA13@1",
+              "id": "K13-E-LA13-REQUIRES-K13-CL-LA03",
+              "to": "K13-CL-LA03@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "SPLIT_GENERAL_AND_HISTORICAL_THEN_REVIEW_COMPARATIVE_EVIDENCE"
+          }
+        ],
+        "reference_conditions": [
+          "language_specific_surface_tone_and_intelligibility_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：符号旋律[60,62,60]的两个相邻方向为上/下",
+              "；",
+              "目标音节词汇声调/语调描述T1、T2、T3并非MIDI值。S556英汉研究以词义/可唱性/可懂性为目标、非缅语",
+              "方向对齐指标仅候选筛选。",
+              "来源条件：S144/S556/S554",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            "sha256": "ae9f32a02a8f44215532a2549e3848d9bef088a00e1f72c281be6bbe480503ee"
+          },
+          "limits": {
+            "dictionary": [
+              "符号方向是有限算例，未调用声学模型。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "7e061f3cba50bfa6c100ec4a1a092d335e97947f08be03c0d1abd04a78a8eb45"
+          },
+          "statement": {
+            "dictionary": [
+              "符号旋律[60,62,60]的两个相邻方向为上/下",
+              "；",
+              "目标音节词汇声调/语调描述T1、T2、T3并非MIDI值。S556英汉研究以词义/可唱性/可懂性为目标、非缅语",
+              "方向对齐指标仅候选筛选。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "ef28e981c0ba16b452c4d6091875f782282e1f5392ee805dbe158901b5919621"
+          }
+        },
+        "split_proposal": [
+          "melody_direction_fixture",
+          "language_tone_descriptors",
+          "english_chinese_study_scope",
+          "candidate_only_metric"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S144@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -10997,6 +13466,81 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "contribution_identity"
+        ],
+        "concepts": [
+          "rights",
+          "provenance"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K15-CTX-GV01@1",
+              "from": "K15-CL-GV01@1",
+              "id": "K15-E-GV01-REQUIRES-K09-CL-MP01",
+              "to": "K09-CL-MP01@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "independent_role_and_rights_documentation"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：P1作曲兼演唱、P2工程师、P3初始制作人，贡献分别关联W1/Take1/Session1。RIN §1区分发起制作与录音室制作，角色标签非经济权利证明。",
+              "；",
+              "来源条件：S564/S566",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "41822ed85dea9caf1684d8dade3ee834573ccba9e70b4a961afeb19430754944"
+          },
+          "limits": {
+            "dictionary": [
+              "RIN元数据不是权利登记或合同。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "4a6c1c0572d62849fd6af9e97095e8cee698f56f86bfbbf11b0962b160d1b9ce"
+          },
+          "statement": {
+            "dictionary": [
+              "P1作曲兼演唱、P2工程师、P3初始制作人，贡献分别关联W1/Take1/Session1。RIN §1区分发起制作与录音室制作，角色标签非经济权利证明。",
+              "；"
+            ],
+            "positions": [
+              0,
+              1,
+              0
+            ],
+            "sha256": "56a17c20742e628e8df5ae4fcfcfc8d4a0f718a35f0e9942f27e80d2482ad0a9"
+          }
+        },
+        "split_proposal": [
+          "role_identity",
+          "contribution_fixture",
+          "economic_rights_boundary"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S564@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -11143,6 +13687,89 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "content_identity"
+        ],
+        "concepts": [
+          "rights",
+          "provenance"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K15-CTX-GV07@1",
+              "from": "K15-CL-GV07@1",
+              "id": "K15-E-GV07-REQUIRES-K09-CL-MP25",
+              "to": "K09-CL-MP25@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "work_take_stem_project_mix_file_identity_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：W1抽象作品，T1源take，B1伴奏stem，P1工程，M1混音，文件F1内容身份与路径分开",
+              "；",
+              "同名F2可不同哈希。",
+              "来源条件：S564/S570",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "956b84cc7d087b2e4e72ff1bbe90629921bbe76bfedb751c47a4a1ec654ab090"
+          },
+          "limits": {
+            "dictionary": [
+              "RIN文件引用不包含文件字节。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "03a2a6bc76afc593a280d9320e32c5f329ecca16ba00e8be081602a706de4ae5"
+          },
+          "statement": {
+            "dictionary": [
+              "W1抽象作品，T1源take，B1伴奏stem，P1工程，M1混音，文件F1内容身份与路径分开",
+              "；",
+              "同名F2可不同哈希。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              0,
+              1,
+              2
+            ],
+            "sha256": "df4972cd595d10b21d88dea69faa79f04fedd429f191c654780d35b7995a511b"
+          }
+        },
+        "split_proposal": [
+          "asset_identity_model",
+          "identity_fixture",
+          "hash_vs_path"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S564@1": {
@@ -11299,6 +13926,100 @@
         "usage": "COMPARATIVE_REFERENCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "authorization_document"
+        ],
+        "concepts": [
+          "rights",
+          "authorization"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K15-CTX-GV14@1",
+              "from": "K15-CL-GV14@1",
+              "id": "K15-E-GV14-REQUIRES-K15-CL-GV01",
+              "to": "K15-CL-GV01@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          },
+          {
+            "edge": {
+              "condition": "K15-CTX-GV14@1",
+              "from": "K15-CL-GV14@1",
+              "id": "K15-E-GV14-REQUIRES-K15-CL-GV07",
+              "to": "K15-CL-GV07@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "subject_project_operator_use_territory_term_audience_approval"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：题设许可仅被授权主体ORG-J在项目J由明确获准操作者执行MM境内2027年1月至3月非商业公开原版，不覆盖翻译、训练或其他地域",
+              "；",
+              "§18复制/翻译改编/公开表演等区别。",
+              "来源条件：S566/S567",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "487e6dd009cc990d3042ffdab1fa8f4a55abb218dec24cb8d1d071e1148675a9"
+          },
+          "limits": {
+            "dictionary": [
+              "实际法律和合同不在本例。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "f9d27c564e1d64882541f38c8035299e9a4d9b444d6859ab7429bcdcf27da138"
+          },
+          "statement": {
+            "dictionary": [
+              "题设许可仅被授权主体ORG-J在项目J由明确获准操作者执行MM境内2027年1月至3月非商业公开原版，不覆盖翻译、训练或其他地域",
+              "；",
+              "§18复制/翻译改编/公开表演等区别。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              0,
+              1,
+              2
+            ],
+            "sha256": "eeb039e1017196b447e298d071ffb2036d84a132b7ef63c4fbcb292e1ae68e04"
+          }
+        },
+        "split_proposal": [
+          "rights_dimensions",
+          "bounded_permission_fixture",
+          "excluded_uses"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S566@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -11445,6 +14166,81 @@
         "tradition": null,
         "usage": "COMPARATIVE_REFERENCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "authorization_document"
+        ],
+        "concepts": [
+          "rights",
+          "authorization"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K15-CTX-GV17@1",
+              "from": "K15-CL-GV17@1",
+              "id": "K15-E-GV17-REQUIRES-K15-CL-GV14",
+              "to": "K15-CL-GV14@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "exact_subject_project_operator_local_use_term_audience_approval"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：题设A明确许可ORG-J在项目J由OP-E本地试听合成，仅限有效期T及内部受众，未同意云上传、训练或公开。另一项目、主体或操作者即使对象与受众一致也需独立资格。",
+              "；",
+              "来源条件：S568/S569",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "c544ff2b788a58a1dc7a6743a0aebbc9534fce45a86134cb56d38e4bc6a6948a"
+          },
+          "limits": {
+            "dictionary": [
+              "项目工程门禁，不是普遍法律规则。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "83a7be606459e9454ac8c3d63f9776ef548e0f1cd04c8c2dbac5d3b3ea03a976"
+          },
+          "statement": {
+            "dictionary": [
+              "题设A明确许可ORG-J在项目J由OP-E本地试听合成，仅限有效期T及内部受众，未同意云上传、训练或公开。另一项目、主体或操作者即使对象与受众一致也需独立资格。",
+              "；"
+            ],
+            "positions": [
+              0,
+              1,
+              0
+            ],
+            "sha256": "ce58e46621d8a6ad3e1c6eb44ad45b3264501300eabb09b8602e687d61239bb0"
+          }
+        },
+        "split_proposal": [
+          "operator_scope",
+          "local_permission_fixture",
+          "prohibited_transfer_training"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S568@1": {
@@ -11886,6 +14682,100 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "data_flow"
+        ],
+        "concepts": [
+          "rights",
+          "privacy"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K15-CTX-GV20@1",
+              "from": "K15-CL-GV20@1",
+              "id": "K15-E-GV20-REQUIRES-K15-CL-GV14",
+              "to": "K15-CL-GV14@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          },
+          {
+            "edge": {
+              "condition": "K15-CTX-GV20@1",
+              "from": "K15-CL-GV20@1",
+              "id": "K15-E-GV20-REQUIRES-K15-CL-GV17",
+              "to": "K15-CL-GV17@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "linkability_and_access_scope_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：姓名删除但声样可被识别、唯一映射表仍保留",
+              "；",
+              "应区分去标识、可链接标识和聚合统计，访问最小化。",
+              "来源条件：S569/S568",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "6c214989ebc2e6a309faff4c64e1c0ab57c1dc4f6e5b01933fcf107b12de9df9"
+          },
+          "limits": {
+            "dictionary": [
+              "无实际声样/匿名化证明。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "59557473aea8b8b7e7c90af6960dbbf496d60b904f3da2582bed92fe0d96be8d"
+          },
+          "statement": {
+            "dictionary": [
+              "姓名删除但声样可被识别、唯一映射表仍保留",
+              "；",
+              "应区分去标识、可链接标识和聚合统计，访问最小化。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              0,
+              1,
+              2
+            ],
+            "sha256": "ee2f35d6ca7dfa527c592e81d91390f9b8d9282ab6a9c975911b8bb406594af9"
+          }
+        },
+        "split_proposal": [
+          "pseudonym_linkability",
+          "aggregation_boundary",
+          "access_minimization_fixture"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S568@1": {
@@ -12334,6 +15224,100 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "data_flow"
+        ],
+        "concepts": [
+          "rights",
+          "provenance"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K15-CTX-GV21@1",
+              "from": "K15-CL-GV21@1",
+              "id": "K15-E-GV21-REQUIRES-K15-CL-GV14",
+              "to": "K15-CL-GV14@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          },
+          {
+            "edge": {
+              "condition": "K15-CTX-GV21@1",
+              "from": "K15-CL-GV21@1",
+              "id": "K15-E-GV21-REQUIRES-K15-CL-GV17",
+              "to": "K15-CL-GV17@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "source_qualification_and_derivation_chain_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：D1→stem X→特征 F→标注 L→权重 M→输出 O",
+              "；",
+              "来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。",
+              "来源条件：S569/S567",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "d8ef9e75254ae842f6820c81b2b71c5bb6170839934d5799bc83ffe2e7302e8b"
+          },
+          "limits": {
+            "dictionary": [
+              "无真实训练、遗忘或法律裁定。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "0eb976be02eeba00e065d8b51f8e1f7c83b88c99a66bce8ce08d2ff3423f25db"
+          },
+          "statement": {
+            "dictionary": [
+              "D1→stem X→特征 F→标注 L→权重 M→输出 O",
+              "；",
+              "来源资格变动沿关系检查，不断言所有派生必同一版权或删除必消除记忆。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              0,
+              1,
+              2
+            ],
+            "sha256": "acf7cda80789ae5364dc677b4e281f9150d48a3d43235d478b2c529975722852"
+          }
+        },
+        "split_proposal": [
+          "derivation_trace",
+          "qualification_change_propagation",
+          "copyright_and_deletion_limit"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S567@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -12696,6 +15680,73 @@
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "similarity_candidate"
+        ],
+        "concepts": [
+          "culture",
+          "similarity"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "dated_reliable_contact_or_adaptation_evidence"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：两个合成旋律动机相似但无接触证据，仅记相似",
+              "；",
+              "若另得带日期的改编记录且来源可靠，建立影响候选。",
+              "来源条件：S571/S574",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "516bac0b5f73e7aeadd7005b710b2950f6b347825537edbcb98c4d4b40cf2826"
+          },
+          "limits": {
+            "dictionary": [
+              "理论相似度K01/K10，不推直接历史因果。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "3f48cb13adefefa71c696897487cf4a218129bec955823fe2b5c107db1fee7cb"
+          },
+          "statement": {
+            "dictionary": [
+              "两个合成旋律动机相似但无接触证据，仅记相似",
+              "；",
+              "若另得带日期的改编记录且来源可靠，建立影响候选。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "5380f27dbb2bcfa018aef53b4753148c16f88e8e95df33c4b46c9c6893e26b22"
+          }
+        },
+        "split_proposal": [
+          "similarity_observation",
+          "historical_influence_evidence",
+          "counterexample"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S571@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -13057,6 +16108,76 @@
         "tradition": null,
         "usage": "REVIEW_GUIDANCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "language_observation"
+        ],
+        "concepts": [
+          "culture",
+          "identity"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "community_self_identification_or_documented_work_context"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：题设仅听到语言及相似音色，个体身份和社群自称UNKNOWN",
+              "；",
+              "文化标签描述作品或事件而非个人。",
+              "来源条件：S572/S584",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "3825397d28de544ba5f825fc35bfbf3b2903ebbcf241efa8fce95660aedd4aa3"
+          },
+          "limits": {
+            "dictionary": [
+              "K15隐私权限",
+              "；",
+              "没有真实个人信息。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "53d27c382bc34366bc1ad5125de4c2c2549f72e6bf1f5b2d2f1c47744e37aa72"
+          },
+          "statement": {
+            "dictionary": [
+              "题设仅听到语言及相似音色，个体身份和社群自称UNKNOWN",
+              "；",
+              "文化标签描述作品或事件而非个人。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "a55e4d6ca8d13106e1409a98ddf646f89a82f27e799ed94c5d7b6d555c652e8b"
+          }
+        },
+        "split_proposal": [
+          "work_context_label",
+          "individual_identity_boundary",
+          "unknown_fixture"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S572@1": {
@@ -13455,6 +16576,90 @@
         "usage": "COMPARATIVE_REFERENCE_ONLY",
         "vocal_mode": null
       },
+      "semantic": {
+        "candidate_inputs": [
+          "native_frequency",
+          "mapping_rule"
+        ],
+        "concepts": [
+          "tuning",
+          "culture",
+          "myanmar_tradition"
+        ],
+        "dependency_dispositions": [
+          {
+            "edge": {
+              "condition": "K16-CTX-MU22@1",
+              "from": "K16-CL-MU22@1",
+              "id": "K16-E-MU22-REQUIRES-K01-CL-02-06-01",
+              "to": "K01-CL-02-06-01@1",
+              "type": "requires"
+            },
+            "effective": "REQUIRED_UNCHANGED",
+            "proposal": "RETAIN_PENDING_REVIEW"
+          }
+        ],
+        "reference_conditions": [
+          "instrument_repertoire_athan_usage_and_native_reference"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：S577以西方音名加偏移描述竖琴示例，固定音高乐器选用不同音",
+              "；",
+              "S585文字仅提示athan语义需按使用场合核。映射为近似表示不是原生概念等价。",
+              "来源条件：S577/S585",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "6861825c925d5007611505458c0768dca42cb51b331b92292f0706379dace729"
+          },
+          "limits": {
+            "dictionary": [
+              "S585截图失败，仅待核线索",
+              "；",
+              "不用其证明具体术语。",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3
+            ],
+            "sha256": "ae6bd403e50629f634417a723a18d27177754ea78fe569188d5625cc21845483"
+          },
+          "statement": {
+            "dictionary": [
+              "S577以西方音名加偏移描述竖琴示例，固定音高乐器选用不同音",
+              "；",
+              "S585文字仅提示athan语义需按使用场合核。映射为近似表示不是原生概念等价。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "8a6eec846a32ab85f7c5a16f45fd342fecf0f932cba3a6bd8a042e1f901f73ae"
+          }
+        },
+        "split_proposal": [
+          "harp_mapping_example",
+          "athan_context",
+          "non_equivalence_guard"
+        ],
+        "split_status": "PROPOSED_EXPERT_REVIEW",
+        "status": "PROPOSED_REVIEW_REQUIRED"
+      },
       "sources": {
         "S577@1": {
           "accessDate": "FROZEN_HISTORICAL_DATE_NOT_EXACT",
@@ -13817,6 +17022,70 @@
         "tradition": null,
         "usage": "COMPARATIVE_REFERENCE_ONLY",
         "vocal_mode": null
+      },
+      "semantic": {
+        "candidate_inputs": [
+          "listener_study"
+        ],
+        "concepts": [
+          "perception",
+          "harmony",
+          "culture"
+        ],
+        "dependency_dispositions": [],
+        "reference_conditions": [
+          "matched_listener_population_stimuli_and_task"
+        ],
+        "source_views": {
+          "condition": {
+            "dictionary": [
+              "限定专业谓词：2016研究特定样本对合成/歌声和弦愉悦评分，Tsimane'未观察到同西方样本一致的协和偏好",
+              "；",
+              "粗糙度和区分任务是不同条件。",
+              "来源条件：S598",
+              "各方向题设独立。"
+            ],
+            "positions": [
+              0,
+              1,
+              2,
+              1,
+              3,
+              1,
+              4
+            ],
+            "sha256": "641fea789bb7500ba975c889f12d6cd403d310a87c4a72b535fadd53d1b6099a"
+          },
+          "limits": {
+            "dictionary": [
+              "不推广缅甸或群体个体本质。",
+              "；",
+              "仅冻结范围及明确合成题设，不作实际观察、授权、效果、宿主或质量证明。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "1b95510ff416426ab75837378dbd580762178082651c3f464c799e07b0a39958"
+          },
+          "statement": {
+            "dictionary": [
+              "2016研究特定样本对合成/歌声和弦愉悦评分，Tsimane'未观察到同西方样本一致的协和偏好",
+              "；",
+              "粗糙度和区分任务是不同条件。"
+            ],
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "sha256": "45015b8f01f06c486ac780fa216477b1f57de99e2626ac546e0088818b524e39"
+          }
+        },
+        "split_proposal": [],
+        "split_status": "NO_SPLIT_DECISION",
+        "status": "PROPOSED_REVIEW_REQUIRED"
       },
       "sources": {
         "S598@1": {
