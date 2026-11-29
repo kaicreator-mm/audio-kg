@@ -6,6 +6,7 @@ TREE="cda3bac9c7b3ee9070dc7cfa610e7ce8f6b58338"
 MY={"K02-CL-CO-36@1","K13-CL-LA02@1","K13-CL-LA03@1","K13-CL-LA11@1","K13-CL-LA13@1","K16-CL-MU22@1"}
 # Deliberately conservative: LA13 has mixed-language evidence and an unconditional MY dependency.
 TRAD={"K02-CL-CO-36@1","K13-CL-LA03@1","K16-CL-MU22@1"}
+MODES={"K13-CL-LA02@1":"speech","K13-CL-LA03@1":"singing","K02-CL-CO-36@1":"singing"}
 COMPARE=MY|{"K17-CL-MC22@1","K15-CL-GV14@1","K15-CL-GV17@1"}
 LANGS=["my","zh","en","ja"]
 def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
@@ -15,6 +16,9 @@ def need(ok,msg):
 def ref(r):return r["id"]+"@"+str(r["revision"])
 def compile(root):
     root=P(root)
+    # Pin the selector and corpus index independently of editable worktree metadata.
+    for name,digest in {"pipelines/music-analysis/knowledge-context.json":"2057ce769fe5cf3911f2740e036fa64431221bdcdce6330cf9949412495e7f69","queries/integration/coverage.json":"107d19111f0582fdda7bfae90accea4c141330a7b7f1d33027eb29324c2a3d31","queries/integration/controller-input.json":"310b1be2c18b8d9e97eed87edc969d8b7c075e7077fdc3b1ff3c200d58437903"}.items():
+        need(hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,"frozen index drift")
     old=read(root/"pipelines/music-analysis/knowledge-context.json")
     cov=read(root/"queries/integration/coverage.json")
     idx=read(root/"queries/integration/controller-input.json")
@@ -48,13 +52,17 @@ def compile(root):
             raw=rec[v["ref"]];g=rec[raw["group"]]
             b=[x for x in bindings if x["view"]==v["ref"] and x["role"]=="PRIMARY_TARGET"]
             need(g["claim"]==i and len(b)==1 and b[0]["claim"]==i and raw["evidenceKind"]=="SYNTHETIC_EXPECTED_NOT_OBSERVED","case identity")
-            cases.append({"group":g,"view":raw,"binding":b[0]})
-        claims[i]={"claim":r,"context":ctx,"requires":deps,"evidence":evs,"sources":sources,"cases":cases,
+            cases.append({"group":g,"view":raw,"binding":b[0],"all_bindings":[x for x in bindings if x["view"]==v["ref"]]})
+        claims[i]={"claim":r,"context":ctx,"requires":deps,"required_edges":[e for e in edges if e["from"]==i and e["type"]=="requires"],"support_edges":[e for e in edges if e["from"]==i and e["type"]=="supported_by"],"evidence":evs,"sources":sources,"cases":cases,
             "scope":{"languages":["my"] if i in MY else LANGS,"tradition":"MYANMAR_TRADITION_VERIFIED" if i in TRAD else None,
-                "usage":"COMPARATIVE_REFERENCE_ONLY" if i in COMPARE else "REVIEW_GUIDANCE_ONLY"}}
+                "vocal_mode":MODES.get(i),"usage":"COMPARATIVE_REFERENCE_ONLY" if i in COMPARE else "REVIEW_GUIDANCE_ONLY"}}
     need(sum(len(v["cases"]) for v in claims.values())==128,"case count")
     policies={n:list(v["roots"]) for n,v in old["policy"].items()}
-    return {"format":"audio-kg-consumption-overlay/1","status":"CANDIDATE_RESEARCH_ONLY","acceptedClaims":0,"base":BASE,"tree":TREE,"packids":packids,"policies":policies,"claims":claims}
+    # Explicit per-claim annotation, not a rewrite of Claim.kind or source assertions.
+    from .annotations import annotate
+    for i in claims:
+        claims[i]["annotation"]=annotate(i,claims[i],claims,policies)
+    return {"format":"audio-kg-consumption-overlay/2","status":"CANDIDATE_RESEARCH_ONLY","acceptedClaims":0,"base":BASE,"tree":TREE,"packids":packids,"policies":policies,"claims":claims}
 if __name__=="__main__":
     d=compile(sys.argv[1]);pathlib.Path(sys.argv[2]).write_text(json.dumps(d,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
     print("claims",len(d["claims"]),"cases",sum(len(v["cases"]) for v in d["claims"].values()),"owners",len(d["packids"]))

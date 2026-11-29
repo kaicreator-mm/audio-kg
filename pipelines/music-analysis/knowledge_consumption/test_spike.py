@@ -1,6 +1,6 @@
 import copy,json,pathlib,tempfile,unittest
-from compile_overlay import compile,MY
-from discovery import discover, METHODS
+from .compile_overlay import compile,MY
+from .discovery import discover, METHODS
 ROOT=pathlib.Path(__file__).resolve().parents[3]
 class Spike(unittest.TestCase):
     @classmethod

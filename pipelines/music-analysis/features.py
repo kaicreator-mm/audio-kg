@@ -116,10 +116,10 @@ def arrangement(stems):
         results[name]={'rms':rms,'windows':out}
     return {'status':'ESTIMATED_STEM_ACTIVITY','stems':results,'limitations':['estimated source categories, not exact instruments','relative stem energy not calibrated mix loudness','no singer identity or performance-quality inference']}
 
-def link_text_pitch(transcript,p):
+def link_text_pitch(transcript,p,language='my'):
     """Link chunk spans to pitch observations, never invent syllable timing."""
     output=[];frames=p['frames'];times=np.array([f[0] for f in frames]);hz=np.array([f[1] for f in frames]);
     for s in transcript['segments']:
         text=unicodedata.normalize('NFC',s['text']); a,b=s['start'],s['end'];mask=(times>=a)&(times<b);vals=hz[mask];
-        output.append({'start_s':a,'end_s':b,'myanmar_codepoint_count':sum('\u1000'<=c<='\u109f' or '\uaa60'<=c<='\uaa7f' or '\ua9e0'<=c<='\ua9ff' for c in text),'pitch_samples':len(vals),'median_hz':float(np.median(vals)) if len(vals) else None,'span_semitones':float(12*np.log2(vals.max()/vals.min())) if len(vals) else None})
-    return {'status':'CHUNK_ASSOCIATION_ONLY','segments':output,'syllable_alignment':None,'limitations':['ASR chunk span is not word/phoneme alignment','no Myanmar syllable, tone, rhyme or prosodic claim without verified reference/alignment']}
+        output.append({'start_s':a,'end_s':b,'text_codepoint_count':len(text),'language_declared':language,'pitch_samples':len(vals),'median_hz':float(np.median(vals)) if len(vals) else None,'span_semitones':float(12*np.log2(vals.max()/vals.min())) if len(vals) else None})
+    return {'status':'CHUNK_ASSOCIATION_ONLY','segments':output,'syllable_alignment':None,'limitations':['ASR chunk span is not word/phoneme alignment','no language-specific syllable, tone, rhyme or prosodic claim without verified reference/alignment']}

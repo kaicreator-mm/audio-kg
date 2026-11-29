@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import acoustic, language_profile as lp, knowledge_bridge as kb
+from knowledge_consumption import runtime as kr
 P=pathlib.Path; HERE=P(__file__).resolve().parent
 PROFILE='music-analysis-v2'
 DEFAULT_PROFILE=lp.load(HERE/'profiles/my.json')
@@ -36,13 +37,21 @@ def validated_manifest(m,profile=DEFAULT_PROFILE):
 def read_receipt(p):
     x=json.loads(p.read_text());return hash_json(x)
 def identity(name,inputs):return hash_json({'profile':PROFILE,'stage':name,'code':acoustic.digest(HERE/'SHA256SUMS') if (HERE/'SHA256SUMS').is_file() else hash_json({p.name:acoustic.digest(p) for p in HERE.glob('*.py')}),'inputs':inputs})
-def stage(db,source,h,name,inputs,fn):
+def stage(db,source,h,name,inputs,fn,validator=None):
     key=identity(name,inputs);hit=db.execute('SELECT payload FROM stage WHERE content_sha=? AND name=? AND identity=?',(h,name,key)).fetchone()
     if hit:
+        try:
+            out=json.loads(hit[0])
+            if validator:validator(out)
+        except Exception as e:
+            with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'FAILED',type(e).__name__,time.time()))
+            raise
         with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'REUSED',None,time.time()))
-        return json.loads(hit[0]),key
+        return out,key
     try:
-        out=fn();data=canonical(out)
+        out=fn()
+        if validator:validator(out)
+        data=canonical(out)
         with db:
             db.execute('INSERT INTO stage VALUES(?,?,?,?)',(h,name,key,data));db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(source,name,'DONE',None,time.time()))
         return out,key
@@ -87,13 +96,25 @@ def plan_config(x):
 
 def track(db,source_id,src,work,x,config):
     import features as f
-    profile=getattr(x,'profile',DEFAULT_PROFILE); lang=lp.language(profile); knowledge=getattr(x,'knowledge',None); measured={}
+    profile=getattr(x,'profile',DEFAULT_PROFILE); lang=lp.language(profile); knowledge=getattr(x,'knowledge',None); measured={}; plans={}
+    def prepare(name):
+        if knowledge is None:return None
+        plan=kr.method_plan(knowledge,profile,name,x.mode,getattr(x,'asr',[]),kr.from_db(db,h,measured))
+        plans[name]=plan
+        if plan['route'] not in ('RUN_BOUNDED_CANDIDATE','DEFERRED_MISSING_CANDIDATE_INPUT'):
+            raise ValueError('knowledge method precondition: '+plan['route'])
+        return plan
     def record(name,inputs,fn):
-        out,key=stage(db,source_id,h,name,inputs,fn);measured[name]={'identity':key,'payload':out};return out,key
+        plan=plans.get(name) or prepare(name)
+        if plan is not None and plan['route']=='DEFERRED_MISSING_CANDIDATE_INPUT':
+            fn=lambda:{'status':'DEFERRED_MISSING_CANDIDATE_INPUT','reason':plan['reason'],'segments':[],'syllable_alignment':None}
+        if plan is not None:inputs=inputs|{'knowledge_method':plan}
+        out,key=stage(db,source_id,h,name,inputs,fn,validator=(lambda out:kr.validate_observation(name,out)) if knowledge is not None else None);measured[name]={'identity':key,'payload':out};return out,key
     def interpret():
         if knowledge is not None:
-            inputs={'bundle':knowledge['sha256'],'language':lang,'culture':profile['culture'],'namespace':profile['namespace'],'measurements':{n:r['identity'] for n,r in measured.items()}}
-            stage(db,source_id,h,'knowledge_context',inputs,lambda:kb.interpret(knowledge,profile,measured))
+            refs={n:r for n,m in measured.items() if (r:=kr.reference_for(x.root,h,profile['language'],n,m['identity']))}
+            inputs={'bundle':knowledge['sha256'],'language':lang,'culture':profile['culture'],'namespace':profile['namespace'],'measurements':{n:r['identity'] for n,r in measured.items()},'reference_receipts':{n:r['receipt_sha256'] for n,r in refs.items()}}
+            stage(db,source_id,h,'knowledge_context',inputs,lambda:kr.review(knowledge,profile,kr.from_db(db,h,measured),plans,h,refs))
     h=acoustic.digest(src);dur=acoustic.probe(src)['duration_s'];cpu=config['cpu_packages']|{'ffmpeg':config['ffmpeg']}
     with db:db.execute('INSERT OR REPLACE INTO source VALUES(?,?)',(source_id,h))
     guard(x.root,x.date,profile=profile)
@@ -102,6 +123,7 @@ def track(db,source_id,src,work,x,config):
     # Work directory owned solely by this track. Recreate temporary stems if later stage failed;
     # successful database stages are reused, not treated as complete whole tracks.
     inp=work/'track.wav';transcode(src,inp,44100,2);out=work/'separated';out.mkdir()
+    prepare('separation')
     worker(x.gpu_root/'venv/bin/python','separate',x.gpu_root,inp,out,x.root,x.date,profile)
     stems={name:out/'955717e8'/'track'/(name+'.wav') for name in ('vocals','bass','drums','other')}
     if any(not p.is_file() or abs(acoustic.probe(p)['duration_s']-dur)>.5 for p in stems.values()):raise ValueError('invalid stem output')
@@ -117,7 +139,7 @@ def track(db,source_id,src,work,x,config):
             worker(root/'venv/bin/python',model,root,audio,dest,x.root,x.date,profile)
             return transcript(json.loads(dest.read_text()),dur,mid,profile)
         tr,tk=record('asr_'+model,si|{'language':lang,'asr_model':config['models']['demucs_whisper_receipt' if model=='whisper' else 'omni_receipt']},infer)
-        record('association_'+model,{'pitch':pk,'asr':tk,'language':lang},lambda:f.link_text_pitch(tr,p))
+        record('association_'+model,{'pitch':pk,'asr':tk,'language':lang},lambda:f.link_text_pitch(tr,p,language=profile['language']))
     interpret();return h
 
 def smoke_receipt_path(x,pid):return x.root/('synthetic-gpu-'+pid+'.json')
@@ -187,8 +209,10 @@ def main():
     if x.asr is None:x.asr=x.profile['asr_backends'] if x.mode=='gpu' else []
     if not set(x.asr)<=set(x.profile['asr_backends']):a.error('ASR backend not enabled by profile')
     if not x.profile['knowledge'] and x.knowledge_bundle:a.error('knowledge disabled by profile')
-    x.knowledge=kb.load(x.knowledge_bundle) if x.profile['knowledge'] else None
-    if x.knowledge:kb.preflight(x.knowledge,x.profile,x.mode,x.asr)
+    # Legacy explicit bundle argument remains byte-checked; only the new pinned overlay drives runtime.
+    if x.knowledge_bundle:kb.load(x.knowledge_bundle)
+    if kr.APPROVED_REFERENCE_DIGESTS:raise RuntimeError('REFERENCE_REPLAY_CONTRACT_REQUIRED')
+    x.knowledge=kr.load() if x.profile['knowledge'] else None
     if not 1<=x.limit<=50 or len(set(x.asr))!=len(x.asr):a.error('invalid limit/model set')
     if x.synthetic_smoke and x.mode!='gpu':a.error('GPU smoke requires GPU mode')
     if not x.synthetic_smoke and not x.manifest:a.error('manifest required for corpus processing')

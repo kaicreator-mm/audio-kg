@@ -1,5 +1,5 @@
 """Read-only experimental selector. No fact admission, executable dispatch, or self-attested evidence."""
-from compile_overlay import LANGS
+from .compile_overlay import LANGS
 METHODS={
  "corpus":("inventory_and_identity","verified_corpus_scope"),
  "acoustic":("spectral_and_periodicity_candidates","independent_acoustic_reference"),
@@ -12,7 +12,7 @@ METHODS={
  "association":("text_chunk_pitch_association","independent_syllable_and_time_reference"),
 }
 def discover(d,task,language,tradition=None):
-    if d["format"]!="audio-kg-consumption-overlay/1" or d["acceptedClaims"]!=0:raise ValueError("overlay identity")
+    if d["format"]!="audio-kg-consumption-overlay/2" or d["acceptedClaims"]!=0:raise ValueError("overlay identity")
     if task not in METHODS or language not in LANGS:raise ValueError("unsupported task or language")
     if tradition not in (None,"MYANMAR_TRADITION_VERIFIED","OTHER_VERIFIED"):raise ValueError("unknown tradition")
     c=d["claims"];roots=list(d["policies"][task])
@@ -34,7 +34,13 @@ def discover(d,task,language,tradition=None):
             result="INSUFFICIENT_EVIDENCE"
         active.remove(i);results[i]=result;return result
     for i in roots:walk(i)
-    visible=sorted(i for i,s in results.items() if s!="NOT_APPLICABLE")
+    visible=set()
+    def retain(i):
+        if i in visible or results[i]=="NOT_APPLICABLE":return
+        visible.add(i)
+        for j in c[i]["requires"]:retain(j)
+    for i in roots:retain(i)
+    visible=sorted(visible)
     blocked=sorted(i for i in roots if results[i]=="NOT_APPLICABLE")
     method,need=METHODS[task]
     return {"task":task,"language":language,"status":"REVIEW_REQUIRED","claim_states":results,
