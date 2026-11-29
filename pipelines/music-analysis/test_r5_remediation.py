@@ -15,7 +15,7 @@ class R5(unittest.TestCase):
         self.payload=fixtures.Runtime().payloads(duration=1.);self.f=types.SimpleNamespace(basic=lambda p:self.payload['acoustic'],harmonic_structure=lambda p:self.payload['harmony_structure'],production=lambda p:self.payload['production'])
     def tearDown(self):self.db.close();self.t.cleanup()
     def track(self):
-        with patch.dict(sys.modules,{'features':self.f}),patch('unified.acoustic.probe',return_value={'duration_s':1.}),patch('unified.guard'):
+        with patch.dict(sys.modules,{'features':self.f}),patch('unified.acoustic.probe',return_value={'duration_s':1.,'sample_rate':22050,'channels':1,'codec':'pcm_s16le'}),patch('unified.guard'):
             return unified.track(self.db,'fixture',self.src,self.root,self.x,self.cfg)
     def test_context_cache_and_completion(self):
         h=self.track();i=self.x.last_context_identity

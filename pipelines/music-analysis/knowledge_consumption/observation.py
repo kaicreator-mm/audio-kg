@@ -21,8 +21,14 @@ def same(a,b):
     if isinstance(a,dict):return set(a)==set(b) and all(same(a[k],b[k]) for k in a)
     if isinstance(a,list):return len(a)==len(b) and all(same(x,y) for x,y in zip(a,b))
     return a==b
+CHORD_NAMES=("C","C#","D","D#","E","F","F#","G","G#","A","A#","B")
+CHORD_LABELS=frozenset(n+":"+q for n in CHORD_NAMES for q in ("maj","min"))
 STEMS={'vocals','bass','drums','other'}
-def validate(stage,p,profile=None,duration=None,plan=None):
+def validate_source_meta(meta,duration=None):
+    check(fields(meta,{'duration_s','sample_rate','channels','codec'}) and bound(meta['duration_s'],.5,600) and type(meta['sample_rate']) is int and 0<meta['sample_rate']<=768000 and type(meta['channels']) is int and 0<meta['channels']<=128 and text(meta['codec']),'source metadata')
+    if duration is not None:check(same(meta['duration_s'],duration),'source duration')
+    return meta
+def validate(stage,p,profile=None,duration=None,plan=None,source_meta=None):
     check(isinstance(p,dict),'object')
     if duration is not None:check(bound(duration,.5,600),'duration')
     lim={'limitations'}
@@ -31,7 +37,10 @@ def validate(stage,p,profile=None,duration=None,plan=None):
         check(fields(p,{'status','profile','provenance','source_audio','decoded_seconds','analysis_sample_rate','rms_linear','peak_linear','near_full_scale_fraction','pitch_class_distribution','tempo_candidate_bpm','tonal_candidates','segments','limitations','signal_quality','beat_grid_candidate'}),'acoustic fields')
         check(p['status']=='OBSERVATION_ONLY' and p['profile']=='music-acoustic-v2' and type(p['analysis_sample_rate']) is int and p['analysis_sample_rate']==SR,'acoustic profile')
         meta=p['source_audio'];prov=p['provenance'];d=p['decoded_seconds']
-        check(fields(meta,{'duration_s','sample_rate','channels','codec'}) and bound(meta['duration_s'],.5,600) and type(meta['sample_rate']) is int and 0<meta['sample_rate']<=768000 and type(meta['channels']) is int and 0<meta['channels']<=128 and text(meta['codec']),'source metadata')
+        validate_source_meta(meta,duration)
+        if source_meta is not None:
+            validate_source_meta(source_meta,duration)
+            check(meta==source_meta,'source probe metadata drift')
         check(fields(prov,{'ffmpeg','librosa','numpy','scipy'}) and all(text(v) for v in prov.values()),'provenance')
         check(bound(d,.5,600) and abs(d-meta['duration_s'])<=1 and (duration is None or abs(meta['duration_s']-duration)<=1e-6),'decoded duration')
         check(bound(p['rms_linear']) and bound(p['peak_linear']) and p['peak_linear']+1e-8>=p['rms_linear'] and bound(p['near_full_scale_fraction'],0,1),'acoustic levels')
@@ -62,7 +71,7 @@ def validate(stage,p,profile=None,duration=None,plan=None):
         for k in common-{'status'}:check(seq(p[k]),k)
         check(bool(p['chord_windows']),'non-silent chord windows')
         for w in p['chord_windows']:
-            check(fields(w,{'start_s','end_s','label','similarity','margin'}) and window(w,duration+1 if duration is not None else None) and (w['label'] is None or isinstance(w['label'],str) and re.fullmatch(r'[A-G]#?:(maj|min)',w['label'])),'chord window')
+            check(fields(w,{'start_s','end_s','label','similarity','margin'}) and window(w,duration+1 if duration is not None else None) and (w['label'] is None or isinstance(w['label'],str) and w['label'] in CHORD_LABELS),'chord window')
             check(bound(w['similarity'],0,1.000001) and bound(w['margin'],0,1.000001) and w['margin']<=w['similarity']+1e-8 and (w['label'] is not None)==(w['similarity']>=.65 and w['margin']>=.035),'chord scores')
         check(all(a['end_s']<=b['start_s']+.0002 for a,b in zip(p['chord_windows'],p['chord_windows'][1:])),'chord order')
         for w in p['boundary_candidates_s']:check(fields(w,{'time_s','novelty'}) and bound(w['time_s'],0,duration+1 if duration else None) and bound(w['novelty'],0,2.000001),'boundary')

@@ -15,14 +15,15 @@ def snapshot(db,bundle,profile,content_sha,context_identity,expected_mode=None,e
     if not all(isinstance(x,str) and kr.HEX.fullmatch(x) for x in (content_sha,context_identity)):raise ValueError("invalid identity")
     lp.validate(profile)
     old,inputs=integrity.read(db,content_sha,'knowledge_context',context_identity,identity)
-    fields={'format','bundle','profile','duration_s','mode','backends','config','measurements','measurement_order','plans','reference_receipts'}
-    if set(inputs)!=fields or inputs['format']!='knowledge-context-binding/3' or inputs['bundle']!=bundle['sha256'] or inputs['profile']!=profile or inputs['reference_receipts']!= {}:raise ValueError("context/profile binding drift")
+    fields={'format','bundle','profile','duration_s','source_meta','mode','backends','config','measurements','measurement_order','plans','reference_receipts'}
+    if set(inputs)!=fields or inputs['format']!='knowledge-context-binding/4' or inputs['bundle']!=bundle['sha256'] or inputs['profile']!=profile or inputs['reference_receipts']!= {}:raise ValueError("context/profile binding drift")
     mode,backends,duration,cfg=inputs['mode'],inputs['backends'],inputs['duration_s'],inputs['config']
     if mode not in ('cpu','gpu') or not isinstance(backends,list) or len(backends)!=len(set(backends)) or not set(backends)<=set(profile['asr_backends']) or (mode=='cpu' and backends):raise ValueError("context plan drift")
     if expected_mode is not None and mode!=expected_mode or expected_backends is not None and backends!=expected_backends:raise ValueError("completion plan drift")
     if expected_config is not None and cfg!=expected_config:raise ValueError("completion config drift")
     if not isinstance(cfg,dict) or not isinstance(cfg.get('cpu_packages'),dict) or not isinstance(cfg.get('ffmpeg'),str) or not kr.finite(duration) or not .5<=duration<=600:raise ValueError("historical config/duration drift")
     if 'profile' in cfg and cfg['profile']!=profile or 'mode' in cfg and cfg['mode']!=mode or 'asr' in cfg and cfg['asr']!=backends or 'knowledge_bundle_sha256' in cfg and cfg['knowledge_bundle_sha256']!=bundle['sha256']:raise ValueError("historical config binding drift")
+    source_meta=kr.observation.validate_source_meta(inputs['source_meta'],duration)
     cpu=cfg['cpu_packages']|{'ffmpeg':cfg['ffmpeg']}
     order=['acoustic','harmony_structure','production']
     if mode=='gpu':
@@ -49,9 +50,9 @@ def snapshot(db,bundle,profile,content_sha,context_identity,expected_mode=None,e
             else:
                 backend=n.split('_',1)[1]
                 expected_inputs={'pitch':obs['vocal_pitch']['identity'],'asr':obs['asr_'+backend]['identity'],'language':lp.language(profile)}
-        expected_inputs=expected_inputs|{'knowledge_method':plan,'knowledge_profile':profile,'duration_s':duration,'plan_config_sha256':digest(cfg),'ordinal':len(obs),'prior_measurements':{m:{'identity':r['identity'],'payload_sha256':digest(r['payload'])} for m,r in obs.items()}}
+        expected_inputs=expected_inputs|{'knowledge_method':plan,'knowledge_profile':profile,'duration_s':duration,'source_meta':source_meta,'plan_config_sha256':digest(cfg),'ordinal':len(obs),'prior_measurements':{m:{'identity':r['identity'],'payload_sha256':digest(r['payload'])} for m,r in obs.items()}}
         if stage_inputs!=expected_inputs:raise ValueError("historical stage inputs/config drift")
-        kr.validate_observation(n,p,profile,duration,plan)
+        kr.validate_observation(n,p,profile,duration,plan,source_meta)
         kr.observation.validate_cross(n,p,obs)
         if n.startswith('association_'):
             backend=n.split('_',1)[1]
@@ -62,6 +63,7 @@ def snapshot(db,bundle,profile,content_sha,context_identity,expected_mode=None,e
             if stage_inputs.get('stems')!=sep['stems']:raise ValueError("stem source binding drift")
         obs[n]={'identity':entry['identity'],'payload':p};plans[n]=plan
     expected=kr.review(bundle,profile,obs,plans,content_sha,mode=mode,backends=backends)
+    kr.request_plan.require_complete(expected["requested_targets"])
     if kr.canonical(old)!=kr.canonical(expected):raise ValueError("historical context semantic drift")
     binding={"content_sha":content_sha,"context_identity":context_identity,"context_payload_sha256":digest(old),
              "original_inputs_sha256":digest(inputs),"overlay_sha256":bundle["sha256"],"profile_sha256":digest(profile),
@@ -101,7 +103,7 @@ def assess(db,bundle,profile,content_sha,context_identity,expected_snapshot_sha2
             c=bundle["claims"][i];scope=c["scope"];spec=c["semantic"]
             deps=[walk(j) for j in c["requires"]]
             if rule["claim_states"][i]=="NOT_APPLICABLE" or "NOT_APPLICABLE" in deps:status="NOT_APPLICABLE"
-            elif i not in allowed or scope["usage"]!="REVIEW_GUIDANCE_ONLY" or scope["tradition"] is not None or scope["vocal_mode"] is not None or not all(present(scoped,k) for k in spec["candidate_inputs"]) or any(x!="APPLICABLE" for x in deps):status="INSUFFICIENT_EVIDENCE"
+            elif i not in allowed or scope["usage"]!="REVIEW_GUIDANCE_ONLY" or scope["tradition"] is not None or scope["vocal_mode"] is not None or not all(present(scoped,k,original["mode"],original["backends"],profile["language"]) for k in spec["candidate_inputs"]) or any(x!="APPLICABLE" for x in deps):status="INSUFFICIENT_EVIDENCE"
             else:
                 matches=[j for j,v in enumerate(receipts) if isinstance(v,(tuple,list)) and len(v)==2 and qualified(v[0],v[1],binding,stage,i,spec["typed_contract"]["reference_dimensions"])]
                 used.update(matches);status="APPLICABLE" if matches else "INSUFFICIENT_EVIDENCE"

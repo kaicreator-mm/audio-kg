@@ -5,7 +5,7 @@ from collections import Counter
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import acoustic, language_profile as lp, knowledge_bridge as kb
-from knowledge_consumption import runtime as kr, integrity
+from knowledge_consumption import runtime as kr, integrity, request_plan
 P=pathlib.Path; HERE=P(__file__).resolve().parent
 PROFILE='music-analysis-v2'
 DEFAULT_PROFILE=lp.load(HERE/'profiles/my.json')
@@ -38,6 +38,8 @@ def read_receipt(p):
     x=json.loads(p.read_text());return hash_json(x)
 def identity(name,inputs):return hash_json({'profile':PROFILE,'stage':name,'code':acoustic.digest(HERE/'SHA256SUMS') if (HERE/'SHA256SUMS').is_file() else hash_json({p.name:acoustic.digest(p) for p in HERE.glob('*.py')}),'inputs':inputs})
 def stage(db,source,h,name,inputs,fn,validator=None):
+    with db:integrity.bind_source(db,source,h)
+    integrity.check_content_sources(db,h)
     key=identity(name,inputs);hit=db.execute('SELECT payload FROM stage WHERE content_sha=? AND name=? AND identity=?',(h,name,key)).fetchone()
     if hit:
         try:
@@ -85,8 +87,11 @@ def plan_config(x):
     return {'mode':x.mode,'asr':x.asr,'models':models,'profile':x.profile,'knowledge_bundle_sha256':x.knowledge['sha256'] if x.knowledge else None,'cpu_packages':{k:md.version(k) for k in ('numpy','scipy','librosa','soundfile','numba','llvmlite')},'ffmpeg':run(['ffmpeg','-version']).decode().splitlines()[0]}
 
 def track(db,source_id,src,work,x,config):
+    x.last_context_identity=None
     import features as f
     profile=getattr(x,'profile',DEFAULT_PROFILE); lang=lp.language(profile); knowledge=getattr(x,'knowledge',None); measured={}; plans={}
+    if profile.get('analysis_targets') and knowledge is None:raise ValueError('explicit targets require knowledge')
+    if knowledge is not None:request_plan.require_ready(request_plan.plan(knowledge,profile,x.mode,getattr(x,'asr',[])))
     def prepare(name):
         if knowledge is None:return None
         plan=kr.method_plan(knowledge,profile,name,x.mode,getattr(x,'asr',[]),kr.from_db(db,h,measured,profile,dur))
@@ -100,26 +105,26 @@ def track(db,source_id,src,work,x,config):
             fn=lambda:{'status':'NEAR_SILENCE','chord_windows':[],'boundary_candidates_s':[],'repetition_pairs':[]}
         if plan is not None and plan['route']=='DEFERRED_MISSING_CANDIDATE_INPUT':
             fn=lambda:{'status':'DEFERRED_MISSING_CANDIDATE_INPUT','reason':plan['reason'],'segments':[],'syllable_alignment':None}
-        if plan is not None:inputs=inputs|{'knowledge_method':plan,'knowledge_profile':profile,'duration_s':dur,'plan_config_sha256':integrity.digest(config),'ordinal':len(measured),'prior_measurements':{n:{'identity':r['identity'],'payload_sha256':integrity.digest(r['payload'])} for n,r in measured.items()}}
+        if plan is not None:inputs=inputs|{'knowledge_method':plan,'knowledge_profile':profile,'duration_s':dur,'source_meta':source_meta,'plan_config_sha256':integrity.digest(config),'ordinal':len(measured),'prior_measurements':{n:{'identity':r['identity'],'payload_sha256':integrity.digest(r['payload'])} for n,r in measured.items()}}
         def validate_candidate(out):
-            kr.validate_observation(name,out,profile,dur,plan)
+            kr.validate_observation(name,out,profile,dur,plan,source_meta)
             kr.observation.validate_cross(name,out,measured)
         out,key=stage(db,source_id,h,name,inputs,fn,validator=validate_candidate if knowledge is not None else None);measured[name]={'identity':key,'payload':out};return out,key
     def interpret():
         if knowledge is not None:
             refs={n:r for n,m in measured.items() if (r:=kr.reference_for(x.root,h,profile['language'],n,m['identity']))}
             obs=kr.from_db(db,h,measured,profile,dur)
-            inputs={'format':'knowledge-context-binding/3','bundle':knowledge['sha256'],'profile':profile,'duration_s':dur,'mode':x.mode,'backends':list(x.asr),'config':config,'measurements':{n:{'identity':r['identity'],'payload_sha256':integrity.digest(r['payload'])} for n,r in obs.items()},'measurement_order':list(obs),'plans':plans,'reference_receipts':{n:r['receipt_sha256'] for n,r in refs.items()}}
+            inputs={'format':'knowledge-context-binding/4','bundle':knowledge['sha256'],'profile':profile,'duration_s':dur,'source_meta':source_meta,'mode':x.mode,'backends':list(x.asr),'config':config,'measurements':{n:{'identity':r['identity'],'payload_sha256':integrity.digest(r['payload'])} for n,r in obs.items()},'measurement_order':list(obs),'plans':plans,'reference_receipts':{n:r['receipt_sha256'] for n,r in refs.items()}}
             expected=kr.review(knowledge,profile,obs,plans,h,refs,x.mode,x.asr)
+            request_plan.require_complete(expected['requested_targets'])
             def validate_context(actual):
                 if canonical(actual)!=canonical(expected):raise ValueError('knowledge context drift')
             stage(db,source_id,h,'knowledge_context',inputs,lambda:expected,validator=validate_context)
             return identity('knowledge_context',inputs)
-    h=acoustic.digest(src);dur=acoustic.probe(src)['duration_s'];cpu=config['cpu_packages']|{'ffmpeg':config['ffmpeg']}
-    with db:
-        previous=db.execute('SELECT content_sha FROM source WHERE source_id=?',(source_id,)).fetchone()
-        if previous and previous[0]!=h:raise ValueError('source content drift')
-        db.execute('INSERT OR IGNORE INTO source VALUES(?,?)',(source_id,h))
+    h=acoustic.digest(src);source_meta=acoustic.probe(src);dur=source_meta['duration_s'];cpu=config['cpu_packages']|{'ffmpeg':config['ffmpeg']}
+    if knowledge is not None:kr.observation.validate_source_meta(source_meta,dur)
+    with db:integrity.bind_source(db,source_id,h)
+    integrity.check_content_sources(db,h)
     guard(x.root,x.date,profile=profile)
     record('acoustic',cpu,lambda:f.basic(src));record('harmony_structure',cpu,lambda:f.harmonic_structure(src));record('production',cpu,lambda:f.production(src))
     if x.mode=='cpu':x.last_context_identity=interpret();return h
@@ -171,7 +176,10 @@ def bind_profile(root,profile):
 
 def verify_completion(db,source_id,pid,knowledge,profile,mode,backends,config):
     row=db.execute('SELECT content_sha FROM completion WHERE source_id=? AND plan=?',(source_id,pid)).fetchone()
-    if not row:return False
+    if not row:
+        if db.execute("SELECT 1 FROM completion_binding WHERE source_id=? AND plan=?",(source_id,pid)).fetchone():raise ValueError("completion binding missing/drift")
+        return False
+    integrity.check_source(db,source_id,row[0])
     if knowledge:
         if pid!=identity('plan',config):raise ValueError('completion plan identity drift')
         from knowledge_consumption import replay
@@ -181,6 +189,8 @@ def verify_completion(db,source_id,pid,knowledge,profile,mode,backends,config):
     return True
 
 def batch(x):
+    if x.profile.get('analysis_targets') and not x.knowledge:raise ValueError('explicit targets require knowledge')
+    if x.knowledge:request_plan.require_ready(request_plan.plan(x.knowledge,x.profile,x.mode,x.asr))
     x.root.mkdir(parents=True,exist_ok=True);os.chmod(x.root,0o700);work=x.root/'work';work.mkdir(exist_ok=True)
     with open(x.root/'pipeline.lock','a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -212,8 +222,9 @@ def batch(x):
                             if x.knowledge:db.execute('INSERT INTO completion_binding VALUES(?,?,?,?)',(r['id'],pid,h,x.last_context_identity))
                     stats['DONE']+=1
                 except Exception as e:
-                    with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(r['id'],'track','FAILED',type(e).__name__,time.time()))
-                    stats['FAILED']+=1;print(canonical({'attempts':attempt,'counts':dict(stats),'error_type':type(e).__name__}),flush=True)
+                    detail={'target_failure':e.code,'targets':e.details} if isinstance(e,request_plan.TargetFailure) else {}
+                    with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(r['id'],'track','FAILED',canonical(detail) if detail else type(e).__name__,time.time()))
+                    stats['FAILED']+=1;print(canonical({'attempts':attempt,'counts':dict(stats),'error_type':type(e).__name__}|detail),flush=True)
                     if x.mode=='gpu':break
                 print(canonical({'attempts':attempt,'counts':dict(stats)}),flush=True)
             print(canonical({'status':'BOUNDED_BATCH_FINISHED' if not stats['FAILED'] else 'BATCH_WITH_ERRORS','selected':attempt,'counts':dict(stats),'plan_identity':pid}),flush=True)

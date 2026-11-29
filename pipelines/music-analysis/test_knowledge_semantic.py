@@ -56,7 +56,7 @@ class Semantic(unittest.TestCase):
         payloads=fixtures.Runtime().payloads(duration=1.)
         f=types.SimpleNamespace(basic=lambda p:payloads['acoustic'],harmonic_structure=lambda p:payloads['harmony_structure'],production=lambda p:payloads['production'])
         x=types.SimpleNamespace(mode='cpu',root=root,date=None,profile=profile,knowledge=self.k,asr=[])
-        with patch.dict(sys.modules,{'features':f}),patch('unified.acoustic.probe',return_value={'duration_s':1.}),patch('unified.guard'):
+        with patch.dict(sys.modules,{'features':f}),patch('unified.acoustic.probe',return_value={'duration_s':1.,'sample_rate':22050,'channels':1,'codec':'pcm_s16le'}),patch('unified.guard'):
             h=unified.track(db,'fixture',src,root,x,{'cpu_packages':{},'ffmpeg':'fixture'})
         return h,x.last_context_identity
     def test_readonly_replay(self):
@@ -65,7 +65,7 @@ class Semantic(unittest.TestCase):
             try:
                 h,c=self.actual_context(db,profile,P(td))
                 payload=json.loads(db.execute("SELECT payload FROM stage WHERE name='acoustic'").fetchone()[0])
-                db.execute('INSERT INTO completion VALUES(?,?,?)',('s','p',h));db.commit()
+                with db:unified.integrity.bind_source(db,'s',h);db.execute('INSERT INTO completion VALUES(?,?,?)',('s','p',h))
                 binding,_,_=replay.snapshot(db,self.k,profile,h,c);pin=replay.digest(binding)
                 before=list(db.iterdump())
                 result=replay.assess(db,self.k,profile,h,c,pin,[{'status':'INDEPENDENT_VERIFIED'}])

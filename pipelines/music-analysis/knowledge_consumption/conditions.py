@@ -8,6 +8,9 @@ def span(v,a="start_s",b="end_s"):
     return isinstance(v,dict) and num(v.get(a)) and num(v.get(b)) and 0<=v[a]<v[b]
 def nonempty_valid(seq,check):
     return isinstance(seq,list) and bool(seq) and all(check(x) for x in seq)
+def asr_language(stage,p):
+    import language_profile as lp
+    return next(k for k,v in lp.LANGUAGES.items() if (p['language']==v[0] if stage=='asr_whisper' else p['target_language']==v[1]))
 def available(observations,content_sha=None,profile=None):
     found={}
     def add(name,stage,identity,facts):found.setdefault(name,[]).append({"stage":stage,"identity":identity,"facts":facts})
@@ -24,7 +27,7 @@ def available(observations,content_sha=None,profile=None):
             if nonempty_valid(p.get("note_candidates"),lambda v:span(v) and type(v.get("midi")) is int):add("note_candidates",stage,i,{"count":len(p["note_candidates"]),"min_midi":min(v["midi"] for v in p["note_candidates"]),"max_midi":max(v["midi"] for v in p["note_candidates"])})
         elif stage.startswith("asr_"):
             segments=p.get("segments")
-            if isinstance(segments,list) and segments and all(isinstance(s,dict) and num(s.get("start")) and num(s.get("end")) and 0<=s["start"]<=s["end"] and isinstance(s.get("text"),str) for s in segments) and any(s["text"].strip() and s["start"]<s["end"] for s in segments):add("transcript",stage,i,{"count":sum(bool(s["text"].strip()) and s["start"]<s["end"] for s in segments),"time_kind":p["time_kind"]})
+            if isinstance(segments,list) and segments and all(isinstance(s,dict) and num(s.get("start")) and num(s.get("end")) and 0<=s["start"]<=s["end"] and isinstance(s.get("text"),str) for s in segments) and any(s["text"].strip() and s["start"]<s["end"] for s in segments):add("transcript",stage,i,{"count":sum(bool(s["text"].strip()) and s["start"]<s["end"] for s in segments),"time_kind":p["time_kind"],"language":asr_language(stage,p)})
         elif stage=="harmony_structure":
             if p.get("status")!="NEAR_SILENCE" and nonempty_valid(p.get("chord_windows"),lambda v:span(v) and "label" in v and (v["label"] is None or isinstance(v["label"],str))) and any(v["label"] for v in p["chord_windows"]):add("chord_candidates",stage,i,{"count":sum(w["label"] is not None for w in p["chord_windows"]),"model":"WESTERN_12TET_TRIAD_CANDIDATE_ONLY"})
         elif stage=="production":

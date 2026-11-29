@@ -22,7 +22,7 @@ class R7(unittest.TestCase):
         self.features=types.SimpleNamespace(basic=f('acoustic'),harmonic_structure=f('harmony_structure'),production=f('production'))
     def tearDown(self):self.db.close();self.t.cleanup()
     def track(self,source='s'):
-        with patch.dict(sys.modules,{'features':self.features}),patch('unified.guard'),patch('unified.acoustic.probe',return_value={'duration_s':1.}):
+        with patch.dict(sys.modules,{'features':self.features}),patch('unified.guard'),patch('unified.acoustic.probe',return_value={'duration_s':1.,'sample_rate':22050,'channels':1,'codec':'pcm_s16le'}):
             return unified.track(self.db,source,self.src,self.root,self.x,self.cfg)
     def tamper(self,name,mutate,origin=False):
         h,i,p,inputs,source=self.db.execute("SELECT s.content_sha,s.identity,s.payload,b.inputs,o.source_id FROM stage s JOIN stage_binding b USING(content_sha,name,identity) JOIN stage_origin o USING(content_sha,name,identity) WHERE s.name=?",(name,)).fetchone()
@@ -105,7 +105,7 @@ class R7(unittest.TestCase):
     def test_unsupported_goal_changes_actual_method(self):
         self.x.profile=lp.validate(self.profile|{'analysis_targets':{'harmony_structure':'native_tuning'}})
         with self.assertRaisesRegex(ValueError,'NEED_UNSUPPORTED_TARGET'):self.track()
-        self.assertEqual(self.calls,['acoustic'])
+        self.assertEqual(self.calls,[])
         self.assertFalse(self.db.execute("SELECT 1 FROM stage WHERE name='harmony_structure'").fetchone())
     def test_44_goal_matrix_and_invalid_binding(self):
         from knowledge_consumption.conditions import available

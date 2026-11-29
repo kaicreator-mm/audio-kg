@@ -8,7 +8,7 @@ from acoustic import decode, measure, command, probe, SR
 from knowledge_consumption.pitch_summary import summarize
 
 HOP=512
-NAMES=('C','C#','D','D#','E','F','F#','G','G#','A','A#','B')
+from knowledge_consumption.observation import CHORD_NAMES as NAMES
 
 def basic(path):
     out=measure(path); y=decode(path);dur=len(y)/SR

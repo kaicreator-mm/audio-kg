@@ -3,7 +3,7 @@ import hashlib,json,math,pathlib,re
 from .compile_overlay import BASE,TREE,LANGS,MY
 from .discovery import discover
 from .conditions import for_rule,claim_conditions
-from . import targets
+from . import targets, request_plan
 from . import integrity, observation, predicates
 HERE=pathlib.Path(__file__).resolve().parents[1]
 # The actual reference authority is deliberately empty until an independently reviewed
@@ -122,14 +122,14 @@ def applicability(bundle,profile,stage,h,identity,reference=None):
         states[i]=state;return state
     for i in d["claim_states"]:walk(i)
     return states
-def validate_observation(name,payload,profile=None,duration=None,plan=None):
+def validate_observation(name,payload,profile=None,duration=None,plan=None,source_meta=None):
     if not isinstance(payload,dict) or payload.get("status") not in STATUS[kind(name)]:raise ValueError("unexpected observation status")
     canonical(payload)
-    return observation.validate(name,payload,profile,duration,plan)
+    return observation.validate(name,payload,profile,duration,plan,source_meta)
 def from_db(db,h,measurements,profile=None,duration=None):
     """Rebind current in-process receipts to stored candidate observations, never independent truth."""
     if not isinstance(h,str) or not HEX.fullmatch(h):raise ValueError("invalid content identity")
-    result={}
+    result={};meta=None
     for name,r in measurements.items():
         k=kind(name);i=r["identity"]
         if not isinstance(i,str) or not HEX.fullmatch(i):raise ValueError("invalid stage identity")
@@ -137,7 +137,11 @@ def from_db(db,h,measurements,profile=None,duration=None):
         p,inputs=integrity.read(db,h,name,i,identity)
         if canonical(p)!=canonical(r["payload"]):raise ValueError("measurement binding drift")
         if profile is not None and (inputs.get("knowledge_profile")!=profile or inputs.get("duration_s")!=duration):raise ValueError("measurement profile drift")
-        validate_observation(name,p,profile,duration,inputs.get("knowledge_method"))
+        if profile is not None or "knowledge_method" in inputs:
+            current=observation.validate_source_meta(inputs.get("source_meta"),inputs.get("duration_s"))
+            if meta is not None and meta!=current:raise ValueError("measurement source metadata drift")
+            meta=current
+        validate_observation(name,p,profile,duration,inputs.get("knowledge_method"),meta)
         observation.validate_cross(name,p,result)
         result[name]={"identity":i,"payload":p}
     return result
@@ -185,7 +189,10 @@ def method_plan(bundle,profile,stage,mode,backends,observations):
     import language_profile as lp
     requested=profile.get('analysis_targets',{}).get(k,lp.ANALYSIS_TARGETS[k][0] if k in lp.ANALYSIS_TARGETS else 'bounded_candidate')
     supported=k not in lp.ANALYSIS_TARGETS or requested==lp.ANALYSIS_TARGETS[k][0]
-    if not permitted:route="METHOD_NOT_ENABLED"
+    requested_plan=request_plan.plan(bundle,profile,mode,backends)
+    explicit=requested_plan.get(k)
+    if explicit and explicit['status']!='READY':route=explicit['status']
+    elif not permitted:route="METHOD_NOT_ENABLED"
     elif not basis_available:route="NEED_SCOPE"
     elif not supported:route="NEED_UNSUPPORTED_TARGET"
     elif missing:route="NEED_PREREQUISITES"
@@ -197,7 +204,7 @@ def method_plan(bundle,profile,stage,mode,backends,observations):
     for i in basis:
         contract=bundle['claims'][i]['semantic']['typed_contract']
         requirements.append({'claim':i,'role':contract['role'],'verification_route':'INDEPENDENT_REFERENCE_REQUIRED',
-            'supplemental_actions':predicates.advice(contract,found,mode,backends,observations),'target_decisions':{g:targets.evaluate(bundle['claims'][i],g,found,language,disc['claim_states'].get(i,'NOT_APPLICABLE'),mode,backends) for g in ('COLLECT_CANDIDATE','VERIFY_TARGET')}})
+            'supplemental_actions':predicates.advice(contract,found,mode,backends,observations,language),'target_decisions':{g:targets.evaluate(bundle['claims'][i],g,found,language,disc['claim_states'].get(i,'NOT_APPLICABLE'),mode,backends) for g in ('COLLECT_CANDIDATE','VERIFY_TARGET')}})
     return {"stage":stage,"route":route,"requested_target":requested,"target_supported":supported,"candidate_collection_only":True,"knowledge_verification":"INSUFFICIENT_EVIDENCE","typed_requirements":requirements,"method_model":"WESTERN_12TET_TRIAD_CANDIDATE_ONLY" if k=="harmony_structure" else None,"method":method if route=="RUN_BOUNDED_CANDIDATE" else None,"missing_observations":missing,"reason":reason,
             "knowledge_basis":list(basis),"required_observations":list(prereq),"output_statuses":sorted(STATUS[k]),"reference_needed":REFERENCE_KINDS[k],"reference_verified":False,"acceptedClaims":0,
             "execution_authorized_by_knowledge":False,"discovery":disc}
@@ -223,4 +230,4 @@ def review(bundle,profile,observations,plans,content_sha=None,references=None,mo
           "claim_states":states,"rejected_roots":d["rejected_roots"],
           "review_refs":refs,"claim_conditions":[{"ref":i,"condition":bundle["claims"][i]["context"]["condition"],"limits":bundle["claims"][i]["claim"]["limits"],"source_refs":sorted(bundle["claims"][i]["sources"]),"usage":bundle["claims"][i]["scope"]["usage"],"structured":claim_conditions(bundle["claims"][i],found),"decision":predicates.decide(bundle["claims"][i],found,mode,backends,states[i], [n for n in observations if not task.startswith(("asr_","association_")) or not n.startswith(("asr_","association_")) or n.split("_",1)[1]==task.split("_",1)[1]],profile["language"])} for i in refs],
           "reference_needed":REFERENCE_KINDS[k],"reference_verified":verified,"reference_receipt_sha256":sha(ref["raw"]) if verified else None})
-    return {"status":"CANDIDATE_KG_GUIDED_REVIEW_REQUIRED","language":profile["language"],"namespace":profile["namespace"],"culture_declared":profile["culture"],"kg_sha256":bundle["sha256"],"kg_base":bundle["base"],"review_rules":rules,"method_plans":plans,"acceptedClaims":0,"unresolved":(["NO_INDEPENDENT_REFERENCE"] if not any(r["reference_verified"] for r in rules) else ["REFERENCE_COVERAGE_PARTIAL_OR_UNASSESSED"])+["NO_FORCED_ALIGNMENT","CULTURE_AND_RIGHTS_UNVERIFIED"],"prohibited_inference":["NO_AUTOMATIC_KNOWLEDGE_ADMISSION","NO_TRAINING_OR_PUBLIC_EXPORT_AUTHORIZATION"]}
+    return {"status":"CANDIDATE_KG_GUIDED_REVIEW_REQUIRED","requested_targets":request_plan.results(bundle,profile,mode,backends,observations,plans,content_sha),"language":profile["language"],"namespace":profile["namespace"],"culture_declared":profile["culture"],"kg_sha256":bundle["sha256"],"kg_base":bundle["base"],"review_rules":rules,"method_plans":plans,"acceptedClaims":0,"unresolved":(["NO_INDEPENDENT_REFERENCE"] if not any(r["reference_verified"] for r in rules) else ["REFERENCE_COVERAGE_PARTIAL_OR_UNASSESSED"])+["NO_FORCED_ALIGNMENT","CULTURE_AND_RIGHTS_UNVERIFIED"],"prohibited_inference":["NO_AUTOMATIC_KNOWLEDGE_ADMISSION","NO_TRAINING_OR_PUBLIC_EXPORT_AUTHORIZATION"]}

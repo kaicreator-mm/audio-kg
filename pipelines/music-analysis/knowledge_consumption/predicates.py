@@ -134,11 +134,11 @@ def annotate(ref,c):
       'scope_gate':'LANGUAGE_AND_ORIGINAL_CLOSURE','effective_scope':c['scope'],'candidate_partitions':PARTITIONS.get(ref,[]),'partition_status':'PROPOSED_NOT_ADOPTED','collection_gate':'EXPLICIT_BOUNDED_METHOD_AND_STAGE_PREREQUISITES',
       'sufficient_for_fact':False,'execution_authority':'NONE',
       'proposed_edges':[{'to':e['to'],'role':EDGE_ROLES[ref,e['to']],'effective':'REQUIRED_UNCHANGED'} for e in c['required_edges']]}
-def advice(contract,found,mode,backends,observed=()):
+def advice(contract,found,mode,backends,observed=(),language=None):
     out=[]
     for p in contract['candidate_inputs']:
         from .targets import present
-        if present(found,p['kind']):continue
+        if present(found,p['kind'],mode,backends,language):continue
         tool=p['tool'];resource=p['resource']
         enabled=tool is not None and (resource=='cpu' or mode=='gpu') and (tool!='asr' or bool(backends))
         already_measured=tool in observed or tool=='asr' and any(n.startswith('asr_') for n in observed)
@@ -161,7 +161,7 @@ def compute_cents(ref,inputs):
 
 def decide(claim,found,mode,backends,scope_state,observed=(),language=None):
     c=claim['semantic']['typed_contract'];role=c['role']
-    pending=advice(c,found,mode,backends,observed)
+    pending=advice(c,found,mode,backends,observed,language)
     if scope_state=='NOT_APPLICABLE':route='OUT_OF_SCOPE';pending=[]
     elif claim['scope']['usage']=='COMPARATIVE_REFERENCE_ONLY' or role in ('COMPARATIVE_CASE','REPORTED_RESEARCH'):
         route='COMPARATIVE_CONTEXT_ONLY';pending=[]

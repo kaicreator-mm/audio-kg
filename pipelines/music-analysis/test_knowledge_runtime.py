@@ -89,7 +89,7 @@ class Runtime(unittest.TestCase):
                 x=types.SimpleNamespace(mode='cpu',root=root,date=None,profile=self.profile(l),knowledge=self.k,asr=[])
                 db=unified.open_db(root/'db.sqlite')
                 f=types.SimpleNamespace(basic=lambda p:self.payloads(duration=1.)['acoustic'],harmonic_structure=lambda p:self.payloads()['harmony_structure'],production=lambda p:self.payloads()['production'])
-                with patch.dict(sys.modules,{'features':f}),patch('unified.acoustic.probe',return_value={'duration_s':1.}),patch('unified.guard'):
+                with patch.dict(sys.modules,{'features':f}),patch('unified.acoustic.probe',return_value={'duration_s':1.,'sample_rate':22050,'channels':1,'codec':'pcm_s16le'}),patch('unified.guard'):
                     h=unified.track(db,'fixture',src,root,x,{'cpu_packages':{},'ffmpeg':'fixture'})
                 row=json.loads(db.execute("SELECT payload FROM stage WHERE content_sha=? AND name='knowledge_context'",(h,)).fetchone()[0])
                 self.assertEqual(row['language'],l);self.assertEqual(row['acceptedClaims'],0)
@@ -115,7 +115,7 @@ class Runtime(unittest.TestCase):
                     else:
                         tr=payload['asr_omni']|{'model':'omniASR_CTC_1B_v2','language':'UNCONDITIONED','target_language':lp.language(profile)['omni']}
                         dst.write_text(json.dumps(tr))
-                with patch.dict(sys.modules,{'features':f}),patch('unified.acoustic.probe',return_value={'duration_s':3.}),patch('unified.guard'),patch('unified.transcode'),patch('unified.worker',side_effect=worker):
+                with patch.dict(sys.modules,{'features':f}),patch('unified.acoustic.probe',return_value={'duration_s':3.,'sample_rate':22050,'channels':1,'codec':'pcm_s16le'}),patch('unified.guard'),patch('unified.transcode'),patch('unified.worker',side_effect=worker):
                     h=unified.track(db,'fixture',src,root,x,{'cpu_packages':{},'ffmpeg':'fixture','models':{'demucs_whisper_receipt':'d','omni_receipt':'o'}})
                 a=json.loads(db.execute("SELECT payload FROM stage WHERE content_sha=? AND name='association_omni'",(h,)).fetchone()[0])
                 self.assertEqual(a['status'],'DEFERRED_MISSING_CANDIDATE_INPUT' if reason else 'CHUNK_ASSOCIATION_ONLY')

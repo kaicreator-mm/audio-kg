@@ -118,15 +118,23 @@ def symbolic(ref,values):
         n=round(ratio);match=n>=1 and abs(ratio-n)<=values['tolerance_ratio']
         return {'status':'SYMBOLIC_RESULT_ONLY','value':n if match else None,'ratio':ratio,'perceptual_pitch':None,'acceptedClaims':0,'dispatch_authorized':False}
     raise ValueError('unimplemented symbolic operation')
-def valid_binding(kind,bindings):
+def valid_binding(kind,bindings,mode=None,backends=None,language=None):
     """Bounded facts derived from a validated observation; no empty-list presence."""
     if not isinstance(bindings,list) or not bindings:return False
     import re
     stages={'content_identity':{None},'pitch_frames':{'vocal_pitch'},'note_candidates':{'vocal_pitch'},'transcript':{'asr_omni','asr_whisper'},'chord_candidates':{'harmony_structure'},'level_proxies':{'production'},'estimated_stems':{'separation'},'stem_activity':{'arrangement'}}
     if kind not in stages:return False
+    schemas={'content_identity':{'sha256'},'pitch_frames':{'count','min_hz','max_hz'},'note_candidates':{'count','min_midi','max_midi'},'transcript':{'count','time_kind','language'},'chord_candidates':{'count','model'},'level_proxies':{'crest_factor','one_second_rms_p10_p90_db'},'estimated_stems':{'categories'},'stem_activity':{'categories'}}
+    seen=set()
     for r in bindings:
-        if not isinstance(r,dict) or set(r)!={'stage','identity','facts'} or r['stage'] not in stages[kind] or not isinstance(r['identity'],str) or not re.fullmatch('[a-f0-9]{64}',r['identity']) or not isinstance(r['facts'],dict):return False
-        f=r['facts']
+        if not isinstance(r,dict) or set(r)!={'stage','identity','facts'} or (r['stage'] is not None and not isinstance(r['stage'],str)) or r['stage'] not in stages[kind] or not isinstance(r['identity'],str) or not re.fullmatch('[a-f0-9]{64}',r['identity']) or not isinstance(r['facts'],dict):return False
+        f=r['facts'];stage=r['stage']
+        if set(f)!=schemas[kind] or stage in seen:return False
+        seen.add(stage)
+        if mode=='cpu' and kind in ('pitch_frames','note_candidates','transcript','estimated_stems','stem_activity'):return False
+        if kind=='transcript':
+            if backends is not None and stage.split('_',1)[1] not in backends:return False
+            if f['language'] not in ('my','zh','en','ja') or language is not None and f['language']!=language:return False
         if kind=='content_identity':
             if f!={'sha256':r['identity']}:return False
         elif kind in ('pitch_frames','note_candidates','transcript','chord_candidates'):
@@ -136,20 +144,21 @@ def valid_binding(kind,bindings):
             if kind=='transcript' and f.get('time_kind')!=('input_chunk_only' if r['stage']=='asr_omni' else 'decoder_segment_candidate'):return False
             if kind=='chord_candidates' and f.get('model')!='WESTERN_12TET_TRIAD_CANDIDATE_ONLY':return False
         elif kind=='level_proxies':
-            if not (numeric(f.get('crest_factor')) and f['crest_factor']>=1-1e-8 or numeric(f.get('one_second_rms_p10_p90_db')) and f['one_second_rms_p10_p90_db']>=0):return False
+            if not all(v is None or numeric(v) and v>=lo for v,lo in ((f['crest_factor'],1-1e-8),(f['one_second_rms_p10_p90_db'],0))) or all(v is None for v in f.values()):return False
         elif kind in ('estimated_stems','stem_activity'):
             if f.get('categories')!=['bass','drums','other','vocals']:return False
     return True
-def present(found,kind):return valid_binding(kind,found.get(kind))
+def present(found,kind,mode=None,backends=None,language=None):return valid_binding(kind,found.get(kind),mode,backends,language)
 def evaluate(claim,goal,found,language,scope_state,mode,backends,values=None,variant=None):
     """Bounded user-selected goal with explicit positive/negative/unknown results.
     Independent conditions cannot be self-asserted. Values only used by symbolic operations.
     """
     ref=claim['claim']['id']+'@'+str(claim['claim']['revision'])
     g=claim['semantic']['goal_contract']
+    if not isinstance(found,dict):raise ValueError("candidate binding map")
     if goal not in ('SYMBOLIC','COLLECT_CANDIDATE','VERIFY_TARGET','COMPARE_SOURCE','CHECK_AUTHORIZATION'):raise ValueError('unsupported goal')
     if values is not None and goal!='SYMBOLIC':raise ValueError('values only for symbolic goal')
-    if language not in ('my','zh','en','ja') or mode not in ('cpu','gpu') or scope_state not in ('NOT_APPLICABLE','INSUFFICIENT_EVIDENCE','APPLICABLE') or any(b not in ('omni','whisper') for b in backends) or mode=='cpu' and backends:raise ValueError('goal context')
+    if language not in ('my','zh','en','ja') or mode not in ('cpu','gpu') or scope_state not in ('NOT_APPLICABLE','INSUFFICIENT_EVIDENCE','APPLICABLE') or not isinstance(backends,(tuple,list)) or any(b not in ('omni','whisper') for b in backends) or len(set(backends))!=len(backends) or mode=='cpu' and backends:raise ValueError('goal context')
     if variant is not None and (goal!='VERIFY_TARGET' or variant not in g['verification_variants']):raise ValueError('unknown verification variant')
     out={'claim_ref':ref,'goal':goal,'target':g['verification_target'],'variant':variant,'acceptedClaims':0,'dispatch_authorized':False,'fact_admission':'NONE','authorization':'NOT_GRANTED','conditions':[]}
     if language not in claim['scope']['languages'] or scope_state=='NOT_APPLICABLE':return out|{'route':'OUT_OF_SCOPE'}
@@ -166,10 +175,10 @@ def evaluate(claim,goal,found,language,scope_state,mode,backends,values=None,var
     from .predicates import TOOLS
     for k in proxies:
         tool,resource=TOOLS[k];enabled=(resource=='cpu' or mode=='gpu') and (tool!='asr' or bool(backends))
-        out['conditions'].append({'kind':k,'state':'CANDIDATE_PRESENT' if present(found,k) else 'CANDIDATE_INVALID' if k in found else 'UNKNOWN','tool':tool,'resource_available':enabled})
+        out['conditions'].append({'kind':k,'state':'CANDIDATE_PRESENT' if present(found,k,mode,backends,language) else 'CANDIDATE_INVALID' if k in found else 'UNKNOWN','tool':tool,'resource_available':enabled})
     if goal=='COLLECT_CANDIDATE':
         if not proxies:return out|{'route':'UNIMPLEMENTED_CANDIDATE_TARGET'}
-        if all(present(found,k) for k in proxies):return out|{'route':'CANDIDATE_AVAILABLE_NOT_VERIFIED'}
+        if all(present(found,k,mode,backends,language) for k in proxies):return out|{'route':'CANDIDATE_AVAILABLE_NOT_VERIFIED'}
         if any(c['state']=='CANDIDATE_INVALID' for c in out['conditions']):return out|{'route':'INVALID_CANDIDATE_BINDING'}
         return out|{'route':'REQUEST_BOUNDED_MEASUREMENT' if all(c['resource_available'] or c['state']=='CANDIDATE_PRESENT' for c in out['conditions']) else 'DEFER_RESOURCE_UNAVAILABLE'}
     # Collection completeness never entails target validation. Missing external
