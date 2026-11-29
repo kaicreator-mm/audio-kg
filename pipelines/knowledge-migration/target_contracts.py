@@ -45,7 +45,28 @@ def variant_rows(path=HERE/'w1-variants.tsv'):
             d[name]=(kind,req)
         need(len(d)>=2,'composite target variants required');rows[i]=d
     return rows
-def contract(i,sc,rs,auth,variants):
+def authority_registry(path=HERE/'authority-uses.tsv'):
+    """Separately maintained use requirements, not inferred from variant names.
+    Multiple permissions and shared constraints are representable; each is required
+    for the declared use. This is a review contract, never an authorization.
+    """
+    result={}
+    for line in path.read_text().splitlines():
+        if not line or line.startswith('#'):continue
+        ref,use,permissions,constraints,definition=line.split('|')
+        p=permissions.split(',') if permissions!='NONE' else []
+        c=constraints.split(',') if constraints!='NONE' else []
+        need(re.fullmatch(r'K[0-9]{2}-CL-[A-Z0-9-]+@[1-9][0-9]*',ref) is not None and token(use) and (ref,use) not in result,'authority use identity')
+        need(p and all(token(x) for x in p+c) and len(set(p+c))==len(p+c) and not set(p+c)&(set(AUTH_SCOPE)|INTENT) and len(definition.strip())>=20,'authority use requirements')
+        result[(ref,use)]={'permissions':sorted(p),'shared_constraints':sorted(c),'definition':definition}
+    return result
+
+LA08_RECOGNITION_REQUIREMENTS={'recognition_task_identity','independent_audio_identification','matched_stimuli','participant_vs_response_identity','denominator_validity','denominator_and_assistance'}
+
+def contract(i,sc,rs,auth,variants,use_registry=None):
+    uses=authority_registry() if use_registry is None else use_registry
+    declared={use for (ref,use) in uses if ref==i}
+    need(declared=={n for n,(kind,_) in variants.items() if kind=='AUTHORITY'},'authority use coverage: '+i)
     original=sc+rs+auth
     need(len(set(original))==len(original),'cross-category condition conflict: '+i)
     need(not set(original)&set(AUTH_SCOPE),'reserved authority condition')
@@ -64,7 +85,11 @@ def contract(i,sc,rs,auth,variants):
             need(not any(cats[x] in ('INDEPENDENT_REFERENCE','TASK_INTENT','AUTHORITY') for x in expanded),'source review conflates independent evidence or authority: '+i+' '+n)
             expanded.update(sources)
         elif kind=='AUTHORITY':
-            need(any(cats[x]=='AUTHORITY' for x in expanded) and not any(cats[x]=='TASK_INTENT' for x in expanded),'authority variant has no use-specific permission')
+            use=uses[(i,n)]
+            required_authority=set(use['permissions'])|set(use['shared_constraints'])
+            actual_authority={x for x in expanded if cats[x]=='AUTHORITY'}
+            need(actual_authority==required_authority and not any(cats[x]=='TASK_INTENT' for x in expanded),'authority use/permission mismatch: '+i+' '+n)
+            need(all(cats.get(x)=='AUTHORITY' for x in required_authority),'authority category mismatch')
             for x in AUTH_SCOPE:cats[x]='AUTHORITY_SCOPE'
             expanded.update(AUTH_SCOPE)
         elif kind=='INTENT':
@@ -72,6 +97,15 @@ def contract(i,sc,rs,auth,variants):
         else:
             need(not any(cats[x] in ('AUTHORITY','TASK_INTENT','AUTHORITY_SCOPE') for x in expanded),'permission/intent required by ordinary verification')
         specs[n]={'kind':kind,'required_conditions':sorted(expanded),'requested_use':n if kind=='AUTHORITY' else None}
+        if kind=='AUTHORITY':
+            specs[n]['use_contract']=dict(use)
+        if i=='K13-CL-LA08@1' and n in ('unassisted_recognition','listener_comparison'):
+            need(kind=='VERIFY' and LA08_RECOGNITION_REQUIREMENTS<=expanded,'LA08 independent recognition obligations')
+            specs[n]['metric_scope']='INDEPENDENT_AUDIO_WORD_RECOGNITION_ONLY'
+            specs[n]['evidence_exclusions']=['INFORMED_PERFORMER_SELF_RATING','TEXT_ASSISTED_COMPREHENSION','PREFERENCE_OR_NATURALNESS']
+            specs[n]['missing_independent_audio']='UNKNOWN'
+    if i=='K13-CL-LA08@1':
+        need({'unassisted_recognition','listener_comparison'}<=set(specs),'LA08 recognition variant missing')
     used={k for v in specs.values() for k in v['required_conditions']}
     need(used==set(cats),'uncovered conditions: '+i+' '+str(set(cats)-used))
     conditions=[{'kind':x,'category':cat,'phase':PHASES[cat],'state':'UNKNOWN','implementation':'EXTERNAL_OR_UNIMPLEMENTED','required_for':sorted(n for n,v in specs.items() if x in v['required_conditions'])} for x,cat in sorted(cats.items())]
@@ -80,6 +114,16 @@ def contract(i,sc,rs,auth,variants):
         if category=='REPRESENTATION_OR_NUMERIC_PREMISE':
             condition['premise_kind']='NUMERIC' if k in NUMERIC else 'NORMATIVE' if k in NORMATIVE else 'REPRESENTATION'
             condition['premise_definition']=PREMISE_DETAILS.get(k,'Explicit '+k.replace('_',' ')+' in the declared representation or metric; not an independent measurement.')
+        if i=='K13-CL-LA08@1':
+            detail={
+              'recognition_task_identity':'Identify the unassisted audio word-recognition task; record informed self-rating, text-assisted understanding and preference separately.',
+              'independent_audio_identification':'Independent listener word identification from audio is required. Informed performer self-rating and text-assisted understanding cannot substitute; missing independent audio means UNKNOWN.',
+              'denominator_and_assistance':'Record task and assistance condition and actual valid response denominator separately by listener group; assisted responses cannot enter the unassisted metric.',
+              'denominator_validity':'Each compared group needs a known positive valid response denominator for the same independent recognition task; missing or zero denominator means UNKNOWN.',
+              'participant_vs_response_identity':'Do not count repeated responses as independent participants; preserve group, participant and response units.',
+              'matched_stimuli':'Compare the same candidate stimulus under declared group familiarity and task conditions; group difference is not attributable solely to pronunciation.',
+            }.get(k)
+            if detail:condition['condition_definition']=detail
         if category=='SOURCE_PROVENANCE':
             condition['evidence_boundary']='CITED_RECORD_SCOPE_ONLY_NOT_INDEPENDENT_OBSERVATION'
         if category=='AUTHORITY_SCOPE':
@@ -92,4 +136,5 @@ def evaluate(mapping,variant):
     spec=specs[variant];required=set(spec['required_conditions'])
     return {'variant':variant,'goal_kind':spec['kind'],'requested_use':spec['requested_use'],
       'conditions':[dict(c,required=c['kind'] in required,selected_state='REQUIRED_UNKNOWN' if c['kind'] in required else 'NOT_REQUIRED_FOR_SELECTED_TARGET') for c in mapping['conditions']],
+      'target_contract':dict(spec),
       'status':'REVIEW_ONLY_UNVERIFIED','dispatch_authorized':False,'rights_authorized':False,'acceptedClaims':0}

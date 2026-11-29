@@ -39,7 +39,7 @@ def restore(view):
     need(sha(value.encode())==view['sha256'],'source text drift')
     return value
 def read_mappings(path):
-    result={};registry=tc.registry();variants=tc.variant_rows()
+    result={};registry=tc.registry();variants=tc.variant_rows();uses=tc.authority_registry()
     for line in path.read_text().splitlines():
         if not line or line.startswith('#'):continue
         i,role,scope,concepts,target,inputs,scopes,refs,authority,proxy,splits=line.split('|')
@@ -50,7 +50,7 @@ def read_mappings(path):
         need(bool(split),'nonempty proposed split required')
         need(set(cs)<=set(registry),'unregistered controlled concept')
         need(i in variants,'missing target variant row')
-        conditions,specs=tc.contract(i,sc,rs,auth,variants[i])
+        conditions,specs=tc.contract(i,sc,rs,auth,variants[i],uses)
         result[i]={'mapping_origin':'W1_PROPOSED','role':role,'concepts':cs,
           'scope':{'kind':scope,'languages': ['my'] if scope in ('MYANMAR_SPEECH','MYANMAR_HISTORICAL') else list(LANGS),
                    'usage':'COMPARATIVE_REFERENCE_ONLY' if role=='REPORTED_RESEARCH' or scope not in ('GENERAL_METHOD','LANGUAGE_TASK') else 'REVIEW_GUIDANCE_ONLY',
@@ -58,6 +58,7 @@ def read_mappings(path):
           'candidate_inputs':ins,'candidate_proxies':proxies,'verification_target':target,'conditions':conditions,'target_variants':specs,
           'split_proposal':split,'split_status':'PROPOSED_EXPERT_REVIEW','symbolic_operation':None,'execution':'UNIMPLEMENTED_REVIEW_ONLY','acceptedClaims':0}
     need(set(result)==set(variants),'variant row coverage')
+    need(all(ref in result for ref,_ in uses),'authority registry claim coverage')
     need(len({v['verification_target'] for v in result.values()})==len(result),'duplicate verification target')
     return result
 def build(root=ROOT,mappings_path=None):
