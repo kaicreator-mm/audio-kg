@@ -191,3 +191,43 @@ cases with zero rclone calls, valid-window exact three, revision missing,
 stat checksum drift and retrieved byte MD5 mismatch. R4 intake remains
 candidate until residual independent verdict; do not repeat accepted
 Skill/producer reviews. Earlier execution timeout not counted as PASS.
+
+## E10: Fresh independent selection of three new tracks, actual Skill use
+
+#201 independently accepted the R4 intake adapter and conditionally admitted
+three exact source objects. Actual hash intake and external pre/post
+revision/stat checks succeeded; the three content SHA256s were distinct
+from all eight earlier contents. #202 independently accepted that intake
+and conditionally admitted same-plan fresh-root smoke followed by serial
+execution without an intermediate review. Actual technical result:
+[#202 execution receipt](https://github.com/kaicreator-mm/audio-kg/issues/202#issuecomment-7278914649).
+The original R3 verified-triage executable was used without modification.
+
+GPU job job_01M8P7D9X800CQFWVQAER63897 EXIT0: smoke, 3 child successes,
+3/3 exact completions, zero busy retries; combined wall 454 s includes
+preflight/smoke/controller (not directly comparable to E05). Post-check
+job_01M8P7K5XG001SCZEHNTTMSHDC EXIT0: verify-only 3/3 zero invocations,
+33/33 stages, sealed new database, zero FAILED, all six historical DB
+pins unchanged. Evidence SHA a0af6e0899b7684dd242ccab6aaa70f1a30c8ece62835ffc8f30bfd76e043371.
+Eleven distinct real tracks have now completed across three separate
+batches; fresh three-track execution is builder evidence, not yet an
+independent post-execution verdict.
+
+New cohort duration 734.947555 s. Whisper 222/2011 Myanmar letter/mark
+codepoints, 86 segments, 26 repeated normalized segments, zero abstention;
+Omni 1684/1801, 39 chunks, zero repeats, zero abstention. Both have target
+script evidence on all three tracks. Nonempty span 583 s vs 603.77575 s;
+not true singing coverage. Harmony 293/371 unknown. All three routed to
+harmony benchmark and Omni-first paired-reference comparison; no other
+queues triggered. Aggregate earlier six plus new three (descriptive,
+not a representative sample): Whisper 370/4511 target-script codepoints,
+Omni 3815/4386; unknown chord windows 744/966. Do not merge database
+plans, infer language accuracy, or select a model winner from these ratios.
+The same diagnostic pattern recurred in a distinct held-out operational
+cohort, supporting prioritization of paired independent reference and
+harmony experiments, not model adoption. No verified lyrics/chords, CER,
+population or cultural inference, acceptedClaims=0. No change to
+operational thresholds or producer. Next: finish independent technical
+evidence acceptance; freeze independent reference units before comparing
+ASR/harmony candidates. Avoid collecting further songs merely to repeat
+an already functioning technical path.
