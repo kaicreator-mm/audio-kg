@@ -1,0 +1,2 @@
+# W9 K14/K17 typed mapping preparation
+Parent #157/#192. 77 draft mappings, 48 K14 and 29 K17, with one exact K17 pilot reuse excluded from new mappings. Isolated parser preflight: 266 variants and 595 conditions. Drafts have not been adopted into the cumulative production catalog and have no independent acceptance. Source and pilot identity remain frozen. Verify selected targets and cases and run cumulative tests; no human research, actual recording, imaging, data reuse, permission or dispatch.
