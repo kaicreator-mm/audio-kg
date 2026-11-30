@@ -23,15 +23,18 @@ sha256sum -c SHA256SUMS
 python -B -m unittest -v test_unified.py test_multilingual.py
 # Dedicated CPU env; no GPU inference:
 bash setup-cpu.sh "$HOME/audio-kg-music-my"
-# example only: after explicit resource coordination, run CPU night pilot
-bash run-night.sh "$HOME/audio-kg-music-my" YYYY-MM-DD cpu "$PWD/profiles/my.json" --limit 5
+# Real execution now requires the exact selected manifest, expected content mapping,
+# input file SHA256 pins and exact plan from a separate bounded admission. See #184 below.
 # after GPU setup and actual exclusive allocation, first synthetic smoke:
 "$HOME/audio-kg-music-my/venv/bin/python" unified.py --root "$HOME/audio-kg-music-my" \
   --profile profiles/my.json --mode gpu --date YYYY-MM-DD --gpu-root "$HOME/audio-kg-mm-gpu-pilot-v1" \
   --omni-root "$HOME/audio-kg-mm-omni" --synthetic-smoke
 # then same-plan real pilot:
 bash run-night.sh "$HOME/audio-kg-music-my" YYYY-MM-DD gpu "$PWD/profiles/my.json" \
-  --gpu-root "$HOME/audio-kg-mm-gpu-pilot-v1" --omni-root "$HOME/audio-kg-mm-omni" --limit 5
+  --gpu-root "$HOME/audio-kg-mm-gpu-pilot-v1" --omni-root "$HOME/audio-kg-mm-omni" --limit 5 \
+  --manifest PRIVATE_SELECTED_MANIFEST --manifest-sha256 MANIFEST_SHA256 \
+  --profile-sha256 PROFILE_SHA256 --expected-content PRIVATE_EXPECTED_MAP \
+  --expected-content-sha256 MAP_SHA256 --expected-plan EXACT_PLAN
 ```
 
 Existing `../myanmar-vocal-asr-pilot/setup-gpu.sh` prepares isolated Demucs/Whisper env; `setup-omni.sh` proposes a separate Python3.10 PyTorch2.7.1 cu126/fairseq2 0.5.2 runtime, pinned upstream `81f51e224ce9e74b02cc2a3eaf21b2d91d743455`; checkpoint/tokenizer full hashes require review. Actual CUDA sm70/FP16, package resolution, model download, asset-card API and real accuracy not verified. Official Demucs legacy pickle only, never arbitrary checkpoint. No CPU fallback. Existing lock paths retained to cooperate with prior runners; external projects must coordinate exclusive GPU ownership (idle probes aren't atomic). Storage guard 12 GiB, date/window guard between stages, bounded timeouts. Each GPU plan requires actual synthetic smoke before corpus use, not quality proof. No V100 execution, new schedules or installations in this refactor. Initial real GPU pilot five tracks, full corpus only after real independent evaluation. SHA256SUMS includes actual generated KG context after repository compilation. Use separate root per language; separate reference scoring by corpus and language.
@@ -66,3 +69,8 @@ All explicit analysis_targets are mandatory: preflight checks every requested fa
 
 ## Real-pilot pitch boundary remediation candidate (#179)
 YIN interpolation can produce estimates outside its requested search bounds. Reject raw out-of-range/nonfinite or quantized out-of-contract observations before generating the deterministic summaries; no clipping or validator relaxation. Use a fresh runtime database and exact new plan identity. A separate operator may recheck consecutive idle samples before a bounded run, but the internal GPU safety guard is unchanged.
+
+
+## #184 — pre-processing exact content binding
+
+Every new real batch requires an explicitly authorized selected manifest (1–50 records), an exact source-ID to full SHA256 mapping with identical keys, and byte SHA256 pins for both files and the profile, plus the exact execution plan. Inventory and reference collection are separate admission activities; the night runner no longer refreshes or selects corpus data automatically. The child reads each pinned JSON once (reject duplicate keys), validates plan/selection and existing source/completion rows, and hashes each downloaded private file after the size check and before track/decode/inference or stage writes. Content drift stops the batch, retaining only the bounded failed-attempt diagnostic; existing completions are preserved. A metadata ID is not a content hash. Old accepted databases must be verified with their original runtime, not opened for new execution by this successor. Synthetic smoke has no corpus inputs. Local private temporary files and trusted operator/host are assumed; this is not a sandbox against a malicious same-account process. No new real execution or expanded sample admission follows merely from this code.

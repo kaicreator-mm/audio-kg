@@ -1,6 +1,6 @@
 # Bounded real-pilot operators (#180)
 
-Separate candidates; no changes to #179's pinned producer or live receipts. Review before adoption. `resume_completed.py` requires an exact admitted pilot-candidate manifest, profile, plan, private manifest and expected source/content mapping. It replays completion bindings and runs one track per child invocation, checking database progress after every invocation. Only an uncaught prestart GPU idle exception with no progress may be retried, bounded to 0–5 additional attempts. Never retry a stage failure or bypass producer guards. The expected content mapping is verified at readback; it is not an immutable remote object lock before download. Existing per-track source hash checks and original receipt integrity remain in effect.
+Separate candidates; no changes to #179's pinned producer or live receipts. Review before adoption. `resume_completed.py` requires an exact admitted pilot-candidate manifest, profile, plan, private manifest and expected source/content mapping. It replays completion bindings and runs one track per child invocation, checking database progress after every invocation. Only an uncaught prestart GPU idle exception with no progress may be retried, bounded to 0–5 additional attempts. Never retry a stage failure or bypass producer guards. The #184 successor passes byte SHA256 pins, expected mapping and exact plan into the child; the child verifies downloaded bytes before processing. Historical runtimes are verify-only. Original completion replay and post-readback checks remain in effect.
 
 ```sh
 python -B tools/music-analysis/resume_completed.py --runtime PINNED_RUNTIME --root PRIVATE_RUN --profile PRIVATE_PROFILE --manifest PRIVATE_MANIFEST --expected PRIVATE_SOURCE_HASH_MAP --plan EXACT_PLAN --gpu-root GPU_ROOT --asr whisper --date LOCAL_DATE --verify-only
@@ -39,3 +39,5 @@ Run with the approved runtime on PYTHONPATH: `python -B tools/music-analysis/har
 
 ## ASR quality diagnostics (#181)
 The read-only diagnostic requires explicit expected source/content mapping, plan and profile; it replays each completion before reporting target-script evidence, repetition, nonempty span union and association semantics. No reference implies no CER; script coverage is not language ID or correctness. Use each plan with its own exact runtime. No lyrics or per-track private reports are committed.
+
+#184 source binding: historical manifests are read-only; only the exact successor producer supports new controller execution, subject to independent admission. Do not reuse a historical run root.

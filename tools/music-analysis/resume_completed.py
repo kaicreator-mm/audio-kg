@@ -4,9 +4,28 @@ No code/plan changes; do not use to override resource guards or authorize more t
 import argparse,contextlib,hashlib,json,os,pathlib,re,sqlite3,subprocess,sys,time
 P=pathlib.Path
 MANIFESTS={'39efcf1b730a22ac35bbe3fe0c148d11a4729c0a938d579d36e6bbb626c94364','fc6757e561fab8c171dfccd8d8e038390745ff435bc4a51970dd692d4a2d6f8e'}
+EXECUTION_MANIFEST='5fc7a57d02a0fc8462ac1674684883a439dfec69578234a406dee14c25d84687'
+MANIFESTS.add(EXECUTION_MANIFEST)
 HEX=re.compile(r'[0-9a-f]{64}\Z')
 def valid_hash(x):return isinstance(x,str) and HEX.fullmatch(x) is not None
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def snapshot_json(path):
+    raw=P(path).read_bytes()
+    def unique(pairs):
+        obj={}
+        for k,v in pairs:
+            if k in obj:raise ValueError('duplicate JSON key')
+            obj[k]=v
+        return obj
+    return hashlib.sha256(raw).hexdigest(),json.loads(raw,object_pairs_hook=unique)
+def require_execution_manifest(manifest,verify_only):
+    if not verify_only and manifest!=EXECUTION_MANIFEST:raise ValueError('historical runtime is verify-only')
+def child_argv(u,x,root,manifest,profile_path,expected_path,pins):
+    argv=[sys.executable,'-B',str(P(u.__file__)),'--root',str(root),'--profile',str(profile_path),'--manifest',str(manifest),'--mode','gpu','--date',x.date,'--gpu-root',x.gpu_root,'--asr',*x.asr,'--limit','1']
+    if x.omni_root:argv+=['--omni-root',x.omni_root]
+    return argv+['--manifest-sha256',pins[manifest],'--profile-sha256',pins[profile_path],
+                 '--expected-content',str(expected_path),'--expected-content-sha256',pins[expected_path],
+                 '--expected-plan',x.plan]
 def load_runtime(path):
     p=P(path).resolve()
     if digest(p/'SHA256SUMS') not in MANIFESTS:raise ValueError('unqualified runtime manifest')
@@ -46,13 +65,15 @@ def main():
     for v in ('runtime','root','profile','manifest','expected','gpu-root','plan','date'):a.add_argument('--'+v,required=True)
     a.add_argument('--omni-root');a.add_argument('--asr',nargs='+',choices=['whisper','omni'],required=True);a.add_argument('--retries',type=int,default=3);a.add_argument('--verify-only',action='store_true');x=a.parse_args()
     u=load_runtime(x.runtime);from knowledge_consumption import runtime
+    require_execution_manifest(digest(P(x.runtime).resolve()/'SHA256SUMS'),x.verify_only)
     import acoustic,types
     root=P(x.root).resolve();manifest=P(x.manifest).resolve();profile_path=P(x.profile).resolve();expected_path=P(x.expected).resolve()
-    pins={p:digest(p) for p in (manifest,profile_path,expected_path)}
-    expected=json.loads(expected_path.read_text())
+    snapshots={p:snapshot_json(p) for p in (manifest,profile_path,expected_path)}
+    pins={p:s[0] for p,s in snapshots.items()}
+    expected=snapshots[expected_path][1]
     if not isinstance(expected,dict) or not 1<=len(expected)<=50 or any(not valid_hash(k) or not valid_hash(v) for k,v in expected.items()):raise ValueError('expected source/content contract')
-    profile=u.lp.load(profile_path);k=runtime.load()
-    ordered=u.validated_manifest(json.loads(manifest.read_text()),profile)
+    profile=u.lp.validate(snapshots[profile_path][1]);k=runtime.load()
+    ordered=u.validated_manifest(snapshots[manifest][1],profile)
     if set(expected)!={r['id'] for r in ordered}:raise ValueError('manifest/expected selection mismatch')
     if not profile['knowledge'] or not valid_hash(x.plan) or len(x.asr)!=len(set(x.asr)) or bool(x.omni_root)!=('omni' in x.asr):raise ValueError('invalid plan')
     cfg=u.plan_config(types.SimpleNamespace(mode='gpu',asr=x.asr,profile=profile,knowledge=k,gpu_root=P(x.gpu_root).resolve(),omni_root=P(x.omni_root).resolve() if x.omni_root else None))
@@ -80,8 +101,7 @@ def main():
             time.sleep(2)
         raise RuntimeError('GPU not idle within bounded prestart wait')
     def invoke():
-        argv=[sys.executable,'-B',str(P(u.__file__)),'--root',str(root),'--profile',str(profile_path),'--manifest',str(manifest),'--mode','gpu','--date',x.date,'--gpu-root',x.gpu_root,'--asr',*x.asr,'--limit','1']
-        if x.omni_root:argv+=['--omni-root',x.omni_root]
+        argv=child_argv(u,x,root,manifest,profile_path,expected_path,pins)
         result=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=1800)
         # No raw child paths or transcript content sent to stdout.
         print(json.dumps({'child_exit':result.returncode,'prestart_busy':classify(result)}),flush=True)

@@ -203,7 +203,44 @@ def verify_completion(db,source_id,pid,knowledge,profile,mode,backends,config):
         replay.snapshot(db,knowledge,profile,*original,expected_mode=mode,expected_backends=backends,expected_config=config)
     return True
 
+class SourceContentMismatch(ValueError):
+    """Private selected source differs from its preauthorized bytes."""
+
+def strict_json(raw):
+    def unique(pairs):
+        out={}
+        for key,value in pairs:
+            if key in out:raise ValueError('duplicate JSON key')
+            out[key]=value
+        return out
+    return json.loads(raw,object_pairs_hook=unique)
+
+def pinned_json(path,sha):
+    if not valid_hash(sha):raise ValueError('missing input SHA256 pin')
+    raw=P(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=sha:raise ValueError('selected input pin mismatch')
+    return strict_json(raw)
+
+def selected_inputs(x):
+    ordered=validated_manifest(pinned_json(x.manifest,x.manifest_sha256),x.profile)
+    expected=pinned_json(x.expected_content,x.expected_content_sha256)
+    if not isinstance(expected,dict) or not 1<=len(expected)<=50 or any(not valid_hash(k) or not valid_hash(v) for k,v in expected.items()) or set(expected)!={r['id'] for r in ordered}:
+        raise ValueError('expected source/content selection mismatch')
+    if not valid_hash(x.expected_plan):raise ValueError('missing exact plan pin')
+    return ordered,expected
+
+def check_selection_db(db,pid,expected):
+    # All existing rows in this private execution root must belong to this selection.
+    for sid,h in db.execute('SELECT source_id,content_sha FROM source'):
+        if expected.get(sid)!=h:raise SourceContentMismatch('existing source outside expected selection/content')
+    for table in ('completion','completion_binding'):
+        for sid,plan,h in db.execute('SELECT source_id,plan,content_sha FROM '+table):
+            if plan!=pid or expected.get(sid)!=h:raise SourceContentMismatch('existing completion outside expected plan/content')
+
 def batch(x):
+    # Validate pins and exact selection before creating any output or invoking workers.
+    if not x.synthetic_smoke:
+        ordered,expected=selected_inputs(x)
     if x.profile.get('analysis_targets') and not x.knowledge:raise ValueError('explicit targets require knowledge')
     if x.knowledge:request_plan.require_ready(request_plan.plan(x.knowledge,x.profile,x.mode,x.asr))
     x.root.mkdir(parents=True,exist_ok=True);os.chmod(x.root,0o700);work=x.root/'work';work.mkdir(exist_ok=True)
@@ -218,9 +255,11 @@ def batch(x):
                     fd=stack.enter_context(open(p,'a'));fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
             (gpu_stage_guard(x.root,x.date,x.profile) if x.mode=='gpu' else guard(x.root,x.date,False,x.profile));cfg=plan_config(x);pid=identity('plan',cfg)
             if x.synthetic_smoke:return synthetic_smoke(x,cfg,pid,work)
+            if pid!=x.expected_plan:raise ValueError('selected execution plan drift')
             if x.mode=='gpu':require_smoke(x,pid)
             db=stack.enter_context(contextlib.closing(open_db(x.root/'observations.private.sqlite')))
-            ordered=validated_manifest(json.loads(x.manifest.read_text()),x.profile);stats=Counter();attempt=0
+            check_selection_db(db,pid,expected)
+            stats=Counter();attempt=0
             for r in ordered:
                 if attempt>=x.limit:break
                 if verify_completion(db,r['id'],pid,x.knowledge,x.profile,x.mode,x.asr,cfg):continue
@@ -231,8 +270,12 @@ def batch(x):
                 try:
                     with tempfile.TemporaryDirectory(prefix='track-',dir=work) as d:
                         d=P(d);src=d/('source'+P(r['path']).suffix.lower());run(['rclone','copyto','--no-traverse','--retries','1','--low-level-retries','1',x.profile['remote'].rstrip('/')+'/'+r['path'],src],180)
-                        if src.stat().st_size!=r['size']:raise ValueError('source size drift')
+                        if src.stat().st_size!=r['size']:raise SourceContentMismatch('source size drift')
+                        # A metadata ID and byte length are not content authority.
+                        # No decode, stage write, source bind or inference before this check.
+                        if acoustic.digest(src)!=expected[r['id']]:raise SourceContentMismatch('source content drift')
                         h=track(db,r['id'],src,d,x,cfg)
+                        if h!=expected[r['id']]:raise SourceContentMismatch('producer content identity drift')
                         with db:
                             db.execute('INSERT INTO completion VALUES(?,?,?)',(r['id'],pid,h))
                             if x.knowledge:db.execute('INSERT INTO completion_binding VALUES(?,?,?,?)',(r['id'],pid,h,x.last_context_identity))
@@ -241,14 +284,20 @@ def batch(x):
                     detail={'target_failure':e.code,'targets':e.details} if isinstance(e,request_plan.TargetFailure) else {}
                     with db:db.execute('INSERT OR REPLACE INTO attempt VALUES(?,?,?,?,?)',(r['id'],'track','FAILED',canonical(detail) if detail else type(e).__name__,time.time()))
                     stats['FAILED']+=1;print(canonical({'attempts':attempt,'counts':dict(stats),'error_type':type(e).__name__}|detail),flush=True)
-                    if x.mode=='gpu':break
+                    if x.mode=='gpu' or isinstance(e,SourceContentMismatch):break
                 print(canonical({'attempts':attempt,'counts':dict(stats)}),flush=True)
             print(canonical({'status':'BOUNDED_BATCH_FINISHED' if not stats['FAILED'] else 'BATCH_WITH_ERRORS','selected':attempt,'counts':dict(stats),'plan_identity':pid}),flush=True)
             return int(bool(stats['FAILED']))
 
 def main():
-    os.umask(0o077);a=argparse.ArgumentParser();a.add_argument('--root',type=P,required=True);a.add_argument('--profile',type=P,required=True);a.add_argument('--knowledge-bundle',type=P);a.add_argument('--manifest',type=P);a.add_argument('--synthetic-smoke',action='store_true');a.add_argument('--mode',choices=['cpu','gpu'],default='cpu');a.add_argument('--gpu-root',type=P);a.add_argument('--omni-root',type=P);a.add_argument('--asr',nargs='*',choices=['whisper','omni'],default=None);a.add_argument('--date');a.add_argument('--limit',type=int,default=5);x=a.parse_args()
-    x.profile=lp.load(x.profile)
+    os.umask(0o077);a=argparse.ArgumentParser();a.add_argument('--root',type=P,required=True);a.add_argument('--profile',type=P,required=True);a.add_argument('--knowledge-bundle',type=P);a.add_argument('--manifest',type=P);a.add_argument('--manifest-sha256');a.add_argument('--profile-sha256');a.add_argument('--expected-content',type=P);a.add_argument('--expected-content-sha256');a.add_argument('--expected-plan');a.add_argument('--synthetic-smoke',action='store_true');a.add_argument('--mode',choices=['cpu','gpu'],default='cpu');a.add_argument('--gpu-root',type=P);a.add_argument('--omni-root',type=P);a.add_argument('--asr',nargs='*',choices=['whisper','omni'],default=None);a.add_argument('--date');a.add_argument('--limit',type=int,default=5);x=a.parse_args()
+    # Real execution consumes byte-pinned files; smoke intentionally has no corpus.
+    if x.synthetic_smoke:
+        if any((x.manifest,x.manifest_sha256,x.expected_content,x.expected_content_sha256,x.expected_plan,x.profile_sha256)):a.error('synthetic smoke must not carry corpus selection')
+        x.profile=lp.load(x.profile)
+    else:
+        if not all((x.manifest,x.manifest_sha256,x.expected_content,x.expected_content_sha256,x.expected_plan,x.profile_sha256)):a.error('real execution requires pinned profile, manifest, expected content and exact plan')
+        x.profile=lp.validate(pinned_json(x.profile,x.profile_sha256))
     if x.asr is None:x.asr=x.profile['asr_backends'] if x.mode=='gpu' else []
     if not set(x.asr)<=set(x.profile['asr_backends']):a.error('ASR backend not enabled by profile')
     if not x.profile['knowledge'] and x.knowledge_bundle:a.error('knowledge disabled by profile')
