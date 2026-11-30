@@ -252,3 +252,22 @@ development evidence. New tool catalog is research, not installation
 or adoption. No production/operational thresholds changed, no CER or
 accepted claims. Independent reference authoring and real paired
 experiments still required.
+
+## E12: Shared reference and optimization primitives (#203/#206–209)
+
+Research-only; see [workstreams and R2 receipts](../../../docs/architecture/v020/a2-workstreams-206-209.md).
+Preserve stereo/mono and musical bandwidth for annotation; 48k PCM16
+candidate decoded-sample recipe passed six synthetic WAV/MP3/resampling
+cases and three short-clip negatives. One local atomic four-clip
+synthetic export passed and rejected wrong bytes/late intervals/existing
+output. Use exact 44-unit frozen mapping and independent qualified
+listeners only after source/rights/version/recipe/clip receipts; no
+real clips yet. Paired CER primitives distinguish pooled micro and
+track-macro, empty text/NO_SINGING/uncertainty; chord time intersections
+account for the entire interval. CPU synthetic decode reuse four
+consumers 196.6ms vs 52.8ms median with exact PCM match, not full
+pipeline speedup; cache only identical decoded format and source pins.
+Actual 110 private evidence-bound reference tasks from 11 sealed
+contents, 108 candidate / 2 deferred, no new propositions/claims.
+No production, model or operational Skill change. Real references,
+actual GPU residency, and knowledge admission still require evidence.

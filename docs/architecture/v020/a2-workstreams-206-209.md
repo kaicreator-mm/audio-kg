@@ -107,3 +107,90 @@ keep references UNANNOTATED; do not fabricate reference truth. Parallel
 R01–R04 offline/synthetic development allowed; one batch exact review
 when needed. No model or production changes, CER, real-song quality,
 speedup or knowledge admission in this delta.
+
+## R2 — executed research prototypes and reference preparation
+
+### R01/R02 paired metrics
+
+Imported the exact accepted offline metric primitive from #189
+02f174e6f0152a2fbe75ee4e02049653a13d0c28, unchanged bytes SHA256
+f52989258f67ba3570e07319ec8c34bf899abecfa363deba9728b7a8573ccde6.
+The research-only paired_evaluate wrapper consumes exact unit/clip/backend
+pairing, rejects normalized-empty TEXT (including punctuation-only),
+reports pooled micro CER and unweighted macro CER per scored track,
+and retains empty-reference false output counts. Unannotated/uncertain/mixed
+units are excluded explicitly. The chord wrapper aggregates exact
+partition-intersection milliseconds across all declared units, with
+coverage and negative false labels; zero denominator remains null.
+Both are offline primitives, not actual authenticated reference consumers:
+author, adjudication, clip/reference bytes, plan, prospective margins,
+vocabulary/applicability and track partition must still be verified.
+R02 caller must externally bind actual clip and prediction identities.
+Job job_01M8PEJXZ1002PA8VG00GK871Q EXIT0: 8/8 combined tests on relay and
+V100, including distinct track-weighted vs pooled CER, normalized empty
+TEXT rejection, empty-reference false output, and time-weighted chord
+abstention. No real CER or chord accuracy.
+
+### R00 music reference recipe and exporter
+
+Selected candidate common reference representation: 48 kHz PCM16
+preserving mono/stereo channels. Higher fidelity than ASR-specific
+16k mono, not bit-identical original for resampled/quantized sources.
+First audio stream, complete decode then trim by decoded sample index
+start_ms*48; no source title/metadata in clips. ffmpeg binary pin
+bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6.
+Same job above executed six positives (48k mono WAV, 44.1k stereo WAV,
+44.1k stereo MP3, start at 0 or 777ms), each 960000 frames with PCM
+identical to matching full-decoded slice; three too-short negatives
+rejected. Strict RIFF fmt/data only, no source metadata. Synthetic report
+SHA 40bc2c637ebcaf235cf4cdb7b3da6ce8ef9179cf8921629fed8c03c7e81696b0.
+reference_clip_export decodes once per source, checks exact input SHA,
+four disjoint 20-second units, opaque unique IDs and bounds, preserves
+channels, writes and validates private clips, atomic fresh output. One
+synthetic end-to-end test job_01M8PEVG2600PWTR8402ABNEE7 EXIT0: four
+exact clips, rejects existing output, wrong source SHA and late
+out-of-bounds clip without publication. No actual source acquisition or
+clip materialization yet. Exporter is a local byte-production primitive,
+not a standalone authority verifier: orchestration must require all
+11 sources and 44 frozen units, bind #204 canonical acceptance/owner
+scope, profile/date/window/lock, exact current revisions pre/post,
+historical content SHA, manifest, recipe incl ffprobe pin, and ensure
+input temporary originals removed. Prior eight historical revision IDs
+remain unknown; prospectively bind observed revisions and compare
+retrieved bytes to accepted historical content hash without claiming
+historical revision equality. HOLD if exact authority/version/content
+prerequisites cannot be established. Actual qualified listeners still
+needed; no blind audio/reference provided externally.
+
+### R03 measured decode-reuse substep
+
+decode_reuse_probe ran CPU-only synthetic 30s MP3; 5 alternating trials
+per variant, 4 consumers, same mono 22050Hz f32 PCM hashes. Median wall
+196605593 ns for four independent decodes plus hashes vs 52804563 ns
+for one decode reused and four hashes (~3.72x substep, ~73% less).
+Job job_01M8PEN6XN009C8FW0FSPSX6BP EXIT0, report SHA
+ec04c67a4b6e54e6bd9d18ba825ef9b01c6955a162f1492b2bda9a6acd98fc82.
+This is not production end-to-end acceleration. Shared PCM must be
+keyed by source SHA, executable/recipe/sample format, read-only and
+bounded, invalidate on drift, qualify all consumers' format and
+semantics; no reuse across different stem/sample format/stream.
+Persistent actual CUDA models and measured full-pipeline throughput
+remain unimplemented/unqualified.
+
+### R04 actual reference task queue
+
+Same job job_01M8PEN6XN009C8FW0FSPSX6BP EXIT0 constructed private
+knowledge-tasks.private.json SHA
+728249b08ab9782dbaf1495ed744ee5c34eb10ba7d3978f93e0cdbed57c6bde4
+from three externally pinned sealed DB snapshots and expected maps.
+11 exact distinct contents, 110 unique content/stage tasks, 108
+RUN_BOUNDED_CANDIDATE, 2 DEFERRED_MISSING_CANDIDATE_INPUT; each binds
+content, plan, context and stage identity, exact stored UTF8 payload SHA,
+profile and snapshot SHA, existing claim refs and reference requirement,
+missing observations. Source DB pins unchanged. No proposition, reference
+receipt or admission, acceptedClaims=0. Reference types: 22 text, 22
+syllable/time, 11 each acoustic, instrument/voicing, chord/tuning,
+calibrated production, clean stems/listening, and voicing/pitch.
+This is a private reference worklist from previously accepted contexts,
+not a new fact store or independent semantic replay. No raw observations
+or private per-track evidence published to GitHub.
