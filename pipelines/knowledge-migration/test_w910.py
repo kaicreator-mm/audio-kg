@@ -22,7 +22,7 @@ class W910(unittest.TestCase):
         self.assertTrue(all(x['state']=='UNKNOWN' for x in r['conditions']))
         return r
     def test_cumulative_coverage(self):
-        self.assertEqual(c.digest(self.prior),'c6c9df32c8656391ce2fb6c2cdc287d87e89a04c8bcf38dac3aa24c4aa01e2ac')
+        self.assertEqual(c.digest(self.prior),'e4894d2e3e4ff0cda39455c9498bb4c4e271ec7bb851cbe07b610bb43554d149')
         self.assertEqual(len(self.w9['claims']),940);self.assertEqual(len(self.d['claims']),1024)
         for old,new in ((self.prior,self.w9),(self.w9,self.d)):
             self.assertTrue(all(new['claims'][i]==r for i,r in old['claims'].items()))

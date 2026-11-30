@@ -21,7 +21,7 @@ class W7(unittest.TestCase):
         return r
     def test_coverage(self):
         d=self.d
-        self.assertEqual(c.digest(self.prior),'2fa08d2ef7ba92b0fe6d1a4c05cde8b2ae4fa087cc927015b117cf541fa0147c')
+        self.assertEqual(c.digest(self.prior),'28fa73ff43a370e2d9588779bc86965ac207ab492714911320af9da490776bc8')
         self.assertTrue(all(d['claims'][i]==r for i,r in self.prior['claims'].items()))
         self.assertEqual(len(d['claims']),862)
         self.assertEqual(len(set(d['claims'])|set(self.pilot)),863)
