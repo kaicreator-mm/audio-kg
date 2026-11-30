@@ -9,23 +9,23 @@ CATEGORIES={'S':'DOMAIN_SCOPE','P':'REPRESENTATION_OR_NUMERIC_PREMISE','R':'SOUR
 def need(ok,msg):tc.need(ok,msg)
 def items(value):
     a=value.split(',');need(a and len(set(a))==len(a) and all(tc.token(x) for x in a),'invalid row tokens');return a
-def read(root=HERE,owners=OWNERS):
+def read(root=HERE,owners=OWNERS,*,wave="w23",base_registry=None):
     root=pathlib.Path(root)
-    registry=tc.registry();extra=tc.registry(root/'w23-concepts.tsv')
+    registry=dict(base_registry) if base_registry is not None else tc.registry();extra=tc.registry(root/(wave+'-concepts.tsv'))
     need(not set(extra)&set(registry),'concept definition collision');registry.update(extra)
-    uses=tc.authority_registry(root/'w23-authority.tsv')
+    uses=tc.authority_registry(root/(wave+'-authority.tsv'))
     notes={}
-    for line in (root/'w23-scope-notes.tsv').read_text().splitlines():
+    for line in (root/(wave+'-scope-notes.tsv')).read_text().splitlines():
         if not line or line.startswith('#'):continue
         ref,name,note=line.split('|');need((ref,name) not in notes and tc.token(name) and len(note.strip())>=20,'scope note')
         notes[ref,name]=note
     result={}
-    for line in (root/'w23-mappings.tsv').read_text().splitlines():
+    for line in (root/(wave+'-mappings.tsv')).read_text().splitlines():
         if not line or line.startswith('#'):continue
         i,role,scope,tags,target,inventory,variants=line.split('|')
-        owner=i[:3];need(owner in OWNERS,'unexpected owner')
+        owner=i[:3];need(owner in (OWNERS if wave=='w23' else ('K01',)),'unexpected owner')
         if owner not in owners:continue
-        need(re.fullmatch(r'K(?:10|11|12|15)-CL-[A-Z]{2}[0-9]{2}@1',i) is not None and i not in result and role in ('METHOD','DECISION','REPORTED_RESEARCH') and scope in ('GENERAL_METHOD','LANGUAGE_TASK','SPECIFIC_STUDY','MIXED_COMPARATIVE'),'mapping identity')
+        need(re.fullmatch(r'K(?:10|11|12|15)-CL-[A-Z]{2}[0-9]{2}@1' if wave=='w23' else r'K01-CL-[0-9]{2}-[0-9]{2}-[0-9]{2}@1',i) is not None and i not in result and role in ('METHOD','DECISION','REPORTED_RESEARCH') and scope in ('GENERAL_METHOD','LANGUAGE_TASK','SPECIFIC_STUDY','MIXED_COMPARATIVE'),'mapping identity')
         concepts=items(tags);need(set(concepts)<=set(registry) and tc.token(target),'unregistered concept or target')
         inputs=items(inventory)
         cats={'source_locator':'SOURCE_PROVENANCE','source_quality':'SOURCE_PROVENANCE'}
@@ -71,7 +71,7 @@ def read(root=HERE,owners=OWNERS):
             if cat=='SOURCE_PROVENANCE':row['evidence_boundary']='CITED_RECORD_SCOPE_ONLY_NOT_INDEPENDENT_OBSERVATION'
             if cat=='AUTHORITY_SCOPE':row['evidence_boundary']='USE_SPECIFIC_SUBJECT_MATERIAL_OPERATOR_TIME_SCOPE_REQUIRED'
             cond.append(row)
-        result[i]={'mapping_origin':'W23_PROPOSED','role':role,'concepts':concepts,'scope':{'kind':scope,'languages':['my','zh','en','ja'],'usage':'COMPARATIVE_REFERENCE_ONLY' if role=='REPORTED_RESEARCH' or scope not in ('GENERAL_METHOD','LANGUAGE_TASK') else 'REVIEW_GUIDANCE_ONLY','declared_context_not_verified':True},'candidate_inputs':inputs,'candidate_proxies':[],'verification_target':target,'conditions':cond,'target_variants':specs,'split_proposal':facets,'split_status':'PROPOSED_EXPERT_REVIEW','symbolic_operation':None,'execution':'UNIMPLEMENTED_REVIEW_ONLY','acceptedClaims':0}
+        result[i]={'mapping_origin':wave.upper()+'_PROPOSED','role':role,'concepts':concepts,'scope':{'kind':scope,'languages':['my','zh','en','ja'],'usage':'COMPARATIVE_REFERENCE_ONLY' if role=='REPORTED_RESEARCH' or scope not in ('GENERAL_METHOD','LANGUAGE_TASK') else 'REVIEW_GUIDANCE_ONLY','declared_context_not_verified':True},'candidate_inputs':inputs,'candidate_proxies':[],'verification_target':target,'conditions':cond,'target_variants':specs,'split_proposal':facets,'split_status':'PROPOSED_EXPERT_REVIEW','symbolic_operation':None,'execution':'UNIMPLEMENTED_REVIEW_ONLY','acceptedClaims':0}
     need(all(ref in result for ref,_ in uses if ref[:3] in owners),'authority registry claim coverage')
     need(all(ref in result and name in result[ref]['target_variants'] for ref,name in notes if ref[:3] in owners),'scope note target coverage')
     need(len({r['verification_target'] for r in result.values()})==len(result),'duplicate target')

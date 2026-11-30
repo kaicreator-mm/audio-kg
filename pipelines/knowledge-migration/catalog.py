@@ -84,8 +84,11 @@ def build(root=ROOT,mappings_path=None,additional_owners=()):
     registry=tc.registry()
     if additional_owners:
         import batch_mappings as bm
-        need(set(additional_owners)<=set(bm.OWNERS),'batch scope')
-        additions,registry=bm.read(root/'pipelines/knowledge-migration',additional_owners)
+        need(set(additional_owners)<=set(bm.OWNERS)|{'K01'},'batch scope')
+        additions,registry=bm.read(root/'pipelines/knowledge-migration',tuple(o for o in additional_owners if o in bm.OWNERS))
+        if 'K01' in additional_owners:
+            w4,registry=bm.read(root/'pipelines/knowledge-migration',('K01',),wave='w4',base_registry=registry)
+            need(not set(w4)&set(additions),'duplicate wave claim');additions.update(w4)
         need(not set(additions)&set(new),'duplicate wave claim');new.update(additions)
     need(set(new)==selected-reuse,'cumulative mapping coverage')
     target_ids={i:c['semantic']['goal_contract']['verification_target'] for i,c in pilot['claims'].items()}
@@ -112,7 +115,13 @@ def build(root=ROOT,mappings_path=None,additional_owners=()):
     groups={i:r for i,r in rec.items() if r['type']=='CaseGroup' and r['claim'] in selected}
     views={i:r for i,r in rec.items() if r['type']=='CaseView' and r['group'] in groups}
     view_bindings=[b for b in bindings if b['view'] in views]
-    need(len(groups)==len(selected) and len(views)==4*len(selected),'case coverage')
+    # K01 has 147 frozen groups for 132 claims; retain every group.
+    expected_extra=15 if 'K01' in additional_owners else 0
+    need(len(groups)==len(selected)+expected_extra and len(views)==4*len(groups),'case coverage')
+    group_sizes=collections.Counter(g['claim'] for g in groups.values())
+    view_sizes=collections.Counter(v['group'] for v in views.values())
+    need(set(group_sizes)==selected and set(view_sizes)==set(groups) and all(n==4 for n in view_sizes.values()),'case group coverage')
+    need(sum(n==2 for n in group_sizes.values())==expected_extra and all(n==1 or (n==2 and i.startswith('K01-')) for i,n in group_sizes.items()),'case group cardinality')
     if not additional_owners:need(len(view_bindings)==324,'W1 binding coverage')
     claimmap={}
     for i in sorted(selected):
@@ -122,7 +131,7 @@ def build(root=ROOT,mappings_path=None,additional_owners=()):
         src=sorted({s for e in ev for s in e['sources']});need(all(rec[s]['type']=='Source' and rec[s]['rights']=='UNKNOWN_NO_IMPORT' and all(k in rec[s] for k in ('grade','version','uri','locator','anchor')) for s in src),'source boundary')
         raw.update(src);raw.update(ref(e) for e in ev)
         gs=[j for j,g in groups.items() if g['claim']==i];vs=sorted(j for j,v in views.items() if v['group'] in gs)
-        need(len(gs)==1 and len(vs)==4,'case view cardinality')
+        need(len(gs)==group_sizes[i] and len(vs)==4*len(gs),'case view cardinality')
         for v in vs:
             need(views[v]['evidenceKind']=='SYNTHETIC_EXPECTED_NOT_OBSERVED','case evidence')
             bs=[b for b in view_bindings if b['view']==v and b['role']=='PRIMARY_TARGET']
@@ -138,6 +147,7 @@ def build(root=ROOT,mappings_path=None,additional_owners=()):
         claimmap[i]={'claim_ref':i,'context_ref':c['context'],'source_refs':src,'evidence_refs':[ref(e) for e in ev],
           'requires':required[i],'outgoing_edge_ids':[e['id'] for e in out],'case_group_refs':gs,'case_view_refs':vs,
           'case_binding_ids':[b['id'] for b in view_bindings if b['view'] in vs],'mapping':mapping}
+    need(all(set(concepts(r['mapping']))<=set(registry) for r in claimmap.values()),'unregistered cumulative concept')
     for i in closure:
         raw.add(rec[i]['context'])
         for e in edges:
@@ -220,11 +230,11 @@ def summary(c):
         'required_edges_selected':sum(len(x['requires']) for x in c['claims'].values()),
         'external_required_mappings':c['external_required_mappings'],'catalog_sha256':digest(c),'acceptedClaims':0}
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,default=ROOT);p.add_argument('--wave',choices=['w1','w2','w23'],default='w1');s=p.add_subparsers(dest='command',required=True)
+    p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,default=ROOT);p.add_argument('--wave',choices=['w1','w2','w23','w4'],default='w1');s=p.add_subparsers(dest='command',required=True)
     s.add_parser('summary');s.add_parser('export')
     q=s.add_parser('query');q.add_argument('--language',required=True);q.add_argument('--context',action='append');q.add_argument('--match',default='all');q.add_argument('concepts',nargs='+')
     d=s.add_parser('describe');d.add_argument('claim');d.add_argument('--variant')
-    a=p.parse_args();c=build(a.root,additional_owners={'w1':(), 'w2':('K12','K15'), 'w23':('K10','K11','K12','K15')}[a.wave])
+    a=p.parse_args();c=build(a.root,additional_owners={'w1':(), 'w2':('K12','K15'), 'w23':('K10','K11','K12','K15'),'w4':('K01','K10','K11','K12','K15')}[a.wave])
     out=summary(c) if a.command=='summary' else c if a.command=='export' else describe(c,a.claim,a.variant) if a.command=='describe' else query(c,a.concepts,a.language,a.context or 'UNSPECIFIED',a.match)
     print(json.dumps(out,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False))
 if __name__=='__main__':main()

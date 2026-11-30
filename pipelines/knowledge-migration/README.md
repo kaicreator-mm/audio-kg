@@ -26,3 +26,6 @@ The new rows in w23-mappings.tsv declare target variants and typed conditions; a
 
 ## W23-R2 selected boundary remediation
 The named targets select shared measurement premises, current applicability or use-specific evidence rather than treating them as optional sibling goals. SMPTE format 0/1/2 are distinct candidate review targets; historical legal source review does not imply current legal applicability. All selected requirements remain unknown. Cumulative umbrella verification targets must be unique across the selected mappings and the exact 44-point pilot; local variant names are claim-qualified. See #174. Run the complete cumulative unittest suite; no actual measurement, legal qualification or authorization.
+
+## W4 K01 candidate checkpoint
+Use `python -B pipelines/knowledge-migration/catalog.py --wave w4 summary` and `--wave w4 describe K01-CL-09-07-02@1 --variant prime`. The cumulative W4 catalog adds 127 explicit K01 mappings and 5 exact pilot mappings. K01's original 15 two-group claims keep all their case views; original source and previous wave exports are unchanged. Additive controlled concepts include reused pilot tags. Every new obligation remains unknown; no mathematical worker, host execution, cultural inference or authorization. See #176.
