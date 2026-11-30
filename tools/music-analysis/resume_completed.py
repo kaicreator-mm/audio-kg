@@ -1,15 +1,15 @@
-"""Bounded read-only completion verification and one-track execution for #179.
+"""Bounded read-only completion verification and one-track execution for exact pilot runtimes.
 No code/plan changes; do not use to override resource guards or authorize more tracks.
 """
 import argparse,contextlib,hashlib,json,os,pathlib,re,sqlite3,subprocess,sys,time
 P=pathlib.Path
-MANIFEST='39efcf1b730a22ac35bbe3fe0c148d11a4729c0a938d579d36e6bbb626c94364'
+MANIFESTS={'39efcf1b730a22ac35bbe3fe0c148d11a4729c0a938d579d36e6bbb626c94364','fc6757e561fab8c171dfccd8d8e038390745ff435bc4a51970dd692d4a2d6f8e'}
 HEX=re.compile(r'[0-9a-f]{64}\Z')
 def valid_hash(x):return isinstance(x,str) and HEX.fullmatch(x) is not None
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def load_runtime(path):
     p=P(path).resolve()
-    if digest(p/'SHA256SUMS')!=MANIFEST:raise ValueError('unqualified runtime manifest')
+    if digest(p/'SHA256SUMS') not in MANIFESTS:raise ValueError('unqualified runtime manifest')
     for line in (p/'SHA256SUMS').read_text().splitlines():
         h,n=line.split('  ',1);f=(p/n).resolve()
         if not f.is_relative_to(p) or digest(f)!=h:raise ValueError('runtime file drift')
