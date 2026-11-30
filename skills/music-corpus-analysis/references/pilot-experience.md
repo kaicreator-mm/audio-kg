@@ -122,3 +122,24 @@ accuracy, automatic dispatch, or musical truth. No new audio inference or
 reference acquisition. The actual absence of candidate pitch and text
 on one content is a valuable negative case for the Skill, not a confirmed
 instrumental classification.
+
+
+## E07: Skill reusability verification and R2 remediation
+
+Builder validation found the original six-only CLI was not reusable on new
+cohorts, and depended on a pinned external report rather than regenerating
+all metrics. R2 adds the general verified helper with exact per-content
+stage sets, full replay, DB/profile/map/runtime pins, fresh private atomic
+report bundles, and explicit no-unresolved-failure condition. Unit tests:
+1/2/3/6/50 accepted sizes, 51 rejected; wrong cohort/plan, duplicate content,
+missing/extra stages and unresolved failure rejected. Job
+job_01M8P1FAEM002D0JR7RYNWWTJR EXIT0: 11/11 tests; actual six-song and earlier
+independent two-song A0 technical outputs replayed, regenerated ASR and
+aggregate files byte-identical to both original report pairs. Six-song
+triage records/summary equal original; A0 two-song queues both harmony and
+Omni paired comparison. Report receipts 6684318ecfc55329c06f3cdd9be2fd12a25ec7811dcafc7baef7f7536d9e378a
+and 3b193d546c5b90308fb621aceca5d8aaabf6ebad8639bc0edc21018480efb601.
+Eight previously processed distinct real songs, no new inference or intake.
+This is builder verification, not independent consumer acceptance. #197
+technical review and the Skill delta require separate independent decision
+before expansion. Scope remains Myanmar dual-ASR; not reference truth.

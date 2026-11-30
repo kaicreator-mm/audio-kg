@@ -50,8 +50,10 @@ authority. Read [evidence and experience](references/pilot-experience.md) and
    examine numeric/music/text evidence via tools; it must not claim it
    heard audio unless actual audio review capability was used. If not
    equipped to judge by listening, arrange independently annotated clips.
-   Keep track-level evidence private. The pilot triage helper, documented
-   below, produces inspection queues, not decisions that run models.
+   Keep track-level evidence private. The verified triage helper, documented
+   below, produces inspection queues, not decisions that run models. Its R2 adapter
+   supports 1–50 distinct completed Myanmar dual-ASR tracks with external
+   pins and actual full semantic replay; other modes/languages remain scoped.
 5. **Optimize experimentally.** Freeze paired units, baselines, hypotheses,
    metrics, negative controls and exclusion rules before candidate exposure.
    Change one factor at a time where practical. Measure end-to-end wall time,

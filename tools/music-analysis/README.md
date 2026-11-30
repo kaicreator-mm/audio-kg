@@ -50,3 +50,10 @@ Myanmar dual-ASR receipt format. It produces private review queues from the
 externally pinned evidence and matching report/DB artifacts. It is not an
 inference runner, reference evaluator, or authority to dispatch additional
 work. See the Skill's operator workflow for exact input contract.
+
+
+R2: new cohorts use `verified_triage.py`, 1–50 distinct completed Myanmar
+dual-ASR tracks, exact external runtime/profile/expected/DB pins and plan.
+It regenerates both reports with full replay, checks every content's exact
+stage set, and writes an atomic private report bundle. The historical
+six-track adapter remains for reproducibility. See the Skill for CLI.

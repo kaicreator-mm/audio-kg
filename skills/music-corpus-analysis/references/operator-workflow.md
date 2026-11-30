@@ -66,22 +66,36 @@ Use only fresh output paths, exact same selection, and check final replay,
 DB integrity and foreign_key_check, no historical drift. Completion is not
 accuracy or authorization.
 
-## Pilot evidence interpretation helper (#198)
+## Verified evidence interpretation helper (#198 R2)
 
-Only the six-track dual-ASR Myanmar evidence receipt format is qualified by
-the CLI in this candidate. It checks external evidence SHA, DB and report
-pins, cohort/context/harmony identities, duration, stage counts, strict JSON
-and basic count consistency. It depends on the prior full replay receipt;
-it is not a replacement for runtime replay or independent review. For other
-cohorts, extend the adapter and tests instead of changing the expected count.
-The helper writes private per-content queues and prints aggregate counts only:
+Use `verified_triage.py` for any explicitly selected 1–50 distinct contents
+in a completed Myanmar knowledge-enabled dual-ASR plan. Supply externally
+pinned runtime manifest, profile, expected source/content map, DB and exact
+plan. The helper runs both established semantic replay/report operators in
+one read-only transaction, verifies the exact per-content 11-stage set and
+no unresolved FAILED attempts, and regenerates the actual ASR and aggregate
+reports rather than trusting report JSON. It publishes three private reports
+and a SHA-bound receipt atomically to a fresh directory under a private
+parent. No network, decoder or GPU inference. This is a verified-candidate
+receipt, not independent review, quality scoring or execution admission.
 
 ```sh
-"$PY" -B "$SKILL_REPO/tools/music-analysis/pilot_triage.py" \
-  --evidence "$EVIDENCE" --evidence-sha256 "$EVIDENCE_SHA" \
-  --db "$RUN/observations.private.sqlite" --asr "$ASR_REPORT" \
-  --aggregate "$AGG_REPORT" --plan "$PLAN" --out "$FRESH_PRIVATE_TRIAGE"
+"$PY" -B "$SKILL_REPO/tools/music-analysis/verified_triage.py" \
+  --runtime "$S" --runtime-manifest-sha256 "$RUNTIME_MANIFEST_SHA" \
+  --profile "$PROFILE" --profile-sha256 "$PROFILE_SHA" \
+  --expected "$EXPECTED" --expected-sha256 "$EXPECTED_SHA" \
+  --db "$RUN/observations.private.sqlite" --db-sha256 "$DB_SHA" \
+  --plan "$PLAN" --out "$FRESH_PRIVATE_TRIAGE_DIR"
 ```
+
+The runtime must be supported by both existing replay operators; use its own
+exact producer bytes. Externally pin inputs using the authorized completion
+receipt before execution, not a fresh hash of an untrusted replacement.
+The old `pilot_triage.py` six-song evidence adapter remains for historical
+reproduction only; new cohorts use the general verified helper. Its
+`summarize` and `route` functions are reused by the new helper.
+Current triage scope is Myanmar dual-ASR; other profiles/modes must obtain
+their own validated adapters instead of bypassing these scope checks.
 
 Review queue thresholds are explicit development heuristics: unknown ratio
 >=1/2 triggers harmony benchmark, repeated normalized Whisper segments >=1/2
