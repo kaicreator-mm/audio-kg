@@ -71,11 +71,17 @@ async function sha(buffer){
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256',buffer))].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
 let draft=null,by=null,files=null,current=null,verified=false,url=null,generation=0;
+// A load is identified by its generation. Every async continuation (success or
+// error) belongs to the generation that started it; a newer Load or unit
+// selection supersedes older ones, which then must not touch state or status.
+class Stale extends Error{}
+function fresh(g){if(g!==generation)throw new Stale('superseded load');}
 function status(t){$('status').textContent=t;}
 function clearAudio(){if(url)URL.revokeObjectURL(url);url=null;$('audio').pause();$('audio').removeAttribute('src');$('audio').load();verified=false;$('save').disabled=true;}
 function updateProgress(){const n=draft.units.filter(x=>x.listened).length;$('progress').textContent=n+'/'+draft.units.length+' units with declared listening (not independently verified)';}
 function showAuthor(){const a=draft.author||{};$('author').value=a.identifier||'';$('qualification').value=a.qualification||'';$('independent').checked=a.independent_of_predictions===true;}
 async function selectUnit(){
+  require(draft,'load a draft first');
   const g=++generation;clearAudio();current=null;
   const id=$('unit').value,r=draft.units.find(x=>x.unit===id);require(r,'unknown unit');current=r;
   $('unitInfo').textContent=id;
@@ -93,11 +99,17 @@ async function selectUnit(){
   status('WAV SHA-256 verified for current opaque unit. Actual listening remains your responsibility.');
 }
 async function load(){
-  generation++;clearAudio();draft=null;current=null;$('authorBox').hidden=true;$('unitBox').hidden=true;
-  const m=$('manifest').files[0],d=$('draft').files[0],pin=$('pin').value.trim();require(m&&d&&hex(pin)&&m.size<=1024*1024&&d.size<=8*1024*1024,'select bounded manifest and draft');
-  const buf=await m.arrayBuffer();require(await sha(buf)===pin,'manifest SHA-256 mismatch');
-  const manifest=JSON.parse(new TextDecoder().decode(buf));const x=JSON.parse(await d.text());const b=verifyShape(manifest,x,pin);
-  const f=new Map();for(const item of $('clips').files){require(!f.has(item.name),'duplicate WAV filename');f.set(item.name,item);}
+  const g=++generation;clearAudio();draft=null;current=null;$('authorBox').hidden=true;$('unitBox').hidden=true;
+  // Snapshot all three inputs before the first await: manifest, draft and the
+  // clip list of this click are one batch and are never combined with a later selection.
+  const m=$('manifest').files[0],d=$('draft').files[0],pin=$('pin').value.trim(),clips=[...$('clips').files];
+  require(m&&d&&hex(pin)&&m.size<=1024*1024&&d.size<=8*1024*1024,'select bounded manifest and draft');
+  const buf=await m.arrayBuffer();fresh(g);
+  require(await sha(buf)===pin,'manifest SHA-256 mismatch');fresh(g);
+  const manifest=JSON.parse(new TextDecoder().decode(buf));
+  const x=JSON.parse(await d.text());fresh(g);
+  const b=verifyShape(manifest,x,pin);
+  const f=new Map();for(const item of clips){require(!f.has(item.name),'duplicate WAV filename');f.set(item.name,item);}
   draft=x;by=b;files=f;$('unit').replaceChildren();
   for(const [i,r] of draft.units.entries()){const o=document.createElement('option');o.value=r.unit;o.textContent=(i+1)+' / '+draft.units.length+' — '+r.unit.slice(0,12);$('unit').append(o);}
   showAuthor();$('authorBox').hidden=false;$('unitBox').hidden=false;updateProgress();await selectUnit();
@@ -124,7 +136,7 @@ function download(){
   const b=new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
   a.href=u;a.download=draft.role+'.blind-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
-function report(fn){return async()=>{try{await fn();}catch(e){status('HOLD: '+e.message);}};}
+function report(fn){return async()=>{try{await fn();}catch(e){if(e instanceof Stale)return;status('HOLD: '+e.message);}};}
 for(const s of lyricsStates){const o=document.createElement('option');o.value=s;o.textContent=s;$('state').append(o);}
 $('load').onclick=report(load);$('unit').onchange=report(selectUnit);$('save').onclick=report(saveUnit);$('download').onclick=report(download);
 $('insertTime').onclick=()=>{$('playbackTime').textContent=Math.round($('audio').currentTime*1000)+' ms';};

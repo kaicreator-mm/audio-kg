@@ -336,3 +336,36 @@ unchanged. Median CPU subset wall fell ~40–57% for these fixtures.
 process memory guarantee or production adoption. Beat matching and
 loudness evidence-envelope contracts are candidate only, not
 reference truth or actual execution attestation. See R8 report.
+
+## E17: Cross-project GPU lease and first actual residency run (#208)
+
+One V100 host served two projects whose own lock files did not know each
+other; a shared neutral lease (shared flock + both projects' existing lock
+files + persistent holder record + append-only ledger) is the single
+mutual-exclusion point. Judge idleness from several signals (GPU memory and
+compute apps, active units, processes, load, disk), never from GPU
+utilization alone: a loading model reads 0% while holding memory, and a CPU
+quantize build holds no GPU at all. Rotation unit is one complete bounded
+batch; a batch that cannot get the lease waits (with a settle re-check) and
+never overlaps a running wave. First actual synthetic Whisper residency run:
+identical raw output hashes in all six children; per child model load
+~9.3s and asset verify ~2.1s dominate, inference 0.4-1.5s per 4s input; two
+inputs per resident load halved batch wall (38.5s to 19.2s), peak CUDA
+memory identical (8.76GiB). Two rounds, synthetic tones, no OS cache reset:
+telemetry, not p95 or production throughput. An execution-tool decline in
+one environment is an environment restriction, not a policy HOLD; a later
+agent must still rebuild the whole gate chain (actual comment receipt,
+live pins, fresh state, window, lock) before dispatch. See R9.
+
+## E18: Real-browser verification of the blind workbench (#206)
+
+A workbench race found statically (older async load overwriting a newer file
+selection) was fixed with a load generation: snapshot all inputs at click
+time, check the generation after every await, swallow errors of superseded
+loads. Verify in a real browser, not a simulated DOM: real File reads,
+WebCrypto, <audio> playback, downloads, with a harness-side read-delay hook
+to order overlapping loads deterministically. Twelve interaction steps passed
+on Chrome and Edge without downloading a browser (system installs via
+executable path); the page CSP blocks string eval, so poll state through
+CDP evaluate instead of wait_for_function. Usability evidence on synthetic
+clips only: it does not author references or establish listening. See R9.

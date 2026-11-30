@@ -17,4 +17,14 @@ assert.throws(()=>verify(m,{...d,manifest_sha256:h},pin));
 assert.throws(()=>verify(m,{...d,units:[{...row,clip_sha256:pin}]},pin));
 assert.throws(()=>verify(m,{...d,units:[{...row,prediction:'unexpected'}]},pin));
 assert.throws(()=>verify({...m,source_map:[]},d,pin));
-console.log('WORKBENCH_SYNTAX_AND_10_CONTRACT_ASSERTIONS_PASS');
+// #216 P2-02: every asynchronous continuation of load() belongs to its generation.
+const load=js.slice(js.indexOf('async function load()'),js.indexOf('function saveUnit()'));
+assert.ok(load.includes('const g=++generation'),'load captures its generation');
+assert.ok(load.includes("clips=[...$('clips').files]"),'clip list snapshotted at click time');
+assert.ok(!load.slice(load.indexOf('clips=[...')+12).includes("$('clips').files"),'clip picker never read after the first await');
+const awaits=load.split('\n').filter(l=>l.includes('await '));
+for(const l of awaits)assert.ok(/fresh\(g\)|await selectUnit\(\)/.test(l),'await guarded by generation: '+l.trim());
+assert.ok((load.match(/fresh\(g\)/g)||[]).length>=3);
+assert.ok(js.includes('if(e instanceof Stale)return'),'stale errors do not touch status');
+assert.ok(js.includes("require(draft,'load a draft first')"),'unit selection requires a loaded draft');
+console.log('WORKBENCH_SYNTAX_AND_10_CONTRACT_ASSERTIONS_PASS (+7 P2-02 load-generation assertions)');

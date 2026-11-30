@@ -3,7 +3,9 @@ import hashlib,json,collections
 from paired_contracts import check,digest
 def key(source,decoder,recipe):
     check(digest(source) and digest(decoder),'identity')
-    check(isinstance(recipe,dict) and set(recipe)=={'stream','sample_rate','channels','format'} and type(recipe['stream']) is int and recipe['stream']>=0 and type(recipe['sample_rate']) is int and 8000<=recipe['sample_rate']<=192000 and recipe['channels'] in (1,2) and recipe['format'] in ('s16le','f32le'),'recipe')
+    # Exact integer types only: bool is an int subclass and 1.0 == 1, so membership
+    # alone would let True/1.0/2.0 share the identity of 1/2 (#216 P2-01).
+    check(isinstance(recipe,dict) and set(recipe)=={'stream','sample_rate','channels','format'} and type(recipe['stream']) is int and recipe['stream']>=0 and type(recipe['sample_rate']) is int and 8000<=recipe['sample_rate']<=192000 and type(recipe['channels']) is int and recipe['channels'] in (1,2) and recipe['format'] in ('s16le','f32le'),'recipe')
     return hashlib.sha256(json.dumps([source,decoder,recipe],sort_keys=True,separators=(',',':')).encode()).hexdigest()
 class Cache:
     def __init__(self,budget):

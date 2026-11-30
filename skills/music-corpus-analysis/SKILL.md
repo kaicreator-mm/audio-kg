@@ -42,7 +42,11 @@ authority. Read [evidence and experience](references/pilot-experience.md) and
    harmony and production proxies; GPU estimates stems and vocal candidates.
    Use backend-specific ASR and explicitly timed chunk/decoder candidate
    associations. Full replay must verify completion and every selected
-   content, not merely stdout or an exited process.
+   content, not merely stdout or an exited process. On a host shared with
+   another project, acquire the cross-project lease (shared lock plus every
+   project's own lock, persistent holder record) before any GPU or heavy CPU
+   batch; judge idleness from GPU memory, compute apps, active units,
+   processes and load together, never from utilization alone.
 4. **Personally interpret the evidence.** Compare actual outputs, note
    abstentions, check pitch/voice/text disagreement and confounders. Use
    actual source-bound observations and references where available, not
@@ -86,7 +90,7 @@ authority. Read [evidence and experience](references/pilot-experience.md) and
 | One of pitch/text is empty | Inspect separation, voicing, input segmentation and language conditions | Missing proxy proves absence |
 | Repeated Whisper segments, high compression, or out-of-bounds decoder timestamps | Inspect silence/repetition and raw decoder boundaries; #196 preserves explicit bounded abstention | Clip text to fit time, lower validator, or infer correctness |
 | Many unknown triad windows | Compare STFT baseline, harmonic/CQT, bass/accompaniment and beat-aware candidates on annotated chord/no-chord/non-triad units | Lower threshold to increase coverage; assume Western triads apply universally |
-| CPU/GPU waiting or repeated model load | Profile complete pipeline; explore prefetched inputs and one isolated persistent worker per model, with locks, memory limit and recovery tests | Promise speedup from unmeasured estimates |
+| CPU/GPU waiting or repeated model load | Profile complete pipeline; explore prefetched inputs and one isolated persistent worker per model, with locks, memory limit and recovery tests. Measured once on the pinned V100 (synthetic, two inputs per load): one Whisper large-v3 verify + load ≈ 11.5 s versus 0.4–1.5 s inference per 4 s input; see E17 | Promise speedup from unmeasured estimates; generalize a two-input ratio to real batches |
 
 ## Completion and stop rules
 

@@ -671,3 +671,93 @@ EXIT0; includes immutable C/F layout, noncontiguous/finite/budget
 rejection. Candidate R6–R8 cumulative independent review now
 appropriate; reuse #215 accepted scope. Production adoption, actual
 references and GPU execution remain separate gates.
+
+## R9 — local implementation agent takeover: CPU integration candidate, P2 closure, actual residency run
+
+Independent #216/7286332930 ACCEPT_SCOPED_WITH_NONBLOCKING_P2 (P0=0 P1=0
+P2=2) inherited; R1–R8 accepted scope not repeated. No R9 commit existed at
+takeover (R8 HEAD 4e5d3a42 remained the remote tip), so the unconfirmed R9
+remediation of the previous session was redone from R8. Design in
+`cpu-integration-candidate.md`; tool notes in `tool-catalog-r9.md`; lyric
+pre-registration draft in `lyric-paired-preregistration.md`.
+
+### Cross-project V100 lease (mt-pruning-platform#27)
+
+The single V100 (CC-LAN200) serves both projects; their per-project locks do
+not know each other. `tools/music-analysis/v100_lease.sh` is now the single
+mutual-exclusion point: neutral shared flock held together with the
+pre-existing mt-pruning `pipeline.lock`/`batch.lock`, persistent
+`lease.json`, append-only `history.ndjson`, quiescence from several signals
+(GPU memory and compute apps, active `rNN-*` units, mt processes, load, disk —
+never GPU utilization alone), command in a transient unit with
+`KillMode=control-group`, tree verified terminated before release.
+`wait_then_run.sh` queues one batch behind a running wave with a settle
+re-check. Observed today: MT waves `r27-direct-k64-dev78` (ended 06:02:40),
+`r28-q4-fullgpu-panel78` (06:17:27), then `r28-build-round1`,
+`r28-flex-build-b/d/e`, `r28-t02-round1` chained back to back; the audio-kg
+CPU batches queue behind them and never overlap a wave.
+
+### R03 — #214 synthetic Whisper residency executed (GPU_EXECUTION=YES)
+
+Dispatch basis and terminal receipt on #208 (comments 7293741017,
+7293851046). Chain: Owner takeover directive + independent admission
+#214/7283518536 (validity #214/7284631119); the prior HOLD was the previous
+builder's execution-tool decline, not a policy HOLD; nothing bypassed.
+Canonical receipt bound from the actual comment (review SHA
+4d143051cd56fe2c2d939fb8f4536effd46c05d9340c35178170dead83876882); 17/17 live
+gates PASS at 06:21/06:23 +08:00 (pins, producer `sha256sum -c`, fresh, offline
+plan and model verify, window 1146 min, disk, V100 idle, lock, supervision).
+One bounded parent run under the lease 06:23:29–06:25:35 +08:00, unit
+`akg-whisper-residency-214` Result=success, 6 children / 8 inference calls,
+result SHA 92dcf39adf334b7ae6cdfce451cce16073658a560c41939b113bc7e66c90df9c:
+`SYNTHETIC_ONLY_EXACT_RAW_OUTPUT_MATCH`. Raw decoder output hashes identical
+in every child for both inputs. Wall per two-input batch (guard, spawn,
+verify, load, infer included): isolated 37.31 s / 39.60 s, resident
+19.47 s / 18.99 s; per child model verify 2.09–2.29 s, model load
+9.25–9.64 s, inference 0.43–1.50 s per 4 s input; CUDA peak allocated
+8.76 GiB / reserved 9.51 GiB identical in all arms; host tree peak 7.2 G.
+Limits: synthetic tones, two rounds, not p95, not production throughput, no
+OS cache reset; ratio reflects two inputs per resident load. No real corpus,
+labels, training, download, resident production service or generalized
+speedup claim; separate independent result review required.
+
+### P2-01 PCM_CACHE_CHANNEL_TYPE — closed in code
+
+`pcm_cache_contract.key` now requires `type(channels) is int` (bool is an int
+subclass and `1.0 == 1`, so membership alone accepted `True/1.0/2.0`; the
+pre-fix module was shown accepting all three). Mono and stereo recipes have
+distinct identities; key insertion order does not change identity; stream and
+rate also strict. Five test methods (3 new) pass locally; in the V100 suite.
+
+### P2-02 WORKBENCH_LOAD_GENERATION — closed in code, real browser verified
+
+`load()` captures its generation, snapshots manifest, draft and the clip list
+before the first await, and checks the generation after every await; every
+async error of a superseded load is swallowed (`Stale`) instead of
+overwriting the status; `selectUnit()` requires a loaded draft. Real browser
+smoke (`browser_smoke.py`, local Chrome 158.0.8127.88 and Edge 158.0.4370.45,
+headless, real File reads, WebCrypto, `<audio>`, downloads; no browser
+downloaded): 12/12 steps PASS on HTML SHA
+ce0e3559ea8055e674021002f9cb00f0c41b17b583e9992c438bed085801b5de — load +
+verify + playback advance (readyState 4, 20.0 s, currentTime 0.243 s), lyrics
+save/export, attribution lock, unit switch, chord interval partition and
+export, tampered WAV rejected, wrong manifest pin rejected, concurrent loads
+(delayed A, fast B → B wins, no HOLD overwrite), stale error does not
+override, clip selection changed after the click is not mixed in, mismatched
+draft rejected, zero network requests and zero page errors (schemes blob/file
+only; the page CSP also blocks string eval). Node static test adds seven
+load-generation assertions; the pre-fix HTML fails them. This is tool
+usability evidence on synthetic clips, not reference authoring: the 44 real
+units remain UNANNOTATED (REFERENCE_AUTHOR_REQUIRED).
+
+### R04 — evidence chain contract, R01 — segmentation
+
+`evidence_chain.py` extends the existing candidate task binding with explicit
+levels (ALGORITHM_OUTPUT → CANDIDATE_OBSERVATION → VERIFIED_EVENT →
+SONG_INTERPRETATION → CROSS_SONG_REGULARITY) and states (SUPPORTED,
+CONFLICTING, COUNTEREXAMPLE, UNKNOWN, NOT_APPLICABLE); a reference derived
+from model output can never verify, a single song can never generalize, a
+counterexample blocks admission, every record stays NOT_ADMITTED until the
+independent gate. Eight test methods. `lyric_segments.py`: exact window plan,
+IoU duplicate stitching, deterministic concatenation, coverage union, empty
+result never becomes NO_SINGING; nine test methods.
