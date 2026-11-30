@@ -84,7 +84,7 @@ def build(root=ROOT,mappings_path=None,additional_owners=()):
     registry=tc.registry()
     if additional_owners:
         import batch_mappings as bm
-        need(set(additional_owners)<=set(bm.OWNERS)|{'K01','K02','K03','K04','K05','K08','K09'},'batch scope')
+        need(set(additional_owners)<=set(bm.OWNERS)|{'K01','K02','K03','K04','K05','K06','K07','K08','K09'},'batch scope')
         additions,registry=bm.read(root/'pipelines/knowledge-migration',tuple(o for o in additional_owners if o in bm.OWNERS))
         if 'K01' in additional_owners:
             w4,registry=bm.read(root/'pipelines/knowledge-migration',('K01',),wave='w4',base_registry=registry)
@@ -101,6 +101,10 @@ def build(root=ROOT,mappings_path=None,additional_owners=()):
             need(set(bm.OWNERS)|{'K01','K02','K03','K04','K05'}<=set(additional_owners),'W8 requires cumulative W6')
             w8,registry=bm.read(root/'pipelines/knowledge-migration',tuple(o for o in additional_owners if o in ('K08','K09')),wave='w8',base_registry=registry)
             need(not set(w8)&set(additions),'duplicate wave claim');additions.update(w8)
+        if set(additional_owners)&{'K06','K07'}:
+            need(set(bm.OWNERS)|{'K01','K02','K03','K04','K05','K08','K09'}<=set(additional_owners),'W7 requires cumulative W8')
+            w7,registry=bm.read(root/'pipelines/knowledge-migration',tuple(o for o in additional_owners if o in ('K06','K07')),wave='w7',base_registry=registry)
+            need(not set(w7)&set(additions),'duplicate wave claim');additions.update(w7)
         need(not set(additions)&set(new),'duplicate wave claim');new.update(additions)
     need(set(new)==selected-reuse,'cumulative mapping coverage')
     target_ids={i:c['semantic']['goal_contract']['verification_target'] for i,c in pilot['claims'].items()}
@@ -242,11 +246,11 @@ def summary(c):
         'required_edges_selected':sum(len(x['requires']) for x in c['claims'].values()),
         'external_required_mappings':c['external_required_mappings'],'catalog_sha256':digest(c),'acceptedClaims':0}
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,default=ROOT);p.add_argument('--wave',choices=['w1','w2','w23','w4','w5','w6','w8'],default='w1');s=p.add_subparsers(dest='command',required=True)
+    p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,default=ROOT);p.add_argument('--wave',choices=['w1','w2','w23','w4','w5','w6','w8','w7'],default='w1');s=p.add_subparsers(dest='command',required=True)
     s.add_parser('summary');s.add_parser('export')
     q=s.add_parser('query');q.add_argument('--language',required=True);q.add_argument('--context',action='append');q.add_argument('--match',default='all');q.add_argument('concepts',nargs='+')
     d=s.add_parser('describe');d.add_argument('claim');d.add_argument('--variant')
-    a=p.parse_args();c=build(a.root,additional_owners={'w1':(), 'w2':('K12','K15'), 'w23':('K10','K11','K12','K15'),'w4':('K01','K10','K11','K12','K15'),'w5':('K01','K02','K03','K10','K11','K12','K15'),'w6':('K01','K02','K03','K04','K05','K10','K11','K12','K15'),'w8':('K01','K02','K03','K04','K05','K08','K09','K10','K11','K12','K15')}[a.wave])
+    a=p.parse_args();c=build(a.root,additional_owners={'w1':(), 'w2':('K12','K15'), 'w23':('K10','K11','K12','K15'),'w4':('K01','K10','K11','K12','K15'),'w5':('K01','K02','K03','K10','K11','K12','K15'),'w6':('K01','K02','K03','K04','K05','K10','K11','K12','K15'),'w8':('K01','K02','K03','K04','K05','K08','K09','K10','K11','K12','K15'),'w7':('K01','K02','K03','K04','K05','K06','K07','K08','K09','K10','K11','K12','K15')}[a.wave])
     out=summary(c) if a.command=='summary' else c if a.command=='export' else describe(c,a.claim,a.variant) if a.command=='describe' else query(c,a.concepts,a.language,a.context or 'UNSPECIFIED',a.match)
     print(json.dumps(out,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False))
 if __name__=='__main__':main()

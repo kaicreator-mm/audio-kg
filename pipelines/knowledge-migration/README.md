@@ -38,3 +38,6 @@ Use `python -B pipelines/knowledge-migration/catalog.py --wave w6 summary` or `-
 
 ## W8 K08/K09 candidate checkpoint
 W8 precedes W7 by dependency priority under #157/#188/#192. Use `python -B pipelines/knowledge-migration/catalog.py --wave w8 summary`. All 102 owner claims (95 new explicit candidates and seven exact pilot reuses) are mapped. Nine previously unmapped required claims now have candidate mappings, not satisfied evidence. All typed obligations UNKNOWN, no actual measurement, rights, dispatch or source revision. Previous W1-W6 catalogs remain canonical; W7/W9/W10 follow. Grouped independent professional review required.
+
+## W7 K06/K07 candidate checkpoint after W8
+Use `python -B pipelines/knowledge-migration/catalog.py --wave w7 summary`. W7 adds 106 typed source-bound candidate mappings and two exact pilot reuses. All 108 source claims remain review-only; actual risk, hearing, pedagogy, authority, clinical or measurement assessment is not implemented. Risk-route notes preserve stop and emergency priority without dispatch. W8 and earlier canonical outputs remain unchanged. See #192; grouped independent professional review is still required.
