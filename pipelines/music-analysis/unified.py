@@ -73,8 +73,23 @@ def guard(root,day,gpu=False,profile=DEFAULT_PROFILE):
     if not lp.open_window(profile,day):raise RuntimeError('WINDOW_CLOSED')
     if gpu and not acoustic.gpu_idle():raise RuntimeError('GPU_BUSY_OR_UNKNOWN')
 
+def gpu_stage_guard(root,day,profile=DEFAULT_PROFILE):
+    # Subprocess termination can precede NVML's idle readback. Keep the original
+    # limits and recheck disk/window at every sample; do not retry inference.
+    consecutive=0
+    for i in range(30):
+        try:guard(root,day,True,profile)
+        except RuntimeError as e:
+            if str(e)!='GPU_BUSY_OR_UNKNOWN':raise
+            consecutive=0
+        else:
+            consecutive+=1
+            if consecutive==3:return
+        if i<29:time.sleep(2)
+    raise RuntimeError('GPU_BUSY_OR_UNKNOWN')
+
 def worker(python,action,modelroot,src,dst,root,day,profile=DEFAULT_PROFILE):
-    guard(root,day,True,profile)
+    gpu_stage_guard(root,day,profile)
     run([python,HERE/'workers.py',action,modelroot,src,dst,'--language',profile['language']],900)
 
 def transcode(src,dst,sr,channels):
@@ -201,7 +216,7 @@ def batch(x):
                 for p in (x.gpu_root/'gpu.lock',P.home()/'audio-kg-mm-pilot-v1/pilot.lock'):
                     if not p.parent.is_dir():raise ValueError('missing legacy lock parent')
                     fd=stack.enter_context(open(p,'a'));fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-            guard(x.root,x.date,x.mode=='gpu',x.profile);cfg=plan_config(x);pid=identity('plan',cfg)
+            (gpu_stage_guard(x.root,x.date,x.profile) if x.mode=='gpu' else guard(x.root,x.date,False,x.profile));cfg=plan_config(x);pid=identity('plan',cfg)
             if x.synthetic_smoke:return synthetic_smoke(x,cfg,pid,work)
             if x.mode=='gpu':require_smoke(x,pid)
             db=stack.enter_context(contextlib.closing(open_db(x.root/'observations.private.sqlite')))
@@ -209,7 +224,8 @@ def batch(x):
             for r in ordered:
                 if attempt>=x.limit:break
                 if verify_completion(db,r['id'],pid,x.knowledge,x.profile,x.mode,x.asr,cfg):continue
-                guard(x.root,x.date,x.mode=='gpu',x.profile)
+                if x.mode=='gpu':gpu_stage_guard(x.root,x.date,x.profile)
+                else:guard(x.root,x.date,False,x.profile)
                 if not 0<r['size']<=acoustic.MAX_BYTES:stats['OUT_OF_PROFILE']+=1;continue
                 attempt+=1
                 try:
