@@ -60,3 +60,13 @@ mount and ownership must be established externally; local metadata IDs are not
 equivalent to prior Drive IDs. Link observations by verified content SHA, never
 by path or title. Preserve old DBs as historical evidence. No rights proof from
 hashes, no actual quality acceptance from technical completion.
+
+
+For local execution, `local_plan.py` computes the exact plan from the pinned
+profile and selected manifest/map (not a grant of authority). Supply `--mode cpu`
+or `--mode gpu --asr whisper omni --gpu-root ... --omni-root ...`, raw SHA256
+pins for `--profile`, `--manifest`, `--expected`, plus `--runtime`, private
+`--root`, fresh `--out` and local `--date`. The output plan JSON holds the
+configuration and input pins; its ID is the producer/controller expected plan.
+Compute new plans for different modes/backends/cohorts and use distinct run
+roots. The legacy `run-night.sh` is remote-only, not a local source runner.

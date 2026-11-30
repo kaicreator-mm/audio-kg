@@ -90,3 +90,5 @@ Existing rclone profiles and historical DBs retain their original identity; use
 a fresh local profile/runtime root. Windows-held media needs to be exposed to
 the Linux execution host by an authorized mounted/read-only directory, or a
 separate Windows implementation (not qualified here).
+
+For local profiles, use the explicit local preparation/plan and direct producer/controller rather than the legacy remote-only run-night.sh.
