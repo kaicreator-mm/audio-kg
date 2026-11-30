@@ -271,3 +271,23 @@ Actual 110 private evidence-bound reference tasks from 11 sealed
 contents, 108 candidate / 2 deferred, no new propositions/claims.
 No production, model or operational Skill change. Real references,
 actual GPU residency, and knowledge admission still require evidence.
+
+## E13: Actual reference clips and additional research (#203)
+
+Actual private 44/44 clips adopted after source original SHA256,
+pre/post revision and byte/sample checks, 880s stereo 48k PCM16.
+No original copies retained, no reference labels; preserve blind
+manifest and separate private source mapping. Two independent authoring
+templates generated, all unannotated. Structural validator does not
+prove listening or qualification. Never fill reference labels from
+ASR or harmonic predictions.
+Explicit tuning on six stress cases improved 46692 vs46208 correct
+ms relative to explicit fixed tuning (original default 44239); 26
+additional wrong ms vs fixed; all five negative controls abstained.
+Low-octave weighting gave no extra gain. Synthetic evidence only.
+Derived route uses strict segment time boundaries, union coverage and
+actual text counts; no clipping or caller-supplied confidence.
+Whisper bounded residency benchmark prepared offline, two synthetic
+inputs and alternating isolated/resident arms, exact raw output
+comparison, separate GPU admission. No measured residency acceleration.
+See [R4 research report](../../../docs/architecture/v020/a2-workstreams-206-209.md).

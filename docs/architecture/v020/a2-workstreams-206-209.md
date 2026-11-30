@@ -290,3 +290,94 @@ clean stem truth); require distinct applicability/reference scope.
 Private map and tasks must not be exposed to blind annotators.
 No new claim. 11/11 combined synthetic contract tests on relay
 job_01M8PGKJ8H00D3A2454K1MRVQ5 EXIT0.
+
+## R4 — blind authoring, tuning, derived routing and resident benchmark preparation
+
+R00 real clip adoption completed in #203/7282919493: 44/44 stereo 48kHz
+PCM16 WAV, 880s, actual adoption
+074298e92e060b3ea9697ddd685b3ba5bd0724ec1d37ec8f90ea5362b6911b6a.
+No reference truth. R4 blind_authoring.py generated separate lyrics/music
+drafts using only the actual blind manifest
+2b2a80e5d60713331a73ed8261e0f65a0e7321eb25e7e655e89895099e4b662d.
+Private V100 operator/research-r4/authoring-drafts:
+lyrics SHA 85fd471a32ce82b52a5b24a56b51fb30ac39e92533b3926bb966fe3b77cfe7f7;
+music SHA f9fe5bd378bbab87975b545ab2fbc32fb2771f14a8de448667dee93106dba294.
+All 44 units unannotated, zero claimed listening, music 880000ms
+UNANNOTATED. Actual job_01M8PH0SZN009GN2ZE3EPM3C2V EXIT0.
+Validate exact unit/clip hash, state, full chord time partition,
+claimed listening and author declaration, uncertainty/second-listener
+queue. This validator cannot establish author qualification, actual
+listening, independence, reference-byte freeze or adjudication; no
+structural PASS is reference admission. Do not set listened or populate
+author declarations on behalf of a listener. The original blind audio
+and drafts stay private; no external transfer by this task. Independent
+qualified Myanmar listener/music annotator still needed.
+
+R01 lyric_diagnostics.py derives exploratory routing inputs directly
+from bounded segment records instead of accepting caller-supplied counts.
+NFC Myanmar letter/mark counts, union of nonempty time spans (overlap
+counted once), casefold whitespace-normalized repetitions, deterministic
+route and dual choice. Reject out-of-bound, unordered/nonfinite times
+rather than clip them; caller must supply validated accepted segments.
+Punctuation-only text routes to vocal review. This does not implement
+production decoder validation, segmentation or accuracy testing. Exact
+clip/prediction plan/asset and reference admission remain prerequisite.
+
+R02 tuning_probe.py: 6 earlier synthetic stress progressions plus 5
+negative controls, exact 55260 positive ms and 25000 negative ms.
+job_01M8PGZAPE00TPCTYZGSYCNAFE EXIT0, report
+b1209763322a1413c319835a1ad4925dbbd99c556ec2e0b9de5218dfdcf36f83.
+Correct / wrong / abstain ms:
+original CQT+beat 44239 /3530 /7491;
+explicit fixed tuning 46208 /3558 /5494;
+estimated tuning 46692 /3584 /4984;
+estimated tuning + simple low-octave weighting 46692 /3584 /4984.
+All 25000 negative ms abstained. Estimated offsets in six cases
++1,+25,-24,+1,+1,+1 cents. The original librosa default path differs
+from explicit tuning settings; do not attribute all improvement solely
+to compensation. Against explicit fixed tuning, estimated tuning adds
+484 correct ms, with 26 additional wrong ms. Low-frequency weighting
+does not improve this fixture. Development fixture not held-out oracle,
+no real-song quality or production threshold adoption. More robust
+tuning and actual estimated stems should be compared after reference
+admission, not claim a universal improvement.
+
+R03 first bounded real-model benchmark candidate (synthetic audio only):
+residency_probe.py SHA
+e59f6104a0b7e576295675274563131dbf24079d6676d761d964dc3cda79555b.
+Prepared and verified offline job_01M8PH5AYS00WH8AW4GCPFXGE4 EXIT0,
+V100 operator/research-r4/residency-plan/plan.private.json SHA
+e7f67d8a324de169bf0f38ceb70c07d7e05b86061347c0b7e512826855ff0fd8.
+Two 4s synthetic modulated tones, mono 16k PCM16, exact input pins.
+Use only current qualified Whisper large-v3 (no new downloads/models)
+and existing runtime/profile/worker/verifier/model receipt pins.
+One GPU owner under common lock, six child invocations in two
+alternating rounds (isolated two process loads versus resident one
+load for two requests), 8 total inference calls; each child 300s
+timeout. Use the exact current decoding parameters, no sampling change.
+Compare canonical raw language/segments hashes across all arms;
+stop on any difference; raw hash equality is narrower than production
+semantic equivalence, no actual musical accuracy. Measure asset verify,
+synchronized model load/inference, allocated/reserved model-phase peak,
+and wall per arm including guard/spawn/verification. Cold/warm order
+balanced but OS caches not reset; two rounds only, not stable p95 or
+production speedup. Child route is an operator-controlled benchmark,
+not a security boundary; only run the parent under actual externally
+verified independent authority, never invoke child manually. Separate
+conditional admission required under #204 before GPU run. Parent uses
+the qualified CPU analysis interpreter; child uses existing pinned
+Whisper GPU interpreter. No GPU run in R4. Wrong plan pin rejected
+without result in job_01M8PH8QRE004J8PGBJBKH5EZT EXIT0.
+Read-only actual environment probe job_01M8PH2NT900GM31Y8YW69WB07 EXIT0:
+V100 16GB, idle at probe, Python3.10.20, torch2.7.1+cu118,
+openai-whisper20250625. Live guards required again.
+
+Combined 19/19 offline contract unit methods passed on relay
+job_01M8PH7GZ500H68YTWSF6Y6N55 and V100
+job_01M8PH8QRE004J8PGBJBKH5EZT EXIT0. No production change,
+no new package or asset install, no accepted knowledge or real CER.
+Batch review of R2-R4 research deltas and actual reference bundle
+receipt, plus conditional synthetic model benchmark admission; reuse
+all #204 accepted evidence. Do not require new reference truth for
+synthetic performance experiments; real lyrics/music comparison
+requires qualified blind authoring and independent reference acceptance.
