@@ -19,3 +19,7 @@ The /2 catalog exposes a registered concept vocabulary and explicitly authored p
 
 ## W1-R4: explicit recognition and use contracts
 LA08 `listener_comparison` and `unassisted_recognition` select independent audio word recognition, valid task/group/response denominator and assistance requirements. Text-assisted comprehension, informed performer self-rating and preference are not substitutes. No real evidence is evaluated; UNKNOWN remains UNKNOWN. `authority-uses.tsv` independently declares each existing claim/use's exact required permissions and shared constraints, which the compiler checks against selected variants. Adding a new use in a later wave requires a separately reviewable registry entry; changing both declarations is not a cryptographically protected approval mechanism. All outputs remain review-only with no dispatch or rights authorization.
+
+## W2/W3 candidate catalog
+Use `catalog.py --wave w2 summary` or `catalog.py --wave w23 summary` for cumulative scopes. Default remains W1. Example: `python -B pipelines/knowledge-migration/catalog.py --wave w23 describe K11-CL-AM43@1 --variant actual_song_controls`.
+The new rows in w23-mappings.tsv declare target variants and typed conditions; additive concept registry, separate use registry and scope notes are checked by batch_mappings.py. All selected obligations remain unknown. No new actual analysis or permission validation. Run `python -B -m unittest discover -s pipelines/knowledge-migration -v`. See #172 for candidate qualification.

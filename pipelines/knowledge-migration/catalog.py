@@ -61,7 +61,7 @@ def read_mappings(path):
     need(all(ref in result for ref,_ in uses),'authority registry claim coverage')
     need(len({v['verification_target'] for v in result.values()})==len(result),'duplicate verification target')
     return result
-def build(root=ROOT,mappings_path=None):
+def build(root=ROOT,mappings_path=None,additional_owners=()):
     root=pathlib.Path(root);idx=pinned(root,'queries/integration/controller-input.json');cov=pinned(root,'queries/integration/coverage.json');pilot=pinned(root,'pipelines/music-analysis/knowledge-consumption-overlay.json')
     need((cov['base'],cov['tree'])==(BASE,TREE) and len(idx['entries'])==len(cov['modules'])==19,'source inventory')
     mod={m['owner']:m for m in cov['modules']};rec={};owners={};edges=[];bindings=[];packids={}
@@ -76,12 +76,21 @@ def build(root=ROOT,mappings_path=None):
     need(len({e['id'] for e in edges})==len(edges) and len({b['id'] for b in bindings})==len(bindings),'duplicate relation')
     need(all(e['from'] in rec and e['to'] in rec and e['condition'] in rec for e in edges),'dangling edge')
     need(all(b['view'] in rec and b['claim'] in rec and b['condition'] in rec for b in bindings),'dangling binding')
-    selected={i for i,r in rec.items() if r['type']=='Claim' and owners[i] in OWNERS}
+    all_owners=tuple(sorted(set(OWNERS)|set(additional_owners))) if additional_owners else OWNERS
+    selected={i for i,r in rec.items() if r['type']=='Claim' and owners[i] in all_owners}
     reuse=selected&set(pilot['claims']);new=read_mappings(mappings_path or root/'pipelines/knowledge-migration/w1-mappings.tsv')
-    need(len(selected)==62 and len(reuse)==7 and set(new)==selected-reuse,'W1 mapping coverage')
+    w1={i for i in selected if owners[i] in OWNERS}
+    need(len(w1)==62 and len(w1&set(pilot['claims']))==7 and set(new)==w1-set(pilot['claims']),'W1 mapping coverage')
+    registry=tc.registry()
+    if additional_owners:
+        import batch_mappings as bm
+        need(set(additional_owners)<=set(bm.OWNERS),'batch scope')
+        additions,registry=bm.read(root/'pipelines/knowledge-migration',additional_owners)
+        need(not set(additions)&set(new),'duplicate wave claim');new.update(additions)
+    need(set(new)==selected-reuse,'cumulative mapping coverage')
     # Preserve all frozen selected-owner records, plus all external references to
     # those records and their source locators. Never reinterpret edge semantics.
-    owned={i for i in rec if owners[i] in OWNERS}
+    owned={i for i in rec if owners[i] in all_owners}
     relevant_edges=[e for e in edges if e['from'] in owned or e['to'] in owned]
     relevant_bindings=[b for b in bindings if b['view'] in owned or b['claim'] in selected]
     required={i:sorted(e['to'] for e in edges if e['type']=='requires' and e['from']==i) for i,r in rec.items() if r['type']=='Claim'}
@@ -100,7 +109,8 @@ def build(root=ROOT,mappings_path=None):
     groups={i:r for i,r in rec.items() if r['type']=='CaseGroup' and r['claim'] in selected}
     views={i:r for i,r in rec.items() if r['type']=='CaseView' and r['group'] in groups}
     view_bindings=[b for b in bindings if b['view'] in views]
-    need(len(groups)==62 and len(views)==248 and len(view_bindings)==324,'case coverage')
+    need(len(groups)==len(selected) and len(views)==4*len(selected),'case coverage')
+    if not additional_owners:need(len(view_bindings)==324,'W1 binding coverage')
     claimmap={}
     for i in sorted(selected):
         c=rec[i];need(c['status']=='CANDIDATE','claim status');ctx=rec[c['context']];raw.add(c['context'])
@@ -141,10 +151,10 @@ def build(root=ROOT,mappings_path=None):
     dep_edges=[e for e in edges if e['type']=='requires' and e['from'] in closure]
     raw.update(e['condition'] for e in dep_edges)
     return {'format':'audio-kg-g05-candidate-catalog/2','status':'CANDIDATE_MAPPING_REVIEW_REQUIRED','acceptedClaims':0,
-        'base':BASE,'tree':TREE,'owners':list(OWNERS),'packids':packids,'pilot_sha256':PILOT_SHA,'claims':claimmap,
+        'base':BASE,'tree':TREE,'owners':list(all_owners),'packids':packids,'pilot_sha256':PILOT_SHA,'claims':claimmap,
         'records':{i:rec[i] for i in sorted(raw)},'edges':relevant_edges,'bindings':relevant_bindings,
         'required_closure':dep_nodes,'required_edges':dep_edges,'closure_support_edges':[e for e in edges if e['from'] in closure and e['type']=='supported_by'],'external_required_mappings':external,
-        'concept_registry':tc.registry(),'source_claim_count':1024,'dispatch_authorized':False,'rights_authorized':False}
+        'concept_registry':registry,'source_claim_count':1024,'dispatch_authorized':False,'rights_authorized':False}
 def concepts(mapping):
     return mapping['semantic']['concepts'] if mapping['mapping_origin']=='R10_PILOT_EXACT' else mapping['concepts']
 def scope_status(mapping,language,contexts):
@@ -200,18 +210,18 @@ def describe(catalog,i,variant=None):
         'route':'EXTERNAL_OR_UNIMPLEMENTED_REVIEW_ONLY','acceptedClaims':0,'dispatch_authorized':False,'rights_authorized':False}
 def summary(c):
     return {'format':c['format'],'status':c['status'],'owners':c['owners'],'source_claim_count':c['source_claim_count'],
-        'mapped_claims':len(c['claims']),'new_mappings':sum(x['mapping']['mapping_origin']=='W1_PROPOSED' for x in c['claims'].values()),
+        'mapped_claims':len(c['claims']),'new_mappings':sum(x['mapping']['mapping_origin']!='R10_PILOT_EXACT' for x in c['claims'].values()),
         'reused_pilot':sum(x['mapping']['mapping_origin']=='R10_PILOT_EXACT' for x in c['claims'].values()),
         'case_views':sum(len(x['case_view_refs']) for x in c['claims'].values()),
         'case_bindings':sum(len(x['case_binding_ids']) for x in c['claims'].values()),
         'required_edges_selected':sum(len(x['requires']) for x in c['claims'].values()),
         'external_required_mappings':c['external_required_mappings'],'catalog_sha256':digest(c),'acceptedClaims':0}
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,default=ROOT);s=p.add_subparsers(dest='command',required=True)
+    p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,default=ROOT);p.add_argument('--wave',choices=['w1','w2','w23'],default='w1');s=p.add_subparsers(dest='command',required=True)
     s.add_parser('summary');s.add_parser('export')
     q=s.add_parser('query');q.add_argument('--language',required=True);q.add_argument('--context',action='append');q.add_argument('--match',default='all');q.add_argument('concepts',nargs='+')
     d=s.add_parser('describe');d.add_argument('claim');d.add_argument('--variant')
-    a=p.parse_args();c=build(a.root)
+    a=p.parse_args();c=build(a.root,additional_owners={'w1':(), 'w2':('K12','K15'), 'w23':('K10','K11','K12','K15')}[a.wave])
     out=summary(c) if a.command=='summary' else c if a.command=='export' else describe(c,a.claim,a.variant) if a.command=='describe' else query(c,a.concepts,a.language,a.context or 'UNSPECIFIED',a.match)
     print(json.dumps(out,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False))
 if __name__=='__main__':main()
