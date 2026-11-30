@@ -29,3 +29,6 @@ The named targets select shared measurement premises, current applicability or u
 
 ## W4 K01 candidate checkpoint
 Use `python -B pipelines/knowledge-migration/catalog.py --wave w4 summary` and `--wave w4 describe K01-CL-09-07-02@1 --variant prime`. The cumulative W4 catalog adds 127 explicit K01 mappings and 5 exact pilot mappings. K01's original 15 two-group claims keep all their case views; original source and previous wave exports are unchanged. Additive controlled concepts include reused pilot tags. Every new obligation remains unknown; no mathematical worker, host execution, cultural inference or authorization. See #176.
+
+## W5 K02/K03 candidate checkpoint
+Use `python -B pipelines/knowledge-migration/catalog.py --wave w5 summary` or `--wave w5 describe K03-CL-AR55@1 --variant writeback`. All 116 source claims mapped (112 new and 4 exact pilot). Explicit typed variants and use contracts preserve source-specific boundaries; all obligations unknown. Prior wave exports are unchanged. See #177 for W5/W6 grouped implementation.

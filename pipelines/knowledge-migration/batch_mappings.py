@@ -10,6 +10,9 @@ def need(ok,msg):tc.need(ok,msg)
 def items(value):
     a=value.split(',');need(a and len(set(a))==len(a) and all(tc.token(x) for x in a),'invalid row tokens');return a
 def read(root=HERE,owners=OWNERS,*,wave="w23",base_registry=None):
+    wave_owners={'w23':OWNERS,'w4':('K01',),'w5':('K02','K03')}
+    patterns={'w23':r'K(?:10|11|12|15)-CL-[A-Z]{2}[0-9]{2}@1','w4':r'K01-CL-[0-9]{2}-[0-9]{2}-[0-9]{2}@1','w5':r'(?:K02-CL-CO-[0-9]{2}|K03-CL-AR[0-9]{2})@1'}
+    need(wave in wave_owners and set(owners)<=set(wave_owners[wave]),'batch wave scope')
     root=pathlib.Path(root)
     registry=dict(base_registry) if base_registry is not None else tc.registry();extra=tc.registry(root/(wave+'-concepts.tsv'))
     need(not set(extra)&set(registry),'concept definition collision');registry.update(extra)
@@ -23,9 +26,9 @@ def read(root=HERE,owners=OWNERS,*,wave="w23",base_registry=None):
     for line in (root/(wave+'-mappings.tsv')).read_text().splitlines():
         if not line or line.startswith('#'):continue
         i,role,scope,tags,target,inventory,variants=line.split('|')
-        owner=i[:3];need(owner in (OWNERS if wave=='w23' else ('K01',)),'unexpected owner')
+        owner=i[:3];need(owner in wave_owners[wave],'unexpected owner')
         if owner not in owners:continue
-        need(re.fullmatch(r'K(?:10|11|12|15)-CL-[A-Z]{2}[0-9]{2}@1' if wave=='w23' else r'K01-CL-[0-9]{2}-[0-9]{2}-[0-9]{2}@1',i) is not None and i not in result and role in ('METHOD','DECISION','REPORTED_RESEARCH') and scope in ('GENERAL_METHOD','LANGUAGE_TASK','SPECIFIC_STUDY','MIXED_COMPARATIVE'),'mapping identity')
+        need(re.fullmatch(patterns[wave],i) is not None and i not in result and role in ('METHOD','DECISION','REPORTED_RESEARCH') and scope in ('GENERAL_METHOD','LANGUAGE_TASK','SPECIFIC_STUDY','MIXED_COMPARATIVE'),'mapping identity')
         concepts=items(tags);need(set(concepts)<=set(registry) and tc.token(target),'unregistered concept or target')
         inputs=items(inventory)
         cats={'source_locator':'SOURCE_PROVENANCE','source_quality':'SOURCE_PROVENANCE'}

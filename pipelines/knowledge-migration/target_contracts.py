@@ -131,7 +131,7 @@ def contract(i,sc,rs,auth,variants,use_registry=None):
     return conditions,specs
 def evaluate(mapping,variant):
     """Describe actual selected obligations. No supplied evidence is accepted here."""
-    need(mapping['mapping_origin'] in ('W1_PROPOSED','W23_PROPOSED','W4_PROPOSED'),'pilot uses exact R10 goal contract')
+    need(mapping['mapping_origin'] in ('W1_PROPOSED','W23_PROPOSED','W4_PROPOSED','W5_PROPOSED'),'pilot uses exact R10 goal contract')
     specs=mapping['target_variants'];need(isinstance(variant,str) and variant in specs,'unknown target variant')
     spec=specs[variant];required=set(spec['required_conditions'])
     return {'variant':variant,'goal_kind':spec['kind'],'requested_use':spec['requested_use'],
