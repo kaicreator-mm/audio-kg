@@ -231,3 +231,24 @@ operational thresholds or producer. Next: finish independent technical
 evidence acceptance; freeze independent reference units before comparing
 ASR/harmony candidates. Avoid collecting further songs merely to repeat
 an already functioning technical path.
+
+## E11: Quality/performance research first evidence (#203)
+
+See [research DAG and exact experimental contract](../../../docs/architecture/v020/quality-research-203.md).
+Duration-only blind unit selection froze 44 x 20s from the existing eleven
+tracks; no audio exports or true labels. Shadow routing 7 Omni-only
+experiment candidates, 3 fallback candidates, 1 vocal review; no skip
+authority. Expanded synthetic harmonic factorial CQT+estimated beat
+393/402 correct positive time samples, 0/250 false negative-interval
+labels; HPSS gave identical labels with longer time in this fixture.
+Ideal accompaniment/beat upper bound is not a real method. Fixed STFT
+failed this deliberately difficult fixture, not real-song accuracy.
+Historical observed intervals 1005.914s, Whisper 565.658s; two-inflight
+resource-lane scenario 970.815s, not measured acceleration. Priority
+reduce avoidable inference, then actual profiling/isolated model reuse.
+All 110 method routes remain candidate/deferred; no verified reference.
+Existing pYIN and FFmpeg relative-level synthetic probes passed as
+development evidence. New tool catalog is research, not installation
+or adoption. No production/operational thresholds changed, no CER or
+accepted claims. Independent reference authoring and real paired
+experiments still required.
