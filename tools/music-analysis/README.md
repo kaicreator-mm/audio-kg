@@ -41,3 +41,22 @@ Run with the approved runtime on PYTHONPATH: `python -B tools/music-analysis/har
 The read-only diagnostic requires explicit expected source/content mapping, plan and profile; it replays each completion before reporting target-script evidence, repetition, nonempty span union and association semantics. No reference implies no CER; script coverage is not language ID or correctness. Use each plan with its own exact runtime. No lyrics or per-track private reports are committed.
 
 #184 source binding: historical manifests are read-only; only the exact successor producer supports new controller execution, subject to independent admission. Do not reuse a historical run root.
+
+## Local-first workflow (#193)
+
+Private Linux source profile `source_kind=local`, `remote=localdisk:/absolute/MM/audio`.
+Use `local_prepare.py` with exact runtime, profile SHA256, private output root,
+date and a fresh output directory, action `inventory` for metadata only. Select
+explicit 1–50 IDs from that frozen inventory; use action `select` with raw SHA256
+pins for inventory, selected-ID JSON array, and known-content SHA256 array (empty
+only when there truly are no prior contents). It creates an exact selected
+manifest and expected content hash map; no model, decoder, network or audio
+publication. A prior known content history must include earlier accepted hashes
+to prevent cross-batch duplicates. No automatic selection/whole-corpus admission.
+Use existing exact-plan synthetic smoke and controller for new GPU batches,
+with a fresh root per selected plan/cohort, same common manual lock; CPU mode uses
+unified.py with the same explicit input pins and limit. Local storage identity,
+mount and ownership must be established externally; local metadata IDs are not
+equivalent to prior Drive IDs. Link observations by verified content SHA, never
+by path or title. Preserve old DBs as historical evidence. No rights proof from
+hashes, no actual quality acceptance from technical completion.

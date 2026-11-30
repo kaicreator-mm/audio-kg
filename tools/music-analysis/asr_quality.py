@@ -5,6 +5,7 @@ MANIFESTS={
  '39efcf1b730a22ac35bbe3fe0c148d11a4729c0a938d579d36e6bbb626c94364',
  'fc6757e561fab8c171dfccd8d8e038390745ff435bc4a51970dd692d4a2d6f8e'}
 MANIFESTS.add('5fc7a57d02a0fc8462ac1674684883a439dfec69578234a406dee14c25d84687')
+MANIFESTS.add('cd5a91e14d8b4f0339493fc75fa8b595acd3b40cd22ce5fcfef9ccf7ac9c7439')
 HEX=re.compile(r'[0-9a-f]{64}\Z')
 def hashid(x):return isinstance(x,str) and HEX.fullmatch(x) is not None
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()

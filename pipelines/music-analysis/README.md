@@ -74,3 +74,19 @@ YIN interpolation can produce estimates outside its requested search bounds. Rej
 ## #184 — pre-processing exact content binding
 
 Every new real batch requires an explicitly authorized selected manifest (1–50 records), an exact source-ID to full SHA256 mapping with identical keys, and byte SHA256 pins for both files and the profile, plus the exact execution plan. Inventory and reference collection are separate admission activities; the night runner no longer refreshes or selects corpus data automatically. The child reads each pinned JSON once (reject duplicate keys), validates plan/selection and existing source/completion rows, and hashes each downloaded private file after the size check and before track/decode/inference or stage writes. Content drift stops the batch, retaining only the bounded failed-attempt diagnostic; existing completions are preserved. A metadata ID is not a content hash. Old accepted databases must be verified with their original runtime, not opened for new execution by this successor. Synthetic smoke has no corpus inputs. Local private temporary files and trusted operator/host are assumed; this is not a sandbox against a malicious same-account process. No new real execution or expanded sample admission follows merely from this code.
+
+## #193 — local storage source (Linux)
+
+For owner-authorized local music use a private copy of a language profile: set
+`"source_kind":"local"` and `"remote":"localdisk:/absolute/canonical/MM/audio"`.
+The placeholder directory is not a discovered mount. Do not use root /, symlink
+aliases, nested device mounts, or an output tree inside/around the source tree.
+Local catalog uses metadata only; no remote list or download. Selected content
+is hashed read-only before the exact plan is admitted. The producer opens local
+files without following symlinks, checks size/mtime and stable inode during read,
+copies to private per-track scratch, and verifies the frozen full content hash
+before decode/inference/stage writes. Original audio is never written or deleted.
+Existing rclone profiles and historical DBs retain their original identity; use
+a fresh local profile/runtime root. Windows-held media needs to be exposed to
+the Linux execution host by an authorized mounted/read-only directory, or a
+separate Windows implementation (not qualified here).

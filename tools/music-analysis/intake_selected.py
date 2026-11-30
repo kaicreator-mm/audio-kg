@@ -1,8 +1,9 @@
 """Private bounded download-only content intake. External rights/admission required.
 No inference, audio decoding, model use, inventory refresh or KG writes."""
 import argparse,fcntl,hashlib,json,os,pathlib,tempfile
-from resume_completed import load_runtime,EXECUTION_MANIFEST,valid_hash,snapshot_json,digest
+from resume_completed import load_runtime,valid_hash,snapshot_json,digest
 P=pathlib.Path
+EXECUTION_MANIFEST='5fc7a57d02a0fc8462ac1674684883a439dfec69578234a406dee14c25d84687'
 
 def pinned(path,sha):
     if not valid_hash(sha):raise ValueError('full SHA256 required')

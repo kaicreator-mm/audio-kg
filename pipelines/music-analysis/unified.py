@@ -239,6 +239,10 @@ def check_selection_db(db,pid,expected):
 
 def batch(x):
     # Validate pins and exact selection before creating any output or invoking workers.
+    if x.profile.get('source_kind')=='local':
+        import local_source
+        source=local_source.root_path(x.profile);output=x.root.resolve()
+        if output==source or output.is_relative_to(source) or source.is_relative_to(output):raise ValueError('local source and execution trees must be disjoint')
     if not x.synthetic_smoke:
         ordered,expected=selected_inputs(x)
     if x.profile.get('analysis_targets') and not x.knowledge:raise ValueError('explicit targets require knowledge')
@@ -269,7 +273,12 @@ def batch(x):
                 attempt+=1
                 try:
                     with tempfile.TemporaryDirectory(prefix='track-',dir=work) as d:
-                        d=P(d);src=d/('source'+P(r['path']).suffix.lower());run(['rclone','copyto','--no-traverse','--retries','1','--low-level-retries','1',x.profile['remote'].rstrip('/')+'/'+r['path'],src],180)
+                        d=P(d);src=d/('source'+P(r['path']).suffix.lower())
+                        if x.profile.get('source_kind')=='local':
+                            import local_source
+                            try:local_source.read_record(x.profile,r,src)
+                            except (ValueError,OSError) as e:raise SourceContentMismatch('local source read rejected') from e
+                        else:run(['rclone','copyto','--no-traverse','--retries','1','--low-level-retries','1',x.profile['remote'].rstrip('/')+'/'+r['path'],src],180)
                         if src.stat().st_size!=r['size']:raise SourceContentMismatch('source size drift')
                         # A metadata ID and byte length are not content authority.
                         # No decode, stage write, source bind or inference before this check.
