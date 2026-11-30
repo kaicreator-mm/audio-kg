@@ -41,3 +41,12 @@ Run with the approved runtime on PYTHONPATH: `python -B tools/music-analysis/har
 The read-only diagnostic requires explicit expected source/content mapping, plan and profile; it replays each completion before reporting target-script evidence, repetition, nonempty span union and association semantics. No reference implies no CER; script coverage is not language ID or correctness. Use each plan with its own exact runtime. No lyrics or per-track private reports are committed.
 
 #184 source binding: historical manifests are read-only; only the exact successor producer supports new controller execution, subject to independent admission. Do not reuse a historical run root.
+
+## Research-lead Skill and evidence triage (#198)
+
+See [music-corpus-analysis](../../skills/music-corpus-analysis/SKILL.md).
+The read-only `pilot_triage.py` is a candidate adapter scoped to the six-track
+Myanmar dual-ASR receipt format. It produces private review queues from the
+externally pinned evidence and matching report/DB artifacts. It is not an
+inference runner, reference evaluator, or authority to dispatch additional
+work. See the Skill's operator workflow for exact input contract.

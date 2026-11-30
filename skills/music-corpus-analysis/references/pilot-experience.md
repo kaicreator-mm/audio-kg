@@ -1,0 +1,124 @@
+# Experience ledger — first six-song technical cohort
+
+Status: **owner-directed exploratory technical completion**, independently
+scoped acceptance pending at #197 at authoring time. Not a musical reference
+corpus, release or inference about Myanmar music as a whole.
+
+Authoritative receipts:
+- [#196 implementation](https://github.com/kaicreator-mm/audio-kg/issues/196#issuecomment-7274777671)
+- [#196 actual execution / performance](https://github.com/kaicreator-mm/audio-kg/issues/196#issuecomment-7275742995)
+- [#197 scoped review](https://github.com/kaicreator-mm/audio-kg/issues/197)
+- [#191 previous independent review](https://github.com/kaicreator-mm/audio-kg/issues/191#issuecomment-7272940755)
+
+Runtime 3a55a613dcac7309977df7fedbf25a7610a621d7, plan
+50af7f08a23682281e85517174072fc680611bd864edff433250225b69f5fc55,
+evidence SHA256 09b1a2f4e87d7777ea69ee9a95c12d9ea98f717483640da83d73f938bd8948e5.
+6 distinct exact contents, 66/66 stages, all replayed, 0 prestart busy retries,
+5 historical DBs unchanged. Only aggregate data in this ledger.
+
+## E01: Model-output validation and failure recovery
+
+First attempt had 6 partial stages and zero completed tracks. Whisper returned
+a final segment 241.92–271.9 s for a source duration of 242.928005 s. Existing
+validator correctly rejected it. Reproduced with same model/content in
+diagnostic-only execution. Candidate #196 preserves the existing duration+1s
+bound; rejects otherwise well-formed out-of-bound segments with index,
+timestamps, reason and raw segment digest rather than clipping text. Other
+malformed output still fails closed; rejected text not retained. On same six
+tracks the new plan completed, three decoder segment abstentions on three
+tracks. Digest is not independently recoverable raw text proof. Do not reuse
+old partial DB under changed plan.
+
+## E02: ASR routing hypotheses, not model accuracy
+
+Whisper 135 retained segments, 148/2500 (5.92%) target-script letter/mark
+codepoints; target script on 1/6. Omni 64 input chunks, 2131/2585 (82.44%),
+target script on 5/6; no nonempty text on one. CTC is unconditioned;
+target language is metadata. Nonempty time union is about 53.84% (Whisper)
+vs 79.95% (Omni), not verified singing coverage. Several Whisper outputs
+were highly repetitive. No paired truth, CER null, no calibrated confidence.
+
+Candidate: try Omni-first only after independently paired evaluation; retain
+dual ASR as baseline and targeted fallback. A target-script ratio alone cannot
+pick a winner, translate lyrics or establish transcription truth.
+
+## E03: Vocal-presence ambiguity
+
+All six acoustic stages report ANALYZED. Read-only inspection found one track
+with zero candidate F0 frames and zero notes, also no nonempty Omni text.
+Whisper had a nonempty decoder segment with zero letter/mark codepoints on
+that content. This does not prove instrumental music or absent singing.
+Prioritize independent time-local vocal/nonvocal reference and stem
+inspection; distinguish genuine nonvocal units, separation errors, voicing
+errors, short/silent chunks, ASR failure and unknown. If no reference, abstain
+from categorical labels. Do not derive voice type or vocal health.
+
+## E04: Harmony uncertainty
+
+595 fixed windows: 144 candidate triads, 451 UNKNOWN (75.80%). Of unknown:
+263 both low similarity and narrow margin, 63 low only, 125 narrow only
+(derive these from the actual report, do not hardcode as thresholds).
+One track 52/52 unknown. Cluster counts 1/5 for handcrafted descriptors,
+not genres. Prior synthetic harmonic/CQT spike improved simple known triads;
+not adequate for real chord accuracy. Do not lower thresholds to force labels.
+Benchmark CQT, harmonic separation, bass, beat windows, inversions/non-triads
+and culturally non-applicable intervals with independent reference.
+
+## E05: Throughput
+
+6 songs total 1183.122632 s. Controller wall 686 s, ~1.72x audio realtime
+(excludes earlier smoke and intake; includes guards and downloads in controller).
+Differences between stage completion timestamps: Whisper 277.57 s, Demucs
+120.43 s, Omni 98.40 s, other measured stages 19.66 s; remaining 169.94 s
+includes first acoustic stage, downloads, gaps and overhead. Not exact kernel
+or load timings. Removing all Whisper intervals is a hypothetical upper-bound
+savings for this simple decomposition, not an achieved acceleration.
+Collect monotonic telemetry and real memory/utilization before persistent
+workers, bounded CPU/GPU pipelining or caching. Preserve resource guard and
+per-content validation.
+
+## Next controlled experiments (not yet run)
+
+1. References first: freeze original two duration-only eight 20s clip units
+   (#189) or independently select equivalent fixed units for the six-track
+   cohort. Freeze rights, identities, time boundaries, exclusion rules and
+   canonical triad labels before candidate exposure. Annotator is blind to
+   predictions. Lyrics: report NFC CER with explicit denominator, deletion/
+   insertion/substitution, empty-reference hallucination and unscored units.
+   Harmony: correct/wrong/abstain, coverage/precision, negative false labels,
+   ambiguous/non-applicable exclusions. Vocal presence: independently labeled
+   intervals including no voice, uncertain and separation disagreements.
+2. Paired ASR baseline vs Omni-first routing, same recording/clip boundaries,
+   separate plan, same external references. Add real voice presence evidence
+   before skipping mandatory work. Record per-language/script diagnostics as
+   secondary metrics. Never score model-derived references as ground truth.
+3. Chord variants with fixed baseline thresholds then held-out validation;
+   improve coverage only when precision, negatives and applicability warrant.
+4. Compare performance using monotonic stage/load/I/O/wait measurements,
+   same input hashes and equivalent required outputs; profile persistent
+   isolated model workers and bounded prefetch only after safe admission.
+
+## Experience record template
+
+For each observation record: issue/exact revision/plan/cohort hashes; source
+authority scope; symptom and observed measurement; hypothesis (separate);
+controlled intervention and unchanged factors; positive/negative checks;
+actual terminal results and artifacts; non-inferences/limits; proposed skill
+rule and affected tool/contract; reviewer and adoption status. An unsuccessful
+experiment is valuable evidence and must not be discarded. Keep private
+per-track data outside GitHub. Update the Skill only after evidence, and use
+a separate exact revision for each changed runtime.
+
+## E06: Operational triage derived from the frozen six-song evidence (#198)
+
+Actual read-only diagnostic job job_01M8P0SR5F005NGES437WS0M96 EXIT0;
+six synthetic tests PASS. Private triage receipt SHA256
+e0e70118247753434504c0b5d2a3687f38eb3edd9d44e7bcdbc482353fda6923;
+original DB and ASR/aggregation hashes match #196. Queue counts overlap:
+harmony-high-unknown 6, Omni-first paired comparison 5, independent vocal
+presence 1, Whisper abstention 3, Whisper repetition 2. No CER and no claims.
+This qualifies candidate queue generation on this frozen cohort, not routing
+accuracy, automatic dispatch, or musical truth. No new audio inference or
+reference acquisition. The actual absence of candidate pitch and text
+on one content is a valuable negative case for the Skill, not a confirmed
+instrumental classification.
