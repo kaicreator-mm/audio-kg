@@ -308,3 +308,18 @@ only. Bounded in-memory PCM byte cache prototype tested; full recipe
 identity, resource limits and actual integration still required. No
 resident GPU execution, verified reference labels or new claims.
 See [R6 workstream report](../../../docs/architecture/v020/a2-workstreams-206-209.md).
+
+## E15: Existing feature function CPU integration (#203/#208)
+
+Pinned actual CPU feature functions on synthetic stereo WAV and MP3:
+four mono decodes to one, complete canonical acoustic/harmony/production
+outputs equal, three alternating measured repeats after warmup, wall
+523.9→356.8ms and435.1→301.8ms. Stereo analysis independent; only a
+synchronous research adapter, not whole-pipeline speedup or producer
+adoption. Prefer explicit decoded-input interface in later candidate.
+FFmpeg relative synthetic loudness adapter measured expected 6dB
+difference and represented unavailable silent integrated level as null,
+not zero; not calibrated standards validation. Local exact-source
+browser smoke blocked by administrator file-navigation policy; no
+browser PASS or actual reference authoring. No actual CUDA residency,
+new claims or real quality scores. See R7 report.

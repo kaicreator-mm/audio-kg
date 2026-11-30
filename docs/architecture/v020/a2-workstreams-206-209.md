@@ -527,3 +527,85 @@ Keep the #214 synthetic residency execution blocked until an allowed
 execution path and live gates are available. Candidate R6 tools may
 be batched into the next necessary independent readiness review.
 No reference truth, CER, real-song accuracy, KG claims or release.
+
+## R7 — existing feature function integration and tool adapters
+
+R1–R5 independent acceptance remains inherited. R6–R7 are research
+candidates, not producer adoption. No real audio acquisition, new model
+installation, GPU run, or reference truth.
+
+### R03 measured CPU feature integration
+
+Actual V100 CPU job job_01M8PPR19R00VB8169P9B4TCEM EXIT0, private
+operator/research-r7/pcm-feature-integration.json SHA
+ee1a92d59274e8984115a1b86b7c9f20343a7c00e2461c9f39e45678f2265c36.
+The current exact producer uses four identical mono decodes across
+acoustic/basic (two), harmony and production (one each); stereo
+production also has a separate stereo decode, intentionally unchanged.
+Research-only synchronous per-source adapter calls the unmodified
+pinned acoustic/features functions, checks runtime manifest and FFmpeg
+executable, uses the existing exact mono decode as producer, and
+retains immutable PCM bytes. Returns independent writable arrays as
+before; never shares mutable arrays or caches across source files.
+For two synthetic 12s stereo fixtures (WAV and MP3), compare canonical
+complete acoustic/basic + harmonic_structure + production result
+hashes, four original mono decodes vs one actual decode with three
+cache hits. Each variant warmed, then three alternating measured rounds
+per format, all output hashes exactly equal. The temporary function
+substitution is restored in finally; no producer file or observation
+database changes. Actual median wall and mono decode times in ns:
+- WAV wall 523899922 vs356835874, decode217967709 vs53533668.
+  Output f8dc98060ebc7fcc0460f4cf6c843c272cb365f99729845c26b00a0c1600475f.
+- MP3 wall435099198 vs301803028, decode172430748 vs41856378.
+  Output 15a0127be5425eff39d18b3dc97bc93460f867636200c027af69d014e42b52c6.
+Approx 31.9% and 30.6% lower wall for this CPU subset only. Not a
+production speedup, no real-song validation, GPU or cross-process
+integration. No concurrent monkeypatch or worker safety claim; private
+synthetic source stable during benchmark. Next production candidate
+should use explicit decoded-input interfaces instead of monkeypatch,
+bind full decode recipe/runtime identity, preserve validation/immutability,
+measure memory and test complete stage replay under separate adoption
+gate. #214 exact synthetic-only residency remains admitted but blocked
+by earlier execution-tool decline; no attempt to bypass or redispatch.
+
+### R02/R04 FFmpeg measurement adapter
+
+Same job executed three new parse tests and actual relative-level
+synthetic measurements, existing FFmpeg pinned, no new package/model.
+Private loudness-synthetic.json SHA
+99eaf4314e287426d06835d11b3fc90094a1290001bbb62fdfc11c65592b0036.
+5s 1kHz tones amplitude .1 and .05: -23.05/-29.05 LUFS, -20.00/-26.02
+dBTP; silence integrated and peak unavailable (null), not zero.
+Reject duplicate report, NaN, positive infinity, negative finite range.
+Read-only analysis to null sink; exact source and executable SHA
+before/after. Candidate outputs include source/tool identity and no
+accepted claim. The adapter selects first audio stream and limits
+analysis to 600s; do not interpret as whole-track loudness for longer
+input. Relative synthetic check is not calibrated EBU R128 or ITU
+BS.1770 conformance. Need duration/stream/recipe binding, independent
+standard fixtures, qualified reference and separate adoption before
+real production metrics or knowledge facts. Existing production proxy
+fields unchanged.
+
+### R00/R01/R04 browser smoke preparation
+
+Exact R6 HTML retrieved from Git object as gzip/base64 through authorized
+repository access; locally recovered SHA
+e4a09373f4f22fbb86dee1e0cca897abdc8528f239493b7cbb9741a8047b5f22.
+Chromium and Playwright available in ChatGPT execution environment.
+Actual synthetic browser smoke attempt stopped on first file navigation:
+net::ERR_BLOCKED_BY_ADMINISTRATOR at local file URI. No interaction,
+playback, save/export, or network-behavior result established; do not
+bypass the administrator restriction. Relay lacks browser dependency.
+Persist portable optional browser_smoke.py, syntax checked only; requires
+an allowed local Chromium and Playwright installation. This script is
+not itself a browser pass. The actual 44 blind clips and original drafts
+were not transferred to the browser environment or modified. Qualified
+independent listeners and prospective plan/margins still required.
+
+33/33 cumulative Python test methods passed on relay and 3/3 new
+loudness parse tests passed in the V100 experiment job; R6 V100 suite
+30/30 inherited, not a new R7 full V100 run. No additional review of
+accepted R1–R5. R6/R7 candidate deltas to be batched at next necessary
+readiness gate. No accepted claims, CER, real-song harmony accuracy or
+actual CUDA residency result.
