@@ -41,3 +41,6 @@ W8 precedes W7 by dependency priority under #157/#188/#192. Use `python -B pipel
 
 ## W7 K06/K07 candidate checkpoint after W8
 Use `python -B pipelines/knowledge-migration/catalog.py --wave w7 summary`. W7 adds 106 typed source-bound candidate mappings and two exact pilot reuses. All 108 source claims remain review-only; actual risk, hearing, pedagogy, authority, clinical or measurement assessment is not implemented. Risk-route notes preserve stop and emergency priority without dispatch. W8 and earlier canonical outputs remain unchanged. See #192; grouped independent professional review is still required.
+
+## W9/W10 cumulative candidate checkpoint
+Use `python -B pipelines/knowledge-migration/catalog.py --wave w10 summary`. W9/W10 add 161 new typed mappings (77+84) and one exact pilot reuse. Together the catalog covers all 1,024 frozen source claims, including all 44 exact pilot reuses. Candidate scope only: all selected obligations remain UNKNOWN; actual rights, clinical or human research, site safety, audio measurements and dispatch are not admitted. W1–W8 canonical summaries remain unchanged. Grouped independent professional review of W7–W10 and final G06/G07 gates remain required.
