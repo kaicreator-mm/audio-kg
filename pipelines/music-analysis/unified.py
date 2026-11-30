@@ -68,6 +68,22 @@ def transcript(x,duration,model,profile=DEFAULT_PROFILE):
     if model not in ('whisper-large-v3','omniASR_CTC_1B_v2'):raise ValueError('unsupported transcript model')
     return kr.validate_observation('asr_whisper' if model=='whisper-large-v3' else 'asr_omni',x,profile,duration)
 
+def whisper_candidate(raw,duration,profile=DEFAULT_PROFILE):
+    # No clamping or guessed text/timing. Keep accepted decoder segments
+    # byte-for-byte equivalent, record only metadata/digest for abstentions.
+    ob=kr.observation
+    ob.check(ob.bound(duration,.5,600) and ob.fields(raw,{'status','model','language','time_kind','segments'}) and ob.seq(raw['segments']) and len(raw['segments'])<=10000,'Whisper raw envelope')
+    kept=[];rejected=[];prev=0
+    for i,s in enumerate(raw['segments']):
+        ob.whisper_raw_segment(s)
+        ob.check(s['start']>=prev-.5,'decoder raw segment order');prev=s['start']
+        if s['end']>duration+1:
+            rejected.append({'index':i,'start':s['start'],'end':s['end'],'reason':ob.WHISPER_ABSTENTION_REASON,'text_codepoint_count':len(s['text']),'raw_segment_sha256':hash_json(s)})
+        else:kept.append(s)
+    candidate=raw|{'segments':kept}
+    if rejected:candidate['decoder_abstention']={'policy':'whisper-duration-abstention/1','source_duration_s':duration,'raw_segment_count':len(raw['segments']),'rejected_segments':rejected}
+    return transcript(candidate,duration,'whisper-large-v3',profile)
+
 def guard(root,day,gpu=False,profile=DEFAULT_PROFILE):
     if shutil.disk_usage(root).free<12*1024**3:raise RuntimeError('DISK_GUARD')
     if not lp.open_window(profile,day):raise RuntimeError('WINDOW_CLOSED')
@@ -160,7 +176,8 @@ def track(db,source_id,src,work,x,config):
             dest=work/(model+'.json');audio=work/'vocal16.wav'
             if not audio.exists():transcode(stems['vocals'],audio,16000,1)
             worker(root/'venv/bin/python',model,root,audio,dest,x.root,x.date,profile)
-            return transcript(json.loads(dest.read_text()),dur,mid,profile)
+            raw=strict_json(dest.read_bytes())
+            return whisper_candidate(raw,dur,profile) if model=='whisper' else transcript(raw,dur,mid,profile)
         tr,tk=record('asr_'+model,si|{'language':lang,'asr_model':config['models']['demucs_whisper_receipt' if model=='whisper' else 'omni_receipt']},infer)
         record('association_'+model,{'pitch':pk,'asr':tk,'language':lang},lambda:f.link_text_pitch(tr,p,language=profile['language']))
     x.last_context_identity=interpret();return h

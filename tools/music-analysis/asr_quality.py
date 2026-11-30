@@ -5,6 +5,7 @@ MANIFESTS={
  '39efcf1b730a22ac35bbe3fe0c148d11a4729c0a938d579d36e6bbb626c94364',
  'fc6757e561fab8c171dfccd8d8e038390745ff435bc4a51970dd692d4a2d6f8e'}
 MANIFESTS.add('5fc7a57d02a0fc8462ac1674684883a439dfec69578234a406dee14c25d84687')
+MANIFESTS.add('9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa')
 HEX=re.compile(r'[0-9a-f]{64}\Z')
 def hashid(x):return isinstance(x,str) and HEX.fullmatch(x) is not None
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -40,6 +41,8 @@ def describe(asr,association,lang,duration,backend):
  r={'backend':backend,'declared_language':lang,'time_kind':asr['time_kind'],'status':status,'segments':len(segments),'nonempty_segments':len(nonempty),'distinct_normalized_segments':len(norm),'repeated_normalized_segments':sum(n-1 for n in norm.values()),'max_segment_repetitions':max(norm.values(),default=0),'letter_mark_codepoints':len(chars),'script_counts':dict(sorted(counts.items())),'target_script_fraction':target/len(chars) if chars else None,'nonempty_span_union_seconds':coverage([(s['start'],s['end']) for s in nonempty],duration),'association_status':association['status'],'association_segments_with_pitch':sum(s['pitch_samples']>0 for s in association['segments']),'syllable_alignment':None,'reference_status':'NO_PAIRED_REFERENCE','cer':None,'acceptedClaims':0}
  if backend=='whisper':
   r['decoder_diagnostics']={'median_avg_logprob':statistics.median(s['avg_logprob'] for s in nonempty) if nonempty else None,'median_no_speech_prob':statistics.median(s['no_speech_prob'] for s in nonempty) if nonempty else None,'compression_ratio_above_2_4':sum(s['compression_ratio']>2.4 for s in nonempty)}
+  if 'decoder_abstention' in asr:
+   a=asr['decoder_abstention'];r['decoder_abstention']={'policy':a['policy'],'raw_segment_count':a['raw_segment_count'],'rejected_segment_count':len(a['rejected_segments']),'reasons':dict(collections.Counter(x['reason'] for x in a['rejected_segments']))}
  else:r['decoder_diagnostics']=None
  return r
 def report(db,profile,expected,plan):

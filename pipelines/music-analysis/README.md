@@ -74,3 +74,17 @@ YIN interpolation can produce estimates outside its requested search bounds. Rej
 ## #184 — pre-processing exact content binding
 
 Every new real batch requires an explicitly authorized selected manifest (1–50 records), an exact source-ID to full SHA256 mapping with identical keys, and byte SHA256 pins for both files and the profile, plus the exact execution plan. Inventory and reference collection are separate admission activities; the night runner no longer refreshes or selects corpus data automatically. The child reads each pinned JSON once (reject duplicate keys), validates plan/selection and existing source/completion rows, and hashes each downloaded private file after the size check and before track/decode/inference or stage writes. Content drift stops the batch, retaining only the bounded failed-attempt diagnostic; existing completions are preserved. A metadata ID is not a content hash. Old accepted databases must be verified with their original runtime, not opened for new execution by this successor. Synthetic smoke has no corpus inputs. Local private temporary files and trusted operator/host are assumed; this is not a sandbox against a malicious same-account process. No new real execution or expanded sample admission follows merely from this code.
+
+## #196 — Whisper duration abstention
+
+Whisper decoder timestamp candidates beyond the existing source-duration + 1s
+validation bound are not clipped or relabeled as valid text. Only otherwise
+well-formed finite, ordered decoder segments with an out-of-bound end are
+excluded from candidate text and pitch association. The stage carries explicit
+`decoder_abstention` metadata: source duration, raw segment count, rejected
+indices, raw timestamps, reason, text codepoint count and canonical raw-segment
+SHA256. Rejected text is not retained in the observation. The digest is a
+producer receipt, not independently recoverable evidence of discarded text.
+Other malformed decoder output still fails closed. Replay validates the
+abstention structure and bounds, and the diagnostics report rejection counts.
+No CER, transcription accuracy or syllable alignment is established.
