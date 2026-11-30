@@ -164,3 +164,30 @@ New snapshot-bound receipts: six
 two 270a7f95f9876cbde2aad21ced7d77158b1038de4e220398b4613e3cd4008671.
 No real new intake or inference. R3 and exact-three intake candidate require
 scoped independent re-review; no assumed closure or new claim.
+
+
+## E09: Intake R4 closed-window and provider-version preparation
+
+#200 independently closed the WAL P1 and accepted Skill R3. Its new P1
+was confined to empty date bypassing the intake window. R4 enforces
+canonical valid current profile-local date and actual window before
+any output or transfer and at every stat/copy/guard boundary. The
+scope/2 authority includes provider revision ID and MD5. Both stat
+checks and the retrieved bytes must agree with the MD5. Actual current
+revision must be independently rechecked pre/post externally; no
+immutable revision-specific download or provider SHA256 claimed.
+Metadata-only job job_01M8P4Z3G100GGP77YFZQ97CK6 EXIT0 selected 3
+distinct source records from frozen prior inventory, excluding eight
+historical source IDs/paths; 24029042 bytes, provider MD5 3/3. Actual
+Drive revisions.list currentRevisionId for 3/3, size match, privately
+bound receipt 54dce72fcd89f54846099cf67321c8d689d4d02fb66c0ef21d737ddd5f5f1e9f.
+Private proposal pin 1f88974aa16ee4e797967fdc621cbd1956b988fadff01690d3a6cda5748ccda8,
+history pin 1671be7127bc9077b147d864635ca3b974f308bcfbd039b4280b0f8297b58061,
+stat pin 8dca28a403268b44895a19f3317121e78073022d4f8bf92387a0811999eede15.
+No real transfer or inference. Final regression
+job_01M8P535VY00A4NCS1EEZKQKY4 EXIT0 28/28 cumulative unit tests,
+12/12 intake and CLI tests, including seven invalid-date/closed-window
+cases with zero rclone calls, valid-window exact three, revision missing,
+stat checksum drift and retrieved byte MD5 mismatch. R4 intake remains
+candidate until residual independent verdict; do not repeat accepted
+Skill/producer reviews. Earlier execution timeout not counted as PASS.

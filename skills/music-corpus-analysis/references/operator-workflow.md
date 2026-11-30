@@ -169,17 +169,34 @@ actual music until the independent P1 closure and exact source-scope
 admission. Freeze selected metadata proposal with exactly three objects,
 private history mapping containing all eight prior distinct content hashes,
 and the external per-source authority record. Each authority entry contains
-decision AUTHORIZED_PRIVATE_HASH_INTAKE, evidence_sha256, provider_id and
-observed_version (exact selected ModTime string). The top-level record binds
+decision AUTHORIZED_PRIVATE_HASH_INTAKE, evidence_sha256, provider_id,
+observed_version (exact selected ModTime string), provider_revision_id and
+provider_md5 (lowercase 32 hex). Use private-source-rights-scope/2. The top-level record binds
 profile/proposal/history/review receipt SHA256. Pre/post download rclone
-stat must match provider object ID, size and observed modification time.
-Those observations are NOT immutable provider revision IDs. A reviewer must
-accept the source/version binding or require stronger provider revision
-evidence before intake; do not substitute a fabricated version. Exact content
-SHA256 is frozen at intake; every later producer download must match it.
+stat must match provider object ID, size, observed modification time and
+provider MD5; downloaded bytes must match the pinned provider MD5.
+Those stat observations are NOT immutable provider revision IDs. In R4 the
+actual current revision ID was obtained separately from Drive revisions.list.
+The rclone 1.60.1 backend exposes MD5, not SHA256 or revision metadata. An
+authorized operator must query Drive currentRevisionId again for precisely
+the three pinned objects before running intake, and again after the
+transfer, before adopting the bundle; compare with the private scope/2
+record and freeze the externally verified pre/post evidence. If any ID,
+revision, size, mtime or checksum differs, HOLD the bundle and stop. MD5 is
+a provider checksum, not cryptographic provenance against deliberate
+collisions; exact SHA256 is frozen from independently checked retrieved
+bytes, not supplied by Drive. Every later producer download must match it.
+The intake program verifies stat MD5 and locally computed MD5 but cannot
+itself query Drive revisions.list; the external revision check is mandatory,
+and the receipt expressly requires that external check before adoption.
+Do not substitute a fabricated version or treat this as immutable
+revision-specific retrieval.
 The operator requires the exact current execution manifest, private existing
 root, shared lock, resource guards, 64 MiB/file, bounded timeouts, and all
 three unique new contents; no retained audio, no publication on failure.
+Require nonempty canonical YYYY-MM-DD, valid calendar date, current date
+in the pinned profile timezone and open window; recheck before and after
+stat/download and before publication. No empty-date bypass.
 
 ```sh
 "$PY" -B "$SKILL_REPO/tools/music-analysis/intake_three.py" \
@@ -191,7 +208,8 @@ three unique new contents; no retained audio, no publication on failure.
   --out "$FRESH_PRIVATE_INTAKE_DIR" --date "$DAY"
 ```
 
-No real Drive source/stat compatibility or new content was tested in R3;
-only bounded synthetic contract tests. Separate exact execution plan,
+R4 metadata-only preflight froze exactly three actual Drive object IDs,
+stat sizes/mtime/MD5 and current revision IDs; no new audio was acquired.
+CLI date-window and checksum regression uses synthetic stub rclone only. Separate exact execution plan,
 resource admission and same-plan smoke remain required after successful
 intake. The local storage adapter has its own review gate.
