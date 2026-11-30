@@ -66,13 +66,13 @@ Use only fresh output paths, exact same selection, and check final replay,
 DB integrity and foreign_key_check, no historical drift. Completion is not
 accuracy or authorization.
 
-## Verified evidence interpretation helper (#198 R2)
+## Verified evidence interpretation helper (#198 R3)
 
 Use `verified_triage.py` for any explicitly selected 1–50 distinct contents
 in a completed Myanmar knowledge-enabled dual-ASR plan. Supply externally
 pinned runtime manifest, profile, expected source/content map, DB and exact
 plan. The helper runs both established semantic replay/report operators in
-one read-only transaction, verifies the exact per-content 11-stage set and
+one immutable private snapshot transaction, verifies the exact per-content 11-stage set and
 no unresolved FAILED attempts, and regenerates the actual ASR and aggregate
 reports rather than trusting report JSON. It publishes three private reports
 and a SHA-bound receipt atomically to a fresh directory under a private
@@ -87,6 +87,23 @@ receipt, not independent review, quality scoring or execution admission.
   --db "$RUN/observations.private.sqlite" --db-sha256 "$DB_SHA" \
   --plan "$PLAN" --out "$FRESH_PRIVATE_TRIAGE_DIR"
 ```
+
+Producer must have stopped all writers and sealed a checkpointed main
+database. Coordinate the common project lock and prevent external writers
+during the entire consumer operation. Do not checkpoint or modify the
+original database in the verifier. Nonempty WAL or rollback journal, or
+nonregular WAL/journal sidecar, rejects before capture and before publication.
+Copy the original regular main file into task-owned private scratch, bind
+the copy to the externally supplied main-file SHA256, check original file
+identity/size/mtime/ctime and SHA, then read only the private copy using
+SQLite immutable read-only mode. Recheck the original and runtime/input
+pins before atomic publication. Empty WAL sidecars are allowed; SHM is
+never consulted by the isolated snapshot. The receipt uses
+`verified-music-triage/2` and explicitly names the snapshot policy.
+This contract assumes a trusted quiescent host/operator; it is not a
+security boundary against malicious concurrent writers or coordinated
+replacement of executable code and inputs. Never interpret a main-file
+hash alone as covering live WAL transactions.
 
 The runtime must be supported by both existing replay operators; use its own
 exact producer bytes. Externally pin inputs using the authorized completion
@@ -142,3 +159,39 @@ Example consumer requests:
   time/memory/resource use without altering musical quality thresholds.
 - A reviewer checks exact revision, actual evidence and acceptance scope,
   reuses prior accepted results and writes a scoped decision.
+
+
+## Next-cohort intake candidate (#199 P1 remediation, #198 R3)
+
+The separate `intake_three.py` is an exact-three Drive-only hash-intake
+candidate derived from #190, not an inference runner. Do not invoke it on
+actual music until the independent P1 closure and exact source-scope
+admission. Freeze selected metadata proposal with exactly three objects,
+private history mapping containing all eight prior distinct content hashes,
+and the external per-source authority record. Each authority entry contains
+decision AUTHORIZED_PRIVATE_HASH_INTAKE, evidence_sha256, provider_id and
+observed_version (exact selected ModTime string). The top-level record binds
+profile/proposal/history/review receipt SHA256. Pre/post download rclone
+stat must match provider object ID, size and observed modification time.
+Those observations are NOT immutable provider revision IDs. A reviewer must
+accept the source/version binding or require stronger provider revision
+evidence before intake; do not substitute a fabricated version. Exact content
+SHA256 is frozen at intake; every later producer download must match it.
+The operator requires the exact current execution manifest, private existing
+root, shared lock, resource guards, 64 MiB/file, bounded timeouts, and all
+three unique new contents; no retained audio, no publication on failure.
+
+```sh
+"$PY" -B "$SKILL_REPO/tools/music-analysis/intake_three.py" \
+  --runtime "$S" --profile "$PROFILE" --proposal "$PROPOSAL" \
+  --history "$EIGHT_CONTENT_HISTORY" --rights "$RIGHTS" \
+  --profile-sha256 "$PROFILE_SHA" --proposal-sha256 "$PROPOSAL_SHA" \
+  --history-sha256 "$HISTORY_SHA" --rights-sha256 "$RIGHTS_SHA" \
+  --review-receipt-sha256 "$REVIEW_SHA" --root "$PRIVATE_PROJECT_ROOT" \
+  --out "$FRESH_PRIVATE_INTAKE_DIR" --date "$DAY"
+```
+
+No real Drive source/stat compatibility or new content was tested in R3;
+only bounded synthetic contract tests. Separate exact execution plan,
+resource admission and same-plan smoke remain required after successful
+intake. The local storage adapter has its own review gate.

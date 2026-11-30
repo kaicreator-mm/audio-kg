@@ -57,3 +57,13 @@ dual-ASR tracks, exact external runtime/profile/expected/DB pins and plan.
 It regenerates both reports with full replay, checks every content's exact
 stage set, and writes an atomic private report bundle. The historical
 six-track adapter remains for reproducibility. See the Skill for CLI.
+
+
+R3: the verified triage consumer now requires a quiescent sealed SQLite
+main-file pin and no nonempty WAL/journal. It copies the externally pinned
+bytes to immutable private scratch, verifies original file identity and
+pins before publication, and writes a /2 snapshot-policy receipt. No
+historical checkpoint/write. The exact-three Drive intake candidate
+`intake_three.py` separately validates eight historical content exclusions
+and observed provider ID/mtime/size pre/post intake; observed metadata is
+not an immutable provider revision. Both require scoped review; see Skill.

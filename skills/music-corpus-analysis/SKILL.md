@@ -51,9 +51,11 @@ authority. Read [evidence and experience](references/pilot-experience.md) and
    heard audio unless actual audio review capability was used. If not
    equipped to judge by listening, arrange independently annotated clips.
    Keep track-level evidence private. The verified triage helper, documented
-   below, produces inspection queues, not decisions that run models. Its R2 adapter
+   below, produces inspection queues, not decisions that run models. Its R3 adapter
    supports 1–50 distinct completed Myanmar dual-ASR tracks with external
-   pins and actual full semantic replay; other modes/languages remain scoped.
+   pins, a quiescent externally pinned immutable database snapshot and actual
+   full semantic replay; other modes/languages remain scoped. Reject nonempty
+   WAL/journal; never checkpoint the historical database in the consumer.
 5. **Optimize experimentally.** Freeze paired units, baselines, hypotheses,
    metrics, negative controls and exclusion rules before candidate exposure.
    Change one factor at a time where practical. Measure end-to-end wall time,

@@ -143,3 +143,24 @@ Eight previously processed distinct real songs, no new inference or intake.
 This is builder verification, not independent consumer acceptance. #197
 technical review and the Skill delta require separate independent decision
 before expansion. Scope remains Myanmar dual-ASR; not reference truth.
+
+
+## E08: Independent consumer found live SQLite snapshot binding gap
+
+#197 accepted the actual six-song technical completion. #199 independent
+review rejected general Skill R2 (1 P1): an uncheckpointed committed WAL
+with semantically equivalent JSON escaped the main-file SHA binding.
+Historical eight-song replay remains accepted. R3 copies only a quiescent,
+externally SHA-pinned main file into private scratch and replays the immutable
+copy, rejects nonempty WAL/journal and snapshot drift, checks runtime and
+input pins before publication. 25/25 unit tests include 6 snapshot tests
+and 8 exact-three intake contract tests. Actual V100 job
+job_01M8P38D2D00YAD9W8YC54BE29 EXIT0: both historical cohorts regenerate
+ASR/aggregate/triage reports byte-identically; original DB hashes unchanged.
+Actual private six-song DB copies with equivalent JSON and valid attempt
+metadata changes in committed WAL both reject without publishing a bundle.
+New snapshot-bound receipts: six
+057951fe5d0881a8f48e22f60e324565bb9700b2b5c3954fc6885bab568908d0,
+two 270a7f95f9876cbde2aad21ced7d77158b1038de4e220398b4613e3cd4008671.
+No real new intake or inference. R3 and exact-three intake candidate require
+scoped independent re-review; no assumed closure or new claim.
