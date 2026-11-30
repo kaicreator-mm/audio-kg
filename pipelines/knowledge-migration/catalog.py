@@ -88,6 +88,9 @@ def build(root=ROOT,mappings_path=None,additional_owners=()):
         additions,registry=bm.read(root/'pipelines/knowledge-migration',additional_owners)
         need(not set(additions)&set(new),'duplicate wave claim');new.update(additions)
     need(set(new)==selected-reuse,'cumulative mapping coverage')
+    target_ids={i:c['semantic']['goal_contract']['verification_target'] for i,c in pilot['claims'].items()}
+    target_ids.update({i:m['verification_target'] for i,m in new.items()})
+    need(len(set(target_ids.values()))==len(target_ids),'duplicate cumulative verification target')
     # Preserve all frozen selected-owner records, plus all external references to
     # those records and their source locators. Never reinterpret edge semantics.
     owned={i for i in rec if owners[i] in all_owners}

@@ -23,3 +23,6 @@ LA08 `listener_comparison` and `unassisted_recognition` select independent audio
 ## W2/W3 candidate catalog
 Use `catalog.py --wave w2 summary` or `catalog.py --wave w23 summary` for cumulative scopes. Default remains W1. Example: `python -B pipelines/knowledge-migration/catalog.py --wave w23 describe K11-CL-AM43@1 --variant actual_song_controls`.
 The new rows in w23-mappings.tsv declare target variants and typed conditions; additive concept registry, separate use registry and scope notes are checked by batch_mappings.py. All selected obligations remain unknown. No new actual analysis or permission validation. Run `python -B -m unittest discover -s pipelines/knowledge-migration -v`. See #172 for candidate qualification.
+
+## W23-R2 selected boundary remediation
+The named targets select shared measurement premises, current applicability or use-specific evidence rather than treating them as optional sibling goals. SMPTE format 0/1/2 are distinct candidate review targets; historical legal source review does not imply current legal applicability. All selected requirements remain unknown. Cumulative umbrella verification targets must be unique across the selected mappings and the exact 44-point pilot; local variant names are claim-qualified. See #174. Run the complete cumulative unittest suite; no actual measurement, legal qualification or authorization.

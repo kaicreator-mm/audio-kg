@@ -72,7 +72,7 @@ class W23(unittest.TestCase):
                 if spec['kind']=='PREMISE':self.assertIn('REPRESENTATION_OR_NUMERIC_PREMISE',actual.values())
                 if spec['kind']!='AUTHORITY':self.assertFalse({'AUTHORITY','AUTHORITY_SCOPE'}&set(actual.values()))
             self.assertEqual(covered,set(all_cond))
-        self.assertEqual(count,725)
+        self.assertEqual(count,731)
         self.assertGreater(conditions,1600)
     def test_w1_five_external_dependencies_now_mapped_not_satisfied(self):
         expected={'K11-CL-AM13@1','K11-CL-AM43@1','K12-CL-TO24@1','K12-CL-TO40@1','K15-CL-GV02@1'}
