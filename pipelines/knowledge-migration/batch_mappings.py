@@ -10,8 +10,8 @@ def need(ok,msg):tc.need(ok,msg)
 def items(value):
     a=value.split(',');need(a and len(set(a))==len(a) and all(tc.token(x) for x in a),'invalid row tokens');return a
 def read(root=HERE,owners=OWNERS,*,wave="w23",base_registry=None):
-    wave_owners={'w23':OWNERS,'w4':('K01',),'w5':('K02','K03'),'w6':('K04','K05')}
-    patterns={'w23':r'K(?:10|11|12|15)-CL-[A-Z]{2}[0-9]{2}@1','w4':r'K01-CL-[0-9]{2}-[0-9]{2}-[0-9]{2}@1','w5':r'(?:K02-CL-CO-[0-9]{2}|K03-CL-AR[0-9]{2})@1','w6':r'(?:K04-CL-PF[0-9]{2}|K05-CL-VS[0-9]{2})@1'}
+    wave_owners={'w23':OWNERS,'w4':('K01',),'w5':('K02','K03'),'w6':('K04','K05'),'w8':('K08','K09')}
+    patterns={'w23':r'K(?:10|11|12|15)-CL-[A-Z]{2}[0-9]{2}@1','w4':r'K01-CL-[0-9]{2}-[0-9]{2}-[0-9]{2}@1','w5':r'(?:K02-CL-CO-[0-9]{2}|K03-CL-AR[0-9]{2})@1','w6':r'(?:K04-CL-PF[0-9]{2}|K05-CL-VS[0-9]{2})@1','w8':r'(?:K08-CL-DA[0-9]{2}|K09-CL-MP[0-9]{2})@1'}
     need(wave in wave_owners and set(owners)<=set(wave_owners[wave]),'batch wave scope')
     root=pathlib.Path(root)
     registry=dict(base_registry) if base_registry is not None else tc.registry();extra=tc.registry(root/(wave+'-concepts.tsv'))

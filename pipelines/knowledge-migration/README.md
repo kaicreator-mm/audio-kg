@@ -35,3 +35,6 @@ Use `python -B pipelines/knowledge-migration/catalog.py --wave w5 summary` or `-
 
 ## W6 K04/K05 candidate checkpoint
 Use `python -B pipelines/knowledge-migration/catalog.py --wave w6 summary` or `--wave w6 describe K05-CL-VS66@1 --variant new_test`. All126 source claims mapped (121 new,5 exact pilot); prior wave exports unchanged. Voice measurement premises, independent observation, physiological and language boundaries, risk reports and use-specific permissions remain review-only and UNKNOWN. Risk-route notes do not implement a clinical or executable safety router. See #177; grouped W4-W6 independent review required.
+
+## W8 K08/K09 candidate checkpoint
+W8 precedes W7 by dependency priority under #157/#188/#192. Use `python -B pipelines/knowledge-migration/catalog.py --wave w8 summary`. All 102 owner claims (95 new explicit candidates and seven exact pilot reuses) are mapped. Nine previously unmapped required claims now have candidate mappings, not satisfied evidence. All typed obligations UNKNOWN, no actual measurement, rights, dispatch or source revision. Previous W1-W6 catalogs remain canonical; W7/W9/W10 follow. Grouped independent professional review required.
