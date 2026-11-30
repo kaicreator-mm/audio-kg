@@ -381,3 +381,49 @@ receipt, plus conditional synthetic model benchmark admission; reuse
 all #204 accepted evidence. Do not require new reference truth for
 synthetic performance experiments; real lyrics/music comparison
 requires qualified blind authoring and independent reference acceptance.
+
+## R5 — #214 scoped P1 correction and execution boundary
+
+Independent #214/7283518536 and recovery #214/7284631119 accepted
+actual 44-clip readback, exact V100 synthetic reproduction and 110-task
+replay. Only R01 P1-01 remains for code closure; do not repeat those
+accepted reviews. Reference truth still unestablished.
+
+The prospective routing diagnostic now uses a single eligible segment
+population: positive duration and at least one NFC Unicode letter/mark.
+Pure punctuation, symbols, numbers, whitespace and zero-duration
+segments supply no route text, character count, span or repeat
+denominator. Repeat keys are casefolded NFC letters/marks only, so
+punctuation changes cannot evade repetition detection. The raw text
+budget still covers all segments. Mixed meaningful/noise text in one
+positive-duration segment contributes its whole segment interval; this
+is a segment-level proxy, not syllable or vocal coverage. All existing
+timestamp rejection and exploratory .8/.65/.25 thresholds retained;
+no automatic NO_SINGING, no production change, no CER.
+
+Reviewer counterexample 0.1s Myanmar text +19.9s punctuation now yields
+0.1s coverage, 1 eligible segment, COMPARE_FALLBACK. Six additional
+test methods cover exact counterexample, symbol/digit/zero-duration
+exclusion, repetition denominator, mixed/65% boundary, dual ranking
+and raw budget. Existing duplicate/overlap and timestamp negatives
+retained. Relay job_01M8PMKSES00CM8D0Y65FN24D2 EXIT0 and V100
+job_01M8PMN2RY00QKDZTT8B54NKEB EXIT0 25/25 combined tests each.
+Private regression receipt SHA
+4e42daeb9a82bdade37d3a58010273e625046fe46838419a701566a836e4a7d3.
+Pending independent scoped P1 closure. Historical shadow routing counts
+use earlier diagnostics, not a post-fix replay or proven skip policy.
+
+R03 #214 conditional synthetic-only residency admission remains valid
+for the exact prior plan/script. Live read-only probes
+job_01M8PMFGGW009V65R9XQVCX4QT and job_01M8PMGAHS00802R61A7MWZA96
+EXIT0: connection restored, ~1022 GiB available, original plan/script
+hashes match, initial transient 19 MiB/20% followed by 0 MiB/0% and no
+compute apps. These are snapshots, not dispatch authority. The subsequent
+actual execution request was declined by the execution tool; no attempt
+to bypass it. Read-only reconciliation in job_01M8PMN2RY00QKDZTT8B54NKEB
+confirmed no admission, dispatch marker, terminal receipt or result in
+the exact plan directory. No actual CUDA experiment or measured
+residency speedup. HOLD execution; any future dispatch needs the full
+#214 conditions and an allowed execution path, sufficient remaining
+window and no prior attempt. No new model, corpus, actual reference,
+knowledge admission or production rollout.
