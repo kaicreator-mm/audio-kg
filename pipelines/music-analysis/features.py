@@ -90,10 +90,14 @@ def pitch(path):
         # RMS gating suppresses silence only; it does NOT identify voiced/unvoiced reliably.
         for j,(f,e) in enumerate(zip(hz,rms)):
             t=(i+j*HOP+1024)/SR
-            if e<.005 or not math.isfinite(float(f)) or t>=dur:continue
-            result.append([round(t,4),round(float(f),3),round(float(e),5)])
+            # YIN interpolation can exceed requested search bounds on real audio.
+            # Abstain rather than clip/fabricate a boundary pitch or weaken the validator.
+            if not (math.isfinite(float(f)) and math.isfinite(float(e)) and 65<=f<=1200 and e>=.005 and 0<=t<dur):continue
+            frame=[round(t,4),round(float(f),3),round(float(e),5)]
+            if not (0<=frame[0]<dur and 65<=frame[1]<=1200 and frame[2]>=.005):continue
+            result.append(frame)
     notes,windows=summarize(result,dur)
-    return {'status':'UNVERIFIED_F0_CANDIDATE','decoded_seconds':dur,'note_candidates':notes,'frame_schema' :['time_s','hz','rms'],'frames':result,'windows':windows,'limitations':['YIN on estimated vocal stem; energy gate not voiced probability','quantized semitone runs are candidates only, no verified notes/vibrato/technique','chunk edge and octave errors possible']}
+    return {'status':'UNVERIFIED_F0_CANDIDATE','decoded_seconds':dur,'note_candidates':notes,'frame_schema' :['time_s','hz','rms'],'frames':result,'windows':windows,'limitations':['YIN on estimated vocal stem; energy gate not voiced probability','quantized semitone runs are candidates only, no verified notes/vibrato/technique','chunk edge and octave errors possible','out-of-contract YIN interpolation frames omitted, not clipped']}
 
 def arrangement(stems):
     results={}
