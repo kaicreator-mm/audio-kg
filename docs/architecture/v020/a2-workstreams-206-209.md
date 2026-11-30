@@ -194,3 +194,99 @@ calibrated production, clean stems/listening, and voicing/pitch.
 This is a private reference worklist from previously accepted contexts,
 not a new fact store or independent semantic replay. No raw observations
 or private per-track evidence published to GitHub.
+
+## R3 — bounded materialization and prospective experiment contracts
+
+The earlier verify-only remote job timed out without confirmed termination.
+Read-only reconciliation jobs job_01M8PG99E400MNT5D5PVRK8XVA and
+job_01M8PG9Y2S0074GFZ398SZB8VG EXIT0 established the prior R2 HEAD,
+no materializer deployment or pending/final clip directory, and an
+available common lock. Do not count the timeout as success.
+
+The #204 conditional source scope binds private owner/reviewer evidence,
+existing maps, freeze, source observations, and tools. Scope SHA
+e8daf456cd054657f1d631b9e3e7967f1ea3a34493a2425f3be3cdd8eb036734.
+Current revisions re-queried against all 11 frozen objects; fresh
+revision observation SHA
+11394f1829d3cd939adf5b8f203717dd7c4ae2bd88a8b45e7a108f50567cf95d.
+Earlier eight historical revision identities remain unknown. Verify
+historical SHA256 on retrieved bytes, not infer old revision ID.
+FFmpeg and ffprobe executable pins, date/window and private paths,
+12GiB free-space guard, common lock, source <=64MiB and transfer timeout,
+stat before/after, MD5 + admitted source SHA256, exact 4 clips/source,
+temporary originals and fresh output. No GPU or new source. The
+materializer produces a **pending** clip bundle, never reference truth.
+External post-transfer revision query and private adoption receipt
+required before authorized annotation. Offline scope verification
+job_01M8PGD27200Z2BWP9XWTXZWFS EXIT0: 11/44, 56,625,500 input bytes.
+Actual materialization and adoption receipts tracked separately in #203.
+
+### R01 prospective deterministic comparison
+
+Clip-specific Omni-only, Whisper-only, dual ranking and conditional
+fallback comparison. Use same exact derived PCM/clip per backend (stem
+and mix are separate experiments). The draft ranking compares presence
+of normalized text, Myanmar letter/mark fraction, nonempty span fraction,
+then lack of repetitions lexicographically; Omni wins ties. A triggered
+conditional fallback uses the same rank as the dual comparator; no model
+output selected using reference truth. Existing exploratory .8/.65/.25
+thresholds unchanged. Empty ASR routes to voice review and comparison,
+never automatic NO_SINGING. These are hypotheses, not confidence or
+known-good selection. Diagnostics must be independently derived from
+actual model output and exact clip duration, not caller assertions.
+Freeze method variants, preprocessing, exact model/receipt/config
+identity, diagnostic derivation, independent noninferiority margin,
+empty-reference and coverage rules before reveal. The 12 evaluation
+units are from 3 songs with known prior aggregate exposure. No label
+or true CER yet.
+
+### R02 stress results
+
+Six new synthetic positive progressions, exact integer-ms partitions
+and all times counted. job_01M8PGGBF800FGRDCNP1895K0A EXIT0, stress SHA
+540a83eb7efc4eee126e3150c1e6bc2874937894d5f913b980744a3581f2181c.
+CQT fixed / estimated-beat correct milliseconds:
+normal 4021/8881 of 9000;
++25 cents 4515/7909 of 9000;
+-25 cents 4021/6912 of 9000;
+fast 1920/5669 of 5760;
+slow 11223/13390 of 13500;
+strong melody 1009/1478 of 9000.
+HPSS estimated-beat same correct time in these cases, with different
+abstention/wrong split at +25 cents. Strong distractor defeats all
+variants; cannot extrapolate the earlier 97.76% synthetic fixture to
+other material. No real accuracy or threshold change; tests motivate
+tuning estimation, robust beat handling and actual estimated stems,
+not oracle accompaniment. No negative fixtures in this extra stress
+suite; earlier negative tests remain separate.
+
+### R03 bounded resident-batch contract
+
+Existing workers.py loads/verifies models per invocation, uses distinct
+Omni versus Demucs/Whisper environments. New batch_contract.py tests
+ordered immutable request IDs and input/model/config hashes, maximum two
+requests, result bytes/hash, single in-process callback and failure
+state without retry or completion receipt on partial failure. It is a
+synthetic protocol primitive, not a resident CUDA worker, subprocess
+supervisor or measured acceleration. Subsequent actual benchmark must
+split asset verify, model initialization, and inference of one backend;
+test two fixed inputs with isolated loads versus resident single load,
+same exact model and parameters, semantic validation and output equality
+or prospectively accepted tolerance. CUDA synchronization, actual
+memory peaks and wall, cold/warm order; single GPU owner, separate pinned
+environments, no new assets or model mutation. Exact conditional GPU
+admission still required. No model invocation by these tests.
+
+### R04 private reference task projection
+
+Same stress job EXIT0: experiment-plan.private.json SHA
+5e7832ed5cf09418dd60536290748b49a0d7a919822201b45b1f659f4c4590ac.
+110 private candidate tasks associated with four opaque frozen units
+per source: 8 + 24 development / 12 prospective-evaluation units.
+Associations are review-planning only, not proof the full song
+observation was verified. Not every reference type is satisfiable
+with short clips (e.g. full-track structure, calibrated measurement,
+clean stem truth); require distinct applicability/reference scope.
+Private map and tasks must not be exposed to blind annotators.
+No new claim. 11/11 combined synthetic contract tests on relay
+job_01M8PGKJ8H00D3A2454K1MRVQ5 EXIT0.
