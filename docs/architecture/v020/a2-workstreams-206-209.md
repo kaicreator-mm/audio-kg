@@ -427,3 +427,103 @@ residency speedup. HOLD execution; any future dispatch needs the full
 #214 conditions and an allowed execution path, sufficient remaining
 window and no prior attempt. No new model, corpus, actual reference,
 knowledge admission or production rollout.
+
+## R6 — usable blind authoring, register ablation, cache and comparison
+
+#215/7284917267 ACCEPT_SCOPED, 0/0/0, R01 P1 closed; all R1–R5
+offline scope accepted, inherit exact #214 private readback and replay.
+Do not repeat those reviews. The unchanged #214 synthetic residency
+plan remains conditionally admitted but actual dispatch was declined
+by the execution tool; no retry or bypass in R6.
+
+### R00/R01 — offline annotation workbench
+
+Open research/blind-workbench.html locally in a browser supporting Web
+Crypto. Select only the authorized blind manifest (pin from the
+accepted receipt), one's own lyrics or music draft, and the opaque
+WAVs. Manifest/draft exact shape and unit/clip hash binding checked;
+verify each actual WAV SHA before playback and saving current unit.
+Playback controls, explicit listened/uncertainty declarations, raw
+lyrics and state, or complete 0..20000ms chord partition entry, notes,
+progress, and explicit JSON download. No network, external libraries,
+predictions, source identity or private mapping; CSP blocks network
+connections. Do not provide the second author with the first author's
+draft. Save per unit, then export before closing; unsaved field edits
+are not exported. Keep author identity/qualification unchanged after
+declared listening. The user must verify that the selected blind-only
+files are actually authorized; manifest pin is not access control.
+The authoritative existing Python blind_authoring validator and
+independent qualification/listening/adjudication remain required.
+No automatic listening declaration or model generated labels.
+
+Node static syntax and 10 pure contract assertions job
+job_01M8PNZBF200RJM19Y61EH0N90 EXIT0, persisted test_blind_workbench.cjs.
+Tests interval partition and state/label, manifest/unit/clip identity,
+unexpected prediction/source fields. Not a browser UI/audio playback
+or download integration test; actual browser smoke remains required.
+Same job V100 30/30 Python tests and exact existing two draft hashes,
+44/44 UNANNOTATED lyrics and 880000ms UNANNOTATED music, zero declared
+listening; Node not on V100 PATH. No real audio transferred or played.
+
+### R02 — register-restricted chroma and blend
+
+register_probe.py synthetic CPU development benchmark, job
+job_01M8PNRJ6R00VT2H2NFE1DQQAZ EXIT0, report SHA
+831f5eda265133a608b2b0b6bde25ad0c0ddb4aebab771f80e8197f256028f9a.
+6 positive progressions x9000ms, different lead registers, amplitude
+and harmonic content, inversions; 5 existing synthetic negative
+controls x5000ms. All variants use identical estimated beat boundaries,
+explicit tuning, similarity/margin gates. Compare full chroma, C2
+three-octave chroma, equal normalized blend. Correct/wrong/abstain ms
+of 54000:
+- full 24715 /12269 /17016;
+- low 27572 /6466 /19962;
+- blend 36004 /6497 /11499.
+All 25000 negative ms abstained. Blend benefits high-register
+distractors but not low-register overlap: same-register strong case
+0 correct for all; overlapping harmonic case blend480ms vs full1478ms.
+Do not call this source separation or generalized chord accuracy.
+Further independent real references and estimated-stem experiment
+necessary. No threshold or producer change.
+
+### R03 — bounded PCM cache candidate
+
+pcm_cache_contract.py demonstrates immutable bytes and LRU eviction
+with bounded retained payload bytes (max256MiB), source/decoder digest
+and stream/rate/channel/format recipe key, frame-aligned bytes, cache
+miss/hit and invalid payload rejection. Five new Python methods across
+this and annotation comparison; total 30/30 on relay
+job_01M8PNSXQD0073E3BW678XFQ34 and V100
+job_01M8PNZBF200RJM19Y61EH0N90 EXIT0. Not a full process memory bound:
+caller may retain returned buffers, producer allocation is outside
+budget, no synchronization, no persistent cache or cross-process
+ownership. Source/decoder pins are caller-provided; actual production
+integration must verify source/decoder bytes and full exact transform
+(including resampler/filter/channel mix/start/end/runtime identity),
+bind outputs and limit prefetch/producer allocation. Do not reuse
+across different stem or transform. No actual GPU residency run or
+new acceleration claim.
+
+### R04 — independent-draft comparison
+
+annotation_progress.py compares two separately supplied, structurally
+validated and hash-pinned blind drafts with distinct declared author
+identifiers. Tracks incomplete listening, uncertainty, state/normalized
+text mismatch, applicability and full duration-weighted chord interval
+disagreement; distinct interval partition representations of identical
+events compare equally. Every unit remains NOT_ADMITTED; even agreement
+requires independent adjudication. No automatic selection of truth,
+no proof that author identities are different qualified people. Only
+synthetic comparison tests; actual drafts remain unannotated.
+Do not treat the private comparison queue as a verified reference
+or expose a prior draft to a blind second author.
+
+### Next decision
+
+Use the offline workbench to reduce human annotation friction.
+No additional historical review, no forced actual experiment before
+qualified references and prospectively accepted plan/metrics/margins.
+Keep the #214 synthetic residency execution blocked until an allowed
+execution path and live gates are available. Candidate R6 tools may
+be batched into the next necessary independent readiness review.
+No reference truth, CER, real-song accuracy, KG claims or release.

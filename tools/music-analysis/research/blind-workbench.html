@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Private blind reference workbench</title>
+<style>
+body{max-width:900px;margin:32px auto;padding:0 18px;font:16px system-ui;color:#202830;background:#f6f7f8}section{background:white;border:1px solid #d8dde2;border-radius:10px;padding:20px;margin:16px 0}label{display:block;margin:12px 0}input,select,textarea,button{font:inherit;max-width:100%}input[type=text],textarea{box-sizing:border-box;width:100%;padding:8px;border:1px solid #aab4bf;border-radius:4px}button{padding:8px 16px;margin:4px 6px 4px 0}audio{width:100%}small{color:#52606d}pre{white-space:pre-wrap}h1,h2{margin:0 0 12px}#status{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
+<h1>Private blind reference workbench</h1>
+<p>Offline only. Select the authorized blind manifest, your own annotation draft and the opaque WAV files. No predictions, source metadata, network upload or automatic listening attestation.</p>
+<section><h2>1. Load verified inputs</h2>
+<label>Expected manifest SHA-256 (from the accepted receipt)<input id="pin" type="text" value="2b2a80e5d60713331a73ed8261e0f65a0e7321eb25e7e655e89895099e4b662d"></label>
+<label>Blind manifest <input id="manifest" type="file" accept=".json,application/json"></label>
+<label>Your own lyrics or music draft <input id="draft" type="file" accept=".json,application/json"></label>
+<label>Opaque WAV clips <input id="clips" type="file" accept=".wav,audio/wav" multiple></label>
+<button id="load">Load and verify manifest/draft</button>
+<p id="status" role="status">No files loaded.</p></section>
+<section id="authorBox" hidden><h2>2. Author declaration</h2>
+<label>Private author identifier<input id="author" type="text" maxlength="1000"></label>
+<label>Relevant language/music qualification<input id="qualification" type="text" maxlength="1000"></label>
+<label><input id="independent" type="checkbox"> I have not seen model predictions or another author's labels.</label>
+</section>
+<section id="unitBox" hidden><h2>3. Listen and annotate</h2>
+<label>Unit <select id="unit"></select></label>
+<small id="unitInfo"></small><audio id="audio" controls preload="none"></audio>
+<label><input id="listened" type="checkbox"> I actually listened to this clip.</label>
+<label><input id="uncertain" type="checkbox"> Uncertainty / second listener needed</label>
+<div id="lyricsBox"><label>State <select id="state"></select></label><label>Verbatim lyrics<textarea id="text" rows="6" maxlength="20000"></textarea></label></div>
+<div id="musicBox" hidden><p>Enter a complete partition of 0–20000 ms, one interval per line: start end state label (use "-" for no label).</p><small>States: TRIAD, NO_CHORD, OUTSIDE_VOCAB, AMBIGUOUS, NOT_APPLICABLE, UNANNOTATED. TRIAD labels use C:maj, C#:min, etc.</small><textarea id="intervals" rows="8"></textarea><button id="insertTime">Show current playback time</button><small id="playbackTime"></small></div>
+<label>Notes<textarea id="notes" rows="3" maxlength="4000"></textarea></label>
+<button id="save">Save current unit in memory</button><button id="download">Export draft JSON (saved units only)</button><p id="progress"></p>
+<p><small>Export before closing. The workbench does not establish qualification, actual listening, adjudication or reference truth. A separate Python structural check and independent acceptance remain mandatory.</small></p></section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const hex=s=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s);
+function require(ok,msg){if(!ok)throw Error(msg);}
+const lyricsStates=['TEXT','NO_SINGING','UNINTELLIGIBLE','MIXED_LANGUAGE','UNANNOTATED'];
+const musicStates=['TRIAD','NO_CHORD','OUTSIDE_VOCAB','AMBIGUOUS','NOT_APPLICABLE','UNANNOTATED'];
+const labels=new Set(['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'].flatMap(r=>['maj','min'].map(q=>r+':'+q)));
+function parseIntervals(text){
+  const lines=text.trim().split(/\r?\n/);require(lines.length<=1000,'too many intervals');
+  let pos=0;const out=[];
+  for(const l of lines){
+    const v=l.trim().split(/\s+/);require(v.length===4&&/^\d+$/.test(v[0])&&/^\d+$/.test(v[1]),'expected start end state label');
+    const a=Number(v[0]),b=Number(v[1]),s=v[2],label=v[3]==='-'?null:v[3];
+    require(Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a===pos&&a<b&&b<=20000,'interval gap, overlap or bounds');
+    require(musicStates.includes(s)&&(s==='TRIAD'?labels.has(label):label===null),'state/label mismatch');
+    out.push({start_ms:a,end_ms:b,state:s,label});pos=b;
+  }
+  require(pos===20000,'partition must end at 20000');return out;
+}
+function exactKeys(x,keys){return x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join(',')===keys.slice().sort().join(',');}
+function verifyShape(m,d,pin){
+  require(exactKeys(m,['status','units'])&&exactKeys(d,['format','role','manifest_sha256','author','units'])&&exactKeys(d.author,['identifier','qualification','independent_of_predictions']),'unexpected manifest/draft fields');
+  require(m.status==='READY_FOR_QUALIFIED_BLIND_LISTENING_NOT_ANNOTATED'&&Array.isArray(m.units)&&m.units.length>=1&&m.units.length<=44,'invalid manifest');
+  require(d.format==='blind-reference-draft/1'&&['lyrics','music'].includes(d.role)&&d.manifest_sha256===pin&&Array.isArray(d.units)&&d.units.length===m.units.length,'draft mismatch');
+  const by=new Map();
+  for(const v of m.units){
+    require(exactKeys(v,['unit','filename','clip_sha256','duration_ms','sample_rate','channels','reference_status'])&&hex(v.unit)&&hex(v.clip_sha256)&&v.filename===v.unit+'.wav'&&v.duration_ms===20000&&v.sample_rate===48000&&[1,2].includes(v.channels)&&v.reference_status==='UNANNOTATED'&&!by.has(v.unit),'invalid unit');by.set(v.unit,v);
+  }
+  const seen=new Set();for(const r of d.units){
+    const fields=['unit','clip_sha256','listened','uncertain','notes',...(d.role==='lyrics'?['state','text']:['intervals'])];
+    require(exactKeys(r,fields)&&by.has(r.unit)&&!seen.has(r.unit)&&r.clip_sha256===by.get(r.unit).clip_sha256&&typeof r.listened==='boolean'&&typeof r.uncertain==='boolean'&&typeof r.notes==='string','draft unit binding');seen.add(r.unit);
+    if(d.role==='lyrics')require(lyricsStates.includes(r.state),'draft state');
+    else require(Array.isArray(r.intervals)&&r.intervals.length>=1&&r.intervals.length<=1000&&r.intervals.every(i=>exactKeys(i,['start_ms','end_ms','state','label'])),'draft intervals');
+  }
+  return by;
+}
+async function sha(buffer){
+  require(globalThis.crypto&&crypto.subtle,'SHA256 unavailable: use a local browser that supports Web Crypto; do not skip validation');
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256',buffer))].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+let draft=null,by=null,files=null,current=null,verified=false,url=null,generation=0;
+function status(t){$('status').textContent=t;}
+function clearAudio(){if(url)URL.revokeObjectURL(url);url=null;$('audio').pause();$('audio').removeAttribute('src');$('audio').load();verified=false;$('save').disabled=true;}
+function updateProgress(){const n=draft.units.filter(x=>x.listened).length;$('progress').textContent=n+'/'+draft.units.length+' units with declared listening (not independently verified)';}
+function showAuthor(){const a=draft.author||{};$('author').value=a.identifier||'';$('qualification').value=a.qualification||'';$('independent').checked=a.independent_of_predictions===true;}
+async function selectUnit(){
+  const g=++generation;clearAudio();current=null;
+  const id=$('unit').value,r=draft.units.find(x=>x.unit===id);require(r,'unknown unit');current=r;
+  $('unitInfo').textContent=id;
+  $('listened').checked=r.listened===true;$('uncertain').checked=r.uncertain===true;$('notes').value=r.notes||'';
+  $('lyricsBox').hidden=draft.role!=='lyrics';$('musicBox').hidden=draft.role!=='music';
+  if(draft.role==='lyrics'){$('state').value=r.state;$('text').value=r.text||'';}
+  else $('intervals').value=r.intervals.map(x=>[x.start_ms,x.end_ms,x.state,x.label||'-'].join(' ')).join('\n');
+  const f=files.get(by.get(id).filename);
+  if(!f){status('Missing WAV: select the authorized clip files again.');return;}
+  require(f.size<=4000000,'clip size bound');
+  const h=await sha(await f.arrayBuffer());
+  if(g!==generation)return;
+  require(h===r.clip_sha256,'WAV SHA-256 mismatch; do not annotate');
+  url=URL.createObjectURL(f);$('audio').src=url;verified=true;$('save').disabled=false;
+  status('WAV SHA-256 verified for current opaque unit. Actual listening remains your responsibility.');
+}
+async function load(){
+  generation++;clearAudio();draft=null;current=null;$('authorBox').hidden=true;$('unitBox').hidden=true;
+  const m=$('manifest').files[0],d=$('draft').files[0],pin=$('pin').value.trim();require(m&&d&&hex(pin)&&m.size<=1024*1024&&d.size<=8*1024*1024,'select bounded manifest and draft');
+  const buf=await m.arrayBuffer();require(await sha(buf)===pin,'manifest SHA-256 mismatch');
+  const manifest=JSON.parse(new TextDecoder().decode(buf));const x=JSON.parse(await d.text());const b=verifyShape(manifest,x,pin);
+  const f=new Map();for(const item of $('clips').files){require(!f.has(item.name),'duplicate WAV filename');f.set(item.name,item);}
+  draft=x;by=b;files=f;$('unit').replaceChildren();
+  for(const [i,r] of draft.units.entries()){const o=document.createElement('option');o.value=r.unit;o.textContent=(i+1)+' / '+draft.units.length+' — '+r.unit.slice(0,12);$('unit').append(o);}
+  showAuthor();$('authorBox').hidden=false;$('unitBox').hidden=false;updateProgress();await selectUnit();
+}
+function saveUnit(){
+  require(draft&&current&&verified,'verify current WAV first');
+  const a={identifier:$('author').value.trim()||null,qualification:$('qualification').value.trim()||null,independent_of_predictions:$('independent').checked};
+  if(draft.units.some(v=>v.listened))require(a.identifier===draft.author.identifier&&a.qualification===draft.author.qualification&&a.independent_of_predictions===draft.author.independent_of_predictions,'do not change attribution of existing listening; use your own original draft');
+  const r={unit:current.unit,clip_sha256:current.clip_sha256,listened:$('listened').checked,uncertain:$('uncertain').checked,notes:$('notes').value};
+  if(r.listened)require(a.identifier&&a.qualification&&a.independent_of_predictions,'author declaration needed');
+  let annotated;
+  if(draft.role==='lyrics'){
+    r.state=$('state').value;require(lyricsStates.includes(r.state),'invalid state');
+    r.text=r.state==='TEXT'?$('text').value:r.state==='NO_SINGING'?'':null;
+    if(r.state==='TEXT')require(r.text.trim().length>0&&r.text.length<=20000,'TEXT requires verbatim lyrics');
+    annotated=r.state!=='UNANNOTATED';
+  }else{r.intervals=parseIntervals($('intervals').value);annotated=r.intervals.some(x=>x.state!=='UNANNOTATED');}
+  require(!annotated||r.listened,'annotated unit requires actual listening declaration');
+  require(r.notes.length<=4000,'notes bound');
+  draft.author=a;Object.assign(current,r);updateProgress();status('Saved in memory. Export your draft before closing; structural verification still required.');
+}
+function download(){
+  require(draft,'load a draft first');
+  const b=new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=draft.role+'.blind-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+function report(fn){return async()=>{try{await fn();}catch(e){status('HOLD: '+e.message);}};}
+for(const s of lyricsStates){const o=document.createElement('option');o.value=s;o.textContent=s;$('state').append(o);}
+$('load').onclick=report(load);$('unit').onchange=report(selectUnit);$('save').onclick=report(saveUnit);$('download').onclick=report(download);
+$('insertTime').onclick=()=>{$('playbackTime').textContent=Math.round($('audio').currentTime*1000)+' ms';};
+</script></body></html>

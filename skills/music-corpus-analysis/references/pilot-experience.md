@@ -291,3 +291,20 @@ Whisper bounded residency benchmark prepared offline, two synthetic
 inputs and alternating isolated/resident arms, exact raw output
 comparison, separate GPU admission. No measured residency acceleration.
 See [R4 research report](../../../docs/architecture/v020/a2-workstreams-206-209.md).
+
+## E14: Research candidates after R5 independent closure
+
+#215 closed the punctuation-inflated route P1; eligible positive-duration
+NFC letters/marks drive coverage and repeat denominator, not punctuation
+or zero-duration spans. Still not singing confidence. Offline blind
+workbench reads authorized local manifest/draft/WAV, checks hashes and
+requires explicit human listening; static JS and pure contracts only,
+browser integration and actual annotation pending. Compare independent
+drafts with time-weighted chord disagreements, keep every unit
+unadmitted even on agreement. New synthetic register ablation full
+24715/54000 correct ms, low 27572, equal blend36004; all 25000 negative
+ms abstained, overlapping lead/companion register remains hard. Candidate
+only. Bounded in-memory PCM byte cache prototype tested; full recipe
+identity, resource limits and actual integration still required. No
+resident GPU execution, verified reference labels or new claims.
+See [R6 workstream report](../../../docs/architecture/v020/a2-workstreams-206-209.md).
