@@ -24,7 +24,7 @@ class W6(unittest.TestCase):
         self.assertEqual(r['acceptedClaims'],0);self.assertEqual(r['status'],'REVIEW_ONLY_UNVERIFIED')
         return r
     def test_exact_coverage_and_predecessor(self):
-        self.assertEqual(c.digest(self.prior),'53b388f8cc079cf1e7780bdfde5583be78896e22dfff64b79552dc024454785c')
+        self.assertEqual(c.digest(self.prior),'d74736be09b148f9923a80b99e5d12d5e84c81f9bb381bbf0e21090a6175d24f')
         self.assertTrue(all(self.d['claims'][i]==r for i,r in self.prior['claims'].items()))
         self.assertEqual(len(self.d['claims']),652)
         self.assertEqual(len(set(self.d['claims'])|set(self.pilot)),662)

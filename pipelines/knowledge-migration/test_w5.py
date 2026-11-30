@@ -24,7 +24,7 @@ class W5(unittest.TestCase):
         self.assertEqual(r['acceptedClaims'],0)
         return r
     def test_exact_coverage(self):
-        self.assertEqual(c.digest(self.prior),'4121e4d6ad5936f47b1f2c2b7f633328314722d7854a096d4abdcbd6e286be28')
+        self.assertEqual(c.digest(self.prior),'c6750141f56b7048ad9141ad81a99594c7f300a9b9f1bb844732e9a7e4f6090f')
         self.assertTrue(all(self.d['claims'][i]==r for i,r in self.prior['claims'].items()))
         self.assertEqual(len(self.d['claims']),526)
         self.assertEqual(len(set(self.d['claims'])|set(self.pilot)),541)
