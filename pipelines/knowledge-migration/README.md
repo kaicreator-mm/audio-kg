@@ -32,3 +32,6 @@ Use `python -B pipelines/knowledge-migration/catalog.py --wave w4 summary` and `
 
 ## W5 K02/K03 candidate checkpoint
 Use `python -B pipelines/knowledge-migration/catalog.py --wave w5 summary` or `--wave w5 describe K03-CL-AR55@1 --variant writeback`. All 116 source claims mapped (112 new and 4 exact pilot). Explicit typed variants and use contracts preserve source-specific boundaries; all obligations unknown. Prior wave exports are unchanged. See #177 for W5/W6 grouped implementation.
+
+## W6 K04/K05 candidate checkpoint
+Use `python -B pipelines/knowledge-migration/catalog.py --wave w6 summary` or `--wave w6 describe K05-CL-VS66@1 --variant new_test`. All126 source claims mapped (121 new,5 exact pilot); prior wave exports unchanged. Voice measurement premises, independent observation, physiological and language boundaries, risk reports and use-specific permissions remain review-only and UNKNOWN. Risk-route notes do not implement a clinical or executable safety router. See #177; grouped W4-W6 independent review required.
