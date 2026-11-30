@@ -609,3 +609,65 @@ loudness parse tests passed in the V100 experiment job; R6 V100 suite
 accepted R1–R5. R6/R7 candidate deltas to be batched at next necessary
 readiness gate. No accepted claims, CER, real-song harmony accuracy or
 actual CUDA residency result.
+
+## R8 — explicit shared input and feature equivalence
+
+Research-only candidate, not a production patch. Explicit variants of
+the original acoustic/basic, harmonic_structure and production
+functions consume one per-source Context. Preserve existing formulas,
+thresholds and output structure. No monkeypatch, no database writes.
+Context verifies pinned source and decoder, uses the qualified runtime
+manifest in the benchmark, retains immutable PCM/STFT magnitude/chroma/
+onset/centroid arrays and uses separate stereo decode only when applicable.
+Candidate limited to <=120s, 96MiB retained-array budget; not a process
+RSS limit (temporary arrays and decoder allocations are outside it).
+Trusted stable private source and sequential use only. No cross-source
+cache, no independent producer/runtime admission. Exact FFmpeg PATH,
+packages, full recipe, source snapshot and stage identities need
+verification in a production integration.
+
+First trial job_01M8PQ9QCW00XX5VA4KDSWBDJT EXIT1: output mismatch on
+stereo WAV. Preserve C/F contiguous array layout when freezing bytes
+rather than converting everything to C layout. Do not claim a proven
+sole cause beyond the corrective change and reproducible result.
+No tolerance relaxation. Successor job_01M8PQARAS005MRDPGHJ8BGJB9 EXIT0,
+private operator/research-r8/explicit-feature-probe-r2.json SHA
+c96a928781f81911ffa5953b152ab60830d4c34e75a8d125084b30628d1b2131.
+Six synthetic fixture cases (warmup and three alternating measured
+rounds per arm), exact canonical complete feature output hashes equal
+in all measured repeats. Median wall baseline/shared ns:
+12s stereo WAV 501236674/262250455; 12s MP3 416932174/222202314;
+8s mono WAV 353518243/160879570; 2s silence 253415603/108382816;
+1s stereo noise 341861381/168849317; 60s stereo WAV
+1042611065/624849451. Longest retained arrays 16041440 bytes.
+One mono decode rather than four; one explicit STFT/chroma/onset/
+centroid rather than two for non-silence; silence bypasses features.
+Do not count internal MFCC/onset transforms as eliminated. Stereo
+decode unchanged. CPU subset only, synthetic inputs only, no real
+song or GPU/full pipeline speedup. No claim beyond tested durations.
+
+R02: beat_reference.py prospective one-to-one maximum-cardinality
+ordered event matching, strict integer-ms time bounds/order, explicit
+tolerance (default70ms candidate, not a universal standard), null
+undefined metrics, no metrical-level correction or downbeat inference.
+No real beat truth or accuracy. R04: tool_evidence.py structural
+research envelope for R7 loudnorm payloads, binding content/plan/
+context/stage/profile/runtime/tool SHA and whole bounded first-stream
+recipe and canonical payload digest, no proposition/reference/admission.
+Inputs are caller-supplied: does not verify actual database stage,
+duration, execution receipt, calibrated measurement or applicability.
+Require those and independent reference admission before any use as
+knowledge. No new factual assertions.
+
+R01 actual listening/annotation and browser smoke remain blocked;
+no fabricated label or real CER. R03 exact #214 synthetic residency
+admission unchanged, earlier execution-tool decline remains HOLD;
+no bypass, dispatch or GPU result.
+
+37/37 pure contract tests relay, four new tests V100 in
+job_01M8PQC76W00KHNDVJV44A5X0Y EXIT0. Full 40/40 cumulative Python
+suite on pinned V100 CPU interpreter job_01M8PQDRG500R5QY4GKHJ46P5F
+EXIT0; includes immutable C/F layout, noncontiguous/finite/budget
+rejection. Candidate R6–R8 cumulative independent review now
+appropriate; reuse #215 accepted scope. Production adoption, actual
+references and GPU execution remain separate gates.

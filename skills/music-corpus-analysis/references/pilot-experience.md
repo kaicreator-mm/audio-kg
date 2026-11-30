@@ -323,3 +323,16 @@ not zero; not calibrated standards validation. Local exact-source
 browser smoke blocked by administrator file-navigation policy; no
 browser PASS or actual reference authoring. No actual CUDA residency,
 new claims or real quality scores. See R7 report.
+
+## E16: Explicit shared feature context (#208)
+
+Six synthetic WAV/MP3/mono/stereo/silence/noise cases, 1–60s, exact
+complete feature output hashes matched after preserving NumPy C/F
+layout in immutable arrays. First attempt failed equality; keep that
+evidence, never relax comparison silently. One mono decode and one
+explicit STFT/chroma/onset/centroid per non-silent source; stereo
+unchanged. Median CPU subset wall fell ~40–57% for these fixtures.
+96MiB retained-array budget, 120s research duration limit, not a
+process memory guarantee or production adoption. Beat matching and
+loudness evidence-envelope contracts are candidate only, not
+reference truth or actual execution attestation. See R8 report.
