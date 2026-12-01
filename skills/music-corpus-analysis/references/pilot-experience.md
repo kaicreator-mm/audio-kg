@@ -369,3 +369,61 @@ on Chrome and Edge without downloading a browser (system installs via
 executable path); the page CSP blocks string eval, so poll state through
 CDP evaluate instead of wait_for_function. Usability evidence on synthetic
 clips only: it does not author references or establish listening. See R9.
+
+## E19: Bounded CPU integration candidate and honest timing (#208)
+
+The production-integration candidate keeps the pinned producer untouched and
+adds an explicit package: immutable source snapshot, one bounded decode
+(-t 120 on the decoder itself plus a capped reader that kills the decoder on
+overflow), one lazy shared STFT/chroma/onset/centroid in immutable C/F-
+preserving arrays, analyses copied equation-for-equation, production
+validators, and a ledger whose stage identity binds runtime, recipe, plan,
+context, code and inputs. On the qualified V100 CPU runtime, decodes fell
+from 4 mono + 1 stereo to 1 + 1 and complete canonical outputs matched by
+SHA256 on 19 synthetic fixtures (WAV/MP3/FLAC/OGG/M4A, mono/stereo, silence,
+anti-phase, 0.6–120 s, FLAC at the exact cap); sources above 120 s, lossy
+files at the exact cap and files above 64 MiB are refused rather than
+truncated. Warm stage compute fell to a median 0.42 of the baseline (range
+0.29–0.65), yet whole-process wall did not drop (≈4.2 s → ≈4.7 s for 12 s
+clips): process start dominates and identity binding/verification adds ≈0.5 s
+per track, so the saving only pays inside a resident multi-track process.
+External limits were proven for real: RuntimeMaxSec → timeout with no
+completion row and the tree terminated, MemoryMax → oom-kill for both arms,
+TasksMax 4 → clean refusal; replay refused tampered payloads and write
+receipts, recovered after SIGKILL, and withheld completion on runtime or
+source drift. Lessons: (1) each arm in its own process pays numba JIT and cold
+caches — warm up on a separate input before any timing (the same baseline
+code varied 3.75 s vs 6.58 s without it); (2) a successful transient systemd
+unit is garbage-collected before MemoryPeak can be read — use
+RemainAfterExit and poll instead of --wait; (3) `git archive` applies
+core.autocrlf on Windows and silently produced CRLF files that failed the
+producer pin check — export with `-c core.autocrlf=false`; (4) systemd-run
+does not inherit the shell environment — pass variables through `env`;
+(5) the ledger verifies a canonical digest, so a whitespace-only payload edit
+is invisible by design — tamper a value when testing integrity. Synthetic
+fixtures only: no real song, no quality claim, not production adoption. See R9.
+
+## E20: Shared GPU host needs a lease, not a project lock (#208, mt-pruning#27)
+
+Two projects on one V100 with separate lock files will collide: each sees
+its own lock free. A neutral shared lease that also takes the other
+project's existing lock files, records the holder persistently and waits
+behind running waves (with a settle re-check, because a controller chains
+waves with gaps shorter than a poll) is what actually prevents overlap.
+Expect the other project's chain to run for long stretches; queue bounded
+batches behind it instead of competing, and keep CPU-heavy differential
+runs out of its high-CPU phases. Measure idleness from GPU memory, compute
+apps, active units, processes and load together — a CPU-only quantize build
+holds no GPU memory at all. See R9.
+
+## E21: Chord candidates fail "outside the vocabulary" (#207)
+
+A synthetic probe with maj7/min7/dom7/sus/dim/aug chords showed the CQT
+chord candidates labelling non-triad harmony as a triad 43–53 % of the time
+(the .65/.035 gates do not model "not a triad"); legato short chords defeat
+fixed 2 s windows (0.33) but not beat-adaptive windows (0.62; true beats
+1.00); estimated beats degrade under strong melody; STFT collapses under
+±25/±40 cent detuning where tuning-compensated CQT holds. Treat triad labels
+on complex or non-Western material as UNVERIFIED until an abstention class
+for out-of-vocabulary harmony is validated against independent chord
+references. Synthetic fixture, no real-song accuracy, no threshold change.

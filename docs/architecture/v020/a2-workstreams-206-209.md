@@ -761,3 +761,152 @@ counterexample blocks admission, every record stays NOT_ADMITTED until the
 independent gate. Eight test methods. `lyric_segments.py`: exact window plan,
 IoU duplicate stitching, deterministic concatenation, coverage union, empty
 result never becomes NO_SINGING; nine test methods.
+
+### R03 preparation — Omni/Demucs residency and bounded CPU/GPU pipeline (design only, no execution)
+
+The Whisper result fixes the shape of the problem: one model verify + load
+(~11.5 s on the pinned V100) costs several times one short inference, so
+residency pays only when one load serves many inputs. Omni and Demucs were not
+measured; each would need its own exact bounded admission (same design as
+#214: two fixed synthetic inputs, isolated versus resident, identical decode
+parameters, raw output hash equality, single GPU owner, per-phase timing, CUDA
+peak, bounded children, tree-verified termination, no download). No such plan
+is dispatched here.
+
+Candidate pipeline shape for a later admission (nothing implemented beyond the
+contracts already in `batch_contract.py`):
+- CPU lane: snapshot + probe + the shared decode/feature candidate (this R9)
+  and ASR-input transcoding run ahead of time, one track at a time, under the
+  same external limits; results land in the ledger as stages, never in memory
+  shared with the GPU lane.
+- GPU lane: one resident worker per model environment (Demucs and Whisper share
+  the pinned cu118 venv, Omni its own), consuming a bounded queue (max 2 in
+  flight as contracted in R3); each request carries input/model/config hashes;
+  the worker returns bytes + hash; no completion receipt on partial failure.
+- Single writer: only the controller writes the database; workers are
+  process-isolated and own no ledger connection.
+- Backpressure: queue full → CPU lane blocks (no unbounded prefetch); memory
+  floor and GPU idle checks before each request; the shared V100 lease wraps
+  the whole bounded batch so the other project is excluded for its duration.
+- Failure recovery: a failed or timed-out request is terminated as a tree,
+  its stage stays FAILED with no completion, and the next batch resumes from
+  the ledger (REUSED stages are never recomputed); a model-output hash
+  mismatch stops the batch (no silent fallback).
+- Replay: the existing completion/binding replay plus the raw output hashes
+  bound per stage.
+
+Blocked on: exact GPU admission for Omni/Demucs residency; accepted reference
+truth before any quality comparison; the MT-Pruning rotation window.
+
+### R03 — bounded CPU integration candidate: V100 evidence (synthetic only)
+
+Deployment: exact trees exported with `git archive -c core.autocrlf=false`
+(plain `git archive` on Windows produced CRLF files that failed the producer
+pin check). Producer `SHA256SUMS` 9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa
+verified on the host; pinned FFmpeg bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6
+and FFprobe a6dac1e9e8631e04075d06854cc4069308aec279bb04683b4a0bca5e4f54b2fe;
+interpreter Python 3.13.18 with numpy 2.3.5 / scipy 1.17.0 / librosa 0.11.0.
+Every batch ran under the shared V100 lease after MT waves ended; every arm
+ran in its own transient unit (MemoryMax 2 GiB, MemorySwapMax 0, TasksMax 64,
+RuntimeMaxSec 600, one thread). Evidence directory on V100:
+operator/research-r9/evidence/<head>/.
+
+Differential (`shared_differential.py`, tree e18e5aabebeac01ddc246e073187b6adedb1370d;
+candidate package, differential harness and unit runner are byte-identical in the
+final HEAD d87af75189240c82d2c2ab02b150a036fff60a22): full-report.json SHA
+a74cd89fd75fe8d9…, status PASS. 27 fixtures, one warm-up plus three measured
+alternating rounds per arm, each arm warmed in-process on a separate 9 s input
+first (without that, the same baseline code on the same input varied
+3.75 s vs 6.58 s from numba JIT and cold caches).
+- 19 EQUIVALENT: complete canonical outputs of all three stages identical by
+  SHA256 in every measured repeat — WAV 16/24-bit, MP3, FLAC, OGG, M4A; mono
+  and stereo; 8/22.05/44.1/48/96 kHz; silence, noise, tone, clipped,
+  anti-phase, music-like; 0.6 s to 120 s; FLAC at the exact 120 s cap; a
+  truncated WAV (both arms decode the same truncated bytes).
+- Decodes: baseline 4 mono + 1 stereo per stereo source, candidate 1 + 1;
+  STFT/chroma/onset/centroid computed twice by the baseline, once by the
+  candidate (none for silence).
+- Out of scope by design: 121 s (DURATION_OUT_OF_SCOPE); MP3 at the exact
+  120 s cap (DURATION_BOUNDARY_AMBIGUOUS: the lossy container exposes no exact
+  frame count, so a possibly truncated decode is refused); a 115 MB file
+  (SOURCE_SIZE_OUT_OF_PROFILE — the bare producer functions have no size
+  bound, the producer's `analyze()` wrapper enforces the same 64 MiB).
+  Both arms reject: float with inf, 0.3 s, empty, non-audio, random bytes.
+- Warm stage compute (sum of three stage functions, median of 3, candidate /
+  baseline ratio median 0.42, range 0.29–0.65): 12 s stereo WAV 735 → 284 ms,
+  MP3 12 s 658 → 290, mono 8 s 489 → 143, anti-phase 729 → 278, silence
+  378 → 138, 119 s 1941 → 1107, 120 s 1914 → 1115.
+- Whole-process wall was NOT reduced: ≈4.2 s → ≈4.7 s for 12 s fixtures and
+  ≈ equal for 119–120 s. Interpreter start and imports dominate, and the
+  candidate adds about 0.5 s per track of identity binding and verification
+  (two runtime manifests, snapshot copy and re-hash, original re-hash, ledger
+  writes). No end-to-end speedup is claimed for a one-track process; the
+  saving only materializes when one process serves many tracks, which is the
+  residency/pipeline direction, not this candidate.
+- Memory: unit peak 180 → 188 MB (12 s), 377 → 410 MB (120 s); the retained
+  immutable arrays are at most 50.8 MB of the 96 MiB budget.
+
+Lifecycle (`shared_lifecycle.py`, final HEAD, lifecycle-report.json SHA
+edc720fca68ba290…, 19/19 PASS on a 12 s stereo fixture): fresh run DONE with
+completion; replay REUSED x3 with zero decodes and unchanged completion;
+ledger-only replay identical; SIGKILL after the first stage leaves exactly one
+stage row and no completion, and the next run reuses it and completes with the
+same measurement; an exception after the second stage recovers the same way;
+runtime drift at the end-of-run check withholds completion and clears on the
+next run; a wrong runtime pin creates no ledger; the original file modified
+after the snapshot (stat or content) is rejected; a wrong expected content pin
+creates no rows; a tampered payload ("stage integrity drift") or write receipt
+is refused on replay; the same source id with other content is source drift;
+the same content under a new id is content-addressed reuse with zero decodes;
+the same content under another plan is recomputed with new identities and
+identical payload digests; arrays are immutable and the |STFT| keeps the
+baseline's F-contiguous layout (1025 x 517, strides [4, 4100]).
+
+Hard limits (`shared_hardlimits.py`, final HEAD, 6/6 PASS, 119 s fixture):
+RuntimeMaxSec far below the real duration → Result=timeout (status 15), no
+completion row, tree terminated; MemoryMax 104.8 MB → Result=oom-kill
+(status 9) for candidate and baseline alike, peak equal to the cap; TasksMax 4
+→ clean exit 2 with no completion; reference peaks 419 MB candidate / 395 MB
+baseline under the 2 GiB cap.
+
+Tests on the qualified interpreter (final HEAD): research suite 66/66
+(including the librosa-dependent ones), candidate suite 7/7.
+
+Limits: synthetic fixtures only, no real song, no quality claim, no
+full-pipeline or end-to-end speedup claim, not production adoption. The
+separate adoption gate must decide whether the exactness, bounds and replay
+semantics are worth the per-track verification overhead, or whether the
+candidate should only run inside a resident multi-track process.
+
+### R02 — defect-focused synthetic chord stress (harmony_defects_probe.py)
+
+V100 CPU, final HEAD, harmony-defects.json SHA 17fae62ae190c113…. 31 fixtures
+in nine families, nine in-repo methods over the same chroma pipeline (STFT;
+CQT fixed tuning; CQT estimated tuning; + estimated beats; + oracle beats;
+HPSS; low-octave blend; bass weighting; HPSS + bass weighting). Cell = triad
+accuracy (correct / positive ms) / negative false-label rate:
+
+| family | STFT fixed | CQT fixed | CQT + beats | CQT + oracle beats | HPSS + beats | HPSS + bass |
+|---|---|---|---|---|---|---|
+| boundary 0.25–4 s | 0.24 | 0.85 | 0.87 | 0.95 | 0.87 | 0.83 |
+| boundary legato (150 ms) | 0.08 | 0.33 | 0.62 | 1.00 | 0.64 | 0.56 |
+| complex (maj7/min7/dom7/sus/dim/aug) | 0.57 / 0.10 | 1.00 / 0.43 | 0.91 / 0.50 | 0.93 / 0.53 | 0.92 / 0.40 | 0.75 / 0.30 |
+| detune ±25/±40 cents | 0.28 | 1.00 | 0.91 | 0.93 | 0.88 | 0.71 |
+| inversion / strong bass | 0.19 / 0.07 | 1.00 / 1.00 | 0.95 / 0.99 | 0.99 / 1.00 | 0.94 / 0.99 | 0.93 / 0.99 |
+| melody register 60–84 | 0.04 | 1.00 | 0.86 | 0.90 | 0.84 | 0.75 |
+| melody strength .2–.5 | 0.05 | 1.00 | 0.78 | 0.77 | 0.76 | 0.59 |
+
+Findings (synthetic development fixture, not real-song accuracy, no threshold
+adoption): (1) non-triad chords are labelled as triads 43–53 % of the time by
+the CQT variants (STFT 10 %, but only 0.57 triad accuracy): the 24-triad
+vocabulary with the .65/.035 gates does not recognise "outside the
+vocabulary" — the concrete form of "do not force non-Western or complex
+harmony into Western triads"; (2) legato short chords defeat fixed 2 s windows
+(0.33) while beat-adaptive windows recover most (0.62) and true beats all of
+it (1.00); (3) estimated beats degrade under strong melody (0.78 vs 1.00 for
+fixed windows aligned with the chords); (4) STFT collapses under ±25/±40 cent
+detuning (0.28) where tuning-compensated CQT stays at 1.00; bass weighting
+hurts under detuning; (5) a stepwise moving melody at these levels does not
+defeat CQT, unlike the sustained same-register tone of R3/R6 — fixture
+difficulty differs, so neither result generalises. Real accompaniment stems,
+beat references and chord references remain absent.
