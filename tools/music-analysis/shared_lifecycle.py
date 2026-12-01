@@ -115,7 +115,9 @@ def main():
         root,db=fresh('G');rG=run(root,db,fx,expected='0'*64)
         record('G_expected_pin','EXPECTED_CONTENT_MISMATCH; no rows',{'status':rG['status'],'error':rG.get('error'),'db':counts(db)},rG['error'].get('code')=='EXPECTED_CONTENT_MISMATCH' and counts(db)['stage']==0)
         rootA,dbA=fresh('A');con=sqlite3.connect(dbA);payload=con.execute("SELECT payload FROM stage WHERE name='production'").fetchone()[0]
-        con.execute("UPDATE stage SET payload=? WHERE name='production'",(payload.rstrip()[:-1]+' }',));con.commit();con.close()   # still valid JSON, different bytes
+        import re
+        tampered=re.sub(r'"crest_factor":(\d)',r'"crest_factor":9',payload,count=1);assert tampered!=payload   # valid JSON, different value
+        con.execute("UPDATE stage SET payload=? WHERE name='production'",(tampered,));con.commit();con.close()
         rH=run(rootA,dbA,fx);record('H_tamper_payload','replay refuses: stage integrity drift, FAILED, not reused',{'status':rH['status'],'error':rH.get('error')},rH['status']=='FAILED' and 'integrity' in json.dumps(rH.get('error')).lower())
         con=sqlite3.connect(dbA);con.execute("UPDATE stage SET payload=? WHERE name='production'",(payload,));con.execute("UPDATE stage_origin SET receipt_sha256='0'||substr(receipt_sha256,2) WHERE name='production'");con.execute('DELETE FROM completion');con.execute('DELETE FROM completion_binding');con.commit();con.close()
         rH2=run(rootA,dbA,fx);record('H2_tamper_origin','replay refuses: original write receipt drift even with completion rows removed',{'status':rH2['status'],'error':rH2.get('error'),'db':counts(dbA)},rH2['status']=='FAILED' and 'receipt' in json.dumps(rH2.get('error')).lower() and counts(dbA)['completion']==0)
