@@ -443,3 +443,7 @@ R13 exact truncated WAV rejected with zero stage/completion; normal WAV cold/his
 ## E25: Resident CPU practical throughput
 
 R17 qualified two reversed-order paired batches, four prior synthetic files (12s WAV/MP3,15s FLAC,120s WAV), same per-track verification and runtime; all identities/payloads/replay/work counters match, cross-round exact. Mean arm wall ~15.85s isolated ->7.21s resident (~2.20x); memory peak392–413M, 2GiB/no swap/64 tasks bounds. Resident single ledger vs isolated four ledgers; not kernel-only or full GPU pipeline speedup. Readback 48 stage digests/16 completions. Prefer actual bounded multi-track residency over more isolated prototypes. Omni split adapter mocked 2/2 only; no model load or new GPU admission.
+
+## E26: Native Demucs and resident Omni actual synthetic evidence
+
+R19 exact #219 plan, six successful supervised child runs, no new assets or real songs. Native Demucs 2 inputs/8 matched stem hashes, service21.025->10.281s (2.04x); Omni 2 complete matched raw candidate payloads,29.712->16.533s (1.80x), includes silent tail. Actual artifacts rehashed, terminal and four locks free. Component service timings exclude outer pre/post asset checks; not whole pipeline or real-song quality. Torch allocator peaks not whole-device peak. Prefer native multi-track CLI instead of copied DSP; preserve sequential one-model phases. Next actual integrated bounded contract, no unnecessary standalone repeats or silent Whisper skip. Real whole-song durations and references remain unqualified.
