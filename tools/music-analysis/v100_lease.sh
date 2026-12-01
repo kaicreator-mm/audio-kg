@@ -149,6 +149,7 @@ run(){
   done
   # 4. Verify termination before releasing: no control PID and exited/dead/failed.
   while IFS='=' read -r k v; do case $k in ActiveState) active=$v;; SubState) sub=$v;; ControlPID) ctrl=$v;; Result) result=$v;; ExecMainStatus) status=$v;; MemoryPeak) peak=$v;; CPUUsageNSec) cpu=$v;; esac; done < <(systemctl --user show "$UNIT" -p ActiveState -p SubState -p ControlPID -p Result -p ExecMainStatus -p MemoryPeak -p CPUUsageNSec 2>/dev/null)
+  rc=${status:-1};[[ ${rc:-0} == 0 && ${over:-0} == 0 && -z ${status:-} ]] && rc=1   # the service's own exit status, not systemd-run's start status
   [[ ${over:-0} == 1 || ${result:-} == timeout ]] && rc=124
   local tree=false;[[ ${ctrl:-0} == 0 && ${sub:-} =~ ^(exited|dead|failed)$ ]] && tree=true
   local released; released=$(now_ms)

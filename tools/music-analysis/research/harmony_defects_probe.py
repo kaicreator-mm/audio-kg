@@ -41,7 +41,7 @@ def chromas(y):
     cqt=lambda z,**kw:librosa.feature.chroma_cqt(y=z,sr=SR,hop_length=HOP,**kw)
     c0=cqt(y,tuning=0.0);ct=cqt(y,tuning=tuning);low=cqt(y,tuning=tuning,fmin=librosa.note_to_hz('C2'),n_octaves=3);bass=cqt(y,tuning=tuning,fmin=librosa.note_to_hz('C1'),n_octaves=2)
     h=librosa.effects.harmonic(y,margin=3);ch=cqt(h,tuning=tuning);bh=cqt(h,tuning=tuning,fmin=librosa.note_to_hz('C1'),n_octaves=2)
-    return {'stft_fixed':stft,'cqt_fixed':c0,'cqt_tuning_fixed':ct,'hpss_tuning_beat_est':ch,'blend_tuning_beat_est':ct+low,'bass_tuning_beat_est':None,'hpss_bass_tuning_beat_est':None},(ct,low,bass,ch,bh)
+    return {'stft_fixed':stft,'cqt_fixed':c0,'cqt_tuning_fixed':ct,'cqt_tuning_beat_est':ct,'cqt_tuning_beat_oracle':ct,'hpss_tuning_beat_est':ch,'blend_tuning_beat_est':ct+low},(ct,low,bass,ch,bh)
 def estimate(y,method,beats,cache=None):
     d=len(y)/SR
     if np.sqrt(np.mean(y*y))<1e-5:return [(0,d,None)]

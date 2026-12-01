@@ -43,10 +43,12 @@ def run_track(root,db_path,source_id,src,expected_sha,profile,day,pipeline_dir=P
     """One bounded track. ``hooks`` (test harness only) may define
     after_stage(name,status) / before_verify() / before_complete()."""
     root=P(root);work=P(work or root/'work');work.mkdir(parents=True,exist_ok=True);t0=time.perf_counter_ns()
-    runtime=Runtime(pipeline_dir,pins);plan=build_plan(profile,runtime);plan_id=digest(plan)
-    receipt={'format':'shared-cpu-track-receipt/1','status':'FAILED','source_id':source_id,'plan':plan_id,'runtime':runtime.identity,'code':runtime.manifest['candidate_code'],'stages':{},'counts':{},'legacy_fallback':False,'hooks':type(hooks).__name__ if hooks else None}
-    db=None
+    receipt={'format':'shared-cpu-track-receipt/1','status':'FAILED','source_id':source_id,'plan':None,'runtime':None,'code':None,'stages':{},'counts':{},'legacy_fallback':False,'hooks':type(hooks).__name__ if hooks else None}
+    db=None;runtime=None
     try:
+        # A runtime pin mismatch is a fail-closed rejection before any work: no ledger, no snapshot.
+        runtime=Runtime(pipeline_dir,pins);plan=build_plan(profile,runtime);plan_id=digest(plan)
+        receipt.update({'plan':plan_id,'runtime':runtime.identity,'code':runtime.manifest['candidate_code']})
         guard(root,day,profile);db=open_db(db_path)
         with tempfile.TemporaryDirectory(prefix='shared-',dir=work) as td:
             snap=SourceSnapshot(src,td,expected_sha);h=snap.sha256;receipt['content_sha256']=h;receipt['source_size']=snap.size

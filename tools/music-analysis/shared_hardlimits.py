@@ -25,7 +25,7 @@ def main():
     env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',NUMBA_NUM_THREADS='1',CUDA_VISIBLE_DEVICES='',NUMBA_CACHE_DIR=str(work/'numba-cache'),TMPDIR=str(work/'tmp'))
     bounded=str(P(__file__).with_name('bounded_unit.sh'));G=1024**3;M=1024**2
     def unit(name,mem,tasks,secs,cmd):
-        r=subprocess.run(['bash',bounded,name,mem,tasks,str(secs),'--',*cmd],stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,text=True,timeout=secs+120)
+        r=subprocess.run(['bash',bounded,name,mem,tasks,str(secs),'--',*cmd],stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,text=True,timeout=int(secs)+120)
         line=[l for l in r.stdout.splitlines() if l.startswith('{')]
         return json.loads(line[-1]) if line else {'error':r.stderr[-300:]}
     import shutil

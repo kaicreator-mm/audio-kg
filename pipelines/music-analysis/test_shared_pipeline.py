@@ -52,8 +52,8 @@ class Sources(unittest.TestCase):
     def test_recipe_is_producer_order_with_candidate_bound(self):
         from shared_pipeline.context import DecodeContext
         d=DecodeContext.__new__(DecodeContext);d.runtime=type('R',(),{'ffmpeg':P('/usr/bin/ffmpeg')})();d.snapshot=type('S',(),{'path':P('/w/snapshot.wav')})();d.recipe=c.RECIPE
-        self.assertEqual(d.ffmpeg_argv('mono'),['/usr/bin/ffmpeg','-v','error','-nostdin','-i','/w/snapshot.wav','-map','0:a:0','-t','120','-ac','1','-ar','22050','-f','f32le','-'])
-        self.assertEqual(d.ffmpeg_argv('stereo')[8:10],['-ac','2'])
+        self.assertEqual([str(a) for a in d.ffmpeg_argv('mono')],['/usr/bin/ffmpeg','-v','error','-nostdin','-i','/w/snapshot.wav','-map','0:a:0','-t','120','-ac','1','-ar','22050','-f','f32le','-'])
+        self.assertEqual([str(a) for a in d.ffmpeg_argv('stereo')][8:10],['-ac','2'])
     @unittest.skipIf(not AUDIO,'ffmpeg/ffprobe required')
     def test_decoder_cap_timeout_failure(self):
         from shared_pipeline.context import run_decoder

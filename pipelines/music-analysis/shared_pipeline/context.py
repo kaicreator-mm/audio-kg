@@ -61,12 +61,14 @@ def run_decoder(args,timeout,cap_bytes):
             if not chunk:break
             err.extend(chunk);del err[:-4096]
     t=threading.Thread(target=reader,daemon=True);e=threading.Thread(target=errors,daemon=True);t.start();e.start()
-    try:proc.wait(timeout=timeout)
-    except subprocess.TimeoutExpired:_kill_tree(proc);proc.wait(30);raise Reject('DECODER_TIMEOUT',{'timeout_s':timeout}) from None
-    t.join(60);e.join(5);proc.stdout.close();proc.stderr.close()
-    if overflow:raise Reject('DECODE_OUTPUT_EXCEEDS_BOUND',{'cap_bytes':cap_bytes,'saw_at_least':overflow[0]})
-    if proc.returncode!=0:raise Reject('DECODER_FAILED',{'rc':proc.returncode,'stderr':bytes(err).decode('utf-8','replace')[-512:]})
-    return bytes(box)
+    try:
+        try:proc.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:_kill_tree(proc);proc.wait(30);raise Reject('DECODER_TIMEOUT',{'timeout_s':timeout}) from None
+        t.join(60);e.join(5)
+        if overflow:raise Reject('DECODE_OUTPUT_EXCEEDS_BOUND',{'cap_bytes':cap_bytes,'saw_at_least':overflow[0]})
+        if proc.returncode!=0:raise Reject('DECODER_FAILED',{'rc':proc.returncode,'stderr':bytes(err).decode('utf-8','replace')[-512:]})
+        return bytes(box)
+    finally:proc.stdout.close();proc.stderr.close()   # no leaked pipe on any failure path
 
 class DecodeContext:
     """Exact stream/rate/channel recipe, one mono PCM decode, lazy stereo."""
