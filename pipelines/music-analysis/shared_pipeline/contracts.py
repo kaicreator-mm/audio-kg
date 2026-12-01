@@ -6,11 +6,11 @@ MAX_SECONDS=120                        # candidate decode bound (producer: 600)
 MAX_BYTES=64*1024**2
 RETAINED_BUDGET=96*1024**2             # retained immutable arrays, not process RSS
 STAGES=('acoustic','harmony_structure','production')
-# Exact decode recipe: the producer's FFmpeg argument order with -t carrying the
-# candidate bound instead of 600. Part of the plan and every stage identity.
-RECIPE={'format':'shared-decode-recipe/2','stream':'0:a:0',
+# Complete decode to EOF with strict errors and bounded PCM output.
+# Part of the plan and every stage identity.
+RECIPE={'format':'shared-decode-recipe/3','stream':'0:a:0',
         'ffmpeg_options':['-v','error','-nostdin','-xerror'],
-        'input_options':['-map','0:a:0','-t',MAX_SECONDS],
+        'input_options':['-map','0:a:0'],
         'mono':['-ac',1,'-ar',SR,'-f','f32le'],'stereo':['-ac',2,'-ar',SR,'-f','f32le'],'output':'-'}
 # Enforced outside the process by limits.sh / v100_lease.sh (transient unit),
 # never by the Python process itself. Bound into the plan identity.

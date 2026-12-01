@@ -431,3 +431,7 @@ references. Synthetic fixture, no real-song accuracy, no threshold change.
 ## E22: R9 independent scope and R11 candidate correction
 
 #217/7297290130 accepted the existing Whisper terminal measurements and CPU synthetic differential evidence, but rejected shared handoff and CPU readiness. Preserve the original malformed history, distinguish actual results from verified exclusivity. A truncated WAV was previously accepted by both arms; equality is not an integrity criterion. R11 strict WAV and decoder bounds are candidate-only until targeted full runtime tests. Research counterexample/unknown members must remain visible; no caller-supplied digest authorizes knowledge admission. No new real reference, performance, or production claim.
+
+## E23: Complete bounded decoding and cooperative lease state
+
+R12 actual off-device WAV/FLAC/MP3 short nonzero tone mono/stereo decoder outputs match the old recipe; truncated WAV and declared lossless frame mismatch rejected. Decode to EOF under byte cap rather than silently clipping. Relay FFmpeg version differs from qualified runtime; not full candidate/production acceptance. Durable shared lease state/queue and journal tested in isolated fixtures (8/8); real invocation binding, bilateral adoption, historical reconciliation and live adapter remain required. No actual exclusive handoff claim.
