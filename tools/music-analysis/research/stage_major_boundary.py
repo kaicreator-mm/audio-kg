@@ -8,15 +8,16 @@ from stage_major import require,sha,digest,read_json,artifact,PHASES,ishash
 from stage_major_cpu import write
 import pathlib
 P=pathlib.Path
-def request(root,work,name,inputs,plan_sha,runtime,limits,code_sha):
-    require(ishash(plan_sha) and ishash(runtime) and ishash(code_sha),'pins')
+def request(root,work,name,inputs,plan_sha,runtime,limits,code_sha,arm,config_sha):
+    require(ishash(plan_sha) and ishash(runtime) and ishash(code_sha) and ishash(config_sha),'pins')
+    require(arm in ('stage-major','original-isolated'),'arm binding')
     needs=next(n for p,n,o in PHASES if p==name)
     require(list(inputs)==['synthetic-a','synthetic-b'] and all(set(x)==set(needs) for x in inputs.values()),'request inputs')
     for x in inputs.values():
         for k,a in x.items():require(artifact(root/a['path'],k,root)==a,'request artifact drift')
     require(set(limits)=={'memory_max','memory_swap_max','tasks_max','runtime_max_us'} and all(type(v) is int for v in limits.values()) and limits['memory_swap_max']==0 and all(limits[k]>0 for k in ('memory_max','tasks_max','runtime_max_us')),'bounded limits')
     p=work/'request.json'
-    write(p,{'phase':name,'plan':plan_sha,'runtime':runtime,'code_sha256':code_sha,'inputs':inputs,'limits':limits})
+    write(p,{'phase':name,'plan':plan_sha,'runtime':runtime,'code_sha256':code_sha,'arm':arm,'config_sha256':config_sha,'inputs':inputs,'limits':limits})
     p.chmod(0o400)
     return p
 def accept(root,work,req,observed):

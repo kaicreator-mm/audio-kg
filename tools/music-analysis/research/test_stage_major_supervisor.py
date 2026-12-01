@@ -1,0 +1,17 @@
+import unittest
+from stage_major_supervisor import micros,normalize
+class Test(unittest.TestCase):
+    def test_time(self):
+        self.assertEqual(micros('3min'),180000000);self.assertEqual(micros('1min 30s'),90000000)
+        with self.assertRaises(ValueError):micros('infinity')
+    def test_normalize(self):
+        i='a'*32;g='/user.slice/akg.service'
+        s={'InvocationID':i,'ControlGroup':g}
+        e={'InvocationID':i,'ActiveState':'active','SubState':'exited','Result':'success','ExecMainCode':'1','ExecMainStatus':'0','MainPID':'0','ControlPID':'0','MemoryMax':'10000','MemorySwapMax':'0','TasksMax':'8','RuntimeMaxUSec':'20s'}
+        c={'invocation_id':i,'group':g,'memory_max':10000,'memory_swap_max':0,'tasks_max':8,'memory_peak':1000,'swap_peak':0}
+        l={'memory_max':10000,'memory_swap_max':0,'tasks_max':8,'runtime_max_us':20000000}
+        self.assertEqual(normalize(s,e,c,l,'a','b')['memory_peak'],1000)
+        with self.assertRaises(ValueError):normalize(s,e|{'MainPID':'9'},c,l,'a','b')
+        with self.assertRaises(ValueError):normalize(s,e,c|{'swap_peak':1},l,'a','b')
+        with self.assertRaises(ValueError):normalize(s,e,c|{'invocation_id':'b'*32},l,'a','b')
+if __name__=='__main__':unittest.main()

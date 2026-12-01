@@ -14,7 +14,7 @@ class Test(unittest.TestCase):
             inputs[sid]={'source':artifact(p,'source',self.root)}
             d=self.work/sid;d.mkdir();q=d/'prepared.wav';q.write_bytes(p.read_bytes());outputs[sid]={'separation_input':artifact(q,'separation_input',self.root)}
         self.limits={'memory_max':2**31,'memory_swap_max':0,'tasks_max':64,'runtime_max_us':180000000}
-        self.req=request(self.root,self.work,'prepare',inputs,H,H,self.limits,H)
+        self.req=request(self.root,self.work,'prepare',inputs,H,H,self.limits,H,'stage-major',H)
         self.res=self.work/'child-result.json';write(self.res,{'request_sha256':sha(self.req),'runtime':H,'outputs':outputs})
         self.obs={'request_sha256':sha(self.req),'result_sha256':sha(self.res),'invocation_id':'b'*32,'exit_code':0,'result':'success','main_pid':0,'control_pid':0,'active_state':'inactive','effective_limits':self.limits,'memory_peak':1000,'swap_peak':0}
     def test_accept(self):
