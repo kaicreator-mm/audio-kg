@@ -439,3 +439,7 @@ R12 actual off-device WAV/FLAC/MP3 short nonzero tone mono/stereo decoder output
 ## E24: Qualified paired successor and targeted lifecycle verification
 
 R13 exact truncated WAV rejected with zero stage/completion; normal WAV cold/historical comparison failed exact harmony digest. R14 current qualified warmed paired baseline/candidate 4/4 exact mono PCM and all three payload hashes plus replay identities, 120s boundary included. Three historical hashes differ; cause unknown, no loosened comparison. 5/5 targeted reuse/failure/recovery/source drift/pin mismatch tests; no new process-death or limit breach experiment. Existing common flock + post-lock actual resource checks, not complex durable queue; bilateral compatibility not certified. No new GPU inference, production adoption or knowledge truth.
+
+## E25: Resident CPU practical throughput
+
+R17 qualified two reversed-order paired batches, four prior synthetic files (12s WAV/MP3,15s FLAC,120s WAV), same per-track verification and runtime; all identities/payloads/replay/work counters match, cross-round exact. Mean arm wall ~15.85s isolated ->7.21s resident (~2.20x); memory peak392–413M, 2GiB/no swap/64 tasks bounds. Resident single ledger vs isolated four ledgers; not kernel-only or full GPU pipeline speedup. Readback 48 stage digests/16 completions. Prefer actual bounded multi-track residency over more isolated prototypes. Omni split adapter mocked 2/2 only; no model load or new GPU admission.
