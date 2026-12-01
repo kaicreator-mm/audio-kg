@@ -8,7 +8,10 @@ P=pathlib.Path
 def require(ok,msg):
     if not ok:raise ValueError(msg)
 def sha(p):
-    with P(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+    h=hashlib.sha256()
+    with P(p).open('rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
 def local_card(cache):
     return 'name: mm_local_tokenizer\ntokenizer_family: char_tokenizer\ntokenizer: '+json.dumps((cache/'omniASR_tokenizer_written_v2.model').as_uri())+'\n---\nname: mm_local_ctc\nmodel_family: wav2vec2_asr\nmodel_arch: 1b_v2\ncheckpoint: '+json.dumps((cache/'omniASR-CTC-1B-v2.pt').as_uri())+'\ntokenizer_ref: mm_local_tokenizer\n'
 def verify_assets(root,expected_receipt):

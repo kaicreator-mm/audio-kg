@@ -1,0 +1,39 @@
+{
+  "format": "gpu-residency-prospective/1",
+  "synthetic_only": true,
+  "fixture_manifest_sha256": "335e10584c50181436426fd203020f6477823c35f6269c489a077b4d753c46fc",
+  "python_sha256": "859cbadfb597ccfd15156304d3b42b0479983f1b7fc43d7467a0559337159f1c",
+  "worker_sha256": "7537618b9e4d4901c02a7db289c76ae5a0189daec975b6796d3b7fb2f5eaae2e",
+  "producer_manifest_sha256": "9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa",
+  "scripts": {
+    "omni_resident.py": "0b2a8f858e8977258d8ed08ad045539e14c00fd9436ae65a3a12f83da70f49e6",
+    "demucs_resident.py": "b7a811e12306e1b03a95acd9201f67b7efad8fadc33af75c6c0db9bcc0a0d990",
+    "gpu_residency_fixtures.py": "7ef70ddddda31f5dc4f523edf7bc681ab953ffc5cf413bf3a3d27a1e7d27237e",
+    "gpu_residency_probe.py": "88e740f00026daa5976bde86604911bdfe3d27f026a7c0a31838857fd88fb773"
+  },
+  "models": {
+    "omni": {
+      "receipt_sha256": "f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40",
+      "local_card_sha256": "6145204b47a2f3dbcb9aaae827c9d461594d6db0fbeb93913301c33d1e177084"
+    },
+    "demucs": {
+      "receipt_sha256": "8960ce3107a4ab496175c819f958767f1a1efa7e61d5696900c5f76f02c73b6d",
+      "verifier_sha256": "42ce5ede4296c6efc5a99704cd5012b0f87436f9baec1b53acaef89fcd49aed5"
+    }
+  },
+  "proposed_external_limits": {
+    "memory_max_bytes": 12884901888,
+    "memory_swap_max_bytes": 0,
+    "tasks_max": 128,
+    "runtime_max_seconds_per_child": 300,
+    "threads": 1,
+    "gpu_count": 1,
+    "max_processes_per_model": 3
+  },
+  "arm_order": [
+    "isolated:a",
+    "isolated:b",
+    "resident:both"
+  ],
+  "status": "PROSPECTIVE_NOT_ADMITTED"
+}
