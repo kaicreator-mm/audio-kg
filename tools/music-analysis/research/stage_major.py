@@ -81,7 +81,7 @@ def run(plan,root,sources,adapters,guard,validate_final):
         for t in plan['tracks']:
             sid=t['id'];src=P(sources[sid]);require(src.is_absolute() and src.is_file() and not src.is_symlink() and src.stat().st_size<=64*1024**2 and sha(src)==t['sha256'],'source pin')
             # Copy only admitted bytes, not arbitrary remote paths. Bound copy.
-            p=root/sid;p.mkdir();dest=p/'source.wav'
+            p=root/sid;p.mkdir(mode=0o700);dest=p/'source.wav'
             with src.open('rb') as fi,dest.open('xb') as fo:
                 count=0
                 for b in iter(lambda:fi.read(1<<20),b''):
@@ -91,7 +91,7 @@ def run(plan,root,sources,adapters,guard,validate_final):
         for ordinal,(name,needs,outputs) in enumerate(PHASES):
             for r in roles.values():verify_roles(r,root)
             guard(name,'before')
-            work=root/('phase-'+name);work.mkdir()
+            work=root/('phase-'+name);work.mkdir(mode=0o700)
             inputs={sid:{k:r[k] for k in needs} for sid,r in roles.items()}
             # Callback gets serialized copy so it cannot mutate the ledger's refs.
             result=adapters[name](root,work,json.loads(canonical(inputs)))
