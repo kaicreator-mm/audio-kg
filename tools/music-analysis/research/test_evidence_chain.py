@@ -1,5 +1,5 @@
 import unittest
-from evidence_chain import algorithm_output,observe,verify,conflict,interpret,generalize,admit,LEVELS,STATES,digest
+from evidence_chain import algorithm_output,observe,verify,conflict,interpret,generalize,admit,contradict,LEVELS,STATES,digest
 from paired_contracts import candidate_task
 H=lambda c:c*64
 def task(content):
@@ -39,21 +39,34 @@ class T(unittest.TestCase):
         i=interpret([c],'s');self.assertEqual(i['state'],'CONFLICTING')
     def test_cross_song_needs_distinct_songs_and_scope(self):
         def song(c):
-            return interpret([verify(observe(task(c)),ref(c))],'statement '+c)
+            return interpret([verify(observe(task(c)),ref(c))],'statement')
         with self.assertRaises(ValueError):generalize([song('1'),song('1'),song('1')],{'languages':['my'],'musical_context':'x','evidence_count':3})
         with self.assertRaises(ValueError):generalize([song('1'),song('2'),song('3')],{'languages':['my'],'musical_context':'x','evidence_count':2})
         g=generalize([song('1'),song('2'),song('3')],{'languages':['my'],'musical_context':'x','evidence_count':3});self.assertEqual((g['level'],g['state']),('CROSS_SONG_REGULARITY','SUPPORTED'));self.assertEqual(g['authority'],'NOT_ADMITTED')
     def test_counterexample_blocks(self):
         def song(c,state='SUPPORTED'):
             e=verify(observe(task(c)),ref(c))
-            return interpret([e],'statement '+c)
-        ce=song('4')|{'state':'COUNTEREXAMPLE'}
+            return interpret([e],'statement')
+        ce=interpret([contradict(verify(observe(task('4')),ref('4')),'statement')],'statement')
         g=generalize([song('1'),song('2'),song('3')],{'languages':['my'],'musical_context':'x','evidence_count':3},[ce]);self.assertEqual(g['state'],'COUNTEREXAMPLE')
         with self.assertRaises(ValueError):admit(g,{'gate':'INDEPENDENT','review_receipt_sha256':H('d'),'accepted_claims':1})
         g2=generalize([song('1'),song('2'),song('3')],{'languages':['my'],'musical_context':'x','evidence_count':3})
         with self.assertRaises(ValueError):admit(song('1'),{'gate':'INDEPENDENT','review_receipt_sha256':H('d'),'accepted_claims':1})   # single song can never be admitted
         with self.assertRaises(ValueError):admit(g2,{'gate':'SELF','review_receipt_sha256':H('d'),'accepted_claims':1})
-        a=admit(g2,{'gate':'INDEPENDENT','review_receipt_sha256':H('d'),'accepted_claims':1});self.assertEqual(a['authority'],'ADMITTED');self.assertEqual(g2['authority'],'NOT_ADMITTED')   # original unchanged
+        with self.assertRaises(ValueError):admit(g2,{'gate':'INDEPENDENT','review_receipt_sha256':H('d'),'accepted_claims':1})   # original unchanged
+    def test_member_counterexample_unknown(self):
+        a=interpret([verify(observe(task('1')),ref())],'statement')
+        b=interpret([contradict(verify(observe(task('2')),ref('2')),'statement')],'statement')
+        c=interpret([verify(observe(task('3')),ref('3',applicability='UNCERTAIN'))],'statement')
+        scope={'languages':['my'],'musical_context':'x','evidence_count':1}
+        g=generalize([a,b,c],scope)
+        self.assertEqual(g['state'],'COUNTEREXAMPLE')
+        self.assertEqual(g['supporting_songs'],[H('1')])
+        self.assertIn(digest(b),g['counterexamples'])
+        self.assertIn(digest(c),g['unresolved'])
+        with self.assertRaises(ValueError):generalize([a,b,c],scope|{'evidence_count':3})
+        self.assertEqual(generalize([a],scope)['state'],'UNKNOWN')
+        with self.assertRaises(ValueError):generalize([a,interpret([verify(observe(task('2')),ref('2'))],'other')],scope|{'evidence_count':2})
     def test_binding_tamper_rejected(self):
         t=task('1');t['content_sha']='zz'
         with self.assertRaises(ValueError):observe(t)

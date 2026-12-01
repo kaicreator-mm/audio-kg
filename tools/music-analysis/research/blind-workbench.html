@@ -76,6 +76,7 @@ let draft=null,by=null,files=null,current=null,verified=false,url=null,generatio
 // selection supersedes older ones, which then must not touch state or status.
 class Stale extends Error{}
 function fresh(g){if(g!==generation)throw new Stale('superseded load');}
+async function guarded(g,fn){try{const v=await fn();fresh(g);return v;}catch(e){fresh(g);throw e;}}
 function status(t){$('status').textContent=t;}
 function clearAudio(){if(url)URL.revokeObjectURL(url);url=null;$('audio').pause();$('audio').removeAttribute('src');$('audio').load();verified=false;$('save').disabled=true;}
 function updateProgress(){const n=draft.units.filter(x=>x.listened).length;$('progress').textContent=n+'/'+draft.units.length+' units with declared listening (not independently verified)';}
@@ -92,8 +93,8 @@ async function selectUnit(){
   const f=files.get(by.get(id).filename);
   if(!f){status('Missing WAV: select the authorized clip files again.');return;}
   require(f.size<=4000000,'clip size bound');
-  const h=await sha(await f.arrayBuffer());
-  if(g!==generation)return;
+  const buf=await guarded(g,()=>f.arrayBuffer());fresh(g);
+  const h=await guarded(g,()=>sha(buf));fresh(g);
   require(h===r.clip_sha256,'WAV SHA-256 mismatch; do not annotate');
   url=URL.createObjectURL(f);$('audio').src=url;verified=true;$('save').disabled=false;
   status('WAV SHA-256 verified for current opaque unit. Actual listening remains your responsibility.');
@@ -104,10 +105,10 @@ async function load(){
   // clip list of this click are one batch and are never combined with a later selection.
   const m=$('manifest').files[0],d=$('draft').files[0],pin=$('pin').value.trim(),clips=[...$('clips').files];
   require(m&&d&&hex(pin)&&m.size<=1024*1024&&d.size<=8*1024*1024,'select bounded manifest and draft');
-  const buf=await m.arrayBuffer();fresh(g);
-  require(await sha(buf)===pin,'manifest SHA-256 mismatch');fresh(g);
+  const buf=await guarded(g,()=>m.arrayBuffer());fresh(g);
+  const hash=await guarded(g,()=>sha(buf));fresh(g);require(hash===pin,'manifest SHA-256 mismatch');
   const manifest=JSON.parse(new TextDecoder().decode(buf));
-  const x=JSON.parse(await d.text());fresh(g);
+  const raw=await guarded(g,()=>d.text());fresh(g);const x=JSON.parse(raw);
   const b=verifyShape(manifest,x,pin);
   const f=new Map();for(const item of clips){require(!f.has(item.name),'duplicate WAV filename');f.set(item.name,item);}
   draft=x;by=b;files=f;$('unit').replaceChildren();

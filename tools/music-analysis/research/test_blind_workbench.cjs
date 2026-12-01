@@ -28,3 +28,14 @@ assert.ok((load.match(/fresh\(g\)/g)||[]).length>=3);
 assert.ok(js.includes('if(e instanceof Stale)return'),'stale errors do not touch status');
 assert.ok(js.includes("require(draft,'load a draft first')"),'unit selection requires a loaded draft');
 console.log('WORKBENCH_SYNTAX_AND_10_CONTRACT_ASSERTIONS_PASS (+7 P2-02 load-generation assertions)');
+
+(async()=>{
+ const c=vm.createContext({});vm.runInContext('let generation=0;'+js.slice(js.indexOf('class Stale'),js.indexOf('function status(t)'))+';function next(){generation++;}',c);
+ let reject;const old=new Promise((_,r)=>reject=r);c.old=old;
+ const p=vm.runInContext('guarded(0,()=>old)',c);vm.runInContext('next()',c);reject(Error('old read failed'));
+ await assert.rejects(p,e=>e.constructor.name==='Stale');
+ await assert.rejects(vm.runInContext("guarded(1,()=>Promise.reject(Error('current failure')))",c),/current failure/);
+ let resolve;const delayed=new Promise(r=>resolve=r);c.delayed=delayed;
+ const q=vm.runInContext('guarded(1,()=>delayed)',c);vm.runInContext('next()',c);resolve('old digest');await assert.rejects(q,e=>e.constructor.name==='Stale');
+ console.log('STALE_REJECTED_AND_RESOLVED_AWAIT_3_PASS');
+})().catch(e=>{console.error(e);process.exitCode=1});

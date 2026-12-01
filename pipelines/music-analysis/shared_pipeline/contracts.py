@@ -8,8 +8,8 @@ RETAINED_BUDGET=96*1024**2             # retained immutable arrays, not process 
 STAGES=('acoustic','harmony_structure','production')
 # Exact decode recipe: the producer's FFmpeg argument order with -t carrying the
 # candidate bound instead of 600. Part of the plan and every stage identity.
-RECIPE={'format':'shared-decode-recipe/1','stream':'0:a:0',
-        'ffmpeg_options':['-v','error','-nostdin'],
+RECIPE={'format':'shared-decode-recipe/2','stream':'0:a:0',
+        'ffmpeg_options':['-v','error','-nostdin','-xerror'],
         'input_options':['-map','0:a:0','-t',MAX_SECONDS],
         'mono':['-ac',1,'-ar',SR,'-f','f32le'],'stereo':['-ac',2,'-ar',SR,'-f','f32le'],'output':'-'}
 # Enforced outside the process by limits.sh / v100_lease.sh (transient unit),

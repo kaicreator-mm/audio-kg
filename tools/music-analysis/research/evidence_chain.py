@@ -43,6 +43,11 @@ def verify(observation,reference):
     check(reference['applicability'] in ('APPLICABLE','NOT_APPLICABLE','UNCERTAIN'),'applicability state')
     state={'NOT_APPLICABLE':'NOT_APPLICABLE','UNCERTAIN':'UNKNOWN','APPLICABLE':'SUPPORTED'}[reference['applicability']]
     return observation|{'level':'VERIFIED_EVENT','state':state,'reference':{'kind':reference['kind'],'receipt_sha256':reference['receipt_sha256'],'source':reference['source'],'interval_ms':[a,b]},'scope':{'content_sha':reference['content_sha'],'interval_ms':[a,b]}}
+def contradict(event,statement):
+    """Structural research polarity, not authenticated truth."""
+    check(event.get('level')=='VERIFIED_EVENT' and event.get('state')=='SUPPORTED' and event.get('authority')=='NOT_ADMITTED','event only')
+    check(isinstance(statement,str) and bool(statement.strip()),'statement')
+    return event|{'state':'COUNTEREXAMPLE','contradicted_statement':statement,'parent_event':digest(event)}
 def conflict(*events):
     """Verified events of one content that disagree: CONFLICTING, never resolved here."""
     check(len(events)>=2 and all(e.get('level')=='VERIFIED_EVENT' for e in events),'conflict needs verified events')
@@ -55,24 +60,33 @@ def interpret(song_events,statement,counterexamples=()):
     check(isinstance(song_events,list) and bool(song_events) and all(e.get('level')=='VERIFIED_EVENT' for e in song_events),'verified events only')
     songs={e['binding']['content_sha'] for e in song_events};check(len(songs)==1,'one song only')
     check(all(isinstance(c,dict) and c.get('level')=='SONG_INTERPRETATION' and c['content_sha'] in songs for c in counterexamples),'counterexamples belong to the song')
+    check(all(e.get('authority')=='NOT_ADMITTED' and e.get('acceptedClaims')==0 and e.get('state') in STATES and (e['state']!='COUNTEREXAMPLE' or e.get('contradicted_statement')==statement) for e in song_events),'event state/scope')
+    check(all(c.get('state')=='COUNTEREXAMPLE' and c.get('statement')==statement for c in counterexamples),'counterexample proposition')
     supported=any(e['state']=='SUPPORTED' for e in song_events)
-    state='CONFLICTING' if any(e['state']=='CONFLICTING' for e in song_events) else 'COUNTEREXAMPLE' if counterexamples and supported else 'UNKNOWN' if not supported else 'SUPPORTED'
+    state='CONFLICTING' if any(e['state']=='CONFLICTING' for e in song_events) else 'COUNTEREXAMPLE' if counterexamples or any(e['state']=='COUNTEREXAMPLE' for e in song_events) else 'UNKNOWN' if not supported or any(e['state']!='SUPPORTED' for e in song_events) else 'SUPPORTED'
     return base('SONG_INTERPRETATION',state=state,content_sha=next(iter(songs)),statement=statement,events=[digest(e) for e in song_events],counterexamples=[digest(c) for c in counterexamples],scope={'kind':'SINGLE_SONG','content_sha':next(iter(songs))})
 def generalize(interpretations,applicability,counterexamples=(),min_songs=3):
     """Level 5: a cross-song regularity from single-song interpretations.
     Needs distinct songs, an explicit scope and no counterexample inside it."""
     check(isinstance(applicability,dict) and set(applicability)=={'languages','musical_context','evidence_count'} and isinstance(applicability['languages'],list) and bool(applicability['languages']) and isinstance(applicability['musical_context'],str) and bool(applicability['musical_context'].strip()),'applicability scope')
     check(type(min_songs) is int and min_songs>=2 and isinstance(interpretations,list) and all(i.get('level')=='SONG_INTERPRETATION' for i in interpretations),'interpretations only')
-    songs=sorted({i['content_sha'] for i in interpretations});check(len(songs)>=min_songs,'not enough distinct songs')
-    check(applicability['evidence_count']==len(songs),'evidence count equals distinct songs')
-    check(all(isinstance(c,dict) and c.get('level')=='SONG_INTERPRETATION' and c.get('state')=='COUNTEREXAMPLE' for c in counterexamples),'counterexamples are single-song interpretations')
-    supported=any(i['state']=='SUPPORTED' for i in interpretations)
-    state='CONFLICTING' if any(i['state']=='CONFLICTING' for i in interpretations) else 'COUNTEREXAMPLE' if counterexamples and supported else 'UNKNOWN' if not supported else 'SUPPORTED'
-    return base('CROSS_SONG_REGULARITY',state=state,statement='see member interpretations',regularity=None,applicability=applicability,songs=songs,members=[digest(i) for i in interpretations],counterexamples=[digest(c) for c in counterexamples])
+    members=list(interpretations)+list(counterexamples)
+    check(bool(interpretations) and all(isinstance(m,dict) and m.get('level')=='SONG_INTERPRETATION' and m.get('authority')=='NOT_ADMITTED' and type(m.get('acceptedClaims')) is int and m['acceptedClaims']==0 and m.get('state') in STATES and is_digest(m.get('content_sha')) and m.get('scope')=={'kind':'SINGLE_SONG','content_sha':m['content_sha']} and isinstance(m.get('events'),list) and bool(m['events']) and all(is_digest(h) for h in m['events']) and isinstance(m.get('counterexamples'),list) and all(is_digest(h) for h in m['counterexamples']) for m in members),'bound member records')
+    statement=interpretations[0]['statement']
+    check(isinstance(statement,str) and bool(statement.strip()) and all(m.get('statement')==statement for m in members),'same proposition')
+    check(all(m['state']=='COUNTEREXAMPLE' for m in counterexamples),'counterexample polarity')
+    songs=sorted({m['content_sha'] for m in members})
+    supported=sorted({m['content_sha'] for m in members if m['state']=='SUPPORTED' and not m['counterexamples']})
+    check(type(applicability['evidence_count']) is int and applicability['evidence_count']==len(supported),'distinct supporting songs')
+    check(all(isinstance(v,str) and bool(v.strip()) for v in applicability['languages']),'language scope')
+    conflicts=[digest(m) for m in members if m['state']=='CONFLICTING']
+    negative=sorted({digest(m) for m in members if m['state']=='COUNTEREXAMPLE' or m['counterexamples']})
+    unknown=[digest(m) for m in members if m['state'] in ('UNKNOWN','NOT_APPLICABLE')]
+    state='CONFLICTING' if conflicts else 'COUNTEREXAMPLE' if negative else 'UNKNOWN' if unknown or len(supported)<min_songs else 'SUPPORTED'
+    return base('CROSS_SONG_REGULARITY',state=state,statement=statement,regularity=None,applicability=json.loads(canon(applicability)),songs=songs,supporting_songs=supported,members=[digest(m) for m in members],counterexamples=negative,conflicts=conflicts,unresolved=unknown)
 def admit(record,decision):
-    """Only the independent gate may move a record to ADMITTED; it refuses
-    anything below a SUPPORTED cross-song regularity or with counterexamples."""
-    check(isinstance(decision,dict) and set(decision)=={'gate','review_receipt_sha256','accepted_claims'} and decision['gate']=='INDEPENDENT' and is_digest(decision['review_receipt_sha256']),'independent decision shape')
-    check(record.get('level')=='CROSS_SONG_REGULARITY' and record.get('state')=='SUPPORTED' and not record.get('counterexamples'),'admission preconditions')
-    return record|{'authority':'ADMITTED','acceptedClaims':decision['accepted_claims']}
+    """No authenticated admission path in this research helper.
+    Existing knowledge_consumption gate must authenticate reference and
+    exact record/statement/scope decision receipts; a digest is not authority."""
+    raise ValueError('RESEARCH_ONLY_USE_AUTHENTICATED_KNOWLEDGE_ADMISSION')
 def status(record):return {'level':record['level'],'state':record['state'],'authority':record['authority']}

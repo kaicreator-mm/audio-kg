@@ -19,6 +19,12 @@ def candidate_code(package_dir=P(__file__).resolve().parent):
 class Runtime:
     def __init__(self,pipeline_dir,expected=None):
         self.pipeline_dir=P(pipeline_dir).resolve();self.expected=dict(expected or {})
+        for name in ('language_profile','knowledge_consumption.runtime','knowledge_consumption.integrity','knowledge_consumption.observation'):
+            module=sys.modules.get(name)
+            if module is not None:
+                location=P(module.__file__).resolve()
+                required=self.pipeline_dir.joinpath(*name.split('.')).with_suffix('.py').resolve()
+                if location!=required:raise Reject('PRODUCER_IMPORT_PATH_MISMATCH',name)
         unknown=set(self.expected)-set(PINS)
         if unknown:raise Reject('RUNTIME_PIN_UNKNOWN',sorted(unknown))
         self.manifest=self._build();self.identity=digest(self.manifest);actual=self.pins()

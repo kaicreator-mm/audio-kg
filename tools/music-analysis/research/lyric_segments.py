@@ -67,6 +67,11 @@ def diagnostics(stitched):
 def concat(parts,duration):
     """Deterministic concatenation of backend segments in clip time; rejects
     overlap between consecutive parts rather than silently merging them."""
-    out=[]
-    for p in parts:_validated(p,duration);out.extend(p)
+    check(isinstance(parts,list),'parts')
+    out=[];end=0.
+    for p in parts:
+        _validated(p,duration)
+        if not p:continue
+        check(p[0]['start']>=end,'overlap between consecutive parts')
+        end=max(s['end'] for s in p);out.extend(p)
     return stitch(out,duration)

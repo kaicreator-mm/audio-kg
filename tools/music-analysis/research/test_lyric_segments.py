@@ -40,4 +40,8 @@ class T(unittest.TestCase):
         self.assertEqual(key('a. ဘာ'), 'aဘာ');self.assertEqual(key('၁၂။'),'')
     def test_concat_parts(self):
         self.assertEqual(concat([[{'start':0,'end':2,'text':'x'}],[{'start':2,'end':4,'text':'y'}]],10)['text'],'x y')
+    def test_concat_cross_part_overlap(self):
+        a=[{'start':0,'end':3,'text':'a'}];b=[{'start':2,'end':4,'text':'b'}]
+        with self.assertRaises(ValueError):concat([a,b],20)
+        self.assertEqual(stitch(a+b,20)['status'],'STITCHED_CANDIDATE')
 if __name__=='__main__':unittest.main()

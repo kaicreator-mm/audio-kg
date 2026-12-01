@@ -409,7 +409,7 @@ Two projects on one V100 with separate lock files will collide: each sees
 its own lock free. A neutral shared lease that also takes the other
 project's existing lock files, records the holder persistently and waits
 behind running waves (with a settle re-check, because a controller chains
-waves with gaps shorter than a poll) is what actually prevents overlap.
+waves with gaps shorter than a poll) is a proposed mutual exclusion mechanism; R9 independent review #217 found incomplete handoff and serialization evidence. Do not claim prevention until both controllers adopt a validated successor.
 Expect the other project's chain to run for long stretches; queue bounded
 batches behind it instead of competing, and keep CPU-heavy differential
 runs out of its high-CPU phases. Measure idleness from GPU memory, compute
@@ -427,3 +427,7 @@ fixed 2 s windows (0.33) but not beat-adaptive windows (0.62; true beats
 on complex or non-Western material as UNVERIFIED until an abstention class
 for out-of-vocabulary harmony is validated against independent chord
 references. Synthetic fixture, no real-song accuracy, no threshold change.
+
+## E22: R9 independent scope and R11 candidate correction
+
+#217/7297290130 accepted the existing Whisper terminal measurements and CPU synthetic differential evidence, but rejected shared handoff and CPU readiness. Preserve the original malformed history, distinguish actual results from verified exclusivity. A truncated WAV was previously accepted by both arms; equality is not an integrity criterion. R11 strict WAV and decoder bounds are candidate-only until targeted full runtime tests. Research counterexample/unknown members must remain visible; no caller-supplied digest authorizes knowledge admission. No new real reference, performance, or production claim.
