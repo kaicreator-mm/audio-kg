@@ -1,6 +1,7 @@
 """Shared CPU candidate contracts. Stdlib parts run anywhere; audio/decoder
 parts need the pinned FFmpeg and librosa (qualified CPU host)."""
-import json,os,pathlib,subprocess,sys,tempfile,unittest
+import json,os,pathlib,subprocess,sys,tempfile,unittest,wave
+from unittest.mock import patch
 P=pathlib.Path
 HERE=P(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
@@ -42,30 +43,37 @@ class Ledger(unittest.TestCase):
         self.assertEqual(e.exception.code,'COMPLETION_CONFLICT');self.assertEqual(self.db.execute('SELECT count(*) FROM completion').fetchone()[0],1)
 import shutil
 AUDIO=shutil.which('ffmpeg') and shutil.which('ffprobe')
-try:
-    import librosa;LIBROSA=True
-except ImportError:LIBROSA=False
-@unittest.skipUnless(LIBROSA,'librosa required (qualified CPU host)')
 class Sources(unittest.TestCase):
     def setUp(self):self.t=tempfile.TemporaryDirectory();self.root=P(self.t.name)
     def tearDown(self):self.t.cleanup()
-    def test_recipe_is_producer_order_with_candidate_bound(self):
-        from shared_pipeline.context import DecodeContext
-        d=DecodeContext.__new__(DecodeContext);d.runtime=type('R',(),{'ffmpeg':P('/usr/bin/ffmpeg')})();d.snapshot=type('S',(),{'path':P('/w/snapshot.wav')})();d.recipe=c.RECIPE
-        self.assertEqual([str(a) for a in d.ffmpeg_argv('mono')],['/usr/bin/ffmpeg','-v','error','-nostdin','-i','/w/snapshot.wav','-map','0:a:0','-t','120','-ac','1','-ar','22050','-f','f32le','-'])
-        self.assertEqual([str(a) for a in d.ffmpeg_argv('stereo')][10:12],['-ac','2'])
-    @unittest.skipIf(not AUDIO,'ffmpeg/ffprobe required')
+    def test_recipe_v3_complete_bounded_decode(self):
+        from shared_pipeline.bounded_input import decode_pcm
+        snap=type('S',(),{'path':P('/w/snapshot.wav')})()
+        meta={'duration_s':1.,'codec':'pcm_s16le','sample_rate':22050}
+        exact={'duration_ts':22050,'time_base':'1/22050'}
+        for mode,channels in [('mono',1),('stereo',2)]:
+            raw=bytes(c.SR*4*channels)
+            with patch('shared_pipeline.bounded_input.run_decoder',return_value=raw) as decoder:
+                self.assertEqual(decode_pcm(snap,P('/usr/bin/ffmpeg'),meta,exact,mode),raw)
+                args,timeout,cap=decoder.call_args.args
+                self.assertEqual(list(map(str,args)),['/usr/bin/ffmpeg','-v','error','-nostdin','-xerror','-i','/w/snapshot.wav','-map','0:a:0','-ac',str(channels),'-ar','22050','-f','f32le','-'])
+                self.assertEqual((timeout,cap),(120,c.MAX_SECONDS*c.SR*4*channels))
+        self.assertEqual(c.RECIPE['format'],'shared-decode-recipe/3')
     def test_decoder_cap_timeout_failure(self):
-        from shared_pipeline.context import run_decoder
+        from shared_pipeline.bounded_input import run_decoder
         with self.assertRaises(Reject) as e:run_decoder([sys.executable,'-c','import sys;sys.stdout.buffer.write(b"x"*1000000)'],30,1000)
         self.assertEqual(e.exception.code,'DECODE_OUTPUT_EXCEEDS_BOUND')
         with self.assertRaises(Reject) as e:run_decoder([sys.executable,'-c','import time;time.sleep(5)'],1,10**6)
         self.assertEqual(e.exception.code,'DECODER_TIMEOUT')
         with self.assertRaises(Reject) as e:run_decoder([sys.executable,'-c','import sys;sys.exit(3)'],30,10**6)
+        self.assertEqual(e.exception.code,'DECODER_FAILED')
+        with self.assertRaises(Reject) as e:run_decoder([sys.executable,'-c','import sys;sys.stderr.write("decode error");sys.stdout.buffer.write(b"ok")'],30,10**6)
         self.assertEqual(e.exception.code,'DECODER_FAILED');self.assertEqual(run_decoder([sys.executable,'-c','import sys;sys.stdout.buffer.write(b"ok")'],30,10**6),b'ok')
     def test_snapshot_bounds_and_drift(self):
-        from shared_pipeline.context import SourceSnapshot
-        src=self.root/'a.wav';src.write_bytes(b'12345')
+        from shared_pipeline.bounded_input import SourceSnapshot
+        src=self.root/'a.wav'
+        with wave.open(str(src),'wb') as w:
+            w.setparams((1,2,22050,22050,'NONE',''));w.writeframes(bytes(44100))
         with self.assertRaises(Reject) as e:SourceSnapshot(src,self.root,H('0'))
         self.assertEqual(e.exception.code,'EXPECTED_CONTENT_MISMATCH')
         big=self.root/'big.wav'
@@ -74,8 +82,9 @@ class Sources(unittest.TestCase):
         self.assertEqual(e.exception.code,'SOURCE_SIZE_OUT_OF_PROFILE')
         empty=self.root/'e.wav';empty.write_bytes(b'')
         with self.assertRaises(Reject):SourceSnapshot(empty,self.root)
-        snap=SourceSnapshot(src,self.root);self.assertEqual(oct(snap.path.stat().st_mode&0o777),'0o400');self.assertFalse(snap.path.stat().st_mode&0o222)
-        src.write_bytes(b'12346')
+        work=self.root/'valid';work.mkdir()
+        snap=SourceSnapshot(src,work);self.assertEqual(oct(snap.path.stat().st_mode&0o777),'0o400');self.assertFalse(snap.path.stat().st_mode&0o222)
+        with src.open('ab') as f:f.write(b'x')
         with self.assertRaises(Reject) as e:snap.verify_original()
         self.assertEqual(e.exception.code,'ORIGINAL_STAT_DRIFT')
 if __name__=='__main__':unittest.main()
