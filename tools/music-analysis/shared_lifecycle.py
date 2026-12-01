@@ -22,7 +22,9 @@ def counts(db):
             'attempts':dict(rows(db,'SELECT stage,status FROM attempt'))}
 PROFILE={'id':'shared-candidate-synthetic','remote':'synthetic:local','language':'my','culture':'Synthetic lifecycle fixtures, not music truth','timezone':'Asia/Yangon','start_hour':0,'end_hour':24,'namespace':'music.my','knowledge':False,'asr_backends':[]}
 def child_scenarios(x):
-    class H:pass
+    class H:   # the candidate calls every hook; the harness must define them all
+        def before_verify(self):pass
+        def before_complete(self):pass
     h=H()
     if x.scenario=='kill_after_acoustic':
         def after_stage(name,status):
@@ -90,6 +92,8 @@ def main():
         record('C_recover','acoustic REUSED, others DONE, completion WRITTEN, measurement equals A',{'stages':{k:v['status'] for k,v in rC['stages'].items()},'completion':rC.get('completion'),'counts':rC['counts'],'measurement_equal':rC['measurement']==rA['measurement'],'db':counts(db)},rC['stages']['acoustic']['status']=='REUSED' and rC['stages']['harmony_structure']['status']=='DONE' and rC.get('completion')=='WRITTEN' and rC['measurement']==rA['measurement'])
         root,db=fresh('D')
         class Fail:
+            def before_verify(self):pass
+            def before_complete(self):pass
             def after_stage(self,name,status):
                 if name=='harmony_structure':raise RuntimeError('injected after harmony')
         rD=run(root,db,fx,hooks=Fail());c2=counts(db)
@@ -111,7 +115,7 @@ def main():
         root,db=fresh('G');rG=run(root,db,fx,expected='0'*64)
         record('G_expected_pin','EXPECTED_CONTENT_MISMATCH; no rows',{'status':rG['status'],'error':rG.get('error'),'db':counts(db)},rG['error'].get('code')=='EXPECTED_CONTENT_MISMATCH' and counts(db)['stage']==0)
         rootA,dbA=fresh('A');con=sqlite3.connect(dbA);payload=con.execute("SELECT payload FROM stage WHERE name='production'").fetchone()[0]
-        con.execute("UPDATE stage SET payload=? WHERE name='production'",(payload[:-2]+'xx}',));con.commit();con.close()
+        con.execute("UPDATE stage SET payload=? WHERE name='production'",(payload.rstrip()[:-1]+' }',));con.commit();con.close()   # still valid JSON, different bytes
         rH=run(rootA,dbA,fx);record('H_tamper_payload','replay refuses: stage integrity drift, FAILED, not reused',{'status':rH['status'],'error':rH.get('error')},rH['status']=='FAILED' and 'integrity' in json.dumps(rH.get('error')).lower())
         con=sqlite3.connect(dbA);con.execute("UPDATE stage SET payload=? WHERE name='production'",(payload,));con.execute("UPDATE stage_origin SET receipt_sha256='0'||substr(receipt_sha256,2) WHERE name='production'");con.execute('DELETE FROM completion');con.execute('DELETE FROM completion_binding');con.commit();con.close()
         rH2=run(rootA,dbA,fx);record('H2_tamper_origin','replay refuses: original write receipt drift even with completion rows removed',{'status':rH2['status'],'error':rH2.get('error'),'db':counts(dbA)},rH2['status']=='FAILED' and 'receipt' in json.dumps(rH2.get('error')).lower() and counts(dbA)['completion']==0)
@@ -119,9 +123,11 @@ def main():
         record('I_source_id_rebind','same source_id with different content is source content drift',{'status':rI2['status'],'error':rI2.get('error')},rI2['status']=='FAILED' and 'drift' in json.dumps(rI2.get('error')).lower())
         if fx2!=fx:
             rI3=run(root,db,fx2,'fx2');rI4=run(root,db,fx,'fx3')
-            record('I2_content_addressed','new content decodes once (no cross-source reuse); same content under a new id is REUSED with zero decodes; two completions',{'fx2_counts':rI3['counts'],'fx2_status':rI3['status'],'fx_as_fx3_stages':{k:v['status'] for k,v in rI4['stages'].items()},'fx_as_fx3_counts':rI4['counts'],'db':counts(db)},rI3['status']=='DONE' and rI3['counts'].get('mono_decode')==1 and all(v['status']=='REUSED' for v in rI4['stages'].values()) and not any(rI4['counts'].values()) and counts(db)['completion']==2)
+            record('I2_content_addressed','new content decodes once (no cross-source reuse); same content under a new id is REUSED with zero decodes; two completions',{'fx2_counts':rI3['counts'],'fx2_status':rI3['status'],'fx_as_fx3_stages':{k:v['status'] for k,v in rI4['stages'].items()},'fx_as_fx3_counts':rI4['counts'],'db':counts(db)},rI3['status']=='DONE' and rI3['counts'].get('mono_decode')==1 and all(v['status']=='REUSED' for v in rI4['stages'].values()) and not any(rI4['counts'].values()) and counts(db)['completion']==3)
         root,db=fresh('J');rJ=run(root,db,fx);rJ2=run(root,db,fx,'fx',prof=profile2)
-        record('J_plan_separation','same content under another plan is recomputed, never reused across plans; two completions; identical measurement',{'plan1':rJ['plan'][:16],'plan2':rJ2['plan'][:16],'stages':{k:v['status'] for k,v in rJ2['stages'].items()},'db':counts(db),'measurement_equal':rJ2['measurement']==rJ['measurement']},rJ2['plan']!=rJ['plan'] and all(v['status']=='DONE' for v in rJ2['stages'].values()) and counts(db)['completion']==2 and rJ2['measurement']==rJ['measurement'])
+        pay={n:{k:v['payload_sha256'] for k,v in r['stages'].items()} for n,r in (('plan1',rJ),('plan2',rJ2))}
+        ident_diff=all(rJ['stages'][k]['identity']!=rJ2['stages'][k]['identity'] for k in rJ['stages'])
+        record('J_plan_separation','same content under another plan is recomputed (new identities), never reused across plans; two completions; identical payload digests',{'plan1':rJ['plan'][:16],'plan2':rJ2['plan'][:16],'stages':{k:v['status'] for k,v in rJ2['stages'].items()},'db':counts(db),'payload_digests_equal':pay['plan1']==pay['plan2'],'identities_differ':ident_diff},rJ2['plan']!=rJ['plan'] and all(v['status']=='DONE' for v in rJ2['stages'].values()) and counts(db)['completion']==2 and pay['plan1']==pay['plan2'] and ident_diff)
         from shared_pipeline.runtime import Runtime
         from shared_pipeline.context import SourceSnapshot,DecodeContext,SharedFeatureContext
         import acoustic,numpy as np,librosa

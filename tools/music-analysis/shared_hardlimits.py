@@ -63,7 +63,9 @@ def main():
     root,db=fresh('tasks4')
     u=unit('akg-hl-tasks4',str(2*G),'4','600',candidate(root,db));receipt=root/'receipt.json'
     data=json.loads(receipt.read_text()) if receipt.is_file() else {}
-    ok=(u.get('result')=='success' and data.get('status')=='DONE' and completion_rows(db)==1) or (u.get('result')!='success' and completion_rows(db)==0)
+    status=str(u.get('exec_main_status',''))
+    # Either a full success, or a clean refusal/abort: non-zero exit and no completion row.
+    ok=(status=='0' and data.get('status')=='DONE' and completion_rows(db)==1) or (status not in ('0','') and completion_rows(db)==0)
     record('3_tasks_max_4',u.get('limits'),'success with all stages or clean failure; no partial completion',u,{'status':data.get('status'),'stages':{k:v['status'] for k,v in data.get('stages',{}).items()},'completion_rows':completion_rows(db)},ok)
     report['status']='PASS' if all(s['pass'] for s in report['scenarios']) else 'FAIL';report['failed']=[s['scenario'] for s in report['scenarios'] if not s['pass']]
     if x.out:
