@@ -1,0 +1,91 @@
+"""Concrete CPU-side phase helpers; no GPU or production dispatch."""
+import json,pathlib,subprocess
+from stage_major import canonical,digest,sha,require,artifact,STEMS
+P=pathlib.Path
+def write(path,payload):
+    path=P(path)
+    with path.open('x',encoding='utf-8') as f:f.write(canonical(payload))
+    return str(path)
+def transcode(ffmpeg,expected_sha,src,dst,rate,ch):
+    require(sha(ffmpeg)==expected_sha,'FFmpeg identity')
+    # Same original transcode argument order and PCM recipe; admitted
+    # source <=120s, so -t600 is not a truncation within this profile.
+    require(not dst.exists(),'fresh output')
+    subprocess.run([str(ffmpeg),'-nostdin','-v','error','-i',str(src),'-map','0:a:0','-t','600','-ac',str(ch),'-ar',str(rate),'-c:a','pcm_s16le',str(dst)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
+    require(sha(ffmpeg)==expected_sha,'FFmpeg drift')
+def prepare(root,work,inputs,ffmpeg,ffmpeg_sha,runtime):
+    outputs={}
+    for sid,refs in inputs.items():
+        src=root/refs['source']['path'];require(sha(src)==refs['source']['sha256'],'source drift')
+        dst=work/(sid+'.wav');transcode(ffmpeg,ffmpeg_sha,src,dst,44100,2)
+        outputs[sid]={'separation_input':str(dst)}
+    return {'runtime':runtime,'terminal':digest({'scope':'foreground CPU transcode returned','outputs':{k:sha(v['separation_input']) for k,v in outputs.items()}}),'outputs':outputs}
+def stem_cpu(root,work,inputs,ffmpeg,ffmpeg_sha,runtime,features):
+    outputs={}
+    for sid,refs in inputs.items():
+        stems={s:root/refs[s]['path'] for s in STEMS}
+        require(all(sha(p)==refs[s]['sha256'] for s,p in stems.items()),'stem drift')
+        d=work/sid;d.mkdir()
+        dst=d/'vocal16.wav';transcode(ffmpeg,ffmpeg_sha,stems['vocals'],dst,16000,1)
+        outputs[sid]={'arrangement':write(d/'arrangement.json',features.arrangement(stems)),'vocal_pitch':write(d/'pitch.json',features.pitch(stems['vocals'])),'vocal16':str(dst)}
+    return {'runtime':runtime,'terminal':digest({'scope':'foreground CPU stem analysis returned','outputs':{k:{n:sha(p) for n,p in v.items()} for k,v in outputs.items()}}),'outputs':outputs}
+def build_observations(root,roles,profile,features,unified,kr):
+    """Reuse original semantic validators and Whisper abstention function.
+    No knowledge_context, admission or original production completion."""
+    from stage_major import read_json
+    src=roles['source']['pcm'];duration=src['frames']/src['rate']
+    payloads={k:read_json(root/roles[k]['path']) for k in ('acoustic','harmony_structure','production')}
+    payloads['separation']={'status':'ESTIMATED_STEMS','stems':{s:roles[s]['sha256'] for s in STEMS},'duration_s':duration}
+    for k in ('arrangement','vocal_pitch'):payloads[k]=read_json(root/roles[k]['path'])
+    for backend in ('omni','whisper'):
+        raw=read_json(root/roles['asr_'+backend+'_raw']['path'])
+        tr=unified.whisper_candidate(raw,duration,profile) if backend=='whisper' else unified.transcript(raw,duration,'omniASR_CTC_1B_v2',profile)
+        payloads['asr_'+backend]=tr
+        reason=kr.association_inputs(payloads['vocal_pitch'],tr)
+        payloads['association_'+backend]={'status':'DEFERRED_MISSING_CANDIDATE_INPUT','reason':reason,'segments':[],'syllable_alignment':None} if reason else features.link_text_pitch(tr,payloads['vocal_pitch'],language=profile['language'])
+    measured={}
+    for name,p in payloads.items():
+        kr.validate_observation(name,p,profile,duration,source_meta=payloads['acoustic']['source_audio'])
+        kr.observation.validate_cross(name,p,measured)
+        measured[name]={'payload':p}
+    return payloads
+
+def cpu_phase(root,work,inputs,profile,day,pipeline_dir,pins,runtime,code):
+    """Use unchanged approved CPU candidate in a single interpreter and ledger.
+    Caller supervises the whole CPU phase, supplies exact qualified pins.
+    Export only replay-bound canonical payloads to orchestration artifacts.
+    """
+    import sqlite3
+    from shared_pipeline import candidate as c
+    from shared_pipeline.contracts import digest as payload_digest
+    from stage_major import read_json
+    require(len(inputs)==2,'two-track scope')
+    db=work/'cpu.sqlite';outputs={}
+    for sid,refs in inputs.items():
+        src=root/refs['source']['path'];h=refs['source']['sha256']
+        d=work/sid;d.mkdir()
+        r=c.run_track(d,db,sid,src,h,profile,day,pipeline_dir=pipeline_dir,pins=pins)
+        require(r['status']=='DONE' and r['runtime']==runtime and r['code']==code and r['content_sha256']==h,'CPU receipt')
+        v=c.verify_replay(db,sid,profile,day,pipeline_dir=pipeline_dir,pins=pins)
+        require(v['measurement']==r['measurement'] and v['context']==r['context'] and v['content_sha256']==h,'CPU replay')
+        outputs[sid]={}
+        with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as con:
+            for k in ('acoustic','harmony_structure','production'):
+                x=v['stages'][k]
+                require(x['identity']==r['stages'][k]['identity'] and x['payload_sha256']==r['stages'][k]['payload_sha256'],'CPU stage binding')
+                row=con.execute('SELECT payload FROM stage WHERE content_sha=? AND name=? AND identity=?',(h,k,x['identity'])).fetchone()
+                require(row is not None,'CPU stage absent')
+                p=json.loads(row[0]);require(payload_digest(p)==x['payload_sha256'],'CPU payload drift')
+                outputs[sid][k]=write(d/(k+'.json'),p)
+        write(d/'receipt.json',{'receipt':r,'replay':v})
+    return {'runtime':runtime,'terminal':digest({'scope':'foreground CPU batch returned','receipts':{sid:sha(work/sid/'receipt.json') for sid in outputs}}),'outputs':outputs}
+def finalize_phase(root,work,inputs,profile,features,unified,kr,runtime):
+    outputs={}
+    for sid,refs in inputs.items():
+        p=build_observations(root,refs,profile,features,unified,kr)
+        outputs[sid]={'validated_observations':write(work/(sid+'.json'),{'status':'CANDIDATE_OBSERVATIONS_ONLY','observations':p,'acceptedClaims':0})}
+    return {'runtime':runtime,'terminal':digest({'scope':'semantic candidate validation returned','outputs':{k:sha(v['validated_observations']) for k,v in outputs.items()}}),'outputs':outputs}
+def final_check(root,sid,roles,profile,features,unified,kr):
+    from stage_major import read_json
+    expected={'status':'CANDIDATE_OBSERVATIONS_ONLY','observations':build_observations(root,roles,profile,features,unified,kr),'acceptedClaims':0}
+    require(canonical(read_json(root/roles['validated_observations']['path']))==canonical(expected),'final semantic drift')
