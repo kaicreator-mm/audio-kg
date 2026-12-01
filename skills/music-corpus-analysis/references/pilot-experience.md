@@ -435,3 +435,7 @@ references. Synthetic fixture, no real-song accuracy, no threshold change.
 ## E23: Complete bounded decoding and cooperative lease state
 
 R12 actual off-device WAV/FLAC/MP3 short nonzero tone mono/stereo decoder outputs match the old recipe; truncated WAV and declared lossless frame mismatch rejected. Decode to EOF under byte cap rather than silently clipping. Relay FFmpeg version differs from qualified runtime; not full candidate/production acceptance. Durable shared lease state/queue and journal tested in isolated fixtures (8/8); real invocation binding, bilateral adoption, historical reconciliation and live adapter remain required. No actual exclusive handoff claim.
+
+## E24: Qualified paired successor and targeted lifecycle verification
+
+R13 exact truncated WAV rejected with zero stage/completion; normal WAV cold/historical comparison failed exact harmony digest. R14 current qualified warmed paired baseline/candidate 4/4 exact mono PCM and all three payload hashes plus replay identities, 120s boundary included. Three historical hashes differ; cause unknown, no loosened comparison. 5/5 targeted reuse/failure/recovery/source drift/pin mismatch tests; no new process-death or limit breach experiment. Existing common flock + post-lock actual resource checks, not complex durable queue; bilateral compatibility not certified. No new GPU inference, production adoption or knowledge truth.
