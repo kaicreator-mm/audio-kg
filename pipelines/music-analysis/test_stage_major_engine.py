@@ -111,7 +111,7 @@ class Differential(unittest.TestCase):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.d=P(t.name);self.src=self.d/'song.wav'
         y=.2*np.sin(2*np.pi*440*np.arange(44100*3)/44100);sf.write(self.src,np.column_stack([y,y]),44100,subtype='PCM_16')   # the coordinator's PCM profile: 44.1 kHz stereo PCM16
         self.x=types.SimpleNamespace(mode='cpu',root=self.d,date=None);self.cfg={'cpu_packages':{'numpy':'test'},'ffmpeg':'fixture'}
-    def rows(self,db,table):return db.execute('SELECT * FROM '+table+' ORDER BY 1,2,3').fetchall()
+    def rows(self,db,table):return db.execute('SELECT * FROM '+table+' ORDER BY 1,2').fetchall()
     def test_fail_closed_without_result(self):
         run=self.load_other();src=self.d/'other.wav';tone(src,3);db=unified.open_db(self.d/'other.sqlite');self.addCleanup(db.close)
         with unittest.mock.patch('unified.guard'):
