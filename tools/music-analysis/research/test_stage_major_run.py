@@ -82,6 +82,27 @@ class Test(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'plan keys'):check_plan(self.plan|{'duration':long['duration']})
         self.ctx['plan']=long;self.assertEqual(self.execute()['status'],'CANDIDATE_ARTIFACTS_COMPLETE');self.assertEqual(self.counts(),(7,2))
         self.assertTrue(all(c['request']['duration']['profile']=='long-360' for c in self.host.calls))
+    @unittest.skipUnless(sys.platform.startswith('linux'),'/proc host required')
+    def test_settle_rechecks_utilization_only(self):
+        # Seen on V100: right after the first Demucs phase NVML still read 16 %
+        # with 0 MiB and no process. Only that reading may be re-sampled.
+        import stage_major_host as h
+        def host(seq):
+            calls=[]
+            def runner(args,timeout=20):
+                if args[0]=='nvidia-smi' and 'memory.total' in ' '.join(args):
+                    m,u=seq[min(len(calls),len(seq)-1)];calls.append(1);return 'Tesla V100-SXM2-16GB, %d, 16384, %d\n'%(m,u)
+                return ''   # no compute apps, no running units
+            return runner,calls
+        with unittest.mock.patch.object(h.time,'sleep',lambda s:None):
+            r,c=host([(0,16),(0,4),(0,0)]);s,got=h.settled([self.d],r,procs=[])
+            self.assertEqual([x['utilization_pct'] for x in got],[[16],[4],[0]]);gpu=lambda s:[f for f in conflicts(s) if f.startswith('GPU')];self.assertEqual(gpu(s),[]);self.assertEqual(len(c),3)   # the WSL test disk is too small for DISK_LOW, which is not what is under test
+            r,c=host([(0,16),(0,9),(0,3),(1,0)]);s,got=h.settled([self.d],r,procs=[])
+            self.assertEqual((len(got),len(c),gpu(s)),(4,4,['GPU_NOT_IDLE']))   # memory appeared: a hard fact, sampled no further
+            r,c=host([(0,7)]);s,got=h.settled([self.d],r,procs=[],samples=5)
+            self.assertEqual((len(got),gpu(s)),(5,['GPU_NOT_IDLE']))              # never settles within the bound: busy
+            r,c=host([(0,0)]);s,got=h.settled([self.d],r,procs=[])
+            self.assertEqual((len(got),gpu(s)),(1,[]))                              # already idle: a single sample
     @unittest.skipUnless(sys.platform.startswith('linux'),'flock')
     def test_locks_all_or_none(self):
         files={k:self.d/(k+'.lock') for k in ('shared','mt_pipeline','mt_batch','akg_manual')}
