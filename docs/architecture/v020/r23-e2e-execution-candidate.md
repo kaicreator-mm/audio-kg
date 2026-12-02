@@ -308,12 +308,38 @@ delta admission before the run is repeated; under condition 8 nothing was
 retried or changed on the spot. What the HOLD does establish is real: the
 Demucs phase, the supervisor and the boundary of this entry work on the GPU.
 
+## Re-seal under the corrected code (07:00–07:04Z)
+
+Corrected code commit c8723f0c156064fab6622851d9fd7b1756767f26, tree
+9b46429c9e369f90ebac4659b51e608f9cff346f. Against the previous code commit
+28d2739 only `stage_major_host.py`, `stage_major_run.py` and their test
+differ; the reviewed first contract was left untouched on the host
+(`a7f59c6d…`, `17959170…`). The commit reached the host as a hash-checked git
+bundle because the host's direct GitHub access is reset by the peer.
+
+Sealed again from real bytes, in a separate directory: config
+`066192eac92ab94dff0dabf403beee75a0e24f85965fd3c9298db5207240c04d`, plan
+`1be3b5d642c54891b81dd6805691e08ed712e1d14da81cddc46f199df36aec3f`, files
+`tools/music-analysis/research/stage-major-config-r23-2.json` and
+`stage-major-plan-r23-2.json`; the fixture manifest is unchanged
+(`29763cd4…`) because the generator did not change. `cpu_runtime` and
+`candidate_code` are again the #219 identities. Tests under the qualified
+interpreter: research directory 148 OK, nothing skipped (one more than before,
+the settle test); Producer suite 131 OK. The CPU-side validation under the new
+contract: `CPU_ONLY_VALIDATION_COMPLETE`, no differences, report
+`0ad64baf17edf719ba9cf7719ea5ebb2f0999c916b439ab2a27f58eb40ddba91`. Raw
+evidence under `docs/architecture/v020/evidence/r23-2-*`.
+
+One stumble of mine while sealing: the sealing script took the four public
+locks around the whole step and then called `cpu-validate`, which takes the
+same locks itself, so the entry answered `LEASE_BUSY akg_manual` with exit 75
+and no side effect. That is the entry refusing to nest locks, as it should.
+The step was rerun without the outer locks; the entry took its own.
+
 ## Not yet done (order)
 
-1. Seal the corrected code: new config and plan from real bytes, the CPU-side
-   validation rerun under it.
-2. Independent delta review and a new experiment admission.
-3. The paired end-to-end run on the newly admitted code, then the operator
+1. Independent delta review and a new experiment admission.
+2. The paired end-to-end run on the newly admitted code, then the operator
    readback.
 
 Exact source hashes (LF blobs) of this step:
