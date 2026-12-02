@@ -7,6 +7,16 @@ independent post-execution acceptance. Prior accepted producer and Skill
 unchanged. No new model installation/training/pruning, new real source
 download or GPU inference in this research batch. No accepted music claims.
 
+Later state (2026-12-03): the status above is that of the first research
+batch. Since then the performance line (R03) was built and run for real under
+scoped admissions — R10 to R29 on the research branches, each step with its
+own independent review — and is delivered as a research candidate in
+`r29-final-delivery.md`: four paired pipeline runs, the opt-in engine, and
+nothing adopted in production. The reference line (R00 to R02) is frozen with
+its 44 blind clips unannotated and waits on the Owner's reference authors
+(#229); no accuracy figure exists. R04's boundary as built is one sentence:
+a research run's completion is never knowledge.
+
 ## R00–R05 research DAG and exit conditions
 
 | ID | Depends on | Deliverable and exit condition |
@@ -171,6 +181,23 @@ abstention semantics, no new claims, guard behavior, interrupted recovery,
 duplicate/missing/incorrect stage rejection. Start synthetic protocol
 qualification then real model worker spike after exact conditional
 admission. Actual persistent-worker implementation/probe not yet executed.
+
+**State at R29 (2026-12-03; `r29-final-delivery.md`).** Executed since the
+paragraph above was written: residency of each model measured at component
+level (#218–#220); the seven-phase stage-major pipeline as one executable
+entry, run paired against the original pipeline four times — synthetic 4 s
+and 96 s at the R23 head (1.076×, #224) and at the integration head (1.063×,
+pending), synthetic 152 s and 360 s (1.040×, #230), and three admitted real
+songs of 241.7–249.6 s (1.121×, pending) — with every artifact role and
+observation role byte-identical across the arms each time; an opt-in engine
+inside the unchanged producer, row-identical with the original on the CPU
+differential and, on the GPU-mode differential, on two ≤120 s tracks
+(pending); whole-song input from 4 s to 360 s without chunking or
+truncation, refused above 360 s. Each figure is one paired batch, not a
+speedup claim; nothing is adopted in production; accuracy against
+independent reference truth remains blocked on #229. R06's consolidation
+into the Skill is E25–E37; the cumulative independent decision is asked in
+one review with the three pending results.
 
 ## R04 — observation-to-knowledge
 

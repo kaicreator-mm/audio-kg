@@ -910,3 +910,19 @@ hurts under detuning; (5) a stepwise moving melody at these levels does not
 defeat CQT, unlike the sustained same-register tone of R3/R6 — fixture
 difficulty differs, so neither result generalises. Real accompaniment stems,
 beat references and chord references remain absent.
+
+## R29 — where the four workstreams stand (2026-12-03)
+
+The performance line's delivery record is `r29-final-delivery.md`. For the
+four workstreams of #206–#209:
+
+| workstream | what exists | level reached | what it waits on |
+|---|---|---|---|
+| R03 (#208) — residency, scheduling, performance | the stage-major pipeline as one executable entry; residency of Demucs, Omni, Whisper and the CPU side; whole-song profiles to 360 s; admitted real contents; the opt-in engine inside the unchanged producer | run on V100 in four paired batches; most steps independently accepted; the three newest results in the cumulative review; nothing adopted in production | the cumulative review; production adoption is a separate decision that was not asked for |
+| R01 (#206) — lyric routing and segmentation | paired clip and normalization contracts, CER/empty-reference/unscored metrics, preregistered comparison, segmentation and deduplication contracts, the blind annotation workbench verified in a real browser | designed, implemented, tested offline and in the browser; no real evaluation | independent lyric references: #229 |
+| R02 (#207) — chords, beat, melody, structure | the synthetic factorial and defect-focused stress evidence, beat reference contracts, the tool catalog | designed, implemented, simulated; no real evaluation | independent chord and beat references: #229 |
+| R04 (#209) — observation to knowledge | the evidence-chain contract, the candidate-only knowledge pilot, and the boundary as built: a research run's completion is never knowledge; no second adoption path | implemented; the knowledge-enabled differential run on V100 with identical ledger rows | verified references before any new fact (#229); its own schema and negative-test line continues |
+
+No accuracy, CER or chord-quality figure exists in any of them, and none is
+claimed. R01 and R02 cannot move past "simulated" until the Owner names
+reference authors (#229); R03 can be adopted only by a separate decision.
