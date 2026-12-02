@@ -1,0 +1,159 @@
+++ date -u +%FT%TZ
+ADMISSION=https://github.com/kaicreator-mm/audio-kg/issues/222#issuecomment-7338236687 LABEL=e2e-r23-2 start=2026-12-02T07:32:08Z
+++ date -u +%FT%TZ
+--- host 2026-12-02T07:32:08Z
+Tesla V100-SXM2-16GB, 0 MiB, 16384 MiB, 0 %
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
+compute_apps=0
+++ basename /home/cc/.cache/v100-shared-lease/lease.lock
+LOCK FREE lease.lock
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
+LOCK FREE pipeline.lock
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
+LOCK FREE batch.lock
+++ basename /home/cc/audio-kg-full-two-r10/manual-full.lock
+LOCK FREE manual-full.lock
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
+akg_units=0
+++ systemctl --user list-units --type=service --type=scope --type=timer --all --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
+mt_units=0
+++ systemctl --user list-timers --all --no-legend
+++ grep -c -E 'r[0-9]+[-_]|mt-'
+mt_timers=0
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
+mt_procs=0
+++ systemctl --user list-units --type=service --type=scope --state=running --no-legend --plain
+++ awk '{print $1}'
+++ tr '\n' ,
+running_units=init.scope,com.zhipu.zcode.server.12e5dbe2.service,dbus.service,
+++ tail -1 /home/cc/.cache/v100-shared-lease/history.ndjson
+++ cut -c1-160
+lease_last={"time":"2026-12-02T05:22:10Z","event":"release","holder":"mt-r30-zcode","project":"mt-pruning-platform","batch":"r30-decode-k96","kind":"gpu","unit":"r30-decod
+Mem:              61           1           2           0          57          60
+/dev/mapper/ubuntu--vg-ubuntu--lv  1.4T  859G  488G  64% /
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
+++ seq 1 20
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r23
+++ awk 'NR==2{print int($1/1073741824)}'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r23/repo rev-parse HEAD
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r23/repo rev-parse 'HEAD^{tree}'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r23/repo status --porcelain
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/contract-2/config.json
+++ cut '-d ' -f1
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/contract-2/plan.json
+++ cut '-d ' -f1
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/manifest.json
+++ cut '-d ' -f1
+++ date -u +%FT%TZ
+CHECKPOINT identity ok 2026-12-02T07:32:15Z
+{"differences":[],"error":null,"status":"CPU_ONLY_VALIDATION_COMPLETE"}
+
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
+++ seq 1 20
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r23
+++ awk 'NR==2{print int($1/1073741824)}'
+++ date -u +%FT%TZ
+CHECKPOINT warm-up ok 2026-12-02T07:32:48Z
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
+++ seq 1 20
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r23
+++ awk 'NR==2{print int($1/1073741824)}'
+RUN_stage-major_EXIT=0
+{"error":null,"report":"/home/cc/audio-kg-full-two-r10/operator/research-r23/e2e/evidence/e2e-r23-2-stage-major/report.json","status":"DONE","wall_ns":116214768476}
+
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
+++ seq 1 20
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r23
+++ awk 'NR==2{print int($1/1073741824)}'
+++ date -u +%FT%TZ
+CHECKPOINT first arm ok 2026-12-02T07:34:54Z
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
+++ seq 1 20
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r23
+++ awk 'NR==2{print int($1/1073741824)}'
+RUN_original-isolated_EXIT=2
+{"error":"OSError: [Errno 19] No such device: '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/akg-integrated-8ee6a9b9d60943e5bc0771a0adfa8898.service/cgroup.procs'","report":"/home/cc/audio-kg-full-two-r10/operator/research-r23/e2e/evidence/e2e-r23-2-original-isolated/report.json","status":"HOLD_FAILED","wall_ns":46107167322}
+
+++ date -u +%FT%TZ
+ABORT: arm original-isolated did not complete (exit 2); evidence kept, no retry (2026-12-02T07:35:49Z)
+PHASE_D_SSH_EXIT=2

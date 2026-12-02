@@ -336,10 +336,79 @@ same locks itself, so the entry answered `LEASE_BUSY akg_manual` with exit 75
 and no side effect. That is the entry refusing to nest locks, as it should.
 The step was rerun without the outer locks; the entry took its own.
 
+## The re-admitted run `e2e-r23-2` (07:32–07:38Z): candidate arm complete, baseline arm stopped
+
+G1b (#222, again a fresh reviewer session): ACCEPT_SCOPED, P0=0 P1=0 P2=1
+(single idle reading where the producer waits for three), experiment
+ADMITTED on c8723f0c with contract 2, nine conditions carried forward. The
+run started at 07:32:08Z with the host idle and no MT work. The warm-up
+passed. No pair resulted: the candidate arm completed, the baseline arm was
+stopped by a supervisor defect, and nothing was retried. Evidence under
+`docs/architecture/v020/evidence/r23-e2e-r23-2/` (no audio, no databases).
+
+**Stage-major arm: `DONE`, 116.2 s, all seven phases for the first time.**
+
+| phase | unit wall | memory peak | whole-device GPU peak | what ran |
+|---|---:|---:|---|---|
+| cpu | 5.4 s | 349 MiB | not used | candidate: 3.01 s (4 s track, cold numba) and 1.44 s (96 s), replay 0.17 s each |
+| prepare | 0.5 s | 64 MiB | not used | |
+| demucs | 14.6 s | 1134 MiB | 1157 MiB, 94 % | one load 0.36 s; apply 1.40 s and 3.24 s |
+| stem_cpu | 3.1 s | 201 MiB | not used | |
+| omni | 18.5 s | 4506 MiB | 3097 MiB, 91 % | one load 11.14 s; inference 0.33 s and 0.64 s |
+| whisper | 68.1 s | 6624 MiB | 10159 MiB, 67 % | one load 13.25 s; transcription 10.37 s (4 s track) and 39.41 s (96 s) |
+| finalize | 0.6 s | 35 MiB | not used | |
+
+Every child exited 0 with effective limits equal to the request in every
+alive sample (323 samples over the Whisper child), swap 0, unit retired. The
+entry's own readback of the ledger passed and the completion rows were
+written. Eighteen guards, no conflict. The settle rule did what it exists
+for: the guard after Whisper read 0 MiB with 78 % and a quarter of a second
+later 0 MiB with 0 %. Torch allocator peaks were 628764672 (Demucs),
+2451570176 (Omni), the figures #220 accepted for R19, and 9407024640
+(Whisper); these are process-local, not device figures. The models ran one
+at a time. Whisper took 59 % of the arm on these synthetic tones, with long
+decoder output on a 4 s tone track; that is a property of the original
+worker's parameters on non-speech input, the same in both arms, and is not a
+speed statement.
+
+**Original-isolated arm: `HOLD_FAILED` after 46.1 s.** cpu 4.85 s, prepare
+0.52 s, demucs 15.70 s (two worker processes, 6.08 s and 9.19 s, two model
+loads) and stem_cpu 3.08 s completed and are in its ledger. Its Omni child
+then also completed: two original worker processes, exit 0, 19.3 s. The
+supervisor, reading the unit's cgroup a moment after the manager had still
+reported it running, found that systemd had already removed the cgroup and
+raised `OSError: [Errno 19] No such device … cgroup.procs`. It stopped before
+its own terminal handling, so the phase was not accepted, Whisper and
+finalize never ran, no completion exists, the comparison was not run, and the
+exited unit stayed loaded. That unit showed MainPID 0, ControlPID 0 and
+`success`; I retired it by hand at 07:38:23Z because the supervisor could
+not, and recorded that.
+
+The defect is in the R22 supervisor, not in the baseline work: a transient
+unit's cgroup goes away when its process exits, so a read between the manager
+query and the cgroup file can lose that race. Twenty supervised children had
+not hit it; the twenty-first did. Correction, again a successor commit:
+a cgroup read failing with ENODEV or ENOENT during the poll is recorded as
+`cgroup_vanished` and the terminal is observed on the next query; the
+post-exit `cgroup.events` read tolerates a gone cgroup; and any
+supervisor-side error after launch retires our unit when it has already
+exited, never a running one, with every observation kept. Tests: the pure
+helpers; a real transient unit whose first cgroup read is made to fail with
+ENODEV (supervision still completes normally and records the row); a real
+transient unit with a forced supervisor-side error (unit retired inactive,
+evidence kept).
+
+Status: still no paired result and no ratio. The candidate arm is complete
+and valid on its own under contract 2; the baseline arm is not. As before,
+the corrected code needs a new seal and a new independent delta admission
+before the pair is run again.
+
 ## Not yet done (order)
 
-1. Independent delta review and a new experiment admission.
-2. The paired end-to-end run on the newly admitted code, then the operator
+1. Seal the supervisor correction: new config and plan, the CPU-side
+   validation rerun under them.
+2. Independent delta review and a new experiment admission.
+3. The paired end-to-end run on the newly admitted code, then the operator
    readback.
 
 Exact source hashes (LF blobs) of this step:
@@ -347,7 +416,7 @@ stage_major_host.py e1cebb600150727593094a965ed6f3931783bb5efd72250731f3a5b5d72d
 stage_major_run.py 202d39d30a8ed1ee8fbb5f187c69547b3fb72b4a1536610857e9f655bbbf0e50
 stage_major_config.py 515dbf6907b91be31e005ce659d0565ebba8648b47990ad93f0ea4314a7bfc52
 stage_major_fixtures.py 11e7f3e2e7016aea4dd4285834fc650f70426edb1ea0d2122e0ac9c17a9753dc
-stage_major_supervisor.py e784fba7e388971c96f4bcbe75c0be3260d76499ce4ef7e5e8d46e284120508f
+stage_major_supervisor.py 77a01fcb2540add66abf0d5824b442dd9010ff596047226b8622195090a07610
 stage_major_child.py 4ac8d382eb41dbe38ff44dfc117b019fd9d83c95220efc61dc3141727b85cf78
 stage_major_gpu.py 57dc4695ff36594590b7fb1224802c85344c7673561ad56b132683032a61d650
 stage_major_cpu.py 22edef154927096b4ce779aee2200ca5910dd43eeae61f91f368a762703f58b0

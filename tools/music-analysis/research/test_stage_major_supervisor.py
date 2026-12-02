@@ -1,5 +1,5 @@
-import unittest
-from stage_major_supervisor import micros,normalize,cg_limits
+import pathlib,tempfile,unittest
+from stage_major_supervisor import micros,normalize,cg_limits,vanished,populated
 class Test(unittest.TestCase):
     def test_time(self):
         self.assertEqual(micros('3min'),180000000);self.assertEqual(micros('1min 30s'),90000000)
@@ -20,4 +20,11 @@ class Test(unittest.TestCase):
         with self.assertRaises(ValueError):cg_limits(z)
         with self.assertRaises(ValueError):cg_limits(z|{'memory.max':'0','pids.max':'max'})
         self.assertEqual(cg_limits(z|{'memory.max':'1073741824','pids.max':'max'}|{'pids.max':'128'}),{'memory_max':1073741824,'memory_swap_max':0,'tasks_max':128})
+    def test_vanished_cgroup_errors(self):
+        import errno
+        self.assertTrue(vanished(OSError(errno.ENODEV,'x')) and vanished(OSError(errno.ENOENT,'x')))
+        self.assertFalse(vanished(OSError(errno.EACCES,'x')) or vanished(PermissionError('x')) or vanished(ValueError('x')))
+        with tempfile.TemporaryDirectory() as t:
+            d=pathlib.Path(t);self.assertEqual(populated(d),[])   # gone: no lines, not an error
+            (d/'cgroup.events').write_text('populated 1'+chr(10)+'frozen 0'+chr(10));self.assertEqual(populated(d),['populated 1','frozen 0'])
 if __name__=='__main__':unittest.main()
