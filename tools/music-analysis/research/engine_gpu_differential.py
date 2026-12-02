@@ -100,12 +100,14 @@ def main():
     cfg=unified.plan_config(xx);pid=unified.identity('plan',cfg)
     report={'format':'stage-major-engine-gpu-differential/1','status':'RUNNING','acceptedClaims':0,'gpu_use':'original engine worker processes only','pins':pins,'run':{'plan':run.plan,'git':run.git,'root':str(run.root)},
             'plan_identity':pid,'knowledge_enabled':bool(xx.knowledge),'asr':xx.asr,'tracks':[],'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'error':None,
-            'scope':'candidate artifacts of synthetic tracks; row identity of two ledgers is all that is claimed; no accuracy, real songs or knowledge admission'}
+            'scope':'candidate artifacts of the run\'s tracks, synthetic fixtures or privately admitted real songs (then this report stays on the authorized host); row identity of two ledgers is all that is claimed; no accuracy or knowledge admission'}
     write=lambda:(out/'report.json').write_bytes((json.dumps(report,sort_keys=True,indent=1,default=str)+'\n').encode())
     code=0
     try:
+        # Sources by manifest name: synthetic fixtures are <id>.wav, an admitted original keeps its container suffix.
+        names={r['id']:r['file'] for r in json.loads((P(x.fixtures)/'manifest.json').read_bytes())['files']}
         for t in run.report['tracks']:
-            src=P(x.fixtures)/(t['id']+'.wav');require(src.is_file() and sha(src)==t['source_sha256'],'fixture bytes differ from the run: '+t['id'])
+            src=P(x.fixtures)/names[t['id']];require(src.is_file() and sha(src)==t['source_sha256'],'source bytes differ from the run: '+t['id'])
             r=differential(unified,engine,run,xx,cfg,src,out/t['id']);report['tracks'].append(r);write()
             if 'difference' in r:report['status']='ENGINE_GPU_DIFFERENTIAL_MISMATCH';code=3;break
         if code==0:report['status']='ENGINE_GPU_DIFFERENTIAL_IDENTICAL'

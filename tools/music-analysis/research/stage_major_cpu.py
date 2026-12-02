@@ -3,7 +3,7 @@ Every helper keeps the R20 adapter contract, returning exactly
 {runtime, terminal, outputs}. R23 timing goes to an optional accumulator.
 The duration profile only bounds the input; computations are whole-track."""
 import contextlib,json,pathlib,subprocess,time
-from stage_major import canonical,digest,sha,require,STEMS
+from stage_major import canonical,digest,sha,require,STEMS,track_ids_ok
 P=pathlib.Path
 def write(path,payload):
     path=P(path)
@@ -12,6 +12,12 @@ def write(path,payload):
 def record(timing,**fields):
     """Measurement only; never part of the adapter result."""
     if timing is not None:timing.update(fields)
+def source_duration(root,refs,probe):
+    """A track's source duration: the PCM header of a synthetic source, or, for
+    admitted original bytes, the producer's probe of the source, which is what
+    unified.track uses (measured from the bytes, never taken from a manifest)."""
+    s=refs['source'].get('pcm')
+    return s['frames']/s['rate'] if s else probe(root/refs['source']['path'])['duration_s']
 def transcode(ffmpeg,expected_sha,src,dst,rate,ch):
     require(sha(ffmpeg)==expected_sha,'FFmpeg identity')
     # Same original transcode argument order and PCM recipe; every admitted
@@ -44,7 +50,7 @@ def build_observations(root,roles,profile,features,unified,kr):
     """Reuse original semantic validators and Whisper abstention function.
     No knowledge_context, admission or original production completion."""
     from stage_major import read_json
-    src=roles['source']['pcm'];duration=src['frames']/src['rate']
+    duration=source_duration(root,roles,unified.acoustic.probe)
     payloads={k:read_json(root/roles[k]['path']) for k in ('acoustic','harmony_structure','production')}
     payloads['separation']={'status':'ESTIMATED_STEMS','stems':{s:roles[s]['sha256'] for s in STEMS},'duration_s':duration}
     for k in ('arrangement','vocal_pitch'):payloads[k]=read_json(root/roles[k]['path'])
@@ -70,7 +76,7 @@ def cpu_phase(root,work,inputs,profile,day,pipeline_dir,pins,runtime,code,durati
     from shared_pipeline import candidate as c
     from shared_pipeline.contracts import digest as payload_digest
     from stage_major import read_json
-    require(len(inputs)==2,'two-track scope')
+    require(track_ids_ok(list(inputs)),'track set/order')   # the sealed pair, or one to eleven admitted tracks in order
     db=work/'cpu.sqlite';outputs={};per={}
     for sid,refs in inputs.items():
         src=root/refs['source']['path'];h=refs['source']['sha256']

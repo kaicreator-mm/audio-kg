@@ -46,4 +46,4 @@ def compare(candidate,baseline,plan):
         require([(t['id'],t['source_sha256']) for t in r['tracks']]==[(t['id'],t['sha256']) for t in plan['tracks']],'source coverage')
         require(all(set(t['observations'])==OBS and set(t['artifacts'])=={'separation_input','bass','drums','other','vocals','vocal16','asr_omni_raw','asr_whisper_raw'} for t in r['tracks']),'complete comparable work')
     require(candidate['tracks']==baseline['tracks'],'complete output mismatch')
-    return {'status':'PAIRED_EXACT_CANDIDATE_ONLY','tracks':2,'baseline_wall_ns':baseline['wall_ns'],'candidate_wall_ns':candidate['wall_ns'],'ratio':baseline['wall_ns']/candidate['wall_ns'],'acceptedClaims':0}
+    return {'status':'PAIRED_EXACT_CANDIDATE_ONLY','tracks':len(plan['tracks']),'baseline_wall_ns':baseline['wall_ns'],'candidate_wall_ns':candidate['wall_ns'],'ratio':baseline['wall_ns']/candidate['wall_ns'],'acceptedClaims':0}
