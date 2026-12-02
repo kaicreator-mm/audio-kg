@@ -485,14 +485,78 @@ one argument missing), the WAV header record, and the tools. Hashes:
 stage-major report `d34cf95a…`, original-isolated report `cdee2638…`,
 compare `0d86e7f1…`, readback `f26b317e…`, WAV header record `39b4c1a7…`.
 
+## The first real-song sequence stopped at its warm-up (19:46–19:48Z, 2026-12-02): fixed, dry run repeated, sealed again
+
+Under the same verdict (section S2), dispatched at 19:46:29Z after a preflight
+of its first two read-only steps in a scratch directory:
+
+| Step | Outcome |
+| --- | --- |
+| Identity | clone at CODE_HEAD `3c0bae6`, clean; `contract-long-2` config `c5d8e9db…` |
+| Receipt and selection | the three contents of #202 (24,029,042 bytes), bound to issue #228, the verdict's comment and its sha256, the head, the tree and the config; `max_tracks` 3 |
+| Fetch tool, verify mode | `OFFLINE_SCOPE_VERIFIED`, 3 tracks |
+| Fetch tool, fetch mode | three objects copied and each verified against its admitted hash; `ADMITTED_SOURCES_FETCHED`; the source root holds three opaque audio files and its manifest (19:47:45Z) |
+| Admitted plan and binding probe | the plan was built from the right receipt; a wrong-head copy of the same receipt was refused with `admission is not for this code and config` and wrote no plan |
+| Warm-up (the entry's `cpu-validate` on the admitted sources) | **stopped at once**: `NameError: name 'stage_major_admitted' is not defined`, in `sealed()` |
+| After the stop | evidence kept, no retry, no parameter change (S2 condition 8); the GPU was never used and no unit of ours existed; the three acquired audio files were deleted at 19:50:00Z (3 files, 24,029,042 bytes; the manifest kept) |
+
+**Cause.** Commit `9653dfa` (the `--admission-sha` fix) moved the import of
+`stage_major_admitted` into the new `admitted_receipt()`; `sealed()` kept
+using the name directly and no import bound it there. Nothing else reached
+that line: the synthetic plans of the seal's validation and of the long
+batch take the other branch, every test stopped short of `sealed()` with an
+admitted plan, and the first dry run had exercised the entry with an admitted
+plan only at `955d480`, before that commit. The binding probe that #228's
+answer C.4 asked for right before the warm-up was implemented as plan
+construction; it passed while the entry itself was broken, so the warm-up was
+the first call of the real entry on an admitted plan. The review of #228
+reproduced the tests, as the builder had run them, and could not see it.
+
+**Fix** (`2a1c8f3`, the new CODE_HEAD; tree `5117b4d5…`): the import is made
+where the name is used. Two tests now call `sealed()` with an admitted plan —
+one with stand-in Producer modules, which runs wherever file modes are POSIX
+and fails with the same `NameError` on the unfixed entry, and one with the
+real Producer, which runs on the qualified host. pyflakes over the research
+scripts and the engine package reports no undefined name at the fix; the
+unfixed entry had exactly this one. Offline evidence in
+`evidence/r27-fix2/` (stage A unfixed, stage B fixed, pyflakes, the local
+research and engine suites). The stop's own record, without any content
+hash, is in `evidence/r27-real-1-stop/`.
+
+**The dry run was repeated at the fix head, through the real entry**
+(`research-r27-dryrun-2`, 19:59:50–20:01:32Z; `evidence/r27-dryrun-2/`):
+same steps as the first dry run — synthetic MP3 sources, a fixture receipt,
+a wrong-head receipt refused before any plan, an admitted plan — plus the
+entry called with an operator pin that is not the receipt's hash: refused
+with `file pin`, no output directory. Then the entry's `cpu-validate` on the
+admitted plan: `CPU_ONLY_VALIDATION_COMPLETE` (report `4f573298…`, guards
+`30f3316f…`). That is the step the real sequence stopped on.
+
+**Sealed again at the fix head** (20:01:43–20:04:34Z; `evidence/r27-seal-3/`):
+under the qualified interpreter the research suite runs 179 tests OK (177
+and the two new ones), the engine suite 9 OK, the Producer suite 140 OK;
+`contract-long-3` config `f49c1091…` / plan `2ebaeb0e…`; the CPU-side
+validation of the synthetic long pair under that contract is complete
+(report `ba8b445d…`, guards `2a4409ea…`). The repository copies of the sealed
+config and plan now hold this seal; the previous ones are kept in
+`evidence/r27-seal-2/` as `config-long-at-3c0bae6.json` and
+`plan-long-at-3c0bae6.json`.
+
+What this changes: the real-song sequence needs its own readmission on
+CODE_HEAD `2a1c8f3` with `contract-long-3`. The long-duration batch above is
+untouched by this defect — it ran the synthetic plan at `3c0bae6` under
+`contract-long-2`.
+
+Lesson kept: a dry run has to be repeated at the exact head that will run
+whenever the admitted path's code changes, and a plan-construction probe is
+not an entry probe.
+
 ## Not done, in order
 
 1. The limited actual-result review of the long-duration batch above.
-2. The first real-song sequence, dispatched at 19:46Z under the same verdict:
-   it stopped at its warm-up on a defect of the entry's admitted path — the
-   record, the fix, the dry run at the new head and the new seal follow in the
-   next section; the sequence needs its own readmission before it is
-   dispatched again.
+2. The review of the fix, the repeated dry run and the third seal, and with
+   it the readmission of the real-song sequence on CODE_HEAD `2a1c8f3` with
+   `contract-long-3`; then the sequence, dispatched again from its first step.
 3. The engine's GPU-mode differential harness (#227, a separate admission and
    branch): its first run is recorded on the R25 branch.
 

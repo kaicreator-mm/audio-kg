@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major_config.py", line 144, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major_config.py", line 141, in main
+    plan=make_admitted_plan(x.config,x.config_sha,x.manifest,x.admission,x.admission_sha) if x.admission else make_plan(x.config,x.config_sha,x.manifest);write(x.out,plan)
+         ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major_config.py", line 126, in make_admitted_plan
+    stage_major_admitted.check_receipt(a,cfg_sha,cfg['git']['head'],cfg['git']['tree'])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major_admitted.py", line 23, in check_receipt
+    require(a['head']==head and a['tree']==tree and a['config_sha256']==cfg_sha,'admission is not for this code and config')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major.py", line 32, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: admission is not for this code and config
