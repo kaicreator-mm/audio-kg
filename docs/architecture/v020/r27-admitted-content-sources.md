@@ -229,16 +229,96 @@ interpreter lives under another project's environment directory
 project. It has been the qualified interpreter since R10 and is pinned by
 version; the dependency is recorded for the final report.
 
+## Review #226 (18:10Z, 2026-12-02): accepted, the first real-song batch admitted — on the head before the fixes below
+
+ACCEPT_SCOPED, P0=0, P1=0, P2=1, and `REAL_SONG_BATCH_ADMISSION=ADMITTED`
+with thirteen conditions for CODE_HEAD `6026e64` with `contract-long`
+(config `7f24e4c4…`): the three contents of #202, acquisition by the fetch
+tool, the admitted-sources CPU-side validation as warm-up, one paired run of
+whole songs, the operator readback with the comparison against the
+historical payloads, counts and equality verdicts only as publishable
+evidence, the audio deleted before the actual-result review and at the latest
+24 hours after the run. On the two questions: the Owner's recorded authority
+covers this use, so no Owner step is a precondition; a provider-revision
+recheck is not a precondition either (an optional readback may be added to
+the actual-result review). The one finding, P2-1: `--admission-sha` was
+declared and never read (fixed below). Controller check: the verdict file's
+sha256 `c7f726f4…` equals the reviewer's stated value, both postings are
+byte-equal to it after the three-line prefix, the review worktree is clean
+at the review head, the host snapshots before and after the review differ in
+their timestamp line only, and P2-1 was re-verified in the code.
+
+**Why nothing of that admitted sequence was started.** Two findings made
+after #226 was filed make the admitted head unusable for it, and both are
+fixed in this branch:
+
+1. The readback of a measured admitted arm cannot run on that head (section
+   above): condition 7 could not have been met with the admitted code.
+2. The admitted long-duration run of #225 stopped in the first arm on a
+   defect of the GPU phases' input checks (recorded on the R25 branch,
+   commit `e9dade6`), and reading those checks showed that the admitted
+   contents could not pass the Demucs phase either (next section).
+
+So the sequence needs the head with the fixes, a seal at that head and a
+re-admission on the new identities. No content was fetched and no audio was
+read.
+
+## `--admission-sha` is read (review #226, finding P2-1)
+
+`admitted_receipt()` in `stage_major_run.py` now binds the receipt twice:
+the operator's `--admission-sha` must match the receipt file, the plan's own
+pin must equal the same hash, then identity and code/config binding as
+before. `test_entry_binds_the_admission_by_both_pins` covers the positive
+case and seven refusals.
+
+## The GPU phases' input checks: four defects found by the first long-duration run (fixed here)
+
+The admitted long-duration run of #225 (`long-e2e-r25-1`, 18:12:38Z) stopped
+in the Demucs phase of its first arm with `ValueError: WAV file bound`,
+before any model load. The prepare phase transcodes each source with FFmpeg,
+whose WAV header is 78 bytes, not the bare 44: the 360 s `separation_input`
+is 63,504,078 bytes, and the Demucs adapter bounded the file size as
+`max(24 MiB, max_seconds × 44100 × 4 + 44)` — thirty-four bytes too few for
+a track of exactly the profile's cap. Up to 120 s the 24 MiB floor hid it.
+None of the four is reachable by a CPU-only validation, where the GPU phases
+run with stand-ins; the #225 and #226 reviews both list these child paths as
+never executed.
+
+| Where | What it did | Now |
+| --- | --- | --- |
+| `demucs_resident.wav_info` | file size at most `max(24 MiB, max_seconds × 44100 × 4 + 44)` | the file is a regular, non-symlink file of at least a header; the cap is the frame count read from the header (at most `max_seconds × 44100`), which was always the real bound |
+| `omni_resident.infer` | file size at most `max(4 MiB, max_seconds × 16000 × 2 + 44)` | the same; the decoded frame count (at most `max_seconds × 16000`) is the cap |
+| `demucs_resident.validate_tracks` | only the stems `synthetic-a`, `synthetic-b` | those two, or `admitted-01` … `admitted-11` (an input's stem becomes its native output directory name) |
+| the same | at most two tracks | at most eleven (`MAX_TRACKS`) |
+
+No inference code, parameter or output path changed: the Demucs CLI
+arguments and segment loop, the Omni chunk loop and the Whisper call are as
+before.
+
+Tests, run before the fix and after it with the same files (WSL Ubuntu):
+`test_track_at_the_profile_cap_with_a_transcoder_header` builds a 360 s
+stereo input with a longer header (63,504,086 bytes) — before: `WAV file
+bound`; after: accepted at the cap, refused one frame over and one second
+under. `test_admitted_track_names` and `test_native_batch_of_admitted_tracks`
+— before: `bounded batch`; after: eleven admitted tracks pass, seven wrong
+names are refused, a batch of three runs through the native call.
+`test_input_at_the_profile_cap_with_a_transcoder_header` (Omni, 11,520,078
+bytes) — before: `input pin`; after: accepted at the cap, refused one frame
+over. The whole research suite afterwards: 173 tests OK, 6 skipped for
+FFmpeg. Logs under `evidence/r27-gpu-input-fix/`.
+
 ## Not done, in order
 
-1. Independent review of this delta together with the admission request for the
-   first real-song batch.
-2. After an admission: acquisition of the selected contents into a private
-   source root, the CPU-side validation on them (warm-up), one paired run
-   (stage-major, then original-isolated), an operator readback that also
-   compares the candidate's payloads with the historical original-path
-   payloads of the same contents, then evidence and a limited actual-result
-   review.
+1. Independent review of the delta after the reviewed head — the readback
+   fix, `--admission-sha`, the four input-check defects and the dry run —
+   together with a seal at that head.
+2. Under a re-admission on that head and its new identities: the
+   long-duration pair first (the #225 batch stopped as recorded), then the
+   first real-song batch under the thirteen conditions of #226 — acquisition
+   into a private source root, the CPU-side validation on the real contents
+   (warm-up), one paired run (stage-major, then original-isolated), the
+   operator readback with the comparison against the historical payloads,
+   the audio deleted, then evidence and a limited actual-result review.
 
 ## Draft of the experiment to be admitted (for the reviewer to amend)
 
