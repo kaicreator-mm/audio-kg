@@ -10,7 +10,8 @@ research=pathlib.Path(sys.argv[1]).resolve();sys.path.insert(0,str(research))
 import engine_gpu_differential as g
 info={'harness_sha256':hashlib.sha256(pathlib.Path(g.__file__).read_bytes()).hexdigest(),'has_thread_keys':hasattr(g,'THREAD_KEYS')}
 if not hasattr(g,'THREAD_KEYS'):g.THREAD_KEYS=('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMBA_NUM_THREADS','NUMEXPR_NUM_THREADS')   # the test module names the five variables; an older harness has no such constant
-if not hasattr(g,'pools'):g.pools=lambda:None   # nor a pool reader; the fixture patches the name, an older harness never calls it
+if not hasattr(g,'pools'):g.pools=lambda:None   # nor a pool reader; the fixture patches the names, an older harness never calls them
+if not hasattr(g,'load_pools'):g.load_pools=lambda:None
 import test_engine_gpu_differential as t
 class Probe(t.Main):
     def runTest(self):

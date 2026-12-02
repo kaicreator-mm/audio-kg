@@ -1,0 +1,27 @@
+post_utc=2026-12-02T21:49:07Z label=harness-2
+READBACK_EXIT=0 (0 expected after a complete run; non-zero says which check does not hold)
+ok True
+checks: [('report_sha256_equals_summary_line', True), ('status_identical', True), ('accepted_claims_zero', True), ('pin_harness', True), ('pin_producer_sha256sums', True), ('pin_run_report', True), ('pin_config', True), ('pin_profile', True), ('knowledge_overlay_recorded', True), ('run_plan_and_git', True), ('thread_environment_adopted_equals_the_run_s_launch_records', True), ('thread_environment_is_one_thread', True), ('pools_follow', True), ('tracks_processed_in_id_order', True), ('synthetic-a:integrity', True), ('synthetic-a:nine_tables_equal', True), ('synthetic-a:provenance', True), ('synthetic-a:all_reused', True), ('synthetic-a:provenance_stage_names_equal_ledger', True), ('synthetic-b:integrity', True), ('synthetic-b:nine_tables_equal', True), ('synthetic-b:provenance', True), ('synthetic-b:all_reused', True), ('synthetic-b:provenance_stage_names_equal_ledger', True)]
+synthetic-a integrity ['ok', 'ok'] wal {} all_nine_equal True provenance_rows [1, 1] attempt_statuses [['REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED'], ['REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED']] served ['acoustic', 'arrangement', 'harmony_structure', 'production', 'vocal_pitch', 'worker:omni', 'worker:separate', 'worker:whisper']
+  tables {'attempt': True, 'completion': True, 'completion_binding': True, 'engine_provenance': True, 'source': True, 'source_origin': True, 'stage': True, 'stage_binding': True, 'stage_origin': True}
+synthetic-b integrity ['ok', 'ok'] wal {} all_nine_equal True provenance_rows [1, 1] attempt_statuses [['REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED'], ['REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED', 'REUSED']] served ['acoustic', 'arrangement', 'harmony_structure', 'production', 'vocal_pitch', 'worker:omni', 'worker:separate', 'worker:whisper']
+  tables {'attempt': True, 'completion': True, 'completion_binding': True, 'engine_provenance': True, 'source': True, 'source_origin': True, 'stage': True, 'stage_binding': True, 'stage_origin': True}
+pins {'config_sha256': '6a9a4edd0dfe15f82d73bb46d598e79bf0d7b75e9fe975b3aa16c4d7ca5fcc6b', 'engine_sha256': 'e9bfe511fde7b21156f7c9d8837b05066f2b55c2a289b7f45fc020530950f43a', 'harness_sha256': '7b0e65947c155b1febf8744656ae13eb7ad68074a884e469b777c81536e2fae4', 'producer_sha256sums': '9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa', 'profile_sha256': '3c38dd6811e043e8c3555de79ad8dcf3722235b977c2e2c2efbec37c12d4c15b', 'run_report_sha256': '4dd1d56f12c395e5f8acb2dc16cf6be0526c04b4c77b603654c5af9d950f3856'}
+ROW_DIFF synthetic-a exit=0
+PAYLOAD_DIFF synthetic-a exit=0
+ROW_DIFF synthetic-b exit=0
+PAYLOAD_DIFF synthetic-b exit=0
+original integrity ok
+served integrity ok
+acoustic             identity equal | payload equal (keys differing: []) | payload_sha256 equal | inputs equal (keys differing: []) | origin equal
+arrangement          identity equal | payload equal (keys differing: []) | payload_sha256 equal | inputs equal (keys differing: []) | origin equal
+asr_omni             identity equal | payload equal (keys differing: []) | payload_sha256 equal | inputs equal (keys differing: []) | origin equal
+asr_whisper          identity equal | payload equal (keys differing: []) | payload_sha256 equal | inputs equal (keys differing: []) | origin equal
+association_omni     identity equal | payload equal (keys differing: []) | payload_sha256 equal | inputs equal (keys differing: []) | origin equal
+association_whisper  identity equal | payload equal (keys differing: []) | payload_sha256 equal | inputs equal (keys differ
+
+== harmony_structure top keys ['boundary_candidates_s', 'chord_windows', 'embedding_kind', 'limitations', 'repetition_pairs', 'status', 'vector']
+ differing leaves 0
+== knowledge_context top keys ['acceptedClaims', 'culture_declared', 'kg_base', 'kg_sha256', 'language', 'method_plans', 'namespace', 'prohibited_inference', 'requested_targets', 'review_rules', 'status', 'unresolved']
+ differing leaves 0
+harness-1-00-precheck.log harness-1-01-identity.txt harness-1-02-before.log harness-1-05-end.log harness-1-cache-before-run.txt harness-1-out-files.txt harness-1-payload-diff-synthetic-a.txt harness-1-readback-attempt-1-wrong-track-key.log harness-1-readback-attempt-2-two-wrong-checks.log harness-1-readback-stdout.log harness-1-row-diff-synthetic-a.txt harness-1-run.log harness-2-00-precheck.log harness-2-01-identity.txt harness-2-02-before.log harness-2-03-between-tracks.log harness-2-04-after-held.log harness-2-05-end.log harness-2-06-out-files.txt harness-2-cache-after-run.txt harness-2-cache-before-run.txt harness-2-check-only.out harness-2-gpu-samples.log harness-2-out-files.txt harness-2-payload-diff-synthetic-a.txt harness-2-payload-diff-synthetic-b.txt harness-2-readback-stdout.log harness-2-row-diff-synthetic-a.txt harness-2-row-diff-synthetic-b.txt harness-2-run.log precheck-1-00-precheck.log precheck-1-01-clone.log precheck-1-01-identity.txt precheck-1-cache-precheck.txt precheck-2-00-precheck.log precheck-2-01-identity.txt precheck-2-cache-precheck.txt precheck-h2-1-00-precheck.log precheck-h2-1-01-identity.txt precheck-h2-1-cache-precheck.txt precheck-h2-1-check-only.out 
