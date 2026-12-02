@@ -307,11 +307,47 @@ bytes) — before: `input pin`; after: accepted at the cap, refused one frame
 over. The whole research suite afterwards: 173 tests OK, 6 skipped for
 FFmpeg. Logs under `evidence/r27-gpu-input-fix/`.
 
+## Seal at the fixed head (18:24–18:27Z, 2026-12-02)
+
+Code head `3c0bae6510501ae4620eceed0d9d9c61b368fc99`, tree
+`983e2d3fb2ebf60df89cf1d09d4eeea9f5d13a12`, delivered by bundle
+`akg-r27-3.bundle` (SHA256 `c3656b9c…`, equal at both ends) into the same
+clone under `operator/research-r27`. A first bundle based on the previous
+review head was refused by git — the host clone had only the previous code
+head, not the two document commits after it — and changed nothing. The
+first seal, `contract-long` on `6026e64`, stays on the host untouched and
+unrun; its two files are kept in the tree as
+`evidence/r27-seal/config-long-at-6026e64.json` and
+`plan-long-at-6026e64.json`.
+
+| Step | Result |
+| --- | --- |
+| Research suite, qualified CPU interpreter | 177 tests OK (172 + 5 new) |
+| Engine suite / Producer suite | 9 OK / 140 OK |
+| Long fixtures (`fixtures-long-2`) | verified; manifest `060bd538…` equal to the repository copy |
+| Config, long profile | `stage-major-config-long-r27.json` = `c5d8e9db82c43c0bb8a1003a23fbf1ad5d343fe56a1f5c15604b72bee631a9b3` (15 pinned scripts, the two fixed adapters among them) |
+| Plan, synthetic long pair | `stage-major-plan-long-r27.json` = `cf2624f94dac8a3aeeefee26a1e40e2f5ebb9799e7bed7c3fd41794beebc138a` |
+| CPU-side validation of the synthetic long pair under that contract | `CPU_ONLY_VALIDATION_COMPLETE`, no differences; report `3334be2e…`, guards `15e72b97…`, 21 guard records, GPU 0 MiB / 0 % throughout |
+
+Both arms, CPU phases only, GPU outputs as stand-ins:
+
+| Phase | stage-major | original-isolated |
+| --- | --- | --- |
+| cpu | 9.32 s, 958 MiB (anon 867, file 74) | 10.13 s, 803 MiB (anon 773, file 0) |
+| prepare | 1.00 s, 135 MiB | 0.99 s, 135 MiB |
+| stem_cpu | 6.34 s, 336 MiB | 6.38 s, 336 MiB |
+| finalize | 1.76 s, 38 MiB | 1.76 s, 39 MiB |
+
+Same magnitudes as the two earlier seals on the same fixtures. The clone is
+clean at the code head. Sealing is not an admission, and this validation
+still exercises the GPU phases with stand-ins only: the fixed input checks
+are covered by their tests, not by a run. Evidence in `evidence/r27-seal-2/`.
+
 ## Not done, in order
 
-1. Independent review of the delta after the reviewed head — the readback
-   fix, `--admission-sha`, the four input-check defects and the dry run —
-   together with a seal at that head.
+1. Independent review of the delta after the first review head — the readback
+   fix, `--admission-sha`, the four input-check defects, the dry run — and of
+   the seal above.
 2. Under a re-admission on that head and its new identities: the
    long-duration pair first (the #225 batch stopped as recorded), then the
    first real-song batch under the thirteen conditions of #226 — acquisition
