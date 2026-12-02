@@ -502,10 +502,11 @@ Reading the numbers:
   and Demucs 0.11 s; the other phases are equal within 0.02 s.
 - Why Demucs and Omni stay equal although each model is loaded once. Take
   each candidate child's wall as measured by the wrapper and subtract its
-  measured model work (load, apply or inference): what remains is its
-  overhead — importing torch, initializing CUDA, verifying pins and
-  receipts. Do the same for the baseline's two workers, subtracting the
-  candidate's measured apply or inference time for that track, which assumes
+  measured apply or inference time (the model load stays inside the overhead
+  on both sides, so that each side keeps its own load): what remains is its
+  overhead — importing torch, initializing CUDA, loading the model, verifying
+  pins and receipts. Do the same for the baseline's two workers, subtracting
+  the candidate's measured apply or inference time for that track, which assumes
   the original worker's model work equals the candidate's (same models and
   parameters; the worker reports no split, so this is by subtraction, not
   measured):
@@ -541,7 +542,10 @@ Reading the numbers:
   race of `e2e-r23-2` did not occur in these fourteen.
 - Host memory peaks are higher than in `e2e-r23-2` with identical code and
   inputs (candidate Demucs 4558 MiB against 1134 MiB). The alive samples rise
-  during the first 3.6 s, while libraries load, and then stay flat; other
+  steeply during the first 3.6 s, while libraries load (the candidate Demucs
+  unit is then at 72 % of its peak), and keep rising until between 8.5 s and
+  12.7 s: the candidate Demucs unit peaks at 12.7 s, and the candidate Omni
+  and Whisper children reach 90 % of their peaks at 10.6 s and 12.7 s. Other
   projects ran 20 GB and 9.6 GB batches on the host between the two runs.
   `memory.peak` counts file pages charged to the unit, so library pages read
   into the unit are the likely cause; `memory.stat` was not sampled, so this
@@ -587,19 +591,37 @@ second worker's); pipeline acceptance. How
 the ratio moves on real songs, where speech changes the Whisper share, is not
 known from this run.
 
+## Review of this pair (#224)
+
+`ACCEPT_SCOPED`, P0=0, P1=0, P2=3 (verdicts #224/7353058743 and
+#203/7353062048, review head `a6915c0`): both arms valid under the nine
+conditions of #223; the cross-arm equality recomputed by the reviewer from the
+host bytes (60/60 artifacts, 20/20 observation digests); every figure
+recomputed. Permitted use: exactly one — reporting the outcome as a research
+candidate measurement with the caveats above; nothing beyond that until G2.
+The three P2 are statements, not figures. The overhead table's prose said the
+model load was subtracted (it is not; corrected above). My second correction
+comment gave the Demucs unit-wall difference as −0.11 s where candidate minus
+baseline is +0.11 s, so the signs disagree for Omni only (corrected on #203).
+The alive samples were described as flat after 3.6 s; they keep rising until
+8.5–12.7 s (corrected above from the kept samples). The R23 area on the host
+was byte-identical before and after the review: 3,506 file records, none
+differing in size, time or hash; only the live lock, GPU and lease-history
+lines differ.
+
 ## Not yet done (order)
 
-1. A limited actual-result review of this pair (separate issue); its verdict
-   decides what the measurement may be used for.
-2. The three P2 findings carried since #221/#222 (the comparison's unclosed
+1. The three P2 findings carried since #221/#222 (the comparison's unclosed
    read connection, the manifest's text-mode write, a single idle reading
    where the producer waits for three), together with `memory.stat` sampling
    in the supervisor, on a successor commit and under a new seal. Each
    changes a pinned script, so none is made between an admission and its run.
-3. Successor branch (`research/v0.2.0-a2-r25-production-optin`): its own
+   (They are closed on the successor branch, R25.)
+2. Successor branch (`research/v0.2.0-a2-r25-production-optin`): its own
    review, the long-duration seal, the engine's GPU-mode path and the
    long-duration GPU phases, then G2.
-4. Real songs: only the eleven admitted ones, under a scoped admission.
+3. Real songs: only the eleven admitted ones, under a scoped admission
+   (source path written on `research/v0.2.0-a2-r27-admitted-content`, R27).
 
 Exact source hashes (LF blobs) of this step:
 stage_major_host.py e1cebb600150727593094a965ed6f3931783bb5efd72250731f3a5b5d72de5c8
