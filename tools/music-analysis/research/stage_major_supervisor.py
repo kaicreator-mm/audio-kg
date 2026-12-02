@@ -5,7 +5,7 @@ R23: effective cgroup limits are read while the unit is alive (wrapper before
 the child, supervisor during it), whole-device GPU and tree-size samples are
 taken while the child runs, and terminal CPU accounting is kept.
 """
-import argparse,json,os,pathlib,re,subprocess,sys,time,uuid
+import argparse,errno,json,os,pathlib,re,subprocess,sys,time,uuid
 from stage_major import require,sha,read_json
 from stage_major_cpu import write
 from stage_major_host import run,tree_bytes
@@ -39,6 +39,15 @@ def cg_snapshot():
     # Peaks are read after the worker exit while the wrapper still owns the
     # unit. The separately observed unit terminal remains mandatory.
     return z
+def vanished(e):
+    """An OSError from reading a cgroup that systemd already removed."""
+    return isinstance(e,OSError) and e.errno in (errno.ENODEV,errno.ENOENT)
+def populated(path):
+    """cgroup.events lines of a unit cgroup, or [] once the cgroup is gone."""
+    try:return (path/'cgroup.events').read_text().splitlines()
+    except OSError as e:
+        if not vanished(e):raise
+        return []
 def live(group):
     """Supervisor-side sample of the running child's unit cgroup."""
     z=cg_read(group)
@@ -79,7 +88,20 @@ def supervise(req,work,python,command,env,gpu=False,tree=None,runner=run):
     contract for stage_major_boundary.accept. The child's own claims are never
     used as evidence. No GPU execution is permitted merely by calling this
     function: exact prospective admission and idle checks are external.
+    A supervisor-side error never cancels a live unit; a unit of ours that has
+    already exited when such an error happens is retired here, with every
+    observation kept, so that it cannot block the next batch.
     """
+    try:return _supervise(req,work,python,command,env,gpu,tree,runner)
+    except BaseException:
+        try:
+            u=read_json(work/'manager-launch.json')['unit'];z=show(u,runner)
+            if z['SubState'] in ('exited','dead') or z['ActiveState'] in ('failed','inactive'):
+                subprocess.run(['systemctl','--user','stop',u],check=False,timeout=15);subprocess.run(['systemctl','--user','reset-failed',u],check=False,timeout=15)
+                if not (work/'manager-retired.json').exists():write(work/'manager-retired.json',show(u,runner))
+        except Exception:pass
+        raise
+def _supervise(req,work,python,command,env,gpu,tree,runner):
     req_sha=sha(req);r=read_json(req);require(sha(req)==req_sha,'request drift');limits=r['limits'];unit='akg-integrated-'+uuid.uuid4().hex+'.service'
     ev=work/'cgroup-observed.json';require(not ev.exists(),'fresh observation')
     require(set(env)<=set(ENV_KEYS),'environment keys')
@@ -96,7 +118,12 @@ def supervise(req,work,python,command,env,gpu=False,tree=None,runner=run):
             nonlocal last_gpu
             row={'t_ns':time.monotonic_ns(),'active_state':z['ActiveState'],'sub_state':z['SubState']}
             if z['SubState']=='running' and z['ControlGroup']:
-                a=live(z['ControlGroup']);alive.append(a);row.update(a,alive=True)
+                try:a=live(z['ControlGroup'])
+                except OSError as e:
+                    # The child ended between the manager query and this read and systemd has already removed the unit's cgroup. That is not a failure of the child: the terminal is observed on the next query. Seen once as ENODEV on the twelfth supervised child.
+                    if not vanished(e):raise
+                    row['cgroup_vanished']=e.errno;log.write(json.dumps(row)+'\n');log.flush();rows.append(row);return
+                alive.append(a);row.update(a,alive=True)
                 if gpu and time.monotonic()-last_gpu>=GPU_EVERY:row.update(gpu_sample(runner));last_gpu=time.monotonic()
                 if tree is not None:row['tree_bytes']=tree_bytes(tree)
             log.write(json.dumps(row)+'\n');log.flush();rows.append(row)
@@ -123,7 +150,7 @@ def supervise(req,work,python,command,env,gpu=False,tree=None,runner=run):
     require(pre['invocation_id']==observed['invocation_id'] and all(pre[k]==limits[k] for k in keys),'live effective bounds before child')
     require(all(all(a['limits'][k]==limits[k] for k in keys) for a in alive),'live effective bounds during child')
     path=P('/sys/fs/cgroup')/cg['group'].lstrip('/')
-    require(path.name==unit and (not path.exists() or 'populated 0' in (path/'cgroup.events').read_text().splitlines()),'owned cgroup still populated')
+    require(path.name==unit and (not path.exists() or 'populated 0' in populated(path)),'owned cgroup still populated')
     require(show(unit,runner)==end,'terminal drift')
     runner(['systemctl','--user','stop',unit],timeout=15)
     after=show(unit,runner);write(work/'manager-retired.json',after)
