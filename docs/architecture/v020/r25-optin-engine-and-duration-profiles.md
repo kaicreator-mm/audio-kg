@@ -214,12 +214,46 @@ and that run.
   reports `alive_anon_peak` and `alive_file_peak` next to
   `alive_memory_current_peak`.
 
+- **The CPU-only validation followed the plan's duration everywhere except in
+  its stand-ins.** The first CPU-side validation under the `long-360` contract
+  on V100 (seal at 7136451, config `cf78e1d8…`, plan `23bb3815…`) stopped after
+  28 s with `ValueError: PCM profile`: `stand_ins()` and the final
+  `verify_roles()` of `cpu_validate()` still called the artifact check with
+  its 120 s default, so a 152 s source was refused. The coordinator and the
+  phase adapter were already threaded; only the stand-in path was not, and
+  the fake-host tests could not see it because they never touch a real long
+  WAV. Both now take the plan's bounds. The test that needs FFmpeg covers a
+  152 s source under the long profile and shows the default refusing it.
+
 Tests: the settle sequences (`need=3`, soft reading restarts the count, the
 bound without three in a row) and the guard's cases (three model phases
 before, one elsewhere, `GPU_NOT_SETTLED` on a short streak) in
 `test_stage_major_run.py`; `anon`/`file` in every live sample and the two
 peaks in the real transient-unit probe. Local WSL: research 65 OK (5 skipped
 for FFmpeg), probe 5 OK, engine 9 OK (3 skipped).
+
+## Engine GPU-mode differential harness (written, not run)
+
+The engine serves GPU-derived artifacts (stems through `separate`, raw ASR
+through `whisper` and `omni`) from a completed stage-major run and uses no GPU
+itself. Proving that on real artifacts needs the original engine's ledger for
+the same sources, and the original engine in GPU mode invokes real workers.
+The producer's batch CLI is corpus-driven (rclone from a pinned remote, a
+pinned manifest, expected content and plan), which synthetic sources cannot
+satisfy, so `tools/music-analysis/research/engine_gpu_differential.py` drives
+the unchanged `unified.track` the way the batch drives one source, without the
+corpus part: for each track of one completed measured run, two fresh ledgers,
+the original engine with its real worker processes (the only GPU use), then
+the opt-in engine served from the run; every ledger table row-identical (time
+columns of `attempt` and `engine_provenance` excluded), one provenance row in
+the served ledger only, then each engine on the other's ledger and on its own
+again with every stage reusable. It stops at the first difference and reports
+it; it has no retry and no fallback. Guards and locks are external, as for a
+stage-major arm. Its tests run without a GPU and without the producer (the
+ledger comparison on real sqlite files, the orchestration behind fake
+engines); they found two defects of the harness itself (the status column, and
+provenance counted before cross reuse). It has not run on V100 and needs its
+own delta review before any GPU use.
 
 ## Tests
 
@@ -237,18 +271,16 @@ cross-reuse. All modules parse as Python 3.10.
 ## Not yet done (order)
 
 1. Independent review of this successor as it stands: the code delta against
-   the R23 branch, the CPU results above, and the seal under the `long-360`
-   spec (`stage-major-spec-long.json`; config, plan and CPU-side validation on
-   152 s and 360 s inputs). The paired <=120 s run on the R23 branch is done
-   (`e2e-r23-3`, candidate 119.1 s against baseline 128.2 s, outputs equal)
-   and awaits its actual-result review (audio-kg #224).
+   the R23 branch, the CPU results above, the seal under the `long-360` spec
+   and the CPU-side validation on 152 s and 360 s inputs. The paired <=120 s
+   run on the R23 branch is done (`e2e-r23-3`, candidate 119.1 s against
+   baseline 128.2 s, outputs equal) and awaits its actual-result review
+   (audio-kg #224).
 2. After that admission: the long-duration stage-major run on V100 (Demucs,
    Omni and Whisper at 152 s and 360 s) with real peak memory, temp disk and
    per-phase time, then limits adjusted by measurement.
-3. The engine's GPU-mode differential needs an operator harness, because the
-   producer's batch CLI is corpus-driven (rclone from a pinned remote): drive
-   the unchanged `unified.track` directly, once with the real workers and once
-   served from a completed stage-major run, and compare ledger tables row by
-   row. It is not written yet and needs its own delta review before any GPU
-   use. Then G2.
+3. The engine GPU-mode differential harness above, as a delta review that
+   admits its run: first on the two sealed <=120 s tracks against the
+   `e2e-r23-3` candidate arm's run, then on the long tracks against the
+   long-duration run. Then G2.
 4. Real songs: only the 11 admitted ones, under a scoped admission.
