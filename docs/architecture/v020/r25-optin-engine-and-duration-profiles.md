@@ -523,6 +523,40 @@ vector of the first run (`d1938d4c…`), not the original's (`c3175a71…`). The
 harness now loads numpy itself, and its rehearsal is `main()` in
 `--check-only` mode with the driver's arguments.
 
+**Rehearsed on the host at CODE_HEAD `502697c` (harness `7b0e6594…`).** Two
+CPU-only rehearsals, no lock, GPU hidden (`CUDA_VISIBLE_DEVICES=''`), GPU 0
+MiB before and after, clone clean:
+
+1. `main()` itself with the driver's arguments in `--check-only` mode
+   (`evidence/r25-harness-thread-binding/host-rehearsal-2/`):
+   `ENGINE_GPU_DIFFERENTIAL_CHECK_ONLY`, exit 0, no output directory; every
+   pin equal (run report `4dd1d56f…`, config `6a9a4edd…`, profile
+   `3c38dd68…`, Producer `9d022832…`, engine `e9bfe511…`); the run's seven
+   phase launch records in agreement on the five variables; pools: OpenBLAS,
+   1 thread; plan identity `da254b3a…`, the first run's. Then, in the same
+   process, `features.harmonic_structure` on `synthetic-a.wav`: `d1938d4c…`,
+   the served vector of the first run.
+2. The second run's driver in rehearsal mode (`PRECHECK_ONLY`;
+   `evidence/r25-harness-second-run-prep/precheck-h2-1/`, 20:34:34Z):
+   identity at `502697c` / `16b3b63d…`, the four locks acquired and released,
+   the idle rule, the imports, and the entry's `--check-only`: exit 0, no
+   output directory.
+
+The second run's driver
+(`evidence/r25-harness-second-run-prep/driver/akg-v100-r25h2-run.sh`,
+sha256 `b0cabdf9bddf254ecce11c345e352b57dfb9cbb22f54ee2b857cfb42b04d0edb`)
+is the first run's driver with four differences: no clone step (the same
+directory, advanced from a bundle); the entry's `--check-only` pass under
+the locks before the invocation, anything but exit 0 stopping the run; GPU
+memory, utilization and compute apps sampled every ~0.5 s while the harness
+is alive; and the harness report's thread environment checked against the
+expected one after the run. Its operator readback
+(`akg-r25h2-readback.py`) reads the run's launch records itself and compares
+them with what the harness reports, and expects one provenance row on each
+side after cross reuse. The numba cache of the first run (76 files) is where
+the second run starts; the driver records its listing, size and digest
+before the run, as before.
+
 Tests (`test_engine_gpu_differential.py`, 16): the record reader (thread
 variables only, every phase must agree, none without a record), adoption
 (all five, positive counts, missing refused), the pool rule (the first run's
@@ -587,5 +621,7 @@ cross-reuse. All modules parse as Python 3.10.
    harness now binds its numeric environment to the run's launch records and
    refuses to run unbound; row identity of the two engines is still not
    shown. The second run needs a new admission of the changed harness and
-   its own actual-result review.
+   its own actual-result review. **20:34Z:** the changed harness and its
+   driver are rehearsed on the host (two sections above); the review that
+   admits the second run is asked in audio-kg #231.
 4. Real songs: only the 11 admitted ones, under a scoped admission.
