@@ -137,4 +137,23 @@ class Differential(unittest.TestCase):
         # attempt is keyed by (source, stage) and overwritten in place: three REUSED rows each.
         for db in (a,b):self.assertEqual(sorted(r[0] for r in db.execute('SELECT status FROM attempt').fetchall()),['REUSED']*3)
         for table in ('stage','stage_binding','stage_origin'):self.assertEqual(self.rows(a,table),self.rows(b,table),table)
+    def test_rows_identical_with_knowledge_enabled(self):
+        """The production profile enables knowledge, so the unchanged track()
+        runs the method plans and the knowledge review. The engine must leave
+        every one of those rows identical too; it adds no adoption path."""
+        import language_profile as lp
+        from knowledge_consumption import runtime as kr
+        a=unified.open_db(self.d/'ka.sqlite');b=unified.open_db(self.d/'kb.sqlite');self.addCleanup(a.close);self.addCleanup(b.close)
+        self.x.profile=lp.load(PIPELINE/'profiles/my.json');self.x.knowledge=kr.load();self.x.asr=[]
+        with unittest.mock.patch('unified.guard'):h=unified.track(a,'source',self.src,self.d,self.x,self.cfg)
+        payloads={('synthetic-a',n):json.loads(a.execute('SELECT payload FROM stage WHERE name=?',(n,)).fetchone()[0]) for n in ('acoustic','harmony_structure','production')}
+        fx=Fixture(self.d/'fxk',payloads,source=self.src);run=e.Run(fx.report,fx.write_report(),fx.config,fx.csha)
+        with unittest.mock.patch('unified.guard'):
+            with e.serving(run):h2=unified.track(b,'source',self.src,self.d,self.x,self.cfg)
+            self.assertEqual(h,h2)
+            for table in ('stage','stage_binding','stage_origin','source','source_origin'):self.assertEqual(self.rows(a,table),self.rows(b,table),table)
+        for db in (a,b):
+            self.assertEqual(db.execute("SELECT count(*) FROM stage WHERE name='knowledge_context'").fetchone()[0],1)   # the original review ran, unmodified
+            self.assertEqual(db.execute('SELECT count(*) FROM completion').fetchone()[0],0)                              # a track is not a batch completion, and nothing was admitted
+        self.assertEqual(b.execute('SELECT count(*) FROM engine_provenance').fetchone()[0],1)
 if __name__=='__main__':unittest.main()
