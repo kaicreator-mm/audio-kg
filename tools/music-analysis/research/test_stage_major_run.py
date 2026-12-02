@@ -72,6 +72,16 @@ class Test(unittest.TestCase):
         self.assertEqual(conflicts(clean),[])
         for key,value,reason in (('gpu',[{'name':'Tesla V100-SXM2-16GB','memory_used_mib':1,'memory_total_mib':16384,'utilization_pct':0}],'GPU_NOT_IDLE'),('compute_apps',['3744, python, 13066 MiB'],'GPU_NOT_IDLE'),('running_units',['r30-distill-v3-k96.service'],'CONFLICTING_UNIT'),('running_units',['akg-integrated-stale.service'],'CONFLICTING_UNIT'),('running_units',['docker.service'],None),('foreign_processes',[[1,'/home/cc/.cache/mt-pruning/x/train.py']],'FOREIGN_PROJECT_PROCESS'),('pipeline_processes',[[2,'python /p/workers.py separate']],'OTHER_PIPELINE_PROCESS'),('mem_available_bytes',1024**3,'RAM_LOW'),('disk_free_bytes',{'/x':1024**3},'DISK_LOW'),('gpu',[],'UNEXPECTED_GPU')):
             f=conflicts(clean|{key:value});self.assertEqual(reason in f,bool(reason),(key,f))
+    def test_plan_duration_is_explicit_and_bound(self):
+        from stage_major import check_plan,plan_duration
+        self.assertEqual(plan_duration(self.plan),{'profile':'standard-120','max_seconds':120,'max_bytes':64*1024**2})   # format /1 keeps the accepted scope
+        long=self.plan|{'format':'stage-major-synthetic/2','duration':{'profile':'long-360','max_seconds':360,'max_bytes':192*1024**2}};check_plan(long);self.assertEqual(plan_duration(long)['max_seconds'],360)
+        with self.assertRaisesRegex(ValueError,'duration profile'):check_plan(long|{'duration':{'profile':'long-360','max_seconds':600,'max_bytes':192*1024**2}})
+        with self.assertRaisesRegex(ValueError,'duration profile'):check_plan(long|{'duration':{'profile':'long-999','max_seconds':999,'max_bytes':192*1024**2}})
+        with self.assertRaisesRegex(ValueError,'plan keys'):check_plan(long|{'format':'stage-major-synthetic/1'})
+        with self.assertRaisesRegex(ValueError,'plan keys'):check_plan(self.plan|{'duration':long['duration']})
+        self.ctx['plan']=long;self.assertEqual(self.execute()['status'],'CANDIDATE_ARTIFACTS_COMPLETE');self.assertEqual(self.counts(),(7,2))
+        self.assertTrue(all(c['request']['duration']['profile']=='long-360' for c in self.host.calls))
     @unittest.skipUnless(sys.platform.startswith('linux'),'flock')
     def test_locks_all_or_none(self):
         files={k:self.d/(k+'.lock') for k in ('shared','mt_pipeline','mt_batch','akg_manual')}

@@ -40,17 +40,18 @@ def load_omni(root,expected_receipt):
     pipeline=ASRInferencePipeline(model_card='mm_local_ctc',device='cuda',dtype=torch.float16)
     verify_assets(root,expected_receipt)
     return pipeline
-def infer(p,sf,src,dst,target,expected_input):
+def infer(p,sf,src,dst,target,expected_input,max_seconds=120):
     """Preserve the original chunk algorithm; bounded predecoded WAV only.
     p and sf are injected for offline tests. No reference/knowledge admission.
+    The 20 s chunk loop is unchanged at any duration; only the input cap scales.
     """
     src=P(src);dst=P(dst);card='omniASR_CTC_1B_v2'
-    require(src.is_file() and not src.is_symlink() and src.stat().st_size<=4*1024**2 and sha(src)==expected_input,'input pin')
+    require(src.is_file() and not src.is_symlink() and src.stat().st_size<=max(4*1024**2,max_seconds*16000*2+44) and sha(src)==expected_input,'input pin')
     require(dst.parent.is_dir() and dst.parent.stat().st_mode&0o077==0,'private scratch')
     # input predecoded into 16k mono PCM. Non-overlapping 20s slices, no fake word timing.
     seg=[]
     with sf.SoundFile(src) as f:
-        if f.samplerate!=16000 or f.channels!=1 or f.subtype!='PCM_16' or not 8000<=f.frames<=120*16000:raise ValueError('omni input format')
+        if f.samplerate!=16000 or f.channels!=1 or f.subtype!='PCM_16' or not 8000<=f.frames<=max_seconds*16000:raise ValueError('omni input format')
         expected_frames=f.frames
         i=0
         while True:

@@ -18,7 +18,7 @@ HERE=pathlib.Path(__file__).resolve().parent;PIPELINE=HERE.parent
 if str(PIPELINE) not in sys.path:sys.path.insert(0,str(PIPELINE))
 import language_profile as lp
 from knowledge_consumption import runtime as kr,integrity
-from .contracts import STAGES,RECIPE,LIMITS,MAX_SECONDS,Reject,canonical,digest
+from .contracts import STAGES,RECIPE,STANDARD_DURATION,DURATION_PROFILES,duration_profile,Reject,canonical,digest
 from .runtime import Runtime
 from .context import SourceSnapshot,DecodeContext,SharedFeatureContext
 from .analyses import acoustic,harmony_structure,production
@@ -37,24 +37,28 @@ def memory():
             if (cg/k).is_file():out['cgroup_'+k.replace('.','_')]=(cg/k).read_text().strip()[:400]
     except Exception:pass
     return out
-def build_plan(profile,runtime):
-    return {'format':'shared-cpu-plan/1','profile':digest(profile),'runtime':runtime.identity,'recipe':RECIPE,'code':runtime.manifest['candidate_code'],'stages':list(STAGES),'limits':LIMITS,'max_seconds':MAX_SECONDS}
-def run_track(root,db_path,source_id,src,expected_sha,profile,day,pipeline_dir=PIPELINE,pins=None,hooks=None,work=None):
+def build_plan(profile,runtime,duration=STANDARD_DURATION):
+    d=duration_profile(duration)
+    # Whole-track computation at any duration; the profile only bounds input,
+    # retained arrays and external limits, and is part of the plan identity.
+    return {'format':'shared-cpu-plan/2','profile':digest(profile),'runtime':runtime.identity,'recipe':RECIPE,'code':runtime.manifest['candidate_code'],'stages':list(STAGES),'limits':d['limits'],'max_seconds':d['max_seconds'],'max_bytes':d['max_bytes'],'duration_profile':d['name']}
+def run_track(root,db_path,source_id,src,expected_sha,profile,day,pipeline_dir=PIPELINE,pins=None,hooks=None,work=None,duration=STANDARD_DURATION):
     """One bounded track. ``hooks`` (test harness only) may define
     after_stage(name,status) / before_verify() / before_complete()."""
     root=P(root);work=P(work or root/'work');work.mkdir(parents=True,exist_ok=True);t0=time.perf_counter_ns()
-    receipt={'format':'shared-cpu-track-receipt/1','status':'FAILED','source_id':source_id,'plan':None,'runtime':None,'code':None,'stages':{},'counts':{},'legacy_fallback':False,'hooks':type(hooks).__name__ if hooks else None}
+    d=duration_profile(duration)
+    receipt={'format':'shared-cpu-track-receipt/1','status':'FAILED','source_id':source_id,'plan':None,'runtime':None,'code':None,'duration_profile':d['name'],'stages':{},'counts':{},'legacy_fallback':False,'hooks':type(hooks).__name__ if hooks else None}
     db=None;runtime=None
     try:
         # A runtime pin mismatch is a fail-closed rejection before any work: no ledger, no snapshot.
-        runtime=Runtime(pipeline_dir,pins);plan=build_plan(profile,runtime);plan_id=digest(plan)
+        runtime=Runtime(pipeline_dir,pins);plan=build_plan(profile,runtime,duration);plan_id=digest(plan)
         receipt.update({'plan':plan_id,'runtime':runtime.identity,'code':runtime.manifest['candidate_code']})
         guard(root,day,profile);db=open_db(db_path)
         with tempfile.TemporaryDirectory(prefix='shared-',dir=work) as td:
-            snap=SourceSnapshot(src,td,expected_sha);h=snap.sha256;receipt['content_sha256']=h;receipt['source_size']=snap.size
+            snap=SourceSnapshot(src,td,expected_sha,d['max_bytes']);h=snap.sha256;receipt['content_sha256']=h;receipt['source_size']=snap.size
             with db:integrity.bind_source(db,source_id,h)
             integrity.check_content_sources(db,h)
-            dec=DecodeContext(snap,runtime);ctx=SharedFeatureContext(dec)
+            dec=DecodeContext(snap,runtime,duration=duration);ctx=SharedFeatureContext(dec)
             context={'format':'shared-cpu-context/1','plan':plan_id,'content_sha256':h,'source_size':snap.size,'source_audio':dec.meta,'stream_exact':dec.stream_exact}
             ctx_id=digest(context);receipt['context']=ctx_id;receipt['source_audio']=dec.meta
             inputs=stage_inputs(plan_id,ctx_id,runtime);code=runtime.manifest['candidate_code'];measured={}
@@ -79,9 +83,9 @@ def run_track(root,db_path,source_id,src,expected_sha,profile,day,pipeline_dir=P
         if db:db.close()
         receipt['wall_ns']=time.perf_counter_ns()-t0;receipt['memory']=memory()
     return receipt
-def verify_replay(db_path,source_id,profile,day,pipeline_dir=PIPELINE,pins=None,src=None,work=None):
+def verify_replay(db_path,source_id,profile,day,pipeline_dir=PIPELINE,pins=None,src=None,work=None,duration=STANDARD_DURATION):
     """Replay a stored completion from the ledger alone (no decode)."""
-    runtime=Runtime(pipeline_dir,pins);plan_id=digest(build_plan(profile,runtime))
+    runtime=Runtime(pipeline_dir,pins);plan_id=digest(build_plan(profile,runtime,duration))
     db=open_db(db_path)
     try:
         def inputs_for(ctx_id):return stage_inputs(plan_id,ctx_id,runtime)
@@ -90,9 +94,9 @@ def verify_replay(db_path,source_id,profile,day,pipeline_dir=PIPELINE,pins=None,
 def main():
     os.umask(0o077);a=argparse.ArgumentParser();a.add_argument('--root',type=P,required=True);a.add_argument('--db',type=P,required=True);a.add_argument('--source-id',required=True)
     a.add_argument('--source',type=P,required=True);a.add_argument('--expected-sha');a.add_argument('--profile',type=P,required=True);a.add_argument('--pipeline-dir',type=P,default=PIPELINE)
-    a.add_argument('--pins',type=P);a.add_argument('--day');a.add_argument('--out',type=P);a.add_argument('--verify-only',action='store_true');x=a.parse_args()
+    a.add_argument('--pins',type=P);a.add_argument('--day');a.add_argument('--out',type=P);a.add_argument('--verify-only',action='store_true');a.add_argument('--duration-profile',default=STANDARD_DURATION,choices=tuple(DURATION_PROFILES));x=a.parse_args()
     profile=lp.load(x.profile);pins=json.loads(x.pins.read_text()) if x.pins else None
-    r=verify_replay(x.db,x.source_id,profile,x.day,x.pipeline_dir,pins) if x.verify_only else run_track(x.root,x.db,x.source_id,x.source,x.expected_sha,profile,x.day,x.pipeline_dir,pins)
+    r=verify_replay(x.db,x.source_id,profile,x.day,x.pipeline_dir,pins,duration=x.duration_profile) if x.verify_only else run_track(x.root,x.db,x.source_id,x.source,x.expected_sha,profile,x.day,x.pipeline_dir,pins,duration=x.duration_profile)
     text=canonical(r)
     if x.out:
         tmp=x.out.with_suffix('.part');tmp.write_text(text,encoding='utf-8');os.replace(tmp,x.out)

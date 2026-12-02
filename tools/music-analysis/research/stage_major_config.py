@@ -38,7 +38,7 @@ def bound_file(worktree,base,rel):
 def check_limits(limits,where):
     require(isinstance(limits,dict) and set(limits)==set(LIMIT_KEYS) and all(type(v) is int for v in limits.values()) and limits['memory_swap_max']==0 and all(limits[k]>0 for k in ('memory_max','tasks_max','runtime_max_us')),where)
 def check_spec(s):
-    require(isinstance(s,dict) and set(s)=={'format','producer','candidate','profile','ffmpeg','ffprobe','cpu','gpu','locks','limits','day'},'spec schema')
+    require(isinstance(s,dict) and set(s) in ({'format','producer','candidate','profile','ffmpeg','ffprobe','cpu','gpu','locks','limits','day'},{'format','producer','candidate','profile','ffmpeg','ffprobe','cpu','gpu','locks','limits','day','duration_profile'}),'spec schema')
     require(s['format']=='stage-major-spec/1','spec format')
     require(set(s['cpu'])=={'python'} and set(s['gpu'])=={'omni','demucs_whisper'} and all(set(v)=={'python','root'} for v in s['gpu'].values()),'spec runtimes')
     require(set(s['locks'])==set(LOCK_ROLES),'spec locks')
@@ -93,7 +93,10 @@ def build(s,head,tree,worktree=None,generator=None):
     require(profile.is_relative_to(producer/'profiles') and producer_files.get(str(profile.relative_to(producer)))==sha(profile),'profile must be a pinned producer file')
     loaded=lp.load(profile);require(loaded['language']=='my' and set(loaded['asr_backends'])=={'omni','whisper'},'profile scope')
     rt=Runtime(producer,pins)
+    from shared_pipeline.contracts import DURATION_PROFILES
+    dp=s.get('duration_profile','standard-120');require(dp in DURATION_PROFILES,'duration profile');profile_bounds=DURATION_PROFILES[dp]
     cfg={'format':'stage-major-runtime/1','git':{'head':head,'tree':tree,'worktree':str(worktree.resolve())},'arms':list(ARMS),
+         'duration':{'profile':dp,'max_seconds':profile_bounds['max_seconds'],'max_bytes':profile_bounds['max_bytes']},
          'producer':str(producer),'candidate':str(candidate),'profile':str(profile),'profile_sha256':sha(profile),
          'scripts':scripts,'producer_files':producer_files,'producer_sha256sums':sha(sums),
          'ffmpeg':str(P(s['ffmpeg']).resolve()),'ffprobe':str(P(s['ffprobe']).resolve()),'cpu_pins':pins,
@@ -109,7 +112,8 @@ def make_plan(cfg_path,cfg_sha,manifest_path):
     m=read_json(manifest_path);msha=sha(manifest_path)
     require(m.get('format')=='stage-major-synthetic-fixtures/1' and m.get('synthetic_only') is True and [r['id'] for r in m['files']]==['synthetic-a','synthetic-b'],'fixture manifest')
     require(len({r['sha256'] for r in m['files']})==2 and all(ishash(r['sha256']) for r in m['files']),'distinct source pins')
-    return {'format':'stage-major-synthetic/1','profile_sha256':cfg['profile_sha256'],'source_manifest_sha256':msha,'phase_runtime':{n:digest({'config':cfg_sha,'phase':n}) for n,_,_ in PHASES},'tracks':[{'id':r['id'],'sha256':r['sha256']} for r in m['files']]}
+    require(all(.5<=r['seconds']<=cfg['duration']['max_seconds'] and r['bytes']<=cfg['duration']['max_bytes'] for r in m['files']),'fixtures inside the duration profile')
+    return {'format':'stage-major-synthetic/2','profile_sha256':cfg['profile_sha256'],'source_manifest_sha256':msha,'phase_runtime':{n:digest({'config':cfg_sha,'phase':n}) for n,_,_ in PHASES},'tracks':[{'id':r['id'],'sha256':r['sha256']} for r in m['files']],'duration':cfg['duration']}
 def main():
     os.umask(0o077);p=argparse.ArgumentParser();sub=p.add_subparsers(dest='action',required=True)
     b=sub.add_parser('build');b.add_argument('--spec',type=P,required=True);b.add_argument('--expect-head',required=True);b.add_argument('--expect-tree',required=True);b.add_argument('--out',type=P,required=True)

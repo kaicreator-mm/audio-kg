@@ -28,19 +28,19 @@ def baseline_cpu(root,work,inputs,profile,features,kr,runtime):
             ns[k]={'compute_ns':compute,'compute_validate_write_ns':time.perf_counter_ns()-t}
         per[sid]=ns
     return {'runtime':runtime,'outputs':outputs,'timing':{'phase':'cpu','tracks':per}}
-def baseline_gpu(root,work,inputs,phase,producer,model_root,python,language,runtime,invoke):
+def baseline_gpu(root,work,inputs,phase,producer,model_root,python,language,runtime,invoke,max_seconds=120,max_bytes=64*1024**2):
     """Original worker invocation per input, no reuse or omitted work.
     One original process and model load per track; the original worker
     reports no internal load/inference split, so none is derived."""
     role='separation_input' if phase=='demucs' else 'vocal16'
     outputs={};calls=[]
     for sid,refs in inputs.items():
-        src=root/refs[role]['path'];require(artifact(src,role,root)==refs[role],'input drift')
+        src=root/refs[role]['path'];require(artifact(src,role,root,max_seconds,max_bytes)==refs[role],'input drift')
         d=work/sid;d.mkdir(mode=0o700)
         dst=d/'separated' if phase=='demucs' else d/'raw.json'
         t=time.perf_counter_ns();invoke([str(python),str(producer/'workers.py'),'separate' if phase=='demucs' else phase,str(model_root),str(src),str(dst),'--language',language],d/'worker.log')
         calls.append({'track':sid,'worker_wall_ns':time.perf_counter_ns()-t,'model_loads':1})
-        require(artifact(src,role,root)==refs[role],'input drift')
+        require(artifact(src,role,root,max_seconds,max_bytes)==refs[role],'input drift')
         if phase=='demucs':
             outputs[sid]={k:str(dst/'955717e8'/src.stem/(k+'.wav')) for k in STEMS}
         else:
@@ -54,9 +54,10 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
     require(root.is_dir() and work.resolve().is_relative_to(root.resolve()) and work.stat().st_mode&0o077==0,'private work')
     needs,outputs=next((n,o) for p,n,o in PHASES if p==name)
     inputs=r['inputs'];require(list(inputs)==['synthetic-a','synthetic-b'],'track order')
+    d=r.get('duration',{'profile':'standard-120','max_seconds':120,'max_bytes':64*1024**2});ms,mb=d['max_seconds'],d['max_bytes']
     for refs in inputs.values():
         require(set(refs)==set(needs),'input roles')
-        for k,a in refs.items():require(artifact(root/a['path'],k,root)==a,'input drift')
+        for k,a in refs.items():require(artifact(root/a['path'],k,root,ms,mb)==a,'input drift')
     producer=P(cfg['producer']);candidate=P(cfg['candidate']);profile_path=P(cfg['profile'])
     model='omni' if name=='omni' else 'demucs_whisper'
     gpu=name in ('demucs','omni','whisper');env=cfg['gpu'][model] if gpu else cfg['cpu']
@@ -89,18 +90,18 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
                 # Entire child tree must be externally supervised. Original
                 # worker entry and separate process per track; no retries.
                 with open(log,'xb') as f:subprocess.run(args,check=True,timeout=300,stdout=f,stderr=subprocess.STDOUT)
-            z=baseline_gpu(root,work,inputs,name,producer,mr,python,profile['language'],runtime,invoke)
+            z=baseline_gpu(root,work,inputs,name,producer,mr,python,profile['language'],runtime,invoke,ms,mb)
         elif name=='demucs':
             from demucs_resident import qualified_callbacks
             v,i=qualified_callbacks(mr,env['files']['model-receipt.json'],cfg['producer_files']['workers.py'],producer)
-            z=demucs_phase(root,work,inputs,mr,v,i,runtime)
+            z=demucs_phase(root,work,inputs,mr,v,i,runtime,ms,mb)
         elif name=='omni':
             import soundfile as sf
             from omni_resident import verify_assets,load_omni,infer
-            z=omni_phase(root,work,inputs,mr,env['files']['omni-receipt.json'],env['files']['asset-cards/local.yaml'],lp.LANGUAGES['my'][1],runtime,verify_assets,load_omni,infer,sf)
+            z=omni_phase(root,work,inputs,mr,env['files']['omni-receipt.json'],env['files']['asset-cards/local.yaml'],lp.LANGUAGES['my'][1],runtime,verify_assets,load_omni,infer,sf,ms,mb)
         else:
             v,l=qualified_whisper(mr,env['files']['model-receipt.json'],producer,cfg['producer_files']['workers.py'],env['files']['gpu_pipeline.py'])
-            z=whisper_phase(root,work,inputs,lp.LANGUAGES['my'][0],runtime,v,l)
+            z=whisper_phase(root,work,inputs,lp.LANGUAGES['my'][0],runtime,v,l,ms,mb)
     else:
         import features,unified
         from knowledge_consumption import runtime as kr
@@ -110,7 +111,7 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
             if arm=='stage-major':
                 from shared_pipeline import candidate as cp
                 require(P(cp.__file__).resolve()==candidate.resolve()/'shared_pipeline/candidate.py','candidate import')
-                z=cpu_phase(root,work,inputs,profile,cfg['day'],producer,cfg['cpu_pins'],cfg['cpu_runtime'],cfg['candidate_code'])
+                z=cpu_phase(root,work,inputs,profile,cfg['day'],producer,cfg['cpu_pins'],cfg['cpu_runtime'],cfg['candidate_code'],d['profile'])
                 # The CPU candidate receipt runtime is its existing identity;
                 # outer phase runtime includes exact child config.
                 z['runtime']=runtime
@@ -127,9 +128,9 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
         out[sid]={}
         for role,p in refs.items():
             p=P(p);require(p.resolve().is_relative_to(work.resolve()),'output location')
-            out[sid][role]=artifact(p,role,root)
+            out[sid][role]=artifact(p,role,root,ms,mb)
     for refs in inputs.values():
-        for k,a in refs.items():require(artifact(root/a['path'],k,root)==a,'post phase drift')
+        for k,a in refs.items():require(artifact(root/a['path'],k,root,ms,mb)==a,'post phase drift')
     write(work/'child-result.json',{'request_sha256':req_sha,'runtime':runtime,'outputs':out})
     # Timing sidecar is measurement only: never part of the accepted receipt.
     import resource

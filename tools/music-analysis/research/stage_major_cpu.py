@@ -54,7 +54,7 @@ def build_observations(root,roles,profile,features,unified,kr):
         measured[name]={'payload':p}
     return payloads
 
-def cpu_phase(root,work,inputs,profile,day,pipeline_dir,pins,runtime,code):
+def cpu_phase(root,work,inputs,profile,day,pipeline_dir,pins,runtime,code,duration='standard-120'):
     """Use unchanged approved CPU candidate in a single interpreter and ledger.
     Caller supervises the whole CPU phase, supplies exact qualified pins.
     Export only replay-bound canonical payloads to orchestration artifacts.
@@ -68,9 +68,9 @@ def cpu_phase(root,work,inputs,profile,day,pipeline_dir,pins,runtime,code):
     for sid,refs in inputs.items():
         src=root/refs['source']['path'];h=refs['source']['sha256']
         d=work/sid;d.mkdir()
-        t=time.perf_counter_ns();r=c.run_track(d,db,sid,src,h,profile,day,pipeline_dir=pipeline_dir,pins=pins);run_ns=time.perf_counter_ns()-t
-        require(r['status']=='DONE' and r['runtime']==runtime and r['code']==code and r['content_sha256']==h,'CPU receipt')
-        t=time.perf_counter_ns();v=c.verify_replay(db,sid,profile,day,pipeline_dir=pipeline_dir,pins=pins);replay_ns=time.perf_counter_ns()-t
+        t=time.perf_counter_ns();r=c.run_track(d,db,sid,src,h,profile,day,pipeline_dir=pipeline_dir,pins=pins,duration=duration);run_ns=time.perf_counter_ns()-t
+        require(r['status']=='DONE' and r['runtime']==runtime and r['code']==code and r['content_sha256']==h and r['duration_profile']==duration,'CPU receipt')
+        t=time.perf_counter_ns();v=c.verify_replay(db,sid,profile,day,pipeline_dir=pipeline_dir,pins=pins,duration=duration);replay_ns=time.perf_counter_ns()-t
         require(v['measurement']==r['measurement'] and v['context']==r['context'] and v['content_sha256']==h,'CPU replay')
         outputs[sid]={};t=time.perf_counter_ns()
         with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as con:

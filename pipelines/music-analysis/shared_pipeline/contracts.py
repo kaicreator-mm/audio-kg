@@ -16,6 +16,20 @@ RECIPE={'format':'shared-decode-recipe/3','stream':'0:a:0',
 # never by the Python process itself. Bound into the plan identity.
 LIMITS={'memory_max_bytes':2*1024**3,'memory_swap_max_bytes':0,'tasks_max':64,'runtime_max_seconds':600,'threads':1}
 
+# Explicit duration profiles (whole-song support). Every feature is computed
+# over the whole decoded track at any duration; a profile only sets the input
+# caps, the retained-array budget and the external limits, and its name is part
+# of the plan identity. The default profile keeps the accepted <=120s numbers.
+# A longer profile is an explicit opt-in that must be qualified by measurement
+# and complete-output equality before any use; nothing is chunked or truncated.
+DURATION_PROFILES={'standard-120':{'max_seconds':MAX_SECONDS,'max_bytes':MAX_BYTES,'retained_budget_bytes':RETAINED_BUDGET,'limits':LIMITS},
+                   'long-360':{'max_seconds':360,'max_bytes':192*1024**2,'retained_budget_bytes':320*1024**2,
+                               'limits':{'memory_max_bytes':6*1024**3,'memory_swap_max_bytes':0,'tasks_max':64,'runtime_max_seconds':1800,'threads':1}}}
+STANDARD_DURATION='standard-120'
+def duration_profile(name):
+    if name not in DURATION_PROFILES:raise Reject('DURATION_PROFILE_UNKNOWN',name)
+    return {'name':name}|DURATION_PROFILES[name]
+
 class Reject(ValueError):
     """Explicit fail-closed rejection. The candidate has no legacy fallback path."""
     def __init__(self,code,detail=None):

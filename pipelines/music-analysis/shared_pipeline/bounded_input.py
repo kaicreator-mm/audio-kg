@@ -10,16 +10,16 @@ CHUNK=1<<20
 
 class SourceSnapshot:
     """Private, immutable copy of one source file; content is its only identity."""
-    def __init__(self,src,workdir,expected_sha=None):
+    def __init__(self,src,workdir,expected_sha=None,max_bytes=MAX_BYTES):
         src=P(src);st=src.lstat()
         check(stat.S_ISREG(st.st_mode),'SOURCE_NOT_REGULAR',str(src))
-        check(0<st.st_size<=MAX_BYTES,'SOURCE_SIZE_OUT_OF_PROFILE',st.st_size)
+        check(0<st.st_size<=max_bytes,'SOURCE_SIZE_OUT_OF_PROFILE',st.st_size)
         if expected_sha is not None:check(valid_hash(expected_sha),'EXPECTED_PIN_INVALID')
         self.src=src;self.src_stat=(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns)
         workdir=P(workdir);tmp=workdir/'snapshot.part';h=hashlib.sha256();size=0
         with open(src,'rb') as fi,open(tmp,'xb') as fo:
             for chunk in iter(lambda:fi.read(CHUNK),b''):
-                check(size+len(chunk)<=min(st.st_size,MAX_BYTES),'SOURCE_SIZE_DRIFT_DURING_SNAPSHOT')
+                check(size+len(chunk)<=min(st.st_size,max_bytes),'SOURCE_SIZE_DRIFT_DURING_SNAPSHOT')
                 h.update(chunk);fo.write(chunk);size+=len(chunk)
             fo.flush();os.fsync(fo.fileno())
         os.chmod(tmp,0o400);self.path=workdir/('snapshot'+src.suffix.lower());os.rename(tmp,self.path)
@@ -88,20 +88,20 @@ def probe_audio(snapshot,ffprobe):
         if num==1 and den==int(s['sample_rate']):exact={'duration_ts':int(s['duration_ts']),'time_base':s['time_base']}
     return {'duration_s':float(data['format']['duration']),'sample_rate':int(s['sample_rate']),'channels':int(s['channels']),'codec':s['codec_name']},exact
 
-def decode_pcm(snapshot,ffmpeg,meta,stream_exact,mode,recipe=RECIPE):
+def decode_pcm(snapshot,ffmpeg,meta,stream_exact,mode,recipe=RECIPE,max_seconds=MAX_SECONDS):
     check(mode in ('mono','stereo') and recipe==RECIPE,'DECODE_RECIPE_MISMATCH')
-    check(finite(meta['duration_s']) and MIN_SECONDS<=meta['duration_s']<=MAX_SECONDS,'DURATION_OUT_OF_SCOPE')
+    check(finite(meta['duration_s']) and MIN_SECONDS<=meta['duration_s']<=max_seconds,'DURATION_OUT_OF_SCOPE')
     channels=1 if mode=='mono' else 2
     args=[ffmpeg,*recipe['ffmpeg_options'],'-i',snapshot.path,*recipe['input_options'],*recipe[mode],recipe['output']]
-    raw=run_decoder(args,120,MAX_SECONDS*SR*4*channels)
+    raw=run_decoder(args,120,max_seconds*SR*4*channels)
     check(len(raw)>0 and len(raw)%(4*channels)==0,'DECODE_FRAME_ALIGNMENT')
     n=len(raw)//(4*channels)
-    check(SR//2<=n<=MAX_SECONDS*SR,'DECODED_DURATION_OUT_OF_SCOPE',n)
+    check(SR//2<=n<=max_seconds*SR,'DECODED_DURATION_OUT_OF_SCOPE',n)
     # Lossless sample-timed stream: compare to declared source frames with
     # at most one output frame of resampler rounding, not a duration heuristic.
     if stream_exact is not None and (meta['codec'].startswith('pcm_') or meta['codec']=='flac'):
         source_rate=meta['sample_rate'];source_frames=stream_exact['duration_ts']
         check(abs(n*source_rate-source_frames*SR)<=source_rate,'LOSSLESS_FRAME_COUNT_MISMATCH')
-    if n==MAX_SECONDS*SR:
-        check(stream_exact is not None and stream_exact['duration_ts']<=MAX_SECONDS*meta['sample_rate'],'DURATION_BOUNDARY_AMBIGUOUS')
+    if n==max_seconds*SR:
+        check(stream_exact is not None and stream_exact['duration_ts']<=max_seconds*meta['sample_rate'],'DURATION_BOUNDARY_AMBIGUOUS')
     return raw

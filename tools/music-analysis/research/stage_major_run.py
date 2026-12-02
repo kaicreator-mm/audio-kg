@@ -11,7 +11,7 @@ import argparse,os,pathlib,subprocess,sys,time
 P=pathlib.Path
 sys.path.insert(0,str(P(__file__).resolve().parent))
 import stage_major,stage_major_boundary,stage_major_supervisor
-from stage_major import PHASES,artifact,canonical,check_duration,digest,read_json,require,sha,verify_roles,check_plan
+from stage_major import PHASES,artifact,canonical,check_duration,digest,read_json,require,sha,verify_roles,check_plan,plan_duration
 from stage_major_cpu import write,final_check
 from stage_major_host import Busy,Locks,conflicts,snapshot,tree_bytes
 ARMS=('stage-major','original-isolated');GPU_PHASES=('demucs','omni','whisper');CPU_PHASES=('cpu','prepare','stem_cpu','finalize')
@@ -38,7 +38,7 @@ def sealed(x):
     script_dir=bind(cfg,x.config_sha)
     import stage_major_fixtures
     sources,msha=stage_major_fixtures.load(x.fixtures)
-    require(msha==plan['source_manifest_sha256'] and all(sources[t['id']].stat().st_size<=64*1024**2 for t in plan['tracks']),'fixtures')
+    require(msha==plan['source_manifest_sha256'] and all(sources[t['id']].stat().st_size<=plan_duration(plan)['max_bytes'] for t in plan['tracks']),'fixtures')
     sys.path[:0]=[cfg['producer'],cfg['candidate']]
     import features,unified,language_profile as lp
     from knowledge_consumption import runtime as kr
@@ -56,7 +56,7 @@ def phase_adapter(ctx,name):
     python=P(cfg['gpu']['omni' if name=='omni' else 'demucs_whisper']['python'] if gpu else cfg['cpu']['python'])
     def adapter(root,work,inputs):
         t=time.perf_counter_ns()
-        req=stage_major_boundary.request(root,work,name,inputs,ctx['plan_sha'],ctx['plan']['phase_runtime'][name],limits,ctx['code_sha'],ctx['arm'],ctx['config_sha'])
+        req=stage_major_boundary.request(root,work,name,inputs,ctx['plan_sha'],ctx['plan']['phase_runtime'][name],limits,ctx['code_sha'],ctx['arm'],ctx['config_sha'],ctx['plan'].get('duration'))
         command=[python,'-B',script_dir/'stage_major_child.py','--request',req,'--request-sha',sha(req),'--config',ctx['config_path'],'--config-sha',ctx['config_sha'],'--root',root,'--work',work,'--arm',ctx['arm']]
         observed=stage_major_supervisor.supervise(req,work,P(cfg['cpu']['python']),command,ctx['env']['gpu' if gpu else 'cpu'],gpu=gpu,tree=ctx['tree'])
         result=stage_major_boundary.accept(root,work,req,observed)
@@ -77,7 +77,7 @@ def context(x,cfg,plan,sources,script_dir,tree,scratch):
     return {'cfg':cfg,'plan':plan,'plan_sha':x.plan_sha,'config_sha':x.config_sha,'config_path':P(x.config).resolve(),'code_sha':cfg['scripts']['stage_major_child.py'],'arm':x.arm,'script_dir':script_dir,'tree':tree,'env':environments(cfg,scratch),'phases':[]}
 def arm_report(x,ctx,result,wall,t0):
     return {'format':'stage-major-arm-report/1','arm':x.arm,'measured':not x.warmup,'status':'DONE' if result['status']=='CANDIDATE_ARTIFACTS_COMPLETE' else result['status'],'error':result.get('error'),
-            'plan_sha256':x.plan_sha,'plan':digest(ctx['plan']),'config_sha256':x.config_sha,'git':ctx['cfg']['git'],'wall_ns':wall,'driver_wall_ns':time.perf_counter_ns()-t0,'phases':ctx['phases'],'acceptedClaims':0}
+            'plan_sha256':x.plan_sha,'plan':digest(ctx['plan']),'config_sha256':x.config_sha,'git':ctx['cfg']['git'],'duration':ctx['plan'].get('duration',{'profile':'standard-120','max_seconds':120,'max_bytes':64*1024**2}),'wall_ns':wall,'driver_wall_ns':time.perf_counter_ns()-t0,'phases':ctx['phases'],'acceptedClaims':0}
 def run(x):
     os.umask(0o077);t0=time.perf_counter_ns()
     cfg,plan,sources,script_dir,profile,features,unified,kr=sealed(x)
@@ -106,12 +106,12 @@ def adopt(root,work,name,result,roles,plan):
     """Same checks stage_major.run applies to one adapter result."""
     needs,outputs=next((n,o) for p,n,o in PHASES if p==name)
     require(isinstance(result,dict) and set(result)=={'runtime','terminal','outputs'} and result['runtime']==plan['phase_runtime'][name],'phase receipt identity')
-    require(set(result['outputs'])==set(roles),'phase output coverage');produced={}
+    require(set(result['outputs'])==set(roles),'phase output coverage');produced={};ms,mb=plan_duration(plan)['max_seconds'],plan_duration(plan)['max_bytes']
     for sid,r in roles.items():
-        verify_roles(r,root);y=result['outputs'][sid];require(set(y)==set(outputs),'output role set');produced[sid]={}
+        verify_roles(r,root,ms,mb);y=result['outputs'][sid];require(set(y)==set(outputs),'output role set');produced[sid]={}
         for role,path in y.items():
             p=P(path);require(p.resolve().is_relative_to(work.resolve()),'phase output containment')
-            a=artifact(p,role,root);produced[sid][role]=a;p.chmod(0o400)
+            a=artifact(p,role,root,ms,mb);produced[sid][role]=a;p.chmod(0o400)
         check_duration(r|produced[sid])
     for sid in roles:roles[sid].update(produced[sid])
 def stand_ins(root,roles,cfg):

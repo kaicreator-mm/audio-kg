@@ -10,22 +10,24 @@ import collections,hashlib,json,os,pathlib,signal,stat,subprocess,threading
 import numpy as np
 import librosa
 from .bounded_input import SourceSnapshot, run_decoder, probe_audio, decode_pcm
-from .contracts import SR,HOP,N_FFT,MIN_SECONDS,MAX_SECONDS,MAX_BYTES,RETAINED_BUDGET,RECIPE,Reject,check,sha_file,valid_hash,finite
+from .contracts import SR,HOP,N_FFT,MIN_SECONDS,RECIPE,STANDARD_DURATION,duration_profile,Reject,check,sha_file,valid_hash,finite
 P=pathlib.Path
 CHUNK=1<<20
 MODES={'mono':'mono','stereo':'stereo'}
 
 class DecodeContext:
-    """Exact stream/rate/channel recipe, one mono PCM decode, lazy stereo."""
-    def __init__(self,snapshot,runtime,recipe=RECIPE):
-        self.snapshot=snapshot;self.runtime=runtime;self.recipe=recipe
+    """Exact stream/rate/channel recipe, one mono PCM decode, lazy stereo.
+    The duration profile sets the decode bound and retained-array budget; the
+    computations are whole-track at every duration."""
+    def __init__(self,snapshot,runtime,recipe=RECIPE,duration=STANDARD_DURATION):
+        self.snapshot=snapshot;self.runtime=runtime;self.recipe=recipe;d=duration_profile(duration);self.duration=d
         self.meta,self.stream_exact=probe_audio(self.snapshot,runtime.ffprobe)
-        d=self.meta['duration_s']
-        check(finite(d) and MIN_SECONDS<=d<=MAX_SECONDS,'DURATION_OUT_OF_SCOPE',{'duration_s':d,'bound_s':MAX_SECONDS})
-        self.counts=collections.Counter();self.retained_bytes=0;self.budget=RETAINED_BUDGET
+        seconds=self.meta['duration_s']
+        check(finite(seconds) and MIN_SECONDS<=seconds<=d['max_seconds'],'DURATION_OUT_OF_SCOPE',{'duration_s':seconds,'bound_s':d['max_seconds']})
+        self.counts=collections.Counter();self.retained_bytes=0;self.budget=d['retained_budget_bytes']
         self.max_buffered_bytes=0;self._y=None;self._stereo=None
     def _decode(self,mode):
-        raw=decode_pcm(self.snapshot,self.runtime.ffmpeg,self.meta,self.stream_exact,mode,self.recipe)
+        raw=decode_pcm(self.snapshot,self.runtime.ffmpeg,self.meta,self.stream_exact,mode,self.recipe,self.duration['max_seconds'])
         self.max_buffered_bytes=max(self.max_buffered_bytes,len(raw));self.counts['ffmpeg_'+mode]+=1
         return raw
     def _retain(self,key,arr):
@@ -39,7 +41,7 @@ class DecodeContext:
         self.retained_bytes+=frozen.nbytes;return frozen
     def mono(self):
         if self._y is None:
-            raw=self._decode('mono');y=np.frombuffer(raw,dtype='<f4');n=len(y);cap=MAX_SECONDS*SR
+            raw=self._decode('mono');y=np.frombuffer(raw,dtype='<f4');n=len(y);cap=self.duration["max_seconds"]*SR
             check(n>=SR//2,'DECODED_TOO_SHORT',n)
             check(n<=cap,'DECODED_DURATION_EXCEEDED',n)
             check(np.isfinite(y).all(),'NONFINITE_DECODE')
@@ -49,7 +51,7 @@ class DecodeContext:
         check(self.meta['channels']==2,'STEREO_NOT_APPLICABLE',self.meta['channels'])
         if self._stereo is None:
             n=len(self.mono());raw=self._decode('stereo');a=np.frombuffer(raw,dtype='<f4')
-            check(len(a)==2*n and n<=MAX_SECONDS*SR,'STEREO_FRAME_MISMATCH')
+            check(len(a)==2*n and n<=self.duration["max_seconds"]*SR,'STEREO_FRAME_MISMATCH')
             check(len(a)>0 and len(a)%2==0 and np.isfinite(a).all(),'BAD_STEREO_AUDIO',len(a))
             check(self.retained_bytes+len(raw)<=self.budget,'RETAINED_BUDGET_EXCEEDED',{'key':'stereo_pcm','needed':len(raw),'budget':self.budget})
             self.retained_bytes+=len(raw);self._stereo=raw;self.counts['stereo_decode']+=1

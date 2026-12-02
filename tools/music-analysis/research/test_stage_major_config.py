@@ -1,7 +1,7 @@
 """Offline tests of the exact runtime config generator: a throwaway Git
 worktree, a fake candidate Runtime manifest and fake model files. All hashing,
 Git blob binding, receipt rehash and plan derivation under test are real."""
-import json,os,pathlib,shutil,subprocess,sys,tempfile,types,unittest
+import importlib.util,json,os,pathlib,shutil,subprocess,sys,tempfile,types,unittest
 P=pathlib.Path
 REPO=P(__file__).resolve().parents[3];RESEARCH=REPO/'tools/music-analysis/research'
 import stage_major_config as sc
@@ -43,7 +43,8 @@ class Test(unittest.TestCase):
         self.spec={'format':'stage-major-spec/1','producer':str(self.base/'q/producer'),'candidate':str(wt/'pipelines/music-analysis'),'profile':str(self.base/'q/producer/profiles/my.json'),'ffmpeg':str(self.base/'bin/ffmpeg'),'ffprobe':str(self.base/'bin/ffprobe'),
                    'cpu':{'python':sys.executable},'gpu':{'omni':{'python':sys.executable,'root':str(omni)},'demucs_whisper':{'python':sys.executable,'root':str(dw)}},'locks':{k:str(self.base/'locks'/(k+'.lock')) for k in sc.LOCK_ROLES},'limits':LIMITS,'day':None}
         pkg=types.ModuleType('shared_pipeline');pkg.__path__=[];mod=types.ModuleType('shared_pipeline.runtime');mod.__file__=str(wt/'pipelines/music-analysis/shared_pipeline/runtime.py');mod.Runtime=FakeRuntime
-        sys.modules['shared_pipeline']=pkg;sys.modules['shared_pipeline.runtime']=mod
+        con=types.ModuleType('shared_pipeline.contracts');spec=importlib.util.spec_from_file_location('real_contracts',wt/'pipelines/music-analysis/shared_pipeline/contracts.py');real=importlib.util.module_from_spec(spec);spec.loader.exec_module(real);con.DURATION_PROFILES=real.DURATION_PROFILES   # the real table; only the runtime manifest is faked
+        sys.modules['shared_pipeline']=pkg;sys.modules['shared_pipeline.runtime']=mod;sys.modules['shared_pipeline.contracts']=con
     def restore(self):
         sys.path[:]=self.saved_path;os.environ.clear();os.environ.update(self.saved_env)
         for k in list(sys.modules):
@@ -62,9 +63,15 @@ class Test(unittest.TestCase):
             for rel,info in env['models'].items():self.assertEqual((sha(P(env['root'])/rel),info['bytes']),(info['sha256'],(P(env['root'])/rel).stat().st_size))
             self.assertEqual(env['python_sha256'],sha(sys.executable))
         self.assertEqual(cfg['gpu']['omni']['files'],{'omni-receipt.json':sha(self.base/'gpu/omni/omni-receipt.json'),'asset-cards/local.yaml':sha(self.base/'gpu/omni/asset-cards/local.yaml')})
-        out=self.base/'config.json';write(out,cfg);csha=sha(out);manifest=self.base/'manifest.json';write(manifest,{'format':'stage-major-synthetic-fixtures/1','synthetic_only':True,'files':[{'id':'synthetic-a','sha256':'a'*64},{'id':'synthetic-b','sha256':'b'*64}]})
+        out=self.base/'config.json';write(out,cfg);csha=sha(out);manifest=self.base/'manifest.json';write(manifest,{'format':'stage-major-synthetic-fixtures/1','synthetic_only':True,'files':[{'id':'synthetic-a','sha256':'a'*64,'seconds':4,'bytes':705644},{'id':'synthetic-b','sha256':'b'*64,'seconds':96,'bytes':16934444}]})
         plan=sc.make_plan(out,csha,manifest)
-        self.assertEqual(set(plan),{'format','profile_sha256','source_manifest_sha256','phase_runtime','tracks'});self.assertEqual(plan['phase_runtime'],{n:digest({'config':csha,'phase':n}) for n,_,_ in PHASES})
+        self.assertEqual(set(plan),{'format','profile_sha256','source_manifest_sha256','phase_runtime','tracks','duration'});self.assertEqual(plan['phase_runtime'],{n:digest({'config':csha,'phase':n}) for n,_,_ in PHASES})
+        self.assertEqual((plan['format'],plan['duration']),('stage-major-synthetic/2',{'profile':'standard-120','max_seconds':120,'max_bytes':64*1024**2}))
+        manifest2=self.base/'manifest-360.json';write(manifest2,{'format':'stage-major-synthetic-fixtures/1','synthetic_only':True,'files':[{'id':'synthetic-a','sha256':'a'*64,'seconds':4,'bytes':705644},{'id':'synthetic-b','sha256':'b'*64,'seconds':360,'bytes':16934444}]})
+        with self.assertRaisesRegex(ValueError,'duration profile'):sc.make_plan(out,csha,manifest2)
+        self.spec['duration_profile']='long-360';cfg=self.build();self.assertEqual(cfg['duration'],{'profile':'long-360','max_seconds':360,'max_bytes':192*1024**2});out2=self.base/'config-long.json';write(out2,cfg);lsha=sha(out2)
+        self.assertEqual(sc.make_plan(out2,lsha,manifest2)['duration']['max_seconds'],360)
+        self.spec['duration_profile']='long-999';self.refuse('duration profile')
         self.assertEqual(plan['source_manifest_sha256'],sha(manifest));self.assertNotEqual(sc.make_plan(out,csha,manifest)['phase_runtime']['cpu'],digest({'config':'0'*64,'phase':'cpu'}))
         with self.assertRaises(ValueError):sc.make_plan(out,'0'*64,manifest)
     def refuse(self,fragment,**kw):

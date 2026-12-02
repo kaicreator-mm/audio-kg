@@ -15,31 +15,32 @@ def sha(p):
         h=hashlib.sha256()
         for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
         return h.hexdigest()
-def wav_info(p):
-    p=P(p);require(p.is_file() and not p.is_symlink() and 44<=p.stat().st_size<=24*1024**2,'WAV file bound')
+def wav_info(p,max_seconds=120):
+    # Whole file is separated by the native per-segment loop; only the input cap scales.
+    p=P(p);require(p.is_file() and not p.is_symlink() and 44<=p.stat().st_size<=max(24*1024**2,max_seconds*44100*4+44),'WAV file bound')
     with wave.open(str(p),'rb') as w:
         n=w.getnframes()
-        require(w.getnchannels()==2 and w.getsampwidth()==2 and w.getframerate()==44100 and w.getcomptype()=='NONE' and 22050<=n<=120*44100,'WAV PCM format')
+        require(w.getnchannels()==2 and w.getsampwidth()==2 and w.getframerate()==44100 and w.getcomptype()=='NONE' and 22050<=n<=max_seconds*44100,'WAV PCM format')
         data=w.readframes(n);require(len(data)==n*4,'WAV truncated')
     return n
-def validate_tracks(tracks):
+def validate_tracks(tracks,max_seconds=120):
     require(isinstance(tracks,list) and 1<=len(tracks)<=2,'bounded batch')
     names=set();pins=set();out=[]
     for t in tracks:
         require(isinstance(t,dict) and set(t)=={'path','sha256'},'track schema')
         p=P(t['path']);require(p.is_absolute() and p.suffix=='.wav' and p.stem in ('synthetic-a','synthetic-b'),'synthetic fixture naming')
         require(p.stem not in names and t['sha256'] not in pins,'distinct tracks')
-        n=wav_info(p);require(sha(p)==t['sha256'],'input pin')
+        n=wav_info(p,max_seconds);require(sha(p)==t['sha256'],'input pin')
         names.add(p.stem);pins.add(t['sha256']);out.append((p,n,t['sha256']))
     return out
 def argv(root,out,tracks):
     return ['--repo',str(P(root)/'models'),'-n',MODEL,'-d','cuda','--segment','5','--shifts','0','-j','0','-o',str(out),*[str(p) for p,_,_ in tracks]]
-def run_native(root,out,tracks,verify,invoke):
+def run_native(root,out,tracks,verify,invoke,max_seconds=120):
     """Verified inputs, unchanged original CLI args with multiple paths.
     Injectable callbacks for offline tests. No implicit GPU execution.
     """
     out=P(out);require(not out.exists() and out.parent.is_dir() and out.parent.stat().st_mode&0o077==0,'fresh private output')
-    bound=validate_tracks(tracks);verify()
+    bound=validate_tracks(tracks,max_seconds);verify()
     invoke(argv(root,out,bound))
     verify()
     rows=[]
@@ -51,7 +52,7 @@ def run_native(root,out,tracks,verify,invoke):
         require(d.is_dir() and not d.is_symlink() and {q.name for q in d.iterdir()}=={s+'.wav' for s in STEMS},'four stem set')
         result={}
         for stem in STEMS:
-            q=d/(stem+'.wav');require(wav_info(q)==n,'stem frame count')
+            q=d/(stem+'.wav');require(wav_info(q,max_seconds)==n,'stem frame count')
             result[stem]={'sha256':sha(q),'frames':n}
         rows.append({'input_sha256':h,'stems':result})
     return {'status':'UNVERIFIED_SEPARATION_CANDIDATE','tracks':rows,'acceptedClaims':0}

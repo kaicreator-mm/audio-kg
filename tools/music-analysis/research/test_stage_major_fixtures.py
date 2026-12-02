@@ -16,6 +16,14 @@ class Test(unittest.TestCase):
             self.assertEqual(a['files'][0]['sha256'],sha(P(t)/'a/synthetic-a.wav'));self.assertEqual(a['generator_sha256'],sha(P(f.__file__)))
             with self.assertRaises(FileExistsError):f.generate(P(t)/'a',specs=SMALL)
             with self.assertRaises(ValueError):f.generate(P(t)/'c',specs=(('synthetic-a',1,'unknown'),))
+    def test_song_layout_covers_whole_song_durations(self):
+        self.assertEqual([(n,d) for n,_,d in f.song_plan(96)],[('intro',8),('A',32),('B',32),("A'",24)])   # the sealed layout, unchanged
+        for seconds in (152,240,360):
+            plan=f.song_plan(seconds);self.assertEqual(sum(d for _,_,d in plan),seconds);self.assertEqual(plan[0][0],'intro');self.assertEqual(plan[-1][0],"A'");self.assertGreaterEqual(plan[-1][2],24)
+            self.assertEqual([s['end_s'] for s in f.sections(seconds,'song')],[sum(d for _,_,d in plan[:i+1]) for i in range(len(plan))])
+        self.assertEqual([(s,lay) for _,s,lay in f.SPECS_LONG],[(152,'song'),(360,'song')]);self.assertEqual((f.LAYOUTS['sealed'],f.LAYOUTS['long']),(f.SPECS,f.SPECS_LONG))
+        for bad in (92,94,362):   # below 96, not a multiple of 4, not a multiple of 4
+            with self.assertRaises(ValueError):f.song_plan(bad)
     def test_section_repeats_exactly_after_whole_seconds(self):
         n=4*44100;layers={k:[0]*2*n for k in f.LAYERS};f.section_a(layers,0,4);f.section_a(layers,4,4)
         for k in ('pad','bass'):self.assertEqual(layers[k][:n],layers[k][n:])
