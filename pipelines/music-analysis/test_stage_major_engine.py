@@ -13,9 +13,10 @@ from stage_major import run as coordinate,PHASES,WAV,sha,digest,canonical,artifa
 from stage_major_compare import readback,OBS
 H='a'*64
 HEAD='1'*40;TREE='2'*40
-def adapter(payloads,distinct=True):
+def adapter(payloads,distinct=True,seconds=None):
     """Coordinator fixture: real artifact files; payload stand-ins unless provided.
-    distinct=False makes every WAV of both tracks byte-identical (silence)."""
+    distinct=False makes every WAV of both tracks byte-identical (silence).
+    seconds: per track id, so every WAV artifact matches its source duration."""
     def make(name,outputs):
         def cb(root,work,inputs):
             out={}
@@ -24,8 +25,8 @@ def adapter(payloads,distinct=True):
                 for role in outputs:
                     p=d/(role+('.wav' if role in WAV else '.json'))
                     if role in WAV:
-                        sr,ch=WAV[role]
-                        with wave.open(str(p),'wb') as w:w.setparams((ch,2,sr,sr,'NONE',''));w.writeframes((bytes([1+i,0,len(role),0]) if distinct else bytes(4))*(sr*ch//2))
+                        sr,ch=WAV[role];frames=int(round((seconds or {}).get(sid,1)*sr))
+                        with wave.open(str(p),'wb') as w:w.setparams((ch,2,sr,sr,'NONE',''));w.writeframes((bytes([1+i,0,len(role),0]) if distinct else bytes(4))*(frames*ch//2))
                     elif role=='validated_observations':p.write_text(canonical({'status':'CANDIDATE_OBSERVATIONS_ONLY','acceptedClaims':0,'observations':{k:payloads.get((sid,k),{'fixture':k,'source':sid}) for k in OBS}}))
                     else:p.write_text(canonical(payloads.get((sid,role),{'fixture':role,'source':sid})))
                     out[sid][role]=str(p)
@@ -39,8 +40,11 @@ class Fixture:
     """One fake completed stage-major arm: real files and a real research ledger."""
     def __init__(self,base,payloads=None,source=None,distinct=True):
         self.root=P(base);self.root.mkdir(mode=0o700);self.sources={'synthetic-a':P(source) if source else tone(self.root/'synthetic-a.wav'),'synthetic-b':tone(self.root/'synthetic-b.wav',1)}
+        def seconds_of(path):
+            with wave.open(str(path),'rb') as w:return w.getnframes()/w.getframerate()
+        seconds={sid:seconds_of(p) for sid,p in self.sources.items()}
         self.plan={'format':'stage-major-synthetic/1','profile_sha256':H,'source_manifest_sha256':H,'phase_runtime':{n:H for n,_,_ in PHASES},'tracks':[{'id':sid,'sha256':sha(p)} for sid,p in self.sources.items()]}
-        z=coordinate(self.plan,self.root/'run',self.sources,adapter(payloads or {},distinct),lambda n,w:None,lambda *a:None)
+        z=coordinate(self.plan,self.root/'run',self.sources,adapter(payloads or {},distinct,seconds),lambda n,w:None,lambda *a:None)
         assert z['status']=='CANDIDATE_ARTIFACTS_COMPLETE',z;self.run=self.root/'run';self.pid=digest(self.plan)
         self.config=self.root/'config.json';self.config.write_text(canonical({'format':'stage-major-runtime/1','git':{'head':HEAD,'tree':TREE},'gpu':{'omni':{'models':{'cache/m.pt':{'sha256':'a'*64}}},'demucs_whisper':{'models':{'models/955717e8-8726e21a.th':{'sha256':'b'*64},'models/large-v3.pt':{'sha256':'c'*64}}}}}));self.csha=sha(self.config)
         self.report=self.root/'report.json';self.write_report()
@@ -105,7 +109,7 @@ class Differential(unittest.TestCase):
     def setUp(self):
         import numpy as np,soundfile as sf
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.d=P(t.name);self.src=self.d/'song.wav'
-        y=.2*np.sin(2*np.pi*440*np.arange(22050*3)/22050);sf.write(self.src,y,22050)
+        y=.2*np.sin(2*np.pi*440*np.arange(44100*3)/44100);sf.write(self.src,np.column_stack([y,y]),44100,subtype='PCM_16')   # the coordinator's PCM profile: 44.1 kHz stereo PCM16
         self.x=types.SimpleNamespace(mode='cpu',root=self.d,date=None);self.cfg={'cpu_packages':{'numpy':'test'},'ffmpeg':'fixture'}
     def rows(self,db,table):return db.execute('SELECT * FROM '+table+' ORDER BY 1,2,3').fetchall()
     def test_fail_closed_without_result(self):
