@@ -1,0 +1,555 @@
++ ADMISSION=none
++ LABEL=precheck-2
++ B=/home/cc/audio-kg-full-two-r10
++ D=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness
++ REPO=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo
++ E2E=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e
++ EV=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/evidence
++ RUNS=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/runs
++ CPU_PY=/home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python
++ CODE_HEAD=162602c75744b99874f47d002b88c2abc3ad1456
++ CODE_TREE=17052eed81c6bf9bc9b17c4a41d4fab284f350ed
++ BUNDLE=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/incoming/akg-r25-harness.bundle
++ BUNDLE_SHA=1d3c9bde0bd551b67129977703f6f5c5533aded46a0ddaaf7cabfc849d2a952f
++ RUN_REPORT=/home/cc/audio-kg-full-two-r10/operator/research-r23/e2e/evidence/e2e-r23-3-stage-major/report.json
++ RSHA=4dd1d56f12c395e5f8acb2dc16cf6be0526c04b4c77b603654c5af9d950f3856
++ CONFIG=/home/cc/audio-kg-full-two-r10/operator/research-r23/contract-3/config.json
++ CSHA=6a9a4edd0dfe15f82d73bb46d598e79bf0d7b75e9fe975b3aa16c4d7ca5fcc6b
++ FIXTURES=/home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures
++ FSHA=29763cd498ba205c4a530a1da5d9a0ed8ae611d10605265040faf9659fe6b6b6
++ PROFILE=/home/cc/audio-kg-full-two-r10/operator/whisper-boundary-196/pipelines/music-analysis/profiles/my.json
++ PSHA=3c38dd6811e043e8c3555de79ad8dcf3722235b977c2e2c2efbec37c12d4c15b
++ GPU_ROOT=/home/cc/audio-kg-full-two-r10/pipelines/myanmar-vocal-asr-pilot
++ OMNI_ROOT=/home/cc/audio-kg-full-two-r10/omni
++ R1=8960ce3107a4ab496175c819f958767f1a1efa7e61d5696900c5f76f02c73b6d
++ R2=f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40
++ HSHA=1eb32b3f69a48108ff97130bfc73bc1b0e855a8fe2ffb5d37716368ba7bedc21
++ SUMS=9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa
++ OVERLAY=393d18458d389c9b246e64d279051357015080318d40b58b23460ecbf84d8ec4
++ WAV_A=7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e
++ WAV_B=dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5
++ LOCKS=("$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$B/manual-full.lock")
++ umask 077
++ export PYTHONDONTWRITEBYTECODE=1
++ PYTHONDONTWRITEBYTECODE=1
+++ date -u +%FT%TZ
++ echo 'ADMISSION=none LABEL=precheck-2 start=2026-12-02T18:56:18Z driver_pid=442417 PYTHONDONTWRITEBYTECODE=1'
+ADMISSION=none LABEL=precheck-2 start=2026-12-02T18:56:18Z driver_pid=442417 PYTHONDONTWRITEBYTECODE=1
++ FD=()
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r25-harness
++ chmod 700 /home/cc/audio-kg-full-two-r10/operator/research-r25-harness
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e
++ chmod 700 /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/evidence /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/runs
++ host_state
++ cat /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/evidence/precheck-2-00-precheck.log
+++ date -u +%FT%TZ
++ echo '--- host 2026-12-02T18:56:18Z'
+--- host 2026-12-02T18:56:18Z
++ nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv,noheader
+Tesla V100-SXM2-16GB, 0 MiB, 16384 MiB, 0 %
+++ gpu_apps
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ echo compute_apps=0
+compute_apps=0
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/v100-shared-lease/lease.lock
++ echo 'LOCK FREE lease.lock'
+LOCK FREE lease.lock
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ echo 'LOCK FREE pipeline.lock'
+LOCK FREE pipeline.lock
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ echo 'LOCK FREE batch.lock'
+LOCK FREE batch.lock
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/audio-kg-full-two-r10/manual-full.lock
++ echo 'LOCK FREE manual-full.lock'
+LOCK FREE manual-full.lock
+++ akg_units
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ echo akg_units=0
+akg_units=0
+++ systemctl --user list-units --type=service --type=scope --type=timer --all --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ echo mt_units=0
+mt_units=0
+++ mt_timers
+++ systemctl --user list-timers --all --no-legend
+++ grep -c -E 'r[0-9]+[-_]|mt-'
++ echo mt_timers=0
+mt_timers=0
+++ mt_procs
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ echo mt_procs=0
+mt_procs=0
+++ systemctl --user list-units --type=service --type=scope --state=running --no-legend --plain
+++ awk '{print $1}'
+++ tr '\n' ,
++ echo running_units=init.scope,com.zhipu.zcode.server.12e5dbe2.service,
+running_units=init.scope,com.zhipu.zcode.server.12e5dbe2.service,
+++ tail -1 /home/cc/.cache/v100-shared-lease/history.ndjson
+++ cut -c1-160
++ echo 'lease_last={"time":"2026-12-02T14:43:01Z","event":"release","holder":"mt-r31-controller","project":"mt-pruning-platform","batch":"r31-zhmy-primary-compare-v1","kind":"gpu"'
+lease_last={"time":"2026-12-02T14:43:01Z","event":"release","holder":"mt-r31-controller","project":"mt-pruning-platform","batch":"r31-zhmy-primary-compare-v1","kind":"gpu"
++ free -g
++ sed -n 2p
+Mem:              61           1           1           0          58          59
++ df -h /home/cc/audio-kg-full-two-r10/operator/research-r25-harness
++ tail -1
+/dev/mapper/ubuntu--vg-ubuntu--lv  1.4T  963G  385G  72% /
++ idle_ok
++ idle_core
++ local ok=0 a m t p
++ idle_readings
++ local mem apps u readings= i
+++ gpu_mem
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ mem=0
+++ gpu_apps
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ apps=0
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
+++ seq 1 40
++ for i in $(seq 1 40)
+++ gpu_util
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ u=0
++ readings=0
++ '[' 0 = 0 ']'
++ break
++ echo 'gpu_mem_mib=0 compute_apps=0 util_readings=[0] util_last=0'
+gpu_mem_mib=0 compute_apps=0 util_readings=[0] util_last=0
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
++ ok=1
+++ akg_units
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ a=0
+++ mt_active
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ m=0
+++ mt_timers
+++ systemctl --user list-timers --all --no-legend
+++ grep -c -E 'r[0-9]+[-_]|mt-'
++ t=0
+++ mt_procs
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ p=0
++ echo 'akg_units=0 mt_active_units=0 mt_timers=0 mt_procs=0'
+akg_units=0 mt_active_units=0 mt_timers=0 mt_procs=0
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
++ host_resources
++ local ram disk
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
++ ram=59
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r25-harness
+++ awk 'NR==2{print int($1/1073741824)}'
++ disk=384
++ echo 'ram_available_gib=59 disk_avail_gib=384'
+ram_available_gib=59 disk_avail_gib=384
++ '[' 59 -ge 14 ']'
++ '[' 384 -ge 12 ']'
++ '[' 1 = 1 ']'
++ local f
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
++ return 0
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/runs/precheck-2 ']'
++ '[' '!' -d /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo ']'
++ cat /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/evidence/precheck-2-01-identity.txt
+++ date -u +%FT%TZ
++ echo 'identity_utc=2026-12-02T18:56:18Z label=precheck-2 admission=none'
+identity_utc=2026-12-02T18:56:18Z label=precheck-2 admission=none
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo rev-parse HEAD
++ echo 'clone_head=162602c75744b99874f47d002b88c2abc3ad1456 expected=162602c75744b99874f47d002b88c2abc3ad1456'
+clone_head=162602c75744b99874f47d002b88c2abc3ad1456 expected=162602c75744b99874f47d002b88c2abc3ad1456
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo rev-parse 'HEAD^{tree}'
++ echo 'clone_tree=17052eed81c6bf9bc9b17c4a41d4fab284f350ed expected=17052eed81c6bf9bc9b17c4a41d4fab284f350ed'
+clone_tree=17052eed81c6bf9bc9b17c4a41d4fab284f350ed expected=17052eed81c6bf9bc9b17c4a41d4fab284f350ed
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo status --porcelain --untracked-files=no
+++ tr '\n' ';'
++ echo 'clone_status_tracked=[]'
+clone_status_tracked=[]
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo status --porcelain
+++ wc -l
++ echo clone_status_all_count=0
+clone_status_all_count=0
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo remote
+++ tr '\n' ';'
++ echo 'clone_remotes=[]'
+clone_remotes=[]
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/tools/music-analysis/research/engine_gpu_differential.py
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/tools/music-analysis/research/engine_gpu_differential.py
+++ cut '-d ' -f1
++ echo 'harness_sha256=1eb32b3f69a48108ff97130bfc73bc1b0e855a8fe2ffb5d37716368ba7bedc21 expected=1eb32b3f69a48108ff97130bfc73bc1b0e855a8fe2ffb5d37716368ba7bedc21'
+harness_sha256=1eb32b3f69a48108ff97130bfc73bc1b0e855a8fe2ffb5d37716368ba7bedc21 expected=1eb32b3f69a48108ff97130bfc73bc1b0e855a8fe2ffb5d37716368ba7bedc21
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/pipelines/music-analysis/shared_pipeline/stage_major_engine.py
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/pipelines/music-analysis/shared_pipeline/stage_major_engine.py
+++ cut '-d ' -f1
++ echo engine_sha256=e9bfe511fde7b21156f7c9d8837b05066f2b55c2a289b7f45fc020530950f43a
+engine_sha256=e9bfe511fde7b21156f7c9d8837b05066f2b55c2a289b7f45fc020530950f43a
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/pipelines/music-analysis/SHA256SUMS
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/pipelines/music-analysis/SHA256SUMS
+++ cut '-d ' -f1
++ echo 'producer_sha256sums=9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa expected=9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa'
+producer_sha256sums=9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa expected=9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/pipelines/music-analysis/knowledge-consumption-overlay.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/pipelines/music-analysis/knowledge-consumption-overlay.json
+++ cut '-d ' -f1
++ echo 'knowledge_overlay_sha256=393d18458d389c9b246e64d279051357015080318d40b58b23460ecbf84d8ec4 expected=393d18458d389c9b246e64d279051357015080318d40b58b23460ecbf84d8ec4'
+knowledge_overlay_sha256=393d18458d389c9b246e64d279051357015080318d40b58b23460ecbf84d8ec4 expected=393d18458d389c9b246e64d279051357015080318d40b58b23460ecbf84d8ec4
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r23/e2e/evidence/e2e-r23-3-stage-major/report.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/e2e/evidence/e2e-r23-3-stage-major/report.json
+++ cut '-d ' -f1
++ echo 'run_report_sha256=4dd1d56f12c395e5f8acb2dc16cf6be0526c04b4c77b603654c5af9d950f3856 expected=4dd1d56f12c395e5f8acb2dc16cf6be0526c04b4c77b603654c5af9d950f3856'
+run_report_sha256=4dd1d56f12c395e5f8acb2dc16cf6be0526c04b4c77b603654c5af9d950f3856 expected=4dd1d56f12c395e5f8acb2dc16cf6be0526c04b4c77b603654c5af9d950f3856
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r23/contract-3/config.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/contract-3/config.json
+++ cut '-d ' -f1
++ echo 'config_sha256=6a9a4edd0dfe15f82d73bb46d598e79bf0d7b75e9fe975b3aa16c4d7ca5fcc6b expected=6a9a4edd0dfe15f82d73bb46d598e79bf0d7b75e9fe975b3aa16c4d7ca5fcc6b'
+config_sha256=6a9a4edd0dfe15f82d73bb46d598e79bf0d7b75e9fe975b3aa16c4d7ca5fcc6b expected=6a9a4edd0dfe15f82d73bb46d598e79bf0d7b75e9fe975b3aa16c4d7ca5fcc6b
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/manifest.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/manifest.json
+++ cut '-d ' -f1
++ echo 'fixture_manifest_sha256=29763cd498ba205c4a530a1da5d9a0ed8ae611d10605265040faf9659fe6b6b6 expected=29763cd498ba205c4a530a1da5d9a0ed8ae611d10605265040faf9659fe6b6b6'
+fixture_manifest_sha256=29763cd498ba205c4a530a1da5d9a0ed8ae611d10605265040faf9659fe6b6b6 expected=29763cd498ba205c4a530a1da5d9a0ed8ae611d10605265040faf9659fe6b6b6
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/synthetic-a.wav
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/synthetic-a.wav
+++ cut '-d ' -f1
++ echo 'synthetic-a.wav_sha256=7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e expected=7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e'
+synthetic-a.wav_sha256=7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e expected=7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/synthetic-b.wav
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/synthetic-b.wav
+++ cut '-d ' -f1
++ echo 'synthetic-b.wav_sha256=dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5 expected=dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5'
+synthetic-b.wav_sha256=dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5 expected=dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5
+++ h /home/cc/audio-kg-full-two-r10/operator/whisper-boundary-196/pipelines/music-analysis/profiles/my.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/whisper-boundary-196/pipelines/music-analysis/profiles/my.json
+++ cut '-d ' -f1
++ echo 'profile_sha256=3c38dd6811e043e8c3555de79ad8dcf3722235b977c2e2c2efbec37c12d4c15b expected=3c38dd6811e043e8c3555de79ad8dcf3722235b977c2e2c2efbec37c12d4c15b'
+profile_sha256=3c38dd6811e043e8c3555de79ad8dcf3722235b977c2e2c2efbec37c12d4c15b expected=3c38dd6811e043e8c3555de79ad8dcf3722235b977c2e2c2efbec37c12d4c15b
+++ h /home/cc/audio-kg-full-two-r10/pipelines/myanmar-vocal-asr-pilot/model-receipt.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/pipelines/myanmar-vocal-asr-pilot/model-receipt.json
+++ cut '-d ' -f1
++ echo 'model_receipt_demucs_whisper_sha256=8960ce3107a4ab496175c819f958767f1a1efa7e61d5696900c5f76f02c73b6d expected=8960ce3107a4ab496175c819f958767f1a1efa7e61d5696900c5f76f02c73b6d'
+model_receipt_demucs_whisper_sha256=8960ce3107a4ab496175c819f958767f1a1efa7e61d5696900c5f76f02c73b6d expected=8960ce3107a4ab496175c819f958767f1a1efa7e61d5696900c5f76f02c73b6d
+++ h /home/cc/audio-kg-full-two-r10/omni/omni-receipt.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/omni/omni-receipt.json
+++ cut '-d ' -f1
++ echo 'model_receipt_omni_sha256=f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40 expected=f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40'
+model_receipt_omni_sha256=f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40 expected=f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40
+++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -V
+++ h /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python
+++ sha256sum /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python
+++ cut '-d ' -f1
++ echo 'cpu_python=/home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python version=Python 3.13.18 sha256=dffc511cf18bb8bb629f1788d839e2b9f83d2e5f0160a0e23b40799744097558'
+cpu_python=/home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python version=Python 3.13.18 sha256=dffc511cf18bb8bb629f1788d839e2b9f83d2e5f0160a0e23b40799744097558
+++ py310_sweep
+++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B - /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo
+++ tail -1
++ echo 'python310_grammar_sweep=files 51 parsed_under_3_10_grammar 51 not_parsed []'
+python310_grammar_sweep=files 51 parsed_under_3_10_grammar 51 not_parsed []
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo rev-parse HEAD
++ '[' 162602c75744b99874f47d002b88c2abc3ad1456 = 162602c75744b99874f47d002b88c2abc3ad1456 ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo rev-parse 'HEAD^{tree}'
++ '[' 17052eed81c6bf9bc9b17c4a41d4fab284f350ed = 17052eed81c6bf9bc9b17c4a41d4fab284f350ed ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo status --porcelain
++ '[' -z '' ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo remote
++ '[' -z '' ']'
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/tools/music-analysis/research/engine_gpu_differential.py
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/tools/music-analysis/research/engine_gpu_differential.py
+++ cut '-d ' -f1
++ '[' 1eb32b3f69a48108ff97130bfc73bc1b0e855a8fe2ffb5d37716368ba7bedc21 = 1eb32b3f69a48108ff97130bfc73bc1b0e855a8fe2ffb5d37716368ba7bedc21 ']'
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/pipelines/music-analysis/SHA256SUMS
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/pipelines/music-analysis/SHA256SUMS
+++ cut '-d ' -f1
++ '[' 9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa = 9d0228327532c440fa82b034c61cc0a7ba60f287cf3c3988f57c58914255b6fa ']'
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/pipelines/music-analysis/knowledge-consumption-overlay.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo/pipelines/music-analysis/knowledge-consumption-overlay.json
+++ cut '-d ' -f1
++ '[' 393d18458d389c9b246e64d279051357015080318d40b58b23460ecbf84d8ec4 = 393d18458d389c9b246e64d279051357015080318d40b58b23460ecbf84d8ec4 ']'
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r23/e2e/evidence/e2e-r23-3-stage-major/report.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/e2e/evidence/e2e-r23-3-stage-major/report.json
+++ cut '-d ' -f1
++ '[' 4dd1d56f12c395e5f8acb2dc16cf6be0526c04b4c77b603654c5af9d950f3856 = 4dd1d56f12c395e5f8acb2dc16cf6be0526c04b4c77b603654c5af9d950f3856 ']'
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r23/contract-3/config.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/contract-3/config.json
+++ cut '-d ' -f1
++ '[' 6a9a4edd0dfe15f82d73bb46d598e79bf0d7b75e9fe975b3aa16c4d7ca5fcc6b = 6a9a4edd0dfe15f82d73bb46d598e79bf0d7b75e9fe975b3aa16c4d7ca5fcc6b ']'
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/manifest.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/manifest.json
+++ cut '-d ' -f1
++ '[' 29763cd498ba205c4a530a1da5d9a0ed8ae611d10605265040faf9659fe6b6b6 = 29763cd498ba205c4a530a1da5d9a0ed8ae611d10605265040faf9659fe6b6b6 ']'
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/synthetic-a.wav
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/synthetic-a.wav
+++ cut '-d ' -f1
++ '[' 7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e = 7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e ']'
+++ h /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/synthetic-b.wav
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/synthetic-b.wav
+++ cut '-d ' -f1
++ '[' dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5 = dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5 ']'
+++ h /home/cc/audio-kg-full-two-r10/operator/whisper-boundary-196/pipelines/music-analysis/profiles/my.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/whisper-boundary-196/pipelines/music-analysis/profiles/my.json
+++ cut '-d ' -f1
++ '[' 3c38dd6811e043e8c3555de79ad8dcf3722235b977c2e2c2efbec37c12d4c15b = 3c38dd6811e043e8c3555de79ad8dcf3722235b977c2e2c2efbec37c12d4c15b ']'
+++ h /home/cc/audio-kg-full-two-r10/pipelines/myanmar-vocal-asr-pilot/model-receipt.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/pipelines/myanmar-vocal-asr-pilot/model-receipt.json
+++ cut '-d ' -f1
++ '[' 8960ce3107a4ab496175c819f958767f1a1efa7e61d5696900c5f76f02c73b6d = 8960ce3107a4ab496175c819f958767f1a1efa7e61d5696900c5f76f02c73b6d ']'
+++ h /home/cc/audio-kg-full-two-r10/omni/omni-receipt.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/omni/omni-receipt.json
+++ cut '-d ' -f1
++ '[' f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40 = f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40 ']'
++ grep -q 'not_parsed \[\]' /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/evidence/precheck-2-01-identity.txt
++ NUMBA=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/numba-cache
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/numba-cache
++ export NUMBA_CACHE_DIR=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/numba-cache
++ NUMBA_CACHE_DIR=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/numba-cache
++ unset CUDA_VISIBLE_DEVICES
++ OUT=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/runs/precheck-2
+++ date -u +%FT%TZ
++ echo 'CHECKPOINT identity ok 2026-12-02T18:56:19Z'
+CHECKPOINT identity ok 2026-12-02T18:56:19Z
++ '[' 1 = 1 ']'
++ cache_state precheck
++ local out=/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/evidence/precheck-2-cache-precheck.txt
+++ grep -c '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/evidence/precheck-2-cache-precheck.txt
+++ awk '/^[0-9]/{s+=$1}END{printf "%d",s}' /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/evidence/precheck-2-cache-precheck.txt
+++ grep '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/e2e/evidence/precheck-2-cache-precheck.txt
+++ sha256sum
+++ cut -c1-64
++ echo 'CACHE precheck files=0 bytes=0 digest=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+CACHE precheck files=0 bytes=0 digest=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
++ acquire
++ local i f v
++ for i in 0 1 2 3
++ f=/home/cc/.cache/v100-shared-lease/lease.lock
++ eval 'exec {v}<'\''/home/cc/.cache/v100-shared-lease/lease.lock'\'''
++ FD[$i]=11
++ flock -n 11
+++ basename /home/cc/.cache/v100-shared-lease/lease.lock
++ echo 'LOCK HELD BY THIS DRIVER lease.lock fd=11'
+LOCK HELD BY THIS DRIVER lease.lock fd=11
++ for i in 0 1 2 3
++ f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ eval 'exec {v}<'\''/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock'\'''
++ FD[$i]=12
++ flock -n 12
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ echo 'LOCK HELD BY THIS DRIVER pipeline.lock fd=12'
+LOCK HELD BY THIS DRIVER pipeline.lock fd=12
++ for i in 0 1 2 3
++ f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ eval 'exec {v}<'\''/home/cc/.cache/mt-pruning/r23-admissions/batch.lock'\'''
++ FD[$i]=13
++ flock -n 13
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ echo 'LOCK HELD BY THIS DRIVER batch.lock fd=13'
+LOCK HELD BY THIS DRIVER batch.lock fd=13
++ for i in 0 1 2 3
++ f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ eval 'exec {v}<'\''/home/cc/audio-kg-full-two-r10/manual-full.lock'\'''
++ FD[$i]=14
++ flock -n 14
+++ basename /home/cc/audio-kg-full-two-r10/manual-full.lock
++ echo 'LOCK HELD BY THIS DRIVER manual-full.lock fd=14'
+LOCK HELD BY THIS DRIVER manual-full.lock fd=14
+++ date -u +%FT%TZ
++ echo 'ALL FOUR LOCKS HELD by driver pid 442417 since 2026-12-02T18:56:19Z (shared, mt_pipeline, mt_batch, akg_manual)'
+ALL FOUR LOCKS HELD by driver pid 442417 since 2026-12-02T18:56:19Z (shared, mt_pipeline, mt_batch, akg_manual)
++ echo 'PRECHECK acquire rc=0 (0 = all four held, then released)'
+PRECHECK acquire rc=0 (0 = all four held, then released)
++ release
++ local i
++ for i in 0 1 2 3
++ '[' -n 11 ']'
++ eval 'exec 11<&-'
+++ exec
++ for i in 0 1 2 3
++ '[' -n 12 ']'
++ eval 'exec 12<&-'
+++ exec
++ for i in 0 1 2 3
++ '[' -n 13 ']'
++ eval 'exec 13<&-'
+++ exec
++ for i in 0 1 2 3
++ '[' -n 14 ']'
++ eval 'exec 14<&-'
+++ exec
++ FD=()
+++ date -u +%FT%TZ
++ echo 'LOCKS RELEASED 2026-12-02T18:56:19Z'
+LOCKS RELEASED 2026-12-02T18:56:19Z
++ idle_ok
++ idle_core
++ local ok=0 a m t p
++ idle_readings
++ local mem apps u readings= i
+++ gpu_mem
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ mem=0
+++ gpu_apps
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ apps=0
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
+++ seq 1 40
++ for i in $(seq 1 40)
+++ gpu_util
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ u=0
++ readings=0
++ '[' 0 = 0 ']'
++ break
++ echo 'gpu_mem_mib=0 compute_apps=0 util_readings=[0] util_last=0'
+gpu_mem_mib=0 compute_apps=0 util_readings=[0] util_last=0
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
++ ok=1
+++ akg_units
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ a=0
+++ mt_active
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ m=0
+++ mt_timers
+++ systemctl --user list-timers --all --no-legend
+++ grep -c -E 'r[0-9]+[-_]|mt-'
++ t=0
+++ mt_procs
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ p=0
++ echo 'akg_units=0 mt_active_units=0 mt_timers=0 mt_procs=0'
+akg_units=0 mt_active_units=0 mt_timers=0 mt_procs=0
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' 0 = 0 ']'
++ host_resources
++ local ram disk
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
++ ram=59
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r25-harness
+++ awk 'NR==2{print int($1/1073741824)}'
++ disk=384
++ echo 'ram_available_gib=59 disk_avail_gib=384'
+ram_available_gib=59 disk_avail_gib=384
++ '[' 59 -ge 14 ']'
++ '[' 384 -ge 12 ']'
++ '[' 1 = 1 ']'
++ local f
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
++ for f in "${LOCKS[@]}"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
++ return 0
++ echo 'PRECHECK idle rule satisfied'
+PRECHECK idle rule satisfied
++ sed 's#/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo#<clone>#g'
++ cd <clone>/tools/music-analysis/research
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B -c 'import sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import unified,language_profile as lp,acoustic;from knowledge_consumption import runtime as kr;from shared_pipeline import stage_major_engine as e;import engine_gpu_differential as g;print("import_ok",unified.__file__,acoustic.__file__,e.__file__,g.__file__);print("overlay_pin",kr.OVERLAY_SHA,"approved_reference_digests",len(kr.APPROVED_REFERENCE_DIGESTS))' <clone>/pipelines/music-analysis <clone>/tools/music-analysis/research
+import_ok <clone>/pipelines/music-analysis/unified.py <clone>/pipelines/music-analysis/acoustic.py <clone>/pipelines/music-analysis/shared_pipeline/stage_major_engine.py <clone>/tools/music-analysis/research/engine_gpu_differential.py
+overlay_pin 393d18458d389c9b246e64d279051357015080318d40b58b23460ecbf84d8ec4 approved_reference_digests 0
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25-harness/repo status --porcelain
+++ wc -l
++ echo clone_status_all_count_after=0
+clone_status_all_count_after=0
+++ date -u +%FT%TZ
++ echo 'PRECHECK_ONLY done 2026-12-02T18:56:19Z'
+PRECHECK_ONLY done 2026-12-02T18:56:19Z
++ exit 0

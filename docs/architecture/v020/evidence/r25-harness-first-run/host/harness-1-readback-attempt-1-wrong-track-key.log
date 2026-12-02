@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/tools/akg-r25h-readback.py", line 73, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/tools/akg-r25h-readback.py", line 47, in main
+    a=open_ro(w/'original.sqlite');b=open_ro(w/'served.sqlite')
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25-harness/tools/akg-r25h-readback.py", line 24, in open_ro
+    def open_ro(p):return sqlite3.connect('file:'+str(P(p).resolve())+'?mode=ro&immutable=1',uri=True)
+                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: unable to open database file

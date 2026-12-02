@@ -6,10 +6,19 @@ pinned manifest, expected content and plan), so synthetic sources cannot go
 through it. This harness drives the unchanged ``unified.track`` the way the
 batch drives one source, without the corpus part: for every track of the run,
 two fresh ledgers, the original engine with its real worker processes (the
-only GPU use here), then the opt-in engine served from the run's verified
+only GPU use here), computed under the thread variables the run's children
+were launched with, then the opt-in engine served from the run's verified
 artifacts. Every ledger table must be row-identical, and each engine must then
 find the other's stages reusable. Research evidence only: candidate artifacts,
 acceptedClaims=0, nothing is admitted, no accuracy is claimed.
+
+The numeric environment is part of what is compared. The run's CPU features
+were computed by children launched with one thread per pool, and the same
+code on the same host with the default count gives another
+``harmony_structure.vector`` (two elements at 1e-7; the first run, 2026-12-02,
+mismatched on exactly that). The harness therefore reads the thread variables
+from the run's own launch records, adopts them before the Producer is
+imported, and verifies the pools it then has; it refuses to run otherwise.
 
 Guards and locks are external: run it under the same four public locks and
 host checks as a stage-major arm. No retry, no fallback, no parameter change.
@@ -19,6 +28,9 @@ P=pathlib.Path
 HERE=P(__file__).resolve().parent
 TABLES=('stage','stage_binding','stage_origin','source','source_origin','attempt','completion','completion_binding','engine_provenance')
 DROP_LAST={'attempt','engine_provenance'}   # their last column is a write time: compared without it
+THREAD_KEYS=('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMBA_NUM_THREADS','NUMEXPR_NUM_THREADS')
+POOL_ENV={'openblas':'OPENBLAS_NUM_THREADS','mkl':'MKL_NUM_THREADS','blis':'BLIS_NUM_THREADS','libc':'LIBCBLAS_NUM_THREADS','openmp':'OMP_NUM_THREADS'}
+SETENV='--setenv='
 def require(ok,msg):
     if not ok:raise ValueError(msg)
 def sha(p):return hashlib.sha256(P(p).read_bytes()).hexdigest()
@@ -46,6 +58,36 @@ def statuses(db):
     except sqlite3.OperationalError as e:
         if 'no such table' in str(e):return []
         raise
+def child_environment(run_root):
+    """The thread variables the run's phase children were launched with, read
+    from the run's own launch records (``phase-*/manager-launch.json``, one
+    per phase); returns them with the phases they came from. None when the run
+    root keeps no launch record. The phases must agree."""
+    seen={}
+    for p in sorted(P(run_root).glob('phase-*/manager-launch.json')):
+        env=dict(a[len(SETENV):].split('=',1) for a in json.loads(p.read_bytes())['command'] if a.startswith(SETENV))
+        seen[p.parent.name]={k:env.get(k) for k in THREAD_KEYS}
+    if not seen:return None
+    first=next(iter(seen.values()))
+    require(all(v==first for v in seen.values()),"the run's phases were launched with different thread variables: "+json.dumps(seen,sort_keys=True))
+    return first,sorted(seen)
+def adopt_threads(threads):
+    """Set the thread variables of this process, which its worker processes
+    inherit. Must run before numpy or numba is first imported: the pools are
+    sized when their libraries load."""
+    require(set(threads)==set(THREAD_KEYS) and all(v is not None and v.isdigit() and int(v)>0 for v in threads.values()),"thread variables of the run's children: "+json.dumps(threads,sort_keys=True))
+    os.environ.update(threads)
+def pools():
+    """[(internal api, threads)] of every BLAS/OpenMP pool loaded in this
+    process; None when threadpoolctl is not installed."""
+    try:import threadpoolctl
+    except ImportError:return None
+    return sorted((str(p.get('internal_api')),p.get('num_threads')) for p in threadpoolctl.threadpool_info())
+def pools_follow(threads,loaded):
+    """Do the loaded pools run with the counts the run's children had? A pool
+    follows its own variable where the launch record has one, else OMP's."""
+    omp=threads['OMP_NUM_THREADS']
+    return bool(loaded) and all(n==int(threads.get(POOL_ENV.get(api)) or omp) for api,n in loaded)
 def differential(unified,engine,run,x,cfg,src,work,source_id='source'):
     """One source through both engines and through each other's ledger.
     Returns what was measured; raises on any difference."""
@@ -85,26 +127,35 @@ def main():
     a.add_argument('--gpu-root',type=P,required=True);a.add_argument('--omni-root',type=P,required=True);a.add_argument('--profile',type=P,required=True);a.add_argument('--profile-sha256',required=True)
     x=a.parse_args();out=P(x.out)
     require(out.parent.is_dir() and out.parent.stat().st_mode&0o077==0 and not out.exists(),'fresh private dir with private parent');out.mkdir(mode=0o700)
+    # Before the Producer import, which imports numpy: the original engine computes the run's CPU features
+    # in this process, and they depend on the thread count (module docstring). Run reads the same bytes again.
+    raw=x.run_report.read_bytes();require(hashlib.sha256(raw).hexdigest()==x.report_sha256,'run report pin')
+    root=P(json.loads(raw)['root'])
+    bound=child_environment(root);require(bound is not None,"the run keeps no child launch record: the original engine cannot be bound to the run's thread environment")
+    threads,phases=bound;adopt_threads(threads)
     producer=P(x.producer).resolve();sys.path[:0]=[str(producer)]
     import unified,language_profile as lp,acoustic
     from knowledge_consumption import runtime as kr
     from shared_pipeline import stage_major_engine as engine
     require(P(unified.__file__).resolve()==producer/'unified.py' and P(acoustic.__file__).resolve()==producer/'acoustic.py','producer import path')
+    loaded=pools();require(loaded is not None,'threadpoolctl is required to verify the thread pools of this process')
+    require(pools_follow(threads,loaded),"thread pools of this process do not follow the run's children: "+str(loaded))
     pins={'producer_sha256sums':sha(producer/'SHA256SUMS'),'profile_sha256':sha(x.profile),'run_report_sha256':x.report_sha256,'config_sha256':x.config_sha256,'harness_sha256':sha(__file__),'engine_sha256':sha(engine.__file__)}
     require(pins['profile_sha256']==x.profile_sha256,'profile pin')
-    run=engine.Run(x.run_report,x.report_sha256,x.config,x.config_sha256)
+    run=engine.Run(x.run_report,x.report_sha256,x.config,x.config_sha256);require(run.root==root.resolve(),'run root')
     profile=lp.load(x.profile)
     xx=types.SimpleNamespace(mode='gpu',root=out,date=None,profile=profile,knowledge=None,asr=list(profile['asr_backends']),gpu_root=P(x.gpu_root),omni_root=P(x.omni_root))
     if kr.APPROVED_REFERENCE_DIGESTS:raise RuntimeError('REFERENCE_REPLAY_CONTRACT_REQUIRED')
     xx.knowledge=kr.load() if profile['knowledge'] else None   # as unified.main does
     cfg=unified.plan_config(xx);pid=unified.identity('plan',cfg)
     report={'format':'stage-major-engine-gpu-differential/1','status':'RUNNING','acceptedClaims':0,'gpu_use':'original engine worker processes only','pins':pins,'run':{'plan':run.plan,'git':run.git,'root':str(run.root)},
+            'thread_environment':{'adopted':threads,'phases':phases,'pools':loaded},
             'plan_identity':pid,'knowledge_enabled':bool(xx.knowledge),'asr':xx.asr,'tracks':[],'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'error':None,
             'scope':'candidate artifacts of synthetic tracks; row identity of two ledgers is all that is claimed; no accuracy, real songs or knowledge admission'}
     write=lambda:(out/'report.json').write_bytes((json.dumps(report,sort_keys=True,indent=1,default=str)+'\n').encode())
     code=0
     try:
-        for h,t in sorted(run.tracks.items(),key=lambda kv:kv[1]['id']):   # the engine's read-back table (source sha256 -> id, observations, artifacts), in plan order
+        for h,t in sorted(run.tracks.items(),key=lambda kv:kv[1]['id']):   # the engine's read-back table (source sha256 -> id, observations, artifacts), in track-id order
             sid=t['id'];src=P(x.fixtures)/(sid+'.wav');require(src.is_file() and sha(src)==h,'fixture bytes differ from the run: '+sid)
             work=out/sid;work.mkdir(mode=0o700)   # fresh with the report directory; unified.open_db does not create parents
             r=differential(unified,engine,run,xx,cfg,src,work);report['tracks'].append(r);write()

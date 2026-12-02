@@ -1,10 +1,43 @@
 """Operator harness for the engine's GPU-mode differential, without a GPU or
 the producer: the ledger comparison on real sqlite files, and the orchestration
 behind fake engines. The real run is the experiment itself."""
-import contextlib,hashlib,io,json,os,sqlite3,sys,tempfile,time,types,unittest,pathlib
+import contextlib,hashlib,io,json,os,shutil,sqlite3,sys,tempfile,time,types,unittest,pathlib
+from unittest import mock
 import engine_gpu_differential as g
 P=pathlib.Path
 H='h'*64
+THREADS={k:'1' for k in g.THREAD_KEYS}
+class ChildEnvironment(unittest.TestCase):
+    """The thread variables are read from the run's own launch records, the way the supervisor writes them."""
+    def setUp(self):
+        t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.root=P(t.name)/'run';self.root.mkdir()
+    def launch(self,phase,env,extra=()):
+        d=self.root/('phase-'+phase);d.mkdir();(d/'manager-launch.json').write_text(json.dumps({'unit':'akg-integrated-x.service','command':['systemd-run','--property=MemoryMax=1',*('--setenv='+k+'='+v for k,v in env.items()),*extra],'launch_ns':1}),encoding='utf-8');return d
+    def test_none_without_a_launch_record(self):
+        self.assertIsNone(g.child_environment(self.root))
+        self.assertIsNone(g.child_environment(self.root/'absent'))
+        (self.root/'phase-cpu').mkdir();self.assertIsNone(g.child_environment(self.root),'a phase directory without its record')
+    def test_thread_variables_only_and_every_phase_must_agree(self):
+        a=self.launch('cpu',THREADS|{'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1','NUMBA_CACHE_DIR':'/x/numba-cache'})
+        self.launch('whisper',THREADS|{'CUDA_VISIBLE_DEVICES':'0'},extra=[ '--property=Type=exec','python','-B','child.py'])
+        self.assertEqual(g.child_environment(self.root),(THREADS,['phase-cpu','phase-whisper']))
+        (a/'manager-launch.json').write_text(json.dumps({'command':['systemd-run','--setenv=OMP_NUM_THREADS=1','--setenv=OPENBLAS_NUM_THREADS=2']}),encoding='utf-8')
+        with self.assertRaisesRegex(ValueError,'different thread variables'):g.child_environment(self.root)
+    def test_adopt_before_the_libraries_load_and_refuse_what_is_not_a_count(self):
+        before=os.environ.copy()
+        def restore():os.environ.clear();os.environ.update(before)
+        self.addCleanup(restore)
+        g.adopt_threads(THREADS)
+        self.assertEqual({k:os.environ.get(k) for k in THREADS},THREADS)
+        for bad in ({**THREADS,'OMP_NUM_THREADS':None},{**THREADS,'OMP_NUM_THREADS':'0'},{**THREADS,'OMP_NUM_THREADS':'two'},{k:v for k,v in THREADS.items() if k!='MKL_NUM_THREADS'}):
+            with self.subTest(bad=bad),self.assertRaisesRegex(ValueError,'thread variables of the run'):g.adopt_threads(bad)
+    def test_pools_follow_the_run_not_the_host(self):
+        self.assertTrue(g.pools_follow(THREADS,[('openblas',1)]))
+        self.assertTrue(g.pools_follow(THREADS,[('openblas',1),('openmp',1)]))
+        self.assertTrue(g.pools_follow(THREADS|{'MKL_NUM_THREADS':'4'},[('openblas',1),('mkl',4)]))
+        self.assertFalse(g.pools_follow(THREADS,[('openblas',16)]))   # the first run's condition
+        self.assertFalse(g.pools_follow(THREADS,[]))
+        self.assertFalse(g.pools_follow(THREADS,[('openblas',None)]))
 class Compare(unittest.TestCase):
     def ledgers(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);d=P(t.name);out=[]
@@ -88,16 +121,25 @@ class Main(unittest.TestCase):
     alone left two main()-only defects unseen (review #225, finding P2-1)."""
     def setUp(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.d=P(t.name).resolve()
-        self.eng=Engine();uni=Unified(self.eng);uni.plan_config=lambda xx:{'mode':'gpu'};uni.identity=lambda kind,cfg:'i'*64
+        self.eng=Engine();uni=Unified(self.eng);self.uni=uni;uni.plan_config=lambda xx:{'mode':'gpu'};uni.identity=lambda kind,cfg:'i'*64
         self.fx=self.d/'fixtures';self.fx.mkdir();self.tracks={}
         for sid in ('synthetic-a','synthetic-b'):
             p=self.fx/(sid+'.wav');p.write_bytes(sid.encode()*9);self.tracks[hashlib.sha256(p.read_bytes()).hexdigest()]={'id':sid}
         producer=self.d/'producer';producer.mkdir();(producer/'SHA256SUMS').write_bytes(b'producer pins\n');(producer/'stage_major_engine.py').write_bytes(b'# stand-in for the engine module\n')
         uni.__file__=str(producer/'unified.py')   # main() checks where unified and acoustic were imported from
+        self.env_seen=[]   # the thread variables in effect when the engine is first used, after the Producer import
         run=types.SimpleNamespace(tracks=self.tracks,plan='p'*64,git={'head':'h'*40},root=self.d)
+        def run_class(*a):self.env_seen.append({k:os.environ.get(k) for k in g.THREAD_KEYS});return run
+        def launch(phase,env):
+            d=self.d/('phase-'+phase);d.mkdir();(d/'manager-launch.json').write_text(json.dumps({'command':['systemd-run',*('--setenv='+k+'='+v for k,v in env.items())]}),encoding='utf-8');return d
+        self.launch=launch;launch('cpu',THREADS)   # the fake run's one launch record, as the supervisor writes it
+        env_before=os.environ.copy()
+        def restore_env():os.environ.clear();os.environ.update(env_before)
+        self.addCleanup(restore_env)
+        pools=mock.patch.object(g,'pools',return_value=[('openblas',1)]);pools.start();self.addCleanup(pools.stop)   # this interpreter's own pools are not what main() verifies in a test
         def mod(name,**attrs):
             m=types.ModuleType(name);m.__dict__.update(attrs);return m
-        engine=mod('stage_major_engine',Run=lambda *a:run,__file__=str(producer/'stage_major_engine.py'),serving=self.eng.serving)
+        engine=mod('stage_major_engine',Run=run_class,__file__=str(producer/'stage_major_engine.py'),serving=self.eng.serving)
         kr=mod('runtime',APPROVED_REFERENCE_DIGESTS=[],load=lambda:None);kc=types.ModuleType('knowledge_consumption');kc.runtime=kr
         fake={'unified':uni,'acoustic':mod('acoustic',__file__=str(producer/'acoustic.py')),'language_profile':mod('language_profile',load=lambda path:{'asr_backends':['whisper'],'knowledge':False}),
               'shared_pipeline.stage_major_engine':engine,'knowledge_consumption':kc,'knowledge_consumption.runtime':kr}
@@ -109,8 +151,9 @@ class Main(unittest.TestCase):
                 else:sys.modules[k]=v
         self.addCleanup(restore);self.addCleanup(os.umask,os.umask(0o077))
         self.profile=self.d/'profile.json';self.profile.write_bytes(b'{"stand-in": "language profile"}')
-        self.out=self.d/'out';report=self.d/'run-report.json';report.write_bytes(b'{}');config=self.d/'config.json';config.write_bytes(b'{}')
-        self.argv=['engine_gpu_differential.py','--run-report',str(report),'--report-sha256','r'*64,'--config',str(config),'--config-sha256','c'*64,'--fixtures',str(self.fx),'--out',str(self.out),
+        self.out=self.d/'out';report=self.d/'run-report.json';report.write_text(json.dumps({'root':str(self.d)}),encoding='utf-8');config=self.d/'config.json';config.write_bytes(b'{}')
+        self.report_sha=g.sha(report)
+        self.argv=['engine_gpu_differential.py','--run-report',str(report),'--report-sha256',self.report_sha,'--config',str(config),'--config-sha256','c'*64,'--fixtures',str(self.fx),'--out',str(self.out),
                    '--producer',str(producer),'--gpu-root',str(self.d/'gpu'),'--omni-root',str(self.d/'omni'),'--profile',str(self.profile),'--profile-sha256',g.sha(self.profile)]
     def call(self):
         out,err=io.StringIO(),io.StringIO();argv=sys.argv;sys.argv=self.argv
@@ -118,14 +161,38 @@ class Main(unittest.TestCase):
             with contextlib.redirect_stdout(out),contextlib.redirect_stderr(err):code=g.main()
         finally:sys.argv=argv
         return code,json.loads(out.getvalue()),json.loads((self.out/'report.json').read_text()),err.getvalue()
+    def renew_out(self):   # main() requires a fresh private output directory: a second call in one test gets its own
+        self.out=self.d/('out-'+str(time.time_ns()));self.argv[self.argv.index('--out')+1]=str(self.out)
     def test_main_identical_over_all_tracks(self):
         code,printed,report,err=self.call()
         self.assertEqual((code,report['status'],report['error']),(0,'ENGINE_GPU_DIFFERENTIAL_IDENTICAL',None));self.assertEqual(err,'')
         self.assertEqual((printed['status'],printed['tracks']),('ENGINE_GPU_DIFFERENTIAL_IDENTICAL',2))
         self.assertEqual(printed['sha256'],g.sha(self.out/'report.json'));self.assertEqual(report['acceptedClaims'],0)
-        self.assertEqual(report['pins']['harness_sha256'],g.sha(g.__file__));self.assertEqual(report['pins']['run_report_sha256'],'r'*64);self.assertFalse(report['knowledge_enabled'])
+        self.assertEqual(report['pins']['harness_sha256'],g.sha(g.__file__));self.assertEqual(report['pins']['run_report_sha256'],self.report_sha);self.assertFalse(report['knowledge_enabled'])
+        self.assertEqual(report['thread_environment'],{'adopted':THREADS,'phases':['phase-cpu'],'pools':[['openblas',1]]});self.assertEqual(self.env_seen,[THREADS])   # adopted before the engine is first used
         for sid in ('synthetic-a','synthetic-b'):   # one private work root per track, holding the two ledgers
             w=self.out/sid;self.assertTrue(w.is_dir() and w.stat().st_mode&0o077==0,w);self.assertEqual(sorted(p.name for p in w.iterdir() if p.suffix=='.sqlite'),['original.sqlite','served.sqlite'])
+    def test_main_refuses_a_run_it_cannot_bind_to_the_run_s_thread_environment(self):
+        # No launch record: the first track never starts and nothing of either engine runs.
+        shutil.rmtree(self.d/'phase-cpu')
+        with self.assertRaisesRegex(ValueError,'keeps no child launch record'):self.call()
+        self.assertEqual((self.env_seen,self.uni.calls,[p.name for p in self.out.iterdir()]),([],0,[]))
+        # A run whose phases were launched with different counts is not one environment.
+        self.launch('cpu',THREADS);self.launch('omni',THREADS|{'OMP_NUM_THREADS':'2'});self.renew_out()
+        with self.assertRaisesRegex(ValueError,'different thread variables'):self.call()
+        self.assertEqual(self.uni.calls,0)
+    def test_main_refuses_when_its_own_pools_do_not_follow_the_run(self):
+        # The first run's condition: the host's default count is still in force after the Producer import.
+        self.launch('omni',THREADS)
+        with mock.patch.object(g,'pools',return_value=[('openblas',16)]),self.assertRaisesRegex(ValueError,'do not follow the run'):self.call()
+        self.assertEqual((self.uni.calls,[p.name for p in self.out.iterdir()]),(0,[]))
+        self.renew_out()
+        with mock.patch.object(g,'pools',return_value=None),self.assertRaisesRegex(ValueError,'threadpoolctl is required'):self.call()
+        self.assertEqual((self.uni.calls,[p.name for p in self.out.iterdir()]),(0,[]))
+    def test_main_refuses_a_report_whose_bytes_are_not_the_pinned_ones(self):
+        self.argv[self.argv.index('--report-sha256')+1]='0'*64
+        with self.assertRaisesRegex(ValueError,'run report pin'):self.call()
+        self.assertEqual(self.env_seen,[])
     def test_main_reports_a_mismatch_and_stops_at_the_first_track(self):
         self.eng.serve_equal=False
         code,printed,report,err=self.call()

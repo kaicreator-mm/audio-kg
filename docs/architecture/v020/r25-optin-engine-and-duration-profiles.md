@@ -252,8 +252,9 @@ it; it has no retry and no fallback. Guards and locks are external, as for a
 stage-major arm. Its tests run without a GPU and without the producer (the
 ledger comparison on real sqlite files, the orchestration behind fake
 engines); they found two defects of the harness itself (the status column, and
-provenance counted before cross reuse). It has not run on V100 and needs its
-own delta review before any GPU use.
+provenance counted before cross reuse). It had not run on V100 at that point
+and needed its own delta review before any GPU use (audio-kg #227; its first
+run is recorded two sections below).
 
 The independent review of this successor (audio-kg #225: ACCEPT_SCOPED,
 P0=0, P1=0, P2=1) found that `main()` could not run at all, and that the
@@ -264,7 +265,10 @@ first:
 1. `main()` iterated `run.report['tracks']`; the engine's `Run` has no
    `report` attribute (the parsed report is a local of its constructor). It
    now iterates `run.tracks`, the engine's own verified read-back table
-   (source sha256 -> id, observations, artifacts), in plan order.
+   (source sha256 -> id, observations, artifacts), in track-id order (the
+   #227 review's P2-1: this text and the code comment first said "plan
+   order"; the two coincide for `synthetic-a`, `synthetic-b`, and differ
+   whenever ids do not sort in plan order).
 2. `main()` never created the per-track work directory, and the Producer's
    `open_db` is a plain `sqlite3.connect` that does not create parents; with
    the first defect gone the run would have closed on the first track with
@@ -393,6 +397,137 @@ Evidence: `evidence/r25-long-e2e-1-hold/` — the driver's files and log, the
 precheck and both rehearsals, the arm's report and guards, the three phase
 children's supervision records, and the tools.
 
+## The harness's first run: a mismatch at the first track, traced to the BLAS thread count (19:48:56–19:50:16Z, 2026-12-02)
+
+Under the admission of #227 (comment 7355012778: ACCEPT_SCOPED, P2=1; one
+bounded GPU batch under nine conditions), run `harness-1` on V100 against the
+candidate arm of `e2e-r23-3`. A rehearsal of the same driver on the same host
+(`PRECHECK_ONLY`: host, idle, identity and lock code, imports, no invocation;
+`host/driver-precheck-2.log`, 18:56:18Z) had passed every check.
+
+| condition | as recorded |
+| --- | --- |
+| identity (D.1) | clone at CODE_HEAD `162602c`, tree `17052eed…`, clean, no remote; harness `1eb32b3f…`, engine module `e9bfe511…`, Producer `SHA256SUMS` `9d022832…`, overlay `393d1845…`, run report `4dd1d56f…`, config `6a9a4edd…`, manifest `29763cd4…`, both WAVs `7d714105…`/`dc1ed2c3…`, profile `3c38dd68…`, model receipts `8960ce31…`/`f636c98f…`, CPU interpreter `dffc511c…` (Python 3.13.18), each re-hashed from bytes and equal to its pin; 51 modules parse under the 3.10 grammar |
+| locks and idle state (D.5) | four locks free, then all four held by the driver from 19:48:56Z; three idle checks: GPU 0 MiB, 0 compute apps, utilization readings `[0]`; 0 `akg-integrated-*` unit, 0 MT unit, timer or process; 59 GiB RAM and 383 GiB disk available |
+| cache (D.3) | this run's own numba cache, empty before the run (0 files) |
+| shape (D.2) | one invocation in its own session (pid = pgid = sid) at 19:49:01Z |
+
+**Result: `ENGINE_GPU_DIFFERENTIAL_MISMATCH`, exit 3, 75 s after its start.**
+One track entry (`synthetic-a`); `synthetic-b` never started; no retry and no
+parameter change; locks released 19:50:16Z; at the end GPU 0 MiB / 0 % / 0
+compute apps, no unit of ours. Harness report
+`e5d3b19d4d3f8cb34d36e3a5e9ffeebf8d74e4cb04632f2a6f3f01a3ae90e9ba`.
+
+Operator readback (D.7; `evidence/r25-harness-first-run/tools/akg-r25h-readback.py`,
+independent of the harness's claims, sqlite opened read-only): the report's
+hash equals the stdout summary line; every pin equals its file; the served
+ledger holds exactly one provenance row, the original none, and the row binds
+the run's plan `e31af544…`, config `6a9a4edd…` and git `3747a449…`/`248cc726…`
+(the R23 run's code, correctly not the harness's); both ledgers pass
+`integrity_check`; 11 stage rows and 11 attempts on each side, all DONE;
+`source`, `source_origin`, `attempt`, `completion`, `completion_binding` equal;
+**`stage`, `stage_binding` and `stage_origin` differ**. Cross reuse never ran
+(D.7's "all REUSED" is not reached by a mismatch), and the between-tracks
+snapshot was not due.
+
+**The difference.** Row by row and payload by payload
+(`akg-ledger-diff.py`, `akg-payload-diff.py`): `acoustic` is identical.
+`harmony_structure` has the same identity and **one differing payload key,
+`vector`** — elements 12 and 25: −3.2584969997 against −3.2584972382 and
+1.8743007183 against 1.8743008375 (largest absolute difference 2.4e-7,
+relative 7.3e-8). The payload of every other stage is byte-equal:
+`arrangement`, `asr_omni`, `asr_whisper`, `association_omni`,
+`association_whisper`, `knowledge_context` apart from the identities below,
+`production`, `separation`, `vocal_pitch`. The identities of nine stages
+differ all the same, because each embeds the payload hashes of its priors
+(`prior_measurements`, `asr`, `pitch`); `knowledge_context.review_rules`
+carries eighteen such identities. One numeric root, and a cascade of
+identities.
+
+**Cause: the two engines ran under two numeric environments.** Diagnosis on
+the host (`driver/akg-v100-hs-repro.sh`, `tools/akg-hs-repro.py`; CPU only,
+the synthetic fixture, no lock, no GPU; outputs in `diag-hs/`). The Producer's
+`features.harmonic_structure` on `synthetic-a.wav`, three times in each of
+three environments, identical within each:
+
+| environment | OpenBLAS 0.3.30 threads | vector sha256 | element 12 | element 25 |
+| --- | ---: | --- | ---: | ---: |
+| plain process, the driver's environment | 16 | `c3175a71…` | −3.2584969997 | 1.8743007183 |
+| the five thread variables set to 1 | 1 | `d1938d4c…` | −3.2584972382 | 1.8743008375 |
+| a user unit with the sealed CPU limits, no thread variable | 16 | `c3175a71…` | −3.2584969997 | 1.8743007183 |
+
+The first vector is the harness's "original" row, the second its "served"
+row (`diag-hs/harness-vectors.txt`). The sealed entry launches every phase
+child with one thread per pool — `OMP`, `OPENBLAS`, `MKL`, `NUMBA` and
+`NUMEXPR_NUM_THREADS` set to 1, recorded in each phase's
+`manager-launch.json` — and the harness computed the original engine's CPU
+features in its own process, with the host's default of sixteen. The
+resource limits of a unit do not change it. So the harness compared two
+engines under two thread counts, and the mismatch says nothing about the
+serving of artifacts: the served rows are the run's own artifacts, read back
+as they were made.
+
+**What this shows, and what it does not.**
+
+- A property of the *original* engine: its CPU-feature rows are not
+  bit-reproducible across BLAS thread counts, and the stage identities built
+  on them are not either. Ledgers made under different thread environments
+  cannot reuse each other's harmony-dependent stages. The candidate's
+  children are pinned to one thread, and within a batch its arms agree (all
+  fifteen artifact roles and ten observation roles, in the paired and in the
+  long batch).
+- Not shown: row identity of the two engines. The first track mismatched, the
+  second never ran, cross reuse never ran. The GPU memory during the
+  harness's own work was not sampled (the driver samples before, between
+  tracks and after; the original engine's workers are not supervised units).
+- Two earlier attempts of the readback script itself failed for the script's
+  reasons, and their logs are kept: it took the report's `source_id`
+  (`source`) as the track key, and it compared two things that are not alike
+  (the run report's `git`, which also carries a `worktree` path, with a
+  two-key dict; the provenance row's eleven stage names with the engine's
+  eight served roles). Corrected; the final log is `harness-1-readback-stdout.log`.
+
+Evidence: `evidence/r25-harness-first-run/` — the driver and its post
+scripts, the tools, the host's evidence files and both driver logs, the
+harness report, the diagnosis outputs (its nine `.err` files were empty).
+
+## The harness binds its numeric environment to the run's children (successor commit; not run)
+
+The harness now reads the five thread variables from the run's own launch
+records (`phase-*/manager-launch.json` of the run root, one per phase; the
+phases must agree), adopts them into its process before the Producer — and
+with it numpy — is first imported, so that its worker processes inherit them
+too, and then verifies with `threadpoolctl` that every BLAS/OpenMP pool it
+has loaded runs with the count the run's children had. It refuses to run
+without a launch record, with phases that disagree, with a variable that is
+not a positive count, without `threadpoolctl`, or with a pool that does not
+follow. What it adopts is the thread count only: GPU visibility, the numba
+cache directory and the import path remain the driver's. The report records
+the adopted variables, the phases they came from and the pools found. The run
+report's bytes are hashed before its `root` is read.
+
+Tests (`test_engine_gpu_differential.py`, 15): the record reader (thread
+variables only, every phase must agree, none without a record), adoption
+(all five, positive counts, missing refused), the pool rule (the first run's
+condition refused), and `main()` end to end — adopted before the engine is
+first used and recorded in the report; no record, disagreeing phases, a pool
+at sixteen and a missing `threadpoolctl` each refused before any track; a
+report whose bytes are not the pinned ones refused. A probe
+(`evidence/r25-harness-thread-binding/tools/akg-harness-thread-probe.py`)
+runs `main()` through the same fake Producer on both harnesses: at
+`1eb32b3f…` the engine is first used under whatever the host has (eight
+threads in the probe's environment; sixteen on V100) and the report says
+nothing about it; at `9ab712b4…` under the run's five variables, recorded.
+Offline: research suite 157 OK, 5 skipped for FFmpeg; pyflakes clean; both
+modules parse as Python 3.10. Logs under
+`evidence/r25-harness-thread-binding/`.
+
+**Not shown: that the two engines' rows are identical.** That the binding
+produces the served vector on the host is known only for the diagnosis above,
+which set the variables the plain way; the harness's own binding path has not
+run there. The second run needs a new admission (the harness bytes changed)
+and its own actual-result review.
+
 ## Tests
 
 Local WSL Ubuntu (Python 3.14.4, systemd 259, cgroup v2): 60 stage_major tests
@@ -429,5 +564,12 @@ cross-reuse. All modules parse as Python 3.10.
 3. The engine GPU-mode differential harness above, as a delta review that
    admits its run: first on the two sealed <=120 s tracks against the
    `e2e-r23-3` candidate arm's run, then on the long tracks against the
-   long-duration run. Then G2.
+   long-duration run. Then G2. **State 2026-12-02:** audio-kg #227
+   (ACCEPT_SCOPED, P2=1) admitted the first run; it mismatched at the first
+   track because the harness computed the original engine under another
+   BLAS thread count than the run's children (two sections above). The
+   harness now binds its numeric environment to the run's launch records and
+   refuses to run unbound; row identity of the two engines is still not
+   shown. The second run needs a new admission of the changed harness and
+   its own actual-result review.
 4. Real songs: only the 11 admitted ones, under a scoped admission.
