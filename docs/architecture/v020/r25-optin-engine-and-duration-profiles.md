@@ -506,6 +506,14 @@ or without pools that follow. What it adopts is the thread count only: GPU
 visibility, the numba cache directory and the import path remain the driver's.
 The report records the adopted variables, the phases they came from and the
 pools found; the run report's bytes are hashed before its `root` is read.
+**A guarantee boundary (review #231, P2-B1):** the binding cannot notice a
+launch record that is missing or duplicated — a phase directory without its
+record is simply not read, and two records in one phase directory overwrite
+each other — so it binds to the records that are there and agree. For a run
+of the sealed entry the record set is complete by construction (one record
+per phase; the engine's run readback checks the ledger's seven phase rows,
+and the second run's readback prints the phases it compared); a corrupted run
+root would have to be caught there, not by the binding.
 `--check-only` stops there — everything `main()` does before the first track
 (identity, binding, pool check, the run read back, the plan) — and creates no
 output directory: the rehearsal of the entry itself.
@@ -571,12 +579,94 @@ runs `main()` through the same fake Producer on both harnesses: at
 `1eb32b3f…` the engine is first used under whatever the host has (eight
 threads in the probe's environment; sixteen on V100) and the report says
 nothing about it; at `7b0e6594…` under the run's five variables, recorded.
-Offline: research suite 157 OK, 5 skipped for FFmpeg; pyflakes clean; both
-modules parse as Python 3.10. Logs under
-`evidence/r25-harness-thread-binding/`.
+The probe as first committed here lacked its second shim line (for
+`load_pools`), so it could not run against the harness before the change,
+although both committed logs had been produced with that line; review #231
+found it (P2-B3). The committed tool is again the version that produced both
+logs.
+Offline: the research suite by module list ran 166 tests — 161 OK, 5 skipped
+for FFmpeg (this sentence first said "157 OK"; review #231 found the
+undercount, P2-B2); pyflakes clean; both modules parse as Python 3.10. Logs
+under `evidence/r25-harness-thread-binding/`.
 
-**Not shown: that the two engines' rows are identical.** The second run needs
-a new admission (the harness bytes changed) and its own actual-result review.
+**Not shown by the binding alone: that the two engines' rows are identical.**
+The second run needed a new admission (the harness bytes changed); it was
+given (review #231, next section) and the run was made.
+
+## Review #231 and the harness's second run `harness-2` (21:45:17–21:48:48Z, 2026-12-02)
+
+**Review.** audio-kg #231, comment 7359691850, by a reviewer in a fresh
+context: `HARNESS_FIRST_RUN_ACTUAL_RESULT=ACCEPT_SCOPED` (P0=0, P1=0, P2=0),
+`HARNESS_BINDING_DELTA=ACCEPT` (P0=0, P1=0, P2=3),
+`HARNESS_SECOND_RUN_ADMISSION=ADMITTED` under nine conditions. The reviewer
+recomputed the two vectors of the first run from its two ledgers, read the
+run's seven launch records, reproduced the thread dependence with the
+evidence tool (twice, as the rules of that review allowed), ran the tests
+and verified every rehearsal file against the host. The three P2 are all
+documentation or evidence level and are closed in the commit that adds this
+section: the binding's guarantee boundary for a missing or duplicated launch
+record (recorded two sections above, P2-B1); the research-suite count, which
+this document understated as "157 OK" where the log says 166 tests ran,
+161 OK, 5 skipped (P2-B2); and the committed probe, which had lost one shim
+line and is again the version that produced its logs (P2-B3).
+
+**`harness-2`**, dispatched under the admission's nine conditions:
+
+| What | As run |
+| --- | --- |
+| Identity | clone at CODE_HEAD `502697c` (tree `16b3b63d…`, clean, no remote); harness `7b0e6594…`; every pin equal; the entry's `--check-only` under the locks: exit 0, no output directory |
+| Shape | one harness invocation in its own session (21:45:22–21:48:44Z); the four public locks held by the driver around it; three idle checks after acquisition |
+| Binding | adopted: the five thread variables at 1, from the run's seven launch records; pools OpenBLAS, 1 thread — in the harness report, and checked by the driver against the expected environment (`THREAD_ENVIRONMENT_OK`) |
+| Result | `ENGINE_GPU_DIFFERENTIAL_IDENTICAL`, exit 0, two tracks; report sha256 `1ecb62a7…` |
+| Between tracks | the harness group frozen at the first entry of the second track (21:46:43Z): GPU 0 MiB / 0 % / no compute app — idle; resumed in the same second |
+| GPU samples | 361 samples, one every ~0.5 s while the harness was alive (the driver's summary says 722: it counts each sample's trace line as well); memory in use in 200 of them, in ten stretches; at most one compute app at any time; highest reading 10,159 MiB |
+| Cache | the first run's numba cache: 76 files, 3,658,227 bytes, listing digest `679cd2b9…` before and after the run |
+| Operator readback | `akg-r25h2-readback.py`: exit 0; 24 checks, all true |
+
+Per track (the operator readback's row and payload diffs; all four ledgers
+pass `integrity_check`, no WAL remnants): the nine tables equal before and
+after cross reuse; the eleven stages of each ledger — acoustic, arrangement,
+asr_omni, asr_whisper, association_omni, association_whisper,
+harmony_structure, knowledge_context, production, separation, vocal_pitch —
+equal in identity, payload, payload hash, inputs and origin; the two payloads
+compared leaf by leaf, `harmony_structure` and `knowledge_context`, with no
+differing leaf; one provenance row on each side, binding the run's plan
+`e31af544…`, its config `6a9a4edd…` and the R23 run's code `3747a449…`; every
+attempt REUSED in both directions.
+
+The ten stretches of GPU use: per track the three model phases of the
+original engine (Demucs 1,157 MiB; Omni 2,453 MiB on the 4 s track and
+3,033 MiB on the 96 s track; Whisper 10,159 MiB), then two short
+Demucs-sized stretches. Those two fall in the cross-reuse step, where the
+original engine is called twice more per track (on its own ledger and on the
+served one) and every stage is then REUSED: a call of the original engine
+uses the GPU briefly even when it reuses everything. This record states the
+observation and does not split that call further. The gap of the first run
+is closed: the GPU use of a harness run is evidence now.
+
+**What `harness-2` shows.** For the two sealed synthetic tracks, at the
+pinned heads, on this host: the opt-in stage-major engine and the original
+engine produce row-identical nine-table ledgers with the same content
+identity, and each engine finds all of the other's stages reusable in both
+directions — when the original engine runs bound to the run's numeric
+environment, one thread per pool, which the pool check and the readback
+against the run's own launch records establish.
+
+**What it does not show.** The original engine's CPU-feature rows are not
+reproducible under another thread count (the first run is the
+counterexample), and a ledger made by the original engine outside the
+one-thread environment must not be assumed to reuse the harmony-dependent
+stages of a sealed run: reuse across numeric environments is never to be
+attempted. Nothing about other tracks, the long tracks, real songs, accuracy
+or quality; wall numbers are not a result (the time columns are dropped from
+the comparison). The run's outcome needs its own limited actual-result
+review.
+
+Evidence: `evidence/r25-harness-second-run/` — the harness report; the
+driver's log and evidence files (identity, guard snapshots, the GPU samples,
+both cache listings, the readback's output, the row and payload diffs, the
+driver's post-run summary); the hashes of the four ledgers, which stay on
+the host; the launch, post and fetch scripts.
 
 ## Tests
 
@@ -623,5 +713,11 @@ cross-reuse. All modules parse as Python 3.10.
    shown. The second run needs a new admission of the changed harness and
    its own actual-result review. **20:34Z:** the changed harness and its
    driver are rehearsed on the host (two sections above); the review that
-   admits the second run is asked in audio-kg #231.
+   admits the second run is asked in audio-kg #231. **21:48Z:** #231
+   accepted the first run's result and the binding (P2=3, closed) and
+   admitted the second run; `harness-2` ended
+   `ENGINE_GPU_DIFFERENTIAL_IDENTICAL` on both sealed tracks with every stage
+   REUSED in both directions (the section before "Tests"). Its limited
+   actual-result review is still due; the harness on the long tracks and on
+   real songs is not admitted.
 4. Real songs: only the 11 admitted ones, under a scoped admission.
