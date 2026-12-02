@@ -58,6 +58,7 @@ def sealed(x):
     if plan['format']==ADMITTED_FORMAT:
         # Admitted real contents: the private admission receipt the plan pins,
         # which must have been issued for exactly this code and this config.
+        import stage_major_admitted   # for the loader below; admitted_receipt() binds the same name only inside itself
         admission=admitted_receipt(x,plan,x.config_sha,cfg['git']['head'],cfg['git']['tree'])
         sources,msha=stage_major_admitted.load(x.fixtures,admission)
     else:sources,msha=stage_major_fixtures.load(x.fixtures)

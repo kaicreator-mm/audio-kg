@@ -153,6 +153,48 @@ class Test(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'differs from the plan pin'):sr.admitted_receipt(argparse.Namespace(admission=rp,admission_sha=rsha),p|{'admission':p['admission']|{'receipt_sha256':'0'*64}},'f'*64,'d'*40,'e'*40)   # not what the plan pins
         with self.assertRaisesRegex(ValueError,'admission identity'):sr.admitted_receipt(argparse.Namespace(admission=rp,admission_sha=rsha),p|{'admission':p['admission']|{'comment_id':'1'}},'f'*64,'d'*40,'e'*40)
         with self.assertRaisesRegex(ValueError,'not for this code and config'):sr.admitted_receipt(argparse.Namespace(admission=rp,admission_sha=rsha),p,'0'*64,'d'*40,'e'*40)
+    def sealed_args(self):
+        """What the entry's sealed() takes for an admitted plan: a private source root, a config that binds this
+        repository's Producer as both producer and candidate, the receipt and the plan built for it."""
+        import argparse,stage_major_run as sr
+        from stage_major import digest
+        r,expected,rows=self.root(2);psha=sha(P(PRODUCER)/'profiles/my.json')
+        cfg=self.d/'config.json';cfg.write_text(dump({'format':'stage-major-runtime/1','arms':list(sr.ARMS),'git':{'head':'d'*40,'tree':'e'*40},'profile_sha256':psha,'profile':str(P(PRODUCER)/'profiles/my.json'),'producer':PRODUCER,'candidate':PRODUCER}),encoding='utf-8');csha=sha(cfg)
+        a=receipt(expected,config_sha256=csha);rp=self.d/'admission.json';rp.write_text(dump(a),encoding='utf-8');rsha=sha(rp)
+        p=plan(a);p.update(tracks=[{'id':t['id'],'sha256':h} for t,h in zip(p['tracks'],expected)],profile_sha256=psha,source_manifest_sha256=sha(r/'manifest.json'),phase_runtime={n:digest({'config':csha,'phase':n}) for n,_,_ in PHASES},admission={'issue':a['issue'],'comment_id':a['comment_id'],'receipt_sha256':rsha});check_plan(p)
+        pp=self.d/'plan.json';pp.write_text(dump(p),encoding='utf-8')
+        saved=sys.path[:];self.addCleanup(sys.path.__setitem__,slice(None),saved)   # sealed() puts the Producer first
+        return argparse.Namespace(config=cfg,config_sha=csha,plan=pp,plan_sha=sha(pp),fixtures=r,admission=rp,admission_sha=rsha)
+    @unittest.skipIf(os.name!='posix','POSIX file modes: the private root is a POSIX fact')
+    def test_entry_sealed_loads_admitted_sources(self):
+        # The first real-song sequence (audio-kg, 2026-12-02T19:47Z) stopped inside sealed(): it used the name
+        # stage_major_admitted, which only admitted_receipt() imports, and imports locally. Every earlier test of
+        # the entry stopped short of sealed() itself. The Producer's modules are stand-ins here, so this runs
+        # wherever the file modes are POSIX; the next test does the same with the real Producer.
+        import types,stage_major_run as sr
+        from unittest import mock
+        x=self.sealed_args();here=P(PRODUCER).resolve();research=P(sr.__file__).resolve().parent
+        def module(rel,attrs=()):
+            m=types.ModuleType(rel.split('/')[-1]);m.__file__=str(here/rel);m.__dict__.update(attrs);return m
+        acoustic=module('acoustic.py');lp=module('language_profile.py',{'load':lambda path:{'language':'my','asr_backends':['omni','whisper']}})
+        kc=types.ModuleType('knowledge_consumption');kc.__path__=[];kc.runtime=module('knowledge_consumption/runtime.py')
+        fake={'features':module('features.py'),'unified':module('unified.py',{'acoustic':acoustic}),'acoustic':acoustic,'language_profile':lp,'knowledge_consumption':kc}
+        with mock.patch.dict(sys.modules,fake),mock.patch.object(sr,'bind',return_value=research):
+            cfg,p,sources,script_dir,profile,features,unified,kr=sr.sealed(x)
+        self.assertEqual([sources[i].name for i in sorted(sources)],['admitted-01.mp3','admitted-02.mp3'])
+        self.assertIs(x.source_pcm,False);self.assertTrue(callable(x.probe))
+        self.assertEqual((cfg['git'],p['format'],script_dir,profile['language']),({'head':'d'*40,'tree':'e'*40},ADMITTED_FORMAT,research,'my'))
+    def test_entry_sealed_with_the_real_producer(self):
+        # The same call without stand-ins, where the Producer's own dependencies are installed (the qualified host).
+        import stage_major_run as sr
+        from unittest import mock
+        try:sys.path.insert(0,PRODUCER);import features,unified,language_profile
+        except ImportError as e:self.skipTest('Producer dependencies required: %s'%e)
+        finally:sys.path.remove(PRODUCER)
+        x=self.sealed_args()
+        with mock.patch.object(sr,'bind',return_value=P(sr.__file__).resolve().parent):cfg,p,sources,script_dir,profile,features,unified,kr=sr.sealed(x)
+        self.assertEqual([sources[i].name for i in sorted(sources)],['admitted-01.mp3','admitted-02.mp3']);self.assertIs(x.source_pcm,False)
+        self.assertEqual(profile['asr_backends'],['omni','whisper'])
     @unittest.skipIf(os.name!='posix','POSIX file modes')
     def test_coordinator_runs_an_admitted_plan(self):
         import stage_major
