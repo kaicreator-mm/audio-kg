@@ -1,0 +1,963 @@
++ LABEL=real-r27-2
++ COMMENT_ID=7359756624
++ COMMENT_SHA=<sha256>
++ R=/home/cc/audio-kg-full-two-r10/operator/research-r27
++ ROOT=/home/cc/audio-kg-full-two-r10
++ CPU_PY=/home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python
++ CODE_HEAD=2a1c8f3fa75396d2cc89f49191a8d4ea7e104f07
++ CODE_TREE=5117b4d5b03088f8adab7f29ff662710ac3bfd4c
++ CONTRACT=/home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-3
++ CSHA=<sha256>
++ SCOPE_SHA=<sha256>
++ ISSUE=230
++ SCRATCH=/home/cc/audio-kg-full-two-r10/operator/research-r27/scratch
++ REAL=/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2
++ SRC=/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/sources
++ EV=/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence
++ RUNS=/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/runs
++ WARM=/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/warm
++ umask 077
+++ date -u +%FT%TZ
++ echo 'ISSUE=#230 COMMENT=7359756624 LABEL=real-r27-2 start=2026-12-02T21:50:06Z driver_pid=630004'
+ISSUE=#230 COMMENT=7359756624 LABEL=real-r27-2 start=2026-12-02T21:50:06Z driver_pid=630004
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2 ']'
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r27/real
++ chmod 700 /home/cc/audio-kg-full-two-r10/operator/research-r27/real
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2
++ chmod 700 /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/runs /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/warm
++ host_state
++ cat /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/00-precheck.log
+++ date -u +%FT%TZ
++ echo '--- host 2026-12-02T21:50:06Z'
+--- host 2026-12-02T21:50:06Z
++ nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv,noheader
+Tesla V100-SXM2-16GB, 0 MiB, 16384 MiB, 0 %
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ echo compute_apps=0
+compute_apps=0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/v100-shared-lease/lease.lock
++ echo 'LOCK FREE lease.lock'
+LOCK FREE lease.lock
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ echo 'LOCK FREE pipeline.lock'
+LOCK FREE pipeline.lock
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ echo 'LOCK FREE batch.lock'
+LOCK FREE batch.lock
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/audio-kg-full-two-r10/manual-full.lock
++ echo 'LOCK FREE manual-full.lock'
+LOCK FREE manual-full.lock
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ echo akg_units=0
+akg_units=0
+++ systemctl --user list-units --type=service --type=scope --type=timer --all --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ echo mt_units=0
+mt_units=0
+++ systemctl --user list-timers --all --no-legend
+++ grep -c -E 'r[0-9]+[-_]|mt-'
++ echo mt_timers=0
+mt_timers=0
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ echo mt_procs=0
+mt_procs=0
+++ systemctl --user list-units --type=service --type=scope --state=running --no-legend --plain
+++ awk '{print $1}'
+++ tr '\n' ,
++ echo running_units=init.scope,com.zhipu.zcode.server.12e5dbe2.service,dbus.service,
+running_units=init.scope,com.zhipu.zcode.server.12e5dbe2.service,dbus.service,
+++ tail -1 /home/cc/.cache/v100-shared-lease/history.ndjson
+++ cut -c1-160
++ echo 'lease_last={"time":"2026-12-02T14:43:01Z","event":"release","holder":"mt-r31-controller","project":"mt-pruning-platform","batch":"r31-zhmy-primary-compare-v1","kind":"gpu"'
+lease_last={"time":"2026-12-02T14:43:01Z","event":"release","holder":"mt-r31-controller","project":"mt-pruning-platform","batch":"r31-zhmy-primary-compare-v1","kind":"gpu"
++ free -g
++ sed -n 2p
+Mem:              61           2           3           0          56          59
++ df -h /home/cc/audio-kg-full-two-r10/operator/research-r27
++ tail -1
+/dev/mapper/ubuntu--vg-ubuntu--lv  1.4T  967G  380G  72% /
++ idle_ok
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ '[' 0 = 0 ']'
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ '[' 0 = 0 ']'
++ local i u
+++ seq 1 20
++ for i in $(seq 1 20)
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ u=0
++ '[' 0 = 0 ']'
++ break
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ '[' 0 = 0 ']'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ '[' 0 = 0 ']'
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
++ '[' 59 -ge 14 ']'
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r27
+++ awk 'NR==2{print int($1/1073741824)}'
++ '[' 379 -ge 12 ']'
++ return 0
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo rev-parse HEAD
++ '[' 2a1c8f3fa75396d2cc89f49191a8d4ea7e104f07 = 2a1c8f3fa75396d2cc89f49191a8d4ea7e104f07 ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo rev-parse 'HEAD^{tree}'
++ '[' 5117b4d5b03088f8adab7f29ff662710ac3bfd4c = 5117b4d5b03088f8adab7f29ff662710ac3bfd4c ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo status --porcelain
++ '[' -z '' ']'
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-3/config.json
+++ cut '-d ' -f1
++ '[' <sha256> = <sha256> ']'
++ cd /home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research
+++ date -u +%FT%TZ
++ echo 'CHECKPOINT identity ok 2026-12-02T21:50:07Z'
+CHECKPOINT identity ok 2026-12-02T21:50:07Z
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B - /home/cc/audio-kg-full-two-r10 /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2 230 7359756624 <sha256> 2a1c8f3fa75396d2cc89f49191a8d4ea7e104f07 5117b4d5b03088f8adab7f29ff662710ac3bfd4c <sha256> <sha256>
++ tail -c 400 /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/01-receipt.json
+{"bytes": 24029042, "receipt_sha256": "<sha256>", "selection_sha256": "<sha256>", "status": "RECEIPT_AND_SELECTION_WRITTEN", "tracks": 3}
++ echo
+
+++ tail -1 /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/01-receipt.json
++ LINE='{"bytes": 24029042, "receipt_sha256": "<sha256>", "selection_sha256": "<sha256>", "status": "RECEIPT_AND_SELECTION_WRITTEN", "tracks": 3}'
+++ printf %s '{"bytes": 24029042, "receipt_sha256": "<sha256>", "selection_sha256": "<sha256>", "status": "RECEIPT_AND_SELECTION_WRITTEN", "tracks": 3}'
+++ sed -n 's/.*"receipt_sha256": *"\([0-9a-f]\{64\}\)".*/\1/p'
++ RSHA=<sha256>
+++ printf %s '{"bytes": 24029042, "receipt_sha256": "<sha256>", "selection_sha256": "<sha256>", "status": "RECEIPT_AND_SELECTION_WRITTEN", "tracks": 3}'
+++ sed -n 's/.*"selection_sha256": *"\([0-9a-f]\{64\}\)".*/\1/p'
++ SSHA=<sha256>
++ '[' 64 = 64 ']'
++ '[' 64 = 64 ']'
++ echo 'RECEIPT_SHA=<sha256> SELECTION_SHA=<sha256>'
+RECEIPT_SHA=<sha256> SELECTION_SHA=<sha256>
++ FETCH=(--root "$ROOT" --scope-sha256 "$SCOPE_SHA" --admission "$REAL/admission.json" --admission-sha256 "$RSHA" --config-sha256 "$CSHA" --expect-head "$CODE_HEAD" --expect-tree "$CODE_TREE" --selection "$REAL/selection.json" --selection-sha256 "$SSHA" --out "$SRC" --date "$(TZ=Asia/Yangon date +%F)")
+++ TZ=Asia/Yangon
+++ date +%F
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_admitted_fetch.py --root /home/cc/audio-kg-full-two-r10 --scope-sha256 <sha256> --admission /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/admission.json --admission-sha256 <sha256> --config-sha256 <sha256> --expect-head 2a1c8f3fa75396d2cc89f49191a8d4ea7e104f07 --expect-tree 5117b4d5b03088f8adab7f29ff662710ac3bfd4c --selection /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/selection.json --selection-sha256 <sha256> --out /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/sources --date 2026-12-03 --mode verify
++ cat /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/02-fetch-verify.log
+{"status": "OFFLINE_SCOPE_VERIFIED", "tracks": 3, "bytes": 24029042}
++ echo
+
++ idle_ok
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ '[' 0 = 0 ']'
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ '[' 0 = 0 ']'
++ local i u
+++ seq 1 20
++ for i in $(seq 1 20)
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ u=0
++ '[' 0 = 0 ']'
++ break
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ '[' 0 = 0 ']'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ '[' 0 = 0 ']'
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
++ '[' 59 -ge 14 ']'
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r27
+++ awk 'NR==2{print int($1/1073741824)}'
++ '[' 379 -ge 12 ']'
++ return 0
++ timeout 1500 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_admitted_fetch.py --root /home/cc/audio-kg-full-two-r10 --scope-sha256 <sha256> --admission /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/admission.json --admission-sha256 <sha256> --config-sha256 <sha256> --expect-head 2a1c8f3fa75396d2cc89f49191a8d4ea7e104f07 --expect-tree 5117b4d5b03088f8adab7f29ff662710ac3bfd4c --selection /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/selection.json --selection-sha256 <sha256> --out /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/sources --date 2026-12-03 --mode fetch
++ grep -c '^SOURCE_HASH_VERIFIED' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/03-fetch.log
++ sed 's/^/sources_verified=/'
+sources_verified=3
++ tail -1 /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/03-fetch.log
++ sed 's/"admission_sha256": *"[0-9a-f]*", *"selection_sha256": *"[0-9a-f]*"/"admission_and_selection_hashes":"recorded"/'
+{"admission_sha256": "<sha256>", "bytes": 24029042, "manifest_sha256": "<sha256>", "selection_sha256": "<sha256>", "status": "ADMITTED_SOURCES_FETCHED", "temporary_downloads_removed": true, "tracks": 3}
++ echo
+
+++ ls -A /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/sources
+++ wc -l
++ echo 'source root entries: 4 (three opaque audio files and the manifest)'
+source root entries: 4 (three opaque audio files and the manifest)
+++ date -u +%FT%TZ
++ echo 'CHECKPOINT acquired 2026-12-02T21:52:11Z'
+CHECKPOINT acquired 2026-12-02T21:52:11Z
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_config.py plan --config /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-3/config.json --config-sha <sha256> --manifest /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/sources/manifest.json --admission /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/admission.json --admission-sha <sha256> --out /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/plan.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/plan.json
+++ cut '-d ' -f1
++ PSHA=<sha256>
++ echo PLAN_SHA=<sha256>
+PLAN_SHA=<sha256>
++ grep -o '"format":"stage-major-admitted/1"' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/plan.json
++ head -1
+"format":"stage-major-admitted/1"
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B - /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/admission.json /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/admission-wrong-head.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/admission-wrong-head.json
+++ cut '-d ' -f1
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_config.py plan --config /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-3/config.json --config-sha <sha256> --manifest /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/sources/manifest.json --admission /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/admission-wrong-head.json --admission-sha <sha256> --out /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/plan-refused.json
++ RC_WH=1
++ echo 'WRONG_HEAD_PLAN_EXIT=1 (must be non-zero)'
+WRONG_HEAD_PLAN_EXIT=1 (must be non-zero)
++ tail -c 300 /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/04b-plan-wrong-head-refused.log
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research/stage_major.py", line 32, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: admission is not for this code and config
++ echo
+
++ '[' 1 '!=' 0 ']'
++ grep -q 'admission is not for this code and config' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/04b-plan-wrong-head-refused.log
++ '[' '!' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/plan-refused.json ']'
+++ date -u +%FT%TZ
++ echo 'BINDING_PROBE right_receipt=PLAN_BUILT wrong_head_receipt=REFUSED 2026-12-02T21:52:12Z'
+BINDING_PROBE right_receipt=PLAN_BUILT wrong_head_receipt=REFUSED 2026-12-02T21:52:12Z
++ COMMON=(--config "$CONTRACT/config.json" --config-sha "$CSHA" --plan "$REAL/plan.json" --plan-sha "$PSHA" --fixtures "$SRC" --admission "$REAL/admission.json" --admission-sha "$RSHA" --scratch "$SCRATCH")
++ idle_ok
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ '[' 0 = 0 ']'
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ '[' 0 = 0 ']'
++ local i u
+++ seq 1 20
++ for i in $(seq 1 20)
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ u=0
++ '[' 0 = 0 ']'
++ break
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ '[' 0 = 0 ']'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ '[' 0 = 0 ']'
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
++ '[' 59 -ge 14 ']'
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r27
+++ awk 'NR==2{print int($1/1073741824)}'
++ '[' 379 -ge 12 ']'
++ return 0
++ timeout 3600 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_run.py cpu-validate --config /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-3/config.json --config-sha <sha256> --plan /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/plan.json --plan-sha <sha256> --fixtures /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/sources --admission /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/admission.json --admission-sha <sha256> --scratch /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch --out /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/warm/cpu
++ tail -c 300 /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/05-warm-cpu.log
+{"differences":[],"error":null,"status":"CPU_ONLY_VALIDATION_COMPLETE"}
++ echo
+
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/warm/cpu/report.json
+++ cut -c1-64
++ echo 'warm report sha=<sha256>'
+warm report sha=<sha256>
++ idle_ok
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ '[' 0 = 0 ']'
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ '[' 0 = 0 ']'
++ local i u
+++ seq 1 20
++ for i in $(seq 1 20)
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ u=0
++ '[' 0 = 0 ']'
++ break
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ '[' 0 = 0 ']'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ '[' 0 = 0 ']'
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
++ '[' 59 -ge 14 ']'
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r27
+++ awk 'NR==2{print int($1/1073741824)}'
++ '[' 378 -ge 12 ']'
++ return 0
+++ date -u +%FT%TZ
++ echo 'CHECKPOINT warm-up ok 2026-12-02T21:53:33Z'
+CHECKPOINT warm-up ok 2026-12-02T21:53:33Z
++ cache_state initial
++ local out=/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-initial.txt n
+++ find /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch/numba-cache -type f -newer /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/warm/cpu/report.json
+++ wc -l
++ n=0
+++ grep -c '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-initial.txt
++ CACHE_FILES=76
+++ awk '/^[0-9]/{s+=$1}END{printf "%d",s}' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-initial.txt
++ CACHE_BYTES=3658247
+++ grep '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-initial.txt
+++ sha256sum
+++ cut -c1-64
++ CACHE_DIGEST=<sha256>
++ CACHE_NEWER=0
++ echo 'CACHE initial files=76 bytes=3658247 digest=<sha256> newer_than_warm_up_report=0'
+CACHE initial files=76 bytes=3658247 digest=<sha256> newer_than_warm_up_report=0
++ '[' 0 = 0 ']'
+++ grep '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-initial.txt
+++ sha256sum
+++ cut -c1-64
++ CACHE0=<sha256>
++ arm stage-major
++ local arm=stage-major
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/runs/stage-major ']'
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/stage-major ']'
++ idle_ok
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ '[' 0 = 0 ']'
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ '[' 0 = 0 ']'
++ local i u
+++ seq 1 20
++ for i in $(seq 1 20)
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ u=0
++ '[' 0 = 0 ']'
++ break
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ '[' 0 = 0 ']'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ '[' 0 = 0 ']'
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
++ '[' 59 -ge 14 ']'
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r27
+++ awk 'NR==2{print int($1/1073741824)}'
++ '[' 378 -ge 12 ']'
++ return 0
++ cache_state before-stage-major
++ local out=/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-before-stage-major.txt n
+++ find /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch/numba-cache -type f -newer /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/warm/cpu/report.json
+++ wc -l
++ n=0
+++ grep -c '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-before-stage-major.txt
++ CACHE_FILES=76
+++ awk '/^[0-9]/{s+=$1}END{printf "%d",s}' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-before-stage-major.txt
++ CACHE_BYTES=3658247
+++ grep '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-before-stage-major.txt
+++ sha256sum
+++ cut -c1-64
++ CACHE_DIGEST=<sha256>
++ CACHE_NEWER=0
++ echo 'CACHE before-stage-major files=76 bytes=3658247 digest=<sha256> newer_than_warm_up_report=0'
+CACHE before-stage-major files=76 bytes=3658247 digest=<sha256> newer_than_warm_up_report=0
++ '[' <sha256> = <sha256> ']'
++ timeout 7200 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_run.py run --arm stage-major --config /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-3/config.json --config-sha <sha256> --plan /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/plan.json --plan-sha <sha256> --fixtures /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/sources --admission /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/admission.json --admission-sha <sha256> --scratch /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch --root /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/runs/stage-major --evidence /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/stage-major
++ local rc=0
++ echo RUN_stage-major_EXIT=0
+RUN_stage-major_EXIT=0
++ tail -c 500 /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/run-stage-major.log
+{"error":null,"report":"/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/stage-major/report.json","status":"DONE","wall_ns":266327715435}
++ echo
+
++ '[' 0 = 0 ']'
++ cache_state after-stage-major
++ local out=/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-after-stage-major.txt n
+++ find /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch/numba-cache -type f -newer /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/warm/cpu/report.json
+++ wc -l
++ n=0
+++ grep -c '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-after-stage-major.txt
++ CACHE_FILES=76
+++ awk '/^[0-9]/{s+=$1}END{printf "%d",s}' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-after-stage-major.txt
++ CACHE_BYTES=3658247
+++ grep '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-after-stage-major.txt
+++ sha256sum
+++ cut -c1-64
++ CACHE_DIGEST=<sha256>
++ CACHE_NEWER=0
++ echo 'CACHE after-stage-major files=76 bytes=3658247 digest=<sha256> newer_than_warm_up_report=0'
+CACHE after-stage-major files=76 bytes=3658247 digest=<sha256> newer_than_warm_up_report=0
++ '[' <sha256> = <sha256> ']'
++ host_state
++ cat /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/06-between-arms.log
+++ date -u +%FT%TZ
++ echo '--- host 2026-12-02T21:58:06Z'
+--- host 2026-12-02T21:58:06Z
++ nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv,noheader
+Tesla V100-SXM2-16GB, 0 MiB, 16384 MiB, 0 %
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ echo compute_apps=0
+compute_apps=0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/v100-shared-lease/lease.lock
++ echo 'LOCK FREE lease.lock'
+LOCK FREE lease.lock
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ echo 'LOCK FREE pipeline.lock'
+LOCK FREE pipeline.lock
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ echo 'LOCK FREE batch.lock'
+LOCK FREE batch.lock
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/audio-kg-full-two-r10/manual-full.lock
++ echo 'LOCK FREE manual-full.lock'
+LOCK FREE manual-full.lock
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ echo akg_units=0
+akg_units=0
+++ systemctl --user list-units --type=service --type=scope --type=timer --all --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ echo mt_units=0
+mt_units=0
+++ systemctl --user list-timers --all --no-legend
+++ grep -c -E 'r[0-9]+[-_]|mt-'
++ echo mt_timers=0
+mt_timers=0
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ echo mt_procs=0
+mt_procs=0
+++ systemctl --user list-units --type=service --type=scope --state=running --no-legend --plain
+++ awk '{print $1}'
+++ tr '\n' ,
++ echo running_units=init.scope,com.zhipu.zcode.server.12e5dbe2.service,dbus.service,
+running_units=init.scope,com.zhipu.zcode.server.12e5dbe2.service,dbus.service,
+++ tail -1 /home/cc/.cache/v100-shared-lease/history.ndjson
+++ cut -c1-160
++ echo 'lease_last={"time":"2026-12-02T14:43:01Z","event":"release","holder":"mt-r31-controller","project":"mt-pruning-platform","batch":"r31-zhmy-primary-compare-v1","kind":"gpu"'
+lease_last={"time":"2026-12-02T14:43:01Z","event":"release","holder":"mt-r31-controller","project":"mt-pruning-platform","batch":"r31-zhmy-primary-compare-v1","kind":"gpu"
++ free -g
++ sed -n 2p
+Mem:              61           2           4           0          55          59
++ df -h /home/cc/audio-kg-full-two-r10/operator/research-r27
++ tail -1
+/dev/mapper/ubuntu--vg-ubuntu--lv  1.4T  970G  378G  72% /
++ idle_ok
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ '[' 0 = 0 ']'
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ '[' 0 = 0 ']'
++ local i u
+++ seq 1 20
++ for i in $(seq 1 20)
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ u=0
++ '[' 0 = 0 ']'
++ break
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ '[' 0 = 0 ']'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ '[' 0 = 0 ']'
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
++ '[' 59 -ge 14 ']'
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r27
+++ awk 'NR==2{print int($1/1073741824)}'
++ '[' 377 -ge 12 ']'
++ return 0
+++ date -u +%FT%TZ
++ echo 'CHECKPOINT first arm ok 2026-12-02T21:58:07Z'
+CHECKPOINT first arm ok 2026-12-02T21:58:07Z
++ arm original-isolated
++ local arm=original-isolated
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/runs/original-isolated ']'
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/original-isolated ']'
++ idle_ok
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ '[' 0 = 0 ']'
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ '[' 0 = 0 ']'
++ local i u
+++ seq 1 20
++ for i in $(seq 1 20)
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ u=0
++ '[' 0 = 0 ']'
++ break
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ '[' 0 = 0 ']'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ '[' 0 = 0 ']'
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
++ '[' 59 -ge 14 ']'
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r27
+++ awk 'NR==2{print int($1/1073741824)}'
++ '[' 377 -ge 12 ']'
++ return 0
++ cache_state before-original-isolated
++ local out=/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-before-original-isolated.txt n
+++ find /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch/numba-cache -type f -newer /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/warm/cpu/report.json
+++ wc -l
++ n=0
+++ grep -c '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-before-original-isolated.txt
++ CACHE_FILES=76
+++ awk '/^[0-9]/{s+=$1}END{printf "%d",s}' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-before-original-isolated.txt
++ CACHE_BYTES=3658247
+++ grep '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-before-original-isolated.txt
+++ sha256sum
+++ cut -c1-64
++ CACHE_DIGEST=<sha256>
++ CACHE_NEWER=0
++ echo 'CACHE before-original-isolated files=76 bytes=3658247 digest=<sha256> newer_than_warm_up_report=0'
+CACHE before-original-isolated files=76 bytes=3658247 digest=<sha256> newer_than_warm_up_report=0
++ '[' <sha256> = <sha256> ']'
++ timeout 7200 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_run.py run --arm original-isolated --config /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-3/config.json --config-sha <sha256> --plan /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/plan.json --plan-sha <sha256> --fixtures /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/sources --admission /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/admission.json --admission-sha <sha256> --scratch /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch --root /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/runs/original-isolated --evidence /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/original-isolated
++ local rc=0
++ echo RUN_original-isolated_EXIT=0
+RUN_original-isolated_EXIT=0
++ tail -c 500 /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/run-original-isolated.log
+{"error":null,"report":"/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/original-isolated/report.json","status":"DONE","wall_ns":298628999608}
++ echo
+
++ '[' 0 = 0 ']'
++ cache_state after-original-isolated
++ local out=/home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-after-original-isolated.txt n
+++ find /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch/numba-cache -type f -newer /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/warm/cpu/report.json
+++ wc -l
++ n=0
+++ grep -c '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-after-original-isolated.txt
++ CACHE_FILES=76
+++ awk '/^[0-9]/{s+=$1}END{printf "%d",s}' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-after-original-isolated.txt
++ CACHE_BYTES=3658247
+++ grep '^[0-9]' /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/cache-after-original-isolated.txt
+++ sha256sum
+++ cut -c1-64
++ CACHE_DIGEST=<sha256>
++ CACHE_NEWER=0
++ echo 'CACHE after-original-isolated files=76 bytes=3658247 digest=<sha256> newer_than_warm_up_report=0'
+CACHE after-original-isolated files=76 bytes=3658247 digest=<sha256> newer_than_warm_up_report=0
+++ date -u +%FT%TZ
++ echo 'CHECKPOINT second arm ok 2026-12-02T22:03:12Z'
+CHECKPOINT second arm ok 2026-12-02T22:03:12Z
++ '[' <sha256> = <sha256> ']'
++ PAIRING_CACHE=symmetric
++ echo PAIRING_CACHE=symmetric
+PAIRING_CACHE=symmetric
++ '[' symmetric = symmetric ']'
++ timeout 300 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_run.py compare --candidate /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/stage-major/report.json --baseline /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/original-isolated/report.json --plan /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/plan.json --out /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/compare.json
++ echo COMPARE_EXIT=0
+COMPARE_EXIT=0
++ tail -c 400 /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/07-compare.log
+{"baseline_wall_ns":298628999608,"candidate_wall_ns":266327715435,"error":null,"ratio":1.1212839757223219,"role_differences":null,"status":"PAIRED_EXACT_CANDIDATE_ONLY"}
++ echo
+
++ host_state
++ cat /home/cc/audio-kg-full-two-r10/operator/research-r27/real/real-r27-2/evidence/08-end.log
+++ date -u +%FT%TZ
++ echo '--- host 2026-12-02T22:03:12Z'
+--- host 2026-12-02T22:03:12Z
++ nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv,noheader
+Tesla V100-SXM2-16GB, 0 MiB, 16384 MiB, 0 %
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ echo compute_apps=0
+compute_apps=0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/v100-shared-lease/lease.lock
++ echo 'LOCK FREE lease.lock'
+LOCK FREE lease.lock
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ echo 'LOCK FREE pipeline.lock'
+LOCK FREE pipeline.lock
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ echo 'LOCK FREE batch.lock'
+LOCK FREE batch.lock
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ basename /home/cc/audio-kg-full-two-r10/manual-full.lock
++ echo 'LOCK FREE manual-full.lock'
+LOCK FREE manual-full.lock
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ echo akg_units=0
+akg_units=0
+++ systemctl --user list-units --type=service --type=scope --type=timer --all --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ echo mt_units=0
+mt_units=0
+++ systemctl --user list-timers --all --no-legend
+++ grep -c -E 'r[0-9]+[-_]|mt-'
++ echo mt_timers=0
+mt_timers=0
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ echo mt_procs=0
+mt_procs=0
+++ systemctl --user list-units --type=service --type=scope --state=running --no-legend --plain
+++ awk '{print $1}'
+++ tr '\n' ,
++ echo running_units=init.scope,com.zhipu.zcode.server.12e5dbe2.service,dbus.service,
+running_units=init.scope,com.zhipu.zcode.server.12e5dbe2.service,dbus.service,
+++ tail -1 /home/cc/.cache/v100-shared-lease/history.ndjson
+++ cut -c1-160
++ echo 'lease_last={"time":"2026-12-02T14:43:01Z","event":"release","holder":"mt-r31-controller","project":"mt-pruning-platform","batch":"r31-zhmy-primary-compare-v1","kind":"gpu"'
+lease_last={"time":"2026-12-02T14:43:01Z","event":"release","holder":"mt-r31-controller","project":"mt-pruning-platform","batch":"r31-zhmy-primary-compare-v1","kind":"gpu"
++ free -g
++ sed -n 2p
+Mem:              61           2           6           0          54          59
++ df -h /home/cc/audio-kg-full-two-r10/operator/research-r27
++ tail -1
+/dev/mapper/ubuntu--vg-ubuntu--lv  1.4T  970G  378G  72% /
++ idle_ok
+++ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ '[' 0 = 0 ']'
+++ nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits
+++ grep -c .
++ '[' 0 = 0 ']'
++ local i u
+++ seq 1 20
++ for i in $(seq 1 20)
+++ nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits
+++ head -1
+++ tr -d ' '
++ u=0
++ '[' 0 = 0 ']'
++ break
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
++ '[' 0 = 0 ']'
+++ systemctl --user list-units --type=service --type=scope --type=timer --state=running,activating --no-legend --plain
+++ grep -c -E '^(r[0-9]+[-_]|mt-|mt_)'
++ '[' 0 = 0 ']'
+++ ps -eo args
+++ grep -E '/\.cache/mt-pruning/|/envs/mt-pruning/|mt-pruning-platform'
+++ grep -vc grep
++ '[' 0 = 0 ']'
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/v100-shared-lease/lease.lock
++ local f=/home/cc/.cache/v100-shared-lease/lease.lock
++ '[' -e /home/cc/.cache/v100-shared-lease/lease.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ local f=/home/cc/.cache/mt-pruning/r23-admissions/batch.lock
++ '[' -e /home/cc/.cache/mt-pruning/r23-admissions/batch.lock ']'
++ case $? in
++ return 0
++ for f in "$HOME/.cache/v100-shared-lease/lease.lock" "$HOME/.cache/mt-pruning/r23-admissions/pipeline.lock" "$HOME/.cache/mt-pruning/r23-admissions/batch.lock" "$HOME/audio-kg-full-two-r10/manual-full.lock"
++ lock_free /home/cc/audio-kg-full-two-r10/manual-full.lock
++ local f=/home/cc/audio-kg-full-two-r10/manual-full.lock
++ '[' -e /home/cc/audio-kg-full-two-r10/manual-full.lock ']'
++ case $? in
++ return 0
+++ awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo
++ '[' 59 -ge 14 ']'
+++ df -B1 --output=avail /home/cc/audio-kg-full-two-r10/operator/research-r27
+++ awk 'NR==2{print int($1/1073741824)}'
++ '[' 377 -ge 12 ']'
++ return 0
++ echo 'END_STATE idle'
+END_STATE idle
+++ date -u +%FT%TZ
++ echo 'CHECKPOINT done 2026-12-02T22:03:12Z'
+CHECKPOINT done 2026-12-02T22:03:12Z

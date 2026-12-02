@@ -551,14 +551,147 @@ Lesson kept: a dry run has to be repeated at the exact head that will run
 whenever the admitted path's code changes, and a plan-construction probe is
 not an entry probe.
 
+**Review #230 (verdict 21:46Z, 2026-12-02, comment 7359756624).**
+`RESULT_A_DELTA=ACCEPT` (P0=0, P1=0, P2=0): the defect reproduced by the
+reviewer from the unfixed blob, the fix read and traced name by name, the two
+tests judged, the stop record verified to carry no content hash.
+`LONG_DURATION_ACTUAL_RESULT=ACCEPT_SCOPED` (0/0/0): the nine S1 conditions
+each met from the evidence; the four statements supported, no number found
+wrong. `REAL_SONG_BATCH_READMISSION=ADMITTED`: #228's thirteen S2 conditions
+carried forward with the identities amended, plus three amendments — nothing
+of the stopped sequence reused; the receipt pinned to the issue, the comment
+id and the comment body's sha256; a dispatch precheck — and one more: any
+further change to the admitted path's code needs the entry-level dry run
+repeated first.
+
+## The second real-song sequence `real-r27-2` (21:50–22:08Z): complete, outputs equal, whole-arm ratio 1.121×, consistent with the historical ledger
+
+Dispatched 21:50:09Z under that readmission, from its receipt step, on
+CODE_HEAD `2a1c8f3` with `contract-long-3`. Three admitted contents of the
+#202 intake, whole songs; decoded lengths 241.7 s, 243.8 s and 249.6 s
+(735.1 s in all), inside the 360 s profile. Candidate artifacts;
+`acceptedClaims=0`; nothing per song is published.
+
+| Step | As run |
+| --- | --- |
+| Dispatch precheck (amendment iii) | clone at CODE_HEAD, clean; `contract-long-3` config `f49c1091…`, plan `2ebaeb0e…`; four locks free; GPU idle; no unit; no MT unit, timer or process |
+| Receipt and selection | a fresh private receipt for issue 230, the verdict's comment id and its body's sha256 (recomputed by the controller from the comment); three contents, 24,029,042 bytes |
+| Acquisition | the fetch tool in verify mode, then fetch mode: three sources verified against their admitted hashes (21:52:11Z); temporary downloads removed |
+| Plan and binding probe | the admitted plan built for this config; the wrong-head copy of the receipt refused with the required reason and no plan written |
+| Warm-up | the entry's `cpu-validate` on the admitted sources — the step at which the first sequence stopped — complete 21:53:33Z |
+| Cache | 76 files, 3,658,247 bytes, one digest at five points: initial, before and after each arm |
+| Arms | stage-major 21:53:33–21:58:07Z, original-isolated to 22:03:12Z; both exit 0; between them GPU 0 MiB / 0 % / no compute app, the four locks free, no unit, no MT work |
+| Guards | 19 per arm, none with a conflict; every child's effective limits equal to its request while alive; swap 0 |
+| Compare | `PAIRING_CACHE=symmetric`; `COMPARE_EXIT=0`; `PAIRED_EXACT_CANDIDATE_ONLY` |
+| WAV header record | 36 WAVs: the three prepare outputs in both arms — 10,660,608 / 10,750,511 / 11,008,419 frames, 42.6 / 43.0 / 44.0 MB, equal in both arms — the twelve stems of each arm and the three `vocal16` of each; every data chunk complete, no trailing bytes |
+| Operator readback | first form stopped in its historical comparison (below); second form `READBACK_CONSISTENT`, 14 invocations distinct |
+| Audio deleted | 22:08:37Z: 87 files, 2,807,817,318 bytes before, none after; 445 non-audio files remain |
+
+Measured (unit wall is systemd start to exit of the supervised unit; memory
+is the unit's cgroup memory peak in MiB as the operator's post script prints
+it, truncated; the candidate's `load` and `apply`/`infer` are the resident
+process's own timing; the baseline's worker wall is one original worker
+process per track, including its own model load):
+
+| Phase | stage-major | original-isolated | Sealed limit (time / memory) |
+| --- | --- | --- | --- |
+| cpu | 12.83 s, 727 MiB | 15.31 s, 641 MiB | 1800 s / 6 GiB |
+| prepare | 1.50 s, 173 MiB | 1.49 s, 173 MiB | 180 s / 1 GiB |
+| demucs | 41.59 s, 1,922 MiB; load 1 (0.37 s); apply 9.2 / 8.3 / 8.2 s | 46.97 s, 1,911 MiB; workers 15.0 / 15.1 / 15.0 s | 600 s / 12 GiB |
+| stem_cpu | 8.67 s, 294 MiB | 8.53 s, 291 MiB | 900 s / 6 GiB |
+| omni | 21.43 s, 5,019 MiB; load 1 (10.3 s); infer 1.8 / 1.3 / 1.6 s | 30.93 s, 4,605 MiB; workers 10.6 / 9.8 / 10.1 s | 600 s / 12 GiB |
+| whisper | 154.61 s, 6,353 MiB; load 1 (13.0 s); infer 39.9 / 60.1 / 36.2 s | 170.54 s, 6,795 MiB; workers 53.8 / 68.5 / 47.9 s | 1800 s / 12 GiB |
+| finalize | 2.37 s, 49 MiB | 2.19 s, 48 MiB | 300 s / 4 GiB |
+
+Whole arm: stage-major 266.33 s, original-isolated 298.63 s — ratio
+**1.121×** (10.8 % less wall). Driver walls 269.67 s and 301.99 s.
+
+What the numbers say, and do not say:
+
+- **Outputs are equal.** Every artifact role and every observation role of
+  each of the three tracks is byte-identical across the arms: the operator
+  readback recomputed all fifteen artifact roles and all ten observation
+  roles from the ledgers and the artifact bytes.
+- **Consistent with the historical original path.** For each of the three
+  contents and each of the ten observation names, both arms' payloads equal
+  the stage payloads that the original pipeline stored for the same contents
+  in #202's ledger: 30 of 30 per arm, equal as JSON and by the historical
+  payload hash. `knowledge_context`, the eleventh historical stage, has no
+  counterpart in the research arms. A consistency observation between two
+  runs of the same models on the same bytes — not accuracy, not a quality
+  claim.
+- **The speedup is 1.121× on three songs of about four minutes.** What
+  residency saves is the model load it does not repeat per track: three
+  loads instead of nine. Demucs 41.6 s against 47.0 s, Omni 21.4 s against
+  30.9 s, Whisper 154.6 s against 170.5 s (the candidate infers for 136.2 s
+  in all; the baseline's worker walls sum to 170.2 s including three loads).
+  The four CPU-side phases differ by 2.15 s in the candidate's favour, the
+  three model phases by 30.81 s. Whisper
+  alone is 58 % of the candidate's arm. The component ratios measured at
+  <=120 s (#218–#220) are neither added nor multiplied, and the ~2.20× of the
+  CPU-only arm describes a CPU-dominated arm.
+- **Peaks and limits.** The highest unit memory peak is the baseline's
+  Whisper, 6,795 MiB, 55 % of the 12 GiB cap; the candidate's Whisper peaks at
+  6,353 MiB and its Omni at 5,019 MiB (4.1 GiB anonymous, 0.9 GiB file). The
+  tightest margin is whole-device GPU memory during Whisper: 10,159 MiB of
+  16,384 MiB (Omni 3,097; Demucs 1,157). Temp disk: the artifact tree peaked
+  at 666 MiB; the arm roots hold 698,496,234 and 698,322,580 bytes at
+  completion. The time
+  limits were not approached (longest unit 170.5 s of 1800 s); the longest
+  baseline worker wall is 68.5 s, below the 300 s child bound (#228 P2-2, now
+  measured on real songs as well).
+- One benign stderr: the candidate's Demucs child wrote a 39 KB progress
+  bar; exit 0.
+
+Not claimed: no accuracy, quality, lyric or per-song statement; nothing about
+durations above 360 s; the ratio is one paired batch under the compare
+record's measurement-scope caveats, not a speedup claim; the research
+orchestration ledger is not knowledge (`acceptedClaims=0`). The outcome needs
+its own limited actual-result review.
+
+**The operator readback's second form.** The first form of the readback
+(`akg-real-readback.py`) passed every per-arm check and the cross-arm
+equality, then stopped: `sqlite3.OperationalError: no such table: stage`. It
+had read Producer stage rows out of the arms' orchestration ledgers, which
+hold phase receipts and completions, not stage rows; the historical comparison
+had never been executed, because the first sequence stopped before it. The
+second form (`akg-real-readback2.py`, `bd056c84…`; derived by a recorded
+patch, the first form and its failed log kept) compares what the two kinds of
+ledger have in common — the ten observation payloads of each track in the
+finalize output with the historical stage payloads of the same contents — and
+records, for an unequal payload, only the top-level keys affected and the
+largest absolute difference of numeric leaves. Lesson kept: a readback tool
+that has never run is an unverified claim; run a new readback against a
+finished batch before an admission depends on it.
+
+Evidence: `evidence/r27-real-2/` — the batch's evidence files, the thirteen
+supervision files of every phase of both arms, the warm-up's report and
+guards, the driver's log, the operator's post outputs and the tools. The
+committed copies were masked on the host before transfer (every 64-digit
+hexadecimal value replaced); the admission, selection and plan files, the
+source root, the per-track artifact directories, the ledger databases and all
+audio were never read, and `NOT-COPIED.txt` lists what exists on the host and
+was not transferred. The host originals: stage-major report `4b147cac…`,
+original-isolated report `6171a5af…`, compare `2fa3f8fe…`, readback record
+`ab20f5bc…`, WAV header record `a8a32378…`.
+
 ## Not done, in order
 
-1. The limited actual-result review of the long-duration batch above.
-2. The review of the fix, the repeated dry run and the third seal, and with
-   it the readmission of the real-song sequence on CODE_HEAD `2a1c8f3` with
-   `contract-long-3`; then the sequence, dispatched again from its first step.
-3. The engine's GPU-mode differential harness (#227, a separate admission and
-   branch): its first run is recorded on the R25 branch.
+1. The limited actual-result review of `real-r27-2`: the conditions S2′ as
+   met, the outputs' equality across the arms and with the historical ledger,
+   the readback's second form; the exact statement the final report may make.
+2. The integration candidate R28 (the R25 and R27 lines merged): its delta
+   review and the admission of the paired <=120 s run are asked in #232.
+3. The engine's GPU-mode differential harness: #231 accepted the first run's
+   result and the binding and admitted the second; `harness-2` ended
+   identical on the two sealed <=120 s tracks (R25 branch). Not admitted on
+   the long tracks or on real songs.
+4. Expanding the real-song batch: needs the performance and the result
+   quality of this small batch to be read first, and result quality needs
+   references (#229).
+
+Done: the limited actual-result review of the long-duration batch and the
+review of the fix with the readmission — both in #230.
 
 ## Draft of the experiment to be admitted (for the reviewer to amend)
 
