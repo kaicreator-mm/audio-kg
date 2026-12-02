@@ -403,13 +403,52 @@ and valid on its own under contract 2; the baseline arm is not. As before,
 the corrected code needs a new seal and a new independent delta admission
 before the pair is run again.
 
+## Re-seal after the supervisor correction (07:44–07:45Z)
+
+Corrected code commit 3747a44947384a411e63e3b4739b96540cb2c390, tree
+248cc7262c2b30fa9d379f8c2a79ce3ab0d05d0b. Against the previous code commit
+c8723f0c only `stage_major_supervisor.py` and its two test files differ (33,
+28 and 11 changed lines); the commit reached the host as a hash-checked git
+bundle, as before.
+
+Sealed a third time from real bytes, in a separate directory again: config
+`6a9a4edd0dfe15f82d73bb46d598e79bf0d7b75e9fe975b3aa16c4d7ca5fcc6b`, plan
+`e31af544f0c03391a2983adb598ed410195d1691d7dba774ff26bd004dcb86c9`, files
+`tools/music-analysis/research/stage-major-config-r23-3.json` and
+`stage-major-plan-r23-3.json`. Against contract 2 the config differs in the
+generation time, the code head and tree, and the supervisor hash
+(`77a01fcb…`) only, and the plan in the seven `phase_runtime` values only.
+Everything else — the qualified Producer files, the candidate producer copy,
+the GPU environment with its rehashed weights, the CPU runtime, FFmpeg and
+FFprobe, the fixtures and the limits — is byte-identical, so this seal covers
+the supervisor change and nothing else. The two earlier contracts were read
+again on the host after the build and are untouched (`a7f59c6d…`,
+`17959170…`, `066192ea…`, `1be3b5d6…`).
+
+Tests under the qualified interpreter with the four public locks held
+read-only around them (07:44:07–07:45:03Z): research directory 151 OK,
+nothing skipped (three more than before: the pure helpers, the unit whose
+first cgroup read is made to fail, and the supervisor-side error); Producer
+suite 131 OK; the fixtures regenerated and compared byte for byte. The
+CPU-side validation ran afterwards under the new contract with the entry's
+own locks, the outer ones released first this time:
+`CPU_ONLY_VALIDATION_COMPLETE`, no differences, 32.1 s, report
+`eac9fa5ee84fee92c6b488c17b74f8f1bf44f8832c88bb0fd2d3d770c7f31ff0`. The
+clone was clean afterwards, the GPU at 0 MiB, no unit of ours loaded. Raw
+evidence under `docs/architecture/v020/evidence/r23-3-*`.
+
+Status is unchanged: still no paired result and no ratio. The correction
+needs its own independent delta admission before the pair is run again.
+
 ## Not yet done (order)
 
-1. Seal the supervisor correction: new config and plan, the CPU-side
-   validation rerun under them.
-2. Independent delta review and a new experiment admission.
-3. The paired end-to-end run on the newly admitted code, then the operator
+1. Independent delta review of the supervisor correction and a new
+   experiment admission on contract 3.
+2. The paired end-to-end run on the newly admitted code, then the operator
    readback.
+3. The three open P2 findings from #221/#222 (the comparison's unclosed read
+   connection, the manifest's text-mode write, a single idle reading where
+   the producer waits for three) on a successor commit.
 
 Exact source hashes (LF blobs) of this step:
 stage_major_host.py e1cebb600150727593094a965ed6f3931783bb5efd72250731f3a5b5d72de5c8
