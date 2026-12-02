@@ -1,0 +1,103 @@
++ HEAD_SHA=6026e64e1e45a2108db87921ec8db644805e95b8
++ TREE_SHA=d7ad05550c9189323243bfedc1cca35cdeb5a79f
++ R27=/home/cc/audio-kg-full-two-r10/operator/research-r27
++ FIX=/home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2
++ CPU_PY=/home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python
++ LEASE=/home/cc/.cache/v100-shared-lease
++ MT=/home/cc/.cache/mt-pruning/r23-admissions
++ C=contract-long
++ S=long
++ umask 077
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long ']'
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/cpu-only-validation-long ']'
++ '[' -d /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2 ']'
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch
++ exec
++ exec
++ exec
++ exec
++ flock -n 9
++ flock -n 10
++ flock -n 11
++ flock -n 12
+++ date -u +%FT%TZ
+LOCKS_HELD 2026-12-02T17:14:19Z
++ echo 'LOCKS_HELD 2026-12-02T17:14:19Z'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo rev-parse HEAD
++ '[' 6026e64e1e45a2108db87921ec8db644805e95b8 = 6026e64e1e45a2108db87921ec8db644805e95b8 ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo rev-parse 'HEAD^{tree}'
++ '[' d7ad05550c9189323243bfedc1cca35cdeb5a79f = d7ad05550c9189323243bfedc1cca35cdeb5a79f ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo status --porcelain
++ '[' -z '' ']'
++ export CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR=/home/cc/audio-kg-full-two-r10/operator/research-r27/scratch/numba-cache
++ CUDA_VISIBLE_DEVICES=
++ PYTHONDONTWRITEBYTECODE=1
++ NUMBA_CACHE_DIR=/home/cc/audio-kg-full-two-r10/operator/research-r27/scratch/numba-cache
++ cd /home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research
++ PYTHONPATH=/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis:/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/pipelines/music-analysis
++ timeout 1500 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B -m unittest discover -s . -p 'test_*.py'
+RESEARCH_TESTS_EXIT=0
++ echo RESEARCH_TESTS_EXIT=0
++ tail -3 /home/cc/audio-kg-full-two-r10/operator/research-r27/tests-research-long.log
+OK
+{"baseline_wall_ns":20,"candidate_wall_ns":5,"error":null,"ratio":4.0,"role_differences":null,"status":"PAIRED_EXACT_CANDIDATE_ONLY"}
+{"error":"complete output mismatch","role_differences":["synthetic-a:acoustic"],"status":"OUTPUT_MISMATCH"}
++ cd /home/cc/audio-kg-full-two-r10/operator/research-r27/repo/pipelines/music-analysis
++ timeout 1800 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B -m unittest -v test_stage_major_engine
+ENGINE_TESTS_EXIT=0
++ echo ENGINE_TESTS_EXIT=0
++ tail -3 /home/cc/audio-kg-full-two-r10/operator/research-r27/tests-engine-long.log
+Ran 9 tests in 20.631s
+
+OK
++ timeout 1800 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B -m unittest discover -s . -p 'test_*.py'
+PIPELINE_TESTS_EXIT=0
++ echo PIPELINE_TESTS_EXIT=0
++ tail -3 /home/cc/audio-kg-full-two-r10/operator/research-r27/tests-pipeline-long.log
+Ran 140 tests in 16.236s
+
+OK
++ cd /home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_fixtures.py verify --root /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2
+FIXTURES_LONG_VERIFY_EXIT=0
++ echo FIXTURES_LONG_VERIFY_EXIT=0
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2/manifest.json
+++ cut -c1-64
++ LM=060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2
+++ sha256sum stage-major-fixture-manifest-long.json
+++ cut -c1-64
+long manifest on host: 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2 in repo: 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2
++ echo 'long manifest on host: 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2 in repo: 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2'
+++ sha256sum stage-major-fixture-manifest-long.json
+++ cut -c1-64
++ '[' 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2 = 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2 ']'
++ mkdir -m 700 /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_config.py build --spec stage-major-spec-long-r27.json --expect-head 6026e64e1e45a2108db87921ec8db644805e95b8 --expect-tree d7ad05550c9189323243bfedc1cca35cdeb5a79f --out /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long/config.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long/config.json
+++ cut '-d ' -f1
+CONFIG_LONG_SHA=7f24e4c4e00a3a351f3abdce04a2c38cadab3d60f27d9a574372534cdfeae587
++ CSHA=7f24e4c4e00a3a351f3abdce04a2c38cadab3d60f27d9a574372534cdfeae587
++ echo CONFIG_LONG_SHA=7f24e4c4e00a3a351f3abdce04a2c38cadab3d60f27d9a574372534cdfeae587
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_config.py plan --config /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long/config.json --config-sha 7f24e4c4e00a3a351f3abdce04a2c38cadab3d60f27d9a574372534cdfeae587 --manifest /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2/manifest.json --out /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long/plan.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long/plan.json
+++ cut '-d ' -f1
+PLAN_LONG_SHA=79b56098370d892deb50632f44cef829b9d6421aa3284c02375603a06023df60
++ PSHA=79b56098370d892deb50632f44cef829b9d6421aa3284c02375603a06023df60
++ echo PLAN_LONG_SHA=79b56098370d892deb50632f44cef829b9d6421aa3284c02375603a06023df60
+++ date -u +%FT%TZ
+CHECKPOINT sealed 2026-12-02T17:16:03Z
++ echo 'CHECKPOINT sealed 2026-12-02T17:16:03Z'
++ release
++ exec
+LOCKS_RELEASED 2026-12-02T17:16:03Z
+CPU_VALIDATE_LONG_EXIT=1
+resh_private
+    p=P(p).resolve();require(p.parent.is_dir() and p.parent.stat().st_mode&0o077==0 and not p.exists(),'fresh private dir with private parent: '+p.name)
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research/stage_major.py", line 32, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: fresh private dir with private parent: cpu-only-validation-long
+
+ABORT: cpu-only validation under the long plan (2026-12-02T17:16:27Z)
+SEAL_EXIT=2

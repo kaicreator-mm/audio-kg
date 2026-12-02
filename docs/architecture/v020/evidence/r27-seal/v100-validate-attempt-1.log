@@ -1,0 +1,62 @@
++ HEAD_SHA=6026e64e1e45a2108db87921ec8db644805e95b8
++ TREE_SHA=d7ad05550c9189323243bfedc1cca35cdeb5a79f
++ CSHA=7f24e4c4e00a3a351f3abdce04a2c38cadab3d60f27d9a574372534cdfeae587
++ PSHA=79b56098370d892deb50632f44cef829b9d6421aa3284c02375603a06023df60
++ S=long-2
++ R27=/home/cc/audio-kg-full-two-r10/operator/research-r27
++ FIX=/home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2
++ CPU_PY=/home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python
++ umask 077
+++ stat -c %a /home/cc/audio-kg-full-two-r10/operator/research-r27
++ '[' 700 = 700 ']'
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/cpu-only-validation-long-2 ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo rev-parse HEAD
++ '[' 6026e64e1e45a2108db87921ec8db644805e95b8 = 6026e64e1e45a2108db87921ec8db644805e95b8 ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo rev-parse 'HEAD^{tree}'
++ '[' d7ad05550c9189323243bfedc1cca35cdeb5a79f = d7ad05550c9189323243bfedc1cca35cdeb5a79f ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo status --porcelain
++ '[' -z '' ']'
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long/config.json
+++ cut -c1-64
++ '[' 7f24e4c4e00a3a351f3abdce04a2c38cadab3d60f27d9a574372534cdfeae587 = 7f24e4c4e00a3a351f3abdce04a2c38cadab3d60f27d9a574372534cdfeae587 ']'
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long/plan.json
+++ cut -c1-64
++ '[' 79b56098370d892deb50632f44cef829b9d6421aa3284c02375603a06023df60 = 79b56098370d892deb50632f44cef829b9d6421aa3284c02375603a06023df60 ']'
+++ date -u +%FT%TZ
+CHECKPOINT identity ok 2026-12-02T17:17:03Z
++ echo 'CHECKPOINT identity ok 2026-12-02T17:17:03Z'
++ export CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1
++ CUDA_VISIBLE_DEVICES=
++ PYTHONDONTWRITEBYTECODE=1
++ cd /home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research
++ timeout 2400 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_run.py cpu-validate --config /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long/config.json --config-sha 7f24e4c4e00a3a351f3abdce04a2c38cadab3d60f27d9a574372534cdfeae587 --plan /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long/plan.json --plan-sha 79b56098370d892deb50632f44cef829b9d6421aa3284c02375603a06023df60 --fixtures /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2 --out /home/cc/audio-kg-full-two-r10/operator/research-r27/cpu-only-validation-long-2 --scratch /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch
+CPU_VALIDATE_LONG_EXIT=0
++ RC=0
++ echo CPU_VALIDATE_LONG_EXIT=0
++ tail -c 600 /home/cc/audio-kg-full-two-r10/operator/research-r27/cpu-only-validation-long-2.log
+{"differences":[],"error":null,"status":"CPU_ONLY_VALIDATION_COMPLETE"}
+
++ echo
++ '[' 0 = 0 ']'
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/cpu-only-validation-long-2/report.json
+++ cut -c1-64
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/cpu-only-validation-long-2/guards.jsonl
+++ cut -c1-64
+report_long_sha=843e818e0cebe7691c57556935bbf55496ef7a6a6e8bae0c643334a821d8fb47 guards_long_sha=d65cea619f0dddcd22587719ffcf3be1d977d42d62bae35e60121002e49d580c
++ echo 'report_long_sha=843e818e0cebe7691c57556935bbf55496ef7a6a6e8bae0c643334a821d8fb47 guards_long_sha=d65cea619f0dddcd22587719ffcf3be1d977d42d62bae35e60121002e49d580c'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo status --porcelain --untracked-files=no
+++ wc -l
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo status --porcelain
+++ wc -l
+tracked modifications: 0 untracked: 0
++ echo 'tracked modifications: 0 untracked: 0'
+++ nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader
+++ tr -d ' '
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
+gpu=0MiB,0% akg_units=0
++ echo 'gpu=0MiB,0% akg_units=0'
+++ date -u +%FT%TZ
+CHECKPOINT done 2026-12-02T17:18:25Z
++ echo 'CHECKPOINT done 2026-12-02T17:18:25Z'
+VALIDATE_EXIT=0

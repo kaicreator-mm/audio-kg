@@ -1,9 +1,11 @@
 # R27 — admitted real contents as sources of a stage-major plan
 
-Status: candidate code, offline-tested only. Not sealed on the V100 host, not
-run there, no real song has been read by any of this code, and no admission
-exists for any of it. Branch `research/v0.2.0-a2-r27-admitted-content`, forked
-from the R25 review head `7bb94e6`.
+Status: candidate code. Offline-tested, and sealed on the V100 host (test
+suites, long-360 contract, CPU-side validation of the synthetic long pair).
+No real song has been read by any of this code, nothing of it has run on GPU,
+and no admission exists for any real-song use. Branch
+`research/v0.2.0-a2-r27-admitted-content`, forked from the R25 review head
+`7bb94e6`.
 
 ## Why
 
@@ -93,6 +95,8 @@ instead of a document next to it.
 | `stage_major_run.py` | admitted branch of `sealed()`; source kind and probe through the context; `adopt`/`stand_ins`/`cpu_validate`; `--admission`; fractional stand-in spans |
 | `engine_gpu_differential.py` | sources looked up by manifest name |
 | `stage-major-spec-long-r27.json` (new) | the long spec with the r27 candidate path |
+| `stage-major-config-long-r27.json`, `stage-major-plan-long-r27.json` (new) | the sealed long contract of the code head |
+| `evidence/r27-offline/`, `evidence/r27-seal/` | offline test logs; the V100 seal, its transcripts and scripts |
 | `test_stage_major_admitted.py`, `test_stage_major_admitted_fetch.py` (new) | 13 tests |
 
 ## Offline tests (this session, before any commit)
@@ -123,14 +127,52 @@ The first run of the new coordinator test found a real defect: `check_duration`
 indexed the PCM header of the `source` role, which an admitted source does not
 have. It would have stopped every admitted run at the `prepare` phase.
 
+## Seal on the V100 host (17:14–17:18Z, 2026-12-02)
+
+Code head `6026e64e1e45a2108db87921ec8db644805e95b8`, tree
+`d7ad05550c9189323243bfedc1cca35cdeb5a79f`, delivered by bundle
+(`akg-r27-1.bundle`, SHA256 `b142176d…`, verified at both ends) into a fresh
+local clone under `operator/research-r27`. Evidence in
+`evidence/r27-seal/`; the three host scripts in `evidence/r27-seal/tools/`.
+
+| Step | Result |
+| --- | --- |
+| Research suite, qualified CPU interpreter | 172 tests OK (159 + 13 new) |
+| Engine suite | 9 OK |
+| Producer suite | 140 OK |
+| Long fixtures (the r25 seal's `fixtures-long-2`, generator unchanged) | verified; manifest `060bd538…` equals the repository copy |
+| Config, long profile, `stage-major-spec-long-r27.json` | `stage-major-config-long-r27.json` = `7f24e4c4e00a3a351f3abdce04a2c38cadab3d60f27d9a574372534cdfeae587`; 15 pinned scripts, 49 producer files |
+| Plan, synthetic long pair | `stage-major-plan-long-r27.json` = `79b56098370d892deb50632f44cef829b9d6421aa3284c02375603a06023df60` |
+| CPU-side validation of the synthetic long pair under that contract | `CPU_ONLY_VALIDATION_COMPLETE`, no differences; report `843e818e…`, guards `d65cea61…`, 21 guard records |
+
+The first validation attempt was refused before anything was created: the new
+`research-r27` directory had been made with `mkdir -p` and was `0755`, and the
+entry requires a private parent for its output (`fresh private dir with private
+parent: cpu-only-validation-long`). That is the entry working as designed
+against an operator slip; the directory was made `0700` and the validation ran
+as `cpu-only-validation-long-2`. Both transcripts are kept. No lock was held
+around the validation (the entry takes the four locks itself); the GPU stayed at
+0 MiB and 0 %; the clone stayed clean.
+
+Validation figures (both arms, CPU phases only, GPU outputs as stand-ins; unit
+wall of the child / cgroup memory peak with anon and file apart):
+
+| Phase | stage-major | original-isolated |
+| --- | --- | --- |
+| cpu | 9.26 s, 945 MiB (anon 771, file 93) | 9.93 s, 794 MiB (anon 728, file 0) |
+| prepare | 0.93 s, 135 MiB | 0.93 s, 136 MiB |
+| stem_cpu | 6.34 s, 337 MiB | 6.29 s, 336 MiB |
+| finalize | 1.69 s, 39 MiB | 1.68 s, 39 MiB |
+
+Same magnitudes as the r25 seal on the same fixtures (cpu 9.08 / 10.08 s, 978 /
+795 MiB). This is a warm-up pass, not a measurement: its scratch was cold and
+no conclusion is drawn from the times.
+
 ## Not done, in order
 
-1. Seal on the V100 host at the committed head: full test suites under the
-   qualified interpreter, then the CPU-side validation of the synthetic long
-   fixtures under the new code. No real song is involved.
-2. Independent review of this delta together with the admission request for the
+1. Independent review of this delta together with the admission request for the
    first real-song batch.
-3. After an admission: acquisition of the selected contents into a private
+2. After an admission: acquisition of the selected contents into a private
    source root, the CPU-side validation on them (warm-up), one paired run
    (stage-major, then original-isolated), an operator readback that also
    compares the candidate's payloads with the historical original-path
