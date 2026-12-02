@@ -6,7 +6,7 @@ writes a timing sidecar next to its strict result receipt.
 """
 import argparse,os,pathlib,sys,subprocess,time
 from stage_major import PHASES,STEMS,artifact,canonical,digest,read_json,require,sha
-from stage_major_cpu import write,prepare,stem_cpu,cpu_phase,finalize_phase
+from stage_major_cpu import write,record,prepare,stem_cpu,cpu_phase,finalize_phase
 P=pathlib.Path
 def pinned(path,h):
     require(sha(path)==h,'file pin: '+P(path).name)
@@ -15,7 +15,7 @@ def check_files(base,pins):
     for n,h in pins.items():
         p=base/n
         require(p.resolve().is_relative_to(base.resolve()) and p.is_file() and sha(p)==h,'file drift: '+n)
-def baseline_cpu(root,work,inputs,profile,features,kr,runtime):
+def baseline_cpu(root,work,inputs,profile,features,kr,runtime,timing=None):
     outputs={};per={}
     for sid,refs in inputs.items():
         src=root/refs['source']['path'];meta=refs['source']['pcm'];dur=meta['frames']/meta['rate']
@@ -27,8 +27,9 @@ def baseline_cpu(root,work,inputs,profile,features,kr,runtime):
             measured[k]={'payload':z};outputs[sid][k]=write(d/(k+'.json'),z)
             ns[k]={'compute_ns':compute,'compute_validate_write_ns':time.perf_counter_ns()-t}
         per[sid]=ns
-    return {'runtime':runtime,'outputs':outputs,'timing':{'phase':'cpu','tracks':per}}
-def baseline_gpu(root,work,inputs,phase,producer,model_root,python,language,runtime,invoke,max_seconds=120,max_bytes=64*1024**2):
+    record(timing,phase='cpu',tracks=per)
+    return {'runtime':runtime,'outputs':outputs}
+def baseline_gpu(root,work,inputs,phase,producer,model_root,python,language,runtime,invoke,timing=None,max_seconds=120,max_bytes=64*1024**2):
     """Original worker invocation per input, no reuse or omitted work.
     One original process and model load per track; the original worker
     reports no internal load/inference split, so none is derived."""
@@ -45,7 +46,8 @@ def baseline_gpu(root,work,inputs,phase,producer,model_root,python,language,runt
             outputs[sid]={k:str(dst/'955717e8'/src.stem/(k+'.wav')) for k in STEMS}
         else:
             z=read_json(dst);p=d/'canonical.json';outputs[sid]={'asr_'+phase+'_raw':write(p,z)}
-    return {'runtime':runtime,'outputs':outputs,'timing':{'phase':phase,'tracks':[c['track'] for c in calls],'model_load_count':len(calls),'worker_calls':calls,'model_load_ns':None,'infer_ns':None,'internal_split_reason':'ORIGINAL_WORKER_PROCESS_HAS_NO_INTERNAL_TIMING'}}
+    record(timing,phase=phase,tracks=[c['track'] for c in calls],model_load_count=len(calls),worker_calls=calls,model_load_ns=None,infer_ns=None,internal_split_reason='ORIGINAL_WORKER_PROCESS_HAS_NO_INTERNAL_TIMING')
+    return {'runtime':runtime,'outputs':outputs}
 def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
     r=pinned(req_path,req_sha);cfg=pinned(config_path,config_sha)
     require(arm in ('stage-major','original-isolated') and cfg['format']=='stage-major-runtime/1','config')
@@ -79,7 +81,7 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
     import language_profile as lp
     require(P(lp.__file__).resolve()==producer.resolve()/'language_profile.py','profile import')
     profile=lp.load(profile_path);require(profile['language']=='my' and set(profile['asr_backends'])=={'omni','whisper'} and lp.open_window(profile,cfg['day']),'profile scope/window')
-    runtime=r['runtime']
+    runtime=r['runtime'];acc={}   # measurement accumulator; never part of a result
     if gpu:
         from stage_major_gpu import demucs_phase,omni_phase,whisper_phase,qualified_whisper
         import workers
@@ -90,18 +92,18 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
                 # Entire child tree must be externally supervised. Original
                 # worker entry and separate process per track; no retries.
                 with open(log,'xb') as f:subprocess.run(args,check=True,timeout=300,stdout=f,stderr=subprocess.STDOUT)
-            z=baseline_gpu(root,work,inputs,name,producer,mr,python,profile['language'],runtime,invoke,ms,mb)
+            z=baseline_gpu(root,work,inputs,name,producer,mr,python,profile['language'],runtime,invoke,timing=acc,max_seconds=ms,max_bytes=mb)
         elif name=='demucs':
             from demucs_resident import qualified_callbacks
             v,i=qualified_callbacks(mr,env['files']['model-receipt.json'],cfg['producer_files']['workers.py'],producer)
-            z=demucs_phase(root,work,inputs,mr,v,i,runtime,ms,mb)
+            z=demucs_phase(root,work,inputs,mr,v,i,runtime,timing=acc,max_seconds=ms,max_bytes=mb)
         elif name=='omni':
             import soundfile as sf
             from omni_resident import verify_assets,load_omni,infer
-            z=omni_phase(root,work,inputs,mr,env['files']['omni-receipt.json'],env['files']['asset-cards/local.yaml'],lp.LANGUAGES['my'][1],runtime,verify_assets,load_omni,infer,sf,ms,mb)
+            z=omni_phase(root,work,inputs,mr,env['files']['omni-receipt.json'],env['files']['asset-cards/local.yaml'],lp.LANGUAGES['my'][1],runtime,verify_assets,load_omni,infer,sf,timing=acc,max_seconds=ms,max_bytes=mb)
         else:
             v,l=qualified_whisper(mr,env['files']['model-receipt.json'],producer,cfg['producer_files']['workers.py'],env['files']['gpu_pipeline.py'])
-            z=whisper_phase(root,work,inputs,lp.LANGUAGES['my'][0],runtime,v,l,ms,mb)
+            z=whisper_phase(root,work,inputs,lp.LANGUAGES['my'][0],runtime,v,l,timing=acc,max_seconds=ms,max_bytes=mb)
     else:
         import features,unified
         from knowledge_consumption import runtime as kr
@@ -111,14 +113,14 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
             if arm=='stage-major':
                 from shared_pipeline import candidate as cp
                 require(P(cp.__file__).resolve()==candidate.resolve()/'shared_pipeline/candidate.py','candidate import')
-                z=cpu_phase(root,work,inputs,profile,cfg['day'],producer,cfg['cpu_pins'],cfg['cpu_runtime'],cfg['candidate_code'],d['profile'])
+                z=cpu_phase(root,work,inputs,profile,cfg['day'],producer,cfg['cpu_pins'],cfg['cpu_runtime'],cfg['candidate_code'],d['profile'],acc)
                 # The CPU candidate receipt runtime is its existing identity;
                 # outer phase runtime includes exact child config.
                 z['runtime']=runtime
-            else:z=baseline_cpu(root,work,inputs,profile,features,kr,runtime)
-        elif name=='prepare':z=prepare(root,work,inputs,ff,fh,runtime)
-        elif name=='stem_cpu':z=stem_cpu(root,work,inputs,ff,fh,runtime,features)
-        elif name=='finalize':z=finalize_phase(root,work,inputs,profile,features,unified,kr,runtime)
+            else:z=baseline_cpu(root,work,inputs,profile,features,kr,runtime,timing=acc)
+        elif name=='prepare':z=prepare(root,work,inputs,ff,fh,runtime,timing=acc)
+        elif name=='stem_cpu':z=stem_cpu(root,work,inputs,ff,fh,runtime,features,timing=acc)
+        elif name=='finalize':z=finalize_phase(root,work,inputs,profile,features,unified,kr,runtime,timing=acc)
         else:raise ValueError('phase')
     tc=time.perf_counter_ns();verify();t1=time.perf_counter_ns()
     require(z['runtime']==runtime and set(z['outputs'])==set(inputs),'output coverage')
@@ -135,7 +137,7 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
     # Timing sidecar is measurement only: never part of the accepted receipt.
     import resource
     u=resource.getrusage(resource.RUSAGE_SELF);c=resource.getrusage(resource.RUSAGE_CHILDREN)
-    write(work/'child-timing.json',{'phase':name,'arm':arm,'request_sha256':req_sha,'runtime':runtime,'verify_pre_ns':tv-t0,'phase_ns':tc-tv,'verify_post_ns':t1-tc,'wall_ns':time.perf_counter_ns()-t0,'cpu_self_s':u.ru_utime+u.ru_stime,'cpu_children_s':c.ru_utime+c.ru_stime,'ru_maxrss_self_kib':u.ru_maxrss,'ru_maxrss_children_kib':c.ru_maxrss,'result_sha256':sha(work/'child-result.json'),'phase_timing':z.get('timing')})
+    write(work/'child-timing.json',{'phase':name,'arm':arm,'request_sha256':req_sha,'runtime':runtime,'verify_pre_ns':tv-t0,'phase_ns':tc-tv,'verify_post_ns':t1-tc,'wall_ns':time.perf_counter_ns()-t0,'cpu_self_s':u.ru_utime+u.ru_stime,'cpu_children_s':c.ru_utime+c.ru_stime,'ru_maxrss_self_kib':u.ru_maxrss,'ru_maxrss_children_kib':c.ru_maxrss,'result_sha256':sha(work/'child-result.json'),'phase_timing':acc})
     return time.perf_counter_ns()-t0
 def main():
     os.umask(0o077);p=argparse.ArgumentParser()

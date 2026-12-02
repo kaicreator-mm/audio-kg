@@ -104,17 +104,47 @@ Model load counts and load/inference times are measured inside the resident
 candidate child; the baseline count is the number of original worker
 processes. Component speedups are neither added nor inferred.
 
+## Correction found by the first V100 run
+
+The first actual run under the qualified interpreter (after MT-Pruning posted its
+R30 wrap-up at 05:24Z and the host stayed idle) deployed the exact commit, found
+every runtime equal to its historical pin, passed the Producer's own suite
+131/131, and generated and verified the fixtures with the same two WAV hashes
+as on the Windows host. The research directory, now with FFmpeg present, failed
+the two inherited `test_actual_prepare` tests: the coordinator returned
+`HOLD_FAILED` with `phase receipt identity`.
+
+Cause: R23 had added a `timing` key to the return value of the CPU and GPU
+phase helpers. The real child path was not affected (`run_child` writes the
+strict `child-result.json` and the boundary rebuilds the three-key result), but
+the helpers are also usable directly as R20 adapters, which is exactly what
+those inherited tests do and what R20/R21 used as their actual-FFmpeg
+preparation evidence; the coordinator correctly refused a four-key result.
+Local runs could not see it: the only tests on that path need FFmpeg and were
+skipped on the WSL host. The transcode itself was fine on FFmpeg 8.0.1
+(44100 frames in, 44100 out).
+
+Fix: timing moves to an optional accumulator argument (`timing=None`). Every
+helper again returns exactly `{runtime, terminal, outputs}` (the baseline
+helpers `{runtime, outputs}`), so the coordinator's strict check stays.
+`cpu_phase` now closes its read-only SQLite connection, which R20 left open
+(hidden on Linux, a cleanup error on Windows). New
+`test_stage_major_contract.py` asserts the adapter contract of prepare,
+stem_cpu, finalize and cpu_phase, and the GPU and baseline tests assert it too.
+The probe tests pass the no-bytecode flag into their unit, because a transient
+unit does not inherit the runner's environment and had written `__pycache__`
+into the tree. Unrelated older test: `test_feature_context` needs
+`pipelines/music-analysis` on the path.
+
 ## Tests
 
 Local WSL Ubuntu (Python 3.14.4, kernel 6.18, systemd 259 user manager,
 cgroup v2 with `memory.peak`; CC-LAN200 was left to the MT-Pruning training
-per Owner instruction and no FFmpeg is installed there): 53 tests OK, 3
-skipped for FFmpeg. The 3 skipped are the two inherited prepare tests and the
-stand-in schema test; the stand-in test also ran on the Windows host with
-FFmpeg 9.0.1 and passed (four stems with equal frame counts and distinct
-hashes; both stand-in ASR payloads pass the real producer validators with the
-pinned `my.json` profile). The inherited prepare tests last ran green in
-R20/R21 and will run again on V100.
+per Owner instruction and no FFmpeg is installed there): 58 tests OK, 5
+skipped for FFmpeg. After the correction the FFmpeg-dependent contract tests
+(prepare, stem_cpu with real FFmpeg 9.0.1, cpu_phase, finalize, stand-in
+schema) ran on the Windows host and pass; the two inherited coordinator-level
+prepare tests need POSIX mode bits and are rerun on V100.
 
 - Real transient-unit probe (`test_stage_major_supervise_probe.py`): a
   harmless child under MemoryMax 256MiB / swap 0 / TasksMax 16 / RuntimeMaxSec
@@ -167,7 +197,7 @@ stage_major_run.py 2d394da946ebfa1045ade8f08b3dedf251bd48849351334b691e6fe80b67b
 stage_major_config.py 515dbf6907b91be31e005ce659d0565ebba8648b47990ad93f0ea4314a7bfc52
 stage_major_fixtures.py 11e7f3e2e7016aea4dd4285834fc650f70426edb1ea0d2122e0ac9c17a9753dc
 stage_major_supervisor.py e784fba7e388971c96f4bcbe75c0be3260d76499ce4ef7e5e8d46e284120508f
-stage_major_child.py 7b3fd526a04b6a813123d886436115973a3d7d96d0672849e64e0a12c2eb1855
-stage_major_gpu.py 327a128542d0fed7aa3d764982f47d2bc30b15beb22e1c5705f685f50ffdb576
-stage_major_cpu.py 9f3c1afd9a77a86f786ffc0d12d98a4c1721e289dd47d00731d43c51fcf54fb4
+stage_major_child.py 4ac8d382eb41dbe38ff44dfc117b019fd9d83c95220efc61dc3141727b85cf78
+stage_major_gpu.py 57dc4695ff36594590b7fb1224802c85344c7673561ad56b132683032a61d650
+stage_major_cpu.py 22edef154927096b4ce779aee2200ca5910dd43eeae61f91f368a762703f58b0
 stage-major-spec-r23.json db6d260d86aadb9cde78305830bb3a8cd3d84369e5c551d0d5b5cb3b8d5a46be

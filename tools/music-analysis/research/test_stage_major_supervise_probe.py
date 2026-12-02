@@ -34,7 +34,8 @@ class Test(unittest.TestCase):
         self.assertEqual(subprocess.run(['systemctl','--user','is-active',t['unit']],capture_output=True,text=True).stdout.strip(),'inactive')
     def test_failed_child_keeps_evidence(self):
         cmd=[sys.executable,'-c',"import sys;sys.stderr.write('probe failure\\n');sys.exit(3)"]
-        with self.assertRaisesRegex(ValueError,'exit code 3'):self.s.supervise(self.request(),self.work,sys.executable,cmd,{'CUDA_VISIBLE_DEVICES':''},gpu=False,tree=self.work)
+        # Units do not inherit the test runner's environment: keep the no-bytecode flag explicit so the tree stays clean.
+        with self.assertRaisesRegex(ValueError,'exit code 3'):self.s.supervise(self.request(),self.work,sys.executable,cmd,{'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1'},gpu=False,tree=self.work)
         self.assertEqual(read_json(self.work/'cgroup-observed.json')['child_returncode'],3);self.assertIn('probe failure',P(self.work/'child-stderr.txt').read_text())
         self.assertTrue((self.work/'manager-launch.json').is_file() and not (self.work/'child-result.json').exists())
         self.assertEqual(read_json(self.work/'manager-retired.json')['ActiveState'],'inactive')
