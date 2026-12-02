@@ -1,0 +1,35 @@
+host=Nilar python=Python 3.14.4 utc=2026-12-02T17:28:53Z
+test_coordinator_runs_an_admitted_plan (test_stage_major_admitted.Test.test_coordinator_runs_an_admitted_plan) ... ERROR
+
+======================================================================
+ERROR: test_coordinator_runs_an_admitted_plan (test_stage_major_admitted.Test.test_coordinator_runs_an_admitted_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/test_stage_major_admitted.py", line 172, in test_coordinator_runs_an_admitted_plan
+    tracks=readback(out,p)
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/stage_major_compare.py", line 35, in readback
+    sid=t['id'];r=roles[sid];verify_roles(r,root,ms,mb)
+                             ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/stage_major.py", line 87, in verify_roles
+    for role,a in roles.items():require(artifact(root/a['path'],role,root,max_seconds,max_bytes,source_pcm)==a,'artifact drift: '+role)
+                                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/stage_major.py", line 63, in artifact
+    elif role in WAV:info['pcm']=audio_meta(p,*WAV[role],max_seconds)
+                                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/stage_major.py", line 48, in audio_meta
+    with wave.open(str(p),'rb') as w:
+         ~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/wave.py", line 661, in open
+    return Wave_read(f)
+  File "/usr/lib/python3.14/wave.py", line 286, in __init__
+    self.initfp(f)
+    ~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/wave.py", line 253, in initfp
+    raise Error('file does not start with RIFF id')
+wave.Error: file does not start with RIFF id
+
+----------------------------------------------------------------------
+Ran 1 test in 1.998s
+
+FAILED (errors=1)
+EXIT=1

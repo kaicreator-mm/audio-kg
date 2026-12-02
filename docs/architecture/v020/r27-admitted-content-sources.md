@@ -168,6 +168,67 @@ Same magnitudes as the r25 seal on the same fixtures (cpu 9.08 / 10.08 s, 978 /
 795 MiB). This is a warm-up pass, not a measurement: its scratch was cold and
 no conclusion is drawn from the times.
 
+## Defect found while preparing the readback (fixed before any admitted run)
+
+The readback of a measured arm, `stage_major_compare.readback`, re-verified
+the `source` role with the PCM check. The source of an admitted plan is the
+original bytes (MP3 and the like), not PCM, so every measured admitted arm
+would have run to completion and then stopped without a report. Found while
+adapting the operator readback to admitted plans, proved against the unfixed
+module with a 4 s MP3 (`wave.Error: file does not start with RIFF id`;
+`evidence/r27-offline/wsl-readback-defect-before-fix.log`), and fixed in the
+successor commit `955d4805` after the reviewed head: `readback` derives
+`source_pcm` from the plan format for both of its `verify_roles` calls, and
+the coordinator test now ends in `readback` (29 tests OK, 3 skipped for
+FFmpeg on that host; `wsl-readback-after-fix.log`). The same pass found a
+latent isolation bug in `test_stage_major_run.py`, which used
+`unittest.mock` without importing it; the import is added.
+
+## Dry run on synthetic MP3 sources (V100, 17:31–17:32Z, 2026-12-02)
+
+Before any real content goes through the admitted path, the path itself was
+exercised end to end on synthetic sources, CPU only, in its own directory
+(`operator/research-r27-dryrun`; the reviewed `research-r27` area was not
+touched), at the fix commit `955d4805dfbae1723368b093174294614fd1f647` (tree
+`6f762433932e33e7ab82d1c23474ebebbf901983`). The two sealed short tracks
+were encoded to MP3 with the pinned FFmpeg (`libmp3lame`, 192 kb/s; 4.0 s and
+96.0 s, 2,403,141 bytes) and placed in a private source root as
+`admitted-01.mp3` and `admitted-02.mp3`; a **fixture receipt** (issue 1,
+comment 0 — a syntactic fixture, never an admission) binds them to that code
+and to a config sealed at that commit in that directory.
+
+| Step | Result |
+| --- | --- |
+| Research suite under the qualified CPU interpreter | 172 tests OK |
+| `plan` with a receipt for another head | refused: `admission is not for this code and config`; no plan written |
+| Config | `151c8f983bb4e90e931717ded5d3dc15298404415469bf752d38701fd2588f4b` |
+| Fixture receipt / admitted plan | `3ff134e9aded8f308ef51075cc9285e013059e0c0e54f20ebf9ff2462160340f` / `1230f2c32205e550e13847315d04d72c4c49f3826309ab87127e798720711716` |
+| CPU-side validation, both arms, on the MP3 sources | `CPU_ONLY_VALIDATION_COMPLETE`, no differences, all roles equal; report `84e77064…`, guards `20cc3821…`, 21 guard records |
+| Host afterwards | clone clean (0 modified, 0 untracked), GPU 0 MiB / 0 %, no unit of ours |
+
+The probe-based duration rule worked on a compressed source: the 4.0 s and
+96.0 s reported by the Producer's probe matched the decoded `separation_input`
+within the 0.5 s bound. Evidence in `evidence/r27-dryrun/`; the driver and the
+diagnosis script in `evidence/r27-dryrun/tools/`.
+
+**One timing observation, explained and not a defect.** The candidate's CPU
+phase spent 17.50 s in the acoustic stage of its first track (4 s) and 0.66 s
+on the second (96 s); the baseline 2.36 s and 0.83 s. This is not a property
+of MP3. The dry run ran only the research suite, which wrote 15 of the 76
+files of a complete numba cache, so the validation child compiled the other
+61 itself (the seal run had also run the engine and Producer suites first and
+found the cache warm; a fully warm cache is 76 files on this host, as on the
+r23 and r25 hosts). A direct diagnosis in the same cache directory then
+measured 0.09 s for the same 4 s MP3. Measured runs warm the cache before the
+arms (the completed CPU-side validation of the same contract), as
+`e2e-r23-3` did, so nothing changes in the code.
+
+Noted, not changed: the qualified CPU interpreter is a venv whose base
+interpreter lives under another project's environment directory
+(`~/miniconda3/envs/mt-pruning`), so its standard library is shared with that
+project. It has been the qualified interpreter since R10 and is pinned by
+version; the dependency is recorded for the final report.
+
 ## Not done, in order
 
 1. Independent review of this delta together with the admission request for the
