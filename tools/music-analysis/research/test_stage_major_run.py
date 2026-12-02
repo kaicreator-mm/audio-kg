@@ -174,4 +174,15 @@ class Test(unittest.TestCase):
         self.assertEqual(len({r[s]['sha256'] for s in ('bass','drums','other','vocals')}),4)
         for role,name in (('asr_omni_raw','asr_omni'),('asr_whisper_raw','asr_whisper')):kr.validate_observation(name,read_json(root/r[role]['path']),profile,60)
         asr=read_json(root/r['asr_omni_raw']['path'])['segments'];self.assertEqual([(s['start'],s['end']) for s in asr],[(0,20),(20,40),(40,60)]);self.assertEqual([bool(s['text']) for s in asr],[True,False,True])
+        # The same stand-ins under the long profile: the first CPU-side validation on V100 stopped
+        # here with 'PCM profile' because the stand-ins still used the 120 s default.
+        long=root/'long';long.mkdir(mode=0o700);src2=long/'in.wav'
+        with wave.open(str(src2),'wb') as w:w.setparams((2,2,44100,44100,'NONE',''));w.writeframes((b'\x30\x75\x30\x75\x10\x8a\x10\x8a')*3351600)   # 152 s: the pattern is two stereo frames
+        roles2={'synthetic-a':{'separation_input':artifact(src2,'separation_input',long,360,192*1024**2)}}
+        with self.assertRaisesRegex(ValueError,'PCM profile'):stage_major_run.stand_ins(long,roles2,{'ffmpeg':P(ff),'cpu_pins':{'ffmpeg_sha256':sha(ff)}})   # the default refuses a 152 s input
+        ok=root/'long-ok';ok.mkdir(mode=0o700);src3=ok/'in.wav';src3.write_bytes(src2.read_bytes())   # the refused call left long/stand-in behind: a fresh root for the accepted one
+        roles2={'synthetic-a':{'separation_input':artifact(src3,'separation_input',ok,360,192*1024**2)}}
+        stage_major_run.stand_ins(ok,roles2,{'ffmpeg':P(ff),'cpu_pins':{'ffmpeg_sha256':sha(ff)}},360,192*1024**2)
+        r2=roles2['synthetic-a'];self.assertEqual({s:r2[s]['pcm']['frames'] for s in ('bass','drums','other','vocals')},{s:152*44100 for s in ('bass','drums','other','vocals')})
+        self.assertEqual([(s['start'],s['end']) for s in read_json(ok/r2['asr_omni_raw']['path'])['segments']],[(0,20),(20,40),(40,60),(60,80),(80,100),(100,120),(120,140),(140,152)])
 if __name__=='__main__':unittest.main()

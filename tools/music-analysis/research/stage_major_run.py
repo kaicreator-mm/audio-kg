@@ -123,7 +123,7 @@ def adopt(root,work,name,result,roles,plan):
             a=artifact(p,role,root,ms,mb);produced[sid][role]=a;p.chmod(0o400)
         check_duration(r|produced[sid])
     for sid in roles:roles[sid].update(produced[sid])
-def stand_ins(root,roles,cfg):
+def stand_ins(root,roles,cfg,max_seconds=120,max_bytes=64*1024**2):
     """Explicit fixtures standing in for GPU outputs in CPU-only validation.
     They are not model output, carry no claim and are never published."""
     import subprocess
@@ -133,7 +133,7 @@ def stand_ins(root,roles,cfg):
         for stem,db in (('bass','-14dB'),('drums','-9dB'),('other','-6dB'),('vocals','-3dB')):
             dst=d/(stem+'.wav')
             subprocess.run([str(ff),'-nostdin','-v','error','-i',str(src),'-map','0:a:0','-af','volume='+db,'-ac','2','-ar','44100','-c:a','pcm_s16le',str(dst)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
-            r[stem]=artifact(dst,stem,root);dst.chmod(0o400)
+            r[stem]=artifact(dst,stem,root,max_seconds,max_bytes);dst.chmod(0o400)
         require(dur%1==0,'integer-second stand-in duration');edges=list(range(0,int(dur),20))+[int(dur)]
         chunks=[{'start':a,'end':b,'text':'' if i%2 else 'CPU VALIDATION STAND-IN TEXT'} for i,(a,b) in enumerate(zip(edges,edges[1:]))]
         for i,c in enumerate(chunks):
@@ -141,7 +141,7 @@ def stand_ins(root,roles,cfg):
         omni={'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','language':'UNCONDITIONED','target_language':'mya_Mymr','model':'omniASR_CTC_1B_v2','time_kind':'input_chunk_only','segments':chunks}
         whisper={'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','language':'my','model':'whisper-large-v3','time_kind':'decoder_segment_candidate','segments':[{'start':0,'end':min(10,dur),'text':'CPU VALIDATION STAND-IN TEXT','avg_logprob':-.2,'no_speech_prob':.1,'compression_ratio':1.1}]}
         for role,payload in (('asr_omni_raw',omni),('asr_whisper_raw',whisper)):
-            dst=d/(role+'.json');write(dst,payload);r[role]=artifact(dst,role,root);dst.chmod(0o400)
+            dst=d/(role+'.json');write(dst,payload);r[role]=artifact(dst,role,root,max_seconds,max_bytes);dst.chmod(0o400)
 def cpu_validate(x):
     """Actual qualified CPU-side integration without any GPU model work.
     Real supervised children run the four CPU phases for both arms. The GPU
@@ -153,7 +153,7 @@ def cpu_validate(x):
     locks=Locks(cfg['locks'])
     try:locks.acquire()
     except (Busy,ValueError) as e:write(out/'report.json',{'status':'LEASE_BUSY','error':str(e)});print(canonical({'status':'LEASE_BUSY','error':str(e)[:200]}));return 75
-    arms={};status='CPU_ONLY_VALIDATION_COMPLETE';error=None
+    arms={};status='CPU_ONLY_VALIDATION_COMPLETE';error=None;ms,mb=plan_duration(plan)['max_seconds'],plan_duration(plan)['max_bytes']   # the plan's duration profile, as the coordinator uses it
     try:
         guard=Guard(open(out/'guards.jsonl','a',encoding='utf-8'),[out.parent])
         for i in range(3):guard('lock','post-acquire-%d'%i);time.sleep(1)
@@ -164,15 +164,15 @@ def cpu_validate(x):
             for sid,src in sources.items():
                 p=root/sid;p.mkdir(mode=0o700);dest=p/'source.wav'
                 with src.open('rb') as fi,dest.open('xb') as fo:fo.write(fi.read())
-                require(sha(dest)==sha(src)==next(t['sha256'] for t in plan['tracks'] if t['id']==sid),'source snapshot');dest.chmod(0o400);roles[sid]={'source':artifact(dest,'source',root)}
+                require(sha(dest)==sha(src)==next(t['sha256'] for t in plan['tracks'] if t['id']==sid),'source snapshot');dest.chmod(0o400);roles[sid]={'source':artifact(dest,'source',root,ms,mb)}
             for name in ('cpu','prepare'):
                 work=root/('phase-'+name);work.mkdir(mode=0o700);needs=next(n for p,n,_ in PHASES if p==name)
                 guard(name,'before');adopt(root,work,name,phase_adapter(ctx,name)(root,work,{sid:{k:r[k] for k in needs} for sid,r in roles.items()}),roles,plan);guard(name,'after')
-            stand_ins(root,roles,cfg)
+            stand_ins(root,roles,cfg,ms,mb)   # (found by the first long validation: the stand-ins still used the 120 s default)
             for name in ('stem_cpu','finalize'):
                 work=root/('phase-'+name);work.mkdir(mode=0o700);needs=next(n for p,n,_ in PHASES if p==name)
                 guard(name,'before');adopt(root,work,name,phase_adapter(ctx,name)(root,work,{sid:{k:r[k] for k in needs} for sid,r in roles.items()}),roles,plan);guard(name,'after')
-            for sid,r in roles.items():verify_roles(r,root);final_check(root,sid,r,profile,features,unified,kr)
+            for sid,r in roles.items():verify_roles(r,root,ms,mb);final_check(root,sid,r,profile,features,unified,kr)
             arms[arm]={'root':str(root),'phases':ctx['phases'],'artifacts':{sid:{k:a['sha256'] for k,a in r.items()} for sid,r in roles.items()}}
     except Exception as e:status='CPU_ONLY_VALIDATION_FAILED';error=type(e).__name__+': '+str(e)[:300]
     finally:locks.release()
