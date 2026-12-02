@@ -25,6 +25,6 @@ class Test(test_stage_major.Test):
     def test_readback_drift(self):
         self.assertEqual(self.execute()['status'],'CANDIDATE_ARTIFACTS_COMPLETE')
         with contextlib.closing(sqlite3.connect(self.d/'out/orchestration.sqlite')) as db:
-            db.execute("UPDATE completion SET measurement='bad'")
+            db.execute("UPDATE completion SET measurement='bad'");db.commit()   # closing() does not commit; the tamper must persist
         with self.assertRaises(ValueError):readback(self.d/'out',self.plan)
 if __name__=='__main__':unittest.main()
