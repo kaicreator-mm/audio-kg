@@ -1,0 +1,39 @@
+post_utc=2026-12-02T22:03:36Z label=real-r27-2
+arm stage-major: 11 entries
+arm original-isolated: 11 entries
+WAV_HEADERS_EXIT=0
+{"bytes": 42642710, "bytes_after_data_chunk": 0, "data": {"bytes": 42642432, "offset": 278}, "data_chunk_complete_in_file": true, "file": "phase-prepare/admitted-01.wav", "frame_bytes_left_over": 0, "frames": 10660608, "header_bytes_before_audio": 278, "riff_size": 42642702, "seconds": 241.737143}
+{"bytes": 44033906, "bytes_after_data_chunk": 0, "data": {"bytes": 44033676, "offset": 230}, "data_chunk_complete_in_file": true, "file": "phase-prepare/admitted-02.wav", "frame_bytes_left_over": 0, "frames": 11008419, "header_bytes_before_audio": 230, "riff_size": 44033898, "seconds": 249.624014}
+{"bytes": 43002252, "bytes_after_data_chunk": 0, "data": {"bytes": 43002044, "offset": 208}, "data_chunk_complete_in_file": true, "file": "phase-prepare/admitted-03.wav", "frame_bytes_left_over": 0, "frames": 10750511, "header_bytes_before_audio": 208, "riff_size": 43002244, "seconds": 243.77576}
+{"bytes": 42642710, "bytes_after_data_chunk": 0, "data": {"bytes": 42642432, "offset": 278}, "data_chunk_complete_in_file": true, "file": "phase-prepare/admitted-01.wav", "frame_bytes_left_over": 0, "frames": 10660608, "header_bytes_before_audio": 278, "riff_size": 42642702, "seconds": 241.737143}
+{"bytes": 44033906, "bytes_after_data_chunk": 0, "data": {"bytes": 44033676, "offset": 230}, "data_chunk_complete_in_file": true, "file": "phase-prepare/admitted-02.wav", "frame_bytes_left_over": 0, "frames": 11008419, "header_bytes_before_audio": 230, "riff_size": 44033898, "seconds": 249.624014}
+{"bytes": 43002252, "bytes_after_data_chunk": 0, "data": {"bytes": 43002044, "offset": 208}, "data_chunk_complete_in_file": true, "file": "phase-prepare/admitted-03.wav", "frame_bytes_left_over": 0, "frames": 10750511, "header_bytes_before_audio": 208, "riff_size": 43002244, "seconds": 243.77576}
+wav files recorded: 36
+READBACK_EXIT=1
+Traceback (most recent call last):
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/e2e/tools/akg-real-readback.py", line 108, in <module>
+    db=ro(out['arms'][arm]['ledger']);S=stages(db);SB=bindings(db);per={};keys={}
+                                        ~~~~~~^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/e2e/tools/akg-real-readback.py", line 99, in stages
+    def stages(db):return {(c,n):(i,p) for c,n,i,p in db.execute('SELECT content_sha,name,identity,payload FROM stage')}
+                                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: stage
+
+...
+Traceback (most recent call last):
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/e2e/tools/akg-real-readback.py", line 108, in <module>
+    db=ro(out['arms'][arm]['ledger']);S=stages(db);SB=bindings(db);per={};keys={}
+                                        ~~~~~~^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/e2e/tools/akg-real-readback.py", line 99, in stages
+    def stages(db):return {(c,n):(i,p) for c,n,i,p in db.execute('SELECT content_sha,name,identity,payload FROM stage')}
+                                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: stage
+--- end state
+akg_units=0
+0MiB,0%
+compute_apps=0
+LOCK FREE lease.lock
+LOCK FREE pipeline.lock
+LOCK FREE batch.lock
+LOCK FREE manual-full.lock
+evidence files: 22
