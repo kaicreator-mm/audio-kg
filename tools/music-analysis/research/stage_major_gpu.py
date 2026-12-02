@@ -3,9 +3,11 @@
 Only call inside the separately admitted, externally supervised phase child.
 Reuse R19 accepted native Demucs and Omni adapters; Whisper preserves the
 original worker's transcribe parameters. No model downloads or CPU fallback.
+R23 adds pass-through timing of model load, inference and verification; the
+model calls, parameters and outputs are unchanged.
 """
-import pathlib
-from stage_major import require,sha,artifact,digest,canonical,STEMS
+import pathlib,time
+from stage_major import require,sha,artifact,digest,STEMS
 from stage_major_cpu import write
 P=pathlib.Path
 def ordered(inputs,role,root):
@@ -17,12 +19,36 @@ def ordered(inputs,role,root):
         require(artifact(p,role,root)==a,'input artifact drift')
         out.append((sid,p,a['sha256']))
     return out
+def timed(fn,*a,**k):
+    t=time.perf_counter_ns();z=fn(*a,**k);return z,time.perf_counter_ns()-t
+def cuda_peaks():
+    """Torch allocator peaks of this process only; never whole-device figures."""
+    try:
+        import torch
+        if not torch.cuda.is_available():return None
+        torch.cuda.synchronize()
+        return {'max_memory_allocated_bytes':torch.cuda.max_memory_allocated(),'max_memory_reserved_bytes':torch.cuda.max_memory_reserved(),'device_total_memory_bytes':torch.cuda.get_device_properties(0).total_memory}
+    except Exception:return None
 def demucs_phase(root,work,inputs,model_root,verify,invoke,runtime):
     from demucs_resident import run_native,MODEL
     tracks=ordered(inputs,'separation_input',root)
     require(all(p.stem==sid for sid,p,h in tracks),'native output naming')
-    dest=work/'stems'
-    r=run_native(model_root,dest,[{'path':str(p),'sha256':h} for sid,p,h in tracks],verify,invoke)
+    dest=work/'stems';acc={'verify_ns':0,'model_load_ns':[],'apply_ns':[],'instrumented':False}
+    def v():
+        _,ns=timed(verify);acc['verify_ns']+=ns
+    def i(args):
+        try:import demucs.separate as s
+        except ImportError:return invoke(args)
+        # Pass-through timing of the native single load and per-track apply.
+        load,apply=s.get_model_from_args,s.apply_model
+        def get(*a,**k):
+            z,ns=timed(load,*a,**k);acc['model_load_ns'].append(ns);return z
+        def app(*a,**k):
+            z,ns=timed(apply,*a,**k);acc['apply_ns'].append(ns);return z
+        s.get_model_from_args,s.apply_model=get,app;acc['instrumented']=True
+        try:invoke(args)
+        finally:s.get_model_from_args,s.apply_model=load,apply
+    r,native=timed(run_native,model_root,dest,[{'path':str(p),'sha256':h} for sid,p,h in tracks],v,i)
     require(len(r['tracks'])==len(tracks),'native result coverage')
     outputs={}
     for (sid,p,h),row in zip(tracks,r['tracks']):
@@ -32,32 +58,31 @@ def demucs_phase(root,work,inputs,model_root,verify,invoke,runtime):
             q=dest/MODEL/sid/(stem+'.wav')
             require(sha(q)==row['stems'][stem]['sha256'],'stem drift')
             outputs[sid][stem]=str(q)
-    return {'runtime':runtime,'terminal':digest(r),'outputs':outputs}
+    return {'runtime':runtime,'terminal':digest(r),'outputs':outputs,'timing':{'phase':'demucs','tracks':[sid for sid,_,_ in tracks],'instrumented':acc['instrumented'],'model_load_count':len(acc['model_load_ns']) if acc['instrumented'] else None,'model_load_ns':sum(acc['model_load_ns']) if acc['model_load_ns'] else None,'apply_ns':acc['apply_ns'],'native_call_ns':native,'outer_verify_ns':acc['verify_ns'],'cuda':cuda_peaks()}}
 def omni_phase(root,work,inputs,model_root,receipt,card_sha,target,runtime,verify,load,infer,sf):
     tracks=ordered(inputs,'vocal16',root)
     require(sha(model_root/'asset-cards/local.yaml')==card_sha,'card pin')
-    verify(model_root,receipt);model=load(model_root,receipt)
-    outputs={}
+    _,v1=timed(verify,model_root,receipt);model,load_ns=timed(load,model_root,receipt);outputs={};per=[]
     for sid,p,h in tracks:
         d=work/sid;d.mkdir(mode=0o700)
-        dst=d/'raw.json';payload=infer(model,sf,p,dst,target,h)
+        dst=d/'raw.json';payload,ns=timed(infer,model,sf,p,dst,target,h)
         require(sha(p)==h,'vocal input drift')
-        outputs[sid]={'asr_omni_raw':write(dst,payload)}
-    verify(model_root,receipt);require(sha(model_root/'asset-cards/local.yaml')==card_sha,'card drift')
-    return {'runtime':runtime,'terminal':digest({sid:sha(v['asr_omni_raw']) for sid,v in outputs.items()}),'outputs':outputs}
+        outputs[sid]={'asr_omni_raw':write(dst,payload)};per.append({'track':sid,'infer_ns':ns})
+    _,v2=timed(verify,model_root,receipt);require(sha(model_root/'asset-cards/local.yaml')==card_sha,'card drift')
+    return {'runtime':runtime,'terminal':digest({sid:sha(v['asr_omni_raw']) for sid,v in outputs.items()}),'outputs':outputs,'timing':{'phase':'omni','tracks':[sid for sid,_,_ in tracks],'model_load_count':1,'model_load_ns':load_ns,'infer_ns':per,'verify_ns':v1+v2,'cuda':cuda_peaks()}}
 def whisper_raw(model,src,language):
     x=model.transcribe(str(src),language=language,task='transcribe',fp16=True,temperature=0.0,condition_on_previous_text=False,verbose=None,word_timestamps=False)
     return {'status':'UNVERIFIED_SINGING_ASR_CANDIDATE','language':x['language'],'model':'whisper-large-v3','time_kind':'decoder_segment_candidate','segments':[{k:s[k] for k in ('start','end','text','avg_logprob','no_speech_prob','compression_ratio')} for s in x['segments']]}
 def whisper_phase(root,work,inputs,language,runtime,verify,load):
     tracks=ordered(inputs,'vocal16',root)
-    verify();model=load();outputs={}
+    _,v1=timed(verify);model,load_ns=timed(load);outputs={};per=[]
     for sid,p,h in tracks:
         d=work/sid;d.mkdir(mode=0o700)
-        z=whisper_raw(model,p,language)
+        z,ns=timed(whisper_raw,model,p,language)
         require(z['language']==language and sha(p)==h,'Whisper source/language drift')
-        outputs[sid]={'asr_whisper_raw':write(d/'raw.json',z)}
-    verify()
-    return {'runtime':runtime,'terminal':digest({sid:sha(v['asr_whisper_raw']) for sid,v in outputs.items()}),'outputs':outputs}
+        outputs[sid]={'asr_whisper_raw':write(d/'raw.json',z)};per.append({'track':sid,'infer_ns':ns})
+    _,v2=timed(verify)
+    return {'runtime':runtime,'terminal':digest({sid:sha(v['asr_whisper_raw']) for sid,v in outputs.items()}),'outputs':outputs,'timing':{'phase':'whisper','tracks':[sid for sid,_,_ in tracks],'model_load_count':1,'model_load_ns':load_ns,'infer_ns':per,'verify_ns':v1+v2,'cuda':cuda_peaks()}}
 def qualified_whisper(model_root,receipt_sha,producer,worker_sha,verifier_sha):
     import sys
     model_root=P(model_root).resolve();producer=P(producer).resolve()

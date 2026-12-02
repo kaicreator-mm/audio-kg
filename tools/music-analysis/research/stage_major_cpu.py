@@ -1,6 +1,7 @@
-"""Concrete CPU-side phase helpers; no GPU or production dispatch."""
-import json,pathlib,subprocess
-from stage_major import canonical,digest,sha,require,artifact,STEMS
+"""Concrete CPU-side phase helpers; no GPU or production dispatch.
+R23 records per-track phase timing alongside the unchanged computations."""
+import json,pathlib,subprocess,time
+from stage_major import canonical,digest,sha,require,STEMS
 P=pathlib.Path
 def write(path,payload):
     path=P(path)
@@ -14,21 +15,24 @@ def transcode(ffmpeg,expected_sha,src,dst,rate,ch):
     subprocess.run([str(ffmpeg),'-nostdin','-v','error','-i',str(src),'-map','0:a:0','-t','600','-ac',str(ch),'-ar',str(rate),'-c:a','pcm_s16le',str(dst)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
     require(sha(ffmpeg)==expected_sha,'FFmpeg drift')
 def prepare(root,work,inputs,ffmpeg,ffmpeg_sha,runtime):
-    outputs={}
+    outputs={};per=[]
     for sid,refs in inputs.items():
         src=root/refs['source']['path'];require(sha(src)==refs['source']['sha256'],'source drift')
-        dst=work/(sid+'.wav');transcode(ffmpeg,ffmpeg_sha,src,dst,44100,2)
-        outputs[sid]={'separation_input':str(dst)}
-    return {'runtime':runtime,'terminal':digest({'scope':'foreground CPU transcode returned','outputs':{k:sha(v['separation_input']) for k,v in outputs.items()}}),'outputs':outputs}
+        dst=work/(sid+'.wav');t=time.perf_counter_ns();transcode(ffmpeg,ffmpeg_sha,src,dst,44100,2)
+        outputs[sid]={'separation_input':str(dst)};per.append({'track':sid,'transcode_ns':time.perf_counter_ns()-t})
+    return {'runtime':runtime,'terminal':digest({'scope':'foreground CPU transcode returned','outputs':{k:sha(v['separation_input']) for k,v in outputs.items()}}),'outputs':outputs,'timing':{'phase':'prepare','tracks':per}}
 def stem_cpu(root,work,inputs,ffmpeg,ffmpeg_sha,runtime,features):
-    outputs={}
+    outputs={};per=[]
     for sid,refs in inputs.items():
         stems={s:root/refs[s]['path'] for s in STEMS}
         require(all(sha(p)==refs[s]['sha256'] for s,p in stems.items()),'stem drift')
         d=work/sid;d.mkdir()
-        dst=d/'vocal16.wav';transcode(ffmpeg,ffmpeg_sha,stems['vocals'],dst,16000,1)
-        outputs[sid]={'arrangement':write(d/'arrangement.json',features.arrangement(stems)),'vocal_pitch':write(d/'pitch.json',features.pitch(stems['vocals'])),'vocal16':str(dst)}
-    return {'runtime':runtime,'terminal':digest({'scope':'foreground CPU stem analysis returned','outputs':{k:{n:sha(p) for n,p in v.items()} for k,v in outputs.items()}}),'outputs':outputs}
+        dst=d/'vocal16.wav';t=time.perf_counter_ns();transcode(ffmpeg,ffmpeg_sha,stems['vocals'],dst,16000,1);v=time.perf_counter_ns()-t
+        t=time.perf_counter_ns();arrangement=features.arrangement(stems);a=time.perf_counter_ns()-t
+        t=time.perf_counter_ns();pitch=features.pitch(stems['vocals']);p=time.perf_counter_ns()-t
+        outputs[sid]={'arrangement':write(d/'arrangement.json',arrangement),'vocal_pitch':write(d/'pitch.json',pitch),'vocal16':str(dst)}
+        per.append({'track':sid,'vocal16_transcode_ns':v,'arrangement_ns':a,'pitch_ns':p})
+    return {'runtime':runtime,'terminal':digest({'scope':'foreground CPU stem analysis returned','outputs':{k:{n:sha(p) for n,p in v.items()} for k,v in outputs.items()}}),'outputs':outputs,'timing':{'phase':'stem_cpu','tracks':per}}
 def build_observations(root,roles,profile,features,unified,kr):
     """Reuse original semantic validators and Whisper abstention function.
     No knowledge_context, admission or original production completion."""
@@ -60,15 +64,15 @@ def cpu_phase(root,work,inputs,profile,day,pipeline_dir,pins,runtime,code):
     from shared_pipeline.contracts import digest as payload_digest
     from stage_major import read_json
     require(len(inputs)==2,'two-track scope')
-    db=work/'cpu.sqlite';outputs={}
+    db=work/'cpu.sqlite';outputs={};per={}
     for sid,refs in inputs.items():
         src=root/refs['source']['path'];h=refs['source']['sha256']
         d=work/sid;d.mkdir()
-        r=c.run_track(d,db,sid,src,h,profile,day,pipeline_dir=pipeline_dir,pins=pins)
+        t=time.perf_counter_ns();r=c.run_track(d,db,sid,src,h,profile,day,pipeline_dir=pipeline_dir,pins=pins);run_ns=time.perf_counter_ns()-t
         require(r['status']=='DONE' and r['runtime']==runtime and r['code']==code and r['content_sha256']==h,'CPU receipt')
-        v=c.verify_replay(db,sid,profile,day,pipeline_dir=pipeline_dir,pins=pins)
+        t=time.perf_counter_ns();v=c.verify_replay(db,sid,profile,day,pipeline_dir=pipeline_dir,pins=pins);replay_ns=time.perf_counter_ns()-t
         require(v['measurement']==r['measurement'] and v['context']==r['context'] and v['content_sha256']==h,'CPU replay')
-        outputs[sid]={}
+        outputs[sid]={};t=time.perf_counter_ns()
         with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as con:
             for k in ('acoustic','harmony_structure','production'):
                 x=v['stages'][k]
@@ -77,14 +81,18 @@ def cpu_phase(root,work,inputs,profile,day,pipeline_dir,pins,runtime,code):
                 require(row is not None,'CPU stage absent')
                 p=json.loads(row[0]);require(payload_digest(p)==x['payload_sha256'],'CPU payload drift')
                 outputs[sid][k]=write(d/(k+'.json'),p)
+        export_ns=time.perf_counter_ns()-t
         write(d/'receipt.json',{'receipt':r,'replay':v})
-    return {'runtime':runtime,'terminal':digest({'scope':'foreground CPU batch returned','receipts':{sid:sha(work/sid/'receipt.json') for sid in outputs}}),'outputs':outputs}
+        # Stage publish time covers compute, validation and ledger write together.
+        per[sid]={'run_track_ns':run_ns,'replay_verify_ns':replay_ns,'export_ns':export_ns,'stage_publish_ns':{k:r['stages'][k]['ns'] for k in ('acoustic','harmony_structure','production')},'decode_counts':r['counts'],'wall_ns':r['wall_ns']}
+    return {'runtime':runtime,'terminal':digest({'scope':'foreground CPU batch returned','receipts':{sid:sha(work/sid/'receipt.json') for sid in outputs}}),'outputs':outputs,'timing':{'phase':'cpu','tracks':per}}
 def finalize_phase(root,work,inputs,profile,features,unified,kr,runtime):
-    outputs={}
+    outputs={};per=[]
     for sid,refs in inputs.items():
-        p=build_observations(root,refs,profile,features,unified,kr)
+        t=time.perf_counter_ns();p=build_observations(root,refs,profile,features,unified,kr)
         outputs[sid]={'validated_observations':write(work/(sid+'.json'),{'status':'CANDIDATE_OBSERVATIONS_ONLY','observations':p,'acceptedClaims':0})}
-    return {'runtime':runtime,'terminal':digest({'scope':'semantic candidate validation returned','outputs':{k:sha(v['validated_observations']) for k,v in outputs.items()}}),'outputs':outputs}
+        per.append({'track':sid,'semantic_validation_ns':time.perf_counter_ns()-t})
+    return {'runtime':runtime,'terminal':digest({'scope':'semantic candidate validation returned','outputs':{k:sha(v['validated_observations']) for k,v in outputs.items()}}),'outputs':outputs,'timing':{'phase':'finalize','tracks':per}}
 def final_check(root,sid,roles,profile,features,unified,kr):
     from stage_major import read_json
     expected={'status':'CANDIDATE_OBSERVATIONS_ONLY','observations':build_observations(root,roles,profile,features,unified,kr),'acceptedClaims':0}

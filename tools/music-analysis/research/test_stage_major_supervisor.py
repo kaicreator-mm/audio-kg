@@ -1,5 +1,5 @@
 import unittest
-from stage_major_supervisor import micros,normalize
+from stage_major_supervisor import micros,normalize,cg_limits
 class Test(unittest.TestCase):
     def test_time(self):
         self.assertEqual(micros('3min'),180000000);self.assertEqual(micros('1min 30s'),90000000)
@@ -14,4 +14,10 @@ class Test(unittest.TestCase):
         with self.assertRaises(ValueError):normalize(s,e|{'MainPID':'9'},c,l,'a','b')
         with self.assertRaises(ValueError):normalize(s,e,c|{'swap_peak':1},l,'a','b')
         with self.assertRaises(ValueError):normalize(s,e,c|{'invocation_id':'b'*32},l,'a','b')
+        with self.assertRaises(ValueError):normalize(s,e,c,l|{'memory_max':9999},'a','b')
+    def test_unbounded_limit_refused(self):
+        z={'memory.max':'max','memory.swap.max':'0','pids.max':'64'}
+        with self.assertRaises(ValueError):cg_limits(z)
+        with self.assertRaises(ValueError):cg_limits(z|{'memory.max':'0','pids.max':'max'})
+        self.assertEqual(cg_limits(z|{'memory.max':'1073741824','pids.max':'max'}|{'pids.max':'128'}),{'memory_max':1073741824,'memory_swap_max':0,'tasks_max':128})
 if __name__=='__main__':unittest.main()

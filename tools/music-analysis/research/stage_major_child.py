@@ -1,6 +1,8 @@
-"""Phase child entry for a future exact admitted integrated experiment.
+"""Phase child entry for the exact admitted integrated experiment.
 No dispatch, network fetch, fallback or permission decision. The external
 operator must authorize the exact config/request and supervise the child.
+R23: baseline workers keep their logs and per-process wall time; the child
+writes a timing sidecar next to its strict result receipt.
 """
 import argparse,os,pathlib,sys,subprocess,time
 from stage_major import PHASES,STEMS,artifact,canonical,digest,read_json,require,sha
@@ -14,30 +16,36 @@ def check_files(base,pins):
         p=base/n
         require(p.resolve().is_relative_to(base.resolve()) and p.is_file() and sha(p)==h,'file drift: '+n)
 def baseline_cpu(root,work,inputs,profile,features,kr,runtime):
-    outputs={}
+    outputs={};per={}
     for sid,refs in inputs.items():
         src=root/refs['source']['path'];meta=refs['source']['pcm'];dur=meta['frames']/meta['rate']
-        d=work/sid;d.mkdir(mode=0o700);outputs[sid]={};measured={}
+        d=work/sid;d.mkdir(mode=0o700);outputs[sid]={};measured={};ns={}
         for k,fn in [('acoustic',features.basic),('harmony_structure',features.harmonic_structure),('production',features.production)]:
-            z=fn(src);source_meta=z['source_audio'] if k=='acoustic' else measured['acoustic']['payload']['source_audio']
+            t=time.perf_counter_ns();z=fn(src);compute=time.perf_counter_ns()-t
+            source_meta=z['source_audio'] if k=='acoustic' else measured['acoustic']['payload']['source_audio']
             kr.validate_observation(k,z,profile,dur,source_meta=source_meta);kr.observation.validate_cross(k,z,measured)
             measured[k]={'payload':z};outputs[sid][k]=write(d/(k+'.json'),z)
-    return {'runtime':runtime,'outputs':outputs}
+            ns[k]={'compute_ns':compute,'compute_validate_write_ns':time.perf_counter_ns()-t}
+        per[sid]=ns
+    return {'runtime':runtime,'outputs':outputs,'timing':{'phase':'cpu','tracks':per}}
 def baseline_gpu(root,work,inputs,phase,producer,model_root,python,language,runtime,invoke):
-    """Original worker invocation per input, no reuse or omitted work."""
+    """Original worker invocation per input, no reuse or omitted work.
+    One original process and model load per track; the original worker
+    reports no internal load/inference split, so none is derived."""
     role='separation_input' if phase=='demucs' else 'vocal16'
-    outputs={}
+    outputs={};calls=[]
     for sid,refs in inputs.items():
         src=root/refs[role]['path'];require(artifact(src,role,root)==refs[role],'input drift')
         d=work/sid;d.mkdir(mode=0o700)
         dst=d/'separated' if phase=='demucs' else d/'raw.json'
-        invoke([str(python),str(producer/'workers.py'),'separate' if phase=='demucs' else phase,str(model_root),str(src),str(dst),'--language',language])
+        t=time.perf_counter_ns();invoke([str(python),str(producer/'workers.py'),'separate' if phase=='demucs' else phase,str(model_root),str(src),str(dst),'--language',language],d/'worker.log')
+        calls.append({'track':sid,'worker_wall_ns':time.perf_counter_ns()-t,'model_loads':1})
         require(artifact(src,role,root)==refs[role],'input drift')
         if phase=='demucs':
             outputs[sid]={k:str(dst/'955717e8'/src.stem/(k+'.wav')) for k in STEMS}
         else:
             z=read_json(dst);p=d/'canonical.json';outputs[sid]={'asr_'+phase+'_raw':write(p,z)}
-    return {'runtime':runtime,'outputs':outputs}
+    return {'runtime':runtime,'outputs':outputs,'timing':{'phase':phase,'tracks':[c['track'] for c in calls],'model_load_count':len(calls),'worker_calls':calls,'model_load_ns':None,'infer_ns':None,'internal_split_reason':'ORIGINAL_WORKER_PROCESS_HAS_NO_INTERNAL_TIMING'}}
 def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
     r=pinned(req_path,req_sha);cfg=pinned(config_path,config_sha)
     require(arm in ('stage-major','original-isolated') and cfg['format']=='stage-major-runtime/1','config')
@@ -49,7 +57,7 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
     for refs in inputs.values():
         require(set(refs)==set(needs),'input roles')
         for k,a in refs.items():require(artifact(root/a['path'],k,root)==a,'input drift')
-    producer=P(cfg['producer']);candidate=P(cfg['candidate_parent']);profile_path=P(cfg['profile'])
+    producer=P(cfg['producer']);candidate=P(cfg['candidate']);profile_path=P(cfg['profile'])
     model='omni' if name=='omni' else 'demucs_whisper'
     gpu=name in ('demucs','omni','whisper');env=cfg['gpu'][model] if gpu else cfg['cpu']
     python=P(env['python']);require(P(sys.executable).absolute()==python.absolute() and sha(python)==env['python_sha256'],'interpreter pin')
@@ -63,24 +71,24 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
         require(all(md.version(k)==v for k,v in env['packages'].items()),'package drift')
         if gpu:check_files(P(env['root']),env['files'])
         else:require(sha(P(cfg['ffmpeg']))==cfg['cpu_pins']['ffmpeg_sha256'],'ffmpeg drift')
-    verify()
+    t0=time.perf_counter_ns();verify();tv=time.perf_counter_ns()
     import shutil
     require(P(shutil.which('ffmpeg')).resolve()==P(cfg['ffmpeg']).resolve(),'FFmpeg PATH drift')
     sys.path[:0]=[str(producer),str(candidate)]
     import language_profile as lp
     require(P(lp.__file__).resolve()==producer.resolve()/'language_profile.py','profile import')
     profile=lp.load(profile_path);require(profile['language']=='my' and set(profile['asr_backends'])=={'omni','whisper'} and lp.open_window(profile,cfg['day']),'profile scope/window')
-    runtime=r['runtime'];t0=time.perf_counter_ns()
+    runtime=r['runtime']
     if gpu:
         from stage_major_gpu import demucs_phase,omni_phase,whisper_phase,qualified_whisper
         import workers
         require(P(workers.__file__).resolve()==producer.resolve()/'workers.py','worker import')
         mr=P(env['root'])
         if arm=='original-isolated':
-            def invoke(args):
+            def invoke(args,log):
                 # Entire child tree must be externally supervised. Original
                 # worker entry and separate process per track; no retries.
-                subprocess.run(args,check=True,timeout=300,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                with open(log,'xb') as f:subprocess.run(args,check=True,timeout=300,stdout=f,stderr=subprocess.STDOUT)
             z=baseline_gpu(root,work,inputs,name,producer,mr,python,profile['language'],runtime,invoke)
         elif name=='demucs':
             from demucs_resident import qualified_callbacks
@@ -111,7 +119,8 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
         elif name=='stem_cpu':z=stem_cpu(root,work,inputs,ff,fh,runtime,features)
         elif name=='finalize':z=finalize_phase(root,work,inputs,profile,features,unified,kr,runtime)
         else:raise ValueError('phase')
-    verify();require(z['runtime']==runtime and set(z['outputs'])==set(inputs),'output coverage')
+    tc=time.perf_counter_ns();verify();t1=time.perf_counter_ns()
+    require(z['runtime']==runtime and set(z['outputs'])==set(inputs),'output coverage')
     out={}
     for sid,refs in z['outputs'].items():
         require(set(refs)==set(outputs),'output roles')
@@ -122,6 +131,10 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
     for refs in inputs.values():
         for k,a in refs.items():require(artifact(root/a['path'],k,root)==a,'post phase drift')
     write(work/'child-result.json',{'request_sha256':req_sha,'runtime':runtime,'outputs':out})
+    # Timing sidecar is measurement only: never part of the accepted receipt.
+    import resource
+    u=resource.getrusage(resource.RUSAGE_SELF);c=resource.getrusage(resource.RUSAGE_CHILDREN)
+    write(work/'child-timing.json',{'phase':name,'arm':arm,'request_sha256':req_sha,'runtime':runtime,'verify_pre_ns':tv-t0,'phase_ns':tc-tv,'verify_post_ns':t1-tc,'wall_ns':time.perf_counter_ns()-t0,'cpu_self_s':u.ru_utime+u.ru_stime,'cpu_children_s':c.ru_utime+c.ru_stime,'ru_maxrss_self_kib':u.ru_maxrss,'ru_maxrss_children_kib':c.ru_maxrss,'result_sha256':sha(work/'child-result.json'),'phase_timing':z.get('timing')})
     return time.perf_counter_ns()-t0
 def main():
     os.umask(0o077);p=argparse.ArgumentParser()
