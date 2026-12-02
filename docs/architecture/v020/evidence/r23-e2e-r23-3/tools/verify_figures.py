@@ -80,4 +80,16 @@ n=sum(1 for x in D.rglob('*') if x.is_file());print('files',n);assert n==254,n
 # e2e-r23-2 comparison figures quoted
 old=pathlib.Path(sys.argv[2]);o=load(old/'evidence/e2e-r23-2-stage-major/report.json');ow=[p for p in o['phases'] if p['phase']=='whisper'][0];assert ow['memory_peak']==6945890304;near(ow['memory_peak']/1048576,6624.1,0.02)
 od=[p for p in o['phases'] if p['phase']=='demucs'][0];assert od['memory_peak']>>20==1134,od['memory_peak']>>20
+# overhead table: candidate child wall (wrapper) minus measured model work; baseline worker walls minus the candidate's measured work for that track
+OV={'demucs':((10.98,4.48,6.00,10.48,0.50)),'omni':((17.66,8.95,8.55,17.50,0.16)),'whisper':((18.56,13.93,14.42,28.34,-9.79))}
+for ph,(co,w1,w2,bo,d) in OV.items():
+    c=ct[ph];b=bt[ph];cpt=c['child_timing']['phase_timing'];bpt_=b['child_timing']['phase_timing']
+    work=cpt['apply_ns'] if ph=='demucs' else [x['infer_ns'] for x in cpt['infer_ns']]
+    near(round((c['child_wall_ns']-sum(work))/1e9,2),co,0.005)
+    bw=[x['worker_wall_ns']/1e9 for x in bpt_['worker_calls']]
+    near(round(bw[0]-work[0]/1e9,2),w1,0.005);near(round(bw[1]-work[1]/1e9,2),w2,0.005);near(round(sum(bw)-sum(work)/1e9,2),bo,0.005)
+    near(round(co-bo,2),d,0.011)
+    assert bw[0]+bw[1]<=b['child_wall_ns']/1e9 and abs(bw[0]+bw[1]-b['child_wall_ns']/1e9)<0.4,(ph,bw,b['child_wall_ns']/1e9)   # sequential: the sum of worker walls is the child wall
+    if ph!='demucs':near(round(cpt['verify_ns']/1e9,2),{'omni':5.51,'whisper':4.84}[ph],0.005)
+print('OVERHEAD TABLE RECOMPUTED; worker walls sum to the child wall (sequential)')
 print('ALL FIGURES OF THE SECTION RECOMPUTED FROM THE EVIDENCE')

@@ -487,10 +487,12 @@ the candidate 7.1 % less. One pair, two synthetic tone tracks of 4 s and 96 s.
 
 The baseline's original worker processes report no internal split; each
 process wall includes its own model load: Demucs 6.13 s and 9.24 s, Omni
-9.29 s and 9.19 s, Whisper 24.42 s and 54.33 s. CPU time is `cpu.stat` of the
-whole supervised unit tree; host peak is the unit's `memory.peak`, wrapper
-included; device GPU peaks are `nvidia-smi` samples taken while the child
-ran; allocator peaks are process-local and not device figures.
+9.29 s and 9.19 s, Whisper 24.42 s and 54.33 s. They run one after the
+other, and their walls sum to the child wall (15.36 of 15.76 s, 18.47 of
+18.65 s, 78.75 of 78.92 s). CPU time is `cpu.stat` of the whole supervised
+unit tree; host peak is the unit's `memory.peak`, wrapper included; device
+GPU peaks are `nvidia-smi` samples taken while the child ran; allocator
+peaks are process-local and not device figures.
 
 Reading the numbers:
 
@@ -498,11 +500,31 @@ Reading the numbers:
   walls, Whisper accounts for 9.96 s: one load instead of two and one process
   for both tracks instead of two. The candidate's CPU phase gives 0.43 s back
   and Demucs 0.11 s; the other phases are equal within 0.02 s.
-- Demucs and Omni are equal although the candidate loads each model once.
-  Their unit time is dominated by a fixed cost that every child pays alike —
-  importing torch and initializing CUDA, about ten seconds — while the two
-  baseline worker processes load and run in parallel. Residency removes
-  repeated loads, not that fixed cost.
+- Why Demucs and Omni stay equal although each model is loaded once. Take
+  each candidate child's wall as measured by the wrapper and subtract its
+  measured model work (load, apply or inference): what remains is its
+  overhead — importing torch, initializing CUDA, verifying pins and
+  receipts. Do the same for the baseline's two workers, subtracting the
+  candidate's measured apply or inference time for that track, which assumes
+  the original worker's model work equals the candidate's (same models and
+  parameters; the worker reports no split, so this is by subtraction, not
+  measured):
+
+  | phase | candidate overhead | baseline overheads, first + second worker | candidate − baseline |
+  |---|---:|---:|---:|
+  | demucs | 10.98 s | 4.48 s + 6.00 s = 10.48 s | +0.50 s |
+  | omni | 17.66 s | 8.95 s + 8.55 s = 17.50 s | +0.16 s |
+  | whisper | 18.56 s | 13.93 s + 14.42 s = 28.34 s | −9.79 s |
+
+  The candidate replaces two sequential worker processes with one, so it
+  saves the second worker's overhead and pays its own instead. Its own is
+  not smaller than one worker's: in Omni 5.51 s of it is verifying the
+  model files against their receipt, done before the load and again after
+  the inference; in Whisper 4.84 s. So only where a worker's overhead is
+  large, as Whisper's is, does the saving show. (An
+  earlier version of this bullet said the baseline workers ran in parallel
+  and that a ten-second fixed cost dominated; the worker walls show
+  sequential execution, and the ten seconds hold for Demucs only.)
 - The candidate's CPU phase is slower for two short tracks, as in the
   duration probe of the successor branch: pin verification and a per-track
   fixed overhead of the candidate, on tracks too short to amortize it.
@@ -560,7 +582,8 @@ pair, `acceptedClaims=0`. What it is not: an accuracy, CER, real-song or
 quality statement; a sum or product of the component ratios (2.20x, 2.00x,
 1.80x and 2.04x were service-level measurements under their own contracts and
 are not reproduced at pipeline level, because on this input the pipeline is
-dominated by Whisper and by per-child fixed costs); pipeline acceptance. How
+dominated by Whisper, and per process it pays an overhead as large as the
+second worker's); pipeline acceptance. How
 the ratio moves on real songs, where speech changes the Whisper share, is not
 known from this run.
 
