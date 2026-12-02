@@ -1,0 +1,85 @@
+++ exec
+++ exec
+++ exec
+++ exec
+++ date -u +%FT%TZ
+LOCKS_HELD 2026-12-02T05:57:22Z shared mt_pipeline mt_batch akg_manual
+++ date -u +%FT%TZ
+CHECKPOINT start 2026-12-02T05:57:22Z
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r23/repo rev-parse HEAD
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r23/repo rev-parse 'HEAD^{tree}'
+HEAD=28d273923491fe094e1acffecc952d15895ec6d4 TREE=eccdb6dbc268d33919027fa2f505bf2d39c29c8b
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r23/repo config --get core.autocrlf
+autocrlf=unset
+++ echo unset
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r23/repo ls-files --eol
+++ grep -vc w/lf
+non-LF worktree files: 4
+++ date -u +%FT%TZ
+CHECKPOINT deployed 2026-12-02T05:57:24Z
+++ systemctl --user is-system-running
+++ uname -r
+++ nproc
+systemd_user=running kernel=7.0.0-44-generic nproc=16
+Mem:              61           1           7           0          52          60
+/dev/mapper/ubuntu--vg-ubuntu--lv  1.4T  858G  489G  64% /
+Tesla V100-SXM2-16GB, 0 MiB, 0 %
+ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+ffprobe version 8.0.1-3ubuntu2 Copyright (c) 2007-2025 the FFmpeg developers
+bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6  /usr/bin/ffmpeg
+a6dac1e9e8631e04075d06854cc4069308aec279bb04683b4a0bca5e4f54b2fe  /usr/bin/ffprobe
+dffc511cf18bb8bb629f1788d839e2b9f83d2e5f0160a0e23b40799744097558  /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python
+859cbadfb597ccfd15156304d3b42b0479983f1b7fc43d7467a0559337159f1c  /home/cc/audio-kg-full-two-r10/pipelines/myanmar-vocal-asr-pilot/venv/bin/python3.10
+859cbadfb597ccfd15156304d3b42b0479983f1b7fc43d7467a0559337159f1c  /home/cc/audio-kg-full-two-r10/omni/venv/bin/python3.10
+3.13.18 | packaged by conda-forge | (main, Oct 26 2026, 11:38:18) [GCC 15.3.0]
+{'numpy': '2.3.5', 'scipy': '1.17.0', 'librosa': '0.11.0', 'soundfile': '0.13.1', 'numba': '0.65.1', 'llvmlite': '0.47.0'}
+dw 2.7.1+cu118 {'demucs': '4.0.1', 'openai-whisper': '20250625', 'torchaudio': '2.7.1+cu118'}
+omni 2.8.0+cu126 {'fairseq2': '0.5.2', 'fairseq2n': '0.5.2+cu126', 'omnilingual_asr': '0.2.0', 'torchaudio': '2.8.0+cu126', 'soundfile': '0.13.1'}
+++ date -u +%FT%TZ
+CHECKPOINT runtimes 2026-12-02T05:57:27Z
+RESEARCH_TESTS_EXIT=0
+----------------------------------------------------------------------
+Ran 147 tests in 27.602s
+
+OK
+{"baseline_wall_ns":20,"candidate_wall_ns":5,"error":null,"ratio":4.0,"role_differences":null,"status":"PAIRED_EXACT_CANDIDATE_ONLY"}
+{"error":"complete output mismatch","role_differences":["synthetic-a:acoustic"],"status":"OUTPUT_MISMATCH"}
+PIPELINE_TESTS_EXIT=0
+...................................................................................................................................
+----------------------------------------------------------------------
+Ran 131 tests in 13.351s
+
+OK
+++ date -u +%FT%TZ
+CHECKPOINT tests 2026-12-02T05:58:09Z
+Traceback (most recent call last):
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r23/repo/tools/music-analysis/research/stage_major_fixtures.py", line 104, in <module>
+    m=generate(x.root) if x.action=='generate' else verify(x.root)
+      ~~~~~~~~^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r23/repo/tools/music-analysis/research/stage_major_fixtures.py", line 82, in generate
+    root=P(root);root.mkdir(mode=0o700);rows=[]
+                 ~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/cc/miniconda3/envs/mt-pruning/lib/python3.13/pathlib/_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures'
+FIXTURES_GENERATE_EXIT=1
+{"files":{"synthetic-a":"7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e","synthetic-b":"dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5"},"manifest_sha256":"29763cd498ba205c4a530a1da5d9a0ed8ae611d10605265040faf9659fe6b6b6","status":"VERIFY_OK"}
+FIXTURES_VERIFY_EXIT=0
+29763cd498ba205c4a530a1da5d9a0ed8ae611d10605265040faf9659fe6b6b6  /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/manifest.json
+7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e  /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/synthetic-a.wav
+dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5  /home/cc/audio-kg-full-two-r10/operator/research-r23/fixtures/synthetic-b.wav
+++ date -u +%FT%TZ
+CHECKPOINT fixtures 2026-12-02T05:58:14Z
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r23/repo status --porcelain --untracked-files=no
+++ wc -l
+tracked modifications in repo: 0
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r23/repo status --porcelain
+++ wc -l
+untracked in repo: 0
+0 MiB, 0 %
+++ date -u +%FT%TZ
+CHECKPOINT done 2026-12-02T05:58:14Z
+++ date -u +%FT%TZ
+LOCKS_RELEASED 2026-12-02T05:58:14Z
+PHASE_A_SSH_EXIT=0

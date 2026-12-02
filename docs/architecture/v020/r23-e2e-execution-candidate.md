@@ -4,8 +4,9 @@ Base R22 e19481157c9d0b2cb030df61be9b6082db116cf6 (#220 accepted the R19
 component results; R20–R22 have no independent review yet). Reuse all accepted
 CPU, Whisper, Omni and Demucs evidence; nothing is rerun. This step connects
 the existing modules into one executable program and adds what #220 requires
-before an integrated run. No V100 workload, model load, GPU execution or new
-admission here.
+before an integrated run. The V100 CPU-only run, the correction it forced and
+the sealed contract are recorded below; no model load, GPU execution or new
+admission.
 
 ## Entry
 
@@ -179,17 +180,81 @@ prepare tests need POSIX mode bits and are rerun on V100.
 
 All stage_major modules parse as Python 3.10 (the GPU children run 3.10).
 
+## Sealed contract and actual CPU-side validation (V100, 05:43–05:59Z)
+
+Precondition: MT-Pruning had posted its R30 wrap-up (mt-pruning-platform #28,
+05:24Z) and the host had been idle for twenty minutes. Every step held the
+four public locks read-only and non-blocking (all or none) and released them.
+No GPU use and no model load anywhere in this section.
+
+Deploy: HEAD 28d273923491fe094e1acffecc952d15895ec6d4, TREE
+eccdb6dbc268d33919027fa2f505bf2d39c29c8b, LF. Runtimes equal their historical
+pins: FFmpeg `bdf6aabf…`, FFprobe `a6dac1e9…`; CPU interpreter 3.13.18
+`dffc511c…` with numpy 2.3.5, scipy 1.17.0, librosa 0.11.0, soundfile 0.13.1,
+numba 0.65.1, llvmlite 0.47.0; both GPU venv interpreters `859cbadf…`; the
+Demucs/Whisper venv torch 2.7.1+cu118, demucs 4.0.1, openai-whisper 20250625;
+the Omni venv torch 2.8.0+cu126, fairseq2 0.5.2, fairseq2n 0.5.2+cu126,
+omnilingual_asr 0.2.0 (torch imported with CUDA hidden only).
+
+Tests on V100 under the qualified interpreter: research directory 147 OK
+with nothing skipped (FFmpeg present; includes the two inherited prepare tests,
+the adapter contract tests and the real transient-unit probe); the Producer's
+own suite 131 OK.
+
+Fixtures: manifest `29763cd4…`; synthetic-a `7d714105…`, 4 s, 176400 frames;
+synthetic-b `dc1ed2c3…`, 96 s, 4233600 frames; the same hashes as on the
+Windows host.
+
+Sealed: config `a7f59c6d6e2bf00c3f60825f0b853fefd9cd9c3a9efd8a4f768612c3339d256a`
+whose `cpu_runtime` is `071db197…` and `candidate_code` is `77230ee5…`, the
+identities #219 accepted for R17, reproduced from real bytes; plan
+`179591709c765c38ed078be25b3073d3639f4c408dcde4741271e9cdc37e2481` (format
+/1, tracks bound to the manifest, phase runtime identities derived from the
+config hash). Files: `tools/music-analysis/research/stage-major-config-r23.json`,
+`stage-major-plan-r23.json`, `stage-major-fixture-manifest-r23.json`; raw
+evidence under `docs/architecture/v020/evidence/r23-*` (config/plan build
+output, validation report and guards, both test logs, both phase logs).
+The config binds code commit 28d2739; the commit that adds these files changes
+no executable byte.
+
+Actual CPU-side validation, `stage_major_run.py cpu-validate`, 32.5 s, status
+`CPU_ONLY_VALIDATION_COMPLETE`, report `1407671b…`. Eight real supervised
+children, each with its own systemd invocation and effective limits read back
+while alive:
+
+| arm | phase | alive samples | limit (MiB / tasks) | memory peak | swap | unit wall |
+|---|---|---:|---|---:|---:|---:|
+| stage-major | cpu | 28 | 4096 / 128 | 387 MiB | 0 | 5.5 s |
+| stage-major | prepare | 4 | 1024 / 64 | 64 MiB | 0 | 0.5 s |
+| stage-major | stem_cpu | 16 | 4096 / 128 | 201 MiB | 0 | 3.0 s |
+| stage-major | finalize | 4 | 4096 / 128 | 35 MiB | 0 | 0.6 s |
+| original-isolated | cpu | 25 | 4096 / 128 | 325 MiB | 0 | 4.8 s |
+| original-isolated | prepare | 4 | 1024 / 64 | 63 MiB | 0 | 0.5 s |
+| original-isolated | stem_cpu | 16 | 4096 / 128 | 192 MiB | 0 | 3.1 s |
+| original-isolated | finalize | 4 | 4096 / 128 | 35 MiB | 0 | 0.6 s |
+
+The candidate CPU phase decoded each track once in mono and once in stereo
+and computed STFT, chroma, onset and centroid once (4 s track: run 3114 ms
+with a cold numba cache, 96 s track: 1462 ms; replay verification 168/174 ms;
+export 0–1 ms); the baseline ran the original algorithms. For both tracks all
+fifteen artifact roles are byte-identical between the arms, including
+acoustic, harmony_structure and production, the transcoded inputs, the
+stand-in fed stem analysis and the validated observation file; the parent's
+final semantic check passed for both arms. No orchestration completion exists
+in either root. Twenty-one host guards, zero conflicts, GPU 0 MiB / 0 %
+throughout. Afterwards all four locks were free, the GPU at 0 MiB and no
+`akg-integrated-*` unit remained.
+
+Scope limits: the four CPU phases only. The GPU outputs they consumed are
+stand-in fixtures, not model output; the Demucs, Omni and Whisper phases of
+this entry have never run; inputs are synthetic and within 120 s.
+
 ## Not yet done (order)
 
-1. Actual CPU-side validation on V100 under the qualified runtime, after
-   MT-Pruning releases the host (Owner instruction): clone the exact commit,
-   re-verify the runtimes, generate and verify the fixtures, run the full
-   suite there (FFmpeg present), then `cpu-validate`.
-2. Seal config, plan and fixture manifest back to the repository.
-3. G1 cumulative independent review of R20–R23 and the end-to-end experiment
-   admission. No GPU phase runs before that decision.
-4. The paired end-to-end run, whole-song >120s qualification, production
-   opt-in integration, real corpus work and the browser P2 remain pending.
+1. G1 cumulative independent review of R20–R23 with the end-to-end
+   experiment admission, bound to the commit that adds the sealed contract and
+   evidence. No GPU phase runs before that decision.
+2. The paired end-to-end run on the exact code commit the config binds.
 
 Exact source hashes (LF blobs) of this step:
 stage_major_host.py 538914bd767a647258018065605eb06cb9c72ab0b6a8d1fa22a2812676ef7607
