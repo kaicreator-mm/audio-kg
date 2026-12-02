@@ -1,4 +1,4 @@
-import pathlib,tempfile,unittest,wave,sqlite3,shutil,json,subprocess
+import contextlib,pathlib,tempfile,unittest,wave,sqlite3,shutil,json,subprocess
 from stage_major import run,PHASES,WAV,sha,digest,canonical,STEMS
 from stage_major_cpu import prepare
 P=pathlib.Path
@@ -32,7 +32,7 @@ class Test(unittest.TestCase):
     def validate(self,root,sid,r):self.valid.append(sid)
     def execute(self):return run(self.plan,self.d/'out',self.sources,self.adapters,self.guard,self.validate)
     def counts(self):
-        with sqlite3.connect(self.d/'out/orchestration.sqlite') as c:return tuple(c.execute('SELECT count(*) FROM '+t).fetchone()[0] for t in ('phase','completion'))
+        with contextlib.closing(sqlite3.connect(self.d/'out/orchestration.sqlite')) as c:return tuple(c.execute('SELECT count(*) FROM '+t).fetchone()[0] for t in ('phase','completion'))
     def test_complete(self):
         r=self.execute();self.assertEqual(r['status'],'CANDIDATE_ARTIFACTS_COMPLETE');self.assertEqual(self.calls,[n for n,_,_ in PHASES]);self.assertEqual(self.counts(),(7,2));self.assertEqual(len(self.valid),2)
     def test_failure_blocks(self):
@@ -57,7 +57,7 @@ class Test(unittest.TestCase):
         ff=P(shutil.which('ffmpeg'));h=sha(ff)
         self.adapters['prepare']=lambda r,w,i:prepare(r,w,i,ff,h,H)
         z=self.execute();self.assertEqual(z['status'],'CANDIDATE_ARTIFACTS_COMPLETE');self.assertEqual(self.counts(),(7,2))
-        with sqlite3.connect(self.d/'out/orchestration.sqlite') as c:
+        with contextlib.closing(sqlite3.connect(self.d/'out/orchestration.sqlite')) as c:
             a=json.loads(c.execute("SELECT receipt FROM phase WHERE name='prepare'").fetchone()[0])
         for sid,ref in a['outputs'].items():
             p=self.d/'out'/ref['separation_input']['path']

@@ -3,7 +3,7 @@ No execution or production admission. The baseline must be independently
 bound to the exact same plan, sources, original required observation set,
 model/runtime parameters and supervised execution receipts.
 """
-import sqlite3,pathlib
+import contextlib,sqlite3,pathlib
 from stage_major import PHASES,require,read_json,canonical,digest,sha,verify_roles,check_plan,plan_duration
 P=pathlib.Path
 OBS={'acoustic','harmony_structure','production','separation','arrangement','vocal_pitch','asr_omni','association_omni','asr_whisper','association_whisper'}
@@ -11,7 +11,7 @@ def readback(root,plan):
     import json
     root=P(root).resolve();check_plan(plan);pid=digest(plan);d=plan_duration(plan);ms,mb=d['max_seconds'],d['max_bytes']
     roles={}
-    with sqlite3.connect((root/'orchestration.sqlite').as_uri()+'?mode=ro',uri=True) as db:
+    with contextlib.closing(sqlite3.connect((root/'orchestration.sqlite').as_uri()+'?mode=ro',uri=True)) as db:   # closed, not only committed (G1 P2-1)
         require(db.execute('PRAGMA integrity_check').fetchone()[0]=='ok','ledger integrity')
         rows=db.execute('SELECT ordinal,name,receipt FROM phase ORDER BY ordinal').fetchall()
         require(len(rows)==len(PHASES),'phase coverage')

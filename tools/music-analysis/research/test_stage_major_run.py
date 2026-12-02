@@ -1,4 +1,4 @@
-import argparse,json,pathlib,tempfile,unittest,wave,sqlite3,sys
+import contextlib,argparse,json,pathlib,tempfile,unittest,wave,sqlite3,sys
 import stage_major,stage_major_run,stage_major_supervisor
 from stage_major import PHASES,WAV,sha,canonical,read_json,artifact,digest
 from stage_major_cpu import write
@@ -44,7 +44,7 @@ class Test(unittest.TestCase):
     def execute(self,guard=lambda n,w:None,validate=lambda *a:None):
         return stage_major.run(self.plan,self.d/'out',self.sources,{n:stage_major_run.phase_adapter(self.ctx,n) for n,_,_ in PHASES},guard,validate)
     def counts(self):
-        with sqlite3.connect(self.d/'out/orchestration.sqlite') as c:return tuple(c.execute('SELECT count(*) FROM '+t).fetchone()[0] for t in ('phase','completion'))
+        with contextlib.closing(sqlite3.connect(self.d/'out/orchestration.sqlite')) as c:return tuple(c.execute('SELECT count(*) FROM '+t).fetchone()[0] for t in ('phase','completion'))
     def test_adapter_chain(self):
         z=self.execute();self.assertEqual(z['status'],'CANDIDATE_ARTIFACTS_COMPLETE');self.assertEqual(self.counts(),(7,2))
         self.assertEqual([c['phase'] for c in self.host.calls],[n for n,_,_ in PHASES]);self.assertEqual([p['phase'] for p in self.ctx['phases']],[n for n,_,_ in PHASES])
@@ -54,7 +54,7 @@ class Test(unittest.TestCase):
             self.assertEqual(c['limits'],LIMITS[c['phase']]);self.assertEqual((c['arm'],c['config']),('stage-major','c'*64))
             self.assertEqual(c['request']['runtime'],H)
         t=self.ctx['phases'][2];self.assertEqual((t['unit_wall_ns'],t['child_wall_ns'],t['cpu_usage_usec'],t['alive_samples'],t['gpu_memory_peak_mib']),(100000,150,9,1,1))
-        with sqlite3.connect(self.d/'out/orchestration.sqlite') as c:
+        with contextlib.closing(sqlite3.connect(self.d/'out/orchestration.sqlite')) as c:
             for (name,) in c.execute('SELECT name FROM phase'):
                 receipt=json.loads(c.execute('SELECT receipt FROM phase WHERE name=?',(name,)).fetchone()[0])
                 self.assertEqual(receipt['terminal'],sha(self.d/'out'/('phase-'+name)/'supervision.json'))

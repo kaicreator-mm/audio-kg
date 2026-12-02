@@ -1,4 +1,4 @@
-import unittest,json,sqlite3
+import contextlib,unittest,json,sqlite3
 import test_stage_major
 from stage_major import canonical,digest
 from stage_major_compare import readback,compare,OBS
@@ -24,7 +24,7 @@ class Test(test_stage_major.Test):
         with self.assertRaises(ValueError):compare(a,b,self.plan)
     def test_readback_drift(self):
         self.assertEqual(self.execute()['status'],'CANDIDATE_ARTIFACTS_COMPLETE')
-        with sqlite3.connect(self.d/'out/orchestration.sqlite') as db:
+        with contextlib.closing(sqlite3.connect(self.d/'out/orchestration.sqlite')) as db:
             db.execute("UPDATE completion SET measurement='bad'")
         with self.assertRaises(ValueError):readback(self.d/'out',self.plan)
 if __name__=='__main__':unittest.main()

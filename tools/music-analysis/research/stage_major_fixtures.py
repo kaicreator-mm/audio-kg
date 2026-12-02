@@ -1,10 +1,12 @@
 """Deterministic synthetic sources for the stage-major end-to-end candidate.
 
-Integer arithmetic only (no floats, no numpy, no random state), so the bytes are
-identical on any host and Python version. Two tracks: a short one and a normal
-multi-segment one with a repeated section; both stereo 44.1k PCM16 inside the
-admitted <=120s/64MiB CPU profile. They are test signals, not music and not a
-model accuracy reference. No real audio, models or network. Never overwrite.
+Integer arithmetic only (no floats, no numpy, no random state), so the WAV
+payloads are identical on any host and Python version. The manifest is written
+as LF bytes for the same reason; a text-mode write would gain CRLF on a
+translating host (G1 P2-2). Two layouts: the sealed <=120s pair and a long
+pair; all tracks are stereo 44.1k PCM16. They are test signals, not music and
+not a model accuracy reference. No real audio, models or network. Never
+overwrite.
 """
 import array,json,pathlib,sys,wave
 from math import gcd
@@ -98,7 +100,7 @@ def generate(root,specs=SPECS):
         left,right=render(seconds,layout);p=root/(sid+'.wav');write_wav(p,left,right)
         rows.append({'id':sid,'file':p.name,'sha256':sha(p),'bytes':p.stat().st_size,'frames':len(left),'sample_rate':RATE,'channels':2,'sample_width':2,'seconds':seconds,'layout':layout,'sections':sections(seconds,layout)})
     m={'format':'stage-major-synthetic-fixtures/1','synthetic_only':True,'integer_arithmetic_only':True,'generator_sha256':sha(__file__),'files':rows}
-    (root/'manifest.json').write_text(canonical(m)+'\n',encoding='utf-8');return m
+    (root/'manifest.json').write_bytes((canonical(m)+'\n').encode('utf-8'));return m   # bytes, not text: LF on every host
 def verify(root):
     """Regenerate independently and compare every byte; the manifest alone proves nothing."""
     import tempfile
