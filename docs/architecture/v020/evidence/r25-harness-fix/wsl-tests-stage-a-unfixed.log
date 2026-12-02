@@ -1,0 +1,76 @@
+host=Nilar python=Python 3.14.4 utc=2026-12-02T17:47:33Z
+test_any_other_difference_is_found (test_engine_gpu_differential.Compare.test_any_other_difference_is_found) ... ok
+test_time_columns_are_not_compared (test_engine_gpu_differential.Compare.test_time_columns_are_not_compared) ... ok
+test_main_identical_over_all_tracks (test_engine_gpu_differential.Main.test_main_identical_over_all_tracks) ... FAIL
+test_main_refuses_fixture_bytes_that_differ_from_the_run (test_engine_gpu_differential.Main.test_main_refuses_fixture_bytes_that_differ_from_the_run) ... FAIL
+test_main_reports_a_mismatch_and_stops_at_the_first_track (test_engine_gpu_differential.Main.test_main_reports_a_mismatch_and_stops_at_the_first_track) ... FAIL
+test_difference_is_reported_not_retried (test_engine_gpu_differential.Orchestration.test_difference_is_reported_not_retried) ... ok
+test_identical_ledgers_and_cross_reuse (test_engine_gpu_differential.Orchestration.test_identical_ledgers_and_cross_reuse) ... ok
+test_missing_provenance_refused (test_engine_gpu_differential.Orchestration.test_missing_provenance_refused) ... ok
+
+======================================================================
+FAIL: test_main_identical_over_all_tracks (test_engine_gpu_differential.Main.test_main_identical_over_all_tracks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r25/tools/music-analysis/research/test_engine_gpu_differential.py", line 123, in test_main_identical_over_all_tracks
+    self.assertEqual((code,report['status'],report['error']),(0,'ENGINE_GPU_DIFFERENTIAL_IDENTICAL',None));self.assertEqual(err,'')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, 'ENGINE_GPU_DIFFERENTIAL_FAILED', "Att[66 chars]rt'") != (0, 'ENGINE_GPU_DIFFERENTIAL_IDENTICAL', None)
+
+First differing element 0:
+2
+0
+
+- (2,
+-  'ENGINE_GPU_DIFFERENTIAL_FAILED',
+?                           ^ - --
+
++ (0, 'ENGINE_GPU_DIFFERENTIAL_IDENTICAL', None)
+? +++                          ^^^^^^^    ++++++
+
+-  "AttributeError: 'types.SimpleNamespace' object has no attribute 'report'")
+
+======================================================================
+FAIL: test_main_refuses_fixture_bytes_that_differ_from_the_run (test_engine_gpu_differential.Main.test_main_refuses_fixture_bytes_that_differ_from_the_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r25/tools/music-analysis/research/test_engine_gpu_differential.py", line 137, in test_main_refuses_fixture_bytes_that_differ_from_the_run
+    self.assertEqual((code,report['status'],len(report['tracks'])),(2,'ENGINE_GPU_DIFFERENTIAL_FAILED',1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, 'ENGINE_GPU_DIFFERENTIAL_FAILED', 0) != (2, 'ENGINE_GPU_DIFFERENTIAL_FAILED', 1)
+
+First differing element 2:
+0
+1
+
+- (2, 'ENGINE_GPU_DIFFERENTIAL_FAILED', 0)
+?                                       ^
+
++ (2, 'ENGINE_GPU_DIFFERENTIAL_FAILED', 1)
+?                                       ^
+
+
+======================================================================
+FAIL: test_main_reports_a_mismatch_and_stops_at_the_first_track (test_engine_gpu_differential.Main.test_main_reports_a_mismatch_and_stops_at_the_first_track)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r25/tools/music-analysis/research/test_engine_gpu_differential.py", line 132, in test_main_reports_a_mismatch_and_stops_at_the_first_track
+    self.assertEqual((code,report['status'],report['error'],len(report['tracks'])),(3,'ENGINE_GPU_DIFFERENTIAL_MISMATCH',None,1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, 'ENGINE_GPU_DIFFERENTIAL_FAILED', "Att[69 chars]", 0) != (3, 'ENGINE_GPU_DIFFERENTIAL_MISMATCH', None, 1)
+
+First differing element 0:
+2
+3
+
++ (3, 'ENGINE_GPU_DIFFERENTIAL_MISMATCH', None, 1)
+- (2,
+-  'ENGINE_GPU_DIFFERENTIAL_FAILED',
+-  "AttributeError: 'types.SimpleNamespace' object has no attribute 'report'",
+-  0)
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.035s
+
+FAILED (failures=3)
+EXIT=1

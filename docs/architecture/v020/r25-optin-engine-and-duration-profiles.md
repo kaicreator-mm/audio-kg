@@ -255,6 +255,31 @@ engines); they found two defects of the harness itself (the status column, and
 provenance counted before cross reuse). It has not run on V100 and needs its
 own delta review before any GPU use.
 
+The independent review of this successor (audio-kg #225: ACCEPT_SCOPED,
+P0=0, P1=0, P2=1) found that `main()` could not run at all, and that the
+tests could not see it because they never called `main()`. Fixed in the
+successor commit after REVIEW_HEAD; two defects, the second masked by the
+first:
+
+1. `main()` iterated `run.report['tracks']`; the engine's `Run` has no
+   `report` attribute (the parsed report is a local of its constructor). It
+   now iterates `run.tracks`, the engine's own verified read-back table
+   (source sha256 -> id, observations, artifacts), in plan order.
+2. `main()` never created the per-track work directory, and the Producer's
+   `open_db` is a plain `sqlite3.connect` that does not create parents; with
+   the first defect gone the run would have closed on the first track with
+   `unable to open database file`.
+
+Both would have closed the harness before any GPU use, so no wrong result was
+possible; the harness simply could not run. Three tests now call `main()` end
+to end against a fake Producer and the fake engine above (POSIX only, since
+the private directory modes are part of what `main()` checks): identical over
+two tracks with one private work root per track, a mismatch reported with a
+stop at the first track, and fixture bytes that differ from the run refused.
+Run against the unfixed harness and against the first fix alone, the tests
+fail with the two errors above; with both fixes 8 tests pass. Logs under
+`docs/architecture/v020/evidence/r25-harness-fix/`.
+
 ## Seal under the long profile and its CPU-side validation (16:29–16:32Z)
 
 Four attempts on V100, each stopped by its own guard or by a real defect, the
@@ -329,13 +354,18 @@ cross-reuse. All modules parse as Python 3.10.
 1. Independent review of this successor as it stands: the code delta against
    the R23 branch, the CPU results above, the seal under the `long-360` spec
    and its CPU-side validation on 152 s and 360 s inputs, with the admission
-   of one bounded GPU batch: the long-duration stage-major run. The paired
+   of one bounded GPU batch: the long-duration stage-major run. **Done
+   2026-12-02:** audio-kg #225, ACCEPT_SCOPED (P0=0, P1=0, P2=1; the P2 is
+   the harness defect fixed above), LONG_DURATION_RUN_ADMISSION=ADMITTED for
+   one bounded GPU batch on CODE_HEAD `ed1a422` with `contract-long-3` under
+   nine mandatory conditions (#225 comment 7353469448). The paired
    <=120 s run on the R23 branch is done (`e2e-r23-3`, candidate 119.1 s
-   against baseline 128.2 s, outputs equal) and awaits its actual-result
-   review (audio-kg #224).
-2. After that admission: the long-duration stage-major run on V100 (Demucs,
+   against baseline 128.2 s, outputs equal); its actual-result review is
+   audio-kg #224 (ACCEPT_SCOPED, P2=3, closed on the R23 branch).
+2. Under that admission: the long-duration stage-major run on V100 (Demucs,
    Omni and Whisper at 152 s and 360 s) with real peak memory, temp disk and
-   per-phase time, then limits adjusted by measurement.
+   per-phase time, then its actual-result review, then limits adjusted by
+   measurement.
 3. The engine GPU-mode differential harness above, as a delta review that
    admits its run: first on the two sealed <=120 s tracks against the
    `e2e-r23-3` candidate arm's run, then on the long tracks against the

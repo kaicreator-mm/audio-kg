@@ -1,7 +1,7 @@
 """Operator harness for the engine's GPU-mode differential, without a GPU or
 the producer: the ledger comparison on real sqlite files, and the orchestration
 behind fake engines. The real run is the experiment itself."""
-import contextlib,sqlite3,tempfile,time,unittest,pathlib
+import contextlib,hashlib,io,json,os,sqlite3,sys,tempfile,time,types,unittest,pathlib
 import engine_gpu_differential as g
 P=pathlib.Path
 H='h'*64
@@ -80,4 +80,60 @@ class Orchestration(unittest.TestCase):
     def test_missing_provenance_refused(self):
         self.eng.write_provenance=False
         with self.assertRaisesRegex(ValueError,'provenance'):self.run_it()
+@unittest.skipIf(os.name!='posix','the private directory modes main() requires are POSIX only')
+class Main(unittest.TestCase):
+    """main() as the operator runs it, with a fake producer and the fake engine
+    above: argument parsing, pins, the per-track loop, the report and the exit
+    codes. These tests stop short of nothing in main(); the orchestration tests
+    alone left two main()-only defects unseen (review #225, finding P2-1)."""
+    def setUp(self):
+        t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.d=P(t.name).resolve()
+        self.eng=Engine();uni=Unified(self.eng);uni.plan_config=lambda xx:{'mode':'gpu'};uni.identity=lambda kind,cfg:'i'*64
+        self.fx=self.d/'fixtures';self.fx.mkdir();self.tracks={}
+        for sid in ('synthetic-a','synthetic-b'):
+            p=self.fx/(sid+'.wav');p.write_bytes(sid.encode()*9);self.tracks[hashlib.sha256(p.read_bytes()).hexdigest()]={'id':sid}
+        producer=self.d/'producer';producer.mkdir();(producer/'SHA256SUMS').write_bytes(b'producer pins\n');(producer/'stage_major_engine.py').write_bytes(b'# stand-in for the engine module\n')
+        uni.__file__=str(producer/'unified.py')   # main() checks where unified and acoustic were imported from
+        run=types.SimpleNamespace(tracks=self.tracks,plan='p'*64,git={'head':'h'*40},root=self.d)
+        def mod(name,**attrs):
+            m=types.ModuleType(name);m.__dict__.update(attrs);return m
+        engine=mod('stage_major_engine',Run=lambda *a:run,__file__=str(producer/'stage_major_engine.py'),serving=self.eng.serving)
+        kr=mod('runtime',APPROVED_REFERENCE_DIGESTS=[],load=lambda:None);kc=types.ModuleType('knowledge_consumption');kc.runtime=kr
+        fake={'unified':uni,'acoustic':mod('acoustic',__file__=str(producer/'acoustic.py')),'language_profile':mod('language_profile',load=lambda path:{'asr_backends':['whisper'],'knowledge':False}),
+              'shared_pipeline.stage_major_engine':engine,'knowledge_consumption':kc,'knowledge_consumption.runtime':kr}
+        pkg=types.ModuleType('shared_pipeline');pkg.stage_major_engine=engine;fake['shared_pipeline']=pkg
+        before={k:sys.modules.get(k) for k in fake};sys.modules.update(fake)
+        def restore():
+            for k,v in before.items():
+                if v is None:sys.modules.pop(k,None)
+                else:sys.modules[k]=v
+        self.addCleanup(restore);self.addCleanup(os.umask,os.umask(0o077))
+        self.profile=self.d/'profile.json';self.profile.write_bytes(b'{"stand-in": "language profile"}')
+        self.out=self.d/'out';report=self.d/'run-report.json';report.write_bytes(b'{}');config=self.d/'config.json';config.write_bytes(b'{}')
+        self.argv=['engine_gpu_differential.py','--run-report',str(report),'--report-sha256','r'*64,'--config',str(config),'--config-sha256','c'*64,'--fixtures',str(self.fx),'--out',str(self.out),
+                   '--producer',str(producer),'--gpu-root',str(self.d/'gpu'),'--omni-root',str(self.d/'omni'),'--profile',str(self.profile),'--profile-sha256',g.sha(self.profile)]
+    def call(self):
+        out,err=io.StringIO(),io.StringIO();argv=sys.argv;sys.argv=self.argv
+        try:
+            with contextlib.redirect_stdout(out),contextlib.redirect_stderr(err):code=g.main()
+        finally:sys.argv=argv
+        return code,json.loads(out.getvalue()),json.loads((self.out/'report.json').read_text()),err.getvalue()
+    def test_main_identical_over_all_tracks(self):
+        code,printed,report,err=self.call()
+        self.assertEqual((code,report['status'],report['error']),(0,'ENGINE_GPU_DIFFERENTIAL_IDENTICAL',None));self.assertEqual(err,'')
+        self.assertEqual((printed['status'],printed['tracks']),('ENGINE_GPU_DIFFERENTIAL_IDENTICAL',2))
+        self.assertEqual(printed['sha256'],g.sha(self.out/'report.json'));self.assertEqual(report['acceptedClaims'],0)
+        self.assertEqual(report['pins']['harness_sha256'],g.sha(g.__file__));self.assertEqual(report['pins']['run_report_sha256'],'r'*64);self.assertFalse(report['knowledge_enabled'])
+        for sid in ('synthetic-a','synthetic-b'):   # one private work root per track, holding the two ledgers
+            w=self.out/sid;self.assertTrue(w.is_dir() and w.stat().st_mode&0o077==0,w);self.assertEqual(sorted(p.name for p in w.iterdir() if p.suffix=='.sqlite'),['original.sqlite','served.sqlite'])
+    def test_main_reports_a_mismatch_and_stops_at_the_first_track(self):
+        self.eng.serve_equal=False
+        code,printed,report,err=self.call()
+        self.assertEqual((code,report['status'],report['error'],len(report['tracks'])),(3,'ENGINE_GPU_DIFFERENTIAL_MISMATCH',None,1))
+        self.assertEqual(report['tracks'][0]['difference'],{'tables':['stage']});self.assertFalse((self.out/'synthetic-b').exists())
+    def test_main_refuses_fixture_bytes_that_differ_from_the_run(self):
+        (self.fx/'synthetic-b.wav').write_bytes(b'other bytes')
+        code,printed,report,err=self.call()
+        self.assertEqual((code,report['status'],len(report['tracks'])),(2,'ENGINE_GPU_DIFFERENTIAL_FAILED',1))
+        self.assertIn('fixture bytes differ from the run: synthetic-b',report['error']);self.assertIn('ValueError',err)
 if __name__=='__main__':unittest.main()

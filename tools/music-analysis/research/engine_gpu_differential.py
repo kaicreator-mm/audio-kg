@@ -104,9 +104,10 @@ def main():
     write=lambda:(out/'report.json').write_bytes((json.dumps(report,sort_keys=True,indent=1,default=str)+'\n').encode())
     code=0
     try:
-        for t in run.report['tracks']:
-            src=P(x.fixtures)/(t['id']+'.wav');require(src.is_file() and sha(src)==t['source_sha256'],'fixture bytes differ from the run: '+t['id'])
-            r=differential(unified,engine,run,xx,cfg,src,out/t['id']);report['tracks'].append(r);write()
+        for h,t in sorted(run.tracks.items(),key=lambda kv:kv[1]['id']):   # the engine's read-back table (source sha256 -> id, observations, artifacts), in plan order
+            sid=t['id'];src=P(x.fixtures)/(sid+'.wav');require(src.is_file() and sha(src)==h,'fixture bytes differ from the run: '+sid)
+            work=out/sid;work.mkdir(mode=0o700)   # fresh with the report directory; unified.open_db does not create parents
+            r=differential(unified,engine,run,xx,cfg,src,work);report['tracks'].append(r);write()
             if 'difference' in r:report['status']='ENGINE_GPU_DIFFERENTIAL_MISMATCH';code=3;break
         if code==0:report['status']='ENGINE_GPU_DIFFERENTIAL_IDENTICAL'
     except Exception as e:
