@@ -137,6 +137,26 @@ the seal scripts).
   result exists (#230).
 - Sealing is not an admission, and this candidate is not reviewed.
 
+## The paired ≤120 s run, prepared and rehearsed (21:01Z, 2026-12-02); not admitted, not run
+
+Its driver `akg-v100-r28-120-run.sh` (sha256 `e23d73c3…`) is the long
+paired run's driver with the identities of this head: `contract-120`,
+`fixtures-120`, `cpu-only-validation-120` as the warm-up, CODE_HEAD
+`914110e`. Two rehearsals on the host (`PRECHECK_ONLY`; no arm, no GPU):
+
+- `precheck-120-1` stopped at the WAV pin: the derivation had mistyped one
+  hash of `synthetic-b.wav` (`…c376686f…` for `…c37f686f…`). The pin did its
+  work; the hash is now taken from the fixture record, never typed.
+- `precheck-120-2` passed: clone at CODE_HEAD, clean; config, plan, manifest,
+  validation report and guards equal to their pins; both WAVs equal to the
+  record; fixtures verified with this head's generator; the numba cache of
+  the seal unchanged since the validation (76 files, 3,658,275 bytes,
+  digest `63237d04…`, nothing newer than the validation's report); four locks
+  free; the idle rule satisfied.
+
+Evidence: `evidence/r28-integration-candidate/paired-120-prep/` (the driver
+with its launch, fetch and post scripts, the derivation, both rehearsals).
+
 ## Order from here
 
 1. The verdicts of #230 and #231; the runs they admit, each with its own
