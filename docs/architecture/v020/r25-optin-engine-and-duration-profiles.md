@@ -189,6 +189,38 @@ Not verified by any of this: the engine's GPU-mode path (stems and ASR served
 through it); any long-duration GPU phase (Demucs, Omni, Whisper at 152 s or
 360 s); any speedup of anything.
 
+## Two corrections carried over from the paired run (2026-12-02)
+
+Both change executed scripts of the stage-major entry, so they take effect
+only under a new seal; neither was made between the admission of `e2e-r23-3`
+and that run.
+
+- **Three idle readings before a model phase (G1/G1b P2-3).** The producer
+  waits for three consecutive idle readings before it loads a model
+  (`unified.gpu_stage_guard`: up to 30 samples 2 s apart); the entry's guard
+  took one. `settled()` now counts consecutive idle readings, a soft
+  utilization reading restarts the count, and the guard before each model
+  phase (Demucs, Omni, Whisper) asks for three, as the producer does. Every
+  other guard asks for one, as before. If the bound ends on an idle reading
+  that is not the third in a row, the guard reports `GPU_NOT_SETTLED` and
+  the batch stops, because the last snapshot alone would look idle. Cost:
+  about half a second before each of the three model phases, the same in
+  both arms.
+- **Anonymous and file memory kept apart.** In `e2e-r23-3` the candidate's
+  Demucs unit peaked at 4558 MiB where the same code had peaked at 1134 MiB
+  in `e2e-r23-2`; the likely cause, file pages of libraries charged to the
+  unit, could not be shown because `memory.peak` sums both. Every live
+  sample now carries `anon` and `file` from `memory.stat`, and the telemetry
+  reports `alive_anon_peak` and `alive_file_peak` next to
+  `alive_memory_current_peak`.
+
+Tests: the settle sequences (`need=3`, soft reading restarts the count, the
+bound without three in a row) and the guard's cases (three model phases
+before, one elsewhere, `GPU_NOT_SETTLED` on a short streak) in
+`test_stage_major_run.py`; `anon`/`file` in every live sample and the two
+peaks in the real transient-unit probe. Local WSL: research 65 OK (5 skipped
+for FFmpeg), probe 5 OK, engine 9 OK (3 skipped).
+
 ## Tests
 
 Local WSL Ubuntu (Python 3.14.4, systemd 259, cgroup v2): 60 stage_major tests

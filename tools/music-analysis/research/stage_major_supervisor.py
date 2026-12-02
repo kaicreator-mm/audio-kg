@@ -22,6 +22,11 @@ def cg_read(group):
     z={'group':group,'memory.max':text('memory.max'),'memory.swap.max':text('memory.swap.max'),'pids.max':text('pids.max'),'cgroup.procs':text('cgroup.procs').split(),'cpu.stat':dict(l.split() for l in text('cpu.stat').splitlines())}
     for n in ('memory.current','memory.peak','memory.swap.peak','pids.current','pids.peak','runtime.max','memory.events'):
         if (d/n).is_file():z[n]=text(n)
+    # memory.peak counts file pages charged to the unit as well as anonymous
+    # memory (e2e-r23-3: a Demucs unit peaked 4.5 GiB with the same code that
+    # had peaked 1.1 GiB before other projects evicted the library pages).
+    # The two are kept apart in every live sample.
+    if (d/'memory.stat').is_file():z['memory.stat']={w[0]:int(w[1]) for w in (l.split() for l in text('memory.stat').splitlines()) if w[0] in ('anon','file')}
     return z
 def cg_limits(z):
     """Effective bounds from the group's own files; 'max' is never a bound."""
@@ -51,7 +56,7 @@ def populated(path):
 def live(group):
     """Supervisor-side sample of the running child's unit cgroup."""
     z=cg_read(group)
-    return {'memory_current':int(z['memory.current']),'memory_peak':int(z.get('memory.peak','0')),'pids_current':int(z.get('pids.current','0')),'procs':len(z['cgroup.procs']),'limits':cg_limits(z),'runtime_max':z.get('runtime.max'),'cpu_usage_usec':int(z['cpu.stat']['usage_usec'])}
+    return {'memory_current':int(z['memory.current']),'memory_peak':int(z.get('memory.peak','0')),'pids_current':int(z.get('pids.current','0')),'procs':len(z['cgroup.procs']),'limits':cg_limits(z),'runtime_max':z.get('runtime.max'),'cpu_usage_usec':int(z['cpu.stat']['usage_usec']),'anon':z.get('memory.stat',{}).get('anon'),'file':z.get('memory.stat',{}).get('file')}
 def gpu_sample(runner):
     """Whole-device facts; allocator figures are reported separately by the child."""
     m,u=runner(['nvidia-smi','--query-gpu=memory.used,utilization.gpu','--format=csv,noheader,nounits']).strip().split(',')
@@ -163,12 +168,13 @@ def telemetry(work):
     rows=[json.loads(l) for l in (work/'resource-samples.jsonl').read_text().splitlines() if l.strip()]
     mono=lambda z,k:int(z[k]) if z.get(k,'').isdigit() else None
     a,b=mono(start,'ExecMainStartTimestampMonotonic'),mono(end,'ExecMainExitTimestampMonotonic')
-    alive=[r for r in rows if r.get('alive')];g=[r for r in rows if 'gpu_memory_used_mib' in r];t=[r['tree_bytes'] for r in rows if 'tree_bytes' in r]
+    alive=[r for r in rows if r.get('alive')];g=[r for r in rows if 'gpu_memory_used_mib' in r];t=[r['tree_bytes'] for r in rows if 'tree_bytes' in r];split=[r for r in alive if isinstance(r.get('anon'),int)]
     peak=lambda xs,k:max(x[k] for x in xs) if xs else None
     return {'unit':launch['unit'],'invocation_id':cg['invocation_id'],'launch_ns':launch['launch_ns'],'unit_wall_ns':(b-a)*1000 if a is not None and b is not None and b>=a else None,
             'child_wall_ns':cg['child_wall_ns'],'child_returncode':cg['child_returncode'],'cpu_usage_usec':cg['cpu_usage_usec'],'cpu_user_usec':cg['cpu_user_usec'],'cpu_system_usec':cg['cpu_system_usec'],
             'children_user_s':cg['children_user_s'],'children_system_s':cg['children_system_s'],'memory_peak':cg['memory_peak'],'swap_peak':cg['swap_peak'],'pids_peak':cg['pids_peak'],
             'effective_limits':{k:cg[k] for k in ('memory_max','memory_swap_max','tasks_max')},'alive_samples':len(alive),'alive_memory_current_peak':peak(alive,'memory_current'),'alive_procs_max':peak(alive,'procs'),
+            'alive_anon_peak':peak(split,'anon'),'alive_file_peak':peak(split,'file'),
             'alive_runtime_max':sorted({a['runtime_max'] for a in alive if a['runtime_max'] is not None}),'gpu_samples':len(g),'gpu_memory_peak_mib':peak(g,'gpu_memory_used_mib'),'gpu_util_max_pct':peak(g,'gpu_util_pct'),
             'tree_bytes_peak':max(t) if t else None,'manager_terminal':{k:end.get(k) for k in EXTRA}}
 if __name__=='__main__':

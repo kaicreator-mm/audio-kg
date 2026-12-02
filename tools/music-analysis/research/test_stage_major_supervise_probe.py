@@ -28,6 +28,9 @@ class Test(unittest.TestCase):
         t=self.s.telemetry(self.work);self.assertEqual(t['invocation_id'],o['invocation_id'])
         self.assertTrue(t['child_wall_ns']>10**9 and t['unit_wall_ns']>=t['child_wall_ns'] and t['cpu_usage_usec']>0 and t['alive_samples']>=1 and t['gpu_samples']==0,t)
         self.assertTrue(t['memory_peak']>=t['alive_memory_current_peak']>0 and t['pids_peak']>=2 and t['tree_bytes_peak']>=2,t)
+        # memory.peak counts anonymous memory and file pages together; the live samples keep them apart.
+        live=[r for r in (json.loads(l) for l in (self.work/'resource-samples.jsonl').read_text().splitlines() if l.strip()) if r.get('alive')]
+        self.assertTrue(live and all(isinstance(r.get('anon'),int) and isinstance(r.get('file'),int) for r in live) and 0<t['alive_anon_peak']<=t['alive_memory_current_peak'] and t['alive_file_peak'] is not None,t)
         self.assertEqual(read_json(self.work/'manager-end.json')['RuntimeMaxUSec'],'20s')
         self.assertEqual(t['manager_terminal']['ExecMainExitTimestampMonotonic'].isdigit(),True)
         self.assertEqual(read_json(self.work/'manager-retired.json')['ActiveState'],'inactive');self.assertEqual(read_json(self.work/'cgroup-start.json')['invocation_id'],o['invocation_id'])

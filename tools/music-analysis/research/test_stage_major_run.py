@@ -103,6 +103,37 @@ class Test(unittest.TestCase):
             self.assertEqual((len(got),gpu(s)),(5,['GPU_NOT_IDLE']))              # never settles within the bound: busy
             r,c=host([(0,0)]);s,got=h.settled([self.d],r,procs=[])
             self.assertEqual((len(got),gpu(s)),(1,[]))                              # already idle: a single sample
+    @unittest.skipUnless(sys.platform.startswith('linux'),'/proc host required')
+    def test_three_idle_readings_before_a_model_phase(self):
+        # The producer waits for three idle readings before it loads a model
+        # (unified.gpu_stage_guard; G1/G1b P2-3). The guard before a model phase
+        # asks for the same count; every other guard asks for one.
+        import stage_major_host as h
+        def host(seq):
+            calls=[]
+            def runner(args,timeout=20):
+                if args[0]=='nvidia-smi' and 'memory.total' in ' '.join(args):
+                    m,u=seq[min(len(calls),len(seq)-1)];calls.append(1);return 'Tesla V100-SXM2-16GB, %d, 16384, %d\n'%(m,u)
+                return ''
+            return runner,calls
+        with unittest.mock.patch.object(h.time,'sleep',lambda s:None):
+            r_,c=host([(0,16),(0,0),(0,5),(0,0),(0,0),(0,0)]);s,got=h.settled([self.d],r_,procs=[],need=3)
+            self.assertEqual(([x['utilization_pct'][0] for x in got],len(c)),([16,0,5,0,0,0],6))   # a soft reading restarts the count
+            r_,c=host([(0,10),(0,0)]*3);s,got=h.settled([self.d],r_,procs=[],samples=6,need=3)
+            self.assertEqual((len(got),len(c)),(6,6))                                                # never three in a row: the bound, not idle
+        # The guard: the bound may end on an idle reading that is not the third in a row.
+        clean={'gpu':[{'name':'Tesla V100-SXM2-16GB','memory_used_mib':0,'memory_total_mib':16384,'utilization_pct':0}],'compute_apps':[],'running_units':[],'mem_available_bytes':20*1024**3,'disk_free_bytes':{'/x':100*1024**3},'foreign_processes':[],'pipeline_processes':[]}
+        reading=lambda u:{'utc':'t','memory_used_mib':[0],'utilization_pct':[u],'compute_apps':0}
+        for name,when,seen,expect in (('demucs','before',[reading(10),reading(0),reading(0)],'GPU_NOT_SETTLED'),('omni','before',[reading(10),reading(0),reading(0)],'GPU_NOT_SETTLED'),('whisper','before',[reading(10)]*3+[reading(0)]*3,None),('demucs','after',[reading(10),reading(0)],None),('cpu','before',[reading(10),reading(0)],None),('stem_cpu','before',[reading(10),reading(0)],None)):
+            asked=[]
+            def fake(roots,need=1):asked.append(need);return clean,seen
+            log=self.d/('%s-%s.jsonl'%(name,when))
+            with unittest.mock.patch.object(stage_major_run,'settled',fake):
+                if expect:
+                    with self.assertRaisesRegex(ValueError,expect):stage_major_run.Guard(open(log,'w',encoding='utf-8'),[self.d])(name,when)
+                    self.assertEqual(json.loads(log.read_text().splitlines()[-1])['conflicts'],[expect])
+                else:stage_major_run.Guard(open(log,'w',encoding='utf-8'),[self.d])(name,when)
+            self.assertEqual(asked,[3 if (when=='before' and name in stage_major_run.GPU_PHASES) else 1],(name,when,asked))
     @unittest.skipUnless(sys.platform.startswith('linux'),'flock')
     def test_locks_all_or_none(self):
         files={k:self.d/(k+'.lock') for k in ('shared','mt_pipeline','mt_batch','akg_manual')}

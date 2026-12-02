@@ -13,7 +13,7 @@ sys.path.insert(0,str(P(__file__).resolve().parent))
 import stage_major,stage_major_boundary,stage_major_supervisor
 from stage_major import PHASES,artifact,canonical,check_duration,digest,read_json,require,sha,verify_roles,check_plan,plan_duration
 from stage_major_cpu import write,final_check
-from stage_major_host import Busy,Locks,conflicts,settled,tree_bytes
+from stage_major_host import Busy,Locks,conflicts,settled,tree_bytes,IDLE_NEEDED
 ARMS=('stage-major','original-isolated');GPU_PHASES=('demucs','omni','whisper');CPU_PHASES=('cpu','prepare','stem_cpu','finalize')
 def pinned(path,h):
     require(sha(path)==h,'file pin: '+P(path).name);return read_json(path)
@@ -67,10 +67,16 @@ class Guard:
     """Actual host check at every phase boundary; busy or unknown stops the batch.
     GPU memory in use or a compute process is busy at once; a utilization
     reading above zero with neither of those is re-sampled a bounded number of
-    times (NVML lag), and every reading is kept in the evidence."""
+    times (NVML lag), and every reading is kept in the evidence. Before a
+    model phase three idle readings in a row are required, as the producer
+    requires before it loads a model (G1/G1b P2-3); elsewhere one."""
     def __init__(self,log,roots):self.log=log;self.roots=roots
     def __call__(self,name,when):
-        s,seen=settled(self.roots);f=conflicts(s)
+        need=IDLE_NEEDED if when=='before' and name in GPU_PHASES else 1
+        s,seen=settled(self.roots,need=need);f=conflicts(s)
+        quiet=lambda x:not x['compute_apps'] and x['memory_used_mib']==[0] and x['utilization_pct']==[0]
+        # The bound may end on an idle reading that is not the third in a row.
+        if 'GPU_NOT_IDLE' not in f and (len(seen)<need or not all(quiet(x) for x in seen[-need:])):f.append('GPU_NOT_SETTLED')
         self.log.write(canonical({'phase':name,'when':when,'conflicts':f,'gpu_samples':seen,'snapshot':s})+'\n');self.log.flush()
         require(not f,'HOST_BUSY '+name+'/'+when+': '+','.join(f))
 def fresh_private(*paths):
