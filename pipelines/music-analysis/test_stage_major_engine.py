@@ -131,9 +131,10 @@ class Differential(unittest.TestCase):
             for table in ('stage','stage_binding','stage_origin','source','source_origin'):self.assertEqual(self.rows(a,table),self.rows(b,table),table)
             self.assertEqual(sorted(s.served[h]),['acoustic','harmony_structure','production'])
             prov=b.execute('SELECT engine,run_plan,stages,served FROM engine_provenance').fetchall();self.assertEqual(len(prov),1);self.assertEqual((prov[0][0],prov[0][1]),(e.ENGINE,fx.pid))
+            self.assertEqual(sorted(r[0] for r in b.execute('SELECT status FROM attempt').fetchall()),['DONE']*3)   # the engine wrote all three stages itself
             # Original engine on the stage-major ledger and the other way round: only reuse.
             unified.track(a,'source',self.src,self.d,self.x,self.cfg);unified.track(b,'source',self.src,self.d,self.x,self.cfg)
-        self.assertEqual({r[0] for r in b.execute('SELECT status FROM attempt').fetchall()},{'REUSED'})
-        self.assertEqual(sorted(r[0] for r in a.execute('SELECT status FROM attempt').fetchall()),['DONE','DONE','DONE','REUSED','REUSED','REUSED'])
+        # attempt is keyed by (source, stage) and overwritten in place: three REUSED rows each.
+        for db in (a,b):self.assertEqual(sorted(r[0] for r in db.execute('SELECT status FROM attempt').fetchall()),['REUSED']*3)
         for table in ('stage','stage_binding','stage_origin'):self.assertEqual(self.rows(a,table),self.rows(b,table),table)
 if __name__=='__main__':unittest.main()
