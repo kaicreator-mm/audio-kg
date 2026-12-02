@@ -42,10 +42,12 @@ CODE_HEAD `914110e` (tree `3f8fc78f…`):
 The only executable difference from either parent is the merged harness
 itself (sha256 of the CODE_HEAD blob `f648a762…`).
 
-Offline on the merged tree (WSL, Python 3.14.4): harness tests 17 OK; the
-research suite by module list 177 OK, 7 skipped for FFmpeg; engine 9 OK,
-3 skipped; pyflakes clean; both harness modules parse as Python 3.10.
-The harness's `Main` fixture now writes a manifest, as `main()` requires
+Offline on the merged tree (WSL, Python 3.14.4): harness tests 17 ran, 17
+OK; the research suite by module list 187 ran, 180 OK, 7 skipped for FFmpeg;
+the engine suite 9 ran, 6 OK, 3 skipped; pyflakes clean; both harness modules
+parse as Python 3.10. (Counts as the logs state them; this paragraph first
+said "177 OK" for the research suite.) The
+harness's `Main` fixture now writes a manifest, as `main()` requires
 since R27, and a new test covers an admitted-shaped source name, bytes that
 differ from the run under a manifest name, and a run track the manifest does
 not name. Logs: `evidence/r28-integration-candidate/offline/`.
@@ -133,8 +135,21 @@ the seal scripts).
   only at 152 s and 360 s (the long batch), and on the CPU at 4 s and 96 s
   (the validation above, GPU phases as stand-ins). A paired ≤120 s run with
   the GPU phases at this head has not been made; it needs its own admission.
-- **Row identity of the two engines is not shown** (#231), and no real-song
-  result exists (#230).
+- **Row identity of the two engines was not shown when this candidate was
+  built** (#231); its second run has since ended
+  `ENGINE_GPU_DIFFERENTIAL_IDENTICAL` on the two sealed <=120 s tracks, and
+  is recorded on the R25 branch (commit `fec94a1`, documents and evidence
+  only, after this candidate's R25 parent). No real-song result existed when
+  this candidate was built (#230); the second real-song sequence is running
+  under #230's readmission while this is written, on the R27 head, and its
+  outcome is not part of this record.
+- **Both lines were reviewed after this candidate was built**, with no
+  change to either line's code: #230 (comment 7359756624) accepted the fix
+  and the long-duration batch's result; #231 (comment 7359691850) accepted
+  the first harness run's result and the binding (three P2, documentation
+  and evidence level, closed on the R25 branch in `fec94a1`) and admitted
+  the second run. What each verdict carried to the heads it reviewed, this
+  candidate has only through the byte identities above.
 - Sealing is not an admission, and this candidate is not reviewed.
 
 ## The paired ≤120 s run, prepared and rehearsed (21:01Z, 2026-12-02); not admitted, not run
@@ -159,8 +174,10 @@ with its launch, fetch and post scripts, the derivation, both rehearsals).
 
 ## Order from here
 
-1. The verdicts of #230 and #231; the runs they admit, each with its own
-   actual-result review.
+1. The verdicts of #230 and #231 — given on 2026-12-02 (21:46Z and 21:43Z),
+   neither requiring a change to either line's code; the runs they admit:
+   `harness-2` done (identical), `real-r27-2` dispatched at 21:50Z; each
+   with its own actual-result review.
 2. A delta review of this candidate: the merge, the byte identities above,
    the seal; with the admission of one paired ≤120 s GPU run at this head
    under `contract-120`.
