@@ -141,6 +141,18 @@ class Test(unittest.TestCase):
         r3,expected3,rows3=self.root(3)   # a root with more sources than this admission allows
         with self.assertRaisesRegex(ValueError,'track set/order'):make_admitted_plan(cfg,csha,r3/'manifest.json',rp,rsha)
         with self.assertRaisesRegex(ValueError,'fixture manifest'):make_plan(cfg,csha,m)   # the synthetic builder refuses an admitted manifest
+    def test_entry_binds_the_admission_by_both_pins(self):
+        # Finding P2-1 of review #226: --admission-sha was declared and never read.
+        import argparse,stage_major_run as sr
+        a=receipt();rp=self.d/'admission.json';rp.write_text(dump(a),encoding='utf-8');rsha=sha(rp)
+        p={'admission':{'issue':226,'comment_id':'7280000000','receipt_sha256':rsha}}
+        self.assertEqual(sr.admitted_receipt(argparse.Namespace(admission=rp,admission_sha=rsha),p,'f'*64,'d'*40,'e'*40),a)
+        with self.assertRaisesRegex(ValueError,'--admission and --admission-sha'):sr.admitted_receipt(argparse.Namespace(admission=None,admission_sha=rsha),p,'f'*64,'d'*40,'e'*40)
+        with self.assertRaisesRegex(ValueError,'--admission and --admission-sha'):sr.admitted_receipt(argparse.Namespace(admission=rp,admission_sha=None),p,'f'*64,'d'*40,'e'*40)
+        with self.assertRaisesRegex(ValueError,'file pin'):sr.admitted_receipt(argparse.Namespace(admission=rp,admission_sha='0'*64),p,'f'*64,'d'*40,'e'*40)   # the file is not what the operator said
+        with self.assertRaisesRegex(ValueError,'differs from the plan pin'):sr.admitted_receipt(argparse.Namespace(admission=rp,admission_sha=rsha),p|{'admission':p['admission']|{'receipt_sha256':'0'*64}},'f'*64,'d'*40,'e'*40)   # not what the plan pins
+        with self.assertRaisesRegex(ValueError,'admission identity'):sr.admitted_receipt(argparse.Namespace(admission=rp,admission_sha=rsha),p|{'admission':p['admission']|{'comment_id':'1'}},'f'*64,'d'*40,'e'*40)
+        with self.assertRaisesRegex(ValueError,'not for this code and config'):sr.admitted_receipt(argparse.Namespace(admission=rp,admission_sha=rsha),p,'0'*64,'d'*40,'e'*40)
     @unittest.skipIf(os.name!='posix','POSIX file modes')
     def test_coordinator_runs_an_admitted_plan(self):
         import stage_major

@@ -38,6 +38,16 @@ def bind(cfg,config_sha):
     require(P(shutil.which('ffmpeg') or '').resolve()==P(cfg['ffmpeg']).resolve() and P(shutil.which('ffprobe') or '').resolve()==P(cfg['ffprobe']).resolve(),'decoder PATH')
     require(sha(cfg['ffmpeg'])==cfg['cpu_pins']['ffmpeg_sha256'] and sha(cfg['ffprobe'])==cfg['cpu_pins']['ffprobe_sha256'] and sha(P(cfg['producer'])/'SHA256SUMS')==cfg['cpu_pins']['producer_sha256sums'],'decoder/producer pins')
     return script_dir
+def admitted_receipt(x,plan,config_sha,head,tree):
+    """The private admission receipt of an admitted plan, bound twice: by the
+    operator's --admission-sha and by the plan's own pin of the same bytes, and
+    issued for exactly this code and this config."""
+    import stage_major_admitted
+    require(getattr(x,'admission',None) and getattr(x,'admission_sha',None),'an admitted plan needs --admission and --admission-sha')
+    admission=pinned(x.admission,x.admission_sha);require(x.admission_sha==plan['admission']['receipt_sha256'],'--admission-sha differs from the plan pin')
+    require(admission.get('issue')==plan['admission']['issue'] and admission.get('comment_id')==plan['admission']['comment_id'],'admission identity')
+    stage_major_admitted.check_receipt(admission,config_sha,head,tree)
+    return admission
 def sealed(x):
     cfg=pinned(x.config,x.config_sha);plan=pinned(x.plan,x.plan_sha);check_plan(plan)
     require(plan['profile_sha256']==cfg['profile_sha256'] and plan['phase_runtime']=={n:digest({'config':x.config_sha,'phase':n}) for n,_,_ in PHASES},'plan/config binding')
@@ -48,11 +58,7 @@ def sealed(x):
     if plan['format']==ADMITTED_FORMAT:
         # Admitted real contents: the private admission receipt the plan pins,
         # which must have been issued for exactly this code and this config.
-        import stage_major_admitted
-        require(getattr(x,'admission',None),'an admitted plan needs --admission and --admission-sha')
-        admission=pinned(x.admission,plan['admission']['receipt_sha256'])
-        require(admission.get('issue')==plan['admission']['issue'] and admission.get('comment_id')==plan['admission']['comment_id'],'admission identity')
-        stage_major_admitted.check_receipt(admission,x.config_sha,cfg['git']['head'],cfg['git']['tree'])
+        admission=admitted_receipt(x,plan,x.config_sha,cfg['git']['head'],cfg['git']['tree'])
         sources,msha=stage_major_admitted.load(x.fixtures,admission)
     else:sources,msha=stage_major_fixtures.load(x.fixtures)
     require(msha==plan['source_manifest_sha256'] and all(sources[t['id']].stat().st_size<=plan_duration(plan)['max_bytes'] for t in plan['tracks']),'fixtures')
