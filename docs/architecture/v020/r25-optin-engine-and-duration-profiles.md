@@ -4,9 +4,10 @@ Base: R23 code e6de650fc5fa54ec5dddce68896d243c965b6bc7 (branch
 research/v0.2.0-a2-r23-e2e-execution-candidate). The R23 seal, its actual
 CPU-side validation and the G1 review continue on that branch and on that
 exact commit; this successor adds the two pieces of work that do not depend on
-it, plus the inherited browser item. Nothing in this step ran on V100, loaded a
-model or used the GPU: V100 was left to MT-Pruning per Owner instruction. All
-of it is implemented and offline-tested only.
+it, plus the inherited browser item. Everything here was implemented and
+tested offline first, while V100 was left to MT-Pruning; after that host was
+released the CPU-only parts ran there for real (section "Actual V100
+results"). No model was loaded and the GPU was not used in this step.
 
 ## A. Opt-in stage-major engine (batch 4 core)
 
@@ -49,7 +50,7 @@ written by the original engine and one written through the engine must have
 identical `stage`, `stage_binding`, `stage_origin`, `source` and `source_origin`
 rows, and the original `verify_completion` plus `replay.snapshot` must accept
 the result. That differential test needs FFprobe/FFmpeg and the real feature
-stack and has not run yet; it runs on V100 first.
+stack; it passed on V100 in CPU mode (section "Actual V100 results").
 
 ## B. Whole-song duration profiles (batch 3)
 
@@ -78,8 +79,9 @@ truncation anywhere:
   bytes, complete payload equality for all three stages, with wall, stage time,
   peak RSS, cgroup peak, retained arrays and buffered decode bytes.
 
-Not done: the probe itself, the <=120 s re-equality under the new candidate
-code, and the sealed long-duration pipeline run (GPU) are all V100 work.
+The probe and the <=120 s re-equality under the new candidate code ran on
+V100 (section "Actual V100 results"); the sealed long-duration pipeline run
+(GPU) has not.
 
 ## C. Browser P2 (inherited) closed with actual evidence
 
@@ -107,21 +109,91 @@ corpus. Real-song validation therefore has to stay inside those 11 under its
 own scoped admission; any larger batch needs new private rights receipts from
 the Owner.
 
+## Actual V100 results (06:12–06:23Z)
+
+CPU only, in a separate directory (`operator/research-r25`) from the R23 area
+under review; the four public locks taken read-only, non-blocking, and
+released; no model load; GPU 0 MiB throughout; tree clean and no unit left
+afterwards. Probes ran at 15e01fee4d852a4b2340f6d37736e18e60ce1854, tests at
+845ea9f1cdf4381c1532efa7efd49a54ba96a4d1 (tree
+f406d4391010976c678ceb5106753811c62f4272); between the two only the engine test
+file and the Skill text changed. One deploy attempt stopped itself with
+`IDENTITY_MISMATCH` because the host's direct GitHub access was reset by the
+peer; the commit was then delivered as a git bundle over SSH with both ends
+checking the bundle hash.
+
+Fixtures: the sealed layout reproduces the R23 WAV bytes exactly
+(`7d714105…`, `dc1ed2c3…`). The long layout generated and verified:
+synthetic-a 152 s `5dcb5fb5…` (26,812,844 bytes), synthetic-b 360 s
+`83ae7515…` (63,504,044 bytes), manifest `ac2224257d38cf64cc49d5a26912d773e059e3015e76ff01820e1ee52a6a6bce`.
+
+Duration probe, complete payload equality of all three CPU stages against the
+original functions on the same bytes, each probe inside a bounded transient
+unit:
+
+| profile | track | equal | retained arrays (budget) | max buffered decode | stage compute: candidate vs original |
+|---|---|---|---:|---:|---|
+| standard-120 | 4 s | yes | 1.0 MiB (96) | 0.0 MiB | 2.47 s vs 0.43 s |
+| standard-120 | 96 s | yes | 40.0 MiB (96) | 16.0 MiB | 0.93 s vs 1.49 s |
+| long-360 | 152 s | yes | 64.0 MiB (320) | 25.0 MiB | 3.46 s vs 2.15 s |
+| long-360 | 360 s | yes | 152.0 MiB (320) | 60.0 MiB | 3.18 s vs 5.05 s |
+
+The <=120 s equality is the required re-proof under the new candidate code
+(plan format `shared-cpu-plan/2`). At 152 s and 360 s nothing is chunked or
+truncated and the candidate's decode counts stay one mono, one stereo and one
+explicit STFT, chroma, onset and centroid per track. Reports `b3ef1bed…`
+(standard-120) and `ddb79e47…` (long-360); the whole probe process, candidate
+and original in one process, peaked at 994 MiB and 4240 MiB inside 4 GiB and
+8 GiB units, swap 0.
+
+These wall figures are observations, not a benchmark, and two of them are
+unfavourable: the original ran second in a warm process while the candidate
+paid its first-call numba compilation (2.4 s on the 4 s track) and its pin
+verification on every track. Stage compute alone is about 1.6x faster for the
+candidate at 96 s and 360 s because it decodes once instead of four times, but
+for a single 152 s track the candidate's fixed overhead made its wall longer
+(4.16 s against 2.14 s). The per-track fixed cost is real and is not hidden
+here; whether the multi-track CPU phase of the integrated pipeline nets out is
+what the paired run must measure.
+
+Engine row-level differential, now with the real feature stack: PASS. On the
+same 3 s source, the unchanged original `track` and the opt-in engine wrote
+identical `stage`, `stage_binding`, `stage_origin`, `source` and
+`source_origin` rows into two fresh ledgers, the engine recorded its
+provenance row, and each engine then found the other's three stages reusable
+with nothing recomputed. Getting there took three corrections of the test
+itself, none of the engine: the fixture had to use the coordinator's PCM
+profile (44.1 kHz stereo PCM16) and duration, a comparison helper ordered by a
+third column that two-column tables do not have, and the attempt table is
+overwritten in place rather than appended. Engine suite 8/8, Producer suite
+139/139, research directory OK.
+
+Not verified by any of this: the engine's GPU-mode path (stems and ASR served
+through it) and its behaviour with knowledge enabled, where the original
+`track` runs the method plans and the knowledge review; both ran here in CPU
+mode without knowledge only. No long-duration GPU phase has run. No speedup of
+anything is claimed.
+
 ## Tests
 
-Local WSL Ubuntu (Python 3.14.4, systemd 259, cgroup v2): 55 stage_major tests
-OK, 3 skipped for FFmpeg; 8 engine tests OK, 2 skipped for FFprobe/FFmpeg (the
-differential and fail-closed track tests). New coverage: duration profile
+Local WSL Ubuntu (Python 3.14.4, systemd 259, cgroup v2): 60 stage_major tests
+OK, 5 skipped for FFmpeg; 8 engine tests OK, 2 skipped for FFprobe/FFmpeg (the
+differential and fail-closed track tests). On V100 under the qualified
+interpreter nothing is skipped: research directory OK, engine 8/8, Producer
+suite 139/139. Raw logs under `docs/architecture/v020/evidence/r25-*`. New
+coverage: the R20 adapter contract of every phase helper, duration profile
 refusals and plan binding, long layout plans, identical-artifact lookup,
 served payloads are private copies, seam restoration on error, model identity
-binding, run readback against real bytes. All modules parse as Python 3.10.
+binding, run readback against real bytes, row-level ledger identity and
+cross-reuse. All modules parse as Python 3.10.
 
 ## Not yet done (order)
 
-1. V100 after MT-Pruning releases the host: R23 actual CPU-side validation and
-   seal on the R23 branch (see r23-e2e-execution-candidate.md), then here the
-   engine differential test and the long-duration probe under the qualified
-   runtime, including <=120 s re-equality under the new candidate code.
-2. G1 review of R20–R23 with the end-to-end experiment admission.
+1. G1 review of R20–R23 with the end-to-end experiment admission (#221); its
+   verdict decides whether the paired <=120 s run may start.
+2. This successor has had no independent review yet. It needs one before its
+   engine serves a real ledger and before the long profile is sealed for a
+   pipeline run: GPU-mode and knowledge-enabled paths of the engine, then the
+   long-duration GPU phases (Demucs, Omni, Whisper at 152 s and 360 s).
 3. Paired <=120 s run, then a sealed long-duration run, then G2.
 4. Real songs: only the 11 admitted ones, under a scoped admission.

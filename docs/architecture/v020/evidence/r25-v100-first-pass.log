@@ -1,0 +1,72 @@
+++ date -u +%FT%TZ
+LOCKS_HELD 2026-12-02T06:12:44Z
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25/repo rev-parse HEAD
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25/repo rev-parse 'HEAD^{tree}'
+HEAD=15e01fee4d852a4b2340f6d37736e18e60ce1854 TREE=625ac7b09bb331de3db45301805b31a4620f9295
+++ date -u +%FT%TZ
+CHECKPOINT deployed 2026-12-02T06:12:50Z
+++ ls /home/cc/audio-kg-full-two-r10/operator/research-r23
+++ tr '\n' ' '
+R23 area untouched: contract cpu-only-validation cpu-only-validation.log diag-prepare diag-prepare2 fixtures repo scratch tests-pipeline.log tests-research.log 
+RESEARCH_TESTS_EXIT=0
+
+OK
+{"baseline_wall_ns":20,"candidate_wall_ns":5,"error":null,"ratio":4.0,"role_differences":null,"status":"PAIRED_EXACT_CANDIDATE_ONLY"}
+{"error":"complete output mismatch","role_differences":["synthetic-a:acoustic"],"status":"OUTPUT_MISMATCH"}
+PIPELINE_TESTS_EXIT=1
+----------------------------------------------------------------------
+Ran 139 tests in 30.171s
+
+FAILED (failures=1)
+++ date -u +%FT%TZ
+CHECKPOINT tests 2026-12-02T06:13:50Z
+{"files":{"synthetic-a":"7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e","synthetic-b":"dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5"},"manifest_sha256":"c4a058fd286898794c2cdb8417db1461c50d9b9cc9e45bd74318f35b78aefcdb","status":"GENERATE_OK"}
+SEALED_GENERATE_EXIT=0
+{"files":{"synthetic-a":"7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e","synthetic-b":"dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5"},"manifest_sha256":"c4a058fd286898794c2cdb8417db1461c50d9b9cc9e45bd74318f35b78aefcdb","status":"VERIFY_OK"}
+SEALED_VERIFY_EXIT=0
+{"files":{"synthetic-a":"5dcb5fb562e5b38563fb0d671014dd41cdcc43002a1c2ba7ed84fa607e969ea6","synthetic-b":"83ae751539f315fed2f32e6d4a2e16ca4f410767554b67383830a89ed9c5252d"},"manifest_sha256":"ac2224257d38cf64cc49d5a26912d773e059e3015e76ff01820e1ee52a6a6bce","status":"GENERATE_OK"}
+LONG_GENERATE_EXIT=0
+{"files":{"synthetic-a":"5dcb5fb562e5b38563fb0d671014dd41cdcc43002a1c2ba7ed84fa607e969ea6","synthetic-b":"83ae751539f315fed2f32e6d4a2e16ca4f410767554b67383830a89ed9c5252d"},"manifest_sha256":"ac2224257d38cf64cc49d5a26912d773e059e3015e76ff01820e1ee52a6a6bce","status":"VERIFY_OK"}
+LONG_VERIFY_EXIT=0
+7d71410533945bcdcebec234f41771ce4abde777ca56e52db072a8a1ece9a63e  /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-sealed/synthetic-a.wav
+dc1ed2c37f686f2392fb4f789277f2e20448e0fffceaafd2b56fcf847150c5e5  /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-sealed/synthetic-b.wav
+c4a058fd286898794c2cdb8417db1461c50d9b9cc9e45bd74318f35b78aefcdb  /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-sealed/manifest.json
+5dcb5fb562e5b38563fb0d671014dd41cdcc43002a1c2ba7ed84fa607e969ea6  /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long/synthetic-a.wav
+83ae751539f315fed2f32e6d4a2e16ca4f410767554b67383830a89ed9c5252d  /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long/synthetic-b.wav
+ac2224257d38cf64cc49d5a26912d773e059e3015e76ff01820e1ee52a6a6bce  /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long/manifest.json
+++ date -u +%FT%TZ
+CHECKPOINT fixtures 2026-12-02T06:14:48Z
+PROBE_sealed-standard-120_EXIT=0
+Running as unit: run-p105774-i127501.service; invocation ID: 8cb1b122a84e43eea6fe69d732756220
+{"cases":[{"candidate_wall_ns":3060919589,"equal":true,"id":"synthetic-a","original_wall_ns":428458294,"seconds":4.0},{"candidate_wall_ns":1555826266,"equal":true,"id":"synthetic-b","original_wall_ns":1494012588,"seconds":96.0}],"report":"/home/cc/audio-kg-full-two-r10/operator/research-r25/probe-sealed-standard-120/report.json","report_sha256":"b3ef1bedb30b82a18955124438c494904206a09f3e339eabe4f6c5765ff64235","status":"PASS"}
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 12.045s
+             CPU time consumed: 11.840s
+                   Memory peak: 994.8M (swap: 0B)
+
+PROBE_long-long-360_EXIT=0
+Running as unit: run-p106119-i127572.service; invocation ID: 3eb3366e48624e7dafe669767ddf6d03
+{"cases":[{"candidate_wall_ns":4157396305,"equal":true,"id":"synthetic-a","original_wall_ns":2144300519,"seconds":152.0},{"candidate_wall_ns":3945233492,"equal":true,"id":"synthetic-b","original_wall_ns":5046953586,"seconds":360.0}],"report":"/home/cc/audio-kg-full-two-r10/operator/research-r25/probe-long-long-360/report.json","report_sha256":"ddb79e47e8b62774249862c0a2086e32f5cd0cc8e9034efd6de61bf87bd0c02b","status":"PASS"}
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 40.830s
+             CPU time consumed: 41.817s
+                   Memory peak: 4.1G (swap: 0B)
+
+++ date -u +%FT%TZ
+CHECKPOINT probes 2026-12-02T06:15:41Z
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25/repo status --porcelain --untracked-files=no
+++ wc -l
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25/repo status --porcelain
+++ wc -l
+tracked modifications: 0 untracked: 0
+0 MiB, 0 %
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
+akg units left: 0
+++ date -u +%FT%TZ
+CHECKPOINT done 2026-12-02T06:15:41Z
+++ date -u +%FT%TZ
+LOCKS_RELEASED 2026-12-02T06:15:41Z
+R25_SSH_EXIT=0
