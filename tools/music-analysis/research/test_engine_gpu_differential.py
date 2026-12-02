@@ -122,9 +122,10 @@ class Main(unittest.TestCase):
     def setUp(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.d=P(t.name).resolve()
         self.eng=Engine();uni=Unified(self.eng);self.uni=uni;uni.plan_config=lambda xx:{'mode':'gpu'};uni.identity=lambda kind,cfg:'i'*64
-        self.fx=self.d/'fixtures';self.fx.mkdir();self.tracks={}
+        self.fx=self.d/'fixtures';self.fx.mkdir();self.tracks={};self.files=[]
         for sid in ('synthetic-a','synthetic-b'):
-            p=self.fx/(sid+'.wav');p.write_bytes(sid.encode()*9);self.tracks[hashlib.sha256(p.read_bytes()).hexdigest()]={'id':sid}
+            p=self.fx/(sid+'.wav');p.write_bytes(sid.encode()*9);self.tracks[hashlib.sha256(p.read_bytes()).hexdigest()]={'id':sid};self.files.append({'id':sid,'file':sid+'.wav'})
+        self.write_manifest=lambda:(self.fx/'manifest.json').write_text(json.dumps({'files':self.files}),encoding='utf-8');self.write_manifest()   # main() names each source through the manifest
         producer=self.d/'producer';producer.mkdir();(producer/'SHA256SUMS').write_bytes(b'producer pins\n');(producer/'stage_major_engine.py').write_bytes(b'# stand-in for the engine module\n')
         uni.__file__=str(producer/'unified.py')   # main() checks where unified and acoustic were imported from
         self.env_seen=[];self.events=[]   # the thread variables in effect when the pools are loaded and when the engine is first used, in order
@@ -212,9 +213,24 @@ class Main(unittest.TestCase):
         code,printed,report,err=self.call()
         self.assertEqual((code,report['status'],report['error'],len(report['tracks'])),(3,'ENGINE_GPU_DIFFERENTIAL_MISMATCH',None,1))
         self.assertEqual(report['tracks'][0]['difference'],{'tables':['stage']});self.assertFalse((self.out/'synthetic-b').exists())
+    def test_main_names_each_source_through_the_manifest(self):
+        # An admitted source keeps its container suffix: the manifest names the file, no pattern does.
+        (self.fx/'synthetic-b.wav').rename(self.fx/'admitted-01.mp3')
+        self.tracks.clear();self.tracks[hashlib.sha256((self.fx/'admitted-01.mp3').read_bytes()).hexdigest()]={'id':'admitted-01'}
+        self.files=[{'id':'admitted-01','file':'admitted-01.mp3'}];self.write_manifest()
+        code,printed,report,err=self.call()
+        self.assertEqual((code,report['status'],err),(0,'ENGINE_GPU_DIFFERENTIAL_IDENTICAL',''));self.assertEqual([p.name for p in self.out.iterdir() if p.is_dir()],['admitted-01'])
+        # Bytes that differ from the run are refused under the manifest's name too.
+        (self.fx/'admitted-01.mp3').write_bytes(b'other bytes');self.renew_out()
+        code,printed,report,err=self.call()
+        self.assertEqual((code,report['status'],len(report['tracks'])),(2,'ENGINE_GPU_DIFFERENTIAL_FAILED',0));self.assertIn('source bytes differ from the run: admitted-01',report['error'])
+        # A run track the manifest does not name is refused before any engine runs.
+        before=self.uni.calls;self.tracks['f'*64]={'id':'admitted-00'};self.renew_out()   # sorts first: nothing of the engines has run when it is refused
+        code,printed,report,err=self.call()
+        self.assertEqual((code,report['status'],self.uni.calls-before,len(report['tracks'])),(2,'ENGINE_GPU_DIFFERENTIAL_FAILED',0,0));self.assertIn('KeyError',report['error'])
     def test_main_refuses_fixture_bytes_that_differ_from_the_run(self):
         (self.fx/'synthetic-b.wav').write_bytes(b'other bytes')
         code,printed,report,err=self.call()
         self.assertEqual((code,report['status'],len(report['tracks'])),(2,'ENGINE_GPU_DIFFERENTIAL_FAILED',1))
-        self.assertIn('fixture bytes differ from the run: synthetic-b',report['error']);self.assertIn('ValueError',err)
+        self.assertIn('source bytes differ from the run: synthetic-b',report['error']);self.assertIn('ValueError',err)
 if __name__=='__main__':unittest.main()

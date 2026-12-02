@@ -14,7 +14,7 @@ from stage_major import PHASES,canonical,digest,read_json,require,sha,ishash
 from stage_major_cpu import write
 from stage_major_host import LOCK_ROLES
 RESEARCH='tools/music-analysis/research';PRODUCER='pipelines/music-analysis'
-SCRIPTS=('stage_major.py','stage_major_cpu.py','stage_major_gpu.py','stage_major_child.py','stage_major_boundary.py','stage_major_supervisor.py','stage_major_compare.py','stage_major_host.py','stage_major_run.py','stage_major_config.py','stage_major_fixtures.py','demucs_resident.py','omni_resident.py')
+SCRIPTS=('stage_major.py','stage_major_cpu.py','stage_major_gpu.py','stage_major_child.py','stage_major_boundary.py','stage_major_supervisor.py','stage_major_compare.py','stage_major_host.py','stage_major_run.py','stage_major_config.py','stage_major_fixtures.py','stage_major_admitted.py','stage_major_admitted_fetch.py','demucs_resident.py','omni_resident.py')
 ARMS=('stage-major','original-isolated')
 LIMIT_KEYS=('memory_max','memory_swap_max','tasks_max','runtime_max_us')
 def git(worktree,*args):
@@ -114,15 +114,31 @@ def make_plan(cfg_path,cfg_sha,manifest_path):
     require(len({r['sha256'] for r in m['files']})==2 and all(ishash(r['sha256']) for r in m['files']),'distinct source pins')
     require(all(.5<=r['seconds']<=cfg['duration']['max_seconds'] and r['bytes']<=cfg['duration']['max_bytes'] for r in m['files']),'fixtures inside the duration profile')
     return {'format':'stage-major-synthetic/2','profile_sha256':cfg['profile_sha256'],'source_manifest_sha256':msha,'phase_runtime':{n:digest({'config':cfg_sha,'phase':n}) for n,_,_ in PHASES},'tracks':[{'id':r['id'],'sha256':r['sha256']} for r in m['files']],'duration':cfg['duration']}
+def make_admitted_plan(cfg_path,cfg_sha,manifest_path,admission_path,admission_sha):
+    """A plan over privately admitted real contents. The admission receipt is
+    checked against this exact code and config, then against the source root
+    through the manifest's parent directory. The plan names content hashes, so
+    it is private like the receipt and the root; building it is not an
+    execution admission either."""
+    import stage_major_admitted
+    cfg=read_json(cfg_path);require(sha(cfg_path)==cfg_sha and cfg['format']=='stage-major-runtime/1','config pin')
+    a=read_json(admission_path);require(sha(admission_path)==admission_sha,'admission receipt pin')
+    stage_major_admitted.check_receipt(a,cfg_sha,cfg['git']['head'],cfg['git']['tree'])
+    stage_major_admitted.verify(P(manifest_path).parent,a);msha=sha(manifest_path)
+    return {'format':'stage-major-admitted/1','profile_sha256':cfg['profile_sha256'],'source_manifest_sha256':msha,'phase_runtime':{n:digest({'config':cfg_sha,'phase':n}) for n,_,_ in PHASES},
+            'tracks':[{'id':r['id'],'sha256':r['sha256']} for r in read_json(manifest_path)['files']],'duration':cfg['duration'],'admission':{'issue':a['issue'],'comment_id':a['comment_id'],'receipt_sha256':admission_sha}}
 def main():
     os.umask(0o077);p=argparse.ArgumentParser();sub=p.add_subparsers(dest='action',required=True)
     b=sub.add_parser('build');b.add_argument('--spec',type=P,required=True);b.add_argument('--expect-head',required=True);b.add_argument('--expect-tree',required=True);b.add_argument('--out',type=P,required=True)
     q=sub.add_parser('plan');q.add_argument('--config',type=P,required=True);q.add_argument('--config-sha',required=True);q.add_argument('--manifest',type=P,required=True);q.add_argument('--out',type=P,required=True)
+    q.add_argument('--admission',type=P);q.add_argument('--admission-sha')   # an admitted plan: both required
     x=p.parse_args()
     if x.action=='build':
         cfg=build(read_json(x.spec),x.expect_head,x.expect_tree);write(x.out,cfg)
         print(canonical({'status':'CONFIG_WRITTEN','config_sha256':sha(x.out),'cpu_runtime':cfg['cpu_runtime'],'candidate_code':cfg['candidate_code'],'git':cfg['git']}))
     else:
-        plan=make_plan(x.config,x.config_sha,x.manifest);write(x.out,plan)
+        require(bool(x.admission)==bool(x.admission_sha),'an admitted plan needs --admission and --admission-sha together')
+        plan=make_admitted_plan(x.config,x.config_sha,x.manifest,x.admission,x.admission_sha) if x.admission else make_plan(x.config,x.config_sha,x.manifest);write(x.out,plan)
+        # An admitted plan names private contents: its transcript stays on the authorized host.
         print(canonical({'status':'PLAN_WRITTEN','plan_sha256':sha(x.out),'plan':digest(plan),'phase_runtime':plan['phase_runtime'],'tracks':plan['tracks']}))
 if __name__=='__main__':main()

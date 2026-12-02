@@ -1,0 +1,99 @@
++ HEAD_SHA=3c0bae6510501ae4620eceed0d9d9c61b368fc99
++ TREE_SHA=983e2d3fb2ebf60df89cf1d09d4eeea9f5d13a12
++ R27=/home/cc/audio-kg-full-two-r10/operator/research-r27
++ FIX=/home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2
++ CPU_PY=/home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python
++ LEASE=/home/cc/.cache/v100-shared-lease
++ MT=/home/cc/.cache/mt-pruning/r23-admissions
++ C=contract-long-2
++ S=long-3
++ umask 077
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-2 ']'
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27/cpu-only-validation-long-3 ']'
++ '[' -d /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2 ']'
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r27/scratch
++ exec
++ exec
++ exec
++ exec
++ flock -n 9
++ flock -n 10
++ flock -n 11
++ flock -n 12
+++ date -u +%FT%TZ
+LOCKS_HELD 2026-12-02T18:24:48Z
++ echo 'LOCKS_HELD 2026-12-02T18:24:48Z'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo rev-parse HEAD
++ '[' 3c0bae6510501ae4620eceed0d9d9c61b368fc99 = 3c0bae6510501ae4620eceed0d9d9c61b368fc99 ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo rev-parse 'HEAD^{tree}'
++ '[' 983e2d3fb2ebf60df89cf1d09d4eeea9f5d13a12 = 983e2d3fb2ebf60df89cf1d09d4eeea9f5d13a12 ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27/repo status --porcelain
++ '[' -z '' ']'
++ export CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR=/home/cc/audio-kg-full-two-r10/operator/research-r27/scratch/numba-cache
++ CUDA_VISIBLE_DEVICES=
++ PYTHONDONTWRITEBYTECODE=1
++ NUMBA_CACHE_DIR=/home/cc/audio-kg-full-two-r10/operator/research-r27/scratch/numba-cache
++ cd /home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research
++ PYTHONPATH=/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis:/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/pipelines/music-analysis
++ timeout 1500 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B -m unittest discover -s . -p 'test_*.py'
+RESEARCH_TESTS_EXIT=0
++ echo RESEARCH_TESTS_EXIT=0
++ tail -3 /home/cc/audio-kg-full-two-r10/operator/research-r27/tests-research-long-3.log
+OK
+{"baseline_wall_ns":20,"candidate_wall_ns":5,"error":null,"ratio":4.0,"role_differences":null,"status":"PAIRED_EXACT_CANDIDATE_ONLY"}
+{"error":"complete output mismatch","role_differences":["synthetic-a:acoustic"],"status":"OUTPUT_MISMATCH"}
++ cd /home/cc/audio-kg-full-two-r10/operator/research-r27/repo/pipelines/music-analysis
++ timeout 1800 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B -m unittest -v test_stage_major_engine
+ENGINE_TESTS_EXIT=0
++ echo ENGINE_TESTS_EXIT=0
++ tail -3 /home/cc/audio-kg-full-two-r10/operator/research-r27/tests-engine-long-3.log
+Ran 9 tests in 5.255s
+
+OK
++ timeout 1800 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B -m unittest discover -s . -p 'test_*.py'
+PIPELINE_TESTS_EXIT=0
++ echo PIPELINE_TESTS_EXIT=0
++ tail -3 /home/cc/audio-kg-full-two-r10/operator/research-r27/tests-pipeline-long-3.log
+Ran 140 tests in 16.307s
+
+OK
++ cd /home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_fixtures.py verify --root /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2
+FIXTURES_LONG_VERIFY_EXIT=0
++ echo FIXTURES_LONG_VERIFY_EXIT=0
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2/manifest.json
+++ cut -c1-64
++ LM=060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2
+++ sha256sum stage-major-fixture-manifest-long.json
+++ cut -c1-64
+long manifest on host: 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2 in repo: 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2
++ echo 'long manifest on host: 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2 in repo: 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2'
+++ sha256sum stage-major-fixture-manifest-long.json
+++ cut -c1-64
++ '[' 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2 = 060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2 ']'
++ mkdir -m 700 /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-2
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_config.py build --spec stage-major-spec-long-r27.json --expect-head 3c0bae6510501ae4620eceed0d9d9c61b368fc99 --expect-tree 983e2d3fb2ebf60df89cf1d09d4eeea9f5d13a12 --out /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-2/config.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-2/config.json
+++ cut '-d ' -f1
+CONFIG_LONG_SHA=c5d8e9db82c43c0bb8a1003a23fbf1ad5d343fe56a1f5c15604b72bee631a9b3
++ CSHA=c5d8e9db82c43c0bb8a1003a23fbf1ad5d343fe56a1f5c15604b72bee631a9b3
++ echo CONFIG_LONG_SHA=c5d8e9db82c43c0bb8a1003a23fbf1ad5d343fe56a1f5c15604b72bee631a9b3
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_config.py plan --config /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-2/config.json --config-sha c5d8e9db82c43c0bb8a1003a23fbf1ad5d343fe56a1f5c15604b72bee631a9b3 --manifest /home/cc/audio-kg-full-two-r10/operator/research-r25/fixtures-long-2/manifest.json --out /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-2/plan.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27/contract-long-2/plan.json
+++ cut '-d ' -f1
+PLAN_LONG_SHA=cf2624f94dac8a3aeeefee26a1e40e2f5ebb9799e7bed7c3fd41794beebc138a
++ PSHA=cf2624f94dac8a3aeeefee26a1e40e2f5ebb9799e7bed7c3fd41794beebc138a
++ echo PLAN_LONG_SHA=cf2624f94dac8a3aeeefee26a1e40e2f5ebb9799e7bed7c3fd41794beebc138a
+++ date -u +%FT%TZ
+CHECKPOINT sealed 2026-12-02T18:26:16Z
++ echo 'CHECKPOINT sealed 2026-12-02T18:26:16Z'
++ release
++ exec
+LOCKS_RELEASED 2026-12-02T18:26:16Z
+CPU_VALIDATE_LONG_EXIT=0
+{"differences":[],"error":null,"status":"CPU_ONLY_VALIDATION_COMPLETE"}
+
+report_long_sha=3334be2e33049702c680f76754692d6823341c2135787cc03789a9272e37f666 guards_long_sha=15e72b97fe3bcc65146b18de200864a3c01785898e0d46cecfdf6738b38792b9
+tracked modifications: 0 untracked: 0
+gpu=0MiB,0% akg_units=0
+CHECKPOINT done 2026-12-02T18:27:38Z

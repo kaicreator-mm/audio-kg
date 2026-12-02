@@ -5,8 +5,8 @@ R23: baseline workers keep their logs and per-process wall time; the child
 writes a timing sidecar next to its strict result receipt.
 """
 import argparse,os,pathlib,sys,subprocess,time
-from stage_major import PHASES,STEMS,artifact,canonical,digest,read_json,require,sha
-from stage_major_cpu import write,record,prepare,stem_cpu,cpu_phase,finalize_phase
+from stage_major import PHASES,STEMS,artifact,canonical,digest,read_json,require,sha,track_ids_ok
+from stage_major_cpu import write,record,prepare,stem_cpu,cpu_phase,finalize_phase,source_duration
 P=pathlib.Path
 def pinned(path,h):
     require(sha(path)==h,'file pin: '+P(path).name)
@@ -18,7 +18,7 @@ def check_files(base,pins):
 def baseline_cpu(root,work,inputs,profile,features,kr,runtime,timing=None):
     outputs={};per={}
     for sid,refs in inputs.items():
-        src=root/refs['source']['path'];meta=refs['source']['pcm'];dur=meta['frames']/meta['rate']
+        src=root/refs['source']['path'];dur=source_duration(root,refs,__import__('acoustic').probe)   # admitted original bytes: the producer's own probe, as unified.track does
         d=work/sid;d.mkdir(mode=0o700);outputs[sid]={};measured={};ns={}
         for k,fn in [('acoustic',features.basic),('harmony_structure',features.harmonic_structure),('production',features.production)]:
             t=time.perf_counter_ns();z=fn(src);compute=time.perf_counter_ns()-t
@@ -55,11 +55,11 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
     name=r['phase'];require(r['runtime']==digest({'config':config_sha,'phase':name}) and r['code_sha256']==cfg['scripts']['stage_major_child.py'],'runtime/code binding')
     require(root.is_dir() and work.resolve().is_relative_to(root.resolve()) and work.stat().st_mode&0o077==0,'private work')
     needs,outputs=next((n,o) for p,n,o in PHASES if p==name)
-    inputs=r['inputs'];require(list(inputs)==['synthetic-a','synthetic-b'],'track order')
+    inputs=r['inputs'];require(track_ids_ok(list(inputs)),'track set/order');sp=r.get('source_pcm',True);require(type(sp) is bool,'source kind')
     d=r.get('duration',{'profile':'standard-120','max_seconds':120,'max_bytes':64*1024**2});ms,mb=d['max_seconds'],d['max_bytes']
     for refs in inputs.values():
         require(set(refs)==set(needs),'input roles')
-        for k,a in refs.items():require(artifact(root/a['path'],k,root,ms,mb)==a,'input drift')
+        for k,a in refs.items():require(artifact(root/a['path'],k,root,ms,mb,sp)==a,'input drift')
     producer=P(cfg['producer']);candidate=P(cfg['candidate']);profile_path=P(cfg['profile'])
     model='omni' if name=='omni' else 'demucs_whisper'
     gpu=name in ('demucs','omni','whisper');env=cfg['gpu'][model] if gpu else cfg['cpu']
@@ -132,7 +132,7 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
             p=P(p);require(p.resolve().is_relative_to(work.resolve()),'output location')
             out[sid][role]=artifact(p,role,root,ms,mb)
     for refs in inputs.values():
-        for k,a in refs.items():require(artifact(root/a['path'],k,root,ms,mb)==a,'post phase drift')
+        for k,a in refs.items():require(artifact(root/a['path'],k,root,ms,mb,sp)==a,'post phase drift')
     write(work/'child-result.json',{'request_sha256':req_sha,'runtime':runtime,'outputs':out})
     # Timing sidecar is measurement only: never part of the accepted receipt.
     import resource

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research/stage_major_run.py", line 249, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research/stage_major_run.py", line 248, in main
+    raise SystemExit({'run':run,'cpu-validate':cpu_validate,'compare':compare}[x.action](x))
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research/stage_major_run.py", line 178, in cpu_validate
+    out=P(x.out).resolve();scratch=P(x.scratch or out.parent/'scratch').resolve();fresh_private(out);out.mkdir(mode=0o700)
+                                                                                  ~~~~~~~~~~~~~^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research/stage_major_run.py", line 105, in fresh_private
+    p=P(p).resolve();require(p.parent.is_dir() and p.parent.stat().st_mode&0o077==0 and not p.exists(),'fresh private dir with private parent: '+p.name)
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27/repo/tools/music-analysis/research/stage_major.py", line 32, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: fresh private dir with private parent: cpu-only-validation-long

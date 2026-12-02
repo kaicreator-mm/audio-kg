@@ -1,0 +1,124 @@
++ HEAD_SHA=955d4805dfbae1723368b093174294614fd1f647
++ TREE_SHA=6f762433932e33e7ab82d1c23474ebebbf901983
++ BUNDLE=akg-r27-2.bundle
++ BSHA=b0a9c3e212f6ca1aca7454cb7a876ce171e6ec2486fed68161a456e8514cb033
++ D=/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun
++ SRC=/home/cc/audio-kg-full-two-r10/operator/research-r27
++ CPU_PY=/home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python
++ LEASE=/home/cc/.cache/v100-shared-lease
++ MT=/home/cc/.cache/mt-pruning/r23-admissions
++ umask 077
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/incoming
++ chmod 700 /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract ']'
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/incoming/akg-r27-2.bundle
+++ cut -c1-64
++ '[' b0a9c3e212f6ca1aca7454cb7a876ce171e6ec2486fed68161a456e8514cb033 = b0a9c3e212f6ca1aca7454cb7a876ce171e6ec2486fed68161a456e8514cb033 ']'
++ '[' '!' -d /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo ']'
++ git clone -q /home/cc/audio-kg-full-two-r10/operator/research-r27/repo /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo
+Note: switching to '6026e64e1e45a2108db87921ec8db644805e95b8'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo status --porcelain
++ '[' -z '' ']'
++ cd /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/incoming
++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo fetch -q /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/incoming/akg-r27-2.bundle HEAD
++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo checkout -q --detach 955d4805dfbae1723368b093174294614fd1f647
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo rev-parse HEAD
++ '[' 955d4805dfbae1723368b093174294614fd1f647 = 955d4805dfbae1723368b093174294614fd1f647 ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo rev-parse 'HEAD^{tree}'
++ '[' 6f762433932e33e7ab82d1c23474ebebbf901983 = 6f762433932e33e7ab82d1c23474ebebbf901983 ']'
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo status --porcelain
+identity ok: head=955d4805dfbae1723368b093174294614fd1f647 tree=6f762433932e33e7ab82d1c23474ebebbf901983
++ '[' -z '' ']'
++ echo 'identity ok: head=955d4805dfbae1723368b093174294614fd1f647 tree=6f762433932e33e7ab82d1c23474ebebbf901983'
++ exec
++ exec
++ exec
++ exec
++ flock -n 9
++ flock -n 10
++ flock -n 11
++ flock -n 12
+++ date -u +%FT%TZ
+LOCKS_HELD 2026-12-02T17:31:01Z
++ echo 'LOCKS_HELD 2026-12-02T17:31:01Z'
++ export CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR=/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/scratch/numba-cache
++ CUDA_VISIBLE_DEVICES=
++ PYTHONDONTWRITEBYTECODE=1
++ NUMBA_CACHE_DIR=/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/scratch/numba-cache
++ mkdir -m 700 -p /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/scratch
++ cd /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo/tools/music-analysis/research
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B - /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun 955d4805dfbae1723368b093174294614fd1f647 6f762433932e33e7ab82d1c23474ebebbf901983
++ tail -c 400 /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/spec-and-sources.json
+{"status": "SOURCES_READY", "tracks": 2, "bytes": 2403141, "mp3_seconds": [4.0, 96.0]}
+
++ echo
++ PYTHONPATH=/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo/tools/music-analysis:/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo/pipelines/music-analysis
++ timeout 1500 /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B -m unittest discover -s . -p 'test_*.py'
+RESEARCH_TESTS_EXIT=0
++ echo RESEARCH_TESTS_EXIT=0
++ tail -3 /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/tests-research.log
+OK
+{"baseline_wall_ns":20,"candidate_wall_ns":5,"error":null,"ratio":4.0,"role_differences":null,"status":"PAIRED_EXACT_CANDIDATE_ONLY"}
+{"error":"complete output mismatch","role_differences":["synthetic-a:acoustic"],"status":"OUTPUT_MISMATCH"}
++ mkdir -m 700 /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_config.py build --spec /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/spec.json --expect-head 955d4805dfbae1723368b093174294614fd1f647 --expect-tree 6f762433932e33e7ab82d1c23474ebebbf901983 --out /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract/config.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract/config.json
+++ cut '-d ' -f1
+CONFIG_SHA=151c8f983bb4e90e931717ded5d3dc15298404415469bf752d38701fd2588f4b
++ CSHA=151c8f983bb4e90e931717ded5d3dc15298404415469bf752d38701fd2588f4b
++ echo CONFIG_SHA=151c8f983bb4e90e931717ded5d3dc15298404415469bf752d38701fd2588f4b
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B - /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun 151c8f983bb4e90e931717ded5d3dc15298404415469bf752d38701fd2588f4b
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/dry-run-receipt.json
+++ cut '-d ' -f1
+RECEIPT_SHA=3ff134e9aded8f308ef51075cc9285e013059e0c0e54f20ebf9ff2462160340f
++ RSHA=3ff134e9aded8f308ef51075cc9285e013059e0c0e54f20ebf9ff2462160340f
++ echo RECEIPT_SHA=3ff134e9aded8f308ef51075cc9285e013059e0c0e54f20ebf9ff2462160340f
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/other-head.json
+++ cut -c1-64
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_config.py plan --config /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract/config.json --config-sha 151c8f983bb4e90e931717ded5d3dc15298404415469bf752d38701fd2588f4b --manifest /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/src/root/manifest.json --admission /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/other-head.json --admission-sha f4e903b8b749658012b0ec19a742302811e273217a0515c4707a840c707e9b69 --out /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract/plan-refused.json
+OTHER_HEAD_PLAN_EXIT=1 (expected non-zero)
++ echo 'OTHER_HEAD_PLAN_EXIT=1 (expected non-zero)'
++ tail -c 300 /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract/plan-refused.log
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/repo/tools/music-analysis/research/stage_major.py", line 32, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: admission is not for this code and config
+
++ echo
++ '[' -e /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract/plan-refused.json ']'
++ /home/cc/audio-kg-mm-pilot-v1/manual-two.vpXAbJ/venv/bin/python -B stage_major_config.py plan --config /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract/config.json --config-sha 151c8f983bb4e90e931717ded5d3dc15298404415469bf752d38701fd2588f4b --manifest /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/src/root/manifest.json --admission /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/dry-run-receipt.json --admission-sha 3ff134e9aded8f308ef51075cc9285e013059e0c0e54f20ebf9ff2462160340f --out /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract/plan.json
+++ sha256sum /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract/plan.json
+++ cut '-d ' -f1
++ PSHA=1230f2c32205e550e13847315d04d72c4c49f3826309ab87127e798720711716
+++ grep -o '"format":"stage-major-admitted/1"' /home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun/contract/plan.json
+++ head -1
+PLAN_SHA=1230f2c32205e550e13847315d04d72c4c49f3826309ab87127e798720711716 plan_format="format":"stage-major-admitted/1"
++ echo 'PLAN_SHA=1230f2c32205e550e13847315d04d72c4c49f3826309ab87127e798720711716 plan_format="format":"stage-major-admitted/1"'
++ release
++ exec
+LOCKS_RELEASED 2026-12-02T17:31:50Z
+CPU_VALIDATE_DRYRUN_EXIT=0
+{"differences":[],"error":null,"status":"CPU_ONLY_VALIDATION_COMPLETE"}
+
+report_sha=84e770644185c2bf99733a7924cd8ef410564ee868f55d54ff004033b8a46d8e guards_sha=20cc38215cc7908297df04c62e2f6364b1eb56e3cc7dfdf9bd38d7e89d8ffeb5
+clone: tracked modifications 0, untracked 0
+gpu=0MiB,0% akg_units=0
+CHECKPOINT done 2026-12-02T17:32:33Z
+DRYRUN_EXIT=0

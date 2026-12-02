@@ -16,6 +16,18 @@ PHASES=(
  ('finalize',('source','acoustic','harmony_structure','production',*STEMS,'arrangement','vocal_pitch','asr_omni_raw','asr_whisper_raw'),('validated_observations',)),
 )
 WAV={'source':(44100,2),'separation_input':(44100,2),'vocal16':(16000,1),**{s:(44100,2) for s in STEMS}}
+# Two source kinds. Synthetic plans carry the sealed pair of PCM fixtures. An
+# admitted plan carries the exact original bytes of privately admitted real
+# contents (opaque ids, at most the eleven technically processed songs); those
+# bytes are never WAV and are decoded by the unchanged consumers, as the
+# producer does. Nothing of an admitted plan is publishable.
+ADMITTED_FORMAT='stage-major-admitted/1';ADMITTED_MAX=11
+def track_ids(kind,n):
+    """Exact ordered track ids of a source kind."""
+    return ['synthetic-a','synthetic-b'] if kind=='synthetic' else ['admitted-%02d'%i for i in range(1,n+1)]
+def track_ids_ok(ids):
+    """The ordered ids the coordinator, a request and every child must carry."""
+    return ids==track_ids('synthetic',2) or (isinstance(ids,list) and 1<=len(ids)<=ADMITTED_MAX and ids==track_ids('admitted',len(ids)))
 def require(ok,msg):
     if not ok:raise ValueError(msg)
 def canonical(x):return json.dumps(x,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(',',':'))
@@ -40,24 +52,39 @@ def audio_meta(p,rate,ch,max_seconds=120):
         while left:
             take=min(left,16384);require(len(w.readframes(take))==take*ch*2,'PCM truncated');left-=take
     return {'frames':n,'rate':rate,'channels':ch}
-def artifact(p,role,root,max_seconds=120,max_bytes=64*1024**2):
+def artifact(p,role,root,max_seconds=120,max_bytes=64*1024**2,source_pcm=True):
+    """source_pcm=False only for the source role of an admitted plan: the
+    original bytes, bounded by size and pinned by hash, carry no PCM header."""
     p=P(p);root=P(root).resolve()
     require(p.is_absolute() and p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(root),'artifact containment')
     size=p.stat().st_size;require(0<size<=max_bytes,'artifact size')
     info={'sha256':sha(p),'bytes':size,'path':str(p.relative_to(root))}
-    if role in WAV:info['pcm']=audio_meta(p,*WAV[role],max_seconds)
+    if role=='source' and not source_pcm:pass
+    elif role in WAV:info['pcm']=audio_meta(p,*WAV[role],max_seconds)
     else:
         require(size<=16*1024**2,'JSON bound');require(isinstance(read_json(p),dict),'JSON object')
     require(sha(p)==info['sha256'],'artifact drift during read')
     return info
-def check_duration(roles):
-    s=roles['source']['pcm'];duration=s['frames']/s['rate']
+def check_duration(roles,duration=None):
+    """The WAV artifacts of one track share the source duration. With a PCM
+    source every one lies within a frame of it. With admitted original bytes
+    the decoded separation input is the reference for every later artifact,
+    and itself lies within the producer's bound (0.5 s, as its stem check) of
+    the probed source duration; before anything is decoded there is nothing
+    to compare."""
+    s=roles['source'].get('pcm')
+    if s is not None:ref=s['frames']/s['rate']
+    else:
+        sep=roles.get('separation_input')
+        if sep is None:return
+        require(isinstance(duration,(int,float)) and not isinstance(duration,bool) and duration>0,'probed source duration')
+        ref=sep['pcm']['frames']/sep['pcm']['rate'];require(abs(ref-duration)<=0.5,'decoded duration differs from the source')
     for n,a in roles.items():
-        if n in WAV:
+        if n in WAV and a.get('pcm') is not None:   # the original bytes of an admitted source carry no PCM header
             p=a['pcm']
-            require(abs(p['frames']/p['rate']-duration)<=1/p['rate'],'artifact duration mismatch')
-def verify_roles(roles,root,max_seconds=120,max_bytes=64*1024**2):
-    for role,a in roles.items():require(artifact(root/a['path'],role,root,max_seconds,max_bytes)==a,'artifact drift: '+role)
+            require(abs(p['frames']/p['rate']-ref)<=1/p['rate'],'artifact duration mismatch')
+def verify_roles(roles,root,max_seconds=120,max_bytes=64*1024**2,source_pcm=True):
+    for role,a in roles.items():require(artifact(root/a['path'],role,root,max_seconds,max_bytes,source_pcm)==a,'artifact drift: '+role)
 # Whole-track processing at any duration; the explicit profile only raises the
 # input caps and is part of the plan identity. Mirrors the candidate's table.
 DURATIONS={'standard-120':{'max_seconds':120,'max_bytes':64*1024**2},'long-360':{'max_seconds':360,'max_bytes':192*1024**2}}
@@ -66,24 +93,35 @@ def plan_duration(plan):
     require(isinstance(d,dict) and isinstance(d.get('profile'),str) and d['profile'] in DURATIONS and d=={'profile':d['profile']}|DURATIONS[d['profile']],'duration profile')
     return d
 def check_plan(plan):
-    require(isinstance(plan,dict) and plan.get('format') in ('stage-major-synthetic/1','stage-major-synthetic/2'),'plan schema')
+    require(isinstance(plan,dict) and plan.get('format') in ('stage-major-synthetic/1','stage-major-synthetic/2',ADMITTED_FORMAT),'plan schema')
+    admitted=plan['format']==ADMITTED_FORMAT
     base={'format','profile_sha256','source_manifest_sha256','phase_runtime','tracks'}
-    require(set(plan)==base|({'duration'} if plan['format']=='stage-major-synthetic/2' else set()),'plan keys');plan_duration(plan)
+    extra=({'duration'} if plan['format']!='stage-major-synthetic/1' else set())|({'admission'} if admitted else set())
+    require(set(plan)==base|extra,'plan keys');plan_duration(plan)
     require(ishash(plan['profile_sha256']) and ishash(plan['source_manifest_sha256']),'plan pins')
     require(set(plan['phase_runtime'])=={n for n,_,_ in PHASES} and all(ishash(x) for x in plan['phase_runtime'].values()),'phase identities')
-    require(isinstance(plan['tracks'],list) and len(plan['tracks'])==2,'two synthetic tracks only')
-    require([t.get('id') for t in plan['tracks']]==['synthetic-a','synthetic-b'],'track order')
-    require(all(set(t)=={'id','sha256'} and ishash(t['sha256']) for t in plan['tracks']) and len({t['sha256'] for t in plan['tracks']})==2,'distinct source pins')
-def run(plan,root,sources,adapters,guard,validate_final):
+    require(isinstance(plan['tracks'],list),'track list')
+    ids=[t.get('id') if isinstance(t,dict) else None for t in plan['tracks']]
+    # Synthetic: exactly the sealed pair. Admitted: one to ADMITTED_MAX opaque ids in order.
+    require((len(ids)==2 if not admitted else 1<=len(ids)<=ADMITTED_MAX) and ids==track_ids('admitted' if admitted else 'synthetic',len(ids)),'track set/order')
+    require(all(isinstance(t,dict) and set(t)=={'id','sha256'} and ishash(t['sha256']) for t in plan['tracks']) and len({t['sha256'] for t in plan['tracks']})==len(plan['tracks']),'distinct source pins')
+    if admitted:
+        a=plan['admission']   # the private admission receipt this plan may run under
+        require(isinstance(a,dict) and set(a)=={'issue','comment_id','receipt_sha256'} and type(a['issue']) is int and a['issue']>0 and isinstance(a['comment_id'],str) and a['comment_id'].isdigit() and ishash(a['receipt_sha256']),'admission binding')
+def run(plan,root,sources,adapters,guard,validate_final,probe=None):
     """One foreground caller. Adapters consume exact phase input refs, return
     {runtime, terminal, outputs}. terminal is an assertion, NOT proof of a
     real process terminal; integration must authenticate external receipts.
     No automatic resume or retry; failed run stays in private ledger.
+    Admitted original bytes need probe(path), the producer's probed duration
+    of the source; it is measured from each snapshot, never taken from a
+    manifest.
     """
     check_plan(plan);pid=digest(plan);root=P(root).resolve();d=plan_duration(plan);ms=d['max_seconds'];mb=d['max_bytes']
+    pcm=plan['format']!=ADMITTED_FORMAT;require(pcm or callable(probe),'admitted sources need a duration probe')
     require(root.parent.is_dir() and root.parent.stat().st_mode&0o077==0 and not root.exists(),'fresh private root')
     require(set(sources)=={t['id'] for t in plan['tracks']} and set(adapters)=={n for n,_,_ in PHASES},'adapter or input coverage')
-    vr=lambda r:verify_roles(r,root,ms,mb)
+    vr=lambda r:verify_roles(r,root,ms,mb,pcm);durations={}
     root.mkdir(mode=0o700);db=sqlite3.connect(root/'orchestration.sqlite')
     db.executescript('CREATE TABLE phase (ordinal INTEGER PRIMARY KEY, name TEXT UNIQUE, receipt TEXT NOT NULL);CREATE TABLE completion (track TEXT PRIMARY KEY, plan TEXT NOT NULL, source_sha TEXT NOT NULL, measurement TEXT NOT NULL);')
     roles={}
@@ -91,13 +129,15 @@ def run(plan,root,sources,adapters,guard,validate_final):
         for t in plan['tracks']:
             sid=t['id'];src=P(sources[sid]);require(src.is_absolute() and src.is_file() and not src.is_symlink() and src.stat().st_size<=mb and sha(src)==t['sha256'],'source pin')
             # Copy only admitted bytes, not arbitrary remote paths. Bound copy.
-            p=root/sid;p.mkdir(mode=0o700);dest=p/'source.wav'
+            p=root/sid;p.mkdir(mode=0o700);dest=p/('source'+src.suffix.lower())   # an admitted original keeps its container suffix; a fixture is .wav
             with src.open('rb') as fi,dest.open('xb') as fo:
                 count=0
                 for b in iter(lambda:fi.read(1<<20),b''):
                     count+=len(b);require(count<=mb,'copy cap');fo.write(b)
             require(sha(dest)==t['sha256'] and sha(src)==t['sha256'],'snapshot pin')
-            dest.chmod(0o400);roles[sid]={'source':artifact(dest,'source',root,ms,mb)}
+            dest.chmod(0o400);roles[sid]={'source':artifact(dest,'source',root,ms,mb,pcm)}
+            if not pcm:
+                durations[sid]=probe(dest);require(isinstance(durations[sid],(int,float)) and not isinstance(durations[sid],bool) and .5<=durations[sid]<=ms,'admitted source duration')
         for ordinal,(name,needs,outputs) in enumerate(PHASES):
             for r in roles.values():vr(r)
             guard(name,'before')
@@ -116,8 +156,8 @@ def run(plan,root,sources,adapters,guard,validate_final):
                 produced[sid]={}
                 for role,path in x.items():
                     p=P(path);require(p.resolve().is_relative_to(work),'phase output containment')
-                    a=artifact(p,role,root,ms,mb);produced[sid][role]=a;p.chmod(0o400)
-                check_duration(r|produced[sid])
+                    a=artifact(p,role,root,ms,mb,pcm);produced[sid][role]=a;p.chmod(0o400)
+                check_duration(r|produced[sid],durations.get(sid))
             require(len({a['path'] for v in produced.values() for a in v.values()})==sum(len(v) for v in produced.values()),'distinct artifact files')
             receipt={'phase':name,'plan':pid,'runtime':result['runtime'],'terminal':result['terminal'],'inputs':inputs,'outputs':produced}
             with db:db.execute('INSERT INTO phase VALUES(?,?,?)',(ordinal,name,canonical(receipt)))

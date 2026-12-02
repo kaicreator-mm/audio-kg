@@ -11,11 +11,11 @@ input caps: the Demucs segment, Omni chunk and Whisper window loops are the
 original ones at any duration.
 """
 import pathlib,time
-from stage_major import require,sha,artifact,digest,STEMS
+from stage_major import require,sha,artifact,digest,STEMS,track_ids_ok
 from stage_major_cpu import write,record
 P=pathlib.Path
 def ordered(inputs,role,root,max_seconds=120,max_bytes=64*1024**2):
-    require(list(inputs)==['synthetic-a','synthetic-b'],'exact ordered pair')
+    require(track_ids_ok(list(inputs)),'ordered tracks')   # the sealed pair, or one to eleven admitted tracks in order
     out=[]
     for sid,refs in inputs.items():
         require(set(refs)=={role},'phase input roles')

@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major_run.py", line 256, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major_run.py", line 255, in main
+    raise SystemExit({'run':run,'cpu-validate':cpu_validate,'compare':compare}[x.action](x))
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major_run.py", line 184, in cpu_validate
+    cfg,plan,sources,script_dir,profile,features,unified,kr=sealed(x)
+                                                            ~~~~~~^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major_run.py", line 62, in sealed
+    admission=admitted_receipt(x,plan,x.config_sha,cfg['git']['head'],cfg['git']['tree'])
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major_run.py", line 47, in admitted_receipt
+    admission=pinned(x.admission,x.admission_sha);require(x.admission_sha==plan['admission']['receipt_sha256'],'--admission-sha differs from the plan pin')
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major_run.py", line 26, in pinned
+    require(sha(path)==h,'file pin: '+P(path).name);return read_json(path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r27-dryrun-2/repo/tools/music-analysis/research/stage_major.py", line 32, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: file pin: dry-run-receipt.json

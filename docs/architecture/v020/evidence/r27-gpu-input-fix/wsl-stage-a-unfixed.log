@@ -1,0 +1,77 @@
+host=Nilar python=Python 3.14.4 utc=2026-12-02T18:18:50Z
+test_admitted_track_names (test_demucs_resident.Test.test_admitted_track_names) ... ERROR
+test_missing_stem (test_demucs_resident.Test.test_missing_stem) ... ok
+test_native_batch_of_admitted_tracks (test_demucs_resident.Test.test_native_batch_of_admitted_tracks) ... ERROR
+test_one_native_call_four_stems (test_demucs_resident.Test.test_one_native_call_four_stems) ... ok
+test_output_length (test_demucs_resident.Test.test_output_length) ... ok
+test_pin_drift (test_demucs_resident.Test.test_pin_drift) ... ok
+test_track_at_the_profile_cap_with_a_transcoder_header (test_demucs_resident.Test.test_track_at_the_profile_cap_with_a_transcoder_header) ... ERROR
+test_input_at_the_profile_cap_with_a_transcoder_header (test_omni_resident.Test.test_input_at_the_profile_cap_with_a_transcoder_header) ... ERROR
+test_input_pin_and_invalid_result (test_omni_resident.Test.test_input_pin_and_invalid_result) ... ok
+test_resident_chunk_and_gap_equivalence_contract (test_omni_resident.Test.test_resident_chunk_and_gap_equivalence_contract) ... ok
+
+======================================================================
+ERROR: test_admitted_track_names (test_demucs_resident.Test.test_admitted_track_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/test_demucs_resident.py", line 65, in test_admitted_track_names
+    self.assertEqual([n for _,n,_ in validate_tracks(tracks,360)],[44100]*11)
+                                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/demucs_resident.py", line 27, in validate_tracks
+    require(isinstance(tracks,list) and 1<=len(tracks)<=2,'bounded batch')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/demucs_resident.py", line 12, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: bounded batch
+
+======================================================================
+ERROR: test_native_batch_of_admitted_tracks (test_demucs_resident.Test.test_native_batch_of_admitted_tracks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/test_demucs_resident.py", line 74, in test_native_batch_of_admitted_tracks
+    r=run_native(self.d,self.d/'out',tracks,self.verify,lambda a:copy_stems(a,tracks))
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/demucs_resident.py", line 43, in run_native
+    bound=validate_tracks(tracks,max_seconds);verify()
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/demucs_resident.py", line 27, in validate_tracks
+    require(isinstance(tracks,list) and 1<=len(tracks)<=2,'bounded batch')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/demucs_resident.py", line 12, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: bounded batch
+
+======================================================================
+ERROR: test_track_at_the_profile_cap_with_a_transcoder_header (test_demucs_resident.Test.test_track_at_the_profile_cap_with_a_transcoder_header)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/test_demucs_resident.py", line 53, in test_track_at_the_profile_cap_with_a_transcoder_header
+    self.assertEqual(wav_info(p,360),360*44100)
+                     ~~~~~~~~^^^^^^^
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/demucs_resident.py", line 20, in wav_info
+    p=P(p);require(p.is_file() and not p.is_symlink() and 44<=p.stat().st_size<=max(24*1024**2,max_seconds*44100*4+44),'WAV file bound')
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/demucs_resident.py", line 12, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: WAV file bound
+
+======================================================================
+ERROR: test_input_at_the_profile_cap_with_a_transcoder_header (test_omni_resident.Test.test_input_at_the_profile_cap_with_a_transcoder_header)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/test_omni_resident.py", line 54, in test_input_at_the_profile_cap_with_a_transcoder_header
+    a=infer(m,sf,src,d/'out','mya_Mymr',sha(src),max_seconds=360)
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/omni_resident.py", line 49, in infer
+    require(src.is_file() and not src.is_symlink() and src.stat().st_size<=max(4*1024**2,max_seconds*16000*2+44) and sha(src)==expected_input,'input pin')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/xDev/kAiCreator/audio-kg/akg-i203-r27/tools/music-analysis/research/omni_resident.py", line 9, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: input pin
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.323s
+
+FAILED (errors=4)
+EXIT=1

@@ -1,4 +1,4 @@
-import contextlib,argparse,json,pathlib,tempfile,unittest,wave,sqlite3,sys
+import contextlib,argparse,json,pathlib,tempfile,unittest,unittest.mock,wave,sqlite3,sys   # unittest.mock: this module uses it itself, whichever module ran before
 import stage_major,stage_major_run,stage_major_supervisor
 from stage_major import PHASES,WAV,sha,canonical,read_json,artifact,digest
 from stage_major_cpu import write

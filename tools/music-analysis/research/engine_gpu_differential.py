@@ -164,12 +164,14 @@ def main():
     report={'format':'stage-major-engine-gpu-differential/1','status':'RUNNING','acceptedClaims':0,'gpu_use':'original engine worker processes only','pins':pins,'run':{'plan':run.plan,'git':run.git,'root':str(run.root)},
             'thread_environment':{'adopted':threads,'phases':phases,'pools':loaded},
             'plan_identity':pid,'knowledge_enabled':bool(xx.knowledge),'asr':xx.asr,'tracks':[],'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'error':None,
-            'scope':'candidate artifacts of synthetic tracks; row identity of two ledgers is all that is claimed; no accuracy, real songs or knowledge admission'}
+            'scope':'candidate artifacts of the run\'s tracks, synthetic fixtures or privately admitted real songs (then this report stays on the authorized host); row identity of two ledgers is all that is claimed; no accuracy or knowledge admission'}
     write=lambda:(out/'report.json').write_bytes((json.dumps(report,sort_keys=True,indent=1,default=str)+'\n').encode())
     code=0
     try:
+        # Sources by manifest name: synthetic fixtures are <id>.wav, an admitted original keeps its container suffix.
+        names={r['id']:r['file'] for r in json.loads((P(x.fixtures)/'manifest.json').read_bytes())['files']}
         for h,t in sorted(run.tracks.items(),key=lambda kv:kv[1]['id']):   # the engine's read-back table (source sha256 -> id, observations, artifacts), in track-id order
-            sid=t['id'];src=P(x.fixtures)/(sid+'.wav');require(src.is_file() and sha(src)==h,'fixture bytes differ from the run: '+sid)
+            sid=t['id'];src=P(x.fixtures)/names[sid];require(src.is_file() and sha(src)==h,'source bytes differ from the run: '+sid)
             work=out/sid;work.mkdir(mode=0o700)   # fresh with the report directory; unified.open_db does not create parents
             r=differential(unified,engine,run,xx,cfg,src,work);report['tracks'].append(r);write()
             if 'difference' in r:report['status']='ENGINE_GPU_DIFFERENTIAL_MISMATCH';code=3;break

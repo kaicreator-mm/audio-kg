@@ -46,7 +46,10 @@ def infer(p,sf,src,dst,target,expected_input,max_seconds=120):
     The 20 s chunk loop is unchanged at any duration; only the input cap scales.
     """
     src=P(src);dst=P(dst);card='omniASR_CTC_1B_v2'
-    require(src.is_file() and not src.is_symlink() and src.stat().st_size<=max(4*1024**2,max_seconds*16000*2+44) and sha(src)==expected_input,'input pin')
+    # The cap is the decoded frame count (checked below), not a byte count: a transcoded WAV
+    # carries a longer header than the bare 44 bytes, and a byte bound derived from the
+    # duration refused an input of exactly the cap (2026-12-02).
+    require(src.is_file() and not src.is_symlink() and sha(src)==expected_input,'input pin')
     require(dst.parent.is_dir() and dst.parent.stat().st_mode&0o077==0,'private scratch')
     # input predecoded into 16k mono PCM. Non-overlapping 20s slices, no fake word timing.
     seg=[]

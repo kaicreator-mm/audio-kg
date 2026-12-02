@@ -45,4 +45,14 @@ class Test(unittest.TestCase):
             self.assertEqual(m.calls,[])
             m.transcribe=lambda *a,**k:[1]
             with self.assertRaises(ValueError):infer(m,sf,src,d/'out','mya_Mymr',sha(src))
+    def test_input_at_the_profile_cap_with_a_transcoder_header(self):
+        # The bound was a byte count assuming a bare 44-byte header; vocal16.wav carries FFmpeg's 78-byte header, so
+        # a 360 s input (11,520,078 bytes) was refused as 'input pin'. The cap is the frame count.
+        with tempfile.TemporaryDirectory() as td:
+            d=pathlib.Path(td);src=d/'vocal16.wav';src.write_bytes(b'\x01'*(360*16000*2+78));m=Model()
+            sf=SF([Arr(320000,.01)]*18)
+            a=infer(m,sf,src,d/'out','mya_Mymr',sha(src),max_seconds=360)
+            self.assertEqual((len(a['segments']),a['segments'][-1]['end']),(18,360.0))
+            with self.assertRaisesRegex(ValueError,'omni input format'):infer(m,SF([Arr(320000,.01)]*18+[Arr(1,.01)]),src,d/'out','mya_Mymr',sha(src),max_seconds=360)
+            with self.assertRaisesRegex(ValueError,'omni input format'):infer(m,sf,src,d/'out','mya_Mymr',sha(src),max_seconds=359)
 if __name__=='__main__':unittest.main()

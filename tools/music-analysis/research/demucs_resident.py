@@ -2,11 +2,13 @@
 No dispatch CLI. Actual model execution needs an exact independently
 admitted synthetic plan. Reuses upstream native multi-track loop.
 """
-import hashlib,json,pathlib,wave,importlib.metadata as md
+import hashlib,json,pathlib,re,wave,importlib.metadata as md
 P=pathlib.Path
 STEMS=('bass','drums','other','vocals')
 MODEL='955717e8'
 MODEL_SHA='8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4'
+MAX_TRACKS=11   # the sealed synthetic pair, or admitted-01..admitted-11
+TRACK_NAME=re.compile(r'synthetic-[ab]|admitted-(0[1-9]|1[01])')   # an input's stem becomes its native output directory name
 PACKAGE_PINS={'separate.py':'3ca74c33421850682ceac3582305f4d46e2c296de96f8db69ddb2cf0568d9f79','audio.py':'838b072696ba982b4cadbad5e6a00d5a03ef6763692eed136e0384c8cc5df8a8','pretrained.py':'78ea0373c18adb834b6d2616bf84ab7cedffd42cfb9b01ef5ef006d59e0cce19','apply.py':'316278eeb028c66f99befa4201edca7f598166628aeec8e40a08544f00aa21df'}
 def require(ok,msg):
     if not ok:raise ValueError(msg)
@@ -17,18 +19,21 @@ def sha(p):
         return h.hexdigest()
 def wav_info(p,max_seconds=120):
     # Whole file is separated by the native per-segment loop; only the input cap scales.
-    p=P(p);require(p.is_file() and not p.is_symlink() and 44<=p.stat().st_size<=max(24*1024**2,max_seconds*44100*4+44),'WAV file bound')
+    # The cap is the frame count read from the header, not a byte count: a transcoded
+    # WAV carries a longer header than the bare 44 bytes, and a byte bound derived from
+    # the duration refused a track of exactly the cap (2026-12-02).
+    p=P(p);require(p.is_file() and not p.is_symlink() and 44<=p.stat().st_size,'WAV file bound')
     with wave.open(str(p),'rb') as w:
         n=w.getnframes()
         require(w.getnchannels()==2 and w.getsampwidth()==2 and w.getframerate()==44100 and w.getcomptype()=='NONE' and 22050<=n<=max_seconds*44100,'WAV PCM format')
         data=w.readframes(n);require(len(data)==n*4,'WAV truncated')
     return n
 def validate_tracks(tracks,max_seconds=120):
-    require(isinstance(tracks,list) and 1<=len(tracks)<=2,'bounded batch')
+    require(isinstance(tracks,list) and 1<=len(tracks)<=MAX_TRACKS,'bounded batch')
     names=set();pins=set();out=[]
     for t in tracks:
         require(isinstance(t,dict) and set(t)=={'path','sha256'},'track schema')
-        p=P(t['path']);require(p.is_absolute() and p.suffix=='.wav' and p.stem in ('synthetic-a','synthetic-b'),'synthetic fixture naming')
+        p=P(t['path']);require(p.is_absolute() and p.suffix=='.wav' and TRACK_NAME.fullmatch(p.stem),'track naming')
         require(p.stem not in names and t['sha256'] not in pins,'distinct tracks')
         n=wav_info(p,max_seconds);require(sha(p)==t['sha256'],'input pin')
         names.add(p.stem);pins.add(t['sha256']);out.append((p,n,t['sha256']))
