@@ -28,12 +28,14 @@ class Test(unittest.TestCase):
             for p in map(P,args[-2:]):
                 d=dest/MODEL/p.stem;d.mkdir(parents=True)
                 for s in STEMS:shutil.copyfile(p,d/(s+'.wav'))
-        r=demucs_phase(self.root,self.work,inputs,self.root,self.verify,invoke,H)
-        self.assertEqual(len(calls),1);self.assertEqual(self.checks,2);self.assertEqual(set(r['outputs']['synthetic-a']),set(STEMS))
+        acc={};r=demucs_phase(self.root,self.work,inputs,self.root,self.verify,invoke,H,acc)
+        self.assertEqual(len(calls),1);self.assertEqual(self.checks,2);self.assertEqual(set(r['outputs']['synthetic-a']),set(STEMS));self.assertEqual(set(r),{'runtime','terminal','outputs'})
+        self.assertEqual((acc['phase'],acc['tracks']),('demucs',['synthetic-a','synthetic-b']))
     def test_whisper(self):
-        inputs=self.inputs('vocal16',16000,1);m=Model()
+        inputs=self.inputs('vocal16',16000,1);m=Model();acc={}
         def load():self.loads+=1;return m
-        r=whisper_phase(self.root,self.work,inputs,'my',H,self.verify,load)
+        r=whisper_phase(self.root,self.work,inputs,'my',H,self.verify,load,acc)
+        self.assertEqual(set(r),{'runtime','terminal','outputs'});self.assertEqual(acc['model_load_count'],1);self.assertEqual([x['infer_ns']>=0 for x in acc['infer_ns']],[True,True])
         self.assertEqual(self.loads,1);self.assertEqual(len(m.calls),2);self.assertEqual(self.checks,2)
         self.assertEqual(m.calls[0],{'language':'my','task':'transcribe','fp16':True,'temperature':0.,'condition_on_previous_text':False,'verbose':None,'word_timestamps':False})
         self.assertEqual(read_json(r['outputs']['synthetic-b']['asr_whisper_raw'])['model'],'whisper-large-v3')
@@ -43,7 +45,8 @@ class Test(unittest.TestCase):
         def load(*a):self.loads+=1;return model
         def infer(m,sf,p,dst,target,h):
             self.assertIs(m,model);self.assertEqual(sha(p),h);seen.append(p);return {'target_language':target}
-        r=omni_phase(self.root,self.work,inputs,self.root,H,sha(card),'mya_Mymr',H,self.verify,load,infer,None)
+        acc={};r=omni_phase(self.root,self.work,inputs,self.root,H,sha(card),'mya_Mymr',H,self.verify,load,infer,None,acc)
+        self.assertEqual(set(r),{'runtime','terminal','outputs'});self.assertEqual((acc['phase'],acc['model_load_count']),('omni',1))
         self.assertEqual(len(seen),2);self.assertEqual(self.loads,1);self.assertEqual(self.checks,2)
         self.assertEqual(read_json(r['outputs']['synthetic-a']['asr_omni_raw'])['target_language'],'mya_Mymr')
     def test_drift_before_load(self):
