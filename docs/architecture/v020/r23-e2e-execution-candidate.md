@@ -249,16 +249,76 @@ Scope limits: the four CPU phases only. The GPU outputs they consumed are
 stand-in fixtures, not model output; the Demucs, Omni and Whisper phases of
 this entry have never run; inputs are synthetic and within 120 s.
 
+## G1 decision and the first GPU phase execution (06:44–06:54Z)
+
+G1 (#221, a fresh reviewer session with no builder context): ACCEPT_SCOPED,
+P0=0 P1=0 P2=2 (the readback's unclosed read-only connection; the fixture
+manifest written in text mode), E2E_EXPERIMENT_ADMISSION=ADMITTED under nine
+mandatory conditions, among them: stage-major arm first; one `cpu-validate`
+warm-up into the run's scratch and no GPU warm-up or `--warmup`; sealed
+limits unchanged; MT must have no active or scheduled work; a separate
+operator readback; any HOLD stops the run with no retry or change. The
+reviewer's own read-only V100 check left every one of the 1705 files of the
+evidence area unchanged (before/after snapshots).
+
+The admitted run `e2e-r23-1` started at 06:52:04Z under those conditions. MT's
+wrap-up was its last activity and the host was idle: no MT unit, timer or
+process, lease history unchanged since 05:22Z. The warm-up passed. The
+stage-major arm then ran:
+
+| phase | unit wall | memory peak | whole-device GPU | notes |
+|---|---:|---:|---|---|
+| cpu | 5.3 s | 350 MiB | not used | |
+| prepare | 0.5 s | 65 MiB | not used | |
+| demucs | 14.9 s | 1336 MiB | 1157 MiB, 95 % | first real execution of a GPU phase of this entry |
+
+Demucs ran as the native batch: one model load (376 ms), per-track apply
+1.64 s (4 s track) and 3.23 s (96 s track), Torch allocator peaks 628764672
+and 807403520 bytes, the figures #220 accepted for R19. The child exited 0,
+the boundary accepted its result, effective limits equal to the request were
+read in 71 alive samples, swap was 0 and the unit was retired inactive.
+
+The guard after that phase then read 0 MiB, 16 % utilization and no compute
+apps, and the batch stopped as designed: `HOLD_FAILED`, `HOST_BUSY
+demucs/after: GPU_NOT_IDLE`. No completion row was written, the
+original-isolated arm never started and every file was kept
+(`docs/architecture/v020/evidence/r23-e2e-r23-1-hold/`).
+
+The cause is in the entry, not in the environment. NVML's utilization is a
+time average that can still read above zero just after a process exits, while
+memory is already zero and no process remains; the original producer handles
+that in `unified.gpu_stage_guard` by re-sampling until several consecutive
+samples are idle. The new host guard took one instantaneous sample and took
+the stale reading for a conflict. No other project was involved.
+
+Correction, as a successor of the seal commit so that the reviewed code and
+plan stay what they were: `stage_major_host.settled` observes the host until
+the GPU reads idle or a bound is hit. Memory in use or a compute process is a
+hard fact and busy at once. A utilization reading above zero with neither is
+re-sampled at most 40 times a quarter of a second apart, every reading goes
+into the guard evidence, and a reading that never settles means busy.
+Observation only; no work is retried. A new test covers a stale reading that
+settles, memory appearing mid-way, a reading that never settles, and an
+already idle host.
+
+Status of the experiment: not completed. There is no paired result, no ratio
+and no cross-arm comparison. The admission is bound to the exact code and
+sealed plan, so the corrected code needs a new seal and a new independent
+delta admission before the run is repeated; under condition 8 nothing was
+retried or changed on the spot. What the HOLD does establish is real: the
+Demucs phase, the supervisor and the boundary of this entry work on the GPU.
+
 ## Not yet done (order)
 
-1. G1 cumulative independent review of R20–R23 with the end-to-end
-   experiment admission, bound to the commit that adds the sealed contract and
-   evidence. No GPU phase runs before that decision.
-2. The paired end-to-end run on the exact code commit the config binds.
+1. Seal the corrected code: new config and plan from real bytes, the CPU-side
+   validation rerun under it.
+2. Independent delta review and a new experiment admission.
+3. The paired end-to-end run on the newly admitted code, then the operator
+   readback.
 
 Exact source hashes (LF blobs) of this step:
-stage_major_host.py 538914bd767a647258018065605eb06cb9c72ab0b6a8d1fa22a2812676ef7607
-stage_major_run.py 2d394da946ebfa1045ade8f08b3dedf251bd48849351334b691e6fe80b67b244
+stage_major_host.py e1cebb600150727593094a965ed6f3931783bb5efd72250731f3a5b5d72de5c8
+stage_major_run.py 202d39d30a8ed1ee8fbb5f187c69547b3fb72b4a1536610857e9f655bbbf0e50
 stage_major_config.py 515dbf6907b91be31e005ce659d0565ebba8648b47990ad93f0ea4314a7bfc52
 stage_major_fixtures.py 11e7f3e2e7016aea4dd4285834fc650f70426edb1ea0d2122e0ac9c17a9753dc
 stage_major_supervisor.py e784fba7e388971c96f4bcbe75c0be3260d76499ce4ef7e5e8d46e284120508f

@@ -70,6 +70,25 @@ def conflicts(s):
     if s['mem_available_bytes']<MIN_MEM:f.append('RAM_LOW')
     if any(v<MIN_DISK for v in s['disk_free_bytes'].values()):f.append('DISK_LOW')
     return f
+SETTLE_SAMPLES=40;SETTLE_GAP=.25
+def settled(roots,runner=run,procs=None,samples=SETTLE_SAMPLES,gap=SETTLE_GAP):
+    """Observe the host until the GPU reads idle or the bound is hit. Memory in
+    use or a compute process is a hard fact: busy at once, never waited for.
+    Utilization alone is re-sampled a bounded number of times, because NVML
+    reports a time average that can still read above zero just after our own
+    phase ended while memory is already zero and no process remains (seen
+    once: 0 MiB, 16 %, no apps right after the first Demucs phase, which
+    stopped that batch). Observation only: no work is retried. Returns the
+    last snapshot and every GPU reading for the evidence."""
+    seen=[];s=None
+    for i in range(samples):
+        s=snapshot(roots,runner,procs);g=s['gpu']
+        seen.append({'utc':s['utc'],'memory_used_mib':[x['memory_used_mib'] for x in g],'utilization_pct':[x['utilization_pct'] for x in g],'compute_apps':len(s['compute_apps'])})
+        idle=len(g)==1 and g[0]['memory_used_mib']==0 and g[0]['utilization_pct']==0 and not s['compute_apps']
+        hard=bool(s['compute_apps']) or (len(g)==1 and g[0]['memory_used_mib']>0)
+        if idle or hard:break
+        time.sleep(gap)
+    return s,seen
 def tree_bytes(path):
     total=0
     for d,_,fs in os.walk(path):

@@ -1,4 +1,4 @@
-import argparse,json,pathlib,tempfile,unittest,wave,sqlite3,sys
+import argparse,json,pathlib,tempfile,unittest,wave,sqlite3,sys,unittest.mock
 import stage_major,stage_major_run,stage_major_supervisor
 from stage_major import PHASES,WAV,sha,canonical,read_json,artifact,digest
 from stage_major_cpu import write
@@ -72,6 +72,27 @@ class Test(unittest.TestCase):
         self.assertEqual(conflicts(clean),[])
         for key,value,reason in (('gpu',[{'name':'Tesla V100-SXM2-16GB','memory_used_mib':1,'memory_total_mib':16384,'utilization_pct':0}],'GPU_NOT_IDLE'),('compute_apps',['3744, python, 13066 MiB'],'GPU_NOT_IDLE'),('running_units',['r30-distill-v3-k96.service'],'CONFLICTING_UNIT'),('running_units',['akg-integrated-stale.service'],'CONFLICTING_UNIT'),('running_units',['docker.service'],None),('foreign_processes',[[1,'/home/cc/.cache/mt-pruning/x/train.py']],'FOREIGN_PROJECT_PROCESS'),('pipeline_processes',[[2,'python /p/workers.py separate']],'OTHER_PIPELINE_PROCESS'),('mem_available_bytes',1024**3,'RAM_LOW'),('disk_free_bytes',{'/x':1024**3},'DISK_LOW'),('gpu',[],'UNEXPECTED_GPU')):
             f=conflicts(clean|{key:value});self.assertEqual(reason in f,bool(reason),(key,f))
+    @unittest.skipUnless(sys.platform.startswith('linux'),'/proc host required')
+    def test_settle_rechecks_utilization_only(self):
+        # Seen on V100: right after the first Demucs phase NVML still read 16 %
+        # with 0 MiB and no process. Only that reading may be re-sampled.
+        import stage_major_host as h
+        def host(seq):
+            calls=[]
+            def runner(args,timeout=20):
+                if args[0]=='nvidia-smi' and 'memory.total' in ' '.join(args):
+                    m,u=seq[min(len(calls),len(seq)-1)];calls.append(1);return 'Tesla V100-SXM2-16GB, %d, 16384, %d\n'%(m,u)
+                return ''   # no compute apps, no running units
+            return runner,calls
+        with unittest.mock.patch.object(h.time,'sleep',lambda s:None):
+            r,c=host([(0,16),(0,4),(0,0)]);s,got=h.settled([self.d],r,procs=[])
+            self.assertEqual([x['utilization_pct'] for x in got],[[16],[4],[0]]);gpu=lambda s:[f for f in conflicts(s) if f.startswith('GPU')];self.assertEqual(gpu(s),[]);self.assertEqual(len(c),3)   # the WSL test disk is too small for DISK_LOW, which is not what is under test
+            r,c=host([(0,16),(0,9),(0,3),(1,0)]);s,got=h.settled([self.d],r,procs=[])
+            self.assertEqual((len(got),len(c),gpu(s)),(4,4,['GPU_NOT_IDLE']))   # memory appeared: a hard fact, sampled no further
+            r,c=host([(0,7)]);s,got=h.settled([self.d],r,procs=[],samples=5)
+            self.assertEqual((len(got),gpu(s)),(5,['GPU_NOT_IDLE']))              # never settles within the bound: busy
+            r,c=host([(0,0)]);s,got=h.settled([self.d],r,procs=[])
+            self.assertEqual((len(got),gpu(s)),(1,[]))                              # already idle: a single sample
     @unittest.skipUnless(sys.platform.startswith('linux'),'flock')
     def test_locks_all_or_none(self):
         files={k:self.d/(k+'.lock') for k in ('shared','mt_pipeline','mt_batch','akg_manual')}

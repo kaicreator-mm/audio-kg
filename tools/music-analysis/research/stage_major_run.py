@@ -13,7 +13,7 @@ sys.path.insert(0,str(P(__file__).resolve().parent))
 import stage_major,stage_major_boundary,stage_major_supervisor
 from stage_major import PHASES,artifact,canonical,check_duration,digest,read_json,require,sha,verify_roles,check_plan
 from stage_major_cpu import write,final_check
-from stage_major_host import Busy,Locks,conflicts,snapshot,tree_bytes
+from stage_major_host import Busy,Locks,conflicts,settled,tree_bytes
 ARMS=('stage-major','original-isolated');GPU_PHASES=('demucs','omni','whisper');CPU_PHASES=('cpu','prepare','stem_cpu','finalize')
 def pinned(path,h):
     require(sha(path)==h,'file pin: '+P(path).name);return read_json(path)
@@ -64,11 +64,14 @@ def phase_adapter(ctx,name):
         return result
     return adapter
 class Guard:
-    """Actual host check at every phase boundary; busy or unknown stops the batch."""
+    """Actual host check at every phase boundary; busy or unknown stops the batch.
+    GPU memory in use or a compute process is busy at once; a utilization
+    reading above zero with neither of those is re-sampled a bounded number of
+    times (NVML lag), and every reading is kept in the evidence."""
     def __init__(self,log,roots):self.log=log;self.roots=roots
     def __call__(self,name,when):
-        s=snapshot(self.roots);f=conflicts(s)
-        self.log.write(canonical({'phase':name,'when':when,'conflicts':f,'snapshot':s})+'\n');self.log.flush()
+        s,seen=settled(self.roots);f=conflicts(s)
+        self.log.write(canonical({'phase':name,'when':when,'conflicts':f,'gpu_samples':seen,'snapshot':s})+'\n');self.log.flush()
         require(not f,'HOST_BUSY '+name+'/'+when+': '+','.join(f))
 def fresh_private(*paths):
     for p in paths:
