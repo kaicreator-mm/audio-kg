@@ -125,7 +125,14 @@ checking the bundle hash.
 Fixtures: the sealed layout reproduces the R23 WAV bytes exactly
 (`7d714105…`, `dc1ed2c3…`). The long layout generated and verified:
 synthetic-a 152 s `5dcb5fb5…` (26,812,844 bytes), synthetic-b 360 s
-`83ae7515…` (63,504,044 bytes), manifest `ac2224257d38cf64cc49d5a26912d773e059e3015e76ff01820e1ee52a6a6bce`.
+`83ae7515…` (63,504,044 bytes), manifest `ac2224257d38cf64cc49d5a26912d773e059e3015e76ff01820e1ee52a6a6bce`. The manifest carries the generator's own hash, so after the fix that writes
+it as LF bytes (1e594a6) the same WAV bytes give a new manifest,
+`060bd5388ba57c6e812c38c7b2e6795f959456647f424646b5d361d4e18aefa2` (generator
+`85100bd6…`): regenerated and verified on the host in a separate directory
+(`fixtures-long-2`), WAV hashes equal to the first ones; the copy in the
+repository is that manifest, and the first one stays with the probe evidence.
+The first sealing attempt stopped on exactly this (`fixture manifest drift`
+against the old directory) before any contract was written.
 
 Duration probe, complete payload equality of all three CPU stages against the
 original functions on the same bytes, each probe inside a bounded transient
@@ -197,12 +204,19 @@ cross-reuse. All modules parse as Python 3.10.
 
 ## Not yet done (order)
 
-1. G1 review of R20–R23 with the end-to-end experiment admission (#221); its
-   verdict decides whether the paired <=120 s run may start.
-2. This successor has had no independent review yet. It needs one before its
-   engine serves a real ledger and before the long profile is sealed for a
-   pipeline run: the GPU-mode path of the engine on real stems and ASR
-   artifacts, then the long-duration GPU phases (Demucs, Omni, Whisper at
-   152 s and 360 s).
-3. Paired <=120 s run, then a sealed long-duration run, then G2.
+1. Independent review of this successor as it stands: the code delta against
+   the R23 branch, the CPU results above, and the seal under the `long-360`
+   spec (`stage-major-spec-long.json`; config, plan and CPU-side validation on
+   152 s and 360 s inputs). The paired <=120 s run on the R23 branch is done
+   (`e2e-r23-3`, candidate 119.1 s against baseline 128.2 s, outputs equal)
+   and awaits its actual-result review (audio-kg #224).
+2. After that admission: the long-duration stage-major run on V100 (Demucs,
+   Omni and Whisper at 152 s and 360 s) with real peak memory, temp disk and
+   per-phase time, then limits adjusted by measurement.
+3. The engine's GPU-mode differential needs an operator harness, because the
+   producer's batch CLI is corpus-driven (rclone from a pinned remote): drive
+   the unchanged `unified.track` directly, once with the real workers and once
+   served from a completed stage-major run, and compare ledger tables row by
+   row. It is not written yet and needs its own delta review before any GPU
+   use. Then G2.
 4. Real songs: only the 11 admitted ones, under a scoped admission.
