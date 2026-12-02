@@ -343,18 +343,158 @@ clean at the code head. Sealing is not an admission, and this validation
 still exercises the GPU phases with stand-ins only: the fixed input checks
 are covered by their tests, not by a run. Evidence in `evidence/r27-seal-2/`.
 
+## Review #228 (verdict 19:27Z, 2026-12-02): accepted with two P2; both sequences readmitted on the fixed head
+
+The independent review of the delta after the first review head (#228:
+`ACCEPT_SCOPED`, P0=0, P1=0, P2=2) reproduced each of the five fixes at its
+base commit and watched its regression test fail before and pass after,
+verified the dry run and the second seal against the host files byte for byte,
+walked every GPU-phase child path at CODE_HEAD with a 360 s input and an
+admitted track without finding anything else that refuses or truncates, and
+issued two separate readmissions on CODE_HEAD `3c0bae6` with `contract-long-2`:
+the receipt mechanism cannot bind to the synthetic long plan, so one admission
+could not cover both sequences (answer C.1).
+
+- `LONG_DURATION_READMISSION=ADMITTED`: one bounded GPU batch under nine
+  conditions (#225's carried forward; one evidence amendment from answer C.3:
+  for every WAV the prepare phase produces, its byte size and its
+  header-declared frame count are recorded without decoding audio).
+- `REAL_SONG_BATCH_READMISSION=ADMITTED`: one bounded sequence under thirteen
+  conditions (#226's carried forward; `--admission-sha` is enforced; from
+  answer C.4 the binding is probed both ways at the code that will run, right
+  before the warm-up; and if the long batch failed, its cause is triaged
+  against the paths both share before the real songs dispatch).
+
+The two findings and what became of them:
+
+- **P2-1, a record defect of the first seal.** The verdict reports
+  `evidence/r27-seal/cpu-only-validation.log` as committed empty. Re-verified
+  by the controller: at the review head that file is absent altogether — the
+  first seal's record carried the validation's report and guards but never its
+  log. The substance and the remedy are the same: the host's
+  `cpu-only-validation-long-2.log` (72 bytes, sha256 `a6ffca5c…`, one
+  `CPU_ONLY_VALIDATION_COMPLETE` line) is now in `evidence/r27-seal/`. The
+  reviewed heads are untouched.
+- **P2-2, a bound worth recording.** `stage_major_child.py:94` runs the
+  original-isolated arm's per-track worker with `timeout=300`, where the
+  producer's own `unified.worker` allows 900 s. Not changed for these
+  sequences; measured below: the longest original-isolated worker wall on the
+  360 s input was 122.9 s, 41 % of that bound.
+
+The controller's checks of this review: the host after-snapshot of the R27
+area equals the before-snapshot except its timestamp line; the review worktree
+is clean at the review head; both postings are byte-equal to the verdict file
+after the three-line prefix; the session ran 18:31–19:29Z without a provider
+error. The P2-1 premise correction is on #228.
+
+## The long-duration batch on the fixed head (19:33–19:44Z, 2026-12-02): complete, outputs equal, whole-arm ratio 1.040×
+
+The readmitted batch (`long-e2e-r27-1`) ran on the V100 host under the nine
+conditions of #228's section S1: rehearsal 19:32:32–19:32:57Z (exit 0),
+dispatch 19:33:09Z, both arms done 19:43:42Z, operator readback 19:44Z. It is
+the first execution of the GPU phases at 152 s and 360 s. Candidate artifacts;
+`acceptedClaims=0`.
+
+| Condition | As met, read back by the operator |
+| --- | --- |
+| 1 identity | The clone at CODE_HEAD `3c0bae6` (tree `983e2d3f…`, clean); `contract-long-2` config `c5d8e9db…` / plan `cf2624f9…`; fixture manifest `060bd538…`; both sealed WAVs re-hashed; fixture verify OK |
+| 2 order and serialization | stage-major 19:33–19:38:31Z, then original-isolated to 19:43:42Z; between the arms no `akg-integrated-*` unit, GPU 0 MiB / 0 % / 0 compute apps, the four locks free, no MT unit, timer or process, RAM 59 GiB, disk 385 GiB |
+| 3 warm-up and cache | The warm-up is `cpu-only-validation-long-3` (report `3334be2e…`, guards `15e72b97…`); the numba cache held 76 files / 3,658,247 bytes, content digest `8d3a2710…`, at all six points — pre-check, initial, before and after each arm — so the pairing is symmetric; no fresh pass was needed; no `--warmup` |
+| 4 limits | The sealed long-360 limits; every child's effective limits equaled its request while it was alive; swap 0 on every child; peaks below |
+| 5 guards | 19 guard records per arm, none with a conflict, every record carrying its GPU readings; the entry held the four public locks for each arm |
+| 6 evidence | Both arms' reports and guards, the fourteen phase directories' supervision and sample files, the compare record, and the amendment's WAV header record: 28 WAV files; every prepare output has a 78-byte header (`fmt`, `LIST`, `data`) and declares 6,703,200 frames (152.0 s, 26,812,878 bytes) and 15,876,000 frames (360.0 s, 63,504,078 bytes) — the frame cap exactly — with a complete data chunk and no trailing bytes, in both arms |
+| 7 readback | `READBACK_CONSISTENT`: 14 invocations, distinct and nonzero; each supervision binds its request and result hashes; all 15 artifact roles and all 10 observation roles equal across the arms; end state idle, the four locks free |
+| 8 failures | none |
+| 9 scope | two synthetic tracks of 152 s and 360 s; only the statements below |
+
+Measured. Unit wall is systemd start to exit of the supervised unit; the
+candidate's `load`/`apply`/`infer` are the resident process's own timing; the
+baseline's worker wall is one original worker process per track and includes
+its own model load.
+
+| Phase | stage-major | original-isolated | Sealed limit (time / memory) |
+| --- | --- | --- | --- |
+| cpu | 9.35 s, 953 MiB | 10.07 s, 811 MiB | 1800 s / 6 GiB |
+| prepare | 0.99 s, 135 MiB | 0.99 s, 135 MiB | 180 s / 1 GiB |
+| demucs | 32.12 s, 2,604 MiB; load 0.37 s; apply 6.47 s / 11.88 s | 32.13 s, 2,050 MiB; workers 11.59 s / 19.26 s | 600 s / 12 GiB |
+| stem_cpu | 6.35 s, 334 MiB | 6.41 s, 364 MiB | 900 s / 6 GiB |
+| omni | 22.00 s, 7,908 MiB; load 11.34 s; infer 1.27 s / 2.36 s | 21.28 s, 4,858 MiB; workers 10.19 s / 10.78 s | 600 s / 12 GiB |
+| whisper | 177.36 s, 6,551 MiB; load 13.17 s; infer 50.30 s / 108.74 s | 188.51 s, 6,849 MiB; workers 65.31 s / 122.88 s | 1800 s / 12 GiB |
+| finalize | 1.66 s, 34 MiB | 1.68 s, 34 MiB | 300 s / 4 GiB |
+
+Whole arm (the parent-side foreground batch): stage-major 269.12 s,
+original-isolated 279.95 s — ratio **1.040×** (3.9 % less wall). Driver walls,
+which also contain lock acquisition, idle checks and report writing: 296.55 s
+and 307.39 s. Compare status `PAIRED_EXACT_CANDIDATE_ONLY`.
+
+What the numbers say, and do not say:
+
+- **Outputs are equal.** Every artifact role and every observation role of
+  both tracks is byte-identical across the arms at 152 s and 360 s: the
+  candidate processes whole long inputs without chunking or truncation and
+  produces exactly what the original path produces. On synthetic content,
+  that is the support result of the brief's third batch.
+- **The speedup at these durations is small: 1.040× whole-arm.** What GPU
+  residency saves is the model load it does not repeat per track. With two
+  long tracks the baseline also loads each model only twice, and inference
+  dominates: the Whisper phase alone is 177 s of the candidate's 269 s (66 %)
+  and 189 s of the baseline's 280 s (67 %). Per model phase: the Demucs units
+  tie (32.1 s each) although the candidate's load-and-apply is 18.7 s against
+  30.9 s of baseline worker walls — the rest of the candidate child's wall is
+  its own start-up and output work, which this record does not split further;
+  the Omni units tie (22.0 s against 21.3 s: one 11.3 s load against two loads
+  inside the workers); Whisper gains 11.2 s, one load, at the same inference
+  speed (the candidate infers for 159.0 s; the baseline's worker walls sum to
+  188.2 s including two loads). The component ratios measured at ≤120 s
+  (Demucs ~2.04×, Omni ~1.80×, Whisper ~2.00×, #218–#220) describe short
+  tracks, where the per-track load dominates; they are neither added nor
+  multiplied, and they do not transfer to 152–360 s. Likewise the CPU-side
+  arm-level gain measured earlier (~2.20×): the four CPU-side phases sum to
+  18.4 s of a GPU-dominated arm.
+- **Peaks and limits.** The highest candidate memory peak is Omni:
+  8,292,663,296 B, 64 % of the 12 GiB cap (anon 4,418,375,680, file
+  4,140,916,736 — the resident process keeps the 3.9 GB model file mapped as
+  page cache, where the baseline's per-track processes release it; its peak is
+  5,094,260,736 B). Whisper peaks at 6,870,159,360 B, 53 % of 12 GiB; the
+  tightest margin is whole-device GPU memory during Whisper: 10,159 MiB of
+  16,384 MiB. Torch allocator peaks are process-local (Whisper allocated
+  9,407,024,640 B inside its process) and are not device figures. Temp disk:
+  the artifact root peaked at 559,483,272 B (533.6 MiB) per arm and held
+  559,342,939 B at completion. The time limits were not approached (longest
+  unit 188.5 s of 1800 s).
+- **P2-2 measured.** The original-isolated arm's per-track worker walls were
+  at most 122.9 s (Whisper, 360 s track), 19.3 s (Demucs) and 10.8 s (Omni):
+  the 300 s child bound was not in play.
+- **One benign stderr.** The candidate's Demucs child wrote a 27 KB progress
+  bar to stderr; exit 0.
+
+Not claimed: no accuracy, quality or real-song statement; nothing about
+durations above 360 s; the ratio is one paired synthetic batch under the
+measurement-scope caveats recorded in the compare output. The outcome needs
+its own limited actual-result review before anything downstream. The #225
+admission closes with this record: its batch stopped on a real defect with
+the GPU unused, no GPU-phase measurement at 152 s or 360 s existed before
+this run, and that admission never transferred to a retry — this batch ran
+under #228's new identities.
+
+Evidence: `evidence/r27-long-e2e-1/` — the driver and its logs, the host
+logs, both arms' reports and guards, the fourteen phase directories'
+supervision and sample files, the compare record, the readback with its
+stdout (and the log of its first invocation, which the operator started with
+one argument missing), the WAV header record, and the tools. Hashes:
+stage-major report `d34cf95a…`, original-isolated report `cdee2638…`,
+compare `0d86e7f1…`, readback `f26b317e…`, WAV header record `39b4c1a7…`.
+
 ## Not done, in order
 
-1. Independent review of the delta after the first review head — the readback
-   fix, `--admission-sha`, the four input-check defects, the dry run — and of
-   the seal above.
-2. Under a re-admission on that head and its new identities: the
-   long-duration pair first (the #225 batch stopped as recorded), then the
-   first real-song batch under the thirteen conditions of #226 — acquisition
-   into a private source root, the CPU-side validation on the real contents
-   (warm-up), one paired run (stage-major, then original-isolated), the
-   operator readback with the comparison against the historical payloads,
-   the audio deleted, then evidence and a limited actual-result review.
+1. The limited actual-result review of the long-duration batch above.
+2. The first real-song sequence, dispatched at 19:46Z under the same verdict:
+   it stopped at its warm-up on a defect of the entry's admitted path — the
+   record, the fix, the dry run at the new head and the new seal follow in the
+   next section; the sequence needs its own readmission before it is
+   dispatched again.
+3. The engine's GPU-mode differential harness (#227, a separate admission and
+   branch): its first run is recorded on the R25 branch.
 
 ## Draft of the experiment to be admitted (for the reviewer to amend)
 
