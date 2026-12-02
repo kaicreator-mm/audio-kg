@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25/repo/tools/music-analysis/research/stage_major_child.py", line 148, in <module>
+    if __name__=='__main__':main()
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25/repo/tools/music-analysis/research/stage_major_child.py", line 146, in main
+    a=p.parse_args();elapsed=run_child(a.request,a.request_sha,a.config,a.config_sha,a.root,a.work,a.arm)
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25/repo/tools/music-analysis/research/stage_major_child.py", line 99, in run_child
+    z=demucs_phase(root,work,inputs,mr,v,i,runtime,timing=acc,max_seconds=ms,max_bytes=mb)
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25/repo/tools/music-analysis/research/stage_major_gpu.py", line 55, in demucs_phase
+    r,native=timed(run_native,model_root,dest,[{'path':str(p),'sha256':h} for sid,p,h in tracks],v,i,max_seconds)
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25/repo/tools/music-analysis/research/stage_major_gpu.py", line 27, in timed
+    t=time.perf_counter_ns();z=fn(*a,**k);return z,time.perf_counter_ns()-t
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25/repo/tools/music-analysis/research/demucs_resident.py", line 43, in run_native
+    bound=validate_tracks(tracks,max_seconds);verify()
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25/repo/tools/music-analysis/research/demucs_resident.py", line 33, in validate_tracks
+    n=wav_info(p,max_seconds);require(sha(p)==t['sha256'],'input pin')
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25/repo/tools/music-analysis/research/demucs_resident.py", line 20, in wav_info
+    p=P(p);require(p.is_file() and not p.is_symlink() and 44<=p.stat().st_size<=max(24*1024**2,max_seconds*44100*4+44),'WAV file bound')
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r25/repo/tools/music-analysis/research/demucs_resident.py", line 12, in require
+    if not ok:raise ValueError(msg)
+ValueError: WAV file bound

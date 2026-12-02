@@ -336,6 +336,63 @@ evidence and the four host transcripts under
 `docs/architecture/v020/evidence/r25-long-seal/`. Sealing is not an admission:
 the GPU phases at these durations have not run.
 
+## The admitted long-duration batch: stopped in the first arm (18:12:38–18:13:43Z, 2026-12-02)
+
+Under the admission of #225 (comment 7353469448), run `long-e2e-r25-1` in the
+clone at CODE_HEAD `ed1a422` with `contract-long-3`, exactly as sealed: no
+fetch, no checkout; config `9abed14a…`, plan `72074b5f…`, manifest
+`060bd538…` and both long WAVs re-hashed before anything ran; the numba cache
+of `cpu-only-validation-long-3` unchanged (76 files, none newer than that
+validation; content digest `d994413a…` recorded before the arm); the four
+locks free, GPU 0 MiB / 0 %, no MT unit, timer or process. The driver ran
+detached on the host with the entry in its foreground. A rehearsal of the
+same driver on the same host (`PRECHECK_ONLY`) had passed every check
+minutes earlier, and had caught three identity checks of its own that
+referred to files committed only after CODE_HEAD.
+
+| phase | result |
+| --- | --- |
+| cpu | complete: child 9.46 s, unit peak 1030 MiB, swap 0 |
+| prepare | complete: child 0.93 s, unit peak 141.7 MiB |
+| demucs | **child exit 1 after 0.41 s, before any model load** |
+
+`HOLD_FAILED` after 14.59 s of arm wall: `ValueError: phase child failed
+with exit code 1`; the child's own error is `ValueError: WAV file bound`
+from `demucs_resident.wav_info`. Eight guard records, no conflict; the GPU
+stayed at 0 MiB / 0 %; the unit ended `exit-code` with `ExecMainStatus` 1 and
+was retired; the driver stopped there — the second arm was not started and
+nothing was retried.
+
+**Cause: a defect of the duration profile, found by the run.** The prepare
+phase transcodes each source with FFmpeg, whose WAV header is 78 bytes, not
+the bare 44: the 360 s `separation_input` is 63,504,078 bytes. The Demucs
+adapter's input check bounded the file size as `max(24 MiB, max_seconds ×
+44100 × 4 + 44)` — 63,504,044 bytes for 360 s, thirty-four bytes too few for
+a track of exactly the profile's cap. Up to 120 s the 24 MiB floor hid it.
+Reading the adapter and its sibling for the same class found three more that
+no CPU-only validation could reach, because the GPU phases ran with
+stand-ins:
+
+1. `omni_resident.infer` bounds `vocal16.wav` the same way (11,520,044 bytes
+   for 360 s against 11,520,078 actual): the Omni phase would have stopped on
+   the same track.
+2. `demucs_resident.validate_tracks` accepted only the names `synthetic-a`
+   and `synthetic-b`: every admitted real content (`admitted-01`…) would have
+   been refused there.
+3. The same function accepted at most two tracks: the admitted batch of
+   three could not pass.
+
+All four are fixed and tested on the successor branch
+`research/v0.2.0-a2-r27-admitted-content` — the cap is the frame count read
+from the header, names are the sealed pair or `admitted-01`…`admitted-11`,
+up to eleven tracks — with the research suite green offline; that delta, a
+seal at that head and the re-admission of the long-duration run go to one
+review. **No measured result exists for the GPU phases at 152 s or 360 s.**
+
+Evidence: `evidence/r25-long-e2e-1-hold/` — the driver's files and log, the
+precheck and both rehearsals, the arm's report and guards, the three phase
+children's supervision records, and the tools.
+
 ## Tests
 
 Local WSL Ubuntu (Python 3.14.4, systemd 259, cgroup v2): 60 stage_major tests
@@ -365,7 +422,10 @@ cross-reuse. All modules parse as Python 3.10.
 2. Under that admission: the long-duration stage-major run on V100 (Demucs,
    Omni and Whisper at 152 s and 360 s) with real peak memory, temp disk and
    per-phase time, then its actual-result review, then limits adjusted by
-   measurement.
+   measurement. **State 2026-12-02:** the first attempt (`long-e2e-r25-1`)
+   stopped in the Demucs phase of the first arm on a real defect of the
+   duration profile (section above); the fix is on the R27 successor branch
+   and needs its own delta review, a seal at that head and a re-admission.
 3. The engine GPU-mode differential harness above, as a delta review that
    admits its run: first on the two sealed <=120 s tracks against the
    `e2e-r23-3` candidate arm's run, then on the long tracks against the
