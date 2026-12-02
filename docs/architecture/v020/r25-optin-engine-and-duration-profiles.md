@@ -168,19 +168,27 @@ third column that two-column tables do not have, and the attempt table is
 overwritten in place rather than appended. Engine suite 8/8, Producer suite
 139/139, research directory OK.
 
+The same differential with knowledge enabled, as the production profile
+`my.json` has it, passed on V100 at 7186fe32e30e367e2266a652975abb3e17ae0f69
+on its first run: engine suite 9/9, Producer suite 140/140. The unchanged
+`track` ran the method plans and the knowledge review in both ledgers; each
+ended with exactly one `knowledge_context` stage and zero completion rows, and
+all five ledger tables were again row-identical. That is the row-level form of
+the boundary the task demands: the research orchestration's completion never
+reaches the knowledge path, and the existing `knowledge_consumption` review
+runs unmodified, with no second adoption mechanism.
+
 Not verified by any of this: the engine's GPU-mode path (stems and ASR served
-through it) and its behaviour with knowledge enabled, where the original
-`track` runs the method plans and the knowledge review; both ran here in CPU
-mode without knowledge only. No long-duration GPU phase has run. No speedup of
-anything is claimed.
+through it); any long-duration GPU phase (Demucs, Omni, Whisper at 152 s or
+360 s); any speedup of anything.
 
 ## Tests
 
 Local WSL Ubuntu (Python 3.14.4, systemd 259, cgroup v2): 60 stage_major tests
-OK, 5 skipped for FFmpeg; 8 engine tests OK, 2 skipped for FFprobe/FFmpeg (the
-differential and fail-closed track tests). On V100 under the qualified
-interpreter nothing is skipped: research directory OK, engine 8/8, Producer
-suite 139/139. Raw logs under `docs/architecture/v020/evidence/r25-*`. New
+OK, 5 skipped for FFmpeg; 9 engine tests OK, 3 skipped for FFprobe/FFmpeg (the
+differential, knowledge-enabled differential and fail-closed track tests). On V100 under the qualified
+interpreter nothing is skipped: research directory OK, engine 9/9, Producer
+suite 140/140. Raw logs under `docs/architecture/v020/evidence/r25-*` (the engine log there is from the 8/8 run; the 9/9 run is recorded in the V100 directory `research-r25/tests-engine.log`). New
 coverage: the R20 adapter contract of every phase helper, duration profile
 refusals and plan binding, long layout plans, identical-artifact lookup,
 served payloads are private copies, seam restoration on error, model identity
@@ -193,7 +201,8 @@ cross-reuse. All modules parse as Python 3.10.
    verdict decides whether the paired <=120 s run may start.
 2. This successor has had no independent review yet. It needs one before its
    engine serves a real ledger and before the long profile is sealed for a
-   pipeline run: GPU-mode and knowledge-enabled paths of the engine, then the
-   long-duration GPU phases (Demucs, Omni, Whisper at 152 s and 360 s).
+   pipeline run: the GPU-mode path of the engine on real stems and ASR
+   artifacts, then the long-duration GPU phases (Demucs, Omni, Whisper at
+   152 s and 360 s).
 3. Paired <=120 s run, then a sealed long-duration run, then G2.
 4. Real songs: only the 11 admitted ones, under a scoped admission.

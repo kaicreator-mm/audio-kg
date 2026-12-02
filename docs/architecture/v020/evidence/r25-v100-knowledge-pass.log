@@ -1,0 +1,56 @@
+++ date -u +%FT%TZ
+LOCKS_HELD 2026-12-02T06:28:08Z
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25/repo rev-parse HEAD
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25/repo rev-parse 'HEAD^{tree}'
+HEAD=7186fe32e30e367e2266a652975abb3e17ae0f69 TREE=fe0c2a7f1e818d436fd3b866fc02c40fab97241d
+diff of executable files since the probe commit 15e01fe (expect none):
+ .../evidence/r25-probe-standard-120-report.json    |  1 +
+ .../music-analysis/test_stage_major_engine.py      | 42 +++++++++++++++++-----
+ .../stage-major-fixture-manifest-long.json         |  1 +
+ 4 files changed, 36 insertions(+), 9 deletions(-)
+(end diff)
+ENGINE_TESTS_EXIT=0
+test_fail_closed_without_result (test_stage_major_engine.Differential.test_fail_closed_without_result) ... ok
+test_identical_artifact_bytes_across_tracks (test_stage_major_engine.Test.test_identical_artifact_bytes_across_tracks) ... ok
+test_model_identity_binding (test_stage_major_engine.Test.test_model_identity_binding) ... ok
+test_readback_binds_real_bytes (test_stage_major_engine.Test.test_readback_binds_real_bytes) ... ok
+test_refuses_drift_and_wrong_arms (test_stage_major_engine.Test.test_refuses_drift_and_wrong_arms) ... ok
+test_seam_restored_even_on_error (test_stage_major_engine.Test.test_seam_restored_even_on_error) ... ok
+test_served_payloads_are_private_copies (test_stage_major_engine.Test.test_served_payloads_are_private_copies) ... ok
+Ran 9 tests in 5.248s
+OK
+PIPELINE_TESTS_EXIT=0
+----------------------------------------------------------------------
+Ran 140 tests in 16.196s
+
+OK
+++ date -u +%FT%TZ
+CHECKPOINT tests 2026-12-02T06:28:32Z
+PROBE sealed-standard-120 sha b3ef1bedb30b82a18955124438c494904206a09f3e339eabe4f6c5765ff64235 status PASS profile standard-120 manifest c4a058fd28689879
+  case synthetic-a 4.0 s equal=True source_bytes=705644 candidate_wall=3.06s original_wall=0.43s ru_maxrss=1012MiB cgroup_peak=994MiB cgroup_max=4294967296 retained=1.0MiB budget=96MiB max_buffered_decode=0.0MiB
+     candidate stage s: {'acoustic': 2.376, 'harmony_structure': 0.015, 'production': 0.078} replay-in-wall; original stage s: {'acoustic': 0.21, 'harmony_structure': 0.066, 'production': 0.153}
+     counts {'centroid': 1, 'chroma': 1, 'explicit_stft': 1, 'ffmpeg_mono': 1, 'ffmpeg_stereo': 1, 'mono_decode': 1, 'onset': 1, 'stereo_decode': 1} probe ru_maxrss after original=1012MiB
+  case synthetic-b 96.0 s equal=True source_bytes=16934444 candidate_wall=1.56s original_wall=1.49s ru_maxrss=1012MiB cgroup_peak=994MiB cgroup_max=4294967296 retained=40.0MiB budget=96MiB max_buffered_decode=16.0MiB
+     candidate stage s: {'acoustic': 0.588, 'harmony_structure': 0.122, 'production': 0.218} replay-in-wall; original stage s: {'acoustic': 0.756, 'harmony_structure': 0.398, 'production': 0.339}
+     counts {'centroid': 1, 'chroma': 1, 'explicit_stft': 1, 'ffmpeg_mono': 1, 'ffmpeg_stereo': 1, 'mono_decode': 1, 'onset': 1, 'stereo_decode': 1} probe ru_maxrss after original=1012MiB
+PROBE long-long-360 sha ddb79e47e8b62774249862c0a2086e32f5cd0cc8e9034efd6de61bf87bd0c02b status PASS profile long-360 manifest ac2224257d38cf64
+  case synthetic-a 152.0 s equal=True source_bytes=26812844 candidate_wall=4.16s original_wall=2.14s ru_maxrss=4225MiB cgroup_peak=4240MiB cgroup_max=8589934592 retained=64.0MiB budget=320MiB max_buffered_decode=25.0MiB
+     candidate stage s: {'acoustic': 3.006, 'harmony_structure': 0.176, 'production': 0.276} replay-in-wall; original stage s: {'acoustic': 1.1, 'harmony_structure': 0.601, 'production': 0.444}
+     counts {'centroid': 1, 'chroma': 1, 'explicit_stft': 1, 'ffmpeg_mono': 1, 'ffmpeg_stereo': 1, 'mono_decode': 1, 'onset': 1, 'stereo_decode': 1} probe ru_maxrss after original=4225MiB
+  case synthetic-b 360.0 s equal=True source_bytes=63504044 candidate_wall=3.95s original_wall=5.05s ru_maxrss=4225MiB cgroup_peak=4240MiB cgroup_max=8589934592 retained=152.0MiB budget=320MiB max_buffered_decode=60.0MiB
+     candidate stage s: {'acoustic': 2.042, 'harmony_structure': 0.452, 'production': 0.684} replay-in-wall; original stage s: {'acoustic': 2.606, 'harmony_structure': 1.538, 'production': 0.903}
+     counts {'centroid': 1, 'chroma': 1, 'explicit_stft': 1, 'ffmpeg_mono': 1, 'ffmpeg_stereo': 1, 'mono_decode': 1, 'onset': 1, 'stereo_decode': 1} probe ru_maxrss after original=4225MiB
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25/repo status --porcelain --untracked-files=no
+++ wc -l
+++ git -C /home/cc/audio-kg-full-two-r10/operator/research-r25/repo status --porcelain
+++ wc -l
+tracked modifications: 0 untracked: 0
+0 MiB, 0 %
+++ systemctl --user list-units --type=service --all --no-legend --plain
+++ grep -c akg-integrated
+akg units left: 0
+++ date -u +%FT%TZ
+CHECKPOINT done 2026-12-02T06:28:32Z
+++ date -u +%FT%TZ
+LOCKS_RELEASED 2026-12-02T06:28:32Z
+R25F_SSH_EXIT=0
