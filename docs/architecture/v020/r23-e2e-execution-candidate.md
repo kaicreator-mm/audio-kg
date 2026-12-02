@@ -1,12 +1,14 @@
 # R23 — executable stage-major entry, exact runtime config and bound supervision
 
 Base R22 e19481157c9d0b2cb030df61be9b6082db116cf6 (#220 accepted the R19
-component results; R20–R22 have no independent review yet). Reuse all accepted
-CPU, Whisper, Omni and Demucs evidence; nothing is rerun. This step connects
-the existing modules into one executable program and adds what #220 requires
-before an integrated run. The V100 CPU-only run, the correction it forced and
-the sealed contract are recorded below; no model load, GPU execution or new
-admission.
+component results). Reuse all accepted CPU, Whisper, Omni and Demucs evidence;
+nothing is rerun. This step connects the existing modules into one executable
+program and adds what #220 requires before an integrated run. Recorded below
+in order: the V100 CPU-only run, the two corrections it forced, three seals,
+the independent decisions #221, #222 and #223, and the first complete paired
+run `e2e-r23-3` — candidate 119.1 s against baseline 128.2 s, outputs
+identical, ratio 1.076 on two synthetic tracks. That pair is a candidate
+measurement awaiting its actual-result review; it is not pipeline acceptance.
 
 ## Entry
 
@@ -361,7 +363,8 @@ stopped by a supervisor defect, and nothing was retried. Evidence under
 Every child exited 0 with effective limits equal to the request in every
 alive sample (323 samples over the Whisper child), swap 0, unit retired. The
 entry's own readback of the ledger passed and the completion rows were
-written. Eighteen guards, no conflict. The settle rule did what it exists
+written. Nineteen guard records, no conflict (an earlier version of this
+paragraph said eighteen; #223 counted the raw file). The settle rule did what it exists
 for: the guard after Whisper read 0 MiB with 78 % and a quarter of a second
 later 0 MiB with 0 %. Torch allocator peaks were 628764672 (Demucs),
 2451570176 (Omni), the figures #220 accepted for R19, and 9407024640
@@ -440,15 +443,140 @@ evidence under `docs/architecture/v020/evidence/r23-3-*`.
 Status is unchanged: still no paired result and no ratio. The correction
 needs its own independent delta admission before the pair is run again.
 
+## The paired run `e2e-r23-3` (13:52–13:57Z): the first complete pair
+
+G1c (#223, again a fresh reviewer session): ACCEPT_SCOPED, P0=0 P1=0 P2=1,
+experiment ADMITTED on 3747a449 with contract 3 under nine conditions. The one
+P2 is two prose slips of mine in the account above: half of it is right (the
+stage-major guard file of `e2e-r23-2` has nineteen records, not eighteen;
+corrected above), the other half is the reviewer's conversion slip (6945890304
+bytes are 6624.1 MiB, as written). My checks before the run: the reviewer's
+worktree clean and at the review head; the host's R23 area byte-identical
+before and after the review (3065 file records); the verdict posted verbatim
+(#223/7339496629, #203/7339497913).
+
+MT-Pruning had opened a new round (mt-pruning-platform #29) and run two
+batches between 08:21Z and 08:37Z. A separate pre-check at 13:51:42Z found its
+last lease event to be that release, with no unit, timer or process of it;
+the alternating-batch protocol of mt-pruning-platform #27 applies, and
+condition 5 held. The run started at 13:52:27Z: V100 at 0 MiB / 0 % / 0
+compute apps, the four locks free, no unit of ours, 53 GB RAM available, 458
+GB disk. Identity check 13:52:34Z; warm-up (one `cpu-validate` pass, CPU
+phases only, no completion) 13:53:07Z; the numba cache listing before each
+arm identical, 76 files / 3,658,275 bytes, as in `e2e-r23-2`. Candidate arm
+first; between the arms and at the end the host read the same idle facts.
+
+**Result.** Both arms `DONE`. `stage_major_compare`:
+`PAIRED_EXACT_CANDIDATE_ONLY`, no role difference: the fifteen artifact roles
+and the ten observation roles of each track are byte-identical between the
+arms, recomputed by the entry and again by the operator readback. Whole-arm
+wall as the arm reports define it (entry start to completion, guards and
+settle waits included): candidate 119.13 s, baseline 128.23 s, ratio 1.076,
+the candidate 7.1 % less. One pair, two synthetic tone tracks of 4 s and 96 s.
+
+| phase | unit wall c / b | CPU time c / b | host peak c / b | device GPU peak c / b | model loads c / b | inside the candidate child |
+|---|---:|---:|---:|---:|---:|---|
+| cpu | 5.35 s / 4.92 s | 5.10 s / 5.00 s | 351 / 371 MiB | not used | not used | phase 4.82 s; pin verification 0.09 s |
+| prepare | 0.52 s / 0.53 s | 0.53 s / 0.55 s | 65 / 63 MiB | not used | not used | transcode 51 ms and 62 ms |
+| demucs | 15.92 s / 15.81 s | 14.87 s / 15.37 s | 4558 / 1155 MiB | 1157 / 1157 MiB, 95 % / 95 % | 1 / 2 | load 0.37 s; apply 1.64 s and 3.24 s; allocator peak 628764672 |
+| stem_cpu | 3.08 s / 3.06 s | 3.33 s / 3.31 s | 200 / 192 MiB | not used | not used | pitch 1.20 s and 0.32 s; arrangement 0.22 s and 0.43 s |
+| omni | 18.70 s / 18.71 s | 17.54 s / 18.22 s | 6083 / 5666 MiB | 3097 / 2973 MiB, 52 % / 89 % | 1 / 2 | load 11.08 s; inference 0.34 s and 0.64 s; allocator peak 2451570176 |
+| whisper | 69.02 s / 78.98 s | 68.59 s / 78.56 s | 8303 / 8584 MiB | 10159 / 10159 MiB, 90 % / 100 % | 1 / 2 | load 13.05 s; transcription 10.49 s and 39.91 s; allocator peak 9407024640 |
+| finalize | 0.59 s / 0.60 s | 0.57 s / 0.58 s | 36 / 38 MiB | not used | not used | semantic validation 1.0 ms and 2.3 ms |
+| sum, or max | 113.18 s / 122.62 s | 110.54 s / 121.58 s | 8303 / 8584 MiB | 10159 / 10159 MiB | 3 / 6 | tree peak 104 MiB in both arms |
+
+The baseline's original worker processes report no internal split; each
+process wall includes its own model load: Demucs 6.13 s and 9.24 s, Omni
+9.29 s and 9.19 s, Whisper 24.42 s and 54.33 s. CPU time is `cpu.stat` of the
+whole supervised unit tree; host peak is the unit's `memory.peak`, wrapper
+included; device GPU peaks are `nvidia-smi` samples taken while the child
+ran; allocator peaks are process-local and not device figures.
+
+Reading the numbers:
+
+- The difference is Whisper's. Of the 9.44 s between the two sums of unit
+  walls, Whisper accounts for 9.96 s: one load instead of two and one process
+  for both tracks instead of two. The candidate's CPU phase gives 0.43 s back
+  and Demucs 0.11 s; the other phases are equal within 0.02 s.
+- Demucs and Omni are equal although the candidate loads each model once.
+  Their unit time is dominated by a fixed cost that every child pays alike —
+  importing torch and initializing CUDA, about ten seconds — while the two
+  baseline worker processes load and run in parallel. Residency removes
+  repeated loads, not that fixed cost.
+- The candidate's CPU phase is slower for two short tracks, as in the
+  duration probe of the successor branch: pin verification and a per-track
+  fixed overhead of the candidate, on tracks too short to amortize it.
+- Whisper is 58 % of the candidate arm on these tones, with long decoder
+  output on a 4 s tone track (10.49 s): a property of the original worker's
+  parameters on non-speech input, the same in both arms, not a speed
+  statement.
+- Nineteen guard records per arm, no conflict. The settle rule engaged five
+  times, each at 0 MiB with no compute apps and every reading kept:
+  candidate after Demucs 21 % → 0 %, after Omni 39 % → 0 %, after Whisper
+  7 %, 71 % → 0 %; baseline after Omni 39 % → 0 %, after Whisper 95 % → 0 %.
+- Fourteen children: exit 0, effective limits equal to the request in every
+  alive sample, swap 0, units retired inactive. No `cgroup_vanished` row: the
+  race of `e2e-r23-2` did not occur in these fourteen.
+- Host memory peaks are higher than in `e2e-r23-2` with identical code and
+  inputs (candidate Demucs 4558 MiB against 1134 MiB). The alive samples rise
+  during the first 3.6 s, while libraries load, and then stay flat; other
+  projects ran 20 GB and 9.6 GB batches on the host between the two runs.
+  `memory.peak` counts file pages charged to the unit, so library pages read
+  into the unit are the likely cause; `memory.stat` was not sampled, so this
+  is consistent with the data and not proven. Every peak is within its sealed
+  limit.
+- Device GPU peaks are the same in both arms (1157, 3097 against 2973,
+  10159 MiB): the models are the same, and at two tracks the candidate saves
+  loads, not device memory.
+
+**Operator readback (condition 7).** `READBACK_CONSISTENT`: report hashes;
+plan, config and code binding of both reports; guards without conflict;
+fourteen distinct non-zero invocation ids; each child's request, result,
+supervision and timing bindings; effective limits while alive; peaks within
+limits; swap 0; units retired inactive; ledger receipts bound to the plan
+with every dependency equal to the upstream output and the source bound to
+the sealed fixtures; completion binding recomputed from the two ledgers and
+the artifact bytes; fifteen artifact roles and ten observation roles equal
+across arms. The operator tool failed three times before that, each time on
+a defect of its own and never on the run: it bound the sealed source to a
+phase output (the source is an input bound by the plan), then indexed that
+key where it is absent, then expected an invocation id in the record taken
+after the unit was stopped (that record belongs to an unloaded unit and has
+none). I corrected it, ran it offline against the fetched evidence first, and
+reran it on the host. The three error files and the first version of the
+tool are kept with the evidence.
+
+Evidence: `docs/architecture/v020/evidence/r23-e2e-r23-3/` (254 files: both
+arm reports and guards, the comparison, the readbacks, per-phase supervision
+and telemetry, the driver and pre-check logs, the operator tool and the
+scripts that print the table above and recompute every figure of this section
+from the evidence; no audio, no databases). Report hashes on the host and in the repository: candidate
+`4dd1d56f…`, baseline `8be1556c…`, comparison `324f518d…`, readback
+`93d5fdc5…`. End state: clone clean, GPU 0 MiB / 0 %, no unit of ours, locks
+free.
+
+What this is: a candidate measurement of two synthetic tracks ≤120 s, one
+pair, `acceptedClaims=0`. What it is not: an accuracy, CER, real-song or
+quality statement; a sum or product of the component ratios (2.20x, 2.00x,
+1.80x and 2.04x were service-level measurements under their own contracts and
+are not reproduced at pipeline level, because on this input the pipeline is
+dominated by Whisper and by per-child fixed costs); pipeline acceptance. How
+the ratio moves on real songs, where speech changes the Whisper share, is not
+known from this run.
+
 ## Not yet done (order)
 
-1. Independent delta review of the supervisor correction and a new
-   experiment admission on contract 3.
-2. The paired end-to-end run on the newly admitted code, then the operator
-   readback.
-3. The three open P2 findings from #221/#222 (the comparison's unclosed read
-   connection, the manifest's text-mode write, a single idle reading where
-   the producer waits for three) on a successor commit.
+1. A limited actual-result review of this pair (separate issue); its verdict
+   decides what the measurement may be used for.
+2. The three P2 findings carried since #221/#222 (the comparison's unclosed
+   read connection, the manifest's text-mode write, a single idle reading
+   where the producer waits for three), together with `memory.stat` sampling
+   in the supervisor, on a successor commit and under a new seal. Each
+   changes a pinned script, so none is made between an admission and its run.
+3. Successor branch (`research/v0.2.0-a2-r25-production-optin`): its own
+   review, the long-duration seal, the engine's GPU-mode path and the
+   long-duration GPU phases, then G2.
+4. Real songs: only the eleven admitted ones, under a scoped admission.
 
 Exact source hashes (LF blobs) of this step:
 stage_major_host.py e1cebb600150727593094a965ed6f3931783bb5efd72250731f3a5b5d72de5c8
