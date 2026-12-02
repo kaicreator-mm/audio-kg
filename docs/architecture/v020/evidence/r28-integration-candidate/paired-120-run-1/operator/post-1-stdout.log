@@ -1,0 +1,42 @@
+post_utc=2026-12-02T22:23:26Z label=e2e-120-r28-1
+arm stage-major: orchestration.sqlite phase-cpu phase-demucs phase-finalize phase-omni phase-prepare phase-stem_cpu phase-whisper synthetic-a synthetic-b 
+arm original-isolated: orchestration.sqlite phase-cpu phase-demucs phase-finalize phase-omni phase-prepare phase-stem_cpu phase-whisper synthetic-a synthetic-b 
+WAV_HEADERS_EXIT=0
+{"bytes": 705678, "bytes_after_data_chunk": 0, "data": {"bytes": 705600, "offset": 78}, "data_chunk_complete_in_file": true, "file": "phase-prepare/synthetic-a.wav", "frame_bytes_left_over": 0, "frames": 176400, "header_bytes_before_audio": 78, "riff_size": 705670, "seconds": 4.0}
+{"bytes": 16934478, "bytes_after_data_chunk": 0, "data": {"bytes": 16934400, "offset": 78}, "data_chunk_complete_in_file": true, "file": "phase-prepare/synthetic-b.wav", "frame_bytes_left_over": 0, "frames": 4233600, "header_bytes_before_audio": 78, "riff_size": 16934470, "seconds": 96.0}
+{"bytes": 705678, "bytes_after_data_chunk": 0, "data": {"bytes": 705600, "offset": 78}, "data_chunk_complete_in_file": true, "file": "phase-prepare/synthetic-a.wav", "frame_bytes_left_over": 0, "frames": 176400, "header_bytes_before_audio": 78, "riff_size": 705670, "seconds": 4.0}
+{"bytes": 16934478, "bytes_after_data_chunk": 0, "data": {"bytes": 16934400, "offset": 78}, "data_chunk_complete_in_file": true, "file": "phase-prepare/synthetic-b.wav", "frame_bytes_left_over": 0, "frames": 4233600, "header_bytes_before_audio": 78, "riff_size": 16934470, "seconds": 96.0}
+wav files recorded: 28
+READBACK_EXIT=1
+Traceback (most recent call last):
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r28/e2e/tools/akg-long-readback.py", line 23, in <module>
+    require(plan['format']=='stage-major-synthetic/2' and d['profile']=='long-360','long plan')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r28/repo/tools/music-analysis/research/stage_major.py", line 32, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: long plan
+
+...
+Traceback (most recent call last):
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r28/e2e/tools/akg-long-readback.py", line 23, in <module>
+    require(plan['format']=='stage-major-synthetic/2' and d['profile']=='long-360','long plan')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cc/audio-kg-full-two-r10/operator/research-r28/repo/tools/music-analysis/research/stage_major.py", line 32, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: long plan
+--- end state
+akg_units=0
+0MiB,0%
+compute_apps=0
+LOCK FREE lease.lock
+LOCK FREE pipeline.lock
+LOCK FREE batch.lock
+LOCK FREE manual-full.lock
+331ece0d35813b7af9b06fb9dafe057e43b3ae1f65e60a3455f1e476c54c5e12  e2e-120-r28-1-stage-major/report.json
+5599669d8dc2d017dbef6a73cb58262783e77d922073bb707461b3be752e6c41  e2e-120-r28-1-original-isolated/report.json
+dbe3b88b6951b203d440bed8ccb0e560363b4beee9d5fa1102de73c5e6596266  e2e-120-r28-1-compare.json
+sha256sum: e2e-120-r28-1-readback.json: No such file or directory
+99b0ddfa4928182753660e57069c34f409d0b88644ce23876666ee8dc6ed7504  e2e-120-r28-1-wav-headers.jsonl
+22
