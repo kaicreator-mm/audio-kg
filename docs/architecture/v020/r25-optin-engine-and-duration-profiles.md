@@ -495,38 +495,54 @@ harness report, the diagnosis outputs (its nine `.err` files were empty).
 
 The harness now reads the five thread variables from the run's own launch
 records (`phase-*/manager-launch.json` of the run root, one per phase; the
-phases must agree), adopts them into its process before the Producer — and
-with it numpy — is first imported, so that its worker processes inherit them
-too, and then verifies with `threadpoolctl` that every BLAS/OpenMP pool it
-has loaded runs with the count the run's children had. It refuses to run
-without a launch record, with phases that disagree, with a variable that is
-not a positive count, without `threadpoolctl`, or with a pool that does not
-follow. What it adopts is the thread count only: GPU visibility, the numba
-cache directory and the import path remain the driver's. The report records
-the adopted variables, the phases they came from and the pools found. The run
-report's bytes are hashed before its `root` is read.
+phases must agree), adopts them into its process before the Producer is
+imported, loads numpy under them itself (the Producer imports numpy lazily,
+inside `unified.track`; a BLAS pool is sized when its library loads), and
+verifies with `threadpoolctl` that every BLAS/OpenMP pool it has loaded runs
+with the count the run's children had. Its worker processes inherit the same
+variables. It refuses to run without a launch record, with phases that
+disagree, with a variable that is not a positive count, without `threadpoolctl`,
+or without pools that follow. What it adopts is the thread count only: GPU
+visibility, the numba cache directory and the import path remain the driver's.
+The report records the adopted variables, the phases they came from and the
+pools found; the run report's bytes are hashed before its `root` is read.
+`--check-only` stops there — everything `main()` does before the first track
+(identity, binding, pool check, the run read back, the plan) — and creates no
+output directory: the rehearsal of the entry itself.
 
-Tests (`test_engine_gpu_differential.py`, 15): the record reader (thread
+**The first form would have refused on the host.** A CPU-only rehearsal of
+the binding on V100 at the first form (`9ab712b4…`,
+`evidence/r25-harness-thread-binding/host-rehearsal-1/`) found the run's seven
+phase launch records in agreement on the five variables, adoption in effect,
+and the Producer imported from the clone — but **no pool loaded**: numpy is
+first imported inside `unified.track`, so after the Producer import
+`threadpoolctl` sees nothing, and `main()` would have stopped at its own pool
+check before any track. The same rehearsal computed one CPU feature through
+the binding, `features.harmonic_structure` on `synthetic-a.wav`: the served
+vector of the first run (`d1938d4c…`), not the original's (`c3175a71…`). The
+harness now loads numpy itself, and its rehearsal is `main()` in
+`--check-only` mode with the driver's arguments.
+
+Tests (`test_engine_gpu_differential.py`, 16): the record reader (thread
 variables only, every phase must agree, none without a record), adoption
 (all five, positive counts, missing refused), the pool rule (the first run's
-condition refused), and `main()` end to end — adopted before the engine is
-first used and recorded in the report; no record, disagreeing phases, a pool
-at sixteen and a missing `threadpoolctl` each refused before any track; a
-report whose bytes are not the pinned ones refused. A probe
+condition refused), and `main()` end to end — adopted, then numpy loaded under
+the adopted variables, then the engine first used, all recorded in the
+report; no record, disagreeing phases, a pool at sixteen and a missing
+`threadpoolctl` each refused before any track; a report whose bytes are not
+the pinned ones refused; `--check-only` stopping before the first track with
+nothing created and the same refusals. A probe
 (`evidence/r25-harness-thread-binding/tools/akg-harness-thread-probe.py`)
 runs `main()` through the same fake Producer on both harnesses: at
 `1eb32b3f…` the engine is first used under whatever the host has (eight
 threads in the probe's environment; sixteen on V100) and the report says
-nothing about it; at `9ab712b4…` under the run's five variables, recorded.
+nothing about it; at `7b0e6594…` under the run's five variables, recorded.
 Offline: research suite 157 OK, 5 skipped for FFmpeg; pyflakes clean; both
 modules parse as Python 3.10. Logs under
 `evidence/r25-harness-thread-binding/`.
 
-**Not shown: that the two engines' rows are identical.** That the binding
-produces the served vector on the host is known only for the diagnosis above,
-which set the variables the plain way; the harness's own binding path has not
-run there. The second run needs a new admission (the harness bytes changed)
-and its own actual-result review.
+**Not shown: that the two engines' rows are identical.** The second run needs
+a new admission (the harness bytes changed) and its own actual-result review.
 
 ## Tests
 

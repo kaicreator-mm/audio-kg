@@ -17,8 +17,9 @@ were computed by children launched with one thread per pool, and the same
 code on the same host with the default count gives another
 ``harmony_structure.vector`` (two elements at 1e-7; the first run, 2026-12-02,
 mismatched on exactly that). The harness therefore reads the thread variables
-from the run's own launch records, adopts them before the Producer is
-imported, and verifies the pools it then has; it refuses to run otherwise.
+from the run's own launch records, adopts them, loads numpy under them before
+the Producer is imported, and verifies the pools it then has; it refuses to
+run otherwise. ``--check-only`` stops there: everything but the engines.
 
 Guards and locks are external: run it under the same four public locks and
 host checks as a stage-major arm. No retry, no fallback, no parameter change.
@@ -77,6 +78,14 @@ def adopt_threads(threads):
     sized when their libraries load."""
     require(set(threads)==set(THREAD_KEYS) and all(v is not None and v.isdigit() and int(v)>0 for v in threads.values()),"thread variables of the run's children: "+json.dumps(threads,sort_keys=True))
     os.environ.update(threads)
+def load_pools():
+    """Import numpy now, under the adopted variables. Its BLAS is sized when
+    its library loads, and the Producer imports numpy lazily (inside
+    ``unified.track``); threadpoolctl sees a pool only once its library is
+    loaded, so without this the first pool check would see none (rehearsal on
+    the host, 2026-12-02)."""
+    import importlib
+    importlib.import_module('numpy')
 def pools():
     """[(internal api, threads)] of every BLAS/OpenMP pool loaded in this
     process; None when threadpoolctl is not installed."""
@@ -125,14 +134,15 @@ def main():
     a.add_argument('--run-report',type=P,required=True);a.add_argument('--report-sha256',required=True);a.add_argument('--config',type=P,required=True);a.add_argument('--config-sha256',required=True)
     a.add_argument('--fixtures',type=P,required=True);a.add_argument('--out',type=P,required=True);a.add_argument('--producer',type=P,required=True)
     a.add_argument('--gpu-root',type=P,required=True);a.add_argument('--omni-root',type=P,required=True);a.add_argument('--profile',type=P,required=True);a.add_argument('--profile-sha256',required=True)
+    a.add_argument('--check-only',action='store_true',help='stop before the first track (identity, thread binding, pool check, the run read back, the plan); creates no output directory and uses no GPU')
     x=a.parse_args();out=P(x.out)
-    require(out.parent.is_dir() and out.parent.stat().st_mode&0o077==0 and not out.exists(),'fresh private dir with private parent');out.mkdir(mode=0o700)
-    # Before the Producer import, which imports numpy: the original engine computes the run's CPU features
-    # in this process, and they depend on the thread count (module docstring). Run reads the same bytes again.
+    if not x.check_only:require(out.parent.is_dir() and out.parent.stat().st_mode&0o077==0 and not out.exists(),'fresh private dir with private parent');out.mkdir(mode=0o700)
+    # Before the Producer import: the original engine computes the run's CPU features in this process, and they
+    # depend on the thread count (module docstring). Run reads the same report bytes again.
     raw=x.run_report.read_bytes();require(hashlib.sha256(raw).hexdigest()==x.report_sha256,'run report pin')
     root=P(json.loads(raw)['root'])
     bound=child_environment(root);require(bound is not None,"the run keeps no child launch record: the original engine cannot be bound to the run's thread environment")
-    threads,phases=bound;adopt_threads(threads)
+    threads,phases=bound;adopt_threads(threads);load_pools()
     producer=P(x.producer).resolve();sys.path[:0]=[str(producer)]
     import unified,language_profile as lp,acoustic
     from knowledge_consumption import runtime as kr
@@ -148,6 +158,9 @@ def main():
     if kr.APPROVED_REFERENCE_DIGESTS:raise RuntimeError('REFERENCE_REPLAY_CONTRACT_REQUIRED')
     xx.knowledge=kr.load() if profile['knowledge'] else None   # as unified.main does
     cfg=unified.plan_config(xx);pid=unified.identity('plan',cfg)
+    if x.check_only:
+        print(json.dumps({'status':'ENGINE_GPU_DIFFERENTIAL_CHECK_ONLY','acceptedClaims':0,'pins':pins,'run':{'plan':run.plan,'git':run.git,'root':str(run.root)},
+                          'thread_environment':{'adopted':threads,'phases':phases,'pools':loaded},'plan_identity':pid,'knowledge_enabled':bool(xx.knowledge),'asr':xx.asr},sort_keys=True,default=str));return 0
     report={'format':'stage-major-engine-gpu-differential/1','status':'RUNNING','acceptedClaims':0,'gpu_use':'original engine worker processes only','pins':pins,'run':{'plan':run.plan,'git':run.git,'root':str(run.root)},
             'thread_environment':{'adopted':threads,'phases':phases,'pools':loaded},
             'plan_identity':pid,'knowledge_enabled':bool(xx.knowledge),'asr':xx.asr,'tracks':[],'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'error':None,

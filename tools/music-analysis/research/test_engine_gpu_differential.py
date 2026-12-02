@@ -127,9 +127,10 @@ class Main(unittest.TestCase):
             p=self.fx/(sid+'.wav');p.write_bytes(sid.encode()*9);self.tracks[hashlib.sha256(p.read_bytes()).hexdigest()]={'id':sid}
         producer=self.d/'producer';producer.mkdir();(producer/'SHA256SUMS').write_bytes(b'producer pins\n');(producer/'stage_major_engine.py').write_bytes(b'# stand-in for the engine module\n')
         uni.__file__=str(producer/'unified.py')   # main() checks where unified and acoustic were imported from
-        self.env_seen=[]   # the thread variables in effect when the engine is first used, after the Producer import
+        self.env_seen=[];self.events=[]   # the thread variables in effect when the pools are loaded and when the engine is first used, in order
         run=types.SimpleNamespace(tracks=self.tracks,plan='p'*64,git={'head':'h'*40},root=self.d)
-        def run_class(*a):self.env_seen.append({k:os.environ.get(k) for k in g.THREAD_KEYS});return run
+        def run_class(*a):self.env_seen.append({k:os.environ.get(k) for k in g.THREAD_KEYS});self.events.append('run');return run
+        def load_pools():self.events.append(('load_pools',{k:os.environ.get(k) for k in g.THREAD_KEYS}))   # this interpreter may lack numpy: main()'s call is what is tested
         def launch(phase,env):
             d=self.d/('phase-'+phase);d.mkdir();(d/'manager-launch.json').write_text(json.dumps({'command':['systemd-run',*('--setenv='+k+'='+v for k,v in env.items())]}),encoding='utf-8');return d
         self.launch=launch;launch('cpu',THREADS)   # the fake run's one launch record, as the supervisor writes it
@@ -137,6 +138,7 @@ class Main(unittest.TestCase):
         def restore_env():os.environ.clear();os.environ.update(env_before)
         self.addCleanup(restore_env)
         pools=mock.patch.object(g,'pools',return_value=[('openblas',1)]);pools.start();self.addCleanup(pools.stop)   # this interpreter's own pools are not what main() verifies in a test
+        loader=mock.patch.object(g,'load_pools',side_effect=load_pools);loader.start();self.addCleanup(loader.stop)
         def mod(name,**attrs):
             m=types.ModuleType(name);m.__dict__.update(attrs);return m
         engine=mod('stage_major_engine',Run=run_class,__file__=str(producer/'stage_major_engine.py'),serving=self.eng.serving)
@@ -155,12 +157,14 @@ class Main(unittest.TestCase):
         self.report_sha=g.sha(report)
         self.argv=['engine_gpu_differential.py','--run-report',str(report),'--report-sha256',self.report_sha,'--config',str(config),'--config-sha256','c'*64,'--fixtures',str(self.fx),'--out',str(self.out),
                    '--producer',str(producer),'--gpu-root',str(self.d/'gpu'),'--omni-root',str(self.d/'omni'),'--profile',str(self.profile),'--profile-sha256',g.sha(self.profile)]
-    def call(self):
+    def call(self,check=False):
         out,err=io.StringIO(),io.StringIO();argv=sys.argv;sys.argv=self.argv
         try:
             with contextlib.redirect_stdout(out),contextlib.redirect_stderr(err):code=g.main()
         finally:sys.argv=argv
+        if check:return code,json.loads(out.getvalue()),err.getvalue()   # no report is written
         return code,json.loads(out.getvalue()),json.loads((self.out/'report.json').read_text()),err.getvalue()
+    def call_check_only(self):return self.call(check=True)
     def renew_out(self):   # main() requires a fresh private output directory: a second call in one test gets its own
         self.out=self.d/('out-'+str(time.time_ns()));self.argv[self.argv.index('--out')+1]=str(self.out)
     def test_main_identical_over_all_tracks(self):
@@ -169,9 +173,19 @@ class Main(unittest.TestCase):
         self.assertEqual((printed['status'],printed['tracks']),('ENGINE_GPU_DIFFERENTIAL_IDENTICAL',2))
         self.assertEqual(printed['sha256'],g.sha(self.out/'report.json'));self.assertEqual(report['acceptedClaims'],0)
         self.assertEqual(report['pins']['harness_sha256'],g.sha(g.__file__));self.assertEqual(report['pins']['run_report_sha256'],self.report_sha);self.assertFalse(report['knowledge_enabled'])
-        self.assertEqual(report['thread_environment'],{'adopted':THREADS,'phases':['phase-cpu'],'pools':[['openblas',1]]});self.assertEqual(self.env_seen,[THREADS])   # adopted before the engine is first used
+        self.assertEqual(report['thread_environment'],{'adopted':THREADS,'phases':['phase-cpu'],'pools':[['openblas',1]]});self.assertEqual(self.env_seen,[THREADS]);self.assertEqual(self.events,[('load_pools',THREADS),'run'])   # adopted, pools loaded under them, then the engine
         for sid in ('synthetic-a','synthetic-b'):   # one private work root per track, holding the two ledgers
             w=self.out/sid;self.assertTrue(w.is_dir() and w.stat().st_mode&0o077==0,w);self.assertEqual(sorted(p.name for p in w.iterdir() if p.suffix=='.sqlite'),['original.sqlite','served.sqlite'])
+    def test_main_check_only_stops_before_the_first_track(self):
+        self.argv.append('--check-only');self.argv[self.argv.index('--out')+1]=str(self.d/'out')   # --out stays required; check-only creates nothing
+        code,printed,err=self.call_check_only()
+        self.assertEqual((code,printed['status'],err),(0,'ENGINE_GPU_DIFFERENTIAL_CHECK_ONLY',''))
+        self.assertEqual((printed['thread_environment'],printed['plan_identity'],printed['acceptedClaims']),({'adopted':THREADS,'phases':['phase-cpu'],'pools':[['openblas',1]]},'i'*64,0))
+        self.assertEqual((self.events,self.uni.calls,self.out.exists()),([('load_pools',THREADS),'run'],0,False))
+        # The refusals before the loop are the same in check-only.
+        shutil.rmtree(self.d/'phase-cpu')
+        with self.assertRaisesRegex(ValueError,'keeps no child launch record'):self.call_check_only()
+        self.assertEqual(self.out.exists(),False)
     def test_main_refuses_a_run_it_cannot_bind_to_the_run_s_thread_environment(self):
         # No launch record: the first track never starts and nothing of either engine runs.
         shutil.rmtree(self.d/'phase-cpu')
