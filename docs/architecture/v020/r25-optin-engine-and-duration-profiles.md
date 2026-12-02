@@ -255,6 +255,62 @@ engines); they found two defects of the harness itself (the status column, and
 provenance counted before cross reuse). It has not run on V100 and needs its
 own delta review before any GPU use.
 
+## Seal under the long profile and its CPU-side validation (16:29–16:32Z)
+
+Four attempts on V100, each stopped by its own guard or by a real defect, the
+last one complete. CPU only; no model loaded; GPU 0 MiB throughout.
+
+1. (14:20Z, code afce811) research, engine and Producer tests passed, then
+   `fixture manifest drift` against the long fixtures of the earlier probe:
+   the manifest carries the generator's hash, changed by the LF-bytes fix.
+   Regenerated in `fixtures-long-2`, same WAV bytes; no contract written.
+2. (14:26Z, code 75b6d5c) contract `1ef69bdb…` / `b95bb0d8…` written under
+   the locks; the validation that followed could not get them: MT-Pruning had
+   taken the lease eleven seconds after their release, and the entry answered
+   `LEASE_BUSY` with no side effect. That contract never ran.
+3. (14:46Z, code 7136451) contract `cf78e1d8…` / `23bb3815…`; the validation
+   stopped after 28 s with `PCM profile`: the stand-ins of the CPU-only
+   validation still used the 120 s default (corrected in 2dbf929). That
+   contract never completed a validation.
+4. (16:29Z, code ed1a422, tree 76d17143…): the one recorded here.
+
+Tests under the qualified interpreter with the four public locks held
+read-only (16:29:34–16:30:58Z): research directory 159 OK, nothing skipped
+(five of them the harness tests); engine 9 OK; Producer 140 OK; long fixtures
+verified, manifest `060bd538…` equal to the copy in the repository. Sealed from
+real bytes in `contract-long-3`: config
+`9abed14a17243765d04eabf6ed71cac077cb25d8f044fcbe1c4c54150ea4b711`, plan
+`72074b5fe0e560a9ec54a8242771fcc8177cc301be904958299e6fec4061d610`, files
+`tools/music-analysis/research/stage-major-config-long-r25.json` and
+`stage-major-plan-long-r25.json` (`stage-major-synthetic/2`, duration
+`long-360`). The two earlier contracts stay on the host, unrun.
+
+CPU-side validation under that contract, both arms, four CPU phases each on
+the 152 s and the 360 s track, GPU outputs as stand-ins, no completion row:
+
+| phase | unit wall c / b | CPU time c / b | unit peak c / b | anon / file peak while alive (c) | alive samples c / b |
+|---|---:|---:|---:|---:|---:|
+| cpu | 9.08 s / 10.08 s | 9.21 s / 11.20 s | 978 / 795 MiB | 806 / 73 MiB | 45 / 50 |
+| prepare | 0.98 s / 0.98 s | 1.10 s / 1.11 s | 135 / 135 MiB | 43 / 86 MiB | 6 / 6 |
+| stem_cpu | 6.36 s / 6.34 s | 7.61 s / 7.61 s | 366 / 366 MiB | 296 / 16 MiB | 32 / 32 |
+| finalize | 1.76 s / 1.74 s | 1.73 s / 1.72 s | 38 / 38 MiB | 37 / 0 MiB | 10 / 10 |
+
+`CPU_ONLY_VALIDATION_COMPLETE`, no differences, all fifteen roles of each
+track equal between the arms; 21 guards, no conflict, the GPU never touched
+(settle never engaged); swap 0; temp tree peak 533 MiB at `stem_cpu` and
+`finalize` (stand-in stems included); every peak far inside the sealed limits
+(cpu 6 GiB / 1800 s). Report `8b7811d94b19c1477987a377b759658317253fa7d90235ff474d585d6fe7ac6d`,
+guards `2a02e40e…`. The anon/file split of the first real long run is
+populated: the candidate's CPU phase is 806 MiB of anonymous memory, not
+cache. Where the <=120 s pair showed the candidate's CPU phase 0.43 s slower
+on two short tracks, here it is 1.00 s faster on two long ones. Not a
+benchmark: one pass, stand-ins for the GPU phases.
+
+Clone clean afterwards, GPU 0 MiB / 0 %, no unit of ours, locks free. Raw
+evidence and the four host transcripts under
+`docs/architecture/v020/evidence/r25-long-seal/`. Sealing is not an admission:
+the GPU phases at these durations have not run.
+
 ## Tests
 
 Local WSL Ubuntu (Python 3.14.4, systemd 259, cgroup v2): 60 stage_major tests
@@ -272,10 +328,11 @@ cross-reuse. All modules parse as Python 3.10.
 
 1. Independent review of this successor as it stands: the code delta against
    the R23 branch, the CPU results above, the seal under the `long-360` spec
-   and the CPU-side validation on 152 s and 360 s inputs. The paired <=120 s
-   run on the R23 branch is done (`e2e-r23-3`, candidate 119.1 s against
-   baseline 128.2 s, outputs equal) and awaits its actual-result review
-   (audio-kg #224).
+   and its CPU-side validation on 152 s and 360 s inputs, with the admission
+   of one bounded GPU batch: the long-duration stage-major run. The paired
+   <=120 s run on the R23 branch is done (`e2e-r23-3`, candidate 119.1 s
+   against baseline 128.2 s, outputs equal) and awaits its actual-result
+   review (audio-kg #224).
 2. After that admission: the long-duration stage-major run on V100 (Demucs,
    Omni and Whisper at 152 s and 360 s) with real peak memory, temp disk and
    per-phase time, then limits adjusted by measurement.
