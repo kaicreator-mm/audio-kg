@@ -144,6 +144,7 @@ class Test(unittest.TestCase):
     @unittest.skipIf(os.name!='posix','POSIX file modes')
     def test_coordinator_runs_an_admitted_plan(self):
         import stage_major
+        from stage_major_compare import OBS
         r,expected,rows=self.root(2);p=plan(receipt(expected));p['tracks']=[{'id':t['id'],'sha256':h} for t,h in zip(p['tracks'],expected)]
         sources={t['id']:r/rows[i]['file'] for i,t in enumerate(p['tracks'])};calls=[]
         def fake(name):
@@ -154,7 +155,10 @@ class Test(unittest.TestCase):
                     d=work/sid;d.mkdir();result[sid]={}
                     for role in outputs:
                         q=d/(role+('.wav' if role in WAV else '.json'))
-                        (wav(q,63.5,*WAV[role]) if role in WAV else q.write_text('{}'));result[sid][role]=str(q)
+                        if role in WAV:wav(q,63.5,*WAV[role])
+                        elif role=='validated_observations':q.write_text(json.dumps({'status':'CANDIDATE_OBSERVATIONS_ONLY','acceptedClaims':0,'observations':{k:{} for k in OBS}}))
+                        else:q.write_text('{}')
+                        result[sid][role]=str(q)
                 return {'runtime':p['phase_runtime'][name],'terminal':H,'outputs':result}
             return adapter
         adapters={n:fake(n) for n,_,_ in PHASES};out=self.d/'run';probed=[]
@@ -163,6 +167,12 @@ class Test(unittest.TestCase):
         z=stage_major.run(p,out,sources,adapters,lambda n,w:None,lambda *a:None,lambda path:(probed.append(P(path).name),63.5)[1])
         self.assertEqual(z['status'],'CANDIDATE_ARTIFACTS_COMPLETE',z.get('error'));self.assertEqual(calls,[(n,['admitted-01','admitted-02']) for n,_,_ in PHASES])
         self.assertEqual(probed,['source.mp3','source.mp3']);self.assertTrue((out/'admitted-01'/'source.mp3').is_file());self.assertFalse((out/'admitted-01'/'source.wav').exists())
+        # The readback the entry writes into its report, from the ledger and the artifact bytes, for an admitted plan too.
+        from stage_major_compare import readback
+        tracks=readback(out,p)
+        self.assertEqual([(t['id'],t['source_sha256']) for t in tracks],[('admitted-01',expected[0]),('admitted-02',expected[1])])
+        self.assertEqual([sorted(t['observations']) for t in tracks],[sorted(OBS)]*2)
+        self.assertEqual(tracks[0]['artifacts']['separation_input'],sha(out/'phase-prepare'/'admitted-01'/'separation_input.wav'))
         z2=stage_major.run(p,self.d/'run2',sources,adapters,lambda n,w:None,lambda *a:None,lambda path:70.0)   # a probe that disagrees with the decoded audio
         self.assertEqual(z2['status'],'HOLD_FAILED');self.assertTrue(z2['error'].startswith('ValueError: decoded duration differs from the source'),z2['error'])
         z3=stage_major.run(p,self.d/'run3',sources,adapters,lambda n,w:None,lambda *a:None,lambda path:0.4)   # below the producer's 0.5 s minimum: refused at the snapshot
