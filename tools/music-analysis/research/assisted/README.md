@@ -11,3 +11,6 @@ Owner requested multi-model processing followed by human data generation and rev
 
 ## Limits
 This is an implementation candidate, not actual model execution or actual annotation. The exact partition resolver is implemented; model output adapters remain operator-side; local inference and external LLM runs need exact execution/rights scope. No real song content, transcript, private mapping or IDs in this repository. Existing #229 reference admission remains open. acceptedClaims=0.
+
+## Real #229 candidate generation and common-grid triage
+Run local_music_candidates.py only on the pinned resolved development scope, qualified CPU stack, under existing neutral/project locks and bounded foreground execution. Three correlated STFT/CQT candidate methods reuse the existing triad templates. Unknown remains AMBIGUOUS, not NO_CHORD. Use music_diff.py --bundle ... --pin ... --out ... to compare duration on the union of all interval boundaries. SAME_TRIAD, ALL_ABSTAIN and DISAGREE are distinct. This is not accuracy; the HTML jumps to the relevant time. No evaluation clips, no GPU, no new models. Never upload private bundles or WAVs.
