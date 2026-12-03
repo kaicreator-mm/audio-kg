@@ -132,10 +132,13 @@ class Serving:
         self.served.setdefault(content,set()).add('worker:'+action)
     def copy(self,track,role,dest):
         src,h=track['artifacts'][role];require(digest(src)==h,'artifact drift: '+role);dest.write_bytes(src.read_bytes());require(digest(dest)==h,'artifact copy drift: '+role)
-    def track(self,db,source_id,src,work,x,cfg):
-        # The original track runs unchanged; only provenance is added after it.
-        self.current=None;h=self.original_track(db,source_id,src,work,x,cfg)
-        stages={n:i for n,i in db.execute('SELECT name,identity FROM stage WHERE content_sha=?',(h,))}
+    def track(self,db,source_id,src,work,x,cfg,*,lifecycle=None):
+        # Forward the opt-in SAP lifecycle through the existing serving seam.
+        # No second producer or new GPU dispatch. A failed lifecycle remains
+        # partial and cannot be represented as a completed serving receipt.
+        self.current=None
+        h=self.original_track(db,source_id,src,work,x,cfg,lifecycle=lifecycle) if lifecycle is not None else self.original_track(db,source_id,src,work,x,cfg)
+        stages=dict(lifecycle.ids) if lifecycle is not None else {n:i for n,i in db.execute('SELECT name,identity FROM stage WHERE content_sha=?',(h,))}
         with db:
             db.execute('CREATE TABLE IF NOT EXISTS engine_provenance(content_sha TEXT NOT NULL,source_id TEXT NOT NULL,engine TEXT NOT NULL,run_plan TEXT NOT NULL,run_config_sha256 TEXT NOT NULL,git_head TEXT NOT NULL,git_tree TEXT NOT NULL,run_root TEXT NOT NULL,stages TEXT NOT NULL,served TEXT NOT NULL,recorded_utc TEXT NOT NULL,PRIMARY KEY(content_sha,source_id,engine))')
             db.execute('INSERT OR REPLACE INTO engine_provenance VALUES(?,?,?,?,?,?,?,?,?,?,?)',(h,source_id,ENGINE,self.run.plan,self.run.config_sha256,self.run.git['head'],self.run.git['tree'],str(self.run.root),unified.canonical(stages),unified.canonical(sorted(self.served.get(h,()))),time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())))
