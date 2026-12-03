@@ -1,0 +1,626 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SAP secondary creation proposal v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "audio-kg-creative-adaptation/1"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "profile_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "run_provenance_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+    },
+    "status": {
+      "enum": [
+        "COMPLETE",
+        "PARTIAL",
+        "NOT_RUN",
+        "FAILED"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "kind": {
+            "enum": [
+              "COVER",
+              "CROSS_LANGUAGE_COVER",
+              "REARRANGEMENT",
+              "STYLE_TRANSFER",
+              "REHARMONIZATION",
+              "DUET_CHOIR",
+              "INSTRUMENTAL",
+              "ACOUSTIC",
+              "REMIX",
+              "LOCAL_IMPROVEMENT"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_style": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target_language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "readiness": {
+            "enum": [
+              "PROPOSED",
+              "NEEDS_INPUT",
+              "NEEDS_QUALIFICATION"
+            ]
+          },
+          "preserve": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "dimension": {
+                  "enum": [
+                    "VOCAL",
+                    "KEY_RANGE",
+                    "MELODY",
+                    "LYRICS",
+                    "HARMONY",
+                    "RHYTHM",
+                    "TEMPO",
+                    "STRUCTURE",
+                    "ARRANGEMENT",
+                    "PRODUCTION"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scope": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "artifact_id": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                        },
+                        "locator": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "start_frame": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "end_frame": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "artifact_id",
+                        "locator",
+                        "start_frame",
+                        "end_frame"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "expected_effect": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "risk": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "dimension",
+                "description",
+                "scope",
+                "expected_effect",
+                "risk"
+              ]
+            },
+            "minItems": 1
+          },
+          "controls": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "transpose_semitones": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -24,
+                    "maximum": 24
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "target_bpm": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "target_key": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "vocal_range_hz": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "max": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    },
+                    "required": [
+                      "min",
+                      "max"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "transpose_semitones",
+              "target_bpm",
+              "target_key",
+              "vocal_range_hz"
+            ]
+          },
+          "language_adaptation": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "source": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_text_state": {
+                    "enum": [
+                      "VERIFIED",
+                      "CANDIDATE",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "alignment_state": {
+                    "enum": [
+                      "QUALIFIED",
+                      "CHUNK_ONLY",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "strategy": {
+                    "enum": [
+                      "MEANING_FIRST",
+                      "SINGABILITY_FIRST",
+                      "BALANCED"
+                    ]
+                  },
+                  "fit_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "issues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required_inputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "phrase_notes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "source_interval": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "artifact_id": {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                            },
+                            "locator": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "start_frame": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "end_frame": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "artifact_id",
+                            "locator",
+                            "start_frame",
+                            "end_frame"
+                          ]
+                        },
+                        "source_syllables": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "target_syllable_budget": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "note_slots": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "stress_tone_constraints": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "strategy": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "source_interval",
+                        "source_syllables",
+                        "target_syllable_budget",
+                        "note_slots",
+                        "stress_tone_constraints",
+                        "strategy"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "source",
+                  "target",
+                  "source_text_state",
+                  "alignment_state",
+                  "strategy",
+                  "fit_notes",
+                  "issues",
+                  "required_inputs",
+                  "phrase_notes"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            },
+            "uniqueItems": true
+          },
+          "review_finding_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            },
+            "uniqueItems": true
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "artifact_id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "start_frame": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "end_frame": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "artifact_id",
+                "locator",
+                "start_frame",
+                "end_frame"
+              ]
+            },
+            "minItems": 1
+          },
+          "required_inputs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evaluation": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "rights_check": {
+            "const": "REQUIRED_BEFORE_EXECUTION"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "goal",
+          "target_style",
+          "source_language",
+          "target_language",
+          "rationale",
+          "readiness",
+          "preserve",
+          "changes",
+          "controls",
+          "language_adaptation",
+          "asset_ids",
+          "review_finding_ids",
+          "evidence",
+          "required_inputs",
+          "constraints",
+          "evaluation",
+          "rights_check"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "CROSS_LANGUAGE_COVER"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "target_language": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "language_adaptation": {
+                  "type": "object"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "language_adaptation": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "maxItems": 12
+    },
+    "acceptedClaims": {
+      "const": 0
+    }
+  },
+  "required": [
+    "format",
+    "content_sha256",
+    "profile_sha256",
+    "run_provenance_id",
+    "status",
+    "summary",
+    "limitations",
+    "plans",
+    "acceptedClaims"
+  ]
+}

@@ -17,6 +17,8 @@ Three main scopes plus optional parts: song, component, artifact, part. Every in
 
 The semantic component also indexes `evidence/song-review.json` and finding-level `part` rows. Store concise strengths, limitations, style/feature interpretations, recommendations and transferable pattern summaries in the same summary_md/summary_json fields; link the exact review finding ID/JSON pointer and evidence location. No new table for opinions, no automatic propagation of candidate opinions to factual KG or training eligibility. Markdown gives the most relevant findings and uncertainty, SQLite permits precise filtering by structured dimension/kind and locator. Full review remains an artifact. See MUSIC-UNDERSTANDING.md.
 
+The semantic component also indexes `evidence/creative-adaptation.json` and plan-level `part` rows (JSON pointer `/plans/N`). Markdown highlights suitable secondary-creation directions, reasons, preserved/changed elements, language-fit risks and missing inputs. Structured summary_json includes plan kind, source/target language, target style, readiness and constraints. Reuse existing asset/provenance locators; no new tables or duplicated lyric payload. Plans remain proposals and cannot bypass rights checks or imply actual cover generation. See CREATIVE-ADAPTATION.md.
+
 ## Lifecycle
 1. Stage actual files, validate bytes, clocks, shapes, provenance and actual permissions.
 2. Build and validate all index rows in one transaction; SQLite integrity_check, foreign_key_check, all16 slots, five rights rows, unique safe paths, no unknown references, interval/locator bounds, complete coverage of actual output files and selected profile. SHA256 hex, typed descriptor shape and provenance correctness are semantic checks beyond DDL.
