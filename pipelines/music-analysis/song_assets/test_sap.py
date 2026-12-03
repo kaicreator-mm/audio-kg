@@ -31,7 +31,7 @@ def fixture(root,variant=0):
     desc["components"]["stems"].update(status="AVAILABLE",reason=None)
     arr={"frame":np.array([100,200,300],np.int64),"hz":np.array([220,0,220],np.float32),"valid":np.array([True,False,True]),"rms":np.array([.05,.0,.05],np.float32)}
     np.savez(root/"features/pitch.npz",**arr)
-    meta=dict(content_sha256=source_desc["content_sha256"],features={"pitch":{"arrays":{k:dict(shape=list(v.shape),dtype=str(v.dtype),unit={"frame":"source-frame","hz":"Hz","valid":"boolean","rms":"linear"}[k],axes=["time"]) for k,v in arr.items()}}})
+    meta=dict(content_sha256=source_desc["content_sha256"],title="Synthetic source",language=None,features={"pitch":{"arrays":{k:dict(shape=list(v.shape),dtype=str(v.dtype),unit={"frame":"source-frame","hz":"Hz","valid":"boolean","rms":"linear"}[k],axes=["time"]) for k,v in arr.items()}}})
     sap.put_json(root/"metadata.json",meta);sap.put_json(root/"quality.json",dict(synthetic=True,limitations=["not a real song"]))
     add("metadata","metadata.json","metadata");add("quality","quality.json","metadata");desc["components"]["metadata"].update(status="AVAILABLE",reason=None)
     add("plan","evidence/build-plan.json","evidence");add("pitch","features/pitch.npz","melody")
@@ -49,7 +49,7 @@ class Test(unittest.TestCase):
     def make(self,name="stage",variant=0):
         p=self.base/name;return p,fixture(p,variant)
     def test_real_pack_and_query(self):
-        p,(d,s,a)=self.make();final=sap.publish(p,self.dest,d,s,a,CONTRACT);bid=sap.verify(final)
+        p,(d,s,a)=self.make();final=sap.publish(p,self.dest,d,s,a,CONTRACT,source_path=self.base/"source.wav");bid=sap.verify(final)
         db=sap.ro(final/"manifest.sqlite")
         try:
             self.assertEqual(db.execute("select count(*) from component").fetchone()[0],16)
@@ -63,31 +63,40 @@ class Test(unittest.TestCase):
         self.assertEqual(len(y),4410);self.assertTrue(np.isfinite(y).all())
         self.assertEqual(bid,final.name);self.assertFalse(p.exists())
         self.assertIn("audio/vocals.flac",(final/"manifest.md").read_text())
+        self.assertIn("Title: Synthetic source",(final/"manifest.md").read_text())
     def test_same_plan_different_result_and_reuse(self):
-        p,(d,s,a)=self.make("one");x=sap.publish(p,self.dest,d,s,a,CONTRACT)
+        p,(d,s,a)=self.make("one");x=sap.publish(p,self.dest,d,s,a,CONTRACT,source_path=self.base/"source.wav")
         # Reuse byte-identical NPZ and files from old package to avoid file
         # container timestamp noise; change only logical summary.
         import shutil
         p=self.base/"two";shutil.copytree(x,p,ignore=shutil.ignore_patterns(*sap.ENTRIES))
-        y=sap.publish(p,self.dest,d,s,a,CONTRACT);self.assertEqual(x,y)
+        y=sap.publish(p,self.dest,d,s,a,CONTRACT,source_path=self.base/"source.wav");self.assertEqual(x,y)
         s=copy.deepcopy(s);s["package"]["summary_md"]="Changed result summary"
         p=self.base/"three";shutil.copytree(x,p,ignore=shutil.ignore_patterns(*sap.ENTRIES))
-        z=sap.publish(p,self.dest,d,s,a,CONTRACT);self.assertNotEqual(x,z)
+        z=sap.publish(p,self.dest,d,s,a,CONTRACT,source_path=self.base/"source.wav");self.assertNotEqual(x,z)
         self.assertEqual(sap.read_json(x/"seal.json")["plan_sha256"],sap.read_json(z/"seal.json")["plan_sha256"])
     def test_reject_wrong_bounds_and_missing_permission(self):
         p,(d,s,a)=self.make();a[0]["end_frame"]=99999
-        with self.assertRaises(ValueError):sap.validate(p,d,s,a,CONTRACT)
+        with self.assertRaises(ValueError):sap.validate(p,d,s,a,CONTRACT,source_path=self.base/"source.wav")
         a[0]["end_frame"]=9600;d["rights"]["training"]={"status":"PERMITTED","receipt_sha256":"5"*64}
-        with self.assertRaisesRegex(ValueError,"unresolved permission"):sap.validate(p,d,s,a,CONTRACT)
+        with self.assertRaisesRegex(ValueError,"unresolved permission"):sap.validate(p,d,s,a,CONTRACT,source_path=self.base/"source.wav")
     def test_reject_false_complete(self):
         p,(d,s,a)=self.make();d["build"]["status"]="COMPLETE"
-        with self.assertRaisesRegex(ValueError,"false package completion"):sap.validate(p,d,s,a,CONTRACT)
+        with self.assertRaisesRegex(ValueError,"false package completion"):sap.validate(p,d,s,a,CONTRACT,source_path=self.base/"source.wav")
     def test_tamper_and_unindexed(self):
         p,(d,s,a)=self.make();(p/"unexpected").write_text("oops")
-        with self.assertRaisesRegex(ValueError,"unindexed"):sap.validate(p,d,s,a,CONTRACT)
-        (p/"unexpected").unlink();final=sap.publish(p,self.dest,d,s,a,CONTRACT)
+        with self.assertRaisesRegex(ValueError,"unindexed"):sap.validate(p,d,s,a,CONTRACT,source_path=self.base/"source.wav")
+        (p/"unexpected").unlink();final=sap.publish(p,self.dest,d,s,a,CONTRACT,source_path=self.base/"source.wav")
         (final/"manifest.md").write_text("tampered")
         with self.assertRaisesRegex(ValueError,"markdown mismatch"):sap.verify(final)
+    def test_reject_source_summary_and_role_drift(self):
+        p,(d,s,a)=self.make();wrong=self.base/"wrong.wav";wrong.write_bytes(b"wrong")
+        with self.assertRaisesRegex(ValueError,"original source bytes"):sap.validate(p,d,s,a,CONTRACT,source_path=wrong)
+        s["components"]["stems"]["summary_json"]["artifact_count"]=99
+        with self.assertRaisesRegex(ValueError,"summary artifact count"):sap.validate(p,d,s,a,CONTRACT,source_path=self.base/"source.wav")
+        s["components"]["stems"]["summary_json"]["artifact_count"]=4
+        a[0]["kind"]="DRUM_LOOP"
+        with self.assertRaisesRegex(ValueError,"record locator kind/state"):sap.validate(p,d,s,a,CONTRACT,source_path=self.base/"source.wav")
     def test_clock(self):
         self.assertEqual(sap.mapped(1,2,1),0);self.assertEqual(sap.mapped(3,2,1),2)
         with self.assertRaises(ValueError):sap.map_interval(0,1,48000,48000,44100//2,22050)

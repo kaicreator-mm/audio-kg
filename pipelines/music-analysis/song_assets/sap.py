@@ -117,10 +117,19 @@ def verify_permission(desc,receipt_resolver=None):
     for use,grant in desc["rights"].items():
         if grant["status"]=="PERMITTED":
             need(receipt_resolver is not None and receipt_resolver(desc["source"]["content_sha256"],use,grant["receipt_sha256"]) is True,"unresolved permission receipt")
-def validate(root,desc,summaries,parts,contract,receipt_resolver=None):
+def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None):
     validator(contract,"manifest.schema.json").validate(desc)
     plan=load_plan(root,desc,contract);verify_permission(desc,receipt_resolver)
     N=desc["timeline"]["frame_count"];R=desc["timeline"]["sample_rate_hz"]
+    # The controller supplies the resolved original; never treat source_ref as
+    # a trusted path or claim an unavailable original was checked.
+    need(source_path is not None,"resolved original source required")
+    source=P(source_path)
+    need(source.is_file() and not source.is_symlink() and source.stat().st_size==desc["source"]["bytes"] and file_sha(source)==desc["source"]["content_sha256"],"original source bytes")
+    # T01 exact decoded clock is qualified for PCM WAV/FLAC only. The
+    # production FFmpeg stream/priming/decode receipt resolver is T02.
+    info=sf.info(str(source))
+    need(info.format in ("WAV","FLAC") and (info.frames,info.samplerate,info.channels)==(N,R,desc["timeline"]["source_channels"]),"original source clock")
     pr={v["id"]:v for v in desc["provenance"]};arts={v["id"]:v for v in desc["artifacts"]}
     need(len(pr)==len(desc["provenance"]) and len(arts)==len(desc["artifacts"]) and "source-master" not in arts,"duplicate/reserved id")
     need(all(v["historical_stage"] is None and v["external_receipt_sha256"] is None for v in pr.values()),"T02 evidence resolver required")
@@ -137,6 +146,8 @@ def validate(root,desc,summaries,parts,contract,receipt_resolver=None):
     rv=validator(contract,"records.schema.json")
     metadata=read_json(safe(root,"metadata.json"))
     need(isinstance(metadata,dict) and metadata.get("content_sha256")==desc["source"]["content_sha256"],"metadata source")
+    for k in ("title","artist","language"):
+        need(metadata.get(k) is None or isinstance(metadata[k],str),"declared metadata")
     for a in arts.values():
         p=safe(root,a["path"])
         need(p.stat().st_size==a["bytes"] and file_sha(p)==a["sha256"] and a["provenance_id"] in pr,"artifact bytes/provenance")
@@ -145,6 +156,7 @@ def validate(root,desc,summaries,parts,contract,receipt_resolver=None):
         w=a["waveform"]
         if ext in (".wav",".flac"):
             need(w is not None,"missing waveform descriptor");validate_wave(p,w,N,R)
+            need(p.stem==w["track"],"waveform path/track role")
             need(w["mapping"]!="ALIGNED_FULL" or w["recipe_sha256"] in plan["methods"].values(),"alignment recipe not pinned")
         else:
             need(w is None,"non-audio waveform descriptor")
@@ -158,6 +170,10 @@ def validate(root,desc,summaries,parts,contract,receipt_resolver=None):
             for line in p.read_text(encoding="utf-8").splitlines():
                 need(bool(line.strip()),"empty JSONL row")
                 z=json.loads(line);canonical(z);rv.validate(z)
+                expected_kind={"beats":"beat","notes":"note","chords":"chord","sections":"section","lyrics":"lyric","expression":"expression","activity":"activity","onsets":"onset","key":"key"}.get(p.stem)
+                if a["path"].startswith("events/"):
+                    need(expected_kind is not None and z["record_type"]=="event" and z["kind"]==expected_kind,"event file kind")
+                else:need(a["path"]=="assets/intervals.jsonl" and z["record_type"]=="interval_asset","asset file kind")
                 interval(z["start_frame"],z["end_frame"],N)
                 need(z["provenance_id"] in pr and z["state"]!="INDEPENDENTLY_VERIFIED","unresolved record evidence")
                 rows.append(z)
@@ -185,6 +201,7 @@ def validate(root,desc,summaries,parts,contract,receipt_resolver=None):
             need(row["id"] not in record_ids,"duplicate package record id");record_ids.add(row["id"])
             if row["record_type"]!="interval_asset":continue
             ids=row["source_artifact_ids"];op=row["recipe"]["operation"]
+            need(row["recipe"]["recipe_sha256"] in plan["methods"].values(),"interval recipe not pinned")
             need("source-master" not in ids,"source-master renderer pending T03")
             need(all(i in arts and arts[i]["waveform"] is not None for i in ids),"interval waveform references")
             ws=[arts[i]["waveform"] for i in ids]
@@ -204,18 +221,35 @@ def validate(root,desc,summaries,parts,contract,receipt_resolver=None):
             z=data.get(a["id"]);need(isinstance(z,list),"record artifact")
             hits=[v for v in z if v["id"]==loc.get("id")]
             need(len(hits)==1 and (part["start_frame"],part["end_frame"])==(hits[0]["start_frame"],hits[0]["end_frame"]),"record locator/time")
+            need(part["kind"]==hits[0]["kind"] and part["state"]==hits[0]["state"],"record locator kind/state")
         elif kind=="audio":
             w=a["waveform"];need(w is not None and w["mapping"]=="ALIGNED_FULL","audio locator")
             map_interval(part["start_frame"],part["end_frame"],N,R,w["sample_rate_hz"],w["frame_count"])
         elif kind=="array":
             shape=feature_keys.get(a["id"],{}).get(loc.get("key"));lo,hi=loc.get("start"),loc.get("end")
             need(shape is not None and len(shape)>0 and type(lo) is int and type(hi) is int and 0<=lo<hi<=shape[0],"array locator")
+            need(part["start_frame"] is None,"array time mapping not qualified in T01")
+        elif kind=="json_pointer":
+            z=data.get(a["id"]);pointer=loc.get("pointer")
+            need(isinstance(z,dict) and isinstance(pointer,str) and pointer.startswith("/"),"JSON pointer")
+            for item in pointer[1:].split("/"):
+                need(re.search(r"~(?![01])",item) is None,"invalid pointer escape")
+                key=item.replace("~1","/").replace("~0","~")
+                if isinstance(z,dict):
+                    need(key in z,"JSON pointer key");z=z[key]
+                elif isinstance(z,list):
+                    need(re.fullmatch(r"0|[1-9][0-9]*",key) is not None and int(key)<len(z),"JSON pointer index");z=z[int(key)]
+                else:raise ValueError("JSON pointer scalar")
+            need(part["start_frame"] is None,"JSON pointer time mapping not qualified")
         elif kind=="whole":
             need(part["start_frame"] is None,"whole locator with time")
         else:raise ValueError("locator not qualified in T01")
     need(set(summaries)=={"package","components","artifacts"} and set(summaries["components"])==set(COMPONENTS) and set(summaries["artifacts"])==set(arts),"summary coverage")
     for s in [summaries["package"],*summaries["components"].values(),*summaries["artifacts"].values()]:
         need(set(s)=={"summary_md","summary_json"} and isinstance(s["summary_md"],str) and bool(s["summary_md"].strip()) and isinstance(s["summary_json"],dict),"summary shape");canonical(s)
+    for k,c in desc["components"].items():
+        metrics=summaries["components"][k]["summary_json"]
+        if "artifact_count" in metrics:need(metrics["artifact_count"]==len(c["artifacts"]),"summary artifact count")
     # Deterministic profile predicate: required files present + nonempty decoded
     # records/arrays; full stems required for generation profile. Actual domain
     # quality/semantic truth remains T02/T03U/T04, not a file count claim.
@@ -260,7 +294,8 @@ def index(root,desc,summaries,parts,contract):
     with sqlite3.connect(f) as db:
         db.executescript((contract/"manifest-index.sql").read_text())
         s,b,t=desc["source"],desc["build"],desc["timeline"];md,j=summary(summaries["package"])
-        insert(db,"package",dict(singleton=1,format=desc["format"],content_sha256=s["content_sha256"],source_bytes=s["bytes"],source_ref=s["source_ref"],decode_recipe_sha256=s["decode_recipe_sha256"],build_id="0"*64,plan_sha256=b["plan_sha256"],producer_head=b["producer_head"],producer_manifest_sha256=b["producer_manifest_sha256"],profile_sha256=b["profile_sha256"],status=b["status"],sample_rate_hz=t["sample_rate_hz"],frame_count=t["frame_count"],source_channels=t["source_channels"],title=None,artist=None,language=None,summary_md=md,summary_json=j,accepted_claims=0))
+        meta=read_json(root/"metadata.json")
+        insert(db,"package",dict(singleton=1,format=desc["format"],content_sha256=s["content_sha256"],source_bytes=s["bytes"],source_ref=s["source_ref"],decode_recipe_sha256=s["decode_recipe_sha256"],build_id="0"*64,plan_sha256=b["plan_sha256"],producer_head=b["producer_head"],producer_manifest_sha256=b["producer_manifest_sha256"],profile_sha256=b["profile_sha256"],status=b["status"],sample_rate_hz=t["sample_rate_hz"],frame_count=t["frame_count"],source_channels=t["source_channels"],title=meta.get("title"),artist=meta.get("artist"),language=meta.get("language"),summary_md=md,summary_json=j,accepted_claims=0))
         for k,v in desc["rights"].items():insert(db,"rights",dict(usage=k,**v))
         for k,v in desc["components"].items():
             md,j=summary(summaries["components"][k]);insert(db,"component",dict(key=k,status=v["status"],reason=v["reason"],summary_md=md,summary_json=j))
@@ -278,7 +313,10 @@ def escape(x):
     return re.sub(r"([\\\x60*_{}\[\]()<>#!|])",r"\\\1",str(x).replace("\r"," ").replace("\n"," "))
 def render(db):
     db.row_factory=sqlite3.Row;p=db.execute("SELECT * FROM package").fetchone()
-    lines=["# Song asset manifest","",f"Build: {p['build_id']}",f"Status: {p['status']}",f"Source clock: {p['frame_count']} frames at {p['sample_rate_hz']} Hz","",escape(p["summary_md"]),"","## Components"]
+    lines=["# Song asset manifest","",f"Format: {p['format']}",f"Build: {p['build_id']}",f"Status: {p['status']}",f"Source clock: {p['frame_count']} frames at {p['sample_rate_hz']} Hz"]
+    for k in ("title","artist","language"):
+        lines.append(k.title()+": "+escape(p[k] if p[k] is not None else "Unknown"))
+    lines+=["",escape(p["summary_md"]),"","## Components"]
     for c in db.execute("SELECT * FROM component ORDER BY key"):
         lines += ["",f"### {c['key']} — {c['status']}",escape(c["summary_md"])]
         if c["reason"]:lines.append("Reason: "+escape(c["reason"]))
@@ -312,11 +350,11 @@ def verify(root,expected_seal=None):
         need(read_json(root/"seal.json")==seal_value(root,db),"seal mismatch")
         return p[0]
     finally:db.close()
-def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None):
+def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None):
     """Only private fresh staging; no overwrite of published results."""
     root,dest,contract=map(P,(root,dest,contract))
     need(root.is_dir() and not root.is_symlink() and not (inventory(root)&ENTRIES),"fresh staging")
-    validate(root,desc,summaries,parts,contract,receipt_resolver)
+    validate(root,desc,summaries,parts,contract,receipt_resolver,source_path=source_path)
     bid=index(root,desc,summaries,parts,contract)
     db=ro(root/"manifest.sqlite")
     try:
