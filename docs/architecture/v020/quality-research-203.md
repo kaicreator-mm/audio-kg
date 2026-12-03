@@ -15,9 +15,12 @@ candidate in `r29-final-delivery.md` (#233): four paired pipeline runs and the
 opt-in integration, with no production adoption. The reference line (R00 to
 R02) is frozen with its 44 blind clips unannotated and waits on the Owner's
 reference authors (#229); no accuracy figure exists. R04's boundary as built
-is one sentence: a research run's completion is never knowledge. Its
-candidate evidence-chain implementation remains under its own limited
-remediation and has not admitted any fact.
+is one sentence: a research run's completion is never knowledge. R15's exact frozen reference-unit/interval binding and configurable
+generalization-threshold record were accepted scoped as a structural research
+contract by #234. Caller-side resolution/authentication from the exact pinned
+private mapping, blind manifest and clip-byte receipt, plus actual qualified
+human references, remain separate future gates (#229); no fact has been
+admitted.
 
 ## R00–R05 research DAG and exit conditions
 
