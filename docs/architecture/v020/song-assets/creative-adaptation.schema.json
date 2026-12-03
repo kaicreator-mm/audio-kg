@@ -459,6 +459,53 @@
                   "issues",
                   "required_inputs",
                   "phrase_notes"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "anyOf": [
+                        {
+                          "properties": {
+                            "source_text_state": {
+                              "enum": [
+                                "CANDIDATE",
+                                "UNKNOWN"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "properties": {
+                            "alignment_state": {
+                              "enum": [
+                                "CHUNK_ONLY",
+                                "UNKNOWN"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "phrase_notes": {
+                          "items": {
+                            "properties": {
+                              "source_syllables": {
+                                "type": "null"
+                              },
+                              "target_syllable_budget": {
+                                "type": "null"
+                              },
+                              "note_slots": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 ]
               },
               {
@@ -603,6 +650,50 @@
                 }
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "CROSS_LANGUAGE_COVER"
+                },
+                "language_adaptation": {
+                  "type": "object",
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "source_text_state": {
+                          "enum": [
+                            "CANDIDATE",
+                            "UNKNOWN"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "alignment_state": {
+                          "enum": [
+                            "CHUNK_ONLY",
+                            "UNKNOWN"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "readiness": {
+                  "enum": [
+                    "NEEDS_INPUT",
+                    "NEEDS_QUALIFICATION"
+                  ]
+                }
+              }
+            }
           }
         ]
       },
@@ -622,5 +713,42 @@
     "limitations",
     "plans",
     "acceptedClaims"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "COMPLETE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plans": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "FAILED",
+              "NOT_RUN"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plans": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
   ]
 }

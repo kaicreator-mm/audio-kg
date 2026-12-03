@@ -11,7 +11,7 @@ CREATE TABLE package (
   source_ref TEXT NOT NULL,
   decode_recipe_sha256 TEXT NOT NULL CHECK(length(decode_recipe_sha256)=64),
   build_id TEXT NOT NULL CHECK(length(build_id)=64),
-  plan_sha256 TEXT NOT NULL CHECK(plan_sha256=build_id),
+  plan_sha256 TEXT NOT NULL CHECK(length(plan_sha256)=64),
   producer_head TEXT NOT NULL CHECK(length(producer_head)=40),
   producer_manifest_sha256 TEXT NOT NULL CHECK(length(producer_manifest_sha256)=64),
   profile_sha256 TEXT NOT NULL CHECK(length(profile_sha256)=64),
@@ -25,7 +25,7 @@ CREATE TABLE package (
   accepted_claims INTEGER NOT NULL DEFAULT 0 CHECK(accepted_claims=0)
 );
 CREATE TABLE rights (
-  usage TEXT PRIMARY KEY CHECK(usage IN ('analysis','reference_generation','voice_use','training','publication')),
+  usage TEXT PRIMARY KEY CHECK(usage IN ('analysis','reference_generation','voice_use','training','publication','derivative_creation','external_processing')),
   status TEXT NOT NULL CHECK(status IN ('UNKNOWN','NOT_PERMITTED','PERMITTED')),
   receipt_sha256 TEXT,
   CHECK(status!='PERMITTED' OR (receipt_sha256 IS NOT NULL AND length(receipt_sha256)=64))

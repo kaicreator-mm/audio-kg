@@ -85,6 +85,53 @@
         "audio_access",
         "coverage",
         "limitations"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "DETERMINISTIC",
+                  "TEXT_LLM_EVIDENCE"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "audio_access": {
+                "const": "NOT_USED"
+              },
+              "coverage": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "audio_access": {
+                "const": "NOT_USED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "coverage": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "coverage": {
+                "minItems": 1
+              }
+            }
+          }
+        }
       ]
     },
     "dimensions": {
@@ -711,6 +758,38 @@
                 }
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "OBSERVATION",
+                    "DISTINCTIVE_FEATURE",
+                    "STRENGTH",
+                    "POTENTIAL_WEAKNESS",
+                    "EXPLANATION",
+                    "TRANSFERABLE_PATTERN"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "contains": {
+                    "properties": {
+                      "role": {
+                        "const": "SUPPORT"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  }
+                }
+              }
+            }
           }
         ]
       }
@@ -730,5 +809,42 @@
     "summary",
     "findings",
     "acceptedClaims"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "COMPLETE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "FAILED",
+              "NOT_RUN"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
   ]
 }

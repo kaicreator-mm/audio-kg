@@ -111,48 +111,331 @@
       "additionalProperties": false,
       "properties": {
         "analysis": {
-          "enum": [
-            "UNKNOWN",
-            "NOT_PERMITTED",
-            "PERMITTED"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "NOT_PERMITTED",
+                "PERMITTED"
+              ]
+            },
+            "receipt_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "receipt_sha256"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "PERMITTED"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "receipt_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
           ]
         },
         "reference_generation": {
-          "enum": [
-            "UNKNOWN",
-            "NOT_PERMITTED",
-            "PERMITTED"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "NOT_PERMITTED",
+                "PERMITTED"
+              ]
+            },
+            "receipt_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "receipt_sha256"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "PERMITTED"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "receipt_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
           ]
         },
         "voice_use": {
-          "enum": [
-            "UNKNOWN",
-            "NOT_PERMITTED",
-            "PERMITTED"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "NOT_PERMITTED",
+                "PERMITTED"
+              ]
+            },
+            "receipt_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "receipt_sha256"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "PERMITTED"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "receipt_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
           ]
         },
         "training": {
-          "enum": [
-            "UNKNOWN",
-            "NOT_PERMITTED",
-            "PERMITTED"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "NOT_PERMITTED",
+                "PERMITTED"
+              ]
+            },
+            "receipt_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "receipt_sha256"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "PERMITTED"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "receipt_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
           ]
         },
         "publication": {
-          "enum": [
-            "UNKNOWN",
-            "NOT_PERMITTED",
-            "PERMITTED"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "NOT_PERMITTED",
+                "PERMITTED"
+              ]
+            },
+            "receipt_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "receipt_sha256"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "PERMITTED"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "receipt_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
           ]
         },
-        "receipt_sha256": {
-          "anyOf": [
-            {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
+        "derivative_creation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "NOT_PERMITTED",
+                "PERMITTED"
+              ]
             },
+            "receipt_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "receipt_sha256"
+          ],
+          "allOf": [
             {
-              "type": "null"
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "PERMITTED"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "receipt_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "external_processing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "NOT_PERMITTED",
+                "PERMITTED"
+              ]
+            },
+            "receipt_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "receipt_sha256"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "PERMITTED"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "receipt_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
             }
           ]
         }
@@ -163,7 +446,8 @@
         "voice_use",
         "training",
         "publication",
-        "receipt_sha256"
+        "derivative_creation",
+        "external_processing"
       ]
     },
     "components": {
@@ -1063,58 +1347,5 @@
     "provenance",
     "artifacts",
     "acceptedClaims"
-  ],
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "rights": {
-            "properties": {
-              "receipt_sha256": {
-                "type": "null"
-              }
-            }
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "rights": {
-            "properties": {
-              "analysis": {
-                "enum": [
-                  "UNKNOWN",
-                  "NOT_PERMITTED"
-                ]
-              },
-              "reference_generation": {
-                "enum": [
-                  "UNKNOWN",
-                  "NOT_PERMITTED"
-                ]
-              },
-              "voice_use": {
-                "enum": [
-                  "UNKNOWN",
-                  "NOT_PERMITTED"
-                ]
-              },
-              "training": {
-                "enum": [
-                  "UNKNOWN",
-                  "NOT_PERMITTED"
-                ]
-              },
-              "publication": {
-                "enum": [
-                  "UNKNOWN",
-                  "NOT_PERMITTED"
-                ]
-              }
-            }
-          }
-        }
-      }
-    }
   ]
 }

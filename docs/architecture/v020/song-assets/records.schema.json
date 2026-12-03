@@ -308,6 +308,32 @@
                   "vocabulary",
                   "score",
                   "label_state"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "label_state": {
+                          "const": "LABEL"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "label": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  }
                 ]
               }
             }
@@ -432,6 +458,48 @@
                   "granularity",
                   "alignment",
                   "text_state"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "text_state": {
+                          "const": "TEXT"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
+                    },
+                    "else": {
+                      "if": {
+                        "properties": {
+                          "text_state": {
+                            "const": "NO_SINGING"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "text": {
+                            "const": ""
+                          }
+                        }
+                      },
+                      "else": {
+                        "properties": {
+                          "text": {
+                            "type": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
                 ]
               }
             }
