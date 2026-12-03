@@ -47,7 +47,8 @@ def brief(root,desc,*,max_records=12):
                 add(a,"record:"+row["id"],facts,row["start_frame"],row["end_frame"])
         elif a["waveform"] is not None:
             w=a["waveform"];add(a,"whole",{"track":w["track"],"frames":w["frame_count"],"rate":w["sample_rate_hz"],"mapping":w["mapping"],"state":"RETAINED_WAVEFORM_NOT_LISTENED"})
-    return {"format":"sap-evidence-brief/1","content_sha256":desc["source"]["content_sha256"],
+    meta=sap.read_json(root/"metadata.json") if (root/"metadata.json").is_file() else {}
+    return {"format":"sap-evidence-brief/1","content_sha256":desc["source"]["content_sha256"],"source_language":meta.get("language"),
         "timeline":desc["timeline"],"audio_access":"NOT_USED","cards":cards,
         "limitations":["No actual listening; selected records are not whole-track coverage.","No verified source lyrics, phoneme alignment, singer identity or musical quality in this adapter.","No full lyric text or waveform arrays included."]}
 
@@ -72,7 +73,7 @@ def validate_text_pair(response,evidence,contract,profile_sha,run_id,target_lang
         sap.need(f["epistemic"]!="MEASUREMENT","LLM cannot author measurements")
         sap.need(set(f["related_finding_ids"])<=ids-{f["id"]},"related findings")
         for x in f["evidence"]:ref(x)
-        sap.need(bool(f["evidence"]) or bool(f["related_finding_ids"]),"finding requires grounded input")
+        sap.need(bool(f["evidence"]) or any(g["id"] in f["related_finding_ids"] and g["evidence"] for g in findings),"finding requires grounded input")
         if f["transfer"]:sap.need(set(f["transfer"]["asset_ids"])<=asset_ids,"transfer asset not supplied")
     plans=adapt["plans"];sap.need(len(plans)<=4 and len({p["id"] for p in plans})==len(plans),"bounded distinct plans")
     for p in plans:
@@ -85,6 +86,7 @@ def validate_text_pair(response,evidence,contract,profile_sha,run_id,target_lang
         if p["kind"]=="CROSS_LANGUAGE_COVER":
             la=p["language_adaptation"]
             sap.need(p["target_language"] in target_languages and la["target"]==p["target_language"] and la["source"]==p["source_language"] and la["source"]!=la["target"],"language binding")
+            sap.need(evidence.get("source_language") is None or p["source_language"]==evidence["source_language"],"declared source language binding")
             # This brief has no verified lyric text or qualified alignment.
             sap.need(la["source_text_state"]!="VERIFIED" and la["alignment_state"]!="QUALIFIED" and p["readiness"]!="PROPOSED","unqualified language fit")
             for z in la["phrase_notes"]:ref(z["source_interval"])
@@ -101,3 +103,60 @@ def request_text_pair(call,evidence,contract,profile_sha,run_id,target_languages
     out=call(raw)
     sap.need(isinstance(out,bytes) and len(out)<=max_response_bytes,"semantic response budget")
     return validate_text_pair(json.loads(out),evidence,contract,profile_sha,run_id,target_languages)
+
+
+class TextRunner:
+    """One explicit bounded provider callback; fixture mode cannot be confused
+    with an actual provider. External mode requires a source/use authorization
+    and a trusted caller verification of the returned provider/run receipt.
+    No secrets or provider/network policy in the SAP writer.
+    """
+    def __init__(self,call,*,provider,model,run_id,target_languages,scope,
+                 permission_sha=None,authorize=None,attest=None,max_input_bytes=65536,max_response_bytes=65536):
+        sap.need(scope in ("CONTROLLED_FIXTURE","AUTHORIZED_TEXT_LLM") and all(isinstance(v,str) and v.strip() for v in (provider,model,run_id)),"semantic provider profile")
+        sap.need(isinstance(target_languages,(tuple,list)) and len(target_languages)<=4 and len(set(target_languages))==len(target_languages) and all(isinstance(v,str) and v for v in target_languages),"semantic target languages")
+        sap.need(type(max_input_bytes) is int and 1<=max_input_bytes<=65536 and type(max_response_bytes) is int and 1<=max_response_bytes<=65536,"semantic budget")
+        if scope=="CONTROLLED_FIXTURE":
+            sap.need(provider=="fixture" and model=="controlled-response" and permission_sha is None,"fixture identity")
+        else:sap.need(sap.pin(permission_sha) and callable(authorize) and callable(attest),"external semantic permission/attestation required")
+        self.call=call;self.authorize=authorize;self.attest=attest;self.used=False
+        self.profile={"scope":scope,"provider":provider,"model":model,"target_languages":list(target_languages),"permission_sha256":permission_sha,"max_input_bytes":max_input_bytes,"max_response_bytes":max_response_bytes,"prompt_version":"sap-text-pair/1"}
+        self.profile_sha=sap.digest(sap.canonical(self.profile));self.run_id=run_id
+        self.result=None;self.receipt=None
+    def execute(self,evidence,contract):
+        sap.need(not self.used,"one semantic invocation per runner")
+        self.used=True
+        if self.profile["scope"]=="AUTHORIZED_TEXT_LLM":
+            sap.need(self.authorize(evidence["content_sha256"],"external_processing",self.profile["permission_sha256"]) is True,"external processing not authorized")
+        def invoke(raw):
+            response,transport=self.call(raw)
+            sap.need(isinstance(response,bytes) and len(response)<=self.profile["max_response_bytes"] and isinstance(transport,dict),"semantic response envelope")
+            request_sha=sap.digest(raw);response_sha=sap.digest(response)
+            if self.profile["scope"]=="AUTHORIZED_TEXT_LLM":
+                sap.need(self.attest(self.profile,self.run_id,request_sha,response_sha,transport) is True,"semantic provider receipt unverified")
+            self.receipt={"format":"sap-text-run/1","profile":self.profile,"profile_sha256":self.profile_sha,"run_id":self.run_id,"request_sha256":request_sha,"response_sha256":response_sha,"evidence_sha256":sap.digest(sap.canonical(evidence)),"transport":transport,"raw_response_utf8":response.decode("utf-8")}
+            return response
+        self.result=request_text_pair(invoke,evidence,contract,self.profile_sha,self.run_id,self.profile["target_languages"],max_input_bytes=self.profile["max_input_bytes"],max_response_bytes=self.profile["max_response_bytes"])
+        return self.result
+    def resolve(self,root,desc,plan,parts,contract):
+        root=Path(root)
+        evidence=sap.read_json(root/"evidence/evidence-brief.json")
+        sap.need(evidence==brief(root,desc),"semantic brief drift")
+        receipt=sap.read_json(root/"evidence/semantic-run.json")
+        pair={"review":sap.read_json(root/"evidence/song-review.json"),"adaptation":sap.read_json(root/"evidence/creative-adaptation.json")}
+        sap.need(self.result is not None and self.receipt==receipt and self.result==pair and plan["input_pins"].get("semantic_request")=={"profile_sha256":self.profile_sha,"evidence_sha256":receipt["evidence_sha256"]},"semantic run drift")
+        sap.need(receipt["evidence_sha256"]==sap.digest(sap.canonical(evidence)) and receipt["response_sha256"]==sap.digest(receipt["raw_response_utf8"].encode("utf-8")) and json.loads(receipt["raw_response_utf8"])==pair,"semantic raw return drift")
+        validate_text_pair(pair,evidence,contract,self.profile_sha,self.run_id,self.profile["target_languages"])
+        expected=semantic_parts(pair)
+        sap.need(sorted((p for p in parts if p["artifact_id"] in ("song-review","creative-adaptation")),key=lambda x:x["id"])==sorted(expected,key=lambda x:x["id"]),"semantic finding/plan index drift")
+        return True
+
+def semantic_parts(pair):
+    result=[]
+    def row(aid,loc,kind,key,label,statement,summary):
+        return dict(id=aid+"-"+key,component_key="semantic",artifact_id=aid,label=label,kind=kind,start_frame=None,end_frame=None,locator_json={"kind":"json_pointer","pointer":loc},summary_md=statement,summary_json=summary,state="CANDIDATE")
+    for i,f in enumerate(pair["review"]["findings"]):
+        result.append(row("song-review","/findings/"+str(i),f["kind"],f["id"],f["kind"],f["statement"],{"dimension":f["dimension"],"epistemic":f["epistemic"],"finding_id":f["id"]}))
+    for i,p in enumerate(pair["adaptation"]["plans"]):
+        result.append(row("creative-adaptation","/plans/"+str(i),p["kind"],p["id"],p["title"],p["rationale"],{"target_language":p["target_language"],"target_style":p["target_style"],"source_language":p["source_language"],"readiness":p["readiness"],"plan_id":p["id"]}))
+    return result

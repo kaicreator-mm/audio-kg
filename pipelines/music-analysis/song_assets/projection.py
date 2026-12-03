@@ -247,7 +247,7 @@ class Builder:
             row=json.loads(line)
             if row["kind"]!="section":continue
             self.interval_candidates.append(dict(record_type="interval_asset",id=f"mix-section-{i}",kind="SECTION",track="mix",source_artifact_ids=["source-master"],start_frame=row["start_frame"],end_frame=row["end_frame"],recipe={"operation":"SLICE","recipe_sha256":self.methods["interval-render"]},state="CANDIDATE",provenance_id="mix-interval",quality={"status":"UNASSESSED","flags":["SECTION_BOUNDARY_CANDIDATE"],"scores":{"voiced_fraction":None,"clip_fraction":None,"residual_accompaniment":None}}))
-    def finish(self,dest):
+    def finish(self,dest,*,semantic_runner=None):
         """Seal a scoped partial result; never promote missing semantic outputs."""
         self.mix_material()
         if self.interval_candidates:
@@ -260,15 +260,34 @@ class Builder:
         import semantic
         brief=semantic.brief(self.root,self.desc)
         self.json("evidence-brief","evidence/evidence-brief.json","semantic","projection",brief,"Deterministic measurements and selected candidate records; LLM review/adaptation not run",{"evidence_cards":len(brief["cards"])})
+        semantic_resolver=None;semantic_pin={}
+        if semantic_runner is not None:
+            try:
+                pair=semantic_runner.execute(brief,self.contract)
+            except Exception as error:
+                self.json("semantic-attempt","evidence/semantic-attempt.json","semantic","projection",{"status":"FAILED","error_type":type(error).__name__,"scope":semantic_runner.profile["scope"]},"Semantic attempt failed; other assets preserved")
+                self.desc["components"]["semantic"]["reason"]="review/adaptation attempt failed"
+            else:
+                receipt=semantic_runner.receipt
+                self.methods["semantic-request"]=semantic_runner.profile_sha
+                self.prov("semantic-run","semantic-request",[receipt["evidence_sha256"],receipt["request_sha256"],receipt["response_sha256"]])
+                self.json("semantic-run","evidence/semantic-run.json","semantic","semantic-run",receipt,"Actual callback return and exact evidence pins; scope "+receipt["profile"]["scope"])
+                review,adapt=pair["review"],pair["adaptation"]
+                self.json("song-review","evidence/song-review.json","semantic","semantic-run",review,"Candidate critique: "+review["summary"]["distinctive"],{"status":review["status"],"finding_count":len(review["findings"]),"scope":receipt["profile"]["scope"]})
+                self.json("creative-adaptation","evidence/creative-adaptation.json","semantic","semantic-run",adapt,"Candidate adaptation: "+adapt["summary"],{"status":adapt["status"],"plan_count":len(adapt["plans"]),"scope":receipt["profile"]["scope"]})
+                self.parts.extend(semantic.semantic_parts(pair))
+                semantic_pin={"semantic_request":{"profile_sha256":semantic_runner.profile_sha,"evidence_sha256":receipt["evidence_sha256"]}}
+                semantic_resolver=lambda root,desc,plan,parts:semantic_runner.resolve(root,desc,plan,parts,self.contract)
+                self.desc["components"]["semantic"]["reason"]="candidate review and adaptation; "+receipt["profile"]["scope"]
         self.desc["components"]["metadata"].update(status="AVAILABLE",reason=None)
         b=self.desc["build"];b["profile_sha256"]=sap.digest(sap.canonical(self.profile))
-        plan=dict(format="audio-kg-sap-plan/1",canonicalizer="python-json-sorted-v1",source=self.desc["source"],timeline=self.desc["timeline"],producer_head=b["producer_head"],producer_manifest_sha256=b["producer_manifest_sha256"],profile=self.profile,methods=self.methods,input_pins={"source":self.desc["source"]["content_sha256"],"native_stages":links["stages"],"native_context":links["context_binding"],**({"native_clock":self.source_clock.receipt} if self.source_clock is not None else {})},budgets={"llm_calls":0},renderer="sap-md/1",contract_pins={n:sap.file_sha(self.contract/n) for n in CONTRACT_FILES})
+        plan=dict(format="audio-kg-sap-plan/1",canonicalizer="python-json-sorted-v1",source=self.desc["source"],timeline=self.desc["timeline"],producer_head=b["producer_head"],producer_manifest_sha256=b["producer_manifest_sha256"],profile=self.profile,methods=self.methods,input_pins={"source":self.desc["source"]["content_sha256"],"native_stages":links["stages"],"native_context":links["context_binding"],**({"native_clock":self.source_clock.receipt} if self.source_clock is not None else {}),**semantic_pin},budgets={"llm_calls":1 if semantic_runner is not None else 0},renderer="sap-md/1",contract_pins={n:sap.file_sha(self.contract/n) for n in CONTRACT_FILES})
         self.json("plan","evidence/build-plan.json","evidence","projection",plan,"Pinned source, native stages and output recipe")
         b["plan_sha256"]=sap.file_sha(self.root/"evidence/build-plan.json")
         self.summaries["package"]={"summary_md":"Scoped candidate music assets; no verified claims","summary_json":{"native_stage_count":len(links["stages"]),"duration_frames":self.N}}
         for k,c in self.desc["components"].items():
             self.summaries["components"][k]={"summary_md":c["status"]+" — "+str(c["reason"] or "actual files present"),"summary_json":{"artifact_count":len(c["artifacts"])}}
-        return sap.publish(self.root,dest,self.desc,self.summaries,self.parts,self.contract,source_path=self.source,stage_resolver=self.stages.resolve,source_clock=self.source_clock)
+        return sap.publish(self.root,dest,self.desc,self.summaries,self.parts,self.contract,source_path=self.source,stage_resolver=self.stages.resolve,source_clock=self.source_clock,semantic_resolver=semantic_resolver)
 
 def read_interval(package,part_id,*,source_path=None):
     """Internal technical readback of verified package, not an authorization

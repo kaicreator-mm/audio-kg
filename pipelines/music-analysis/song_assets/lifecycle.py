@@ -73,7 +73,7 @@ class TrackAssets:
         self.stems=copied
         sap.put_json(stage/"receipt.json",self.alignment)
         fd=os.open(stage,os.O_RDONLY);os.fsync(fd);os.close(fd)
-    def finish(self,db,x,*,failure=None,dest):
+    def finish(self,db,x,*,failure=None,dest,semantic_runner=None):
         self.clock.check_source(self.source)
         if not self.ids:return None
         ci=getattr(x,"last_context_identity",None)
@@ -92,14 +92,14 @@ class TrackAssets:
             if comp is not None:
                 c=b.desc["components"][comp]
                 c.update(status="PARTIAL" if c["artifacts"] else "FAILED",reason="native stage "+self.active_stage+" failed: "+type(failure).__name__)
-        final=b.finish(dest)
+        final=b.finish(dest,semantic_runner=semantic_runner)
         registered=catalog.register(db,final)
         # Only remove this additional copy after full verified package+catalog
         # registration. On packaging/indexing failure the durable spool remains.
         if self.stems is not None:shutil.rmtree(self.root/"retained")
         return {"package":final,"catalog":registered,"producer_error":type(failure).__name__ if failure else None}
 
-def run_track(db,source_id,source,work,x,config,assets,*,dest):
+def run_track(db,source_id,source,work,x,config,assets,*,dest,semantic_runner=None):
     """Preserve native terminal error separately from valid partial outputs.
     Never insert legacy completion or pretend a failed track succeeded.
     """
@@ -109,7 +109,7 @@ def run_track(db,source_id,source,work,x,config,assets,*,dest):
         sap.need(result==assets.content,"producer source drift")
     except Exception as e:
         failure=e
-    out=assets.finish(db,x,failure=failure,dest=dest)
+    out=assets.finish(db,x,failure=failure,dest=dest,semantic_runner=semantic_runner)
     if out is None:
         if failure is not None:raise failure
         raise ValueError("native track produced no committed stages")
