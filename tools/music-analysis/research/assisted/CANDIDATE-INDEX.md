@@ -1,0 +1,4 @@
+# Candidate observation index / R04 preparation
+Owner has deferred human annotation and authorized private Drive delivery and external audio LLM analysis of only 32 development clips. Continue implementation, data preparation, candidate analysis and bounded integration without waiting for human work. All actual human reference/Gold/Verified and formal knowledge admission remain separate.
+
+candidate_index.py builds a private SQLite research read model of accepted ASR and harmony candidate observations and comparison diagnostics. Every row retains provider/model/run, candidate-file and bundle pins, exact private clip/content/time binding and NOT_ADMITTED authority. This is NOT the existing formal KG or a replacement admission system; it does not invent candidate-task plan/context/stage hashes. Use read-only queries by song/role/interval to prepare later application consumption; formal claims and quality statistics remain gated. No model rerun or held-out audio. 
