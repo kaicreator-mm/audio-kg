@@ -12,7 +12,7 @@ def task(content):
 def scope(content='1',interval=(900000,920000),**kw):
     unit={'1':'7','2':'8','3':'9','4':'0'}[content]
     clip={'1':'a','2':'b','3':'c','4':'d'}[content]
-    s={'kind':'BLIND_CLIP_INTERVAL','unit':H(unit),'content_sha':H(content),'clip_sha256':H(clip),'manifest_sha256':H('m'),'mapping_sha256':H('n'),'interval_ms':list(interval)}
+    s={'kind':'BLIND_CLIP_INTERVAL','unit':H(unit),'content_sha':H(content),'clip_sha256':H(clip),'manifest_sha256':H('e'),'mapping_sha256':H('f'),'interval_ms':list(interval)}
     return s|kw
 
 def ref(content='1',**kw):
