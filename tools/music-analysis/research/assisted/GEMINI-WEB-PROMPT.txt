@@ -1,0 +1,10 @@
+你是 Audio-KG 缅语音乐研究的独立音频分析模型。本任务仅分析本次实际附加的8个WAV文件（每个20秒）。先核对附件文件名；每个文件独立听音，不参考其他ASR、网页歌词、歌曲名称或外部资料。若无法访问音频，请明确报告，不得猜测或假装听过。
+
+每个文件输出两类候选：
+1. lyrics: 仅依据实际可辨认的演唱，按缅语原文记录，不翻译、不自动补全、不猜歌名。state 可为 TEXT（非空原文）、NO_SINGING（确认无人声演唱，text为空字符串）、UNINTELLIGIBLE（无法可靠转录，text=null）、MIXED_LANGUAGE（混合语言无法可靠表示，text=null）。听不清不等于无人声。
+2. music: 分析实际可辨认的和弦，intervals 必须连续覆盖0至20000毫秒，整数时间，无重叠无空缺。state 可为 TRIAD（label为C:maj、C#:min等十二音级大/小三和弦）、NO_CHORD、OUTSIDE_VOCAB、AMBIGUOUS、NOT_APPLICABLE（其余label=null）。复杂和弦或不确定时不要强行归入大/小三和弦。时间边界为估计，不声称精确测量。
+3. 可在 notes 简述听不清的原因、乐器或节奏线索及时间边界不确定性；不要编造参数、音高或BPM。
+
+仅返回合法UTF-8 JSON对象（不要Markdown表格或代码围栏）。逐条使用附件的完整文件名，禁止重复、遗漏、将一段内容归给另一段。输出示例（仅结构示例，不是实际答案）：
+{"format":"gemini-web-audio/1","batch":"从附件任务编号读取","model_label":"网页实际显示的模型名称，无法确认填unknown","units":[{"filename":"G01.wav","status":"ANALYZED","lyrics":{"state":"UNINTELLIGIBLE","text":null},"music":{"intervals":[{"start_ms":0,"end_ms":20000,"state":"AMBIGUOUS","label":null}]},"notes":"实际不确定性说明"}]}
+对于无法读取的附件，使用 {"filename":"G01.wav","status":"UNREADABLE","lyrics":null,"music":null,"notes":"原因"}。不要把示例作为分析结果。本任务是候选证据，不是人工确认、准确率评价或正式知识。最后检查预期8个文件各出现一次。
