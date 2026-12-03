@@ -921,11 +921,13 @@ four workstreams of #206–#209:
 | R03 (#208) — residency, scheduling, performance | the stage-major pipeline as one executable entry; residency of Demucs, Omni, Whisper and the CPU side; whole-song profiles to 360 s; admitted real contents; the opt-in engine inside the unchanged producer | `ACCEPT_SCOPED` by #233 (G2 + G3): four paired whole-input runs, three real songs, and the integration candidate; nothing adopted in production | no remaining R03 technical blocker for this scoped research-candidate delivery; production adoption is a separate decision not requested here |
 | R01 (#206) — lyric routing and segmentation | paired clip and normalization contracts, CER/empty-reference/unscored metrics, preregistered comparison, segmentation and deduplication contracts, the blind annotation workbench verified in a real browser | designed, implemented, tested offline and in the browser; no real evaluation | independent lyric references: #229 |
 | R02 (#207) — chords, beat, melody, structure | the synthetic factorial and defect-focused stress evidence, beat reference contracts, the tool catalog | designed, implemented, simulated; no real evaluation | independent chord and beat references: #229 |
-| R04 (#209) — observation to knowledge | the evidence-chain contract, the candidate-only knowledge pilot, and the boundary as built: a research run's completion is never knowledge; no second adoption path | R11 P1-05 counterexample propagation accepted scoped; P1-06 exact reference-unit/interval binding remains REWORK; P2-04 effective generalization threshold is not yet recorded | fix the frozen unit/clip/interval binding before any reference verification; actual qualified references still require #229; no fact admitted |
+| R04 (#209) — observation to knowledge | the evidence-chain contract, the candidate-only knowledge pilot, and the boundary as built: a research run's completion is never knowledge; no second adoption path | R11 P1-05 and R15 P1-06/P2-04 accepted scoped (#218/#234): exact frozen unit/clip/manifest/mapping/interval structural binding plus persisted configurable generalization threshold | callers must resolve the tuple from the exact pinned private receipts before actual reference verification; qualified references still require #229; no fact admitted |
 
 No accuracy, CER or chord-quality figure exists in any of them, and none is
 claimed. R01 and R02 cannot move past "simulated" until the Owner names
 reference authors (#229). R03 is delivered only as an accepted scoped
 research candidate; production adoption requires a separate decision.
-The R29 delivery record and Skill corrections are on a documentation-only
-successor awaiting the same-reviewer confirmation required by #233.
+The R29 delivery record and Skill corrections remain a documentation-only
+successor awaiting the same-reviewer confirmation required by #233. R04's R15
+structural remediation is recorded separately here and does not extend or
+replace the R03 performance verdict.
