@@ -1,0 +1,50 @@
+"""Actual CPU producer observations and controlled waveform fixture; no GPU."""
+import pathlib,tempfile,unittest,sys,sqlite3
+import numpy as np
+import soundfile as sf
+P=pathlib.Path
+sys.path.insert(0,str(P(__file__).resolve().parents[1]))
+import acoustic,features,unified,sap,projection
+CONTRACT=P(__file__).resolve().parents[3]/"docs/architecture/v020/song-assets"
+
+class TestProjection(unittest.TestCase):
+    def test_native_partial_package_and_render(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=P(td);sr=44100;N=sr*4;t=np.arange(N)/sr
+            stems={}
+            for i,k in enumerate(sorted(sap.TRACKS)):
+                p=root/(k+".wav")
+                sf.write(p,.06*np.sin(2*np.pi*(110+55*i)*t)*(0.7+0.3*np.cos(2*np.pi*2*t)),sr,subtype="PCM_24")
+                stems[k]=p
+            source=root/"source.wav";sf.write(source,sum(sf.read(p)[0] for p in stems.values()),sr,subtype="PCM_24")
+            h=sap.file_sha(source);db=unified.open_db(root/"observations.sqlite")
+            ids={};cfg={"fixture":"controlled PCM signals; no model inference"}
+            try:
+                for n,fn in [("acoustic",lambda:features.basic(source)),("harmony_structure",lambda:features.harmonic_structure(source)),("production",lambda:features.production(source)),("separation",lambda:{"status":"CONTROLLED_SYNTHETIC_STEMS","stems":{k:sap.file_sha(p) for k,p in stems.items()},"duration_s":4.0}),("arrangement",lambda:features.arrangement(stems)),("vocal_pitch",lambda:features.pitch(stems["vocals"]))]:
+                    _,ids[n]=unified.stage(db,"fixture",h,n,cfg,fn)
+                stages=projection.NativeStages(db,h,ids,unified.identity)
+                b=projection.Builder(root/"staging",source,"controlled-fixture",CONTRACT,"1"*40,sap.file_sha(P(unified.__file__).parent/"SHA256SUMS"),stages)
+                b.project();b.retain(stems,{"kind":"CONTROLLED_SYNTHETIC_FULL_ALIGNMENT","source_sha256":h,"stems":{k:sap.file_sha(p) for k,p in stems.items()}});b.vocal_material()
+                result=b.finish(root/"published")
+                self.assertEqual(sap.verify(result),result.name)
+                index=sap.ro(result/"manifest.sqlite")
+                try:
+                    rows=dict(index.execute("select key,status from component"))
+                    self.assertEqual(rows["stems"],"AVAILABLE")
+                    self.assertEqual(rows["semantic"],"PARTIAL")
+                    self.assertEqual(rows["lyrics"],"NOT_RUN")
+                    self.assertEqual(index.execute("select status from package").fetchone()[0],"PARTIAL")
+                    part=index.execute("select id from part where component_key='intervals' order by id").fetchone()[0]
+                    self.assertGreater(index.execute("select count(*) from artifact").fetchone()[0],10)
+                finally:index.close()
+                y,S=projection.read_interval(result,part);self.assertEqual(S,sr);self.assertEqual(y.shape,(sr,1))
+                self.assertTrue(np.isfinite(y).all())
+                links=sap.read_json(result/"evidence/stage-links.json")
+                self.assertEqual(len(links["stages"]),6)
+                self.assertEqual(links["context_identity"],None)
+                self.assertNotIn("INDEPENDENTLY_VERIFIED",(result/"manifest.md").read_text())
+                # Native ledger is authoritative; do not trust rewritten payloads.
+                with db:db.execute("update stage set payload='{}' where name='acoustic'")
+                with self.assertRaises(ValueError):stages.snapshot()
+            finally:db.close()
+if __name__=="__main__":unittest.main()

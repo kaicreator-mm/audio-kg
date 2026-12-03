@@ -117,7 +117,7 @@ def verify_permission(desc,receipt_resolver=None):
     for use,grant in desc["rights"].items():
         if grant["status"]=="PERMITTED":
             need(receipt_resolver is not None and receipt_resolver(desc["source"]["content_sha256"],use,grant["receipt_sha256"]) is True,"unresolved permission receipt")
-def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None):
+def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None):
     validator(contract,"manifest.schema.json").validate(desc)
     plan=load_plan(root,desc,contract);verify_permission(desc,receipt_resolver)
     N=desc["timeline"]["frame_count"];R=desc["timeline"]["sample_rate_hz"]
@@ -162,8 +162,10 @@ def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_p
             need(w is None,"non-audio waveform descriptor")
         if ext==".json":
             z=read_json(p);need(isinstance(z,dict),"JSON object")
-            if a["path"] in ("evidence/song-review.json","evidence/creative-adaptation.json","evidence/stage-links.json"):
-                raise ValueError("T02/T03U semantic resolver required")
+            if a["path"]=="evidence/stage-links.json":
+                need(stage_resolver is not None and stage_resolver(z,desc,plan) is True,"native stage evidence resolver required")
+            elif a["path"] in ("evidence/song-review.json","evidence/creative-adaptation.json"):
+                raise ValueError("T03U semantic resolver required")
             data[a["id"]]=z
         elif ext==".jsonl":
             rows=[]
@@ -350,11 +352,11 @@ def verify(root,expected_seal=None):
         need(read_json(root/"seal.json")==seal_value(root,db),"seal mismatch")
         return p[0]
     finally:db.close()
-def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None):
+def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None):
     """Only private fresh staging; no overwrite of published results."""
     root,dest,contract=map(P,(root,dest,contract))
     need(root.is_dir() and not root.is_symlink() and not (inventory(root)&ENTRIES),"fresh staging")
-    validate(root,desc,summaries,parts,contract,receipt_resolver,source_path=source_path)
+    validate(root,desc,summaries,parts,contract,receipt_resolver,source_path=source_path,stage_resolver=stage_resolver)
     bid=index(root,desc,summaries,parts,contract)
     db=ro(root/"manifest.sqlite")
     try:
