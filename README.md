@@ -6,6 +6,7 @@
 - 冻结 L1：[范围冻结记录](docs/product/calibration/l1-freeze-record.md)；冻结 L2：[架构冻结记录](docs/architecture/l2-freeze-record.md)
 - 当前版本收口：[Issue #107](https://github.com/kaicreator-mm/audio-kg/issues/107)
 - [19 域集成检索入口](queries/integration/controller-input.json)；[覆盖证据](queries/integration/coverage.json)；[真实 LLM 对照评分](docs/validation/integration/independent-score-summary.json)
+- [SAP v1 音乐资产输出规范及实施原则（设计已冻结，实施中）](docs/architecture/v020/song-assets/SAP-V1.md) · [实施总控 #236](https://github.com/kaicreator-mm/audio-kg/issues/236)
 - [文档入口](docs/README.md)
 - [Agent 入口](AGENTS.md)
 - [ADS pin](.dev-standard/VERSION)

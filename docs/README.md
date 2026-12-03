@@ -1,5 +1,11 @@
 # 文档索引
 
+## SAP v1 音乐资产及统一处理管线（设计已冻结，实施中）
+
+- [SAP v1 正式规范入口](architecture/v020/song-assets/SAP-V1.md)：输出合同、Markdown/SQLite 索引、四个 Schema、完整管线、专业评价及二次创作。
+- [实施原则与重构约束](architecture/v020/song-assets/IMPLEMENTATION-PRINCIPLES.md)：输出驱动、资产留存、现有算法复用、统一调度、实际交付及累计验收。
+- 当前 SAP 实施状态以 [#236](https://github.com/kaicreator-mm/audio-kg/issues/236) 为准，原生 A/B 统一生产集成见 #213。下方 v0.1.0 导航为知识图谱历史版本范围，不替代 SAP v1。
+
 当前导航：v0.1.0 L1/L2 已限定冻结，T07 已限定验收并合并；[最终收口 Issue #107](https://github.com/kaicreator-mm/audio-kg/issues/107) 与实际版本裁决为当前状态权威。以下按历史研究检查点累积，历史 DRAFT、未冻结及阻塞描述不代表现行状态。当前入口：[L1](product/calibration/l1-freeze-record.md)、[L2](architecture/l2-freeze-record.md)、[集成覆盖](../queries/integration/coverage.json)、[T07 独立评分](validation/integration/independent-score-summary.json)。候选不等于知识准入、权利或发布。
 
 1. [研究背景与生态分析](research/music-vocal-ai-landscape.md)：前序讨论的结论、现有技术与候选来源，明确证据状态。

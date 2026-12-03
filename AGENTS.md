@@ -13,3 +13,5 @@
 9. 按 [阶段独立审核门禁](docs/product/calibration/stage-review-gates.md) 执行：完整阶段/专业模块必须进行独立Exact HEAD审核，P0/P1修复复审后才能合并要求审核的阶段候选PR、关闭或将其作为下游权威；小研究增量仍按适用ADS policy自检及记录。不得自审冒充独立审核。
 
 10. 按D25合并低风险研究、普通P2修订及相邻完整模块的独立审核；必要/required阶段和阻断项保留，勿每个小增量重复派审。参见[门禁](docs/product/calibration/stage-review-gates.md)。
+
+11. SAP v1 相关任务（#236、#213 及实际关联任务）开始前必须读取 [SAP v1 正式规范](docs/architecture/v020/song-assets/SAP-V1.md) 和 [实施原则与重构约束](docs/architecture/v020/song-assets/IMPLEMENTATION-PRINCIPLES.md)，依据已独立冻结的精确合同实施；第7条的初始文档研究限制仅适用于历史研究阶段，不阻止已准入的 SAP 实施。保留已有证据与单一生产管线；以可消费的实际资产为交付，不把原观测缓存、结构测试或部分资产宣称为完整 SAP。实际执行边界及进度以 #236/#213 的最新有效记录为准。
