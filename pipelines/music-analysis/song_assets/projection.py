@@ -100,6 +100,7 @@ class Builder:
         self.meta={"content_sha256":h,"features":{}}
         self.quality={"projection_omissions":{},"stage_status":{n:x["payload"].get("status") for n,x in self.obs.items()},"limitations":["candidate technical data, not verified music or singer identity"]}
         if source_clock is not None:self.quality["native_clock"]=source_clock.receipt
+        self.interval_candidates=[]
         self.parts=[];self.summaries={"package":{},"components":{},"artifacts":{}}
         self.prov("projection","projection",[h])
         for n,x in self.obs.items():self.prov(n,n,[h,x["payload_sha256"]])
@@ -231,9 +232,26 @@ class Builder:
         clips=[]
         for i,(e,start,end) in enumerate(sorted(regions,key=lambda z:(-z[0],z[1]))[:8]):
             clips.append(dict(record_type="interval_asset",id=f"vocal-ref-{i}",kind="VOCAL_REFERENCE",track="vocals",source_artifact_ids=["vocals"],start_frame=start,end_frame=end,recipe={"operation":"SLICE","recipe_sha256":self.methods["interval-render"]},state="CANDIDATE",provenance_id="interval-render",quality={"status":"UNASSESSED","flags":["ENERGY_SELECTED","NOT_VOICING_VERIFIED"],"scores":{"voiced_fraction":None,"clip_fraction":None,"residual_accompaniment":None}}))
-        self.records("intervals","assets/intervals.jsonl","intervals","interval-render",clips,"Energy-selected vocal reference candidates; use qualification unknown")
+        self.interval_candidates.extend(clips)
+    def mix_material(self):
+        """Virtual source-master references for candidate sections. No audio copy,
+        no invented bar grid/section labels; original must resolve at readback."""
+        path=self.root/"events/sections.jsonl"
+        if not path.is_file():return
+        import json
+        if not any(p["id"]=="interval-render" for p in self.desc["provenance"]):
+            self.prov("interval-render","interval-render",[self.desc["source"]["content_sha256"]])
+        # Keep mix and vocal references independently bound to actual sources.
+        self.prov("mix-interval","interval-render",[self.desc["source"]["content_sha256"],sap.file_sha(path)])
+        for i,line in enumerate(path.read_text(encoding="utf-8").splitlines()):
+            row=json.loads(line)
+            if row["kind"]!="section":continue
+            self.interval_candidates.append(dict(record_type="interval_asset",id=f"mix-section-{i}",kind="SECTION",track="mix",source_artifact_ids=["source-master"],start_frame=row["start_frame"],end_frame=row["end_frame"],recipe={"operation":"SLICE","recipe_sha256":self.methods["interval-render"]},state="CANDIDATE",provenance_id="mix-interval",quality={"status":"UNASSESSED","flags":["SECTION_BOUNDARY_CANDIDATE"],"scores":{"voiced_fraction":None,"clip_fraction":None,"residual_accompaniment":None}}))
     def finish(self,dest):
         """Seal a scoped partial result; never promote missing semantic outputs."""
+        self.mix_material()
+        if self.interval_candidates:
+            self.records("intervals","assets/intervals.jsonl","intervals","interval-render",self.interval_candidates,"Virtual source/stem candidate intervals; use qualification unknown")
         links=self.stages.links()
         self.json("stage-links","evidence/stage-links.json","evidence","projection",links,"Exact native stage identities and payload digests",{"stage_count":len(links["stages"])})
         self.json("metadata","metadata.json","metadata","projection",self.meta,"Source and actual feature descriptors")
@@ -252,7 +270,7 @@ class Builder:
             self.summaries["components"][k]={"summary_md":c["status"]+" — "+str(c["reason"] or "actual files present"),"summary_json":{"artifact_count":len(c["artifacts"])}}
         return sap.publish(self.root,dest,self.desc,self.summaries,self.parts,self.contract,source_path=self.source,stage_resolver=self.stages.resolve,source_clock=self.source_clock)
 
-def read_interval(package,part_id):
+def read_interval(package,part_id,*,source_path=None):
     """Internal technical readback of verified package, not an authorization
     to deliver/export/use a voice. Model-specific exporters must resolve rights.
     """
@@ -266,6 +284,24 @@ def read_interval(package,part_id):
         hits=[x for x in items if x["id"]==loc["id"]]
         sap.need(len(hits)==1 and hits[0]["quality"]["status"]!="REJECTED","interval unavailable")
         z=hits[0];N,R=db.execute("select frame_count,sample_rate_hz from package").fetchone()
+        if z["source_artifact_ids"]==["source-master"]:
+            sap.need(source_path is not None,"source-master original unavailable")
+            src=Path(source_path);source_sha,source_bytes,C=db.execute("select content_sha256,source_bytes,source_channels from package").fetchone()
+            sap.need(src.is_file() and not src.is_symlink() and src.stat().st_size==source_bytes and sap.file_sha(src)==source_sha,"source-master source drift")
+            plan=sap.read_json(root/"evidence/build-plan.json")
+            receipt=plan["input_pins"].get("native_clock")
+            a,b=sap.map_interval(z["start_frame"],z["end_frame"],N,R,R,N)
+            if receipt is not None:
+                from source_clock import NativeClock
+                clock=NativeClock(src,source_sha,duration=receipt["recipe"]["duration_profile"],keep_pcm=True)
+                sap.need(clock.receipt==receipt,"source-master decode receipt drift")
+                y=clock.pcm[a:b].copy()
+            else:
+                with sf.SoundFile(src) as f:
+                    sap.need((f.frames,f.samplerate,f.channels)==(N,R,C) and f.format in ("WAV","FLAC"),"source-master PCM clock")
+                    f.seek(a);y=f.read(b-a,dtype="float32",always_2d=True)
+            sap.need(y.shape==(b-a,C) and np.isfinite(y).all(),"source-master readback")
+            return y,R
         arrays=[];rates=[]
         for aid in z["source_artifact_ids"]:
             path,descriptor=db.execute("select path,descriptor_json from artifact where id=?",(aid,)).fetchone()

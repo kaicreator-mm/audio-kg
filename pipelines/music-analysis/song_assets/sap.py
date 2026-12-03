@@ -209,7 +209,12 @@ def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_p
             if row["record_type"]!="interval_asset":continue
             ids=row["source_artifact_ids"];op=row["recipe"]["operation"]
             need(row["recipe"]["recipe_sha256"] in plan["methods"].values(),"interval recipe not pinned")
-            need("source-master" not in ids,"source-master renderer pending T03")
+            if "source-master" in ids:
+                need(ids==["source-master"] and op=="SLICE" and row["track"]=="mix","invalid source-master interval")
+                # Original source bytes and source clock are verified above.
+                # Native decoded mix has identical source-frame coordinates.
+                map_interval(row["start_frame"],row["end_frame"],N,R,R,N)
+                continue
             need(all(i in arts and arts[i]["waveform"] is not None for i in ids),"interval waveform references")
             ws=[arts[i]["waveform"] for i in ids]
             need(all(w["mapping"]=="ALIGNED_FULL" for w in ws),"unknown interval alignment")

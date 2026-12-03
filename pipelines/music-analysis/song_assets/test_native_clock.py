@@ -39,6 +39,13 @@ class TestNativeClock(unittest.TestCase):
                 plan=sap.read_json(dest/"evidence/build-plan.json")
                 self.assertEqual(plan["input_pins"]["native_clock"],clock.receipt)
                 self.assertEqual(plan["timeline"]["frame_count"],3*R)
+                index=sap.ro(dest/"manifest.sqlite")
+                try:part=index.execute("select id from part where component_key='intervals' and kind='SECTION'").fetchone()[0]
+                finally:index.close()
+                with self.assertRaisesRegex(ValueError,"original unavailable"):projection.read_interval(dest,part)
+                y,S=projection.read_interval(dest,part,source_path=mp3)
+                self.assertEqual((len(y),S),(3*R,R))
+                self.assertTrue(np.isfinite(y).all())
                 # Fail closed if original context bytes are rewritten.
                 with db:db.execute("update stage set payload='{}' where name='knowledge_context'")
                 with self.assertRaises(ValueError):native.snapshot()

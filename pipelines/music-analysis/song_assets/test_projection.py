@@ -34,7 +34,7 @@ class TestProjection(unittest.TestCase):
                     self.assertEqual(rows["semantic"],"PARTIAL")
                     self.assertEqual(rows["lyrics"],"NOT_RUN")
                     self.assertEqual(index.execute("select status from package").fetchone()[0],"PARTIAL")
-                    part=index.execute("select id from part where component_key='intervals' order by id").fetchone()[0]
+                    part=index.execute("select id from part where component_key='intervals' and kind='VOCAL_REFERENCE' order by id").fetchone()[0]
                     self.assertGreater(index.execute("select count(*) from artifact").fetchone()[0],10)
                 finally:index.close()
                 y,S=projection.read_interval(result,part);self.assertEqual(S,sr);self.assertEqual(y.shape,(sr,1))
@@ -45,6 +45,25 @@ class TestProjection(unittest.TestCase):
                 self.assertTrue(any(x["facts"].get("metric")=="rms_linear" for x in brief["cards"]))
                 self.assertTrue(any(x["facts"].get("state")=="YIN_ENERGY_GATED_CANDIDATE_NOT_VOICING" for x in brief["cards"]))
                 self.assertTrue(any(x["facts"].get("kind")=="VOCAL_REFERENCE" for x in brief["cards"]))
+                # An actual native waveform whose alignment is unqualified is
+                # kept but never promoted to a timed reference. Simulate cleanup
+                # of the producer work directory after both packages are sealed.
+                u=projection.Builder(root/"unaligned",source,"controlled-fixture",CONTRACT,"1"*40,sap.file_sha(P(unified.__file__).parent/"SHA256SUMS"),stages)
+                u.project();u.retain(stems,{"kind":"UNQUALIFIED_NATIVE_STEM_ALIGNMENT","source_sha256":h,"stems":{k:sap.file_sha(p) for k,p in stems.items()}})
+                u.vocal_material();other=u.finish(root/"published")
+                self.assertNotEqual(other,result)
+                for k,p in stems.items():
+                    self.assertEqual(sap.file_sha(other/"audio"/(k+".wav")),sap.file_sha(p))
+                    p.unlink()
+                self.assertEqual(sap.verify(other),other.name)
+                i=sap.ro(other/"manifest.sqlite")
+                try:
+                    self.assertEqual(i.execute("select status from component where key='stems'").fetchone()[0],"PARTIAL")
+                    self.assertEqual(i.execute("select count(*) from part where kind='VOCAL_REFERENCE'").fetchone()[0],0)
+                    self.assertEqual(i.execute("select status from component where key='timbre'").fetchone()[0],"NOT_RUN")
+                finally:i.close()
+                y,S=projection.read_interval(result,part)
+                self.assertEqual(y.shape,(sr,1))
                 self.assertEqual(links["context_identity"],None)
                 self.assertNotIn("INDEPENDENTLY_VERIFIED",(result/"manifest.md").read_text())
                 # Native ledger is authoritative; do not trust rewritten payloads.

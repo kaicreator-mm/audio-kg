@@ -8,7 +8,7 @@ from shared_pipeline.bounded_input import run_decoder
 from shared_pipeline.contracts import duration_profile
 
 class NativeClock:
-    def __init__(self,source,expected_sha,*,duration="standard-120"):
+    def __init__(self,source,expected_sha,*,duration="standard-120",keep_pcm=False):
         src=Path(source);profile=duration_profile(duration)
         sap.need(src.is_file() and not src.is_symlink() and 0<src.stat().st_size<=profile["max_bytes"] and sap.file_sha(src)==expected_sha,"native clock source pin")
         self.executables={n:Path(shutil.which(n)).resolve() for n in ("ffmpeg","ffprobe")}
@@ -28,6 +28,7 @@ class NativeClock:
         self.recipe_sha256=sap.digest(sap.canonical(self.recipe))
         self.timeline={"kind":"DECODED_SOURCE_FRAME","sample_rate_hz":R,"frame_count":N,"source_channels":C,"interval_semantics":"HALF_OPEN"}
         self.receipt={"format":"sap-native-clock-receipt/1","source_sha256":expected_sha,"source_bytes":src.stat().st_size,"recipe":self.recipe,"recipe_sha256":self.recipe_sha256,"timeline":self.timeline,"decoded_pcm_sha256":sap.digest(raw),"decoded_pcm_bytes":len(raw),"codec":s[0]["codec_name"]}
+        self.pcm=np.frombuffer(raw,dtype="<f4").reshape(N,C) if keep_pcm else None
         self.check_source(src)
     def check_source(self,src):
         src=Path(src)
