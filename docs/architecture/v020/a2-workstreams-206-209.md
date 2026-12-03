@@ -918,11 +918,14 @@ four workstreams of #206–#209:
 
 | workstream | what exists | level reached | what it waits on |
 |---|---|---|---|
-| R03 (#208) — residency, scheduling, performance | the stage-major pipeline as one executable entry; residency of Demucs, Omni, Whisper and the CPU side; whole-song profiles to 360 s; admitted real contents; the opt-in engine inside the unchanged producer | run on V100 in four paired batches; most steps independently accepted; the three newest results in the cumulative review; nothing adopted in production | the cumulative review; production adoption is a separate decision that was not asked for |
+| R03 (#208) — residency, scheduling, performance | the stage-major pipeline as one executable entry; residency of Demucs, Omni, Whisper and the CPU side; whole-song profiles to 360 s; admitted real contents; the opt-in engine inside the unchanged producer | `ACCEPT_SCOPED` by #233 (G2 + G3): four paired whole-input runs, three real songs, and the integration candidate; nothing adopted in production | no remaining R03 technical blocker for this scoped research-candidate delivery; production adoption is a separate decision not requested here |
 | R01 (#206) — lyric routing and segmentation | paired clip and normalization contracts, CER/empty-reference/unscored metrics, preregistered comparison, segmentation and deduplication contracts, the blind annotation workbench verified in a real browser | designed, implemented, tested offline and in the browser; no real evaluation | independent lyric references: #229 |
 | R02 (#207) — chords, beat, melody, structure | the synthetic factorial and defect-focused stress evidence, beat reference contracts, the tool catalog | designed, implemented, simulated; no real evaluation | independent chord and beat references: #229 |
-| R04 (#209) — observation to knowledge | the evidence-chain contract, the candidate-only knowledge pilot, and the boundary as built: a research run's completion is never knowledge; no second adoption path | implemented; the knowledge-enabled differential run on V100 with identical ledger rows | verified references before any new fact (#229); its own schema and negative-test line continues |
+| R04 (#209) — observation to knowledge | the evidence-chain contract, the candidate-only knowledge pilot, and the boundary as built: a research run's completion is never knowledge; no second adoption path | R11 P1-05 counterexample propagation accepted scoped; P1-06 exact reference-unit/interval binding remains REWORK; P2-04 effective generalization threshold is not yet recorded | fix the frozen unit/clip/interval binding before any reference verification; actual qualified references still require #229; no fact admitted |
 
 No accuracy, CER or chord-quality figure exists in any of them, and none is
 claimed. R01 and R02 cannot move past "simulated" until the Owner names
-reference authors (#229); R03 can be adopted only by a separate decision.
+reference authors (#229). R03 is delivered only as an accepted scoped
+research candidate; production adoption requires a separate decision.
+The R29 delivery record and Skill corrections are on a documentation-only
+successor awaiting the same-reviewer confirmation required by #233.
