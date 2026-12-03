@@ -1,5 +1,5 @@
 """Single bounded foreground supervisor; no scheduling, retry, or external transfer."""
-import argparse, contextlib, fcntl, hashlib, json, os, pathlib, re, shutil, subprocess, time
+import argparse, contextlib, fcntl, hashlib, json, os, pathlib, re, shutil, subprocess, time, signal
 P=pathlib.Path
 def need(ok,msg):
     if not ok:raise ValueError(msg)
@@ -40,9 +40,13 @@ def exact_aggregate(c,out):
     return {'units':32,'providers':2,'agreement':dict(Counter(r['agreement'] for r in bundle['units'])),'bundle_sha256':sha(p),'acceptedClaims':0}
 def main():
     os.umask(0o077)
+    def interrupt(signum,frame):raise InterruptedError('dispatch interrupted')
+    signal.signal(signal.SIGTERM,interrupt)
+    signal.signal(signal.SIGHUP,interrupt)
     p=argparse.ArgumentParser();p.add_argument('action',choices=['preflight','run']);p.add_argument('--contract',type=P,required=True);p.add_argument('--pin',required=True);p.add_argument('--head',required=True);p.add_argument('--tree',required=True);p.add_argument('--admission',type=P);p.add_argument('--admission-pin');a=p.parse_args()
     need(sha(a.contract)==a.pin,'contract hash');c=json.loads(a.contract.read_bytes());need(c['format']=='assisted-dual-asr-dispatch/1' and c['head']==a.head and c['tree']==a.tree,'exact git identity')
     need(P(__file__).resolve()==P(c['code_dir'])/'dual_asr_dispatch.py' and sha(__file__)==c['sources']['dual_asr_dispatch.py'],'entrypoint')
+    for n,h in c['sources'].items():need(sha(P(c['code_dir'])/n)==h,'source before dispatch')
     need(c['limits']=={'memory_bytes':12884901888,'swap_bytes':0,'tasks':128,'seconds':900},'limits')
     child=P(c['code_dir'])/'dual_asr_child.py'
     def command(backend,action):
@@ -68,18 +72,20 @@ def main():
         for b in ('omni','whisper'):
             idle(P(c['root']));d=out/b;d.mkdir(mode=0o700);unit='akg-229-'+a.head[:8]+'-'+b+'.service'
             env={'CUDA_VISIBLE_DEVICES':'0','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','HF_DATASETS_OFFLINE':'1','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','NUMBA_NUM_THREADS':'1','NUMEXPR_NUM_THREADS':'1','PYTHONDONTWRITEBYTECODE':'1'}
-            cmd=['systemd-run','--user','--wait','--pipe','--remain-after-exit','--unit='+unit,'--property=MemoryMax=12G','--property=MemorySwapMax=0','--property=TasksMax=128','--property=RuntimeMaxSec=900','--property=UMask=0077']+['--setenv='+k+'='+v for k,v in env.items()]+command(b,'infer')+['--out',str(d),'--limits-receipt',str(out/(b+'-limits.private.json'))]
-            with (out/(b+'.log')).open('xb') as log:
-                # foreground wrapper waits for service terminal; log never printed.
-                proc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=960)
-            status=call(['systemctl','--user','show',unit,'--property=Result,ExecMainCode,ExecMainStatus,MainPID,ControlPID,ActiveState,SubState,MemoryMax,MemorySwapMax,TasksMax,RuntimeMaxUSec'])
+            cmd=['systemd-run','--user','--wait','--pipe','--unit='+unit,'--property=MemoryMax=12G','--property=MemorySwapMax=0','--property=TasksMax=128','--property=RuntimeMaxSec=900','--property=UMask=0077']+['--setenv='+k+'='+v for k,v in env.items()]+command(b,'infer')+['--out',str(d),'--limits-receipt',str(out/(b+'-limits.private.json'))]
+            try:
+                with (out/(b+'.log')).open('xb') as log:
+                    proc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=960)
+            except BaseException:
+                # Only terminate the unit created by this attempt, not other workloads.
+                subprocess.run(['systemctl','--user','stop',unit],check=True,timeout=120,capture_output=True)
+                raise
+            status=call(['systemctl','--user','show',unit,'--property=Result,ExecMainStatus,MainPID,ControlPID,ActiveState,SubState,LoadState'])
             v=dict(l.split('=',1) for l in status.splitlines())
-            write(out/(b+'-terminal.private.json'),v)
-            ok=proc.returncode==0 and v.get('Result')=='success' and v.get('ExecMainStatus')=='0' and v.get('MainPID')=='0' and v.get('ControlPID')=='0' and v.get('SubState')=='exited' and v.get('MemoryMax')=='12884901888' and v.get('MemorySwapMax')=='0' and v.get('TasksMax')=='128' and v.get('RuntimeMaxUSec')=='15min'
-            # stop only our own completed unit; never touch other workloads
-            if v.get('MainPID')=='0' and v.get('ControlPID')=='0' and v.get('SubState')=='exited':call(['systemctl','--user','stop',unit])
-            need(ok,'terminal or configured limits mismatch')
-            need(json.loads((out/(b+'-limits.private.json')).read_bytes())=={'memory.max':'12884901888','memory.swap.max':'0','pids.max':'128'},'actual limit receipt')
+            write(out/(b+'-terminal.private.json'),{'systemd_run_exit':proc.returncode,'state':v})
+            need(proc.returncode==0 and v.get('ActiveState')=='inactive' and v.get('MainPID','0')=='0' and v.get('ControlPID','0')=='0' and v.get('LoadState') in ('loaded','not-found'),'terminal status')
+            actual=json.loads((out/(b+'-limits.private.json')).read_bytes())
+            need(actual['cgroup']=={'memory.max':'12884901888','memory.swap.max':'0','pids.max':'128'} and actual['systemd']['RuntimeMaxUSec']=='15min' and actual['systemd']['MemoryMax']=='12884901888' and actual['systemd']['MemorySwapMax']=='0' and actual['systemd']['TasksMax']=='128','actual limit receipt')
             idle(P(c['root']))
             reports.append({'backend':b,'candidate_sha256':sha(d/'candidate.private.json'),'raw_sha256':sha(d/'raw.private.json'),'terminal_sha256':sha(out/(b+'-terminal.private.json'))})
         result=exact_aggregate(c,out)|{'status':'DUAL_ASR_CANDIDATES_ONLY','contract_sha256':a.pin,'backends':reports}

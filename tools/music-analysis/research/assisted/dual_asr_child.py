@@ -1,5 +1,5 @@
 """Isolated child entry for the exact sealed #229 GPU deployment."""
-import argparse, hashlib, importlib.metadata as md, importlib.util, json, os, pathlib, sys
+import argparse, hashlib, importlib.metadata as md, importlib.util, json, os, pathlib, sys, subprocess
 P=pathlib.Path
 def need(ok,msg):
     if not ok:raise ValueError(msg)
@@ -55,7 +55,12 @@ def actual_limits():
     vals={x:(cg/x).read_text().strip() for x in ('memory.max','memory.swap.max','pids.max')}
     need(vals=={'memory.max':'12884901888','memory.swap.max':'0','pids.max':'128'},'actual cgroup limits')
     for k,v in {'CUDA_VISIBLE_DEVICES':'0','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','HF_DATASETS_OFFLINE':'1','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','NUMBA_NUM_THREADS':'1','NUMEXPR_NUM_THREADS':'1'}.items():need(os.environ.get(k)==v,'environment '+k)
-    return vals
+    unit=next((x for x in reversed(path.split('/')) if x.startswith('akg-229-') and x.endswith('.service')),None)
+    need(unit is not None,'expected supervised service')
+    raw=subprocess.run(['systemctl','--user','show',unit,'--property=MemoryMax,MemorySwapMax,TasksMax,RuntimeMaxUSec'],check=True,capture_output=True,text=True,timeout=20).stdout
+    props=dict(l.split('=',1) for l in raw.splitlines())
+    need(props=={'MemoryMax':'12884901888','MemorySwapMax':'0','TasksMax':'128','RuntimeMaxUSec':'15min'},'systemd unit properties')
+    return {'cgroup':vals,'systemd':props}
 def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['preflight','infer']);p.add_argument('--contract',type=P,required=True);p.add_argument('--pin',required=True);p.add_argument('--backend',choices=['omni','whisper'],required=True);p.add_argument('--out',type=P);p.add_argument('--limits-receipt',type=P);a=p.parse_args()
     c=load(a.contract,a.pin)
