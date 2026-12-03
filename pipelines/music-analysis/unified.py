@@ -117,7 +117,7 @@ def plan_config(x):
     if x.omni_root:models['omni_receipt']=read_receipt(x.omni_root/'omni-receipt.json')
     return {'mode':x.mode,'asr':x.asr,'models':models,'profile':x.profile,'knowledge_bundle_sha256':x.knowledge['sha256'] if x.knowledge else None,'cpu_packages':{k:md.version(k) for k in ('numpy','scipy','librosa','soundfile','numba','llvmlite')},'ffmpeg':run(['ffmpeg','-version']).decode().splitlines()[0]}
 
-def track(db,source_id,src,work,x,config):
+def track(db,source_id,src,work,x,config,*,lifecycle=None):
     x.last_context_identity=None
     import features as f
     profile=getattr(x,'profile',DEFAULT_PROFILE); lang=lp.language(profile); knowledge=getattr(x,'knowledge',None); measured={}; plans={}
@@ -140,7 +140,9 @@ def track(db,source_id,src,work,x,config):
         def validate_candidate(out):
             kr.validate_observation(name,out,profile,dur,plan,source_meta)
             kr.observation.validate_cross(name,out,measured)
-        out,key=stage(db,source_id,h,name,inputs,fn,validator=validate_candidate if knowledge is not None else None);measured[name]={'identity':key,'payload':out};return out,key
+        out,key=stage(db,source_id,h,name,inputs,fn,validator=validate_candidate if knowledge is not None else None);measured[name]={'identity':key,'payload':out}
+        if lifecycle is not None:lifecycle.record(name,key)
+        return out,key
     def interpret():
         if knowledge is not None:
             refs={n:r for n,m in measured.items() if (r:=kr.reference_for(x.root,h,profile['language'],n,m['identity']))}
@@ -168,6 +170,7 @@ def track(db,source_id,src,work,x,config):
     if any(not p.is_file() or abs(acoustic.probe(p)['duration_s']-dur)>.5 for p in stems.values()):raise ValueError('invalid stem output')
     stemhash={k:acoustic.digest(p) for k,p in stems.items()};si={'model':config['models']['demucs_whisper_receipt'],'stems':stemhash}
     record('separation',si,lambda:{'status':'ESTIMATED_STEMS','stems':stemhash,'duration_s':dur})
+    if lifecycle is not None:lifecycle.retain_stems(inp,stems,stemhash)
     guard(x.root,x.date,profile=profile);record('arrangement',cpu|si,lambda:f.arrangement(stems))
     p,pk=record('vocal_pitch',cpu|si,lambda:f.pitch(stems['vocals']))
     for model in x.asr:
