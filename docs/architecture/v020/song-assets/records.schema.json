@@ -1,0 +1,794 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audio-KG time-aligned event and virtual asset v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "event"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+        },
+        "track": {
+          "enum": [
+            "mix",
+            "vocals",
+            "bass",
+            "drums",
+            "other",
+            "accompaniment"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "beat",
+            "onset",
+            "note",
+            "chord",
+            "section",
+            "lyric",
+            "expression",
+            "activity",
+            "key"
+          ]
+        },
+        "start_frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_frame": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "CANDIDATE",
+            "MEASURED",
+            "INDEPENDENTLY_VERIFIED",
+            "AMBIGUOUS",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "provenance_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+        },
+        "value": {
+          "type": "object"
+        },
+        "quality_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "record_type",
+        "id",
+        "track",
+        "kind",
+        "start_frame",
+        "end_frame",
+        "state",
+        "provenance_id",
+        "value",
+        "quality_flags"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "beat"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "downbeat": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "bar_index": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "bpm": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "index",
+                  "downbeat",
+                  "bar_index",
+                  "bpm"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "onset"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strength": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "strength"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "note"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "midi": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 127
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "f0_hz": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "velocity": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 127
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "pitch_curve_asset_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "midi",
+                  "f0_hz",
+                  "velocity",
+                  "pitch_curve_asset_id"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "chord"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "vocabulary": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "score": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "label_state": {
+                    "enum": [
+                      "LABEL",
+                      "NO_CHORD",
+                      "OUTSIDE_VOCAB",
+                      "AMBIGUOUS",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                },
+                "required": [
+                  "label",
+                  "vocabulary",
+                  "score",
+                  "label_state"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "section"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "repeat_group": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "method": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "label",
+                  "repeat_group",
+                  "method"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "lyric"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "language": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "granularity": {
+                    "enum": [
+                      "CHUNK",
+                      "LINE",
+                      "WORD",
+                      "SYLLABLE",
+                      "PHONEME"
+                    ]
+                  },
+                  "alignment": {
+                    "enum": [
+                      "INPUT_CHUNK",
+                      "DECODER_SEGMENT",
+                      "ESTIMATED",
+                      "VERIFIED",
+                      "NONE"
+                    ]
+                  },
+                  "text_state": {
+                    "enum": [
+                      "TEXT",
+                      "NO_SINGING",
+                      "UNINTELLIGIBLE",
+                      "MIXED_LANGUAGE",
+                      "UNANNOTATED"
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "language",
+                  "granularity",
+                  "alignment",
+                  "text_state"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "expression"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "technique": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rate_hz": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "extent_cents": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "technique",
+                  "rate_hz",
+                  "extent_cents"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "activity"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "rms": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "label": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "rms",
+                  "label"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "key"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tuning_system": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tuning_offset_cents": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "label",
+                  "tuning_system",
+                  "tuning_offset_cents"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "beat",
+                  "onset"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "end_frame": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "end_frame": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "interval_asset"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+        },
+        "kind": {
+          "enum": [
+            "VOCAL_REFERENCE",
+            "VOCAL_PHRASE",
+            "INSTRUMENT_PHRASE",
+            "BASS_LINE",
+            "DRUM_LOOP",
+            "ACCOMPANIMENT_LOOP",
+            "MOTIF",
+            "REPEATED_PASSAGE",
+            "SECTION",
+            "TRANSITION",
+            "NOTE_SAMPLE",
+            "DRUM_HIT"
+          ]
+        },
+        "track": {
+          "enum": [
+            "mix",
+            "vocals",
+            "bass",
+            "drums",
+            "other",
+            "accompaniment"
+          ]
+        },
+        "source_artifact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "start_frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_frame": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipe": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "operation": {
+              "enum": [
+                "SLICE",
+                "SUM_ALIGNED_STEMS"
+              ]
+            },
+            "recipe_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "operation",
+            "recipe_sha256"
+          ]
+        },
+        "state": {
+          "enum": [
+            "CANDIDATE",
+            "AMBIGUOUS",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "provenance_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "UNASSESSED",
+                "SCREENED",
+                "REJECTED"
+              ]
+            },
+            "flags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "scores": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "voiced_fraction": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "clip_fraction": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "residual_accompaniment": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "voiced_fraction",
+                "clip_fraction",
+                "residual_accompaniment"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "flags",
+            "scores"
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "id",
+        "kind",
+        "track",
+        "source_artifact_ids",
+        "start_frame",
+        "end_frame",
+        "recipe",
+        "state",
+        "provenance_id",
+        "quality"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audio-KG Song Asset Package manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "audio-kg-song-asset/1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decode_recipe_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "content_sha256",
+        "bytes",
+        "source_ref",
+        "decode_recipe_sha256"
+      ]
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "producer_head": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "producer_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "profile_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "plan_sha256",
+        "producer_head",
+        "producer_manifest_sha256",
+        "profile_sha256",
+        "status"
+      ]
+    },
+    "timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "DECODED_SOURCE_FRAME"
+        },
+        "sample_rate_hz": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_channels": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "interval_semantics": {
+          "const": "HALF_OPEN"
+        }
+      },
+      "required": [
+        "kind",
+        "sample_rate_hz",
+        "frame_count",
+        "source_channels",
+        "interval_semantics"
+      ]
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "analysis": {
+          "enum": [
+            "UNKNOWN",
+            "NOT_PERMITTED",
+            "PERMITTED"
+          ]
+        },
+        "reference_generation": {
+          "enum": [
+            "UNKNOWN",
+            "NOT_PERMITTED",
+            "PERMITTED"
+          ]
+        },
+        "voice_use": {
+          "enum": [
+            "UNKNOWN",
+            "NOT_PERMITTED",
+            "PERMITTED"
+          ]
+        },
+        "training": {
+          "enum": [
+            "UNKNOWN",
+            "NOT_PERMITTED",
+            "PERMITTED"
+          ]
+        },
+        "publication": {
+          "enum": [
+            "UNKNOWN",
+            "NOT_PERMITTED",
+            "PERMITTED"
+          ]
+        },
+        "receipt_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "analysis",
+        "reference_generation",
+        "voice_use",
+        "training",
+        "publication",
+        "receipt_sha256"
+      ]
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "stems": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "acoustic": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "rhythm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "harmony": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "melody": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "lyrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "timbre": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "expression": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "structure": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "arrangement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "production": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "semantic": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "embeddings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "intervals": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "AVAILABLE",
+                "PARTIAL",
+                "NOT_APPLICABLE",
+                "NOT_RUN",
+                "FAILED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "artifacts",
+            "reason"
+          ]
+        }
+      },
+      "required": [
+        "metadata",
+        "stems",
+        "acoustic",
+        "rhythm",
+        "harmony",
+        "melody",
+        "lyrics",
+        "timbre",
+        "expression",
+        "structure",
+        "arrangement",
+        "production",
+        "semantic",
+        "embeddings",
+        "intervals",
+        "evidence"
+      ]
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "producer_manifest_sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_checkpoint_sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "config_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "input_sha256": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "historical_stage": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "plan": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "context_identity": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "stage": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "stage_identity": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "payload_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "profile_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "relationship": {
+                    "enum": [
+                      "EXACT_STAGE_OUTPUT",
+                      "DERIVED_FROM_STAGE",
+                      "RELATED_WHOLE_SONG_CONTEXT"
+                    ]
+                  }
+                },
+                "required": [
+                  "plan",
+                  "context_identity",
+                  "stage",
+                  "stage_identity",
+                  "payload_sha256",
+                  "profile_sha256",
+                  "relationship"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "external_receipt_sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "method",
+          "producer_manifest_sha256",
+          "model_checkpoint_sha256",
+          "config_sha256",
+          "input_sha256",
+          "historical_stage",
+          "external_receipt_sha256"
+        ]
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(metadata\\.json|quality\\.json|audio/[^/]+\\.(flac|wav)|events/[^/]+\\.jsonl|features/[^/]+\\.npz|assets/[^/]+\\.jsonl|evidence/[^/]+\\.json)$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "media_type": {
+            "enum": [
+              "application/json",
+              "application/x-ndjson",
+              "application/x-npz",
+              "audio/flac",
+              "audio/wav"
+            ]
+          },
+          "provenance_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "waveform": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "track": {
+                    "enum": [
+                      "mix",
+                      "vocals",
+                      "bass",
+                      "drums",
+                      "other",
+                      "accompaniment"
+                    ]
+                  },
+                  "sample_rate_hz": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "channels": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "frame_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "encoding": {
+                    "enum": [
+                      "PCM_S16",
+                      "PCM_S24",
+                      "PCM_S32",
+                      "PCM_F32"
+                    ]
+                  },
+                  "mapping": {
+                    "enum": [
+                      "ALIGNED_FULL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "recipe_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "track",
+                  "sample_rate_hz",
+                  "channels",
+                  "frame_count",
+                  "encoding",
+                  "mapping",
+                  "recipe_sha256"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "sha256",
+          "bytes",
+          "media_type",
+          "provenance_id",
+          "waveform"
+        ]
+      }
+    },
+    "acceptedClaims": {
+      "const": 0
+    }
+  },
+  "required": [
+    "format",
+    "source",
+    "build",
+    "timeline",
+    "rights",
+    "components",
+    "provenance",
+    "artifacts",
+    "acceptedClaims"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "receipt_sha256": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "analysis": {
+                "enum": [
+                  "UNKNOWN",
+                  "NOT_PERMITTED"
+                ]
+              },
+              "reference_generation": {
+                "enum": [
+                  "UNKNOWN",
+                  "NOT_PERMITTED"
+                ]
+              },
+              "voice_use": {
+                "enum": [
+                  "UNKNOWN",
+                  "NOT_PERMITTED"
+                ]
+              },
+              "training": {
+                "enum": [
+                  "UNKNOWN",
+                  "NOT_PERMITTED"
+                ]
+              },
+              "publication": {
+                "enum": [
+                  "UNKNOWN",
+                  "NOT_PERMITTED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
