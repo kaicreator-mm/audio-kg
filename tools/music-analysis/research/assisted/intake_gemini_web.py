@@ -21,7 +21,7 @@ def lyric_compare(cs):
 def music_compare(cs):
     seq=[c['value']['intervals'] for c in cs]
     cuts=sorted({k for rows in seq for r in rows for k in (r['start_ms'],r['end_ms'])})
-    counts=collections.Counter();pair_ms=collections.Counter();spans=[]
+    counts=collections.Counter();pair_ms=collections.Counter();pair_covered=collections.Counter();states_ms=collections.Counter();spans=[]
     for a,b in zip(cuts,cuts[1:]):
         vals=[next(r for r in rows if r['start_ms']<=a<r['end_ms']) for rows in seq]
         labels=[r['label'] if r['state']=='TRIAD' else None for r in vals]
@@ -30,10 +30,18 @@ def music_compare(cs):
         counts[kind]+=b-a
         for i,j in itertools.combinations(range(len(seq)),2):
             k='|'.join(sorted((cs[i]['provider'],cs[j]['provider'])))
-            if labels[i] is not None and labels[i]==labels[j]:pair_ms[k]+=b-a
+            if labels[i] is not None and labels[j] is not None:
+                pair_covered[k]+=b-a
+                if labels[i]==labels[j]:pair_ms[k]+=b-a
+        for c,r in zip(cs,vals):states_ms[c['provider']+':'+r['state']]+=b-a
         spans.append(dict(start_ms=a,end_ms=b,status=kind,labels=labels,states=[r['state'] for r in vals]))
     require(sum(counts.values())==20000,'time accounting')
-    return dict(ms=dict(counts),pair_same_triad_ms=dict(pair_ms),spans=spans)
+    return dict(ms=dict(counts),pair_same_triad_ms=dict(pair_ms),pair_both_triad_ms=dict(pair_covered),provider_state_ms=dict(states_ms),providers=[c['provider'] for c in cs],spans=spans)
+def workbench_triage(d):
+    # Compatible with the accepted HTML; ALL_ABSTAIN denotes no triad label,
+    # not agreement about silence, ambiguity, or out-of-vocabulary.
+    names={'ALL_SAME_TRIAD':'SAME_TRIAD','ALL_ABSTAIN':'ALL_ABSTAIN','DISAGREE_OR_PARTIAL':'DISAGREE'}
+    return dict(ms={names[k]:v for k,v in d['ms'].items()},spans=[dict(s,status=names[s['status']]) for s in d['spans']])
 def main():
     os.umask(0o077)
     p=argparse.ArgumentParser()
@@ -63,6 +71,7 @@ def main():
         stats=collections.Counter();details=[]
         for u in b['units']:
             k=u['unit'];n=notes[k]
+            require(len(u['candidates'])==(2 if role=='lyrics' else 3) and len({c['provider'] for c in u['candidates']})==len(u['candidates']) and 'gemini-web' not in {c['provider'] for c in u['candidates']},'original provider set')
             u['candidates'].append(dict(provider='gemini-web',model=n['model_label'],run_id='web-'+n['batch'],input_sha256=n['raw_sha256'],value=results[k][role]))
             u['agreement']='AGREE' if len({norm(role,c['value']) for c in u['candidates']})==1 else 'DISAGREE'
             d=lyric_compare(u['candidates']) if role=='lyrics' else music_compare(u['candidates'])
@@ -73,26 +82,30 @@ def main():
                 for x in d['pairs']:
                     prefix='|'.join(x['providers']);stats[prefix+'_both_text']+=x['both_text'];stats[prefix+'_equal_text']+=x['normalized_text_equal']
             else:
-                stats.update(d['ms']);stats.update({'pair_same_triad_ms:'+k:v for k,v in d['pair_same_triad_ms'].items()})
+                stats.update(d['ms']);stats.update({'pair_same_triad_ms:'+k:v for k,v in d['pair_same_triad_ms'].items()});stats.update({'pair_both_triad_ms:'+k:v for k,v in d['pair_both_triad_ms'].items()});stats.update({'provider_state_ms:'+k:v for k,v in d['provider_state_ms'].items()})
+                u['triage']=workbench_triage(d)
             details.append(dict(unit=k,**d))
         op=a.out/(role+'-bundle.private.json');write(op,b)
         reports[role]=dict(rows=sum(len(u['candidates']) for u in b['units']),bundle_sha256=sha(op),stats=dict(stats))
         write(a.out/(role+'-comparison.private.json'),dict(format='multi-provider-comparison/1',units=details,acceptedClaims=0))
-        bundles.append((role,b,sha(op)))
+        bundles.append((role,b,sha(op),details))
     dbpath=a.out/'candidates.private.sqlite'
     with sqlite3.connect(dbpath) as db:
-        db.executescript("""CREATE TABLE observations(unit TEXT,content_sha TEXT,start_ms INTEGER,end_ms INTEGER,clip_sha256 TEXT,role TEXT,provider TEXT,model TEXT,run_id TEXT,input_sha256 TEXT,bundle_sha256 TEXT,value_json TEXT,authority TEXT CHECK(authority='NOT_ADMITTED'),accepted_claims INTEGER CHECK(accepted_claims=0),PRIMARY KEY(unit,role,provider));
+        db.executescript("""CREATE TABLE observations(unit TEXT,content_sha TEXT,start_ms INTEGER,end_ms INTEGER,clip_sha256 TEXT,role TEXT,provider TEXT,model TEXT,run_id TEXT,input_sha256 TEXT,bundle_sha256 TEXT,value_json TEXT,agreement TEXT,level TEXT CHECK(level='CANDIDATE_OBSERVATION'),authority TEXT CHECK(authority='NOT_ADMITTED'),accepted_claims INTEGER CHECK(accepted_claims=0),PRIMARY KEY(unit,role,provider));
 CREATE INDEX observations_content ON observations(content_sha,role,start_ms);
+CREATE TABLE unit_triage(unit TEXT,role TEXT,diagnostic_json TEXT,PRIMARY KEY(unit,role));
 CREATE TABLE web_notes(unit TEXT PRIMARY KEY,note TEXT,batch TEXT,raw_sha256 TEXT,audio_access TEXT);""")
-        for role,b,pin in bundles:
+        for role,b,pin,details in bundles:
+            db.executemany('INSERT INTO unit_triage VALUES (?,?,?)',[(d['unit'],role,canon(d)) for d in details])
             for u in b['units']:
                 s=bindings[u['unit']]
                 for c in u['candidates']:
-                    db.execute('INSERT INTO observations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(u['unit'],s['content_sha'],*s['interval_ms'],u['clip_sha256'],role,c['provider'],c['model'],c['run_id'],c['input_sha256'],pin,canon(c['value']),'NOT_ADMITTED',0))
+                    db.execute('INSERT INTO observations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(u['unit'],s['content_sha'],*s['interval_ms'],u['clip_sha256'],role,c['provider'],c['model'],c['run_id'],c['input_sha256'],pin,canon(c['value']),u['agreement'],'CANDIDATE_OBSERVATION','NOT_ADMITTED',0))
         db.executemany('INSERT INTO web_notes VALUES (?,?,?,?,?)',[(k,n['note'],n['batch'],n['raw_sha256'],'DECLARED_NOT_INDEPENDENTLY_ATTESTED') for k,n in notes.items()])
         counts=db.execute('SELECT role,count(*),count(DISTINCT unit),count(DISTINCT content_sha) FROM observations GROUP BY role ORDER BY role').fetchall()
         require(counts==[('lyrics',96,32,8),('music',128,32,8)] and db.execute('PRAGMA integrity_check').fetchone()[0]=='ok','index coverage')
-        require(db.execute('SELECT count(*) FROM web_notes').fetchone()[0]==32,'notes coverage')
-    result=dict(status='GEMINI_WEB_CANDIDATES_ONLY',reports=reports,observations=224,notes=32,sqlite_sha256=sha(dbpath),model_labels=sorted(models),audio_access='DECLARED_NOT_INDEPENDENTLY_ATTESTED',acceptedClaims=0)
+        require(db.execute('SELECT count(*) FROM web_notes').fetchone()[0]==32 and db.execute('SELECT count(*) FROM unit_triage').fetchone()[0]==64,'diagnostic coverage')
+        require(db.execute('SELECT sum(accepted_claims) FROM observations').fetchone()[0]==0,'no admission')
+    result=dict(status='GEMINI_WEB_CANDIDATES_ONLY',reports=reports,observations=224,notes=32,triage_rows=64,sqlite_sha256=sha(dbpath),model_labels=sorted(models),audio_access='DECLARED_NOT_INDEPENDENTLY_ATTESTED',acceptedClaims=0)
     write(a.out/'result.private.json',result);print(json.dumps(result,sort_keys=True))
 if __name__=='__main__':main()
