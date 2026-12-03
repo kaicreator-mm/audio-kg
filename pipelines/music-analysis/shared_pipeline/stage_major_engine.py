@@ -40,7 +40,7 @@ class Run:
         craw=P(config_path).read_bytes();require(hashlib.sha256(craw).hexdigest()==config_sha256,'stage-major config pin');cfg=unified.strict_json(craw)
         require(cfg.get('format')=='stage-major-runtime/1' and cfg.get('git')==report.get('git'),'stage-major config')
         self.root=P(report['root']).resolve();require(self.root.is_dir(),'stage-major root')
-        self.plan=report['plan'];require(unified.valid_hash(self.plan),'run plan identity');self.config_sha256=config_sha256;self.git=cfg['git']
+        self.plan=report['plan'];require(unified.valid_hash(self.plan),'run plan identity');self.config_sha256=config_sha256;self.report_sha256=report_sha256;self.git=cfg['git']
         self.models={name:{k:v['sha256'] for k,v in env['models'].items()} for name,env in cfg['gpu'].items()}
         db=sqlite3.connect((self.root/'orchestration.sqlite').as_uri()+'?mode=ro',uri=True)
         try:

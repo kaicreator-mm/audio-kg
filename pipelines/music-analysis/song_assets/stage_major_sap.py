@@ -11,6 +11,13 @@ def consume(run,db,source_id,source,work,x,config,assets,*,dest,semantic_runner=
     source=Path(source);content=sap.file_sha(source)
     sap.need(content==assets.content and content in run.tracks,"R29 source unavailable")
     sap.need(assets.resume_package is None,"R29 source must use verified serving artifacts")
+    sap.need(assets.stage_major_origin is None,"one R29 source binding")
+    track=run.tracks[content]
+    assets.stage_major_origin={"format":"sap-stage-major-origin/1","engine":engine.ENGINE,"original_git":run.git,
+        "original_plan":run.plan,"original_config_sha256":run.config_sha256,"original_report_sha256":run.report_sha256,
+        "source_sha256":content,"artifacts":{k:v[1] for k,v in track["artifacts"].items()},
+        "observations":{k:sap.digest(sap.canonical(v)) for k,v in track["observations"].items()},
+        "scope":"REPLAY_OF_SEALED_ARM","new_gpu_inference":False}
     with engine.serving(run):
         result=lifecycle.run_track(db,source_id,source,work,x,config,assets,dest=dest,semantic_runner=semantic_runner)
     # Native producer receipt only exists for a successful original return.

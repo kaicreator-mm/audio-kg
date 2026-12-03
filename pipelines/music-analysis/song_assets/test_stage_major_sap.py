@@ -30,6 +30,9 @@ class TestStageMajorSAP(unittest.TestCase):
                 for table in ("stage","stage_binding","stage_origin","source","source_origin"):
                     self.assertEqual(a.execute("select * from "+table+" order by 1,2").fetchall(),b.execute("select * from "+table+" order by 1,2").fetchall())
                 self.assertEqual(b.execute("select count(*) from engine_provenance").fetchone()[0],1)
+                origin=sap.read_json(out["package"]/"quality.json")["stage_major_origin"]
+                self.assertEqual(origin["original_report_sha256"],run.report_sha256)
+                self.assertFalse(origin["new_gpu_inference"])
                 self.assertEqual(b.execute("select count(*) from sap_build").fetchone()[0],1)
                 self.assertEqual(b.execute("select count(*) from completion").fetchone()[0],0)
             finally:a.close();b.close()

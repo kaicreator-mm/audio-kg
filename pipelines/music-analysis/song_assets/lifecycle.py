@@ -18,7 +18,7 @@ class TrackAssets:
         self.clock=NativeClock(self.source,self.content,duration=duration)
         self.profile=profile;self.max_stem_bytes=max_stem_bytes;self.ids={}
         self.root.mkdir(mode=0o700,parents=True,exist_ok=False)
-        self.stems=None;self.alignment=None
+        self.stems=None;self.alignment=None;self.stage_major_origin=None
         self.active_stage=None;self.resume_package=Path(resume_package) if resume_package is not None else None
         self.reused_separation_identity=None
     def begin(self,name):
@@ -88,6 +88,7 @@ class TrackAssets:
         else:native=projection.NativeStages(db,self.content,self.ids,unified.identity)
         b=projection.Builder(self.root/"package",self.source,self.ref,self.contract,self.producer_head,self.manifest,native,self.profile,source_clock=self.clock)
         b.quality["producer_terminal"]={"status":"FAILED" if failure else "RETURNED","failure_type":type(failure).__name__ if failure else None,"committed_stages":sorted(self.ids),"failed_stage":self.active_stage if failure else None,"reused_separation_identity":self.reused_separation_identity}
+        if self.stage_major_origin is not None:b.quality["stage_major_origin"]=self.stage_major_origin
         b.meta["language"]=x.profile["language"] if getattr(x,"profile",None) else None
         if self.stems is not None:b.retain(self.stems,self.alignment)
         b.project()
