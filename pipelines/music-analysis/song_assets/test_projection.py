@@ -64,6 +64,24 @@ class TestProjection(unittest.TestCase):
                 finally:i.close()
                 y,S=projection.read_interval(result,part)
                 self.assertEqual(y.shape,(sr,1))
+                # Simulate crash after package rename but before global index
+                # update: recover two sealed packages into existing ledger DB.
+                import catalog
+                original=db.execute("select name,identity,payload from stage order by name").fetchall()
+                recovered=catalog.reconcile(db,root/"published")
+                self.assertEqual(len(recovered),2)
+                self.assertTrue(all(r["status"]=="PARTIAL" for r in recovered))
+                again=catalog.reconcile(db,root/"published")
+                self.assertEqual(recovered,again)
+                hits=catalog.lookup(db,"VOCAL_REFERENCE")
+                self.assertTrue(hits and all(h["build_id"]==result.name for h in hits))
+                hit=hits[0];p=catalog.resolve(db,hit["content_sha256"],hit["build_id"],hit["part_id"])
+                y,S=projection.read_interval(p,hit["part_id"])
+                self.assertEqual(y.shape,(sr,1))
+                self.assertEqual(original,db.execute("select name,identity,payload from stage order by name").fetchall())
+                # Corruption detected at actual consumer lookup, not reindexed.
+                (result/"manifest.md").write_text("tampered")
+                with self.assertRaises(ValueError):catalog.resolve(db,hit["content_sha256"],hit["build_id"],hit["part_id"])
                 self.assertEqual(links["context_identity"],None)
                 self.assertNotIn("INDEPENDENTLY_VERIFIED",(result/"manifest.md").read_text())
                 # Native ledger is authoritative; do not trust rewritten payloads.
