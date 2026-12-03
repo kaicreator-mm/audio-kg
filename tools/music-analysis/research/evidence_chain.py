@@ -17,32 +17,55 @@ LEVELS=('ALGORITHM_OUTPUT','CANDIDATE_OBSERVATION','VERIFIED_EVENT','SONG_INTERP
 STATES=('SUPPORTED','CONFLICTING','COUNTEREXAMPLE','UNKNOWN','NOT_APPLICABLE')
 REFERENCE_KINDS=('INDEPENDENT_HUMAN_REFERENCE','CALIBRATED_MEASUREMENT','VERIFIED_LISTENING')
 BINDING_KEYS={'content_sha','plan','context_identity','stage_identity','payload_sha256','profile_sha256'}
+REFERENCE_SCOPE_KEYS={'kind','unit','content_sha','clip_sha256','manifest_sha256','mapping_sha256','interval_ms'}
 def canon(x):return json.dumps(x,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
 def digest(x):return hashlib.sha256(canon(x)).hexdigest()
 def binding(b):
     check(isinstance(b,dict) and set(b)==BINDING_KEYS and all(is_digest(v) for v in b.values()),'exact evidence binding');return {k:b[k] for k in sorted(b)}
+def reference_scope(value,content_sha):
+    """Validate the frozen 20 s blind-unit mapping supplied by the caller.
+
+    The caller must resolve this record from the pinned private unit mapping,
+    clip manifest and clip-byte receipt before calling observe(). This helper
+    checks exact identity/scope consistency; it does not authenticate those
+    private receipts or establish reference truth.
+    """
+    check(isinstance(value,dict) and set(value)==REFERENCE_SCOPE_KEYS,'reference scope shape')
+    check(value['kind']=='BLIND_CLIP_INTERVAL' and value['content_sha']==content_sha,'reference scope content/kind')
+    check(all(is_digest(value[k]) for k in ('unit','content_sha','clip_sha256','manifest_sha256','mapping_sha256')),'reference scope hashes')
+    interval=value['interval_ms']
+    check(isinstance(interval,(list,tuple)) and len(interval)==2,'reference scope interval shape')
+    a,b=interval
+    check(type(a) is int and type(b) is int and 0<=a<b and b-a==20000,'reference scope must be one exact 20 s blind unit')
+    return {'kind':'BLIND_CLIP_INTERVAL','unit':value['unit'],'content_sha':value['content_sha'],'clip_sha256':value['clip_sha256'],'manifest_sha256':value['manifest_sha256'],'mapping_sha256':value['mapping_sha256'],'interval_ms':[a,b]}
 def base(level,**fields):return {'format':'evidence-chain/1','level':level,'authority':'NOT_ADMITTED','acceptedClaims':0}|fields
 def algorithm_output(b,stage,raw_sha256):
     """Level 1: what a decoder/measurement emitted. Not an observation yet."""
     check(isinstance(stage,str) and bool(stage) and is_digest(raw_sha256),'algorithm output identity')
     return base('ALGORITHM_OUTPUT',binding=binding(b),stage=stage,raw_output_sha256=raw_sha256,state='UNKNOWN',reference=None,scope=None)
-def observe(task):
-    """Level 2: an existing candidate task (already bound, candidate-only)."""
+def observe(task,scope):
+    """Level 2: bind a candidate task to one exact frozen blind-reference unit."""
     check(isinstance(task,dict) and task.get('authority')=='NOT_ADMITTED' and task.get('acceptedClaims')==0 and task.get('reference_receipt') is None and task.get('proposition') is None and task.get('candidate_route') in ('RUN_BOUNDED_CANDIDATE','DEFERRED_MISSING_CANDIDATE_INPUT'),'candidate task only')
-    return base('CANDIDATE_OBSERVATION',binding=binding({k:task[k] for k in BINDING_KEYS}),stage=task['stage'],state='UNKNOWN',reference=None,scope=None)
+    b=binding({k:task[k] for k in BINDING_KEYS})
+    s=reference_scope(scope,b['content_sha'])
+    return base('CANDIDATE_OBSERVATION',binding=b,stage=task['stage'],state='UNKNOWN',reference=None,scope=s)
 def verify(observation,reference):
-    """Level 3: an observation becomes a verified event only through an
-    independent, hash-pinned reference covering the interval. A reference
-    derived from model output can never verify anything."""
+    """Level 3: verify only against the exact unit, clip bytes and source interval
+    already bound to the observation. A same-song but different clip/interval
+    is not an applicable reference. This remains structural, not receipt
+    authentication or reference truth.
+    """
     check(observation.get('level')=='CANDIDATE_OBSERVATION','level order: verify observations only')
-    check(isinstance(reference,dict) and set(reference)=={'kind','receipt_sha256','source','content_sha','interval_ms','independent_of_predictions','derived_from_model','applicability'},'reference shape')
+    bound=reference_scope(observation.get('scope'),observation['binding']['content_sha'])
+    keys={'kind','receipt_sha256','source','content_sha','unit','clip_sha256','manifest_sha256','mapping_sha256','interval_ms','independent_of_predictions','derived_from_model','applicability'}
+    check(isinstance(reference,dict) and set(reference)==keys,'reference shape')
     check(reference['kind'] in REFERENCE_KINDS and is_digest(reference['receipt_sha256']) and isinstance(reference['source'],str) and bool(reference['source'].strip()),'reference identity')
     check(reference['derived_from_model'] is False and reference['independent_of_predictions'] is True,'reference independence')
-    check(reference['content_sha']==observation['binding']['content_sha'],'reference content binding')
-    a,b=reference['interval_ms'];check(type(a) is int and type(b) is int and 0<=a<b,'reference interval')
+    check(reference['content_sha']==bound['content_sha'],'reference content binding')
+    check(all(reference[k]==bound[k] for k in ('unit','clip_sha256','manifest_sha256','mapping_sha256','interval_ms')),'reference unit/clip/manifest/interval must exactly match observation')
     check(reference['applicability'] in ('APPLICABLE','NOT_APPLICABLE','UNCERTAIN'),'applicability state')
     state={'NOT_APPLICABLE':'NOT_APPLICABLE','UNCERTAIN':'UNKNOWN','APPLICABLE':'SUPPORTED'}[reference['applicability']]
-    return observation|{'level':'VERIFIED_EVENT','state':state,'reference':{'kind':reference['kind'],'receipt_sha256':reference['receipt_sha256'],'source':reference['source'],'interval_ms':[a,b]},'scope':{'content_sha':reference['content_sha'],'interval_ms':[a,b]}}
+    return observation|{'level':'VERIFIED_EVENT','state':state,'reference':{'kind':reference['kind'],'receipt_sha256':reference['receipt_sha256'],'source':reference['source'],'unit':bound['unit'],'clip_sha256':bound['clip_sha256'],'manifest_sha256':bound['manifest_sha256'],'mapping_sha256':bound['mapping_sha256'],'interval_ms':bound['interval_ms']},'scope':bound}
 def contradict(event,statement):
     """Structural research polarity, not authenticated truth."""
     check(event.get('level')=='VERIFIED_EVENT' and event.get('state')=='SUPPORTED' and event.get('authority')=='NOT_ADMITTED','event only')
@@ -83,7 +106,7 @@ def generalize(interpretations,applicability,counterexamples=(),min_songs=3):
     negative=sorted({digest(m) for m in members if m['state']=='COUNTEREXAMPLE' or m['counterexamples']})
     unknown=[digest(m) for m in members if m['state'] in ('UNKNOWN','NOT_APPLICABLE')]
     state='CONFLICTING' if conflicts else 'COUNTEREXAMPLE' if negative else 'UNKNOWN' if unknown or len(supported)<min_songs else 'SUPPORTED'
-    return base('CROSS_SONG_REGULARITY',state=state,statement=statement,regularity=None,applicability=json.loads(canon(applicability)),songs=songs,supporting_songs=supported,members=[digest(m) for m in members],counterexamples=negative,conflicts=conflicts,unresolved=unknown)
+    return base('CROSS_SONG_REGULARITY',state=state,statement=statement,regularity=None,applicability=json.loads(canon(applicability)),required_songs=min_songs,supporting_song_count=len(supported),underpowered=len(supported)<min_songs,songs=songs,supporting_songs=supported,members=[digest(m) for m in members],counterexamples=negative,conflicts=conflicts,unresolved=unknown)
 def admit(record,decision):
     """No authenticated admission path in this research helper.
     Existing knowledge_consumption gate must authenticate reference and
