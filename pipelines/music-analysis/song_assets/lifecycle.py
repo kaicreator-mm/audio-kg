@@ -71,6 +71,11 @@ class TrackAssets:
             copied[k]=dest
         self.alignment={"kind":"UNQUALIFIED_NATIVE_STEM_ALIGNMENT","source_sha256":self.content,"stems":dict(hashes),"separation_identity":self.ids["separation"],"separation_input_sha256":inp_sha,"producer_config_sha256":sap.digest(sap.canonical(config))}
         self.stems=copied
+        # Geometry and actual waveform comparisons are diagnostic only.
+        # Failure to diagnose must not delete already retained audio bytes.
+        from alignment import diagnose
+        try:self.alignment["diagnostic"]=diagnose(self.clock,self.source,inp,copied)
+        except Exception as e:self.alignment["diagnostic"]={"qualification":"UNQUALIFIED","reason":"DIAGNOSTIC_FAILED","error_type":type(e).__name__}
         sap.put_json(stage/"receipt.json",self.alignment)
         fd=os.open(stage,os.O_RDONLY);os.fsync(fd);os.close(fd)
     def finish(self,db,x,*,failure=None,dest,semantic_runner=None):
@@ -84,8 +89,8 @@ class TrackAssets:
         b=projection.Builder(self.root/"package",self.source,self.ref,self.contract,self.producer_head,self.manifest,native,self.profile,source_clock=self.clock)
         b.quality["producer_terminal"]={"status":"FAILED" if failure else "RETURNED","failure_type":type(failure).__name__ if failure else None,"committed_stages":sorted(self.ids),"failed_stage":self.active_stage if failure else None,"reused_separation_identity":self.reused_separation_identity}
         b.meta["language"]=x.profile["language"] if getattr(x,"profile",None) else None
-        b.project()
         if self.stems is not None:b.retain(self.stems,self.alignment)
+        b.project()
         b.vocal_material()
         if failure is not None:
             comp={"acoustic":"acoustic","harmony_structure":"harmony","production":"production","separation":"stems","arrangement":"arrangement","vocal_pitch":"melody","asr_omni":"lyrics","asr_whisper":"lyrics"}.get(self.active_stage)

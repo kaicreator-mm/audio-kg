@@ -7,7 +7,7 @@ import soundfile as sf
 P=pathlib.Path
 sys.path.insert(0,str(P(__file__).resolve().parents[1]))
 import sap,projection,semantic,unified,catalog,features
-from test_semantic import TestSemantic
+import test_semantic
 CONTRACT=P(__file__).resolve().parents[3]/"docs/architecture/v020/song-assets"
 class TestSemanticPackage(unittest.TestCase):
     def test_sealed_pair_and_failed_callback(self):
@@ -21,7 +21,7 @@ class TestSemanticPackage(unittest.TestCase):
                 calls=[]
                 def callback(raw):
                     req=json.loads(raw);calls.append(req)
-                    _,out=TestSemantic().fixture()
+                    _,out=test_semantic.TestSemantic().fixture()
                     ev=req["evidence"];card=next(c for c in ev["cards"] if c["facts"].get("metric")=="rms_linear")
                     ref={k:card[k] for k in ("artifact_id","locator","start_frame","end_frame")}
                     rev,ad=out["review"],out["adaptation"]

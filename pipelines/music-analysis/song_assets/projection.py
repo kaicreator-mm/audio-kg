@@ -158,7 +158,19 @@ class Builder:
                 self.records("sections","events/sections.jsonl","structure","harmony_structure",rows(self.event("harmony_structure","section",i,a,b,{"label":None,"repeat_group":None,"method":"native-novelty-boundary"}) for i,(a,b) in enumerate(zip(boundaries,boundaries[1:]))),"Unlabeled sections from novelty boundaries; not verse/chorus")
             if p.get("vector"):
                 a=np.asarray(p["vector"],dtype="<f4");self.array("embeddings","features/embeddings.npz","embeddings","harmony_structure",{"vector":a},{"vector":"mixed-handcrafted-descriptors"},{"vector":["descriptor"]},"Handcrafted MFCC/chroma vector, not singer identity",{"kind":p.get("embedding_kind")})
-        p=self.obs.get("vocal_pitch",{}).get("payload")
+        # A retained waveform is not automatically aligned. Preserve native
+        # stem-local observations, but do not label local offsets as source frames.
+        stem_stages={n:v for n,v in self.obs.items() if n in ("arrangement","vocal_pitch","asr_omni","asr_whisper","association_omni","association_whisper")}
+        aligned=all(any(a["id"]==k and a["waveform"] and a["waveform"]["mapping"]=="ALIGNED_FULL" for a in self.desc["artifacts"]) for k in sap.TRACKS)
+        if stem_stages and not aligned:
+            native={"format":"sap-native-stem-observations/1","content_sha256":self.desc["source"]["content_sha256"],"timebase":"NATIVE_STEM_OR_DECODER_LOCAL_UNQUALIFIED","stages":stem_stages,"acceptedClaims":0}
+            self.json("native-stem-observations","evidence/native-stem-observations.json","evidence","projection",native,"Native stem/ASR candidates retained; no source-frame alignment asserted",{"stage_count":len(stem_stages)})
+            for stage,comp in (("vocal_pitch","melody"),("arrangement","arrangement"),("asr_omni","lyrics"),("asr_whisper","lyrics")):
+                if stage in stem_stages:
+                    c=self.desc["components"][comp]
+                    if "native-stem-observations" not in c["artifacts"]:c["artifacts"].append("native-stem-observations")
+                    c.update(status="PARTIAL",reason="native stem-local data preserved; source-time alignment unqualified")
+        p=self.obs.get("vocal_pitch",{}).get("payload") if aligned else None
         if p:
             f=[(self.frame(t),hz,rms) for t,hz,rms in p.get("frames",[]) if 0<=self.frame(t)<self.N]
             # Only retained energy-gated YIN candidates. Valid is candidate
@@ -167,12 +179,12 @@ class Builder:
                 arrays={"frame":np.array([z[0] for z in f],"<i8"),"hz":np.array([z[1] for z in f],"<f4"),"valid":np.ones(len(f),dtype=bool),"rms":np.array([z[2] for z in f],"<f4")}
                 self.array("pitch","features/pitch.npz","melody","vocal_pitch",arrays,{"frame":"source-frame","hz":"Hz","valid":"candidate-presence","rms":"linear"},{k:["candidate_frame"] for k in arrays},"Sparse energy-gated YIN F0 candidates",{"limitations":p.get("limitations",[])})
             self.records("notes","events/notes.jsonl","melody","vocal_pitch",rows(self.event("vocal_pitch","note",i,z["start_s"],z["end_s"],{"midi":z["midi"],"f0_hz":None,"velocity":None,"pitch_curve_asset_id":"pitch" if f and any(a["id"]=="pitch" for a in self.desc["artifacts"]) else None},"vocals") for i,z in enumerate(p.get("note_candidates",[])) if 0<=z["midi"]<=127),"Unverified semitone-run notes")
-        p=self.obs.get("arrangement",{}).get("payload")
+        p=self.obs.get("arrangement",{}).get("payload") if aligned else None
         if p:
             self.records("activity","events/activity.jsonl","arrangement","arrangement",rows(self.event("arrangement","activity",f"{k}-{i}",z["start_s"],z["end_s"],{"rms":z["rms"],"label":None},k,"MEASURED") for k,st in p.get("stems",{}).items() if k in sap.TRACKS for i,z in enumerate(st["windows"])),"Estimated-stem RMS activity")
         lyric=[]
         for backend in ("omni","whisper"):
-            name="asr_"+backend;p=self.obs.get(name,{}).get("payload")
+            name="asr_"+backend;p=self.obs.get(name,{}).get("payload") if aligned else None
             if p:
                 for i,z in enumerate(p.get("segments",[])):
                     if not z.get("text","").strip():continue
@@ -259,7 +271,7 @@ class Builder:
         if "production_proxy" in self.quality:self.desc["components"]["production"].update(status="PARTIAL",artifacts=["quality"],reason="native measurement proxies only")
         import semantic
         brief=semantic.brief(self.root,self.desc)
-        self.json("evidence-brief","evidence/evidence-brief.json","semantic","projection",brief,"Deterministic measurements and selected candidate records; LLM review/adaptation not run",{"evidence_cards":len(brief["cards"])})
+        self.json("evidence-brief","evidence/evidence-brief.json","semantic","projection",brief,"Deterministic measurements and selected candidate records; no listening implied",{"evidence_cards":len(brief["cards"])})
         semantic_resolver=None;semantic_pin={}
         if semantic_runner is not None:
             try:

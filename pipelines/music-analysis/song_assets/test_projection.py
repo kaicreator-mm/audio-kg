@@ -24,7 +24,7 @@ class TestProjection(unittest.TestCase):
                     _,ids[n]=unified.stage(db,"fixture",h,n,cfg,fn)
                 stages=projection.NativeStages(db,h,ids,unified.identity)
                 b=projection.Builder(root/"staging",source,"controlled-fixture",CONTRACT,"1"*40,sap.file_sha(P(unified.__file__).parent/"SHA256SUMS"),stages)
-                b.project();b.retain(stems,{"kind":"CONTROLLED_SYNTHETIC_FULL_ALIGNMENT","source_sha256":h,"stems":{k:sap.file_sha(p) for k,p in stems.items()}});b.vocal_material()
+                b.retain(stems,{"kind":"CONTROLLED_SYNTHETIC_FULL_ALIGNMENT","source_sha256":h,"stems":{k:sap.file_sha(p) for k,p in stems.items()}});b.project();b.vocal_material()
                 result=b.finish(root/"published")
                 self.assertEqual(sap.verify(result),result.name)
                 index=sap.ro(result/"manifest.sqlite")
@@ -49,13 +49,15 @@ class TestProjection(unittest.TestCase):
                 # kept but never promoted to a timed reference. Simulate cleanup
                 # of the producer work directory after both packages are sealed.
                 u=projection.Builder(root/"unaligned",source,"controlled-fixture",CONTRACT,"1"*40,sap.file_sha(P(unified.__file__).parent/"SHA256SUMS"),stages)
-                u.project();u.retain(stems,{"kind":"UNQUALIFIED_NATIVE_STEM_ALIGNMENT","source_sha256":h,"stems":{k:sap.file_sha(p) for k,p in stems.items()}})
+                u.retain(stems,{"kind":"UNQUALIFIED_NATIVE_STEM_ALIGNMENT","source_sha256":h,"stems":{k:sap.file_sha(p) for k,p in stems.items()}});u.project()
                 u.vocal_material();other=u.finish(root/"published")
                 self.assertNotEqual(other,result)
                 for k,p in stems.items():
                     self.assertEqual(sap.file_sha(other/"audio"/(k+".wav")),sap.file_sha(p))
                     p.unlink()
                 self.assertEqual(sap.verify(other),other.name)
+                self.assertFalse((other/"features/pitch.npz").exists())
+                self.assertTrue((other/"evidence/native-stem-observations.json").is_file())
                 i=sap.ro(other/"manifest.sqlite")
                 try:
                     self.assertEqual(i.execute("select status from component where key='stems'").fetchone()[0],"PARTIAL")
