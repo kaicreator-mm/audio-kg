@@ -71,6 +71,7 @@ class Test(unittest.TestCase):
         p=self.base/"two";shutil.copytree(x,p,ignore=shutil.ignore_patterns(*sap.ENTRIES))
         y=sap.publish(p,self.dest,d,s,a,CONTRACT);self.assertEqual(x,y)
         s=copy.deepcopy(s);s["package"]["summary_md"]="Changed result summary"
+        p=self.base/"three";shutil.copytree(x,p,ignore=shutil.ignore_patterns(*sap.ENTRIES))
         z=sap.publish(p,self.dest,d,s,a,CONTRACT);self.assertNotEqual(x,z)
         self.assertEqual(sap.read_json(x/"seal.json")["plan_sha256"],sap.read_json(z/"seal.json")["plan_sha256"])
     def test_reject_wrong_bounds_and_missing_permission(self):
