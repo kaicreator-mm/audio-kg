@@ -24,6 +24,33 @@ def same(a,b):
 CHORD_NAMES=("C","C#","D","D#","E","F","F#","G","G#","A","A#","B")
 CHORD_LABELS=frozenset(n+":"+q for n in CHORD_NAMES for q in ("maj","min"))
 STEMS={'vocals','bass','drums','other'}
+WHISPER_SEGMENT_FIELDS={'start','end','text','avg_logprob','no_speech_prob','compression_ratio'}
+WHISPER_ABSTENTION_REASON='DECODER_TIME_OUTSIDE_SOURCE_BOUND'
+def whisper_raw_segment(s):
+    # Only the duration-bound failure has an abstention policy. All other
+    # schema, numeric and ordering failures remain hard failures.
+    check(fields(s,WHISPER_SEGMENT_FIELDS) and bound(s['start']) and bound(s['end']) and s['start']<=s['end'] and isinstance(s['text'],str),'Whisper raw segment')
+    check(num(s['avg_logprob']) and bound(s['no_speech_prob'],0,1) and bound(s['compression_ratio']),'ASR diagnostics')
+
+def validate_whisper_abstention(p,duration):
+    a=p['decoder_abstention']
+    check(fields(a,{'policy','source_duration_s','raw_segment_count','rejected_segments'}) and a['policy']=='whisper-duration-abstention/1' and bound(a['source_duration_s'],.5,600),'decoder abstention fields')
+    d=a['source_duration_s']
+    if duration is not None:check(same(d,duration),'decoder abstention duration')
+    rows=a['rejected_segments'];n=a['raw_segment_count']
+    check(seq(rows) and bool(rows) and type(n) is int and n==len(p['segments'])+len(rows) and n<=10000,'decoder abstention count')
+    indexed={}
+    for row in rows:
+        check(fields(row,{'index','start','end','reason','text_codepoint_count','raw_segment_sha256'}) and type(row['index']) is int and 0<=row['index']<n and row['index'] not in indexed,'decoder abstention index')
+        check(row['reason']==WHISPER_ABSTENTION_REASON and bound(row['start']) and bound(row['end']) and row['start']<=row['end'] and row['end']>d+1,'decoder abstention bounds')
+        check(type(row['text_codepoint_count']) is int and row['text_codepoint_count']>=0 and isinstance(row['raw_segment_sha256'],str) and HEX.fullmatch(row['raw_segment_sha256']),'decoder abstention evidence')
+        indexed[row['index']]=row
+    check(list(indexed)==sorted(indexed),'decoder abstention order')
+    retained=iter(p['segments']);prev=0
+    for i in range(n):
+        row=indexed[i] if i in indexed else next(retained)
+        check(row['start']>=prev-.5,'decoder raw segment order');prev=row['start']
+
 def validate_source_meta(meta,duration=None):
     check(fields(meta,{'duration_s','sample_rate','channels','codec'}) and bound(meta['duration_s'],.5,600) and type(meta['sample_rate']) is int and 0<meta['sample_rate']<=768000 and type(meta['channels']) is int and 0<meta['channels']<=128 and text(meta['codec']),'source metadata')
     if duration is not None:check(same(meta['duration_s'],duration),'source duration')
@@ -104,7 +131,7 @@ def validate(stage,p,profile=None,duration=None,plan=None,source_meta=None):
     elif stage.startswith('asr_'):
         backend=stage.split('_',1)[1];check(backend in ('whisper','omni'),'backend')
         required={'status','model','language','time_kind','segments'}|({'target_language'} if backend=='omni' else set())
-        check(fields(p,required) and p['status']=='UNVERIFIED_SINGING_ASR_CANDIDATE','ASR fields')
+        check(fields(p,required,{'decoder_abstention'} if backend=='whisper' else ()) and p['status']=='UNVERIFIED_SINGING_ASR_CANDIDATE','ASR fields')
         check(p['model']==('whisper-large-v3' if backend=='whisper' else 'omniASR_CTC_1B_v2') and p['time_kind']==('decoder_segment_candidate' if backend=='whisper' else 'input_chunk_only'),'model/time kind')
         import language_profile as lp
         if profile:
@@ -121,6 +148,7 @@ def validate(stage,p,profile=None,duration=None,plan=None,source_meta=None):
                 if 'status' in s:check(s['status']=='SKIPPED_SHORT_OR_SILENT' and not s['text'].strip(),'silent ASR contradiction')
             else:check(num(s['avg_logprob']) and bound(s['no_speech_prob'],0,1) and bound(s['compression_ratio']),'ASR diagnostics')
             prev=s['start'];end=s['end']
+        if 'decoder_abstention' in p:validate_whisper_abstention(p,duration)
     elif stage.startswith('association_'):
         check(seq(p.get('segments')) and 'syllable_alignment' in p and p['syllable_alignment'] is None,'association schema')
         if plan:check(p['status']==('DEFERRED_MISSING_CANDIDATE_INPUT' if plan['route']=='DEFERRED_MISSING_CANDIDATE_INPUT' else 'CHUNK_ASSOCIATION_ONLY'),'association route')
