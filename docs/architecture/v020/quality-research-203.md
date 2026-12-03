@@ -10,12 +10,14 @@ download or GPU inference in this research batch. No accepted music claims.
 Later state (2026-12-03): the status above is that of the first research
 batch. Since then the performance line (R03) was built and run for real under
 scoped admissions — R10 to R29 on the research branches, each step with its
-own independent review — and is delivered as a research candidate in
-`r29-final-delivery.md`: four paired pipeline runs, the opt-in engine, and
-nothing adopted in production. The reference line (R00 to R02) is frozen with
-its 44 blind clips unannotated and waits on the Owner's reference authors
-(#229); no accuracy figure exists. R04's boundary as built is one sentence:
-a research run's completion is never knowledge.
+own independent review — and is delivered as an `ACCEPT_SCOPED` research
+candidate in `r29-final-delivery.md` (#233): four paired pipeline runs and the
+opt-in integration, with no production adoption. The reference line (R00 to
+R02) is frozen with its 44 blind clips unannotated and waits on the Owner's
+reference authors (#229); no accuracy figure exists. R04's boundary as built
+is one sentence: a research run's completion is never knowledge. Its
+candidate evidence-chain implementation remains under its own limited
+remediation and has not admitted any fact.
 
 ## R00–R05 research DAG and exit conditions
 
@@ -182,22 +184,24 @@ duplicate/missing/incorrect stage rejection. Start synthetic protocol
 qualification then real model worker spike after exact conditional
 admission. Actual persistent-worker implementation/probe not yet executed.
 
-**State at R29 (2026-12-03; `r29-final-delivery.md`).** Executed since the
-paragraph above was written: residency of each model measured at component
-level (#218–#220); the seven-phase stage-major pipeline as one executable
-entry, run paired against the original pipeline four times — synthetic 4 s
-and 96 s at the R23 head (1.076×, #224) and at the integration head (1.063×,
-pending), synthetic 152 s and 360 s (1.040×, #230), and three admitted real
-songs of 241.7–249.6 s (1.121×, pending) — with every artifact role and
-observation role byte-identical across the arms each time; an opt-in engine
-inside the unchanged producer, row-identical with the original on the CPU
-differential and, on the GPU-mode differential, on two ≤120 s tracks
-(pending); whole-song input from 4 s to 360 s without chunking or
-truncation, refused above 360 s. Each figure is one paired batch, not a
-speedup claim; nothing is adopted in production; accuracy against
-independent reference truth remains blocked on #229. R06's consolidation
-into the Skill is E25–E37; the cumulative independent decision is asked in
-one review with the three pending results.
+**Final state at R29 (2026-12-03; `r29-final-delivery.md`).** The cumulative
+independent review #233 accepted R03 as `ACCEPT_SCOPED` (G2 + G3; P0=0,
+P1=0, P2=2). Residency of each model was measured at component level
+(#218–#220); the seven-phase stage-major pipeline ran paired against the
+original pipeline four times — synthetic 4 s and 96 s at R23 (1.076×, #224),
+synthetic 152 s and 360 s at R27 (1.040×, #230), three admitted real songs
+of 241.7–249.6 s at R27 (1.121×, #233), and synthetic 4 s and 96 s at the
+integration head (1.063×, #233). Artifact and observation roles were
+byte-identical across each pair; the real-song observation payloads also
+matched the historical original-path payloads (30/30 per arm). The opt-in
+engine is row-identical on the CPU differential; its GPU-mode harness is
+accepted scoped on two synthetic tracks, but the original-engine workers
+performed GPU work while the opt-in engine served sealed candidate outputs.
+This is not independent opt-in GPU inference. Whole-song input is supported
+from 4 s to 360 s without chunking or truncation, refused above 360 s. Each
+ratio is one paired batch, not a statistically established speedup; nothing
+is adopted in production; accuracy against independent reference truth
+remains blocked on #229. R06's consolidation into the Skill is E25–E37.
 
 ## R04 — observation-to-knowledge
 
@@ -224,6 +228,24 @@ generalization are distinct levels. Population/style assertions require
 representative evidence and relevant counterexamples. A model agreement
 or embedding cluster does not prove cultural fact. Skill stores
 operational experience; domain KG stores professionally validated facts.
+
+### R04 R11 evidence-chain delta — scoped review outcome (#217)
+
+The R11 successor fixes the earlier counterexample-erasure defect: only
+distinct supported songs count for one exact shared proposition, conflicting,
+counterexample and unresolved members remain visible, underpowered evidence
+stays UNKNOWN, and the research helper's `admit()` is disabled. Its focused
+independent relay suite passed 9/9. This closes the R9 P1-05 finding only.
+
+P1-06 remains open: a candidate observation still lacks a frozen reference
+unit/clip interval, so a same-content reference for an unrelated interval
+can be marked SUPPORTED. The synthetic probe used an out-of-scope interval
+and reproduced the defect. The next correction must bind the exact opaque
+unit, clip hash and interval from the frozen reference manifest to the
+observation and require the reference receipt to match. P2-04 also remains:
+the effective `min_songs` threshold can be caller-configured but is not
+recorded in the generalization result. No reference authoring, listening,
+truth verification or knowledge admission occurred; `acceptedClaims=0`.
 
 ## R05 — tool inventory and additional probes
 
