@@ -117,7 +117,7 @@ def verify_permission(desc,receipt_resolver=None):
     for use,grant in desc["rights"].items():
         if grant["status"]=="PERMITTED":
             need(receipt_resolver is not None and receipt_resolver(desc["source"]["content_sha256"],use,grant["receipt_sha256"]) is True,"unresolved permission receipt")
-def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None):
+def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None,source_clock=None):
     validator(contract,"manifest.schema.json").validate(desc)
     plan=load_plan(root,desc,contract);verify_permission(desc,receipt_resolver)
     N=desc["timeline"]["frame_count"];R=desc["timeline"]["sample_rate_hz"]
@@ -128,8 +128,13 @@ def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_p
     need(source.is_file() and not source.is_symlink() and source.stat().st_size==desc["source"]["bytes"] and file_sha(source)==desc["source"]["content_sha256"],"original source bytes")
     # T01 exact decoded clock is qualified for PCM WAV/FLAC only. The
     # production FFmpeg stream/priming/decode receipt resolver is T02.
-    info=sf.info(str(source))
-    need(info.format in ("WAV","FLAC") and (info.frames,info.samplerate,info.channels)==(N,R,desc["timeline"]["source_channels"]),"original source clock")
+    if source_clock is None:
+        need("native_clock" not in plan["input_pins"],"native clock resolver required")
+        info=sf.info(str(source))
+        need(info.format in ("WAV","FLAC") and (info.frames,info.samplerate,info.channels)==(N,R,desc["timeline"]["source_channels"]),"original source clock")
+    else:
+        from source_clock import NativeClock
+        need(isinstance(source_clock,NativeClock) and source_clock.verify(source,desc,plan),"native clock receipt drift")
     pr={v["id"]:v for v in desc["provenance"]};arts={v["id"]:v for v in desc["artifacts"]}
     need(len(pr)==len(desc["provenance"]) and len(arts)==len(desc["artifacts"]) and "source-master" not in arts,"duplicate/reserved id")
     need(all(v["historical_stage"] is None and v["external_receipt_sha256"] is None for v in pr.values()),"T02 evidence resolver required")
@@ -352,11 +357,11 @@ def verify(root,expected_seal=None):
         need(read_json(root/"seal.json")==seal_value(root,db),"seal mismatch")
         return p[0]
     finally:db.close()
-def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None):
+def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None,source_clock=None):
     """Only private fresh staging; no overwrite of published results."""
     root,dest,contract=map(P,(root,dest,contract))
     need(root.is_dir() and not root.is_symlink() and not (inventory(root)&ENTRIES),"fresh staging")
-    validate(root,desc,summaries,parts,contract,receipt_resolver,source_path=source_path,stage_resolver=stage_resolver)
+    validate(root,desc,summaries,parts,contract,receipt_resolver,source_path=source_path,stage_resolver=stage_resolver,source_clock=source_clock)
     bid=index(root,desc,summaries,parts,contract)
     db=ro(root/"manifest.sqlite")
     try:

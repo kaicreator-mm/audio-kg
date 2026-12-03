@@ -11,7 +11,7 @@ import numpy as np
 import soundfile as sf
 import sap
 
-STAGES={"acoustic","harmony_structure","production","separation","arrangement","vocal_pitch","asr_omni","asr_whisper"}
+STAGES={"acoustic","harmony_structure","production","separation","arrangement","vocal_pitch","asr_omni","asr_whisper","association_omni","association_whisper"}
 CONTRACT_FILES=("manifest-index.sql","manifest.schema.json","records.schema.json","song-review.schema.json","creative-adaptation.schema.json")
 MIME={".json":"application/json",".jsonl":"application/x-ndjson",".npz":"application/x-npz",".wav":"audio/wav",".flac":"audio/flac"}
 
@@ -26,7 +26,24 @@ class NativeStages:
         self.ids=dict(identities)
         sap.need(sap.pin(content) and set(self.ids)<=STAGES,"stage selection")
         self.read=integrity.read
+        self.context=None
+        self.context_binding=None
+    @classmethod
+    def from_context(cls,db,content,context_identity,bundle,profile):
+        from knowledge_consumption import replay
+        from unified import identity
+        binding,old,obs=replay.snapshot(db,bundle,profile,content,context_identity)
+        sap.need(old["acceptedClaims"]==0,"noncandidate original context")
+        result=cls(db,content,{n:v["identity"] for n,v in obs.items()},identity)
+        result.context=(bundle,profile,context_identity)
+        result.context_binding=binding
+        return result
     def snapshot(self):
+        if self.context is not None:
+            from knowledge_consumption import replay
+            bundle,profile,ci=self.context
+            binding,old,obs=replay.snapshot(self.db,bundle,profile,self.content,ci)
+            sap.need(binding==self.context_binding and old["acceptedClaims"]==0 and {n:v["identity"] for n,v in obs.items()}==self.ids,"native context drift")
         out={}
         for n,i in sorted(self.ids.items()):
             sap.need(sap.pin(i),"stage identity")
@@ -37,40 +54,52 @@ class NativeStages:
     def links(self):
         return {"format":"sap-native-stage-links/1","content_sha256":self.content,
                 "stages":{n:{k:v for k,v in x.items() if k!="payload"} for n,x in self.snapshot().items()},
-                "context_identity":None,"acceptedClaims":0}
+                "context_identity":self.context[2] if self.context else None,
+                "context_binding":self.context_binding,"acceptedClaims":0}
     def resolve(self,doc,desc,plan):
         expected=self.links()
         if doc!=expected or self.content!=desc["source"]["content_sha256"]:return False
-        if plan["input_pins"].get("native_stages")!=expected["stages"]:return False
+        if plan["input_pins"].get("native_stages")!=expected["stages"] or plan["input_pins"].get("native_context")!=expected["context_binding"]:return False
         return all(v["historical_stage"] is None for v in desc["provenance"])
 
 class Builder:
     """Fresh private staging with explicit component states and real files.
     Do not pass unverified observations as native stage evidence.
     """
-    def __init__(self,root,source,source_ref,contract,producer_head,producer_manifest,stages,profile="generation-assets"):
+    def __init__(self,root,source,source_ref,contract,producer_head,producer_manifest,stages,profile="generation-assets",*,source_clock=None):
         self.root,self.source,self.contract=map(Path,(root,source,contract))
         self.root.mkdir(mode=0o700,parents=True,exist_ok=False)
-        info=sf.info(str(self.source))
-        sap.need(info.format in ("WAV","FLAC") and info.frames>0,"PCM source scope")
-        self.N,self.R=info.frames,info.samplerate
+        self.source_clock=source_clock
+        if source_clock is None:
+            info=sf.info(str(self.source))
+            sap.need(info.format in ("WAV","FLAC") and info.frames>0,"PCM source scope")
+            timeline={"kind":"DECODED_SOURCE_FRAME","sample_rate_hz":info.samplerate,"frame_count":info.frames,"source_channels":info.channels,"interval_semantics":"HALF_OPEN"}
+            clock_recipe=sap.digest(sap.canonical({"format":"sap-pcm-clock/1","format_actual":info.format,"subtype":info.subtype}))
+        else:
+            from source_clock import NativeClock
+            sap.need(isinstance(source_clock,NativeClock),"native clock type")
+            source_clock.check_source(self.source)
+            timeline=source_clock.timeline
+            clock_recipe=source_clock.recipe_sha256
+        self.N,self.R=timeline["frame_count"],timeline["sample_rate_hz"]
         self.stages=stages
         self.obs=stages.snapshot()
         h=sap.file_sha(self.source);sap.need(h==stages.content,"native source mismatch")
         self.methods={n:x["inputs_sha256"] for n,x in self.obs.items()}
         self.methods["projection"]=sap.digest(sap.canonical({"format":"sap-projection/1","time":"decimal-seconds-to-source-frame-ties-even"}))
-        self.methods["source-clock"]=sap.digest(sap.canonical({"format":"sap-pcm-clock/1","format_actual":info.format,"subtype":info.subtype}))
+        self.methods["source-clock"]=clock_recipe
         self.methods["interval-render"]=sap.digest(sap.canonical({"format":"sap-interval-render/1","sum":"unscaled-float32"}))
         self.methods["timbre"]=sap.digest(sap.canonical({"format":"sap-spectral-reference/1","window_s":1,"fft":2048,"bins":24,"min_rms":.005}))
         self.desc={"format":"audio-kg-song-asset/1","source":{"content_sha256":h,"bytes":self.source.stat().st_size,"source_ref":source_ref,"decode_recipe_sha256":self.methods["source-clock"]},
            "build":{"id":"0"*64,"producer_head":producer_head,"producer_manifest_sha256":producer_manifest,"profile_sha256":"0"*64,"status":"PARTIAL"},
-           "timeline":{"kind":"DECODED_SOURCE_FRAME","sample_rate_hz":self.R,"frame_count":self.N,"source_channels":info.channels,"interval_semantics":"HALF_OPEN"},
+           "timeline":timeline,
            "rights":{k:{"status":"UNKNOWN","receipt_sha256":None} for k in sap.USAGES},
            "components":{k:{"status":"NOT_RUN","artifacts":[],"reason":"no qualified output in this build"} for k in sap.COMPONENTS},
            "provenance":[],"artifacts":[],"acceptedClaims":0}
         self.profile={"name":profile,"required":sap.PROFILES[profile],"retention":"FULL_ALIGNED_STEMS" if profile=="generation-assets" else "REFERENCE_ONLY"}
         self.meta={"content_sha256":h,"features":{}}
         self.quality={"projection_omissions":{},"stage_status":{n:x["payload"].get("status") for n,x in self.obs.items()},"limitations":["candidate technical data, not verified music or singer identity"]}
+        if source_clock is not None:self.quality["native_clock"]=source_clock.receipt
         self.parts=[];self.summaries={"package":{},"components":{},"artifacts":{}}
         self.prov("projection","projection",[h])
         for n,x in self.obs.items():self.prov(n,n,[h,x["payload_sha256"]])
@@ -146,7 +175,7 @@ class Builder:
             if p:
                 for i,z in enumerate(p.get("segments",[])):
                     if not z.get("text","").strip():continue
-                    row=self.event(name,"lyric",i,z["start"],z["end"],{"text":z["text"],"language":None,"granularity":"CHUNK","alignment":"DECODER_SEGMENT","text_state":"TEXT"},"vocals")
+                    row=self.event(name,"lyric",i,z["start"],z["end"],{"text":z["text"],"language":None,"granularity":"CHUNK","alignment":"INPUT_CHUNK" if p.get("time_kind")=="input_chunk_only" else "DECODER_SEGMENT" if p.get("time_kind")=="decoder_segment_candidate" else "NONE","text_state":"TEXT"},"vocals")
                     if row:lyric.append(row)
         if lyric:self.records("lyrics","events/lyrics.jsonl","lyrics",lyric[0]["provenance_id"],lyric,"Separate native ASR candidates; no syllable alignment")
         p=self.obs.get("production",{}).get("payload")
@@ -158,7 +187,9 @@ class Builder:
         """
         p=self.obs.get("separation",{}).get("payload")
         sap.need(p is not None and set(stems)==sap.TRACKS and set(p["stems"])==sap.TRACKS,"separation scope")
-        sap.need(isinstance(alignment_recipe,dict) and alignment_recipe.get("kind")=="CONTROLLED_SYNTHETIC_FULL_ALIGNMENT" and alignment_recipe.get("source_sha256")==self.desc["source"]["content_sha256"] and alignment_recipe.get("stems")==p["stems"],"production alignment resolver pending T04")
+        sap.need(isinstance(alignment_recipe,dict) and alignment_recipe.get("kind") in ("CONTROLLED_SYNTHETIC_FULL_ALIGNMENT","UNQUALIFIED_NATIVE_STEM_ALIGNMENT") and alignment_recipe.get("source_sha256")==self.desc["source"]["content_sha256"] and alignment_recipe.get("stems")==p["stems"],"alignment source/stems binding")
+        aligned=alignment_recipe["kind"]=="CONTROLLED_SYNTHETIC_FULL_ALIGNMENT"
+        sap.need(not aligned or p.get("status")=="CONTROLLED_SYNTHETIC_STEMS","synthetic alignment cannot qualify estimated stems")
         self.methods["aligned-stems"]=sap.digest(sap.canonical(alignment_recipe))
         self.prov("aligned-stems","aligned-stems",[self.desc["source"]["content_sha256"],*p["stems"].values()])
         self.quality["alignment_recipe"]=alignment_recipe
@@ -169,15 +200,17 @@ class Builder:
             rel=f"audio/{track}."+info.format.lower()
             dst=self.path(rel)
             with src.open("rb") as f,dst.open("xb") as out:shutil.copyfileobj(f,out)
-            w=dict(track=track,sample_rate_hz=info.samplerate,channels=info.channels,frame_count=info.frames,encoding=encoding,mapping="ALIGNED_FULL",recipe_sha256=self.methods["aligned-stems"])
+            w=dict(track=track,sample_rate_hz=info.samplerate,channels=info.channels,frame_count=info.frames,encoding=encoding,mapping="ALIGNED_FULL" if aligned else "UNKNOWN",recipe_sha256=self.methods["aligned-stems"])
             sap.validate_wave(dst,w,self.N,self.R)
-            self.add(track,rel,"stems","aligned-stems","Retained exact "+track+" fixture waveform",{"frames":info.frames},w)
-        self.desc["components"]["stems"].update(status="AVAILABLE",reason=None)
+            sap.need(sap.file_sha(dst)==p["stems"][track],"retained stem bytes drift")
+            self.add(track,rel,"stems","aligned-stems","Retained exact "+track+" waveform; "+("controlled fixture alignment" if aligned else "alignment unqualified"),{"frames":info.frames,"mapping":w["mapping"]},w)
+        if aligned:self.desc["components"]["stems"].update(status="AVAILABLE",reason=None)
+        else:self.desc["components"]["stems"].update(status="PARTIAL",reason="actual stems retained; source-time alignment unqualified")
     def vocal_material(self):
         """Compact per-second spectral envelope and ranked reference regions.
         Not neural singer embedding or independent voicing/separation quality."""
         a=next((a for a in self.desc["artifacts"] if a["id"]=="vocals"),None)
-        if not a:return
+        if not a or a["waveform"]["mapping"]!="ALIGNED_FULL":return
         y,S=sf.read(self.root/a["path"],dtype="float32",always_2d=True)
         self.prov("timbre","timbre",[a["sha256"]])
         frames=[];rms=[];envelopes=[];regions=[]
@@ -211,13 +244,13 @@ class Builder:
         self.json("evidence-brief","evidence/evidence-brief.json","semantic","projection",brief,"Deterministic measurements and selected candidate records; LLM review/adaptation not run",{"evidence_cards":len(brief["cards"])})
         self.desc["components"]["metadata"].update(status="AVAILABLE",reason=None)
         b=self.desc["build"];b["profile_sha256"]=sap.digest(sap.canonical(self.profile))
-        plan=dict(format="audio-kg-sap-plan/1",canonicalizer="python-json-sorted-v1",source=self.desc["source"],timeline=self.desc["timeline"],producer_head=b["producer_head"],producer_manifest_sha256=b["producer_manifest_sha256"],profile=self.profile,methods=self.methods,input_pins={"source":self.desc["source"]["content_sha256"],"native_stages":links["stages"]},budgets={"llm_calls":0},renderer="sap-md/1",contract_pins={n:sap.file_sha(self.contract/n) for n in CONTRACT_FILES})
+        plan=dict(format="audio-kg-sap-plan/1",canonicalizer="python-json-sorted-v1",source=self.desc["source"],timeline=self.desc["timeline"],producer_head=b["producer_head"],producer_manifest_sha256=b["producer_manifest_sha256"],profile=self.profile,methods=self.methods,input_pins={"source":self.desc["source"]["content_sha256"],"native_stages":links["stages"],"native_context":links["context_binding"],**({"native_clock":self.source_clock.receipt} if self.source_clock is not None else {})},budgets={"llm_calls":0},renderer="sap-md/1",contract_pins={n:sap.file_sha(self.contract/n) for n in CONTRACT_FILES})
         self.json("plan","evidence/build-plan.json","evidence","projection",plan,"Pinned source, native stages and output recipe")
         b["plan_sha256"]=sap.file_sha(self.root/"evidence/build-plan.json")
         self.summaries["package"]={"summary_md":"Scoped candidate music assets; no verified claims","summary_json":{"native_stage_count":len(links["stages"]),"duration_frames":self.N}}
         for k,c in self.desc["components"].items():
             self.summaries["components"][k]={"summary_md":c["status"]+" — "+str(c["reason"] or "actual files present"),"summary_json":{"artifact_count":len(c["artifacts"])}}
-        return sap.publish(self.root,dest,self.desc,self.summaries,self.parts,self.contract,source_path=self.source,stage_resolver=self.stages.resolve)
+        return sap.publish(self.root,dest,self.desc,self.summaries,self.parts,self.contract,source_path=self.source,stage_resolver=self.stages.resolve,source_clock=self.source_clock)
 
 def read_interval(package,part_id):
     """Internal technical readback of verified package, not an authorization
