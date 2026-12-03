@@ -41,6 +41,10 @@ class TestProjection(unittest.TestCase):
                 self.assertTrue(np.isfinite(y).all())
                 links=sap.read_json(result/"evidence/stage-links.json")
                 self.assertEqual(len(links["stages"]),6)
+                brief=sap.read_json(result/"evidence/evidence-brief.json")
+                self.assertTrue(any(x["facts"].get("metric")=="rms_linear" for x in brief["cards"]))
+                self.assertTrue(any(x["facts"].get("state")=="YIN_ENERGY_GATED_CANDIDATE_NOT_VOICING" for x in brief["cards"]))
+                self.assertTrue(any(x["facts"].get("kind")=="VOCAL_REFERENCE" for x in brief["cards"]))
                 self.assertEqual(links["context_identity"],None)
                 self.assertNotIn("INDEPENDENTLY_VERIFIED",(result/"manifest.md").read_text())
                 # Native ledger is authoritative; do not trust rewritten payloads.

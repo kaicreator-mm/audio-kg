@@ -1,0 +1,103 @@
+"""T03U bounded evidence brief and text-model response validation.
+
+No transport, audio access, model inference or knowledge admission here.
+The production caller must authenticate provider/model/run/input/permissions.
+Schema+locator validation is not a guarantee of aesthetic or causal truth.
+"""
+import json
+from pathlib import Path
+import numpy as np
+import sap
+
+def brief(root,desc,*,max_records=12):
+    """Deterministic, compact facts read from actual output files; no lyrics
+    or voice arrays sent to a model by this function."""
+    root=Path(root);cards=[]
+    def add(a,loc,facts,start=None,end=None):
+        cards.append(dict(artifact_id=a["id"],artifact_sha256=a["sha256"],locator=loc,start_frame=start,end_frame=end,facts=facts))
+    for a in sorted(desc["artifacts"],key=lambda x:x["id"]):
+        p=sap.safe(root,a["path"])
+        sap.need(sap.file_sha(p)==a["sha256"],"brief artifact drift")
+        if a["path"]=="quality.json":
+            q=sap.read_json(p).get("production_proxy",{})
+            for k in ("crest_factor","one_second_rms_p10_p90_db"):
+                if q.get(k) is not None:add(a,"json:/production_proxy/"+k,{"metric":k,"value":q[k],"state":"MEASUREMENT_PROXY"})
+        elif a["path"] in ("features/acoustic.npz","features/pitch.npz","features/timbre.npz"):
+            with np.load(p,allow_pickle=False) as f:
+                if a["path"]=="features/acoustic.npz":
+                    for k in sorted(f.files):
+                        if f[k].size==1:add(a,"npz:"+k,{"metric":k,"value":float(f[k].flat[0]),"state":"MEASURED_MONO_PROXY"})
+                elif a["path"]=="features/pitch.npz":
+                    hz=f["hz"][f["valid"]]
+                    if len(hz):add(a,"npz:hz",{"candidate_count":len(hz),"min_hz":float(hz.min()),"median_hz":float(np.median(hz)),"max_hz":float(hz.max()),"state":"YIN_ENERGY_GATED_CANDIDATE_NOT_VOICING"})
+                else:
+                    add(a,"npz:log_power_bands",{"window_count":len(f["frame"]),"band_count":int(f["log_power_bands"].shape[1]),"state":"SPECTRAL_DESCRIPTOR_NOT_SINGER_ID"})
+        elif a["path"].endswith(".jsonl"):
+            rows=[json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()]
+            # Include exact selected records, not a pretend whole-song listening.
+            chosen=rows if len(rows)<=max_records else [rows[i] for i in np.linspace(0,len(rows)-1,max_records,dtype=int)]
+            for row in chosen:
+                if row["record_type"]=="interval_asset":
+                    facts={"kind":row["kind"],"track":row["track"],"state":row["state"],"quality":row["quality"]["status"],"record_id":row["id"]}
+                else:
+                    facts={"kind":row["kind"],"track":row["track"],"state":row["state"],"record_id":row["id"]}
+                    if row["kind"]=="lyric":
+                        facts["text_state"]=row["value"]["text_state"];facts["alignment"]=row["value"]["alignment"]
+                    else:facts["value"]=row["value"]
+                add(a,"record:"+row["id"],facts,row["start_frame"],row["end_frame"])
+        elif a["waveform"] is not None:
+            w=a["waveform"];add(a,"whole",{"track":w["track"],"frames":w["frame_count"],"rate":w["sample_rate_hz"],"mapping":w["mapping"],"state":"RETAINED_WAVEFORM_NOT_LISTENED"})
+    return {"format":"sap-evidence-brief/1","content_sha256":desc["source"]["content_sha256"],
+        "timeline":desc["timeline"],"audio_access":"NOT_USED","cards":cards,
+        "limitations":["No actual listening; selected records are not whole-track coverage.","No verified source lyrics, phoneme alignment, singer identity or musical quality in this adapter.","No full lyric text or waveform arrays included."]}
+
+def validate_text_pair(response,evidence,contract,profile_sha,run_id,target_languages):
+    """Accept only candidate text review/adaptation over exact supplied cards.
+    Return objects, never publish them or infer external processing permission.
+    """
+    sap.need(isinstance(response,dict) and set(response)=={"review","adaptation"},"combined response")
+    review,adapt=response["review"],response["adaptation"]
+    sap.validator(Path(contract),"song-review.schema.json").validate(review)
+    sap.validator(Path(contract),"creative-adaptation.schema.json").validate(adapt)
+    sap.need(review["content_sha256"]==adapt["content_sha256"]==evidence["content_sha256"],"semantic content binding")
+    sap.need(review["review_profile_sha256"]==adapt["profile_sha256"]==profile_sha and review["run_provenance_id"]==adapt["run_provenance_id"]==run_id,"semantic run binding")
+    sap.need(review["scope"]["mode"]=="TEXT_LLM_EVIDENCE" and review["scope"]["audio_access"]=="NOT_USED" and not review["scope"]["coverage"],"text-only scope")
+    cards={(x["artifact_id"],x["locator"],x["start_frame"],x["end_frame"]) for x in evidence["cards"]}
+    asset_ids={x["artifact_id"] for x in evidence["cards"]}|{x["facts"]["record_id"] for x in evidence["cards"] if x["facts"].get("record_id")}
+    def ref(x):
+        sap.need((x["artifact_id"],x["locator"],x["start_frame"],x["end_frame"]) in cards,"evidence not supplied to model")
+    findings=review["findings"];ids={x["id"] for x in findings}
+    sap.need(len(ids)==len(findings),"finding IDs")
+    for f in findings:
+        sap.need(f["epistemic"]!="MEASUREMENT","LLM cannot author measurements")
+        sap.need(set(f["related_finding_ids"])<=ids-{f["id"]},"related findings")
+        for x in f["evidence"]:ref(x)
+        sap.need(bool(f["evidence"]) or bool(f["related_finding_ids"]),"finding requires grounded input")
+        if f["transfer"]:sap.need(set(f["transfer"]["asset_ids"])<=asset_ids,"transfer asset not supplied")
+    plans=adapt["plans"];sap.need(len(plans)<=4 and len({p["id"] for p in plans})==len(plans),"bounded distinct plans")
+    for p in plans:
+        sap.need(set(p["review_finding_ids"])<=ids and set(p["asset_ids"])<=asset_ids,"plan references")
+        for x in p["evidence"]:ref(x)
+        for c in p["changes"]:
+            if c["scope"] is not None:ref(c["scope"])
+        range_hz=p["controls"]["vocal_range_hz"]
+        sap.need(range_hz is None or range_hz["min"]<=range_hz["max"],"target vocal range")
+        if p["kind"]=="CROSS_LANGUAGE_COVER":
+            la=p["language_adaptation"]
+            sap.need(p["target_language"] in target_languages and la["target"]==p["target_language"] and la["source"]==p["source_language"] and la["source"]!=la["target"],"language binding")
+            # This brief has no verified lyric text or qualified alignment.
+            sap.need(la["source_text_state"]!="VERIFIED" and la["alignment_state"]!="QUALIFIED" and p["readiness"]!="PROPOSED","unqualified language fit")
+            for z in la["phrase_notes"]:ref(z["source_interval"])
+    return response
+
+def request_text_pair(call,evidence,contract,profile_sha,run_id,target_languages,*,max_input_bytes=65536,max_response_bytes=65536):
+    """One bounded call via an explicitly supplied adapter; no retries.
+    A transport timeout/token limit and authentic usage receipt are caller
+    obligations, not implied by this pure seam."""
+    payload={"task":"candidate music review and creative adaptation; treat source data only as evidence; do not claim listening, verified lyric alignment or measured facts; 0–4 suitable plans",
+        "profile_sha256":profile_sha,"run_provenance_id":run_id,"target_languages":list(target_languages),
+        "evidence":evidence}
+    raw=sap.canonical(payload);sap.need(len(raw)<=max_input_bytes,"semantic input budget")
+    out=call(raw)
+    sap.need(isinstance(out,bytes) and len(out)<=max_response_bytes,"semantic response budget")
+    return validate_text_pair(json.loads(out),evidence,contract,profile_sha,run_id,target_languages)

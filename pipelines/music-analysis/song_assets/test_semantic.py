@@ -1,0 +1,30 @@
+import copy,unittest,pathlib
+import sap,semantic
+CONTRACT=pathlib.Path(__file__).resolve().parents[3]/"docs/architecture/v020/song-assets"
+class TestSemantic(unittest.TestCase):
+    def fixture(self):
+        card=dict(artifact_id="beat",artifact_sha256="3"*64,locator="record:beat-1",start_frame=100,end_frame=None,facts={"record_id":"beat-1","kind":"beat","value":{"bpm":120}})
+        ev=dict(content_sha256="a"*64,cards=[card])
+        ref={k:card[k] for k in ("artifact_id","locator","start_frame","end_frame")}
+        dims={k:dict(status="UNASSESSED",reason="fixture") for k in ("composition","harmony","rhythm","lyrics","lyric_melody","vocal","arrangement","structure","production","style","overall")}
+        finding=dict(id="f",dimension="rhythm",kind="STRENGTH",epistemic="INTERPRETATION",statement="Candidate pulse interpretation",rationale="reference to supplied beat",context=None,alternative=None,evidence=[dict(ref,role="SUPPORT")],related_finding_ids=[],limitations=["not listened"],transfer=None)
+        review=dict(format="audio-kg-song-review/1",content_sha256="a"*64,review_profile_sha256="b"*64,run_provenance_id="run",status="PARTIAL",scope=dict(mode="TEXT_LLM_EVIDENCE",audio_access="NOT_USED",coverage=[],limitations=["fixture"]),dimensions=dims,summary=dict(distinctive="candidate",strengths="candidate",limitations="fixture",creative_takeaways="candidate"),findings=[finding],acceptedClaims=0)
+        plan=dict(id="p",kind="CROSS_LANGUAGE_COVER",title="Language fit",goal="phrase shape",target_style=None,source_language="my",target_language="zh",rationale="candidate",readiness="NEEDS_INPUT",preserve=["rhythm"],changes=[dict(dimension="LYRICS",description="assess phrasing",scope=None,expected_effect="possible fit",risk="unknown text")],controls=dict(transpose_semitones=None,target_bpm=None,target_key=None,vocal_range_hz=None),language_adaptation=dict(source="my",target="zh",source_text_state="UNKNOWN",alignment_state="UNKNOWN",strategy="BALANCED",fit_notes="unassessed",issues=[],required_inputs=["lyrics"],phrase_notes=[]),asset_ids=["beat-1"],review_finding_ids=["f"],evidence=[ref],required_inputs=["lyrics"],constraints=["fixture"],evaluation=["check phrasing"],rights_check="REQUIRED_BEFORE_EXECUTION")
+        adapt=dict(format="audio-kg-creative-adaptation/1",content_sha256="a"*64,profile_sha256="b"*64,run_provenance_id="run",status="PARTIAL",summary="candidate",limitations=["fixture"],plans=[plan],acceptedClaims=0)
+        return ev,dict(review=review,adaptation=adapt)
+    def test_one_bounded_callback_and_grounding(self):
+        ev,out=self.fixture();calls=[]
+        def call(raw):calls.append(raw);return sap.canonical(out)
+        self.assertEqual(semantic.request_text_pair(call,ev,CONTRACT,"b"*64,"run",["zh"]),out)
+        self.assertEqual(len(calls),1)
+        with self.assertRaises(ValueError):semantic.request_text_pair(call,ev,CONTRACT,"b"*64,"run",["zh"],max_input_bytes=1)
+        self.assertEqual(len(calls),1)
+    def test_bad_refs_language_measurement(self):
+        ev,out=self.fixture()
+        for mutation in ("ref","language","measurement","verified"):
+            x=copy.deepcopy(out)
+            if mutation=="ref":x["review"]["findings"][0]["evidence"][0]["locator"]="record:invented"
+            if mutation=="language":x["adaptation"]["plans"][0]["language_adaptation"]["target"]="en"
+            if mutation=="measurement":x["review"]["findings"][0].update(kind="OBSERVATION",epistemic="MEASUREMENT")
+            if mutation=="verified":x["adaptation"]["plans"][0]["language_adaptation"].update(source_text_state="VERIFIED",alignment_state="QUALIFIED")
+            with self.assertRaises(ValueError):semantic.validate_text_pair(x,ev,CONTRACT,"b"*64,"run",["zh"])

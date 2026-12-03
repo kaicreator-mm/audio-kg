@@ -203,11 +203,12 @@ class Builder:
         """Seal a scoped partial result; never promote missing semantic outputs."""
         links=self.stages.links()
         self.json("stage-links","evidence/stage-links.json","evidence","projection",links,"Exact native stage identities and payload digests",{"stage_count":len(links["stages"])})
-        brief={"format":"sap-evidence-brief/1","content_sha256":self.desc["source"]["content_sha256"],"audio_access":"NOT_USED","observations":[{"artifact_id":a["id"],"sha256":a["sha256"],"summary":self.summaries["artifacts"][a["id"]]["summary_json"]} for a in self.desc["artifacts"]],"limitations":["Deterministic inventory brief, not professional critique, listening or adaptation"] }
-        self.json("evidence-brief","evidence/evidence-brief.json","semantic","projection",brief,"Deterministic evidence inventory; LLM review/adaptation not run")
         self.json("metadata","metadata.json","metadata","projection",self.meta,"Source and actual feature descriptors")
         self.json("quality","quality.json","metadata","projection",self.quality,"Scoped measurement and projection limitations")
         if "production_proxy" in self.quality:self.desc["components"]["production"].update(status="PARTIAL",artifacts=["quality"],reason="native measurement proxies only")
+        import semantic
+        brief=semantic.brief(self.root,self.desc)
+        self.json("evidence-brief","evidence/evidence-brief.json","semantic","projection",brief,"Deterministic measurements and selected candidate records; LLM review/adaptation not run",{"evidence_cards":len(brief["cards"])})
         self.desc["components"]["metadata"].update(status="AVAILABLE",reason=None)
         b=self.desc["build"];b["profile_sha256"]=sap.digest(sap.canonical(self.profile))
         plan=dict(format="audio-kg-sap-plan/1",canonicalizer="python-json-sorted-v1",source=self.desc["source"],timeline=self.desc["timeline"],producer_head=b["producer_head"],producer_manifest_sha256=b["producer_manifest_sha256"],profile=self.profile,methods=self.methods,input_pins={"source":self.desc["source"]["content_sha256"],"native_stages":links["stages"]},budgets={"llm_calls":0},renderer="sap-md/1",contract_pins={n:sap.file_sha(self.contract/n) for n in CONTRACT_FILES})
