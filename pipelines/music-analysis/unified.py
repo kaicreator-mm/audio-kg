@@ -131,6 +131,7 @@ def track(db,source_id,src,work,x,config,*,lifecycle=None):
             raise ValueError('knowledge method precondition: '+plan['route'])
         return plan
     def record(name,inputs,fn):
+        if lifecycle is not None:lifecycle.begin(name)
         plan=plans.get(name) or prepare(name)
         if plan is not None and plan['route']=='SKIP_KNOWN_SILENCE':
             fn=lambda:{'status':'NEAR_SILENCE','chord_windows':[],'boundary_candidates_s':[],'repetition_pairs':[]}
@@ -140,6 +141,7 @@ def track(db,source_id,src,work,x,config,*,lifecycle=None):
         def validate_candidate(out):
             kr.validate_observation(name,out,profile,dur,plan,source_meta)
             kr.observation.validate_cross(name,out,measured)
+        if lifecycle is not None:lifecycle.check_stage(name,identity(name,inputs))
         out,key=stage(db,source_id,h,name,inputs,fn,validator=validate_candidate if knowledge is not None else None);measured[name]={'identity':key,'payload':out}
         if lifecycle is not None:lifecycle.record(name,key)
         return out,key
@@ -165,12 +167,15 @@ def track(db,source_id,src,work,x,config,*,lifecycle=None):
     # successful database stages are reused, not treated as complete whole tracks.
     inp=work/'track.wav';transcode(src,inp,44100,2);out=work/'separated';out.mkdir()
     prepare('separation')
-    worker(x.gpu_root/'venv/bin/python','separate',x.gpu_root,inp,out,x.root,x.date,profile)
-    stems={name:out/'955717e8'/'track'/(name+'.wav') for name in ('vocals','bass','drums','other')}
+    if lifecycle is not None:lifecycle.begin('separation')
+    stems=lifecycle.reuse_stems(db,inp,config) if lifecycle is not None else None
+    if stems is None:
+        worker(x.gpu_root/'venv/bin/python','separate',x.gpu_root,inp,out,x.root,x.date,profile)
+        stems={name:out/'955717e8'/'track'/(name+'.wav') for name in ('vocals','bass','drums','other')}
     if any(not p.is_file() or abs(acoustic.probe(p)['duration_s']-dur)>.5 for p in stems.values()):raise ValueError('invalid stem output')
     stemhash={k:acoustic.digest(p) for k,p in stems.items()};si={'model':config['models']['demucs_whisper_receipt'],'stems':stemhash}
     record('separation',si,lambda:{'status':'ESTIMATED_STEMS','stems':stemhash,'duration_s':dur})
-    if lifecycle is not None:lifecycle.retain_stems(inp,stems,stemhash)
+    if lifecycle is not None:lifecycle.retain_stems(inp,stems,stemhash,config)
     guard(x.root,x.date,profile=profile);record('arrangement',cpu|si,lambda:f.arrangement(stems))
     p,pk=record('vocal_pitch',cpu|si,lambda:f.pitch(stems['vocals']))
     for model in x.asr:

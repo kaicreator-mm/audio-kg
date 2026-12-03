@@ -9,7 +9,7 @@ import sap,projection,catalog
 from source_clock import NativeClock
 
 class TrackAssets:
-    def __init__(self,source,expected_sha,source_ref,contract,producer_head,producer_manifest,root,*,duration="standard-120",profile="generation-assets",max_stem_bytes=512*1024**2):
+    def __init__(self,source,expected_sha,source_ref,contract,producer_head,producer_manifest,root,*,duration="standard-120",profile="generation-assets",max_stem_bytes=512*1024**2,resume_package=None):
         self.source=Path(source);self.root=Path(root)
         sap.need(sap.pin(expected_sha) and len(producer_head)==40 and sap.pin(producer_manifest),"producer/source pins")
         sap.need(sap.file_sha(Path(unified.__file__).parent/"SHA256SUMS")==producer_manifest,"producer manifest drift")
@@ -19,10 +19,40 @@ class TrackAssets:
         self.profile=profile;self.max_stem_bytes=max_stem_bytes;self.ids={}
         self.root.mkdir(mode=0o700,parents=True,exist_ok=False)
         self.stems=None;self.alignment=None
+        self.active_stage=None;self.resume_package=Path(resume_package) if resume_package is not None else None
+        self.reused_separation_identity=None
+    def begin(self,name):
+        self.active_stage=name
+    def check_stage(self,name,key):
+        if name=="separation" and self.reused_separation_identity is not None:
+            sap.need(key==self.reused_separation_identity,"resume separation identity mismatch")
+    def reuse_stems(self,db,inp,config):
+        """Reuse only a catalog-anchored, sealed exact successor package.
+        Requested but mismatched resume fails closed; no GPU dispatch."""
+        if self.resume_package is None:return None
+        p=self.resume_package
+        row=db.execute("select seal_sha256,path from sap_build where content_sha256=? and build_id=?",(self.content,p.name)).fetchone()
+        sap.need(row is not None and Path(row[1]).resolve()==p.resolve(),"resume package not catalog anchored")
+        sap.need(sap.verify(p,expected_seal=row[0])==p.name,"resume seal")
+        plan=sap.read_json(p/"evidence/build-plan.json")
+        sap.need(plan["producer_manifest_sha256"]==self.manifest and plan["source"]["content_sha256"]==self.content,"resume producer/source mismatch")
+        q=sap.read_json(p/"quality.json")["alignment_recipe"]
+        sap.need(q["source_sha256"]==self.content and q["separation_input_sha256"]==sap.file_sha(Path(inp)) and q["producer_config_sha256"]==sap.digest(sap.canonical(config)),"resume input/config mismatch")
+        key=q["separation_identity"]
+        from knowledge_consumption import integrity
+        payload,inputs=integrity.read(db,self.content,"separation",key,unified.identity)
+        sap.need(payload["stems"]==q["stems"] and inputs["model"]==config["models"]["demucs_whisper_receipt"],"resume separation evidence")
+        paths={}
+        for k in sorted(sap.TRACKS):
+            f=sap.safe(p,"audio/"+k+".wav")
+            sap.need(sap.file_sha(f)==q["stems"][k],"resume stem drift")
+            paths[k]=f
+        self.reused_separation_identity=key
+        return paths
     def record(self,name,key):
         sap.need(name in projection.STAGES and sap.pin(key) and name not in self.ids,"native stage callback")
-        self.ids[name]=key
-    def retain_stems(self,inp,stems,hashes):
+        self.ids[name]=key;self.active_stage=None
+    def retain_stems(self,inp,stems,hashes,config):
         """Copy immediately after the exact native separation row is committed,
         before later ASR or temporary cleanup. No length-only alignment claim."""
         sap.need(self.stems is None and "separation" in self.ids and set(stems)==set(hashes)==sap.TRACKS,"retention callback")
@@ -39,7 +69,7 @@ class TrackAssets:
                 shutil.copyfileobj(fi,fo);fo.flush();os.fsync(fo.fileno())
             sap.need(sap.file_sha(dest)==hashes[k],"retained waveform drift")
             copied[k]=dest
-        self.alignment={"kind":"UNQUALIFIED_NATIVE_STEM_ALIGNMENT","source_sha256":self.content,"stems":dict(hashes),"separation_identity":self.ids["separation"],"separation_input_sha256":inp_sha}
+        self.alignment={"kind":"UNQUALIFIED_NATIVE_STEM_ALIGNMENT","source_sha256":self.content,"stems":dict(hashes),"separation_identity":self.ids["separation"],"separation_input_sha256":inp_sha,"producer_config_sha256":sap.digest(sap.canonical(config))}
         self.stems=copied
         sap.put_json(stage/"receipt.json",self.alignment)
         fd=os.open(stage,os.O_RDONLY);os.fsync(fd);os.close(fd)
@@ -52,11 +82,16 @@ class TrackAssets:
             sap.need(native.ids==self.ids,"native completion context callback drift")
         else:native=projection.NativeStages(db,self.content,self.ids,unified.identity)
         b=projection.Builder(self.root/"package",self.source,self.ref,self.contract,self.producer_head,self.manifest,native,self.profile,source_clock=self.clock)
-        b.quality["producer_terminal"]={"status":"FAILED" if failure else "RETURNED","failure_type":type(failure).__name__ if failure else None,"committed_stages":sorted(self.ids)}
+        b.quality["producer_terminal"]={"status":"FAILED" if failure else "RETURNED","failure_type":type(failure).__name__ if failure else None,"committed_stages":sorted(self.ids),"failed_stage":self.active_stage if failure else None,"reused_separation_identity":self.reused_separation_identity}
         b.meta["language"]=x.profile["language"] if getattr(x,"profile",None) else None
         b.project()
         if self.stems is not None:b.retain(self.stems,self.alignment)
         b.vocal_material()
+        if failure is not None:
+            comp={"acoustic":"acoustic","harmony_structure":"harmony","production":"production","separation":"stems","arrangement":"arrangement","vocal_pitch":"melody","asr_omni":"lyrics","asr_whisper":"lyrics"}.get(self.active_stage)
+            if comp is not None:
+                c=b.desc["components"][comp]
+                c.update(status="PARTIAL" if c["artifacts"] else "FAILED",reason="native stage "+self.active_stage+" failed: "+type(failure).__name__)
         final=b.finish(dest)
         registered=catalog.register(db,final)
         # Only remove this additional copy after full verified package+catalog
