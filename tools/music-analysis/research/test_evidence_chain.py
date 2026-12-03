@@ -26,7 +26,7 @@ def event(content='1',**reference_changes):
 class T(unittest.TestCase):
     def test_levels_not_skipped(self):
         ob=observe(task('1'),scope('1'))
-        ao=algorithm_output(ob['binding'],'acoustic',H('x'))
+        ao=algorithm_output(ob['binding'],'acoustic',H('d'))
         self.assertEqual(ao['level'],'ALGORITHM_OUTPUT')
         self.assertEqual(ao['authority'],'NOT_ADMITTED')
         with self.assertRaises(ValueError):verify(ao,ref())
