@@ -20,7 +20,7 @@ class TrackAssets:
         self.clock_ns=time.monotonic_ns()-self.started_ns
         self.profile=profile;self.max_stem_bytes=max_stem_bytes;self.ids={}
         self.root.mkdir(mode=0o700,parents=True,exist_ok=False)
-        self.stems=None;self.alignment=None;self.stage_major_origin=None
+        self.stems=None;self.alignment=None;self.stage_major_origin=None;self.alignment_scope=None
         self.active_stage=None;self.resume_package=Path(resume_package) if resume_package is not None else None
         self.reused_separation_identity=None
         self.stage_started_ns=None;self.stage_elapsed_ns={};self.retention_ns=None
@@ -110,7 +110,14 @@ class TrackAssets:
         b.quality["producer_terminal"]={"status":"FAILED" if failure else "RETURNED","failure_type":type(failure).__name__ if failure else None,"committed_stages":sorted(self.ids),"failed_stage":self.active_stage if failure else None,"reused_separation_identity":self.reused_separation_identity}
         if self.stage_major_origin is not None:b.quality["stage_major_origin"]=self.stage_major_origin
         b.meta["language"]=x.profile["language"] if getattr(x,"profile",None) else None
-        if self.stems is not None:b.retain(self.stems,self.alignment)
+        if self.stems is not None:
+            qualified=None
+            if self.alignment_scope is not None and failure is None:
+                try:qualified=self.alignment_scope.qualify(native,self.clock,self.source,self.stems,self.alignment)
+                except (ValueError,OSError,KeyError,TypeError,RuntimeError) as error:
+                    b.quality["alignment_qualification_attempt"]={"status":"UNQUALIFIED","error_type":type(error).__name__,"reason":str(error)[:160]}
+            if qualified is not None:b.retain(self.stems,qualified.recipe,qualification=qualified)
+            else:b.retain(self.stems,self.alignment)
         b.project()
         b.vocal_material()
         if failure is not None:

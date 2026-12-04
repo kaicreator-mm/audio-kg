@@ -6,12 +6,16 @@ from pathlib import Path
 import sap,lifecycle,catalog,unified
 from shared_pipeline import stage_major_engine as engine
 
-def consume(run,db,source_id,source,work,x,config,assets,*,dest,semantic_runner=None):
+def consume(run,db,source_id,source,work,x,config,assets,*,dest,semantic_runner=None,alignment_scope=None):
     sap.need(isinstance(run,engine.Run),"verified R29 Run required")
     source=Path(source);content=sap.file_sha(source)
     sap.need(content==assets.content and content in run.tracks,"R29 source unavailable")
     sap.need(assets.resume_package is None,"R29 source must use verified serving artifacts")
     sap.need(assets.stage_major_origin is None,"one R29 source binding")
+    if alignment_scope is not None:
+        from live_alignment import LiveAlignmentScope
+        sap.need(isinstance(alignment_scope,LiveAlignmentScope) and alignment_scope.run is run,"live alignment scope")
+        assets.alignment_scope=alignment_scope
     track=run.tracks[content]
     assets.stage_major_origin={"format":"sap-stage-major-origin/1","engine":engine.ENGINE,"original_git":run.git,
         "original_plan":run.plan,"original_config_sha256":run.config_sha256,"original_report_sha256":run.report_sha256,

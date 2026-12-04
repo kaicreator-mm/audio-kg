@@ -203,11 +203,15 @@ class Builder:
         """
         p=self.obs.get("separation",{}).get("payload")
         sap.need(p is not None and set(stems)==sap.TRACKS and set(p["stems"])==sap.TRACKS,"separation scope")
-        sap.need(isinstance(alignment_recipe,dict) and alignment_recipe.get("kind") in ("CONTROLLED_SYNTHETIC_FULL_ALIGNMENT","UNQUALIFIED_NATIVE_STEM_ALIGNMENT","QUALIFIED_HISTORICAL_R29_COMMON_COORDINATES") and alignment_recipe.get("source_sha256")==self.desc["source"]["content_sha256"] and alignment_recipe.get("stems")==p["stems"],"alignment source/stems binding")
+        sap.need(isinstance(alignment_recipe,dict) and alignment_recipe.get("kind") in ("CONTROLLED_SYNTHETIC_FULL_ALIGNMENT","UNQUALIFIED_NATIVE_STEM_ALIGNMENT","QUALIFIED_HISTORICAL_R29_COMMON_COORDINATES","QUALIFIED_LIVE_STAGE_MAJOR_COMMON_COORDINATES") and alignment_recipe.get("source_sha256")==self.desc["source"]["content_sha256"] and alignment_recipe.get("stems")==p["stems"],"alignment source/stems binding")
         aligned=alignment_recipe["kind"]!="UNQUALIFIED_NATIVE_STEM_ALIGNMENT"
         if alignment_recipe["kind"]=="QUALIFIED_HISTORICAL_R29_COMMON_COORDINATES":
             from historical_alignment import HistoricalAlignment
             sap.need(isinstance(qualification,HistoricalAlignment) and qualification.recipe==alignment_recipe and qualification.stages is self.stages,"historical alignment resolver required")
+            self.alignment_resolver=qualification.resolve
+        elif alignment_recipe["kind"]=="QUALIFIED_LIVE_STAGE_MAJOR_COMMON_COORDINATES":
+            from live_alignment import LiveAlignment
+            sap.need(isinstance(qualification,LiveAlignment) and qualification.recipe==alignment_recipe and qualification.stages is self.stages,"live alignment resolver required")
             self.alignment_resolver=qualification.resolve
         elif aligned:
             sap.need(p.get("status")=="CONTROLLED_SYNTHETIC_STEMS","synthetic alignment cannot qualify estimated stems")
