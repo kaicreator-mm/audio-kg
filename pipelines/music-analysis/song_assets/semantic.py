@@ -9,6 +9,48 @@ from pathlib import Path
 import numpy as np
 import sap
 
+def event_summary(rows,frame_count):
+    """Full-artifact candidate statistics, not inferred listening or truth.
+    Intervals use a union so overlapping ASR routes cannot inflate coverage.
+    No lyric strings, waveform samples or speaker-identifying descriptors.
+    """
+    from collections import Counter
+    def counts(values):
+        return dict(sorted(Counter(values).items()))
+    def union(selected):
+        spans=sorted((r["start_frame"],r["end_frame"]) for r in selected
+                     if r["end_frame"] is not None)
+        end=total=0
+        for a,b in spans:
+            sap.need(0<=a<b<=frame_count,"summary interval")
+            total+=max(0,b-max(a,end));end=max(end,b)
+        return total
+    def quantiles(values):
+        return {k:float(v) for k,v in zip(("p10","median","p90"),np.quantile(values,[.1,.5,.9]))} if values else None
+    if not rows:return None
+    kind=rows[0]["kind"]
+    if any(r["record_type"]!="event" or r["kind"]!=kind for r in rows):return None
+    facts={"kind":kind,"state":"FULL_ARTIFACT_CANDIDATE_STATISTICS",
+           "record_count":len(rows),"state_counts":counts(r["state"] for r in rows),
+           "source_frame_count":frame_count}
+    if kind=="chord":
+        labeled=[r for r in rows if r["value"]["label"] is not None and r["state"]=="CANDIDATE"]
+        facts.update(labeled_count=len(labeled),labeled_frames=union(labeled),
+                     analyzed_frames=union(rows),label_counts=counts(r["value"]["label"] for r in labeled))
+    elif kind=="beat":
+        facts["bpm_candidate_quantiles"]=quantiles([r["value"]["bpm"] for r in rows if r["value"]["bpm"] is not None])
+    elif kind=="note":
+        facts.update(midi_candidate_quantiles=quantiles([r["value"]["midi"] for r in rows if r["value"]["midi"] is not None]),
+                     candidate_frames=union(rows))
+    elif kind=="lyric":
+        facts.update(candidate_frames=union(rows),alignment_counts=counts(r["value"]["alignment"] for r in rows),
+                     text_state_counts=counts(r["value"]["text_state"] for r in rows))
+    elif kind=="section":
+        facts.update(candidate_frames=union(rows),labeled_count=sum(r["value"]["label"] is not None for r in rows))
+    elif kind=="activity":
+        facts.update(analyzed_frames=union(rows),rms_quantiles=quantiles([r["value"]["rms"] for r in rows if r["value"]["rms"] is not None]))
+    return facts
+
 def brief(root,desc,*,max_records=12):
     """Deterministic, compact facts read from actual output files; no lyrics
     or voice arrays sent to a model by this function."""
@@ -19,7 +61,11 @@ def brief(root,desc,*,max_records=12):
         p=sap.safe(root,a["path"])
         sap.need(sap.file_sha(p)==a["sha256"],"brief artifact drift")
         if a["path"]=="quality.json":
-            q=sap.read_json(p).get("production_proxy",{})
+            quality=sap.read_json(p);q=quality.get("production_proxy",{})
+            abstentions=quality.get("asr_projection_abstentions",[])
+            if abstentions:
+                from collections import Counter
+                add(a,"json:/asr_projection_abstentions",{"state":"PROJECTION_DIAGNOSTICS_NOT_LYRIC_ACCURACY","rejected_count":len(abstentions),"reason_counts":dict(sorted(Counter(r["reason"] for r in abstentions).items()))})
             for k in ("crest_factor","one_second_rms_p10_p90_db"):
                 if q.get(k) is not None:add(a,"json:/production_proxy/"+k,{"metric":k,"value":q[k],"state":"MEASUREMENT_PROXY"})
         elif a["path"] in ("features/acoustic.npz","features/pitch.npz","features/timbre.npz"):
@@ -34,6 +80,8 @@ def brief(root,desc,*,max_records=12):
                     add(a,"npz:log_power_bands",{"window_count":len(f["frame"]),"band_count":int(f["log_power_bands"].shape[1]),"state":"SPECTRAL_DESCRIPTOR_NOT_SINGER_ID"})
         elif a["path"].endswith(".jsonl"):
             rows=[json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()]
+            summary=event_summary(rows,desc["timeline"]["frame_count"])
+            if summary is not None:add(a,"whole",summary)
             # Include exact selected records, not a pretend whole-song listening.
             chosen=rows if len(rows)<=max_records else [rows[i] for i in np.linspace(0,len(rows)-1,max_records,dtype=int)]
             for row in chosen:
@@ -50,7 +98,7 @@ def brief(root,desc,*,max_records=12):
     meta=sap.read_json(root/"metadata.json") if (root/"metadata.json").is_file() else {}
     return {"format":"sap-evidence-brief/1","content_sha256":desc["source"]["content_sha256"],"source_language":meta.get("language"),
         "timeline":desc["timeline"],"audio_access":"NOT_USED","cards":cards,
-        "limitations":["No actual listening; selected records are not whole-track coverage.","No verified source lyrics, phoneme alignment, singer identity or musical quality in this adapter.","No full lyric text or waveform arrays included."]}
+        "limitations":["No actual listening; whole-artifact statistics summarize available candidates, not ground truth; selected records are not whole-track coverage.","No verified source lyrics, phoneme alignment, singer identity or musical quality in this adapter.","No full lyric text or waveform arrays included."]}
 
 def validate_text_pair(response,evidence,contract,profile_sha,run_id,target_languages):
     """Accept only candidate text review/adaptation over exact supplied cards.
@@ -160,3 +208,4 @@ def semantic_parts(pair):
     for i,p in enumerate(pair["adaptation"]["plans"]):
         result.append(row("creative-adaptation","/plans/"+str(i),p["kind"],p["id"],p["title"],p["rationale"],{"target_language":p["target_language"],"target_style":p["target_style"],"source_language":p["source_language"],"readiness":p["readiness"],"plan_id":p["id"]}))
     return result
+

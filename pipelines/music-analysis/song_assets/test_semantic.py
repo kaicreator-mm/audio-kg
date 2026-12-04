@@ -28,3 +28,23 @@ class TestSemantic(unittest.TestCase):
             if mutation=="measurement":x["review"]["findings"][0].update(kind="OBSERVATION",epistemic="MEASUREMENT")
             if mutation=="verified":x["adaptation"]["plans"][0]["language_adaptation"].update(source_text_state="VERIFIED",alignment_state="QUALIFIED")
             with self.assertRaises(ValueError):semantic.validate_text_pair(x,ev,CONTRACT,"b"*64,"run",["zh"])
+
+    def test_full_event_summary_overlap_and_privacy(self):
+        def lyric(a,b,text):
+            return dict(record_type="event",kind="lyric",state="CANDIDATE",start_frame=a,end_frame=b,value=dict(alignment="INPUT_CHUNK",text_state="TEXT",text=text))
+        rows=[lyric(0,40,"PRIVATE"),lyric(20,70,"SECRET")]
+        result=semantic.event_summary(rows,100)
+        self.assertEqual(result["candidate_frames"],70)
+        self.assertEqual(result["record_count"],2)
+        self.assertNotIn("PRIVATE",str(result))
+        self.assertNotIn("SECRET",str(result))
+        self.assertIsNone(semantic.event_summary([],100))
+
+    def test_full_chord_summary_abstains(self):
+        def chord(a,b,label,state):
+            return dict(record_type="event",kind="chord",state=state,start_frame=a,end_frame=b,value=dict(label=label))
+        result=semantic.event_summary([chord(0,20,"C:maj","CANDIDATE"),chord(20,100,None,"AMBIGUOUS")],100)
+        self.assertEqual(result["labeled_frames"],20)
+        self.assertEqual(result["analyzed_frames"],100)
+        self.assertEqual(result["label_counts"],{"C:maj":1})
+        self.assertEqual(result["state_counts"],{"AMBIGUOUS":1,"CANDIDATE":1})
