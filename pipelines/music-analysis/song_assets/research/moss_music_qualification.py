@@ -59,7 +59,20 @@ def run(root):
     config=MossMusicConfig.from_pretrained(w,local_files_only=True)
     config.language_config._attn_implementation="eager";config.audio_config._attn_implementation="eager"
     quant=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type="nf4",bnb_4bit_compute_dtype=torch.float16,bnb_4bit_use_double_quant=True,llm_int8_skip_modules=["audio_encoder","audio_adapter","deepstack_audio_merger_list","lm_head"])
-    model=MossMusicModel.from_pretrained(w,config=config,torch_dtype=torch.float16,quantization_config=quant,device_map={"":0},local_files_only=True,attn_implementation="eager").eval()
+    from bitsandbytes.nn import Linear4bit
+    model,loading_info=MossMusicModel.from_pretrained(w,config=config,torch_dtype=torch.float16,quantization_config=quant,device_map={"":0},local_files_only=True,attn_implementation="eager",output_loading_info=True)
+    model.eval()
+    if any(loading_info.get(k) for k in ("missing_keys","unexpected_keys","mismatched_keys","error_msgs")):
+        raise RuntimeError("checkpoint loading mismatch: "+str(loading_info))
+    quantized=[n for n,m in model.named_modules() if isinstance(m,Linear4bit)]
+    expected={f"language_model.layers.{i}.{name}" for i in range(config.language_config.num_hidden_layers) for name in ("self_attn.q_proj","self_attn.k_proj","self_attn.v_proj","self_attn.o_proj","mlp.gate_proj","mlp.up_proj","mlp.down_proj")}
+    if set(quantized)!=expected or any(m.weight.quant_state is None for m in model.modules() if isinstance(m,Linear4bit)):
+        raise RuntimeError("unexpected quantized module coverage")
+    for prefix in ("audio_encoder","audio_adapter","deepstack_audio_merger_list","lm_head"):
+        if any(p.dtype!=torch.float16 for p in getattr(model,prefix).parameters()):
+            raise RuntimeError("excluded module precision: "+prefix)
+    load_details={"loading_info":loading_info,"quantized_layers":len(quantized),"excluded_modules_fp16":True}
+    print("QUANTIZATION_VERIFIED",load_details,flush=True)
     processor=MossMusicProcessor.from_pretrained(w,local_files_only=True,mel_config=MelConfig(mel_dtype=torch.float16),enable_time_marker=True)
     torch.cuda.synchronize();load_s=time.monotonic()-start
     print("LOAD_DONE",load_s,torch.cuda.memory_allocated(),torch.cuda.max_memory_allocated(),flush=True)
@@ -82,7 +95,7 @@ def run(root):
         text=processor.decode(generated[0,length:],skip_special_tokens=True)
         row={"clip":name,"input_sha256":sha(f) if audios else None,"input_tokens":length,"generated_tokens":int(generated.shape[1]-length),"wall_s":time.monotonic()-tick,"peak_allocated_bytes":torch.cuda.max_memory_allocated(),"peak_reserved_bytes":torch.cuda.max_memory_reserved(),"raw_response":text}
         results.append(row)
-        save(root/"moss-results.partial.json",{"revision":REVISION,"source_revision":SOURCE_REVISION,"quantization":"NF4 language linear; FP16 excluded audio and output modules","load_s":load_s,"question":QUESTION,"results":results,"acceptedClaims":0})
+        save(root/"moss-results.partial.json",{"revision":REVISION,"source_revision":SOURCE_REVISION,"quantization":"NF4 language linear; FP16 excluded audio and output modules","load_s":load_s,"load_details":load_details,"question":QUESTION,"results":results,"acceptedClaims":0})
         print("CASE_DONE",name,row["wall_s"],row["generated_tokens"],row["peak_reserved_bytes"],flush=True)
     (root/"moss-results.partial.json").replace(root/"moss-results.json")
 if __name__=="__main__":
