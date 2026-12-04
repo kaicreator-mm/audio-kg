@@ -60,6 +60,9 @@ class TestProjection(unittest.TestCase):
                 self.assertTrue(any(x["facts"].get("metric")=="rms_linear" for x in brief["cards"]))
                 self.assertTrue(any(x["facts"].get("state")=="YIN_ENERGY_GATED_CANDIDATE_NOT_VOICING" for x in brief["cards"]))
                 self.assertTrue(any(x["facts"].get("kind")=="VOCAL_REFERENCE" for x in brief["cards"]))
+                activity=sap.read_json(result/"evidence/stem-activity.json")
+                self.assertEqual(set(activity["tracks"]),sap.TRACKS)
+                self.assertTrue(any(x["artifact_id"]=="stem-activity" for x in brief["cards"]))
                 # An actual native waveform whose alignment is unqualified is
                 # kept but never promoted to a timed reference. Simulate cleanup
                 # of the producer work directory after both packages are sealed.
@@ -72,6 +75,7 @@ class TestProjection(unittest.TestCase):
                     p.unlink()
                 self.assertEqual(sap.verify(other),other.name)
                 self.assertFalse((other/"features/pitch.npz").exists())
+                self.assertFalse((other/"evidence/stem-activity.json").exists())
                 self.assertTrue((other/"evidence/native-stem-observations.json").is_file())
                 i=sap.ro(other/"manifest.sqlite")
                 try:

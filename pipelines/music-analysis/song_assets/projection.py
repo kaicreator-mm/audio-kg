@@ -309,6 +309,12 @@ class Builder:
             self.interval_candidates.append(dict(record_type="interval_asset",id=f"mix-section-{i}",kind="SECTION",track="mix",source_artifact_ids=["source-master"],start_frame=row["start_frame"],end_frame=row["end_frame"],recipe={"operation":"SLICE","recipe_sha256":self.methods["interval-render"]},state="CANDIDATE",provenance_id="mix-interval",quality={"status":"UNASSESSED","flags":["SECTION_BOUNDARY_CANDIDATE"],"scores":{"voiced_fraction":None,"clip_fraction":None,"residual_accompaniment":None}}))
     def finish(self,dest,*,semantic_runner=None):
         """Seal a scoped partial result; never promote missing semantic outputs."""
+        from stem_activity import measure
+        activity=measure(self.root,self.desc["artifacts"],self.N,self.R)
+        if activity is not None:
+            self.methods["stem-activity"]=activity["recipe_sha256"]
+            self.prov("stem-activity","stem-activity",[self.desc["source"]["content_sha256"],*[z["artifact_sha256"] for z in activity["tracks"].values()]])
+            self.json("stem-activity","evidence/stem-activity.json","arrangement","stem-activity",activity,"Multiscale RMS of aligned estimated stems; no section or instrument truth",{"track_count":len(activity["tracks"]),"change_count":sum(len(z["selected_changes"]) for z in activity["tracks"].values())})
         self.instrument_material()
         self.mix_material()
         if self.interval_candidates:
