@@ -96,7 +96,7 @@ def run_child(req_path,req_sha,config_path,config_sha,root,work,arm):
         elif name=='demucs':
             from demucs_resident import qualified_callbacks
             v,i=qualified_callbacks(mr,env['files']['model-receipt.json'],cfg['producer_files']['workers.py'],producer)
-            z=demucs_phase(root,work,inputs,mr,v,i,runtime,timing=acc,max_seconds=ms,max_bytes=mb)
+            z=demucs_phase(root,work,inputs,mr,v,i,runtime,timing=acc,max_seconds=ms,max_bytes=mb,coordinate_runtime=env.get('coordinate_runtime'))
         elif name=='omni':
             import soundfile as sf
             from omni_resident import verify_assets,load_omni,infer

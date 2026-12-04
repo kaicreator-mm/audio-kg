@@ -85,3 +85,64 @@ def qualified_callbacks(root,expected_receipt,expected_worker,producer_dir):
         require(sha(P(demucs.separate.__file__))==PACKAGE_PINS['separate.py'],'loaded module pin')
         demucs.separate.main(args)
     return verify,invoke
+
+
+def coordinate_inventory():
+    """Pin the installed Python model implementation and package identities.
+    No import of torch/model, no claim of complete binary attestation."""
+    packages={}
+    for name in ("demucs","torch","torchaudio","julius","numpy"):
+        d=md.distribution(name)
+        records=[f for f in d.files or [] if str(f).endswith(".dist-info/RECORD")]
+        require(len(records)==1,"coordinate package RECORD: "+name)
+        q={"version":d.version,"record_sha256":sha(d.locate_file(records[0]))}
+        if name=="demucs":
+            q["python_files"]={str(f):sha(d.locate_file(f)) for f in d.files or [] if str(f).startswith("demucs/") and str(f).endswith(".py")}
+            require(len(q["python_files"])>0,"Demucs source inventory missing")
+            for n,h in PACKAGE_PINS.items():require(q["python_files"].get("demucs/"+n)==h,"Demucs pinned package source")
+        packages[name]=q
+    return {"format":"demucs-coordinate-runtime/1","packages":packages}
+
+def coordinate_trace(expected,tracks,invoke,args):
+    """Observe the actual load_track call in the existing native CLI.
+    Pass original values through unchanged. Record fallback/PCM mismatch
+    as unqualified evidence, not a model error or an alignment assertion."""
+    import numpy as np,torch,demucs.separate as s
+    require(coordinate_inventory()==expected,"coordinate runtime drift")
+    bound={str(P(p).resolve()):(sid,h) for sid,p,h in tracks}
+    rows={};routes=[]
+    old_load,old_read,old_fallback=s.load_track,s.AudioFile.read,s.ta.load
+    def read(self,*a,**kw):
+        y=old_read(self,*a,**kw);routes.append("DEMUCS_AUDIOFILE_FFMPEG_SUCCESS");return y
+    def fallback(*a,**kw):
+        routes.append("TORCHAUDIO_FALLBACK");return old_fallback(*a,**kw)
+    def load(track,channels,samplerate):
+        key=str(P(track).resolve());require(key in bound,"unexpected native loader input")
+        sid,h=bound[key];require(sid not in rows and sha(track)==h,"loader input pin")
+        routes.clear();y=old_load(track,channels,samplerate)
+        row={"input_sha256":h,"routes":list(routes),"rate_hz":samplerate,"channels":channels,
+             "loaded_frames":int(y.shape[-1]),"normalized_pcm_exact":False}
+        with wave.open(str(track),"rb") as f:
+            n=f.getnframes();row["input_frames"]=n
+            if (f.getframerate(),f.getnchannels(),f.getsampwidth(),f.getcomptype())==(44100,2,2,"NONE") and (channels,samplerate)==(2,44100) and tuple(y.shape)==(2,n) and y.device.type=="cpu" and y.dtype==torch.float32:
+                good=True
+                for lo in range(0,n,65536):
+                    size=min(n-lo,65536);b=f.readframes(size)
+                    if len(b)!=size*4:good=False;break
+                    z=np.frombuffer(b,dtype="<i2").reshape(size,2).T.astype("float32")/32768
+                    if not torch.equal(y[:,lo:lo+size],torch.from_numpy(z)):good=False;break
+                row["normalized_pcm_exact"]=good
+        rows[sid]=row
+        return y
+    s.load_track,s.AudioFile.read,s.ta.load=load,read,fallback
+    try:invoke(args)
+    finally:s.load_track,s.AudioFile.read,s.ta.load=old_load,old_read,old_fallback
+    require(set(rows)=={sid for sid,_,_ in tracks},"native loader observation coverage")
+    require(coordinate_inventory()==expected,"coordinate runtime post drift")
+    return {"format":"demucs-live-coordinate-observation/1","runtime":expected,
+            "tracks":rows,"alignment_qualified":False,"scope":"ACTUAL_LOADER_OBSERVATION_NOT_ACOUSTIC_FIDELITY"}
+
+if __name__=="__main__":
+    import sys
+    require(sys.argv[1:]==["--coordinate-inventory"],"inventory only")
+    print(json.dumps(coordinate_inventory(),sort_keys=True,separators=(",",":")))

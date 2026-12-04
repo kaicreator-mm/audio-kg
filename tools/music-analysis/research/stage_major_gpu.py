@@ -33,7 +33,7 @@ def cuda_peaks():
         torch.cuda.synchronize()
         return {'max_memory_allocated_bytes':torch.cuda.max_memory_allocated(),'max_memory_reserved_bytes':torch.cuda.max_memory_reserved(),'device_total_memory_bytes':torch.cuda.get_device_properties(0).total_memory}
     except Exception:return None
-def demucs_phase(root,work,inputs,model_root,verify,invoke,runtime,timing=None,max_seconds=120,max_bytes=64*1024**2):
+def demucs_phase(root,work,inputs,model_root,verify,invoke,runtime,timing=None,max_seconds=120,max_bytes=64*1024**2,coordinate_runtime=None):
     from demucs_resident import run_native,MODEL
     tracks=ordered(inputs,'separation_input',root,max_seconds,max_bytes)
     require(all(p.stem==sid for sid,p,h in tracks),'native output naming')
@@ -50,7 +50,11 @@ def demucs_phase(root,work,inputs,model_root,verify,invoke,runtime,timing=None,m
         def app(*a,**k):
             z,ns=timed(apply,*a,**k);acc['apply_ns'].append(ns);return z
         s.get_model_from_args,s.apply_model=get,app;acc['instrumented']=True
-        try:invoke(args)
+        try:
+            if coordinate_runtime is None:invoke(args)
+            else:
+                from demucs_resident import coordinate_trace
+                acc["coordinate_observation"]=coordinate_trace(coordinate_runtime,tracks,invoke,args)
         finally:s.get_model_from_args,s.apply_model=load,apply
     r,native=timed(run_native,model_root,dest,[{'path':str(p),'sha256':h} for sid,p,h in tracks],v,i,max_seconds)
     require(len(r['tracks'])==len(tracks),'native result coverage')
@@ -62,7 +66,13 @@ def demucs_phase(root,work,inputs,model_root,verify,invoke,runtime,timing=None,m
             q=dest/MODEL/sid/(stem+'.wav')
             require(sha(q)==row['stems'][stem]['sha256'],'stem drift')
             outputs[sid][stem]=str(q)
-    record(timing,phase='demucs',tracks=[sid for sid,_,_ in tracks],instrumented=acc['instrumented'],model_load_count=len(acc['model_load_ns']) if acc['instrumented'] else None,model_load_ns=sum(acc['model_load_ns']) if acc['model_load_ns'] else None,apply_ns=acc['apply_ns'],native_call_ns=native,outer_verify_ns=acc['verify_ns'],cuda=cuda_peaks())
+    # Bind loader observations to the exact output waveform pins returned
+    # by run_native; the outer request/result and supervision remain authoritative.
+    coordinate=acc.get("coordinate_observation")
+    if coordinate is not None:
+        for (sid,p,h),row in zip(tracks,r["tracks"]):
+            coordinate["tracks"][sid]["stems"]=row["stems"]
+    record(timing,coordinate_observation=coordinate,phase='demucs',tracks=[sid for sid,_,_ in tracks],instrumented=acc['instrumented'],model_load_count=len(acc['model_load_ns']) if acc['instrumented'] else None,model_load_ns=sum(acc['model_load_ns']) if acc['model_load_ns'] else None,apply_ns=acc['apply_ns'],native_call_ns=native,outer_verify_ns=acc['verify_ns'],cuda=cuda_peaks())
     return {'runtime':runtime,'terminal':digest(r),'outputs':outputs}
 def omni_phase(root,work,inputs,model_root,receipt,card_sha,target,runtime,verify,load,infer,sf,timing=None,max_seconds=120,max_bytes=64*1024**2):
     tracks=ordered(inputs,'vocal16',root,max_seconds,max_bytes);extra={} if max_seconds==120 else {'max_seconds':max_seconds}   # accepted adapters keep their call shape

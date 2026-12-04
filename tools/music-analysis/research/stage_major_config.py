@@ -65,7 +65,13 @@ def gpu_env(s,name):
     except subprocess.CalledProcessError as e:raise ValueError('package metadata query failed: '+name+' '+(e.stderr or '')[-200:]) from None
     actual=json.loads(out)
     require(all(actual['packages'][k]==v for k,v in receipt['packages'].items()),'package drift vs receipt: '+name)
-    return {'root':str(root),'python':str(python),'python_sha256':sha(python),'python_version':'.'.join(map(str,actual['python'])),'packages':actual['packages'],'files':files,'models':models}
+    out={'root':str(root),'python':str(python),'python_sha256':sha(python),'python_version':'.'.join(map(str,actual['python'])),'packages':actual['packages'],'files':files,'models':models}
+    if name=='demucs_whisper':
+        # Execute only the metadata inventory entry in the exact model venv.
+        q=subprocess.run([str(python),'-I','-B',str(P(__file__).resolve().parent/'demucs_resident.py'),'--coordinate-inventory'],check=True,capture_output=True,text=True,timeout=30)
+        out['coordinate_runtime']=json.loads(q.stdout)
+        require(out['coordinate_runtime'].get('format')=='demucs-coordinate-runtime/1','coordinate inventory')
+    return out
 def build(s,head,tree,worktree=None,generator=None):
     check_spec(s);os.umask(0o077)
     worktree=P(worktree or P(__file__).resolve().parents[3]).resolve();git_identity(worktree,head,tree)
