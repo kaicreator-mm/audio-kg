@@ -117,7 +117,7 @@ def verify_permission(desc,receipt_resolver=None):
     for use,grant in desc["rights"].items():
         if grant["status"]=="PERMITTED":
             need(receipt_resolver is not None and receipt_resolver(desc["source"]["content_sha256"],use,grant["receipt_sha256"]) is True,"unresolved permission receipt")
-def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None,source_clock=None,semantic_resolver=None):
+def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None,source_clock=None,semantic_resolver=None,alignment_resolver=None):
     validator(contract,"manifest.schema.json").validate(desc)
     plan=load_plan(root,desc,contract);verify_permission(desc,receipt_resolver)
     N=desc["timeline"]["frame_count"];R=desc["timeline"]["sample_rate_hz"]
@@ -201,6 +201,10 @@ def validate(root,desc,summaries,parts,contract,receipt_resolver=None,*,source_p
                     need(t.dtype==np.int64 and h.dtype==np.float32 and v.dtype==np.bool_ and e.dtype==np.float32 and t.ndim==1 and t.shape==h.shape==v.shape==e.shape and len(t)>0,"pitch shape")
                     need((t>=0).all() and (t<N).all() and (np.diff(t)>0).all() and (e>=0).all() and (h[v]>0).all() and (h[~v]==0).all(),"pitch mask/bounds")
                 feature_keys[a["id"]]={k:tuple(f[k].shape) for k in f.files}
+    # Native aligned waveform geometry must be authenticated by its own
+    # scope resolver; recipe hashes alone cannot qualify native estimates.
+    if "evidence/stage-links.json" in paths and any(a["waveform"] and a["waveform"]["mapping"]=="ALIGNED_FULL" for a in arts.values()):
+        need(alignment_resolver is not None and alignment_resolver(root,desc,plan) is True,"native alignment qualification required")
     semantic_paths={"evidence/song-review.json","evidence/creative-adaptation.json","evidence/semantic-run.json"}
     if semantic_paths & set(paths):
         need(semantic_paths <= set(paths) and semantic_resolver is not None and semantic_resolver(root,desc,plan,parts) is True,"semantic pair/run binding")
@@ -365,11 +369,11 @@ def verify(root,expected_seal=None):
         need(read_json(root/"seal.json")==seal_value(root,db),"seal mismatch")
         return p[0]
     finally:db.close()
-def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None,source_clock=None,semantic_resolver=None):
+def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None,source_clock=None,semantic_resolver=None,alignment_resolver=None):
     """Only private fresh staging; no overwrite of published results."""
     root,dest,contract=map(P,(root,dest,contract))
     need(root.is_dir() and not root.is_symlink() and not (inventory(root)&ENTRIES),"fresh staging")
-    validate(root,desc,summaries,parts,contract,receipt_resolver,source_path=source_path,stage_resolver=stage_resolver,source_clock=source_clock,semantic_resolver=semantic_resolver)
+    validate(root,desc,summaries,parts,contract,receipt_resolver,source_path=source_path,stage_resolver=stage_resolver,source_clock=source_clock,semantic_resolver=semantic_resolver,alignment_resolver=alignment_resolver)
     bid=index(root,desc,summaries,parts,contract)
     db=ro(root/"manifest.sqlite")
     try:

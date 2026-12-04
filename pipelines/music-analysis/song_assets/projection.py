@@ -100,7 +100,7 @@ class Builder:
         self.meta={"content_sha256":h,"features":{}}
         self.quality={"projection_omissions":{},"stage_status":{n:x["payload"].get("status") for n,x in self.obs.items()},"limitations":["candidate technical data, not verified music or singer identity"]}
         if source_clock is not None:self.quality["native_clock"]=source_clock.receipt
-        self.interval_candidates=[]
+        self.interval_candidates=[];self.alignment_resolver=None
         self.parts=[];self.summaries={"package":{},"components":{},"artifacts":{}}
         self.prov("projection","projection",[h])
         for n,x in self.obs.items():self.prov(n,n,[h,x["payload_sha256"]])
@@ -162,14 +162,14 @@ class Builder:
         # stem-local observations, but do not label local offsets as source frames.
         stem_stages={n:v for n,v in self.obs.items() if n in ("arrangement","vocal_pitch","asr_omni","asr_whisper","association_omni","association_whisper")}
         aligned=all(any(a["id"]==k and a["waveform"] and a["waveform"]["mapping"]=="ALIGNED_FULL" for a in self.desc["artifacts"]) for k in sap.TRACKS)
-        if stem_stages and not aligned:
-            native={"format":"sap-native-stem-observations/1","content_sha256":self.desc["source"]["content_sha256"],"timebase":"NATIVE_STEM_OR_DECODER_LOCAL_UNQUALIFIED","stages":stem_stages,"acceptedClaims":0}
+        if stem_stages:
+            native={"format":"sap-native-stem-observations/1","content_sha256":self.desc["source"]["content_sha256"],"timebase":"NATIVE_STEM_OR_DECODER_LOCAL_UNQUALIFIED" if not aligned else "NATIVE_LOCAL_WITH_QUALIFIED_COMMON_COORDINATES","stages":stem_stages,"acceptedClaims":0}
             self.json("native-stem-observations","evidence/native-stem-observations.json","evidence","projection",native,"Native stem/ASR candidates retained; no source-frame alignment asserted",{"stage_count":len(stem_stages)})
             for stage,comp in (("vocal_pitch","melody"),("arrangement","arrangement"),("asr_omni","lyrics"),("asr_whisper","lyrics")):
                 if stage in stem_stages:
                     c=self.desc["components"][comp]
                     if "native-stem-observations" not in c["artifacts"]:c["artifacts"].append("native-stem-observations")
-                    c.update(status="PARTIAL",reason="native stem-local data preserved; source-time alignment unqualified")
+                    c.update(status="PARTIAL",reason="native candidates preserved; "+("qualified common coordinate geometry, not acoustic truth" if aligned else "source-time alignment unqualified"))
         p=self.obs.get("vocal_pitch",{}).get("payload") if aligned else None
         if p:
             f=[(self.frame(t),hz,rms) for t,hz,rms in p.get("frames",[]) if 0<=self.frame(t)<self.N]
@@ -187,22 +187,34 @@ class Builder:
             name="asr_"+backend;p=self.obs.get(name,{}).get("payload") if aligned else None
             if p:
                 for i,z in enumerate(p.get("segments",[])):
-                    if not z.get("text","").strip():continue
+                    if not z.get("text","").strip():
+                        self.quality.setdefault("asr_projection_abstentions",[]).append({"stage":name,"segment":i,"reason":"EMPTY_TEXT_NOT_NO_SINGING"});continue
+                    if backend=="whisper" and (z.get("compression_ratio",0)>2.4 or z.get("no_speech_prob",0)>.6 and z.get("avg_logprob",0)<-1):
+                        self.quality.setdefault("asr_projection_abstentions",[]).append({"stage":name,"segment":i,"reason":"DECODER_DIAGNOSTIC_REJECTED"});continue
                     row=self.event(name,"lyric",i,z["start"],z["end"],{"text":z["text"],"language":None,"granularity":"CHUNK","alignment":"INPUT_CHUNK" if p.get("time_kind")=="input_chunk_only" else "DECODER_SEGMENT" if p.get("time_kind")=="decoder_segment_candidate" else "NONE","text_state":"TEXT"},"vocals")
                     if row:lyric.append(row)
         if lyric:self.records("lyrics","events/lyrics.jsonl","lyrics",lyric[0]["provenance_id"],lyric,"Separate native ASR candidates; no syllable alignment")
         p=self.obs.get("production",{}).get("payload")
         if p:self.quality["production_proxy"]=p
-    def retain(self,stems,alignment_recipe):
+    def retain(self,stems,alignment_recipe,*,qualification=None):
         """Only actual pinned separation bytes, or controlled fixture with
         independently constructed alignment. No inferred alignment from length.
         The production caller must supply a qualified alignment recipe.
         """
         p=self.obs.get("separation",{}).get("payload")
         sap.need(p is not None and set(stems)==sap.TRACKS and set(p["stems"])==sap.TRACKS,"separation scope")
-        sap.need(isinstance(alignment_recipe,dict) and alignment_recipe.get("kind") in ("CONTROLLED_SYNTHETIC_FULL_ALIGNMENT","UNQUALIFIED_NATIVE_STEM_ALIGNMENT") and alignment_recipe.get("source_sha256")==self.desc["source"]["content_sha256"] and alignment_recipe.get("stems")==p["stems"],"alignment source/stems binding")
-        aligned=alignment_recipe["kind"]=="CONTROLLED_SYNTHETIC_FULL_ALIGNMENT"
-        sap.need(not aligned or p.get("status")=="CONTROLLED_SYNTHETIC_STEMS","synthetic alignment cannot qualify estimated stems")
+        sap.need(isinstance(alignment_recipe,dict) and alignment_recipe.get("kind") in ("CONTROLLED_SYNTHETIC_FULL_ALIGNMENT","UNQUALIFIED_NATIVE_STEM_ALIGNMENT","QUALIFIED_HISTORICAL_R29_COMMON_COORDINATES") and alignment_recipe.get("source_sha256")==self.desc["source"]["content_sha256"] and alignment_recipe.get("stems")==p["stems"],"alignment source/stems binding")
+        aligned=alignment_recipe["kind"]!="UNQUALIFIED_NATIVE_STEM_ALIGNMENT"
+        if alignment_recipe["kind"]=="QUALIFIED_HISTORICAL_R29_COMMON_COORDINATES":
+            from historical_alignment import HistoricalAlignment
+            sap.need(isinstance(qualification,HistoricalAlignment) and qualification.recipe==alignment_recipe and qualification.stages is self.stages,"historical alignment resolver required")
+            self.alignment_resolver=qualification.resolve
+        elif aligned:
+            sap.need(p.get("status")=="CONTROLLED_SYNTHETIC_STEMS","synthetic alignment cannot qualify estimated stems")
+            def fixture_resolver(root,desc,plan):
+                current=self.stages.snapshot()["separation"]["payload"]
+                return current["status"]=="CONTROLLED_SYNTHETIC_STEMS" and current["stems"]==alignment_recipe["stems"] and sap.read_json(root/"quality.json")["alignment_recipe"]==alignment_recipe and plan["methods"]["aligned-stems"]==sap.digest(sap.canonical(alignment_recipe)) and {a["waveform"]["track"]:a["sha256"] for a in desc["artifacts"] if a["waveform"] and a["waveform"]["mapping"]=="ALIGNED_FULL"}==current["stems"]
+            self.alignment_resolver=fixture_resolver
         self.methods["aligned-stems"]=sap.digest(sap.canonical(alignment_recipe))
         self.prov("aligned-stems","aligned-stems",[self.desc["source"]["content_sha256"],*p["stems"].values()])
         self.quality["alignment_recipe"]=alignment_recipe
@@ -216,7 +228,7 @@ class Builder:
             w=dict(track=track,sample_rate_hz=info.samplerate,channels=info.channels,frame_count=info.frames,encoding=encoding,mapping="ALIGNED_FULL" if aligned else "UNKNOWN",recipe_sha256=self.methods["aligned-stems"])
             sap.validate_wave(dst,w,self.N,self.R)
             sap.need(sap.file_sha(dst)==p["stems"][track],"retained stem bytes drift")
-            self.add(track,rel,"stems","aligned-stems","Retained exact "+track+" waveform; "+("controlled fixture alignment" if aligned else "alignment unqualified"),{"frames":info.frames,"mapping":w["mapping"]},w)
+            self.add(track,rel,"stems","aligned-stems","Retained exact "+track+" waveform; "+("qualified common coordinate geometry" if aligned else "alignment unqualified"),{"frames":info.frames,"mapping":w["mapping"]},w)
         if aligned:self.desc["components"]["stems"].update(status="AVAILABLE",reason=None)
         else:self.desc["components"]["stems"].update(status="PARTIAL",reason="actual stems retained; source-time alignment unqualified")
     def vocal_material(self):
@@ -238,13 +250,41 @@ class Builder:
             start=round(Fraction(lo*self.R,S));end=round(Fraction(hi*self.R,S))
             if not 0<=start<end<=self.N:continue
             frames.append(start);rms.append(e);envelopes.append(band);regions.append((e,start,end))
-        if not frames:return
+        if not frames:
+            self.quality["vocal_material_abstention"]="NO_ENERGY_ELIGIBLE_WINDOWS_NOT_NO_SINGING";return
         self.array("timbre","features/timbre.npz","timbre","timbre",{"frame":np.array(frames,"<i8"),"rms":np.array(rms,"<f4"),"log_power_bands":np.asarray(envelopes,"<f4")},{"frame":"source-frame","rms":"linear","log_power_bands":"log1p FFT power"},{"frame":["window"],"rms":["window"],"log_power_bands":["window","frequency_bin_group"]},"Vocal-stem spectral envelope candidates; not disentangled timbre",{"limitations":["energy selection, not singer/voicing/bleed qualification"],"fft":2048,"sample_rate_hz":S})
         self.prov("interval-render","interval-render",[a["sha256"]])
         clips=[]
         for i,(e,start,end) in enumerate(sorted(regions,key=lambda z:(-z[0],z[1]))[:8]):
             clips.append(dict(record_type="interval_asset",id=f"vocal-ref-{i}",kind="VOCAL_REFERENCE",track="vocals",source_artifact_ids=["vocals"],start_frame=start,end_frame=end,recipe={"operation":"SLICE","recipe_sha256":self.methods["interval-render"]},state="CANDIDATE",provenance_id="interval-render",quality={"status":"UNASSESSED","flags":["ENERGY_SELECTED","NOT_VOICING_VERIFIED"],"scores":{"voiced_fraction":None,"clip_fraction":None,"residual_accompaniment":None}}))
         self.interval_candidates.extend(clips)
+    def instrument_material(self):
+        """Bounded, energy/clipping-screened estimated stem excerpts. No
+        exact instrument, verified phrase/beat-loop or isolated source claim."""
+        arts={a["id"]:a for a in self.desc["artifacts"] if a["waveform"] and a["waveform"]["mapping"]=="ALIGNED_FULL"}
+        if not sap.TRACKS<=set(arts):return
+        keys=("bass","drums","other")
+        self.methods["instrument-material"]=sap.digest(sap.canonical({"format":"sap-instrument-reference/1","window_seconds":4,"max_per_track":3,"min_rms":.005,"max_clip_fraction":.001,"selection":"nonoverlapping energy ranked"}))
+        self.prov("instrument-material","instrument-material",[arts[k]["sha256"] for k in keys])
+        self.quality["instrument_material"]={}
+        for track in (*keys,"accompaniment"):
+            ids=list(keys) if track=="accompaniment" else [track]
+            S=arts[ids[0]]["waveform"]["sample_rate_hz"];M=arts[ids[0]]["waveform"]["frame_count"]
+            from contextlib import ExitStack
+            regions=[]
+            with ExitStack() as stack:
+                fs=[stack.enter_context(sf.SoundFile(self.root/arts[k]["path"])) for k in ids]
+                for lo in range(0,M,4*S):
+                    hi=min(M,lo+4*S)
+                    if hi-lo<S:continue
+                    values=[f.read(hi-lo,dtype="float32",always_2d=True) for f in fs]
+                    y=values[0] if len(values)==1 else np.sum(values,axis=0,dtype="float32")
+                    e=float(np.sqrt(np.mean(y.astype("float64")**2)));clip=float(np.mean(np.abs(y)>=.999))
+                    a=round(Fraction(lo*self.R,S));b=round(Fraction(hi*self.R,S))
+                    if e>=.005 and clip<=.001 and 0<=a<b<=self.N:regions.append((e,a,b,clip))
+            self.quality["instrument_material"][track]={"eligible_windows":len(regions),"selected_windows":min(3,len(regions))}
+            for i,(e,a,b,clip) in enumerate(sorted(regions,key=lambda z:(-z[0],z[1]))[:3]):
+                self.interval_candidates.append(dict(record_type="interval_asset",id=f"{track}-reference-{i}",kind="SECTION",track=track,source_artifact_ids=ids,start_frame=a,end_frame=b,recipe={"operation":"SLICE" if len(ids)==1 else "SUM_ALIGNED_STEMS","recipe_sha256":self.methods["interval-render"]},state="CANDIDATE",provenance_id="instrument-material",quality={"status":"SCREENED","flags":["ENERGY_CLIPPING_SCREEN_ONLY","FIXED_WINDOW_NOT_VERIFIED_PHRASE_OR_LOOP"],"scores":{"voiced_fraction":None,"clip_fraction":clip,"residual_accompaniment":None}}))
     def mix_material(self):
         """Virtual source-master references for candidate sections. No audio copy,
         no invented bar grid/section labels; original must resolve at readback."""
@@ -261,6 +301,7 @@ class Builder:
             self.interval_candidates.append(dict(record_type="interval_asset",id=f"mix-section-{i}",kind="SECTION",track="mix",source_artifact_ids=["source-master"],start_frame=row["start_frame"],end_frame=row["end_frame"],recipe={"operation":"SLICE","recipe_sha256":self.methods["interval-render"]},state="CANDIDATE",provenance_id="mix-interval",quality={"status":"UNASSESSED","flags":["SECTION_BOUNDARY_CANDIDATE"],"scores":{"voiced_fraction":None,"clip_fraction":None,"residual_accompaniment":None}}))
     def finish(self,dest,*,semantic_runner=None):
         """Seal a scoped partial result; never promote missing semantic outputs."""
+        self.instrument_material()
         self.mix_material()
         if self.interval_candidates:
             self.records("intervals","assets/intervals.jsonl","intervals","interval-render",self.interval_candidates,"Virtual source/stem candidate intervals; use qualification unknown")
@@ -299,7 +340,7 @@ class Builder:
         self.summaries["package"]={"summary_md":"Scoped candidate music assets; no verified claims","summary_json":{"native_stage_count":len(links["stages"]),"duration_frames":self.N}}
         for k,c in self.desc["components"].items():
             self.summaries["components"][k]={"summary_md":c["status"]+" — "+str(c["reason"] or "actual files present"),"summary_json":{"artifact_count":len(c["artifacts"])}}
-        return sap.publish(self.root,dest,self.desc,self.summaries,self.parts,self.contract,source_path=self.source,stage_resolver=self.stages.resolve,source_clock=self.source_clock,semantic_resolver=semantic_resolver)
+        return sap.publish(self.root,dest,self.desc,self.summaries,self.parts,self.contract,source_path=self.source,stage_resolver=self.stages.resolve,source_clock=self.source_clock,semantic_resolver=semantic_resolver,alignment_resolver=self.alignment_resolver)
 
 def read_interval(package,part_id,*,source_path=None):
     """Internal technical readback of verified package, not an authorization
