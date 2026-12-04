@@ -315,6 +315,17 @@ class Builder:
             self.methods["stem-activity"]=activity["recipe_sha256"]
             self.prov("stem-activity","stem-activity",[self.desc["source"]["content_sha256"],*[z["artifact_sha256"] for z in activity["tracks"].values()]])
             self.json("stem-activity","evidence/stem-activity.json","arrangement","stem-activity",activity,"Multiscale RMS of aligned estimated stems; no section or instrument truth",{"track_count":len(activity["tracks"]),"change_count":sum(len(z["selected_changes"]) for z in activity["tracks"].values())})
+        from harmony_evidence import measure as measure_harmony
+        import json
+        chord_path=self.root/"events/chords.jsonl"
+        chords=[json.loads(line) for line in chord_path.read_text(encoding="utf-8").splitlines()] if chord_path.is_file() else []
+        harmony=measure_harmony(self.root,self.desc["artifacts"],self.N,self.R,chords)
+        if harmony is not None:
+            self.methods["accompaniment-harmony"]=harmony["recipe_sha256"]
+            pins=[self.desc["source"]["content_sha256"],*harmony["stem_pins"].values()]
+            if chord_path.is_file():pins.append(sap.file_sha(chord_path))
+            self.prov("accompaniment-harmony","accompaniment-harmony",pins)
+            self.json("accompaniment-harmony","evidence/accompaniment-harmony.json","harmony","accompaniment-harmony",harmony,"Accompaniment triad and independent bass pitch-class candidates; no verified harmony",harmony["summary"])
         self.instrument_material()
         self.mix_material()
         if self.interval_candidates:
