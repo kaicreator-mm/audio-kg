@@ -74,3 +74,21 @@ class TestSemantic(unittest.TestCase):
         self.assertIn("NOT_INDEPENDENT",result["bpm_value_semantics"])
         self.assertAlmostEqual(result["candidate_span_rate_bpm"],240/1.71)
         self.assertGreater(result["median_candidate_interval_bpm"],139)
+
+    def test_tempo_comparison_preserves_conflict_and_octave(self):
+        def card(a,l,f):
+            return dict(artifact_id=a,locator=l,start_frame=None,end_frame=None,facts=f)
+        beat=card("beats","whole",{"kind":"beat","bpm_candidate_quantiles":{"median":136.0},"candidate_span_rate_bpm":138.996,"median_candidate_interval_bpm":136.0})
+        pulse=card("quality","json:/decoded_acoustic_qa/pulse_periodicity",{"candidates":[{"bpm":69.837,"autocorrelation":.53},{"bpm":139.675,"autocorrelation":.438}]})
+        result=semantic.tempo_comparison([beat,pulse])
+        self.assertEqual(result["comparisons"]["native_global_copied"]["status"],"OUTSIDE_2_PERCENT")
+        self.assertEqual(result["comparisons"]["native_grid_span"]["status"],"WITHIN_2_PERCENT")
+        self.assertTrue(result["native_estimates_share_producer"])
+        self.assertEqual(len(result["source_refs"]),2)
+        self.assertIsNone(semantic.tempo_comparison([beat]))
+        pulse["facts"]["candidates"]=[]
+        self.assertEqual(semantic.tempo_comparison([beat,pulse])["comparisons"]["native_global_copied"]["status"],"NO_PERIODICITY_CANDIDATE")
+        pulse["facts"]["candidates"]=[{"bpm":68.0,"autocorrelation":.5}]
+        row=semantic.tempo_comparison([beat,pulse])["comparisons"]["native_global_copied"]
+        self.assertEqual(row["status"],"WITHIN_2_PERCENT")
+        self.assertEqual(row["periodicity_multiplier"],2)
