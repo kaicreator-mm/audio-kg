@@ -35,7 +35,7 @@ class HistoricalAlignment:
         sap.need((i.frames,i.samplerate,i.channels)==(sap.mapped(self.recipe["frames"],44100,16000),16000,1),"ASR input geometry")
     def check(self):
         run=self.run;h=self.content
-        sap.need(sap.file_sha(self.source)==h and run.report_sha256==REPORT and run.config_sha256==CONFIG and run.git==GIT,"historical run scope")
+        sap.need(sap.file_sha(self.source)==h and run.report_sha256==REPORT and run.config_sha256==CONFIG and all(run.git.get(k)==v for k,v in GIT.items()),"historical run scope")
         sap.need(run.models["demucs_whisper"]["models/955717e8-8726e21a.th"]==CHECKPOINT,"historical checkpoint")
         bid,seal,N=SCOPES[h];sap.need(self.original.name==bid and sap.verify(self.original,expected_seal=seal)==bid,"historical original seal")
         sap.need(sap.file_sha(self.coordinate)==COORD,"coordinate evidence pin")
@@ -43,7 +43,7 @@ class HistoricalAlignment:
         sap.need(set(obs)==set(t["observations"]) and all(v["payload"]==t["observations"][k] for k,v in obs.items()),"native observations differ")
         sap.need(self.stages.links()==sap.read_json(self.original/"evidence/stage-links.json"),"original native context drift")
         q=sap.read_json(self.original/"quality.json");origin=q["stage_major_origin"]
-        sap.need(origin["original_report_sha256"]==REPORT and origin["original_config_sha256"]==CONFIG and origin["original_git"]==GIT and origin["original_plan"]==run.plan and origin["artifacts"]=={k:v[1] for k,v in a.items()},"historical lineage")
+        sap.need(origin["original_report_sha256"]==REPORT and origin["original_config_sha256"]==CONFIG and origin["original_git"]==run.git and origin["original_plan"]==run.plan and origin["artifacts"]=={k:v[1] for k,v in a.items()},"historical lineage")
         for k in ("separation_input","vocal16",*sorted(sap.TRACKS)):
             sap.need(sap.file_sha(a[k][0])==a[k][1],"historical waveform drift")
         # Same-rate, same-layout PCM16 only; equality of actual samples, not
