@@ -3,7 +3,7 @@ live stage-major arm. Actual supervised phase receipts, runtime, source and
 waveform bytes are required; no authorization from a diagnostic alone.
 This proves coordinate geometry only, not acoustic separation/event accuracy.
 """
-import sqlite3,tempfile
+import contextlib,tempfile
 from pathlib import Path
 import soundfile as sf
 import sap,unified
@@ -14,7 +14,7 @@ RULE="SAP_COMMON_COORDINATE_GEOMETRY_SAME_RATE_44100_STEREO"
 CHECKPOINT="8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4"
 def phase_evidence(run,report,name):
     work=run.root/("phase-"+name)
-    with sap.ro(run.root/"orchestration.sqlite") as db:
+    with contextlib.closing(sap.ro(run.root/"orchestration.sqlite")) as db:
         row=db.execute("select receipt from phase where name=?",(name,)).fetchone()
     sap.need(row is not None,"live phase missing")
     import json
