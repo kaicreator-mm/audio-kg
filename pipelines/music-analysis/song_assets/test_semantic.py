@@ -48,3 +48,21 @@ class TestSemantic(unittest.TestCase):
         self.assertEqual(result["analyzed_frames"],100)
         self.assertEqual(result["label_counts"],{"C:maj":1})
         self.assertEqual(result["state_counts"],{"AMBIGUOUS":1,"CANDIDATE":1})
+
+    def test_prompt_includes_frozen_schema_and_epistemic_scope(self):
+        import json
+        ev,out=self.fixture();captured=[]
+        def callback(raw):
+            captured.append(json.loads(raw))
+            return sap.canonical(out)
+        semantic.request_text_pair(callback,ev,CONTRACT,"b"*64,"run",["zh"])
+        p=captured[0]
+        self.assertEqual(p["prompt_version"],semantic.TEXT_PAIR_PROMPT_VERSION)
+        self.assertEqual(p["evidence"],ev)
+        self.assertEqual(p["response_schema"]["properties"]["review"],sap.read_json(CONTRACT/"song-review.schema.json"))
+        self.assertEqual(p["response_schema"]["properties"]["adaptation"],sap.read_json(CONTRACT/"creative-adaptation.schema.json"))
+        self.assertIn("You have NOT listened",p["task"])
+        self.assertIn("ASR interval union is not text accuracy",p["task"])
+        self.assertIn("Do not mistake analysis defects for defects in the song",p["task"])
+        self.assertIn("NEEDS_INPUT",p["task"])
+
