@@ -2,7 +2,7 @@
 producer. Opt-in local resolved-input API, not a new GPU admission/CLI path.
 Caller owns source authorization, producer deployment, locks, and guards.
 """
-import contextlib,os,shutil,tempfile
+import contextlib,os,shutil,tempfile,time
 from pathlib import Path
 import unified
 import sap,projection,catalog
@@ -15,14 +15,21 @@ class TrackAssets:
         sap.need(sap.file_sha(Path(unified.__file__).parent/"SHA256SUMS")==producer_manifest,"producer manifest drift")
         self.content=expected_sha;self.ref=source_ref;self.contract=Path(contract)
         self.producer_head=producer_head;self.manifest=producer_manifest
+        self.started_ns=time.monotonic_ns()
         self.clock=NativeClock(self.source,self.content,duration=duration)
+        self.clock_ns=time.monotonic_ns()-self.started_ns
         self.profile=profile;self.max_stem_bytes=max_stem_bytes;self.ids={}
         self.root.mkdir(mode=0o700,parents=True,exist_ok=False)
         self.stems=None;self.alignment=None;self.stage_major_origin=None
         self.active_stage=None;self.resume_package=Path(resume_package) if resume_package is not None else None
         self.reused_separation_identity=None
+        self.stage_started_ns=None;self.stage_elapsed_ns={};self.retention_ns=None
     def begin(self,name):
-        self.active_stage=name
+        # Separation has an early callback before the worker and a second
+        # callback before committing the observation. Include the worker.
+        if self.active_stage==name and self.stage_started_ns is not None:return
+        sap.need(self.active_stage is None,"overlapping native stage callbacks")
+        self.active_stage=name;self.stage_started_ns=time.monotonic_ns()
     def check_stage(self,name,key):
         if name=="separation" and self.reused_separation_identity is not None:
             sap.need(key==self.reused_separation_identity,"resume separation identity mismatch")
@@ -51,10 +58,13 @@ class TrackAssets:
         return paths
     def record(self,name,key):
         sap.need(name in projection.STAGES and sap.pin(key) and name not in self.ids,"native stage callback")
-        self.ids[name]=key;self.active_stage=None
+        sap.need(self.active_stage==name and self.stage_started_ns is not None,"native stage timing scope")
+        self.stage_elapsed_ns[name]=time.monotonic_ns()-self.stage_started_ns
+        self.ids[name]=key;self.active_stage=None;self.stage_started_ns=None
     def retain_stems(self,inp,stems,hashes,config):
         """Copy immediately after the exact native separation row is committed,
         before later ASR or temporary cleanup. No length-only alignment claim."""
+        retention_started_ns=time.monotonic_ns()
         sap.need(self.stems is None and "separation" in self.ids and set(stems)==set(hashes)==sap.TRACKS,"retention callback")
         inp=Path(inp);inp_sha=sap.file_sha(inp)
         paths={k:Path(p) for k,p in stems.items()}
@@ -78,6 +88,7 @@ class TrackAssets:
         except Exception as e:self.alignment["diagnostic"]={"qualification":"UNQUALIFIED","reason":"DIAGNOSTIC_FAILED","error_type":type(e).__name__}
         sap.put_json(stage/"receipt.json",self.alignment)
         fd=os.open(stage,os.O_RDONLY);os.fsync(fd);os.close(fd)
+        self.retention_ns=time.monotonic_ns()-retention_started_ns
     def finish(self,db,x,*,failure=None,dest,semantic_runner=None):
         self.clock.check_source(self.source)
         if not self.ids:return None
@@ -87,6 +98,15 @@ class TrackAssets:
             sap.need(native.ids==self.ids,"native completion context callback drift")
         else:native=projection.NativeStages(db,self.content,self.ids,unified.identity)
         b=projection.Builder(self.root/"package",self.source,self.ref,self.contract,self.producer_head,self.manifest,native,self.profile,source_clock=self.clock)
+        # Wall durations include native guards, worker startup and IO; do not
+        # label these as GPU kernel/inference time. Package publication latency
+        # is measured by the caller outside the immutable package.
+        b.quality["runtime_measurements"]={"clock_capture_wall_ns":self.clock_ns,
+            "stage_wall_ns":dict(self.stage_elapsed_ns),
+            "failed_stage_wall_ns":time.monotonic_ns()-self.stage_started_ns if failure is not None and self.stage_started_ns is not None else None,
+            "retention_and_alignment_diagnostic_wall_ns":self.retention_ns,
+            "elapsed_before_projection_wall_ns":time.monotonic_ns()-self.started_ns,
+            "scope":"NATIVE_WALL_CLOCK_NOT_GPU_KERNEL_TIME"}
         b.quality["producer_terminal"]={"status":"FAILED" if failure else "RETURNED","failure_type":type(failure).__name__ if failure else None,"committed_stages":sorted(self.ids),"failed_stage":self.active_stage if failure else None,"reused_separation_identity":self.reused_separation_identity}
         if self.stage_major_origin is not None:b.quality["stage_major_origin"]=self.stage_major_origin
         b.meta["language"]=x.profile["language"] if getattr(x,"profile",None) else None

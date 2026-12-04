@@ -33,7 +33,14 @@ class TestLifecycle(unittest.TestCase):
                 final=out["package"];self.assertEqual(sap.verify(final),final.name)
                 self.assertFalse((root/"asset-work"/"retained").exists())
                 self.assertEqual(set(p.name for p in (final/"audio").iterdir()),{k+".wav" for k in sap.TRACKS})
-                self.assertEqual(sap.read_json(final/"quality.json")["producer_terminal"]["status"],"FAILED")
+                q=sap.read_json(final/"quality.json")
+                self.assertEqual(q["producer_terminal"]["status"],"FAILED")
+                timing=q["runtime_measurements"]
+                self.assertEqual(set(timing["stage_wall_ns"]),{"acoustic","harmony_structure","production","separation","arrangement","vocal_pitch"})
+                self.assertTrue(all(n>0 for n in timing["stage_wall_ns"].values()))
+                self.assertGreater(timing["retention_and_alignment_diagnostic_wall_ns"],0)
+                self.assertGreater(timing["failed_stage_wall_ns"],0)
+                self.assertEqual(timing["scope"],"NATIVE_WALL_CLOCK_NOT_GPU_KERNEL_TIME")
                 self.assertEqual(set(sap.read_json(final/"evidence/stage-links.json")["stages"]),{"acoustic","harmony_structure","production","separation","arrangement","vocal_pitch"})
                 i=sap.ro(final/"manifest.sqlite")
                 try:
