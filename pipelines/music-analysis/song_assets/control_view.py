@@ -8,7 +8,7 @@ from pathlib import Path
 import sap
 
 EVENTS={"beats":"beat","chords":"chord","notes":"note","sections":"section","activity":"activity"}
-def read_controls(package,expected_seal,*,start_frame=0,end_frame=None,max_events=12000):
+def read_controls(package,expected_seal,*,start_frame=0,end_frame=None,max_events=12000,stem_window_seconds=None):
     root=Path(package)
     sap.need(sap.pin(expected_seal),"catalog seal required")
     bid=sap.verify(root,expected_seal=expected_seal)
@@ -44,5 +44,31 @@ def read_controls(package,expected_seal,*,start_frame=0,end_frame=None,max_event
             result["events"][kind]={"artifact_id":aid,"artifact_sha256":pin,"records":records}
             result["availability"][kind]="PRESENT" if records else "NO_EVENTS_IN_RANGE"
         result["event_count"]=total
+        if stem_window_seconds is not None:
+            sap.need(type(stem_window_seconds) is int and stem_window_seconds in (1,4),"stem activity resolution")
+            row=db.execute("select path,sha256 from artifact where id='stem-activity'").fetchone()
+            if row is None:
+                result["stem_activity"]={"availability":"NOT_PRESENT","window_seconds":stem_window_seconds,"tracks":{},"window_count":0}
+            else:
+                rel,pin=row;path=sap.safe(root,rel)
+                sap.need(rel=="evidence/stem-activity.json" and sap.file_sha(path)==pin,"stem activity binding")
+                q=sap.read_json(path)
+                sap.need(q["format"]=="sap-stem-activity/1" and q["acceptedClaims"]==0 and (q["source_frame_count"],q["sample_rate_hz"])==(N,R),"stem activity contract")
+                selected={};count=0;change_count=0
+                key="one_second" if stem_window_seconds==1 else "four_second"
+                for track,v in sorted(q["tracks"].items()):
+                    records=[];changes=[]
+                    for z in v[key]:
+                        a,b=z["start_frame"],z["end_frame"];sap.interval(a,b,N)
+                        if a<end and b>start_frame:
+                            count+=1;sap.need(total+count+change_count<=max_events,"control record budget exceeded; request a smaller interval")
+                            records.append(z)
+                    for z in v["selected_changes"]:
+                        a,b=z["start_frame"],z["end_frame"];sap.interval(a,b,N)
+                        if a<end and b>start_frame:
+                            change_count+=1;sap.need(total+count+change_count<=max_events,"control record budget exceeded; request a smaller interval")
+                            changes.append(z)
+                    selected[track]={"windows":records,"selected_changes":changes}
+                result["stem_activity"]={"availability":"PRESENT" if count else "NO_EVENTS_IN_RANGE","artifact_id":"stem-activity","artifact_sha256":pin,"window_seconds":stem_window_seconds,"tracks":selected,"window_count":count,"change_count":change_count,"scope":"ESTIMATED_STEM_RMS_NOT_INSTRUMENT_OR_SECTION_TRUTH"}
         return result
     finally:db.close()

@@ -48,6 +48,15 @@ class TestProjection(unittest.TestCase):
                 self.assertTrue(controls["events"]["note"]["records"])
                 self.assertEqual(controls["use_scope"],"INTERNAL_ANALYSIS_ONLY_NOT_GENERATION_EXPORT")
                 self.assertEqual(controls["build_id"],result.name)
+                self.assertNotIn("stem_activity",controls)
+                fine=control_view.read_controls(result,seal,start_frame=sr//2,end_frame=sr+sr//2,stem_window_seconds=1)["stem_activity"]
+                self.assertEqual(fine["window_count"],8)
+                self.assertEqual(fine["availability"],"PRESENT")
+                self.assertEqual([(z["start_frame"],z["end_frame"]) for z in fine["tracks"]["vocals"]["windows"]],[(0,sr),(sr,2*sr)])
+                coarse=control_view.read_controls(result,seal,stem_window_seconds=4)["stem_activity"]
+                self.assertEqual(coarse["window_count"],4)
+                with self.assertRaises(ValueError):control_view.read_controls(result,seal,stem_window_seconds=2)
+                with self.assertRaises(ValueError):control_view.read_controls(result,seal,max_events=controls["event_count"],stem_window_seconds=1)
                 narrow=control_view.read_controls(result,seal,start_frame=sr,end_frame=sr*2)
                 for v in narrow["events"].values():
                     for rec in v["records"]:
@@ -76,6 +85,8 @@ class TestProjection(unittest.TestCase):
                 self.assertEqual(sap.verify(other),other.name)
                 self.assertFalse((other/"features/pitch.npz").exists())
                 self.assertFalse((other/"evidence/stem-activity.json").exists())
+                absent=control_view.read_controls(other,sap.file_sha(other/"seal.json"),stem_window_seconds=1)["stem_activity"]
+                self.assertEqual(absent["availability"],"NOT_PRESENT")
                 self.assertTrue((other/"evidence/native-stem-observations.json").is_file())
                 i=sap.ro(other/"manifest.sqlite")
                 try:
