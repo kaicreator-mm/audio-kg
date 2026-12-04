@@ -62,6 +62,9 @@ def brief(root,desc,*,max_records=12):
         sap.need(sap.file_sha(p)==a["sha256"],"brief artifact drift")
         if a["path"]=="quality.json":
             quality=sap.read_json(p);q=quality.get("production_proxy",{})
+            qa=quality.get("decoded_acoustic_qa")
+            if qa is not None:
+                add(a,"json:/decoded_acoustic_qa",{"state":"DECODED_FILE_MEASUREMENTS_NOT_MASTERING_OR_ARTISTIC_TRUTH",**{k:qa[k] for k in ("status","integrated_lufs","lra_lu","true_peak_dbtp","sample_peak_linear","samples_above_full_scale","stereo_correlation","side_mid_rms_ratio","leading_quiet_end_frame","leading_quiet_threshold_dbfs","flags","recipe_sha256")}})
             abstentions=quality.get("asr_projection_abstentions",[])
             if abstentions:
                 from collections import Counter

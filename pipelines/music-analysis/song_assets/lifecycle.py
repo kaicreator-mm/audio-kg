@@ -16,7 +16,7 @@ class TrackAssets:
         self.content=expected_sha;self.ref=source_ref;self.contract=Path(contract)
         self.producer_head=producer_head;self.manifest=producer_manifest
         self.started_ns=time.monotonic_ns()
-        self.clock=NativeClock(self.source,self.content,duration=duration)
+        self.clock=NativeClock(self.source,self.content,duration=duration,measure_quality=True)
         self.clock_ns=time.monotonic_ns()-self.started_ns
         self.profile=profile;self.max_stem_bytes=max_stem_bytes;self.ids={}
         self.root.mkdir(mode=0o700,parents=True,exist_ok=False)

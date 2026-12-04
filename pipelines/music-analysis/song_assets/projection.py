@@ -99,7 +99,11 @@ class Builder:
         self.profile={"name":profile,"required":sap.PROFILES[profile],"retention":"FULL_ALIGNED_STEMS" if profile=="generation-assets" else "REFERENCE_ONLY"}
         self.meta={"content_sha256":h,"features":{}}
         self.quality={"projection_omissions":{},"stage_status":{n:x["payload"].get("status") for n,x in self.obs.items()},"limitations":["candidate technical data, not verified music or singer identity"]}
-        if source_clock is not None:self.quality["native_clock"]=source_clock.receipt
+        if source_clock is not None:
+            self.quality["native_clock"]=source_clock.receipt
+            if source_clock.acoustic_quality is not None:
+                self.quality["decoded_acoustic_qa"]=source_clock.acoustic_quality
+                self.methods["decoded-acoustic-qa"]=source_clock.acoustic_quality["recipe_sha256"]
         self.interval_candidates=[];self.alignment_resolver=None
         self.parts=[];self.summaries={"package":{},"components":{},"artifacts":{}}
         self.prov("projection","projection",[h])
@@ -313,7 +317,7 @@ class Builder:
         self.json("stage-links","evidence/stage-links.json","evidence","projection",links,"Exact native stage identities and payload digests",{"stage_count":len(links["stages"])})
         self.json("metadata","metadata.json","metadata","projection",self.meta,"Source and actual feature descriptors")
         self.json("quality","quality.json","metadata","projection",self.quality,"Scoped measurement and projection limitations")
-        if "production_proxy" in self.quality:self.desc["components"]["production"].update(status="PARTIAL",artifacts=["quality"],reason="native measurement proxies only")
+        if "decoded_acoustic_qa" in self.quality or "production_proxy" in self.quality:self.desc["components"]["production"].update(status="PARTIAL",artifacts=["quality"],reason="decoded-file measurements and/or native proxies; no artistic quality verdict")
         import semantic
         brief=semantic.brief(self.root,self.desc)
         self.json("evidence-brief","evidence/evidence-brief.json","semantic","projection",brief,"Deterministic measurements and selected candidate records; no listening implied",{"evidence_cards":len(brief["cards"])})
