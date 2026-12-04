@@ -69,6 +69,12 @@ def read_controls(package,expected_seal,*,start_frame=0,end_frame=None,max_event
                             change_count+=1;sap.need(total+count+change_count<=max_events,"control record budget exceeded; request a smaller interval")
                             changes.append(z)
                     selected[track]={"windows":records,"selected_changes":changes}
-                result["stem_activity"]={"availability":"PRESENT" if count else "NO_EVENTS_IN_RANGE","artifact_id":"stem-activity","artifact_sha256":pin,"window_seconds":stem_window_seconds,"tracks":selected,"window_count":count,"change_count":change_count,"scope":"ESTIMATED_STEM_RMS_NOT_INSTRUMENT_OR_SECTION_TRUTH"}
+                boundaries=[]
+                for z in q.get("boundary_candidates",[]):
+                    a,b=z["start_frame"],z["end_frame"];sap.interval(a,b,N)
+                    if a<end and b>start_frame:
+                        sap.need(total+count+change_count+len(boundaries)+1<=max_events,"control record budget exceeded; request a smaller interval")
+                        boundaries.append(z)
+                result["stem_activity"]={"boundary_candidates":boundaries,"availability":"PRESENT" if count else "NO_EVENTS_IN_RANGE","artifact_id":"stem-activity","artifact_sha256":pin,"window_seconds":stem_window_seconds,"tracks":selected,"window_count":count,"change_count":change_count,"scope":"ESTIMATED_STEM_RMS_NOT_INSTRUMENT_OR_SECTION_TRUTH"}
         return result
     finally:db.close()

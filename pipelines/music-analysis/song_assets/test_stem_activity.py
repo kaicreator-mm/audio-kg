@@ -25,5 +25,11 @@ class TestStemActivity(unittest.TestCase):
             self.assertAlmostEqual(v["whole_rms"],.2*(4/12.5)**.5,places=6)
             self.assertEqual([(z["boundary_frame"],z["direction"]) for z in v["selected_changes"]],[(4*R,"RISE"),(8*R,"FALL")])
             self.assertEqual(q["tracks"]["bass"]["selected_changes"],[])
+            self.assertEqual(q["boundary_candidates"],[])
+            a=next(a for a in arts if a["id"]=="bass")
+            p=root/a["path"];sf.write(p,x,S,subtype="FLOAT");a["sha256"]=sap.file_sha(p)
+            q=measure(root,arts,N,R)
+            self.assertEqual([(z["boundary_frame"],z["track_count"]) for z in q["boundary_candidates"]],[(4*R,2),(8*R,2)])
+            self.assertTrue(all(z["state"]=="MULTITRACK_ENERGY_CHANGE_NOT_SECTION_TRUTH" for z in q["boundary_candidates"]))
             arts[0]["waveform"]["mapping"]="UNKNOWN"
             self.assertIsNone(measure(root,arts,N,R))

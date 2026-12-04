@@ -6,16 +6,34 @@ import numpy as np
 import soundfile as sf
 import sap
 
+def boundary_candidates(by_frame,R):
+    """Coincident arrangement-energy changes, not labeled sections."""
+    ranked=[]
+    for frame,changes in sorted(by_frame.items()):
+        if len(changes)<2:continue
+        score=sum(min(18.,abs(z["delta_db"])) for z in changes)
+        ranked.append({"boundary_frame":frame,"start_frame":frame-2*R,"end_frame":frame+2*R,
+                       "track_count":len(changes),"score":score,
+                       "changes":[{"track":z["track"],"delta_db":z["delta_db"],"direction":z["direction"]} for z in sorted(changes,key=lambda z:z["track"])],
+                       "state":"MULTITRACK_ENERGY_CHANGE_NOT_SECTION_TRUTH"})
+    chosen=[]
+    for z in sorted(ranked,key=lambda z:(-z["track_count"],-z["score"],-sum(abs(c["delta_db"]) for c in z["changes"]),z["boundary_frame"])):
+        if all(abs(z["boundary_frame"]-v["boundary_frame"])>=4*R for v in chosen):
+            chosen.append(z)
+            if len(chosen)==8:break
+    return sorted(chosen,key=lambda z:z["boundary_frame"])
+
 def measure(root,artifacts,N,R):
     # Only qualified source/stem geometry; no inferred alignment from length.
     selected={a["id"]:a for a in artifacts if a["id"] in sap.TRACKS and a["waveform"] and a["waveform"]["mapping"]=="ALIGNED_FULL"}
     if set(selected)!=sap.TRACKS:return None
-    recipe={"format":"sap-stem-activity/1","numpy":np.__version__,"soundfile":sf.__version__,
+    recipe={"format":"sap-stem-activity-recipe/2","numpy":np.__version__,"soundfile":sf.__version__,
             "rms":"all channels squared mean of decoded float samples; source-frame half-open windows",
             "window_seconds":[1,4],"comparison":"2 full seconds before and after each one-second grid boundary; min 6dB contrast, one side >=10% track maximum RMS; floor max(1e-5,1% track maximum RMS)",
             "selection":"top two rises and two falls per track by absolute dB contrast, suppress same-track same-direction boundaries less than 4 seconds apart",
+            "boundary_selection":"coincident qualifying changes on at least two tracks, rank by track count then sum of abs contrast capped at 18dB per track; break ties with uncapped sum then earliest boundary; at most 8 boundaries, 4s spacing; not section truth",
             "scope":"estimated stems; not voicing, instrument identity, section labels or separation accuracy"}
-    tracks={}
+    tracks={};by_frame=defaultdict(list)
     for k,a in sorted(selected.items()):
         w=a["waveform"];p=sap.safe(Path(root),a["path"])
         sap.need(sap.file_sha(p)==a["sha256"],"activity waveform drift")
@@ -45,6 +63,7 @@ def measure(root,artifacts,N,R):
             if abs(contrast)>=6:
                 changes.append({"boundary_frame":right["start_frame"],"start_frame":left["start_frame"],"end_frame":right["end_frame"],
                                 "before_rms":left["rms"],"after_rms":right["rms"],"delta_db":contrast,"direction":"RISE" if contrast>0 else "FALL"})
+        for z in changes:by_frame[z["boundary_frame"]].append(dict(z,track=k))
         chosen=[]
         for direction in ("RISE","FALL"):
             candidates=sorted((z for z in changes if z["direction"]==direction),key=lambda z:(-abs(z["delta_db"]),z["boundary_frame"]))
@@ -57,4 +76,4 @@ def measure(root,artifacts,N,R):
         tracks[k]={"artifact_id":k,"artifact_sha256":a["sha256"],"peak_one_second_rms":peak,"whole_rms":aggregate(fine)["rms"],
                    "one_second":fine,"four_second":coarse,"selected_changes":sorted(chosen,key=lambda z:z["boundary_frame"])}
     return {"format":"sap-stem-activity/1","recipe":recipe,"recipe_sha256":sap.digest(sap.canonical(recipe)),
-            "source_frame_count":N,"sample_rate_hz":R,"tracks":tracks,"acceptedClaims":0}
+            "source_frame_count":N,"sample_rate_hz":R,"tracks":tracks,"boundary_candidates":boundary_candidates(by_frame,R),"acceptedClaims":0}

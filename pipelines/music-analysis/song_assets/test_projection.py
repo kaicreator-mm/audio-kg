@@ -55,6 +55,7 @@ class TestProjection(unittest.TestCase):
                 self.assertEqual([(z["start_frame"],z["end_frame"]) for z in fine["tracks"]["vocals"]["windows"]],[(0,sr),(sr,2*sr)])
                 coarse=control_view.read_controls(result,seal,stem_window_seconds=4)["stem_activity"]
                 self.assertEqual(coarse["window_count"],4)
+                self.assertIn("boundary_candidates",coarse)
                 with self.assertRaises(ValueError):control_view.read_controls(result,seal,stem_window_seconds=2)
                 with self.assertRaises(ValueError):control_view.read_controls(result,seal,max_events=controls["event_count"],stem_window_seconds=1)
                 narrow=control_view.read_controls(result,seal,start_frame=sr,end_frame=sr*2)
