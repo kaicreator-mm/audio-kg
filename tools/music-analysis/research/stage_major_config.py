@@ -46,7 +46,13 @@ def check_spec(s):
     for n,v in s['limits'].items():check_limits(v,'spec limits: '+n)
     require(s['day'] is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}',s['day']),'spec day')
     require(all(P(v).is_absolute() for v in (s['producer'],s['candidate'],s['profile'],s['ffmpeg'],s['ffprobe'],s['cpu']['python'],*[x for g in s['gpu'].values() for x in g.values()],*s['locks'].values())),'absolute paths')
-def gpu_env(s,name):
+def coordinate_env(python,research):
+    """Read the exact installed implementation inventory in its model venv."""
+    try:q=subprocess.run([str(python),'-I','-B',str(P(research)/'demucs_resident.py'),'--coordinate-inventory'],check=True,capture_output=True,text=True,timeout=30)
+    except subprocess.CalledProcessError as e:raise ValueError('coordinate runtime inventory failed') from e
+    z=json.loads(q.stdout);require(z.get('format')=='demucs-coordinate-runtime/1','coordinate inventory')
+    return z
+def gpu_env(s,name,research):
     """Actual bytes of one qualified model environment; no model is loaded."""
     root=P(s['root']).resolve();python=P(s['python'])
     require(root.is_dir() and python.is_file(),'model environment paths: '+name)
@@ -68,9 +74,7 @@ def gpu_env(s,name):
     out={'root':str(root),'python':str(python),'python_sha256':sha(python),'python_version':'.'.join(map(str,actual['python'])),'packages':actual['packages'],'files':files,'models':models}
     if name=='demucs_whisper':
         # Execute only the metadata inventory entry in the exact model venv.
-        q=subprocess.run([str(python),'-I','-B',str(P(__file__).resolve().parent/'demucs_resident.py'),'--coordinate-inventory'],check=True,capture_output=True,text=True,timeout=30)
-        out['coordinate_runtime']=json.loads(q.stdout)
-        require(out['coordinate_runtime'].get('format')=='demucs-coordinate-runtime/1','coordinate inventory')
+        out['coordinate_runtime']=coordinate_env(python,research)
     return out
 def build(s,head,tree,worktree=None,generator=None):
     check_spec(s);os.umask(0o077)
@@ -108,7 +112,7 @@ def build(s,head,tree,worktree=None,generator=None):
          'ffmpeg':str(P(s['ffmpeg']).resolve()),'ffprobe':str(P(s['ffprobe']).resolve()),'cpu_pins':pins,
          'cpu_runtime':rt.identity,'candidate_code':rt.manifest['candidate_code'],
          'cpu':{'python':str(cpu_python),'python_sha256':sha(cpu_python),'python_version':rt.manifest['python']['version'],'packages':{k:v['version'] for k,v in rt.manifest['packages'].items()}},
-         'gpu':{n:gpu_env(s['gpu'][n],n) for n in ('omni','demucs_whisper')},
+         'gpu':{n:gpu_env(s['gpu'][n],n,research) for n in ('omni','demucs_whisper')},
          'locks':{k:str(P(v)) for k,v in s['locks'].items()},'limits':s['limits'],'day':s['day'],'generated_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
     require(all(P(v).is_file() for v in cfg['locks'].values()),'lock files must already exist')
     rt.verify()

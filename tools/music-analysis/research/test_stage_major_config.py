@@ -2,6 +2,7 @@
 worktree, a fake candidate Runtime manifest and fake model files. All hashing,
 Git blob binding, receipt rehash and plan derivation under test are real."""
 import importlib.util,json,os,pathlib,shutil,subprocess,sys,tempfile,types,unittest
+from unittest.mock import patch
 P=pathlib.Path
 REPO=P(__file__).resolve().parents[3];RESEARCH=REPO/'tools/music-analysis/research'
 import stage_major_config as sc
@@ -25,6 +26,8 @@ class Test(unittest.TestCase):
     def setUp(self):
         self.saved_modules={k:sys.modules.pop(k) for k in list(sys.modules) if k=='language_profile' or k.startswith('shared_pipeline')};self.saved_path=list(sys.path);self.saved_env=dict(os.environ)
         self.addCleanup(self.restore)
+        self.coordinate_fixture={'format':'demucs-coordinate-runtime/1','packages':{'fixture':'CONTROLLED_NOT_MODEL_ENV'}}
+        self.coordinate_mock=patch.object(sc,'coordinate_env',return_value=self.coordinate_fixture);self.coordinate_mock.start();self.addCleanup(self.coordinate_mock.stop)
         self.base=P(tempfile.mkdtemp());self.addCleanup(shutil.rmtree,self.base,ignore_errors=True)
         wt=self.base/'wt';(wt/'tools/music-analysis').mkdir(parents=True);shutil.copytree(RESEARCH,wt/'tools/music-analysis/research',ignore=ignore,copy_function=copy_lf)
         shutil.copytree(REPO/'pipelines/music-analysis',wt/'pipelines/music-analysis',ignore=ignore,copy_function=copy_lf)
@@ -58,6 +61,8 @@ class Test(unittest.TestCase):
         self.assertEqual((cfg['cpu_runtime'],cfg['candidate_code']),('7'*64,'c'*64));self.assertEqual(cfg['limits'],LIMITS);self.assertIsNone(cfg['day']);self.assertEqual(cfg['arms'],['stage-major','original-isolated'])
         self.assertEqual(FakeRuntime.last.pins,{'producer_sha256sums':sha(producer/'SHA256SUMS'),'ffmpeg_sha256':sha(self.base/'bin/ffmpeg'),'ffprobe_sha256':sha(self.base/'bin/ffprobe')})
         self.assertTrue(FakeRuntime.last.verified)
+        self.assertEqual(cfg['gpu']['demucs_whisper']['coordinate_runtime'],self.coordinate_fixture)
+        self.assertNotIn('coordinate_runtime',cfg['gpu']['omni'])
         for name in ('omni','demucs_whisper'):
             env=cfg['gpu'][name]
             for rel,info in env['models'].items():self.assertEqual((sha(P(env['root'])/rel),info['bytes']),(info['sha256'],(P(env['root'])/rel).stat().st_size))
