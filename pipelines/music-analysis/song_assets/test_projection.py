@@ -39,6 +39,21 @@ class TestProjection(unittest.TestCase):
                 finally:index.close()
                 y,S=projection.read_interval(result,part);self.assertEqual(S,sr);self.assertEqual(y.shape,(sr,1))
                 self.assertTrue(np.isfinite(y).all())
+                import control_view
+                seal=sap.file_sha(result/"seal.json")
+                controls=control_view.read_controls(result,seal)
+                self.assertEqual(controls["sample_rate_hz"],sr)
+                self.assertEqual(controls["source_frame_count"],N)
+                self.assertGreater(controls["event_count"],0)
+                self.assertTrue(controls["events"]["note"]["records"])
+                self.assertEqual(controls["use_scope"],"INTERNAL_ANALYSIS_ONLY_NOT_GENERATION_EXPORT")
+                self.assertEqual(controls["build_id"],result.name)
+                narrow=control_view.read_controls(result,seal,start_frame=sr,end_frame=sr*2)
+                for v in narrow["events"].values():
+                    for rec in v["records"]:
+                        self.assertTrue(sr<=rec["start_frame"]<2*sr if rec["end_frame"] is None else rec["start_frame"]<2*sr and rec["end_frame"]>sr)
+                with self.assertRaises(ValueError):control_view.read_controls(result,"0"*64)
+                with self.assertRaises(ValueError):control_view.read_controls(result,seal,max_events=1)
                 links=sap.read_json(result/"evidence/stage-links.json")
                 self.assertEqual(len(links["stages"]),6)
                 brief=sap.read_json(result/"evidence/evidence-brief.json")
