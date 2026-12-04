@@ -66,3 +66,11 @@ class TestSemantic(unittest.TestCase):
         self.assertIn("Do not mistake analysis defects for defects in the song",p["task"])
         self.assertIn("NEEDS_INPUT",p["task"])
 
+
+    def test_global_bpm_not_independent_estimates(self):
+        rows=[dict(record_type="event",kind="beat",state="CANDIDATE",start_frame=f,end_frame=None,value={"bpm":136}) for f in [0,43,86,128,171]]
+        result=semantic.event_summary(rows,200,100)
+        self.assertEqual(result["bpm_candidate_quantiles"]["median"],136)
+        self.assertIn("NOT_INDEPENDENT",result["bpm_value_semantics"])
+        self.assertAlmostEqual(result["candidate_span_rate_bpm"],240/1.71)
+        self.assertGreater(result["median_candidate_interval_bpm"],139)

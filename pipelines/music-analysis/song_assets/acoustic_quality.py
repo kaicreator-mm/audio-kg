@@ -2,6 +2,8 @@
 import re,subprocess
 import numpy as np
 import sap
+from tempo_periodicity import candidates
+import scipy
 
 def measure(pcm,rate,ffmpeg):
     sap.need(pcm.ndim==2 and len(pcm)>0 and pcm.shape[1] in (1,2),"QA PCM geometry")
@@ -34,11 +36,11 @@ def measure(pcm,rate,ffmpeg):
             if match:loud[key]=float(match.group(1))
         if all(v is not None for v in loud.values()):status="MEASURED"
     except (OSError,subprocess.SubprocessError):pass
-    recipe={"format":"sap-decoded-acoustic-qa/1","numpy_version":np.__version__,"ffmpeg_sha256":sap.file_sha(ffmpeg),"ebur128_filter":"ebur128=peak=true","pcm":"little-endian-float32; no gain","stereo":"centered Pearson; uncentered side/mid RMS","leading_quiet":"consecutive 100ms all-channel RMS windows below -60 dBFS; last partial window allowed","spectral_metrics":"not included pending canonical estimator"}
+    recipe={"format":"sap-decoded-acoustic-qa/2","numpy_version":np.__version__,"ffmpeg_sha256":sap.file_sha(ffmpeg),"ebur128_filter":"ebur128=peak=true","pcm":"little-endian-float32; no gain","stereo":"centered Pearson; uncentered side/mid RMS","leading_quiet":"consecutive 100ms all-channel RMS windows below -60 dBFS; last partial window allowed","spectral_metrics":"not included pending canonical estimator","periodicity":{"scipy_version":scipy.__version__,"method":"mean-channel-magnitude STFT positive log-magnitude flux, 30s blocks, FFT=round(rate*2048/44100), hop=round(rate*512/44100), centered autocorrelation, peaks 60-190 BPM >=0.1; top 5","scope":"not tempo truth or meter"}}
     flags=[]
     if over:flags.append("DECODED_FLOAT_ABOVE_FULL_SCALE")
     if loud["true_peak_dbtp"] is not None and loud["true_peak_dbtp"]>0:flags.append("POSITIVE_TRUE_PEAK")
     if quiet>=rate:flags.append("LEADING_LOW_LEVEL_INTERVAL")
     return {"format":"sap-acoustic-quality/1","status":status,"recipe":recipe,"recipe_sha256":sap.digest(sap.canonical(recipe)),"sample_rate_hz":rate,"frame_count":n,"channels":c,
-            **loud,"sample_peak_linear":peak,"samples_above_full_scale":over,"stereo_correlation":corr,"side_mid_rms_ratio":ratio,"leading_quiet_end_frame":quiet,"leading_quiet_threshold_dbfs":-60,"flags":flags,
+            **loud,"pulse_periodicity":candidates(pcm,rate),"sample_peak_linear":peak,"samples_above_full_scale":over,"stereo_correlation":corr,"side_mid_rms_ratio":ratio,"leading_quiet_end_frame":quiet,"leading_quiet_threshold_dbfs":-60,"flags":flags,
             "limitations":["Decoded-file metrics only; cannot establish original mastering, silence intent, clipping origin or artistic quality.","Loudness null if filter unavailable; no inferred missing measurements."],"acceptedClaims":0}

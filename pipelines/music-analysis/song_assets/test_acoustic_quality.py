@@ -29,3 +29,13 @@ class TestAcousticQuality(unittest.TestCase):
         self.assertEqual(q["samples_above_full_scale"],2)
         self.assertIsNone(q["stereo_correlation"])
         self.assertIn("DECODED_FLOAT_ABOVE_FULL_SCALE",q["flags"])
+
+    def test_periodicity_candidates_not_forced_on_silence(self):
+        from tempo_periodicity import candidates
+        rate=16000
+        x=np.zeros((rate*12,1),dtype=np.float32)
+        self.assertEqual(candidates(x,rate),[])
+        pulse=np.hanning(160).astype(np.float32)
+        for start in range(0,len(x)-160,round(rate*60/140)):
+            x[start:start+160,0]=pulse
+        self.assertTrue(any(abs(z["bpm"]-140)<3 for z in candidates(x,rate)))
