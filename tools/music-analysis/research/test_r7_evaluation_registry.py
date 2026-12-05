@@ -65,6 +65,20 @@ class Registry(unittest.TestCase):
                 self.assertIn("never 12 blind evaluation clips",c["input_policy"])
         self.assertIn("no new solver dependency",REG["formal_tools"]["decision"])
 
+    def test_version_and_reference_authority(self):
+        pins=REG["version_policy"]["historical_pins"]
+        self.assertEqual({p["tool"] for p in pins},
+                         {"Demucs","Omni CTC","Whisper","FFmpeg / FFprobe / CPU DSP","Gemini Drive"})
+        for p in pins:
+            if "sha256" in p:
+                self.assertRegex(p["sha256"],r"^[0-9a-f]{64}$")
+            self.assertTrue((ROOT/p["ref"]).is_file(),p["ref"])
+        ref=REG["reference_policy"]
+        self.assertIn("UNANNOTATED",ref["status"])
+        self.assertIn("NOT_ASSESSED",ref["status"])
+        self.assertIn("held out",ref["evaluation"])
+        self.assertIn("UNKNOWN",pins[-1]["status"])
+
 
 if __name__=="__main__":
     unittest.main()
