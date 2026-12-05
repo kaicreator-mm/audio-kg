@@ -12,16 +12,16 @@ def correlate_channels(original,reconstruction,lag_bound,start=0):
     if type(lag_bound) is not int or not 0<=lag_bound<len(original) or type(start) is not int or start<0:
         raise ValueError("alignment lag bounds")
     W,C=original.shape;result=[]
-        for channel in range(C):
-            a=original[:,channel];b=reconstruction[:,channel]
-            a=a-a.mean();b=b-b.mean()
-            norm=float(np.linalg.norm(a)*np.linalg.norm(b))
-            if norm<=1e-8:continue
-            scores=correlate(b,a,mode="full",method="fft")
-            lags=correlation_lags(len(b),len(a),mode="full")
-            mask=np.abs(lags)<=lag_bound;v=scores[mask]/norm;ls=lags[mask]
-            i=int(np.argmax(v))
-            result.append({"start_frame":start,"end_frame":start+W,"channel":channel,
-               "peak_lag_frames":int(ls[i]),"peak_correlation":float(v[i]),"zero_lag_correlation":float(v[ls==0][0])})
+    for channel in range(C):
+        a=original[:,channel];b=reconstruction[:,channel]
+        a=a-a.mean();b=b-b.mean()
+        norm=float(np.linalg.norm(a)*np.linalg.norm(b))
+        if norm<=1e-8:continue
+        scores=correlate(b,a,mode="full",method="fft")
+        lags=correlation_lags(len(b),len(a),mode="full")
+        mask=np.abs(lags)<=lag_bound;v=scores[mask]/norm;ls=lags[mask]
+        i=int(np.argmax(v))
+        result.append({"start_frame":start,"end_frame":start+W,"channel":channel,
+           "peak_lag_frames":int(ls[i]),"peak_correlation":float(v[i]),"zero_lag_correlation":float(v[ls==0][0])})
 
     return result
