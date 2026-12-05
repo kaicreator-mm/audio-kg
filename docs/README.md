@@ -1,5 +1,9 @@
 # 文档索引
 
+## SAP v2 / Pipeline v2 — R7 正式实施计划
+
+- [SAP v2 规范](architecture/v020/sap-v2/SAP-V2.md) · [R7 DAG](architecture/v020/sap-v2/TASK_DAG.md) · [实证建设方法](architecture/v020/sap-v2/PIPELINE-ENGINEERING-METHOD.md)。Owner批准、native 23/43已核对；实施状态以 [#237](https://github.com/kaicreator-mm/audio-kg/issues/237) 为准。#236 独立保留。
+
 ## SAP v1 音乐资产及统一处理管线（设计已冻结，实施中）
 
 - [SAP v1 正式规范入口](architecture/v020/song-assets/SAP-V1.md)：输出合同、Markdown/SQLite 索引、四个 Schema、完整管线、专业评价及二次创作。

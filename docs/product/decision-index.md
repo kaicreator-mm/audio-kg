@@ -83,3 +83,7 @@ G04 R9限定独立PASS已合入；实际44/44，不是摘要43。以[验收候�
 
 ### #237 scope correction — Task DAG R2
 Current phase is music processing, assetization, knowledge and data production only. [R2](../architecture/v020/sap-v2/TASK_DAG.md), [Pipeline implementation](../architecture/v020/sap-v2/PIPELINE-V2-IMPLEMENTATION.md), [SAP delivery and knowledge](../architecture/v020/sap-v2/SAP-V2-DELIVERY.md). R1 remains history; specialist model training/evaluation/adoption deferred. #236 unchanged.
+
+
+## #237 R7 Owner-approved output-driven implementation plan (current)
+R6 architecture/output/runtime accepted #237/7440467347; R7 implementation plan independently accepted #7440984197 at 87b11220981b71afa97136d8b26be4d6759f6923 / 9f636fe366ac74ff8d3710da566e106fe7d245c4, Owner approved #7441424476. [R7 frozen DAG](../architecture/v020/sap-v2/TASK_DAG.md), [methodology](../architecture/v020/sap-v2/PIPELINE-ENGINEERING-METHOD.md), [SAP v2](../architecture/v020/sap-v2/SAP-V2.md). Actual native 23/43 verified job job_01M93H54MZ008D9YBX2JFV30N7; R00–R04 #258–262; roots #238/#248. Prior R1–R6 planning checkpoints historical; R6 architecture and runtime unchanged. SAP-first, actual tool fitness, evidence reuse, bounded formal-tools and rolling specialization, separate qualification vs production intent; no student-model training/adoption, no empirical EXP claimed by freeze. #236 unchanged.
