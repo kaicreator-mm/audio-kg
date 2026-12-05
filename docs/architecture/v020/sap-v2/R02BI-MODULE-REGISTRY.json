@@ -1,0 +1,118 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "R02BI",
+  "records": [
+    {
+      "id": "IMPL-R02BI-PITCH",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "PITCH reusable module",
+      "scope": "Octave diagnostic nonregression; incremental octave benefit NOT_ASSESSED.",
+      "refs": {
+        "algorithms": [
+          "ALG-PITCH@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/pitch.py",
+          "commit": "60fb41f9ddc8f1145d6d139ea34d3cafc43b936d",
+          "blob": "3ee912b3d8c0b04d75ccf59ac9fb76372eccddec"
+        }
+      ],
+      "entry": "pitch_diagnostic",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "R02BI:module-parity-1"
+      ]
+    },
+    {
+      "id": "CAP-R02BI-PITCH",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "DISCOVERED",
+      "title": "PITCH candidate capability",
+      "scope": "Octave diagnostic nonregression; incremental octave benefit NOT_ASSESSED.",
+      "roles": [
+        "pitch"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R02BI-PITCH@1"
+        ]
+      },
+      "evidence": [
+        "R02BI:module-parity-1"
+      ]
+    },
+    {
+      "id": "IMPL-R02BI-TIMBRE",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "TIMBRE reusable module",
+      "scope": "Historical numerical prototype, one-second 16kHz mono, failed clean/reverb gate retained.",
+      "refs": {
+        "algorithms": [
+          "ALG-PITCH@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/timbre.py",
+          "commit": "60fb41f9ddc8f1145d6d139ea34d3cafc43b936d",
+          "blob": "3cfab459cb49eb1f1d5eb78adaf0a3ff8f11ee9e"
+        }
+      ],
+      "entry": "frequency_group_descriptor; harmonic_envelope",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "R02BI:module-parity-1"
+      ]
+    },
+    {
+      "id": "CAP-R02BI-TIMBRE",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "DISCOVERED",
+      "title": "TIMBRE candidate capability",
+      "scope": "Historical numerical prototype, one-second 16kHz mono, failed clean/reverb gate retained.",
+      "roles": [
+        "timbre"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R02BI-TIMBRE@1"
+        ]
+      },
+      "evidence": [
+        "R02BI:module-parity-1"
+      ]
+    }
+  ],
+  "roles": {
+    "pitch": {
+      "capabilities": [
+        "CAP-R02BI-PITCH@1"
+      ],
+      "gap": ""
+    },
+    "timbre": {
+      "capabilities": [
+        "CAP-R02BI-TIMBRE@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "R02BI:module-parity-1",
+      "receipt_sha256": "e9deb08fdfdc2cb95ce08c61b0a99224f1bc5a203f22c073cf8ddd8c7a77d7cf",
+      "scope": "Exact module extraction and actual scoped parity tests; not production qualification",
+      "result": "LIMITED"
+    }
+  ]
+}
