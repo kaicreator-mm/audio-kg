@@ -1,0 +1,74 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "P02",
+  "records": [
+    {
+      "id": "IMPL-P02-RESAMPLING",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "RESAMPLING reusable module",
+      "scope": "Exact numerical parity and P02 synthetic ledger regression; no production grant.",
+      "refs": {
+        "algorithms": [
+          "ALG-CLOCK@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/resampling.py",
+          "commit": "b4e8bbaadf946f8491d52edeb564c280e7e3e798",
+          "blob": "d96eca083cd9f488d1d1aebdd499c725bfd4d4fd"
+        }
+      ],
+      "entry": "resample_pcm",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "P02:module-parity-1"
+      ]
+    },
+    {
+      "id": "CAP-P02-RESAMPLING",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "DISCOVERED",
+      "title": "RESAMPLING candidate capability",
+      "scope": "Exact numerical parity and P02 synthetic ledger regression; no production grant.",
+      "roles": [
+        "metadata",
+        "stage_links"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-P02-RESAMPLING@1"
+        ]
+      },
+      "evidence": [
+        "P02:module-parity-1"
+      ]
+    }
+  ],
+  "roles": {
+    "metadata": {
+      "capabilities": [
+        "CAP-P02-RESAMPLING@1"
+      ],
+      "gap": ""
+    },
+    "stage_links": {
+      "capabilities": [
+        "CAP-P02-RESAMPLING@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "P02:module-parity-1",
+      "receipt_sha256": "db5ae27592bc344cef2f21d9ffa306e74055d1ac3b44814a4391b8de388f592d",
+      "scope": "Exact module extraction and actual scoped parity tests; not production qualification",
+      "result": "LIMITED"
+    }
+  ]
+}
