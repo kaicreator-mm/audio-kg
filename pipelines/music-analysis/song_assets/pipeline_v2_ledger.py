@@ -76,3 +76,35 @@ def execute(db, data, stage, prior, expected_intent_sha, *, verify_prior, author
                   stage_name(stage), inputs, run, validator=check)
     return read_receipt(db, data, stage, {k:prior[k] for k in plan["stages"][stage]},
                         expected_intent_sha, validate=validate)
+
+
+def verified_local_receipts(db, data, receipts, expected_intent_sha, *,
+                            validators, external_authority):
+    """Resolve actual local DONE rows using the existing ledger, not status equality.
+
+    External authority authenticates terminal/provider rows (including failure
+    evidence) and the locally derived receipt for the current admitted scope.
+    The ledger alone does not authorize a run or protect coordinated rewriting.
+    """
+    plan = intent.load_intent(data)
+    c.need(set(receipts)<=set(plan["stages"]), "unexpected receipt")
+    checked = {}
+    def resolve(stage):
+        if stage in checked:
+            return checked[stage]
+        row = receipts[stage]
+        if row["status"]=="DONE" and stage!="semantic":
+            deps=plan["stages"][stage]
+            c.need(all(k in receipts and resolve(k) and receipts[k]["status"]=="DONE"
+                       for k in deps), "unverified prerequisite")
+            c.need(stage in validators, "missing output validator")
+            actual,_=read_receipt(db,data,stage,{k:receipts[k] for k in deps},
+                                  expected_intent_sha,validate=validators[stage])
+            c.need(actual==row, "local receipt drift")
+        c.need(callable(external_authority) and external_authority(row) is True,
+               "unresolved external receipt authority")
+        checked[stage]=True
+        return True
+    for stage in receipts:
+        resolve(stage)
+    return lambda row: row==receipts.get(row["stage"]) and checked.get(row["stage"]) is True
