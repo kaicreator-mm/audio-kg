@@ -45,6 +45,17 @@ class Ledger(unittest.TestCase):
                 prior["stem_cpu"]=s
                 self.assertEqual(set(p.technical_receipts(data,prior,verify,expected_intent_sha=anchor)),
                                  set(p.TECHNICAL))
+                validators={k:lambda v: "fixture" in v for k in prior}
+                real_verify=ledger.verified_local_receipts(db,data,prior,anchor,
+                                    validators=validators,external_authority=lambda r:r==prior[r["stage"]])
+                raw=p.selected_report(data,prior,real_verify,expected_intent_sha=anchor)
+                report=p.read_report(raw,hashlib.sha256(raw).hexdigest(),data,real_verify,
+                                     expected_intent_sha=anchor)
+                self.assertTrue(report["technical_scope_complete"])
+                self.assertEqual(report["stages"]["semantic"]["status"],"NOT_RUN")
+                with self.assertRaisesRegex(ValueError,"unresolved external receipt authority"):
+                    ledger.verified_local_receipts(db,data,prior,anchor,validators=validators,
+                                                  external_authority=None)
                 self.assertEqual(db.execute("select count(*) from stage").fetchone()[0],3)
                 self.assertEqual(db.execute("select count(*) from stage_origin").fetchone()[0],3)
                 self.assertEqual(db.execute("select status from attempt where stage='sap_v2:prepare'").fetchone()[0],"REUSED")
@@ -58,6 +69,9 @@ class Ledger(unittest.TestCase):
                 db.commit()
                 with self.assertRaisesRegex(ValueError,"stage integrity drift"):
                     ledger.read_receipt(db,data,"prepare",{},anchor,validate=lambda v:True)
+                with self.assertRaisesRegex(ValueError,"stage integrity drift"):
+                    ledger.verified_local_receipts(db,data,prior,anchor,validators=validators,
+                                                  external_authority=lambda r:True)
 
 
 if __name__=="__main__":
