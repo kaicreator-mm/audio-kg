@@ -4,6 +4,7 @@ import pipeline_v2_prepare as prep
 import pipeline_v2_separation as sep
 import pipeline_v2_stem_assets as assets
 import scoped_module_binding as bindings
+import scoped_adaptation as adaptation
 from r01i_retained_readback import PINS,sha
 PP={"request":"616fef6e10af7deb391626677f0233243abf65281b9b1ac9dd242d2e6237aa9d","child-result":"95d1caacecd94c72e4c6c2672a482e8b5e80deee2976af02b1be72ece6241604"}
 def main(w,repo,evdir):
@@ -18,11 +19,13 @@ def main(w,repo,evdir):
     files=json.loads((old/"sources/manifest.json").read_bytes())["files"]
     assert len(files)==len(allowed)==2 and {f["sha256"] for f in files}==allowed
     fragments=[]
-    for n in ("R01I-MODULE-REGISTRY.json","R01I-MODULE-REGISTRY-V2.json"):
+    for n in ("R01I-MODULE-REGISTRY.json","R01I-MODULE-REGISTRY-V2.json","P03-MODULE-REGISTRY.json"):
         raw=(repo/"docs/architecture/v020/sap-v2"/n).read_bytes();fragments.append((raw,hashlib.sha256(raw).hexdigest()))
     binding=bindings.bind(fragments,list(sep.REQUIRED.items()),read_asset=lambda path:(repo/path).read_bytes(),
         read_evidence=lambda h:(evdir/h).read_bytes(),authorize=lambda raw:json.loads(raw)["scope"]=="ADAPTATION_EVALUATION_ONLY")
     h=hashlib.sha256(binding).hexdigest()
+    recipe=adaptation.recipe("demucs",binding,h,authorize=lambda r:json.loads(r)["scope"]=="ADAPTATION_EVALUATION_ONLY")
+    rh=adaptation.digest(recipe)
     req=json.loads((d/"arm/phase-prepare/request.json").read_bytes())
     for track,row in sorted(req["inputs"].items()):
         t=time.monotonic();m=next(f for f in files if f["sha256"]==row["source"]["sha256"])
@@ -40,6 +43,12 @@ def main(w,repo,evdir):
         ah=hashlib.sha256(sa).hexdigest()
         plan=assets.sap_handoff(sa,ah,d/"arm",authorize=lambda pin,z:pin==ah and z["source_sha256"]==source["content_sha256"])
         v=json.loads(plan)
+        decision=adaptation.receipt(recipe,rh,observation,oh,handoff=plan,handoff_sha=adaptation.digest(plan),authorize=lambda r:json.loads(r)["production_eligible"] is False)
+        assert json.loads(decision)["roles"]=={k:"PARTIAL" for k in v["roles"]}
+        try:adaptation.receipt(recipe,rh,observation,oh,handoff=plan,handoff_sha=adaptation.digest(plan),authorize=lambda _:False)
+        except ValueError as e:assert str(e)=="adaptation receipt authority"
+        else:raise AssertionError("receipt authority accepted")
+        print(json.dumps(dict(track=track,recipe_sha256=rh,receipt=json.loads(decision),receipt_sha256=adaptation.digest(decision)),allow_nan=False),flush=True)
         assert v["status"]=="PARTIAL" and len(v["artifacts"])==4 and all(z["status"]=="PARTIAL" for z in v["roles"].values())
         assert {z["path"] for z in v["artifacts"]}=={"audio/"+k+".wav" for k in ("bass","vocals","drums","other")}
         try:assets.sap_handoff(sa,ah,d/"arm",authorize=lambda *a:False)
