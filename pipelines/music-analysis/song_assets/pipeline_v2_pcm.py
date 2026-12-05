@@ -5,10 +5,9 @@ Artifacts are local, content addressed, and reopened against external receipt
 pins and current source access. Resample whole prepared stream before slicing
 so adjacent intervals share filter context and a single coordinate mapping.
 """
-import hashlib,json,math,os,pathlib,tempfile
+import hashlib,json,os,pathlib,tempfile
 import numpy as np
-import scipy
-from scipy.signal import resample_poly
+from music_algorithms.resampling import resample_pcm
 import sap
 import sap_v2_contract as c
 import pipeline_v2_intent as p
@@ -82,15 +81,8 @@ def resample(root,prepared,pcm,expected_sha,source,target_rate,*,authorize):
     c.need(type(target_rate) is int and 8000<=target_rate<=96000,"resampling rate")
     M=sap.mapped(N,R,target_rate)
     c.need(0<M*C*4<=CAP,"resampling byte bound")
-    d=math.gcd(R,target_rate);up=target_rate//d;down=R//d
-    method=dict(format="audio-kg-polyphase-resample/1",scipy=scipy.__version__,numpy=np.__version__,
-                up=up,down=down,window=["kaiser",5.0],padtype="constant",channel_policy="preserve",
-                rounding="source-frame*target-rate/source-rate; ties-even; trim tail only",
-                filter_context="whole prepared PCM")
-    if R==target_rate:out=pcm
-    else:out=resample_poly(pcm,up,down,axis=0,window=("kaiser",5.0),padtype="constant")[:M]
-    out=np.ascontiguousarray(out,dtype="<f4")
-    c.need(out.shape==(M,C) and np.isfinite(out).all(),"resampling geometry")
+    out,method=resample_pcm(pcm,R,target_rate,max_bytes=CAP)
+    c.need(out.shape==(M,C),"resampling geometry")
     raw=out.tobytes();h=digest(raw);_store(root,raw,h)
     rec=dict(format="audio-kg-shared-resampled-pcm/1",prepared_sha256=expected_sha,
              source_sha256=source["content_sha256"],input_pcm_sha256=obj["native"]["decoded_pcm_sha256"],
