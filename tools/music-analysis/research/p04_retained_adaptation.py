@@ -19,7 +19,7 @@ def main(w,repo,evdir):
     files=json.loads((old/"sources/manifest.json").read_bytes())["files"]
     assert len(files)==len(allowed)==2 and {f["sha256"] for f in files}==allowed
     fragments=[]
-    for n in ("R02AI-MODULE-REGISTRY.json","R02AI-MODULE-REGISTRY-V2.json"):
+    for n in ("R02AI-MODULE-REGISTRY.json","R02AI-MODULE-REGISTRY-V2.json","P04-MODULE-REGISTRY.json","P04-MODULE-REGISTRY-V3.json"):
         raw=(repo/"docs/architecture/v020/sap-v2"/n).read_bytes();fragments.append((raw,hashlib.sha256(raw).hexdigest()))
     binding=bindings.bind(fragments,list(mix.REQUIRED.items()),read_asset=lambda path:(repo/path).read_bytes(),
         read_evidence=lambda h:(evdir/h).read_bytes(),authorize=lambda raw:json.loads(raw)["scope"]=="ADAPTATION_EVALUATION_ONLY")
