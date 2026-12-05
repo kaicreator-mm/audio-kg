@@ -1048,5 +1048,57 @@
     "tree": "62b15032553ace5eb8aa8efb3c265e13d21db943",
     "decision": "R00 deterministic coverage check; R04 bounded real SMT if trusted engine available, enumeration fallback; no new solver dependency"
   },
-  "acceptedClaims": 0
+  "acceptedClaims": 0,
+  "version_policy": {
+    "source": "exact R7 base 5e3f0d96230d69b2dc9910b59fd3e51a68b75e79",
+    "tool_identity": "Each in-repo candidate is bound to base Git tree; external runtime must resolve actual package/binary/checkpoint hashes, recipe and license before a trial. A historical version is not a fresh host readback.",
+    "historical_pins": [
+      {
+        "tool": "Demucs",
+        "checkpoint": "955717e8-8726e21a.th",
+        "sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+        "ref": "docs/architecture/v020/r18-native-demucs-and-gpu-residency-plan.md",
+        "blob": "5edffd099cf3090803aa97ef9ec8f053a9db1fbe"
+      },
+      {
+        "tool": "Omni CTC",
+        "model": "omniASR_CTC_1B_v2",
+        "sha256": "354f981756aa8f41591ea363e45b9c4eba1ec5144c2273af82e747efbb08919c",
+        "receipt": "f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40",
+        "ref": "docs/architecture/v020/r18-native-demucs-and-gpu-residency-plan.md"
+      },
+      {
+        "tool": "Whisper",
+        "model": "large-v3",
+        "package": "20250625",
+        "runtime": "torch 2.7.1+cu118",
+        "ref": "docs/architecture/v020/tool-catalog-r9.md",
+        "status": "historical, exact weight hash requires retained receipt resolution"
+      },
+      {
+        "tool": "FFmpeg / FFprobe / CPU DSP",
+        "ref": "tools/music-analysis/research/stage_major_config.py",
+        "blob": "f4ac610e29977a2012bf5b55dba8168dc13c64f9",
+        "status": "resolve actual binary, package and recipe from retained config; version strings alone insufficient"
+      },
+      {
+        "tool": "Gemini Drive",
+        "ref": "docs/architecture/v020/song-assets/T05-GEMINI-DRIVE-ACTUAL-DELIVERY.md",
+        "blob": "2aa86bc2ec5f6aa5bcac50ba32515566db0ac349",
+        "status": "two exact retained returns, model version and provider attestation UNKNOWN; do not claim actual listening or stable model version"
+      }
+    ],
+    "external_alternatives": "Historical R9 tool-catalog licenses/availability are discovery only; no unpinned candidate execution. Primary-source research only if actual gap survives prior-evidence review. Record paper/repo/checkpoint/license at that point."
+  },
+  "reference_policy": {
+    "development": "32 x 20s from 8 source songs; frozen existing development data only, rights and scope verified",
+    "evaluation": "12 x 20s from 3 sources held out, not used for selection",
+    "status": "44 UNANNOTATED; #229 requires qualified independent human authors; CER/chord/beat truth NOT_ASSESSED",
+    "rule": "Independent reference before prediction reveal; no self-label or agreement-as-truth"
+  },
+  "qualification_order": [
+    "R01 and R02 and R03 independent after R00",
+    "P01 generic intake may run in parallel after R00",
+    "R04 only actual implemented qualified component composition"
+  ]
 }
