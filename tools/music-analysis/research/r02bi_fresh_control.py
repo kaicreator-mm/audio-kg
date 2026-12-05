@@ -2,7 +2,7 @@
 import itertools,json,time,resource
 import numpy as np
 import librosa
-from r02bi_pitch_diagnostic import pitch_diagnostic
+from music_algorithms.pitch import pitch_diagnostic
 R=16000
 def signal(f,family):
     n=np.arange(1,int(4000/f)+1);h=n*f
