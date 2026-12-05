@@ -6,8 +6,8 @@ The consuming authority supplies the exact current selection and decision pins.
 import hashlib
 import json
 import sap_v2_contract as c
-import pipeline_v2_intent as intent
 
+ADAPTED_DECISION = "audio-kg-adapted-stage-decision/1"
 BASE_SELECTION = "audio-kg-r7-qualification-selection/1"
 STAGE_SELECTIONS = {
     "prepare": ("R01",),
@@ -50,7 +50,8 @@ def resolver(selection_pins, read_blob, accept_adapted):
     is the existing owning qualification/authority seam, not inferred from
     selection JSON. P01 cannot authorize production from baseline or a
     supplement report; decision and all exact selections must resolve.
-    No hardcoded future qualification format is imposed here.
+    A minimal decision envelope pins stage, recipe, selections and evidence;
+    its owning authority checks the actual evidence and current scope.
     """
     expected={k:dict(v) for k,v in selection_pins.items()}
     c.need(set(expected)<=set(STAGE_SELECTIONS),"unknown qualification stage")
@@ -65,6 +66,7 @@ def resolver(selection_pins, read_blob, accept_adapted):
         for task,sha in sorted(pins.items()):
             raw=read_blob(sha)
             obj=pinned_object(raw,sha)
+            c.need(obj.get("task")==task,"selection task identity")
             if task in ("R01","R02","R03"):
                 baseline_selection(raw,sha,task)
             selected[task]=(sha,raw)
@@ -74,5 +76,16 @@ def resolver(selection_pins, read_blob, accept_adapted):
         c.need(decision.get("format")!=BASE_SELECTION and
                decision.get("status")!="SCOPED_RESEARCH_SELECTION_NOT_PRODUCTION_ADMISSION"
                and decision_sha not in pins.values(), "research selection is not adapted authority")
+        c.need(decision.get("format")==ADAPTED_DECISION and
+               decision.get("stage")==stage and decision.get("recipe_sha256")==recipe_sha and
+               decision.get("selection_sha256")==pins and decision.get("scope")=="PRODUCTION",
+               "adapted decision binding")
+        ev=decision.get("evidence_sha256")
+        c.need(isinstance(ev,list) and ev and all(c.pin(x) for x in ev),
+               "adapted evidence pins")
+        for sha in ev:
+            raw_evidence=read_blob(sha)
+            c.need(isinstance(raw_evidence,bytes) and hashlib.sha256(raw_evidence).hexdigest()==sha,
+                   "adapted evidence byte pin")
         return accept_adapted(stage,recipe_sha,decision_sha,raw,selected) is True
     return qualify
