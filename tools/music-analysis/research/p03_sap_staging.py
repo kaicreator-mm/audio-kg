@@ -5,6 +5,7 @@ import pipeline_v2_separation as sep
 import pipeline_v2_stem_assets as assets
 import scoped_module_binding as bindings
 import scoped_adaptation as adaptation
+import scoped_delivery as delivery
 from r01i_retained_readback import PINS,sha
 PP={"request":"616fef6e10af7deb391626677f0233243abf65281b9b1ac9dd242d2e6237aa9d","child-result":"95d1caacecd94c72e4c6c2672a482e8b5e80deee2976af02b1be72ece6241604"}
 def main(w,repo,evdir):
@@ -44,6 +45,13 @@ def main(w,repo,evdir):
         plan=assets.sap_handoff(sa,ah,d/"arm",authorize=lambda pin,z:pin==ah and z["source_sha256"]==source["content_sha256"])
         v=json.loads(plan)
         decision=adaptation.receipt(recipe,rh,observation,oh,handoff=plan,handoff_sha=adaptation.digest(plan),authorize=lambda r:json.loads(r)["production_eligible"] is False)
+        bundle=delivery.make(binding,recipe,observation,decision,handoff=plan,manifest=sa,authorize=lambda pin,r:r["source_sha256"]==source["content_sha256"] and not r["production_eligible"])
+        bh=adaptation.digest(bundle)
+        assert delivery.verify(bundle,bh,authorize=lambda pin,r:pin==bh and r["source_sha256"]==source["content_sha256"])["observation"]==observation
+        try:delivery.verify(bundle,bh,authorize=lambda *a:False)
+        except ValueError as e:assert str(e)=="delivery current authority"
+        else:raise AssertionError("delivery authority accepted")
+        print(json.dumps(dict(archive="P03",alias=track,sha256=bh,raw=bundle.decode()),ensure_ascii=False),flush=True)
         assert json.loads(decision)["roles"]=={k:"PARTIAL" for k in v["roles"]}
         try:adaptation.receipt(recipe,rh,observation,oh,handoff=plan,handoff_sha=adaptation.digest(plan),authorize=lambda _:False)
         except ValueError as e:assert str(e)=="adaptation receipt authority"
