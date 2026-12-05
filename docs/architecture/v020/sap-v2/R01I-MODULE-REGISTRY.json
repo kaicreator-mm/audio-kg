@@ -1,0 +1,67 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "R01I",
+  "records": [
+    {
+      "id": "IMPL-R01I-SEPARATION",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "SEPARATION reusable module",
+      "scope": "Reference-based stem metric; synthetic known-reference only, not model quality.",
+      "refs": {
+        "algorithms": [
+          "ALG-STEMS@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/separation.py",
+          "commit": "42fc55792ca30da0275cdac914f3973b1c0bc05a",
+          "blob": "7ba22ed8e289966bccf898d465f30d33f5e4b929"
+        }
+      ],
+      "entry": "si_sdr; evaluate",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "R01I:module-parity-1"
+      ]
+    },
+    {
+      "id": "CAP-R01I-SEPARATION",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "DISCOVERED",
+      "title": "SEPARATION candidate capability",
+      "scope": "Reference-based stem metric; synthetic known-reference only, not model quality.",
+      "roles": [
+        "quality"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R01I-SEPARATION@1"
+        ]
+      },
+      "evidence": [
+        "R01I:module-parity-1"
+      ]
+    }
+  ],
+  "roles": {
+    "quality": {
+      "capabilities": [
+        "CAP-R01I-SEPARATION@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "R01I:module-parity-1",
+      "receipt_sha256": "9c4982263c94981ed6fa3b8172702e6878413d924cd758ae2785fba32bd1b028",
+      "scope": "Exact module extraction and actual scoped parity tests; not production qualification",
+      "result": "LIMITED"
+    }
+  ]
+}
