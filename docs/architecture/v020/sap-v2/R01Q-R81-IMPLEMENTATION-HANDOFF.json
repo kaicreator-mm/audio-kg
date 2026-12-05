@@ -1,0 +1,32 @@
+{
+  "format": "audio-kg-r81-research-handoff/1",
+  "scope": "scoped research selection, not implementation or production qualification",
+  "task": "R01Q",
+  "downstream": "R01I #274",
+  "prior_evidence": {
+    "historical": "R29 exact resident Demucs checkpoint and 8/8 real stem hashes, 46 playable interval reads; 3-song component timing 47.0→41.6s, historical peak1157MiB; not separation quality",
+    "checkpoint_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+    "card": "R01Q-EVALUATION-CARD.md"
+  },
+  "decisions": [
+    {
+      "asset": "existing Demucs four-stem",
+      "disposition": "REUSE_EXACT",
+      "scope": "historically executable waveform baseline, not verified SI-SDR or vocal cleanliness"
+    },
+    {
+      "asset": "BS-RoFormer",
+      "disposition": "DEFER",
+      "scope": "code inspected, exact checkpoint license/role/host unresolved, no matched quality claim; release preflight no assets"
+    }
+  ],
+  "implementation_card": {
+    "goal": "reusable four-stem invocation and source/role-bound quality diagnostics; complement only if actual material gap",
+    "mechanism": "reuse demucs_resident.py and exact historical actual receipts. Separate reference-based SI-SDR and leakage on synthetic isolated-source controls from mix reconstruction residual; add small callable metrics only if existing reference metrics insufficient. No new separator training. Pin exact checkpoint, preprocessing and actual role.",
+    "evaluation": "first verify retained actual baseline output/receipt and role/clock/readback under current local rights. Compare reference metrics on known synthetic component arrays (identity, attenuated leakage, swapped stem, same sum with wrong individual stems); distinguish residual from quality. Only actual separator run on ≤2 synthetic mixes if authorized environment and exact weights already available; alternative only with exact role/license and justified benefit. If unavailable retain scoped baseline, mark quality NOT_ASSESSED; no fake comparison.",
+    "budget": "reuse R01Q ≤900s shared lease,14GiB VRAM,12GiB incremental RSS,256MiB output; CPU-only metrics first, no GPU if not needed",
+    "stop": "one bounded new comparison if justified; do not automatically run both separators",
+    "adaptation": "P03 consumes exact implementation and technical native alignment; no-ASR dependency; four stems mandatory where selected, optional voice supplement not replacement"
+  },
+  "registry": "task-owned successor after R00A, reference exact R00 and retained actual receipts; no new EXP from handoff"
+}
