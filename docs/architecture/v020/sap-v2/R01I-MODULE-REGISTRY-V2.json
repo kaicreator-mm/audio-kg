@@ -1,0 +1,94 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "R01I",
+  "records": [
+    {
+      "id": "IMPL-R01I-RETAINED-DEMUCS",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "Four-stem retained Demucs baseline",
+      "scope": "Actual original execution plus current 8/8 complete retained readback",
+      "refs": {
+        "algorithms": [
+          "ALG-STEMS@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "tools/music-analysis/research/demucs_resident.py",
+          "commit": "29b179e448dc49881af180c1f601b39bd471ecfb",
+          "blob": "631126103399908dee8361e41319aae3db6f5dcd"
+        },
+        {
+          "path": "pipelines/music-analysis/song_assets/retained_separation.py",
+          "commit": "29b179e448dc49881af180c1f601b39bd471ecfb",
+          "blob": "aada990a86a658b56b375b4d18438266320cab93"
+        }
+      ],
+      "entry": "demucs_resident.run_native; retained_separation.verify",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "R01I:retained-demucs-1"
+      ]
+    },
+    {
+      "id": "CAP-R01I-RETAINED-DEMUCS",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "Four-stem retained Demucs baseline candidate",
+      "scope": "Actual original execution plus current 8/8 complete retained readback",
+      "roles": [
+        "stem_vocals",
+        "stem_bass",
+        "stem_drums",
+        "stem_other"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R01I-RETAINED-DEMUCS@1"
+        ]
+      },
+      "evidence": [
+        "R01I:retained-demucs-1"
+      ],
+      "reason": "No independent clean reference or acoustic alignment qualification; no new inference, weights rights unresolved."
+    }
+  ],
+  "roles": {
+    "stem_vocals": {
+      "capabilities": [
+        "CAP-R01I-RETAINED-DEMUCS@1"
+      ],
+      "gap": ""
+    },
+    "stem_bass": {
+      "capabilities": [
+        "CAP-R01I-RETAINED-DEMUCS@1"
+      ],
+      "gap": ""
+    },
+    "stem_drums": {
+      "capabilities": [
+        "CAP-R01I-RETAINED-DEMUCS@1"
+      ],
+      "gap": ""
+    },
+    "stem_other": {
+      "capabilities": [
+        "CAP-R01I-RETAINED-DEMUCS@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "R01I:retained-demucs-1",
+      "receipt_sha256": "9d7f1e67f67bf4805d6e9979187695edb72c785004a49fd4813bf700571d5517",
+      "scope": "Actual retained artifact readback or module parity. No production qualification.",
+      "result": "LIMITED"
+    }
+  ]
+}
