@@ -326,6 +326,18 @@ class Builder:
             if chord_path.is_file():pins.append(sap.file_sha(chord_path))
             self.prov("accompaniment-harmony","accompaniment-harmony",pins)
             self.json("accompaniment-harmony","evidence/accompaniment-harmony.json","harmony","accompaniment-harmony",harmony,"Accompaniment triad and independent bass pitch-class candidates; no verified harmony",harmony["summary"])
+        from vocal_runs import measure as measure_vocal_runs
+        note_path=self.root/"events/notes.jsonl";lyric_path=self.root/"events/lyrics.jsonl"
+        if note_path.is_file():
+            notes=[json.loads(line) for line in note_path.read_text(encoding="utf-8").splitlines()]
+            lyrics=[json.loads(line) for line in lyric_path.read_text(encoding="utf-8").splitlines()] if lyric_path.is_file() else []
+            runs=measure_vocal_runs(notes,lyrics,self.N,self.R)
+            if runs is not None:
+                self.methods["vocal-note-runs"]=runs["recipe_sha256"]
+                pins=[self.desc["source"]["content_sha256"],sap.file_sha(note_path)]
+                if lyric_path.is_file():pins.append(sap.file_sha(lyric_path))
+                self.prov("vocal-note-runs","vocal-note-runs",pins)
+                self.json("vocal-note-runs","evidence/vocal-note-runs.json","melody","vocal-note-runs",runs,"Vocal note-run candidates and ASR interval overlap; not lyric or phrase alignment",runs["summary"])
         self.instrument_material()
         self.mix_material()
         if self.interval_candidates:

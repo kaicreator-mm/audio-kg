@@ -77,6 +77,9 @@ class TestProjection(unittest.TestCase):
                 self.assertEqual(harmony["summary"]["window_count"],2)
                 self.assertEqual(sum(harmony["summary"]["relation_frames"].values()),N)
                 self.assertTrue(any(x["artifact_id"]=="accompaniment-harmony" for x in brief["cards"]))
+                runs=sap.read_json(result/"evidence/vocal-note-runs.json")
+                self.assertEqual(runs["acceptedClaims"],0)
+                self.assertTrue(any(x["artifact_id"]=="vocal-note-runs" for x in brief["cards"]))
                 # An actual native waveform whose alignment is unqualified is
                 # kept but never promoted to a timed reference. Simulate cleanup
                 # of the producer work directory after both packages are sealed.
@@ -91,6 +94,7 @@ class TestProjection(unittest.TestCase):
                 self.assertFalse((other/"features/pitch.npz").exists())
                 self.assertFalse((other/"evidence/stem-activity.json").exists())
                 self.assertFalse((other/"evidence/accompaniment-harmony.json").exists())
+                self.assertFalse((other/"evidence/vocal-note-runs.json").exists())
                 absent=control_view.read_controls(other,sap.file_sha(other/"seal.json"),stem_window_seconds=1)["stem_activity"]
                 self.assertEqual(absent["availability"],"NOT_PRESENT")
                 self.assertTrue((other/"evidence/native-stem-observations.json").is_file())
