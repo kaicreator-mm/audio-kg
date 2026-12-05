@@ -1,0 +1,1104 @@
+{
+  "format": "audio-kg-r7-evaluation-registry/1",
+  "base": "5e3f0d96230d69b2dc9910b59fd3e51a68b75e79",
+  "contract_path": "pipelines/music-analysis/song_assets/sap_v2_contract.py",
+  "experience_source": {
+    "path": "docs/architecture/v020/song-assets/experience.json",
+    "blob": "82e1d523373c20a2137b6ab5cd5da69badb500a8",
+    "count": 44
+  },
+  "historical_authorities": [
+    {
+      "path": "docs/architecture/v020/tool-catalog-r9.md",
+      "scope": "historical candidate versions/licenses only; not requalified"
+    },
+    {
+      "path": "docs/architecture/v020/r29-final-delivery.md",
+      "scope": "scoped performance/consistency, not quality"
+    },
+    {
+      "path": "docs/architecture/v020/quality-research-203.md",
+      "scope": "prior synthetic and reference planning"
+    },
+    {
+      "issue": 229,
+      "scope": "44 labels remain UNANNOTATED; no accuracy"
+    },
+    {
+      "issue": 235,
+      "scope": "32 development clips, 96 chord and 64 ASR candidate rows; no truth"
+    },
+    {
+      "issue": 236,
+      "scope": "retained two-song SAP/Gemini and Owner route"
+    },
+    {
+      "issue": 238,
+      "comment": 7441758519,
+      "scope": "geometry/identity actual regression"
+    },
+    {
+      "issue": 248,
+      "comment": 7442044168,
+      "scope": "output contract/legacy fixture"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EXP01",
+      "status": "VALIDATED_SCOPED",
+      "observation": "Music Flamingo NF4+FP16 的文本首步 logits 非有限；NF4+FP32 控制恢复。",
+      "limitations": "580.196.07/V100/固定检查点；未隔离 NaN 精确来源，不能推广到全部模型。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430279877",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/research/music_flamingo_text_diagnostic.py"
+      ]
+    },
+    {
+      "id": "EXP02",
+      "status": "VALIDATED_SCOPED",
+      "observation": "MOSS 音频编码器实际调用、音频变化影响中间量，但音乐答案错误。",
+      "limitations": "仅测试的 MOSS 量化运行配置与样本。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7421062868",
+      "execution_assets": [
+        "docs/architecture/v020/song-assets/MOSS-VOLTA-ACTUAL-INFERENCE.md"
+      ]
+    },
+    {
+      "id": "EXP03",
+      "status": "VALIDATED_SCOPED",
+      "observation": "静音及无音频控制出现幻觉或混淆。",
+      "limitations": "不需要每首歌重复控制实验。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430482946",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/research/music_flamingo_qualification_fp32.py"
+      ]
+    },
+    {
+      "id": "EXP04",
+      "status": "VALIDATED_SCOPED",
+      "observation": "Gemini 的真实音频候选存在时间/速度/结构差异。",
+      "limitations": "候选真实性和模型版本未独立证实；不是排名。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7418232279",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/semantic.py",
+        "pipelines/music-analysis/song_assets/gemini_drive.py"
+      ]
+    },
+    {
+      "id": "EXP05",
+      "status": "VALIDATED_SCOPED",
+      "observation": "伴奏和声方法在两首歌增加58个候选窗口，有8个冲突。",
+      "limitations": "覆盖不是准确率；估计分轨共源。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7421905856",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/harmony_evidence.py",
+        "pipelines/music-analysis/song_assets/semantic.py"
+      ]
+    },
+    {
+      "id": "EXP06",
+      "status": "VALIDATED_SCOPED",
+      "observation": "两首歌曲存在约70/140、75/152 BPM 层级和网格差异。",
+      "limitations": "2%只是候选比较阈值，非真实拍号或速度。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7420130278",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/tempo_periodicity.py",
+        "pipelines/music-analysis/song_assets/semantic.py"
+      ]
+    },
+    {
+      "id": "EXP07",
+      "status": "VALIDATED_SCOPED",
+      "observation": "75个音符区间中28个与双ASR时间重叠。",
+      "limitations": "无人工歌词/音节真值。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430068228",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/vocal_runs.py",
+        "pipelines/music-analysis/song_assets/semantic.py"
+      ]
+    },
+    {
+      "id": "EXP08",
+      "status": "VALIDATED_SCOPED",
+      "observation": "两首歌12个多轨变化候选可以实际定位。",
+      "limitations": "分离与低电平影响幅度。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7420401828",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/stem_activity.py",
+        "pipelines/music-analysis/song_assets/control_view.py"
+      ]
+    },
+    {
+      "id": "EXP09",
+      "status": "VALIDATED_SCOPED",
+      "observation": "两首歌14条评价8项改编36个主要证据引用通过结构校验。",
+      "limitations": "结构通过不是审美或知识真值；非认证模型调用。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7434054951",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/semantic.py",
+        "pipelines/music-analysis/song_assets/assisted_semantic.py",
+        "pipelines/music-analysis/song_assets/gemini_drive.py"
+      ]
+    },
+    {
+      "id": "EXP10",
+      "status": "VALIDATED_SCOPED",
+      "observation": "本地模型在目标缅语音乐样本存在语言错判和音乐感知问题。",
+      "limitations": "未证明训练数据缺失是唯一原因，非全模型能力排名。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7434928910",
+      "execution_assets": [
+        "docs/architecture/v020/song-assets/T05-GENERAL-MODEL-CLOSEOUT-AND-ASSISTED-CONSUMPTION.md"
+      ]
+    },
+    {
+      "id": "EXP11",
+      "status": "VALIDATED_SCOPED",
+      "observation": "两首新版SAP从历史模型观测重放封装、46片段读回通过。",
+      "limitations": "需要精确来源/文件哈希和时间坐标。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430482946",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/stage_major_sap.py",
+        "pipelines/music-analysis/song_assets/lifecycle.py"
+      ]
+    },
+    {
+      "id": "EXP12",
+      "status": "ADOPTED_CURRENT_ROUTE",
+      "observation": "本地综合模型研究结束，释放35.57GB；Owner采用Gemini+Drive。",
+      "limitations": "工程决策；专项模型仍使用，未来改变路线须有实际收益证据。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435262555",
+      "execution_assets": [
+        "docs/architecture/v020/song-assets/GEMINI-DRIVE-AND-EXPERIENCE.md"
+      ]
+    },
+    {
+      "id": "EXP13",
+      "status": "VALIDATED_SCOPED",
+      "observation": "真实Gemini返回通过合同，但CPU后继封装中仅运行计时变化使quality.json哈希改变；复用原QA并单独记录重放耗时后2/2实际封装通过。",
+      "limitations": "仅本次真实SAP语义后继路径；任意实际观测变化仍需新任务，不能泛化为忽略所有动态字段。",
+      "evidence": "Gateway job job_01M92RW2VS00MH2Y4AW1SE671B; docs/architecture/v020/song-assets/T05-GEMINI-DRIVE-ACTUAL-DELIVERY.md",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/gemini_drive.py",
+        "pipelines/music-analysis/song_assets/projection.py"
+      ]
+    },
+    {
+      "id": "EXP14",
+      "status": "VALIDATED_SCOPED",
+      "observation": "v0.1.0 实际完成19域、1024条候选主张、8750记录、3196边、6088绑定和4156案例视图；最终集成保留原冻结树。",
+      "limitations": "计数与结构通过不代表1024条专业主张全部真实或已采纳；冻结源不可静默改写。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/150#issuecomment-7249802562; https://github.com/kaicreator-mm/audio-kg/issues/107#issuecomment-7250475898",
+      "execution_assets": [
+        "tools/validate-knowledge.mjs",
+        "ontology/knowledge-profile.json"
+      ]
+    },
+    {
+      "id": "EXP15",
+      "status": "VALIDATED_SCOPED",
+      "observation": "K01冻结发现184行中59行无直接D角色；原F00非空CQ要求迫使支持知识冒充直接根；独立637/637验证了定向修复。",
+      "limitations": "该修复按冻结owner/行资格适用，不能任意推广未审核角色映射。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/112#issuecomment-7217724406",
+      "execution_assets": [
+        "tools/validate-knowledge.mjs",
+        "ontology/knowledge-profile.json"
+      ]
+    },
+    {
+      "id": "EXP16",
+      "status": "VALIDATED_SCOPED",
+      "observation": "#157发现自由文本条件和跨语言依赖泄漏：通用association引入缅语特定研究；G07独立复现4266请求并验证LA02/03/13、MU22等真实反例。",
+      "limitations": "G07是1024候选映射和精确B离线验证；不代表B原生实歌运行。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/157; https://github.com/kaicreator-mm/audio-kg/issues/212#issuecomment-7282102691",
+      "execution_assets": [
+        "pipelines/music-analysis/knowledge_consumption/discovery.py",
+        "pipelines/music-analysis/knowledge_consumption/conditions.py",
+        "pipelines/music-analysis/knowledge_consumption/runtime.py"
+      ]
+    },
+    {
+      "id": "EXP17",
+      "status": "VALIDATED_SCOPED",
+      "observation": "#157八项发现包括静态手选根、只检查知识存在、来源等级/版本/URI及证据身份丢失；G07接受结构化消费与有界方法决策，保留原图。",
+      "limitations": "机械标签回归不是专业相关性Oracle；全量review-only目录不可作为已执行知识。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/157; https://github.com/kaicreator-mm/audio-kg/issues/212#issuecomment-7282102691",
+      "execution_assets": [
+        "pipelines/music-analysis/knowledge_consumption/discovery.py",
+        "pipelines/music-analysis/knowledge_consumption/request_plan.py",
+        "pipelines/music-analysis/knowledge_consumption/runtime.py",
+        "pipelines/music-analysis/knowledge_consumption/targets.py",
+        "pipelines/music-analysis/song_assets/kg_context.py"
+      ]
+    },
+    {
+      "id": "EXP18",
+      "status": "VALIDATED_SCOPED",
+      "observation": "真实LLM 25任务×4臂：无KG .724、知识 .744、知识+正例 .736、知识+正负例 .776；D对A +.052，W/T/L=13/8/4；D无硬错误而A有1。",
+      "limitations": "单一DeepSeek-Flash别名、25匹配任务、上下文长度不等；非统计显著性、非真实音频、非Gemini结论。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/150#issuecomment-7249802562",
+      "execution_assets": [
+        "pipelines/music-analysis/knowledge_consumption/discovery.py",
+        "pipelines/music-analysis/song_assets/gemini_drive.py",
+        "pipelines/music-analysis/song_assets/kg_context.py"
+      ]
+    },
+    {
+      "id": "EXP19",
+      "status": "VALIDATED_SCOPED",
+      "observation": "T07预封26新任务/独立评分，实际25匹配任务100有效答复，4个上下文不可行槽保留；先封500评分再揭盲，无揭盲后改分。",
+      "limitations": "同账号角色隔离、评分者曾参与选择；无多人一致性或普适显著性证明。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/147; https://github.com/kaicreator-mm/audio-kg/issues/150#issuecomment-7249802562",
+      "execution_assets": [
+        "docs/architecture/v020/song-assets/IMPLEMENTATION-PRINCIPLES.md"
+      ]
+    },
+    {
+      "id": "EXP20",
+      "status": "VALIDATED_SCOPED",
+      "observation": "#213实际六首上下文兼容复放：三条继承、三条重放，60阶段、168候选链接、12应用视图；492主张状态次数全为INSUFFICIENT_EVIDENCE。",
+      "limitations": "非B原生实歌推理；492是出现次数；全部候选未核定。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/213#issuecomment-7389497433",
+      "execution_assets": [
+        "https://github.com/kaicreator-mm/audio-kg/blob/e44032c87deb50a2260806c53bd44e900bbd8934/tools/music-analysis/research/assisted/AB-APPLICATION-VIEW.md",
+        "pipelines/music-analysis/knowledge_consumption/replay.py",
+        "pipelines/music-analysis/song_assets/catalog.py"
+      ]
+    },
+    {
+      "id": "EXP21",
+      "status": "VALIDATED_SCOPED",
+      "observation": "六首试点实际Whisper最后段越过242.928秒源时长，修复后3个越界段弃答、66阶段可重放；另有YIN越界原始帧。",
+      "limitations": "不表示ASR歌词准确或独立证实原始文本；源时间窗容差按既定合同。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/179; https://github.com/kaicreator-mm/audio-kg/issues/197#issuecomment-7276660196",
+      "execution_assets": [
+        "pipelines/music-analysis/test_pitch_bounds.py",
+        "pipelines/music-analysis/test_whisper_boundary.py",
+        "pipelines/music-analysis/song_assets/projection.py"
+      ]
+    },
+    {
+      "id": "EXP22",
+      "status": "VALIDATED_SCOPED",
+      "observation": "先前六首及三首Whisper目标文字比例与Omni差异明显；32参考片段两路实际64行，31不同、1均弃答。标点曾虚增路由指标。",
+      "limitations": "无参考真值，无实际CER；直接混音片段与全曲分轨输入不可混同。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/204#issuecomment-7280657996; https://github.com/kaicreator-mm/audio-kg/issues/235#issuecomment-7379174956; https://github.com/kaicreator-mm/audio-kg/issues/215",
+      "execution_assets": [
+        "tools/music-analysis/pilot_triage.py",
+        "pipelines/music-analysis/knowledge_consumption/conditions.py",
+        "pipelines/music-analysis/test_whisper_boundary.py"
+      ]
+    },
+    {
+      "id": "EXP23",
+      "status": "VALIDATED_SCOPED",
+      "observation": "历史六首451/595 UNKNOWN；合成反例显示非三和弦被误标三和弦，强旋律、短和弦、失谐影响候选。",
+      "limitations": "合成反例不能推出真实歌准确率；实际低覆盖是分析局限。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/197#issuecomment-7276660196; https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md#e21-chord-candidates-fail-outside-the-vocabulary-207",
+      "execution_assets": [
+        "tools/music-analysis/research/harmony_benchmark.py",
+        "pipelines/music-analysis/song_assets/harmony_evidence.py"
+      ]
+    },
+    {
+      "id": "EXP24",
+      "status": "VALIDATED_SCOPED",
+      "observation": "44个20秒参考单元冻结于11首、8开发/3评价；32开发WAV和96音乐候选、64ASR候选已实际打包；44标签仍未人工核定。",
+      "limitations": "ZIP完整性不等于最终新工作台浏览器或人工标注验收；12评价单元未读。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/204#issuecomment-7280657996; https://github.com/kaicreator-mm/audio-kg/issues/235#issuecomment-7379174956",
+      "execution_assets": [
+        "tools/music-analysis/research/reference_plan.py",
+        "tools/music-analysis/research/reference_clip_export.py",
+        "tools/music-analysis/research/reference_metrics.py",
+        "tools/music-analysis/research/paired_contracts.py"
+      ]
+    },
+    {
+      "id": "EXP25",
+      "status": "VALIDATED_SCOPED",
+      "observation": "R15证据链17项测试通过，证明同首歌不等于同片段；实际私有scope调用资格仍未完结。",
+      "limitations": "结构帮助函数不认证参考或人工听辨；不得当作已集成生产知识准入。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/234#issuecomment-7371081201",
+      "execution_assets": [
+        "tools/music-analysis/research/evidence_chain.py",
+        "pipelines/music-analysis/knowledge_consumption/annotations.py"
+      ]
+    },
+    {
+      "id": "EXP26",
+      "status": "VALIDATED_SCOPED",
+      "observation": "R4空date可绕过闭窗，整改后零rclone调用；三对象provider revision/MD5及实际下载SHA绑定，累计11首技术完成。",
+      "limitations": "provider MD5/revision不是不可变下载或碰撞安全承诺；只适用获准源范围。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/201#issuecomment-7277925035; https://github.com/kaicreator-mm/audio-kg/issues/204#issuecomment-7280657996",
+      "execution_assets": [
+        "tools/music-analysis/intake_three.py",
+        "pipelines/music-analysis/test_exact_content.py"
+      ]
+    },
+    {
+      "id": "EXP27",
+      "status": "VALIDATED_SCOPED",
+      "observation": "R2 SQLite主文件SHA漏掉已提交未checkpoint WAL；实际4152字节WAL令旧消费者错误接受，R3拒绝并复放六+二首字节一致。",
+      "limitations": "不声称防恶意并发写者；可信静止host约束；非一般live SQLite备份方案。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/199#issuecomment-7276678271; https://github.com/kaicreator-mm/audio-kg/issues/200#issuecomment-7277313724",
+      "execution_assets": [
+        "tools/music-analysis/verified_triage.py",
+        "tools/music-analysis/test_snapshot_triage.py"
+      ]
+    },
+    {
+      "id": "EXP28",
+      "status": "VALIDATED_SCOPED",
+      "observation": "两首实测跨歌聚合曾因每首harmony identity不同漏歌；后续Skill复放六+二、三新歌33阶段，11实际技术完成。",
+      "limitations": "小样本聚合不证明群体风格或质量；1/50边界为合成测试。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/178; https://github.com/kaicreator-mm/audio-kg/issues/204#issuecomment-7280657996",
+      "execution_assets": [
+        "pipelines/music-analysis/aggregate.py",
+        "tools/music-analysis/verified_triage.py",
+        "tools/music-analysis/pilot_triage.py"
+      ]
+    },
+    {
+      "id": "EXP29",
+      "status": "VALIDATED_SCOPED",
+      "observation": "共享CPU特征上下文曾因C/F布局和末位浮点差异导致不等；19合成样本解码4 mono+1 stereo→1+1，stage中位0.42倍，短样本整进程约4.2→4.7秒；resident四文件15.85→7.21秒。",
+      "limitations": "合成及有限resident候选；非生产全流程提速。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md#e19-bounded-cpu-integration-candidate-and-honest-timing-208; https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md",
+      "execution_assets": [
+        "pipelines/music-analysis/shared_pipeline/context.py",
+        "pipelines/music-analysis/shared_pipeline/analyses.py",
+        "tools/music-analysis/research/resident_cpu_batch.py"
+      ]
+    },
+    {
+      "id": "EXP30",
+      "status": "VALIDATED_SCOPED",
+      "observation": "Demucs/Omni/Whisper短样本常驻分别约2.04/1.80/2.00倍；R29四配对全管线1.076/1.040/1.121/1.063倍（含真实三首）。",
+      "limitations": "R03 ACCEPT_SCOPED研究候选非默认生产、非统计提速；GPU-mode harness是原引擎GPU+sealed serving。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md; https://github.com/kaicreator-mm/audio-kg/issues/233",
+      "execution_assets": [
+        "tools/music-analysis/research/stage_major_run.py",
+        "tools/music-analysis/research/demucs_resident.py",
+        "tools/music-analysis/research/omni_resident.py",
+        "tools/music-analysis/research/resident_benchmark.py",
+        "pipelines/music-analysis/shared_pipeline/stage_major_engine.py"
+      ]
+    },
+    {
+      "id": "EXP31",
+      "status": "VALIDATED_SCOPED",
+      "observation": "历史共享V100出现两项目独立锁和单次NVML非零导致停机；后续SAP实际采用共享锁与资源检查，其他任务占用时退出。",
+      "limitations": "历史双边交接/队列协议未全证；单次空闲不保证未来资源可用；不在GPU空闲时盲目重复实验。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md#e29-a-single-sample-gpu-idle-guard-stops-on-nvmls-stale-utilization; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7434928910",
+      "execution_assets": [
+        "tools/music-analysis/research/stage_major_host.py",
+        "pipelines/music-analysis/test_gpu_stage_guard.py",
+        "tools/music-analysis/lease_store.py",
+        "docs/architecture/v020/song-assets/BATCH-PROCESSING-METHOD.md"
+      ]
+    },
+    {
+      "id": "EXP32",
+      "status": "VALIDATED_SCOPED",
+      "observation": "R25差分首轮两个harmony元素差2.4e-7使九阶段identity漂移；实际1线程与16线程对照复现，修复后两首合成轨行相同。",
+      "limitations": "仅测试的实现/线程环境，不代表任何硬件浮点一致；历史不同hash不静默合并。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/231; https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md",
+      "execution_assets": [
+        "tools/music-analysis/research/stage_major_supervisor.py",
+        "tools/music-analysis/research/stage_major_config.py"
+      ]
+    },
+    {
+      "id": "EXP33",
+      "status": "VALIDATED_SCOPED",
+      "observation": "R23/R27实际发现返回契约timing键、cgroup退出竞态、real entry NameError、readback表名/档位预设不匹配；修复分别进入后继实测。",
+      "limitations": "真实失败与后继成功分别保留，不能反写历史；不是所有主机systemd版本适用。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md; https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md",
+      "execution_assets": [
+        "tools/music-analysis/research/stage_major_admitted.py",
+        "tools/music-analysis/research/stage_major_supervisor.py",
+        "tools/music-analysis/research/stage_major_compare.py",
+        "docs/architecture/v020/song-assets/BATCH-PROCESSING-METHOD.md"
+      ]
+    },
+    {
+      "id": "EXP34",
+      "status": "VALIDATED_SCOPED",
+      "observation": "R29整曲4–360秒合成、真实241.7–249.6秒完整输出对照；历史截断WAV曾被双臂接受，后续严格拒绝。",
+      "limitations": "上限360秒，不证明任意更长歌曲或模型内部窗口准确。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md; https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md",
+      "execution_assets": [
+        "pipelines/music-analysis/shared_pipeline/bounded_input.py",
+        "pipelines/music-analysis/shared_pipeline/input_integrity.py",
+        "pipelines/music-analysis/test_bounded_input.py"
+      ]
+    },
+    {
+      "id": "EXP35",
+      "status": "VALIDATED_SCOPED",
+      "observation": "#235双ASR首次Omni完成、Whisper前idle失败；后继只运行Whisper，复用原32行，64行完整，原EXIT1不改写。",
+      "limitations": "前次idle失败原因未知，非质量或总体吞吐结论；候选未核定。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/235#issuecomment-7379174956",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/lifecycle.py",
+        "pipelines/music-analysis/song_assets/stage_major_sap.py",
+        "pipelines/music-analysis/shared_pipeline/stage_major_engine.py",
+        "pipelines/music-analysis/song_assets/gemini_batch.py"
+      ]
+    },
+    {
+      "id": "EXP36",
+      "status": "VALIDATED_SCOPED",
+      "observation": "SAP真实历史和live阶段发现观测缓存/临时分轨不能保证可复用资产；后续真实两首8/8波形及46/46可播放片段、统一坐标核验。",
+      "limitations": "几何对齐不代表分离质量、词曲真值；训练/声音使用资格另行核定。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7413647313; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430482946",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/lifecycle.py",
+        "pipelines/music-analysis/song_assets/live_alignment.py",
+        "pipelines/music-analysis/song_assets/projection.py",
+        "pipelines/music-analysis/song_assets/sap.py"
+      ]
+    },
+    {
+      "id": "EXP37",
+      "status": "VALIDATED_SCOPED",
+      "observation": "两首最终Gemini后继真实27文件各、45/61 parts，46区间回读，zh/en/rearrangement/transferable检索各2；旧包及原观测不变。",
+      "limitations": "只证明两首PARTIAL实际消费；无训练或完整生成资格。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435795667",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/catalog.py",
+        "pipelines/music-analysis/song_assets/control_view.py",
+        "pipelines/music-analysis/song_assets/projection.py"
+      ]
+    },
+    {
+      "id": "EXP38",
+      "status": "VALIDATED_SCOPED",
+      "observation": "实际Gemini返回两首14评价8计划119引用全部通过合同；其中仍有峰值因数→瞬态余量、宏动态极宽等超出证据的定性解释。",
+      "limitations": "未实际听辨，不能将技术风险判断等同艺术优劣；后继提示词修订尚未实际验证。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435795667",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/semantic.py",
+        "docs/architecture/v020/song-assets/GEMINI-DRIVE-TASK.md",
+        "pipelines/music-analysis/song_assets/acoustic_quality.py",
+        "pipelines/music-analysis/song_assets/kg_context.py",
+        "docs/architecture/v020/song-assets/GEMINI-DRIVE-BATCH-TASK.md"
+      ]
+    },
+    {
+      "id": "EXP39",
+      "status": "VALIDATED_SCOPED",
+      "observation": "首个真实Drive批次4/4输入上传字节一致，2/2真实返回绑定；源质量计时漂移导致首次入包失败，纠正后真实交付。",
+      "limitations": "无模型版本或API认证；结构可消费不是知识真值；音频历史候选与选择性KG待映射。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435468268; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435795667",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/gemini_drive.py",
+        "pipelines/music-analysis/song_assets/semantic.py",
+        "docs/architecture/v020/song-assets/GEMINI-DRIVE-AND-EXPERIENCE.md",
+        "pipelines/music-analysis/song_assets/gemini_batch.py",
+        "docs/architecture/v020/song-assets/BATCH-PROCESSING-METHOD.md"
+      ]
+    },
+    {
+      "id": "EXP40",
+      "status": "ADOPTED_CURRENT_RULE",
+      "observation": "历史引用及权限核定、44未标注参考、SAP明确PARTIAL、acceptedClaims=0；输出任务实际受不同使用资格约束。",
+      "limitations": "不构成法律授权或真实音乐/歌手身份核定；不让人工参考待办阻塞可合法交付的技术候选。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/234#issuecomment-7371081201; https://github.com/kaicreator-mm/audio-kg/issues/235#issuecomment-7379174956; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435795667",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/sap.py",
+        "docs/architecture/v020/song-assets/IMPLEMENTATION-PRINCIPLES.md",
+        "docs/architecture/v020/song-assets/SAP-V1.md"
+      ]
+    },
+    {
+      "id": "EXP41",
+      "status": "ADOPTED_CURRENT_RULE",
+      "observation": "v0.1.0集成冻结树保持、T07 blind评分先封；R29 merge按执行字节复用；#236实际交付通过小增量修复而非重复设计审核。",
+      "limitations": "实际必需审核或权限仍遵守；历史scope不扩展；不自称独立Reviewer。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/107#issuecomment-7250475898; https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md; https://github.com/kaicreator-mm/audio-kg/issues/236",
+      "execution_assets": [
+        "AGENTS.md",
+        "docs/architecture/v020/song-assets/IMPLEMENTATION-PRINCIPLES.md"
+      ]
+    },
+    {
+      "id": "EXP42",
+      "status": "VALIDATED_SCOPED",
+      "observation": "六首技术试点产生实际triage Skill；R2专用六首接口不能泛用，后续8首历史回放和三首新批次实际使用成功。",
+      "limitations": "Skill版本、源范围及真实消费验收限定；当前不是自动进化引擎。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/200#issuecomment-7277313724; https://github.com/kaicreator-mm/audio-kg/issues/204#issuecomment-7280657996",
+      "execution_assets": [
+        "skills/music-corpus-analysis/SKILL.md",
+        "skills/music-corpus-analysis/references/pilot-experience.md",
+        "docs/architecture/v020/song-assets/experience.json",
+        "docs/architecture/v020/song-assets/BATCH-PROCESSING-METHOD.md"
+      ]
+    },
+    {
+      "id": "EXP43",
+      "status": "VALIDATED_SCOPED",
+      "observation": "两套独立环境因量化路径问题及驱动升级出现NVML mismatch；实际重启恢复驱动，停用后权重/venv回收35.57GB，证据保留。",
+      "limitations": "硬件修复不推定模型准确；不自动清理其他项目或共享缓存。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/180; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430279877; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435262555",
+      "execution_assets": [
+        "docs/architecture/v020/song-assets/MUSIC-FLAMINGO-VOLTA-NUMERICAL-DIAGNOSIS.md"
+      ]
+    },
+    {
+      "id": "EXP44",
+      "status": "VALIDATED_SCOPED",
+      "observation": "R9/R23/R29记录工具路径、line ending、hash手抄、systemd env、退出值和合并重封问题；相同音频字节可属于不同track。",
+      "limitations": "仅有文件相等不证明内容/功能正确；若工具限制不可执行则停止而非绕过。",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md; https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md",
+      "execution_assets": [
+        "tools/music-analysis/research/stage_major_config.py",
+        "tools/music-analysis/research/stage_major_supervisor.py",
+        "tools/music-analysis/research/stage_major_boundary.py",
+        "docs/architecture/v020/song-assets/BATCH-PROCESSING-METHOD.md"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "R01-01",
+      "revision": 1,
+      "owner": "R01",
+      "roles": [
+        "metadata",
+        "stage_links"
+      ],
+      "baseline": "FFmpeg native decode + source_clock; existing plan/ledger",
+      "candidates": [
+        "shared PCM/cache with pinned recipe"
+      ],
+      "classification": "VERIFY_DELTA",
+      "experience_ids": [
+        "EXP26",
+        "EXP27",
+        "EXP34",
+        "EXP44"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/source_clock.py",
+        "pipelines/music-analysis/song_assets/alignment.py",
+        "tools/music-analysis/research/pcm_cache_contract.py",
+        "tools/music-analysis/research/decode_reuse_probe.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "source stream/header/frame count, source bytes and whole-file decode; one common clock; compare exact hashes and mapped frame endpoints",
+      "minimum": "all declared source and decoded-clock bindings match; no truncation or inferred rights",
+      "decision": "reject mismatch, reuse matched receipt; adapt only actual drift",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU",
+        "cpu_minutes": 20,
+        "gpu_batches": 0,
+        "provider_calls": 0,
+        "max_new_source_tracks": 0
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "R01-02",
+      "revision": 1,
+      "owner": "R01",
+      "roles": [
+        "stem_vocals",
+        "stem_bass",
+        "stem_drums",
+        "stem_other"
+      ],
+      "baseline": "existing Demucs resident recipe (R29 exact scoped)",
+      "candidates": [
+        "existing isolated Demucs baseline; alternative only actual quality gap"
+      ],
+      "classification": "VERIFY_DELTA",
+      "experience_ids": [
+        "EXP30",
+        "EXP31",
+        "EXP34",
+        "EXP36"
+      ],
+      "assets": [
+        "tools/music-analysis/research/demucs_resident.py",
+        "pipelines/music-analysis/song_assets/live_alignment.py",
+        "pipelines/music-analysis/song_assets/historical_alignment.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "four tracks header/rate/channels/frames, exact source mapping, selected technical phase evidence, playback; independent true stems only for SDR/SI-SDR; otherwise scoped listening and bleed observations",
+      "minimum": "four usable aligned waveform references or explicit PARTIAL; no optional ASR requirement",
+      "decision": "reject false mapping/rights; retain existing recipe if equivalent; no quality claim without reference",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU_FIRST",
+        "cpu_minutes": 30,
+        "gpu_batches": 1,
+        "provider_calls": 0,
+        "max_new_source_tracks": 1
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "R02-01",
+      "revision": 1,
+      "owner": "R02",
+      "roles": [
+        "quality",
+        "acoustic",
+        "production"
+      ],
+      "baseline": "existing acoustic_quality + loudnorm + explicit features",
+      "candidates": [
+        "existing shared feature_context; FFmpeg loudnorm candidate"
+      ],
+      "classification": "VERIFY_DELTA",
+      "experience_ids": [
+        "EXP13",
+        "EXP29",
+        "EXP32",
+        "EXP38"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/acoustic_quality.py",
+        "tools/music-analysis/research/loudness_adapter.py",
+        "tools/music-analysis/research/explicit_features.py",
+        "tools/music-analysis/research/feature_context.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "finite LUFS, dBTP, LRA, spectral units, channel/clip coverage; distinguish measured metrics from crest proxy and artistic interpretation; compare matched recipe",
+      "minimum": "correct units/coverage and no invented values; reference signals for numerical checks",
+      "decision": "reuse scoped exact evidence; adapt unit or sharing mismatch; unknown measurements remain explicit",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU",
+        "cpu_minutes": 25,
+        "gpu_batches": 0,
+        "provider_calls": 0,
+        "max_new_source_tracks": 0
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "R02-02",
+      "revision": 1,
+      "owner": "R02",
+      "roles": [
+        "beats"
+      ],
+      "baseline": "existing beat_reference / tempo_periodicity and librosa",
+      "candidates": [
+        "Beat This! candidate only if licensing and unresolved common-case benefit; no weights admitted"
+      ],
+      "classification": "VERIFY_DELTA",
+      "experience_ids": [
+        "EXP06",
+        "EXP24",
+        "EXP29"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/tempo_periodicity.py",
+        "tools/music-analysis/research/beat_reference.py",
+        "tools/music-analysis/research/reference_metrics.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "native-frame beat ordering, BPM candidates, half/double grid and independent periodicity; beat F1 only on admitted independent labels with declared tolerance before run",
+      "minimum": "valid timing and preserve ambiguity, no forced meter",
+      "decision": "reuse exact prior probes; targeted delta only if consumer gap; defer neural alternative pending license/reference",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU",
+        "cpu_minutes": 25,
+        "gpu_batches": 0,
+        "provider_calls": 0,
+        "max_new_source_tracks": 0
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "R02-03",
+      "revision": 1,
+      "owner": "R02",
+      "roles": [
+        "chords"
+      ],
+      "baseline": "existing CQT/chroma/HPSS and harmony_evidence mix + accompaniment",
+      "candidates": [
+        "retained fixed/estimated-beat variants; Chordino/BTC deferred until reference and license"
+      ],
+      "classification": "VERIFY_DELTA",
+      "experience_ids": [
+        "EXP05",
+        "EXP23",
+        "EXP24"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/harmony_evidence.py",
+        "tools/music-analysis/research/harmony_benchmark.py",
+        "tools/music-analysis/research/harmony_defects_probe.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "common time-grid coverage/conflict, abstention and nontriad negatives; duration-weighted accuracy only on independently admitted annotations",
+      "minimum": "no false forced chord or unknown=NO_CHORD, preserve conflict; exact candidate coverage",
+      "decision": "reuse historical factorial/32-clip runs; compare only changed input strategy; no accuracy from agreement",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU",
+        "cpu_minutes": 30,
+        "gpu_batches": 0,
+        "provider_calls": 0,
+        "max_new_source_tracks": 0
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "R02-04",
+      "revision": 1,
+      "owner": "R02",
+      "roles": [
+        "pitch",
+        "notes",
+        "timbre",
+        "expression"
+      ],
+      "baseline": "existing vocal_runs, explicit_features, YIN/feature stack",
+      "candidates": [
+        "RMVPE / Basic Pitch historical candidates, deferred unless concrete failed consumer and rights/weights pinned"
+      ],
+      "classification": "VERIFY_DELTA",
+      "experience_ids": [
+        "EXP07",
+        "EXP21",
+        "EXP29",
+        "EXP32",
+        "EXP36"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/vocal_runs.py",
+        "tools/music-analysis/research/explicit_features.py",
+        "tools/music-analysis/research/feature_context.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "F0 Hz, valid mask, frame bounds, note/phrase duration and feature units; synthetic known tone/voicing; annotated F0/note metrics only with reference",
+      "minimum": "nonempty valid scoped output or abstain; no invented technique or identity; no out-of-range frame",
+      "decision": "reuse retained features and actual tests, adapt only role coverage gap; defer new encoder/model",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU",
+        "cpu_minutes": 35,
+        "gpu_batches": 0,
+        "provider_calls": 0,
+        "max_new_source_tracks": 0
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "R02-05",
+      "revision": 1,
+      "owner": "R02",
+      "roles": [
+        "sections",
+        "activity"
+      ],
+      "baseline": "existing stem_activity + explicit features and recurrence/section candidates",
+      "candidates": [
+        "All-In-One historical candidate deferred absent boundary reference; compare mix/stem retained variants"
+      ],
+      "classification": "VERIFY_DELTA",
+      "experience_ids": [
+        "EXP08",
+        "EXP04",
+        "EXP36"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/stem_activity.py",
+        "tools/music-analysis/research/explicit_features.py",
+        "pipelines/music-analysis/song_assets/semantic.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "source-frame boundaries, activity coverage, local contrasts and recurrence; independent segment labels only if admitted; unknown form remains candidate",
+      "minimum": "valid localizable contrasts/sections, no forced chorus/instrument identity",
+      "decision": "reuse historical 12 change candidates; qualify consumer delta only; no universal section score",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU",
+        "cpu_minutes": 25,
+        "gpu_batches": 0,
+        "provider_calls": 0,
+        "max_new_source_tracks": 0
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "R03-01",
+      "revision": 1,
+      "owner": "R03",
+      "roles": [
+        "lyrics",
+        "review",
+        "adaptation",
+        "song_knowledge"
+      ],
+      "baseline": "Gemini + Drive adopted current route; existing gemini_batch/drive/semantic/kg_context",
+      "candidates": [
+        "single combined bounded request; retained two actual returns; text-only fallback cannot claim listening"
+      ],
+      "classification": "VERIFY_DELTA",
+      "experience_ids": [
+        "EXP04",
+        "EXP09",
+        "EXP12",
+        "EXP18",
+        "EXP25",
+        "EXP37",
+        "EXP38",
+        "EXP39",
+        "EXP40"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/gemini_batch.py",
+        "pipelines/music-analysis/song_assets/gemini_drive.py",
+        "pipelines/music-analysis/song_assets/semantic.py",
+        "pipelines/music-analysis/song_assets/kg_context.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "actual supplied evidence pins, raw/normalized lyric scope, eleven review dimensions, 2–4 suitable creative directions when supported, exact grounding and missing/conflict; CER only independently admitted text",
+      "minimum": "useful scoped candidate or explicit missing; no invented hearing, syllable fit or rights; no unsupported causal claim",
+      "decision": "reuse retained returns first; one authorized new request at most only if material preseal delta needs it; rights absent => BLOCKED/NOT_ASSESSED, not PASS",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU_PROVIDER_IF_AUTHORIZED",
+        "cpu_minutes": 30,
+        "gpu_batches": 0,
+        "provider_calls": 1,
+        "max_new_source_tracks": 1
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "R03-02",
+      "revision": 1,
+      "owner": "R03",
+      "roles": [
+        "lyrics"
+      ],
+      "baseline": "retained independent Omni/Whisper candidate pairs, not production authority",
+      "candidates": [
+        "Omni CTC / Whisper large-v3 already pinned; Dolphin, faster-whisper, WhisperX, MMS alignment deferred"
+      ],
+      "classification": "REUSE_EXACT",
+      "experience_ids": [
+        "EXP07",
+        "EXP10",
+        "EXP22",
+        "EXP24",
+        "EXP35"
+      ],
+      "assets": [
+        "tools/music-analysis/research/omni_resident.py",
+        "tools/music-analysis/research/lyric_diagnostics.py",
+        "tools/music-analysis/research/lyric_segments.py",
+        "tools/music-analysis/research/reference_metrics.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "32 development clips x2 existing outputs, separate raw/normalized candidates, scoped text/time and independent inputs; no independent reference => no CER",
+      "minimum": "reuse exact candidate data only; no target leakage, unqualified syllable alignment or model replacement",
+      "decision": "do not rerun dual ASR absent changed exact data need; optional P07, no core barrier",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU",
+        "cpu_minutes": 15,
+        "gpu_batches": 0,
+        "provider_calls": 0,
+        "max_new_source_tracks": 0
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "S03-01",
+      "revision": 1,
+      "owner": "S03",
+      "roles": [
+        "intervals"
+      ],
+      "baseline": "S01 sap_v2 geometry and native v1 playback",
+      "candidates": [
+        "virtual interval reference, no duplicate waveform"
+      ],
+      "classification": "VERIFY_DELTA",
+      "experience_ids": [
+        "EXP11",
+        "EXP36",
+        "EXP37"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/sap_v2.py",
+        "pipelines/music-analysis/song_assets/sap.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "actual half-open native frame bounds, selected-phase alignment, exact playback bytes and useful region/part locator",
+      "minimum": "no collapsed/out-of-range region; readable reference, not truth from overlap",
+      "decision": "reuse two real retained-package witnesses; wait actual P08 events for new scope",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU",
+        "cpu_minutes": 20,
+        "gpu_batches": 0,
+        "provider_calls": 0,
+        "max_new_source_tracks": 0
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "D01-01",
+      "revision": 1,
+      "owner": "D01",
+      "roles": [
+        "dataset_receipt"
+      ],
+      "baseline": "derived exact sealed SAP reference",
+      "candidates": [
+        "existing data/rights evidence; no training"
+      ],
+      "classification": "DEFER",
+      "experience_ids": [
+        "EXP24",
+        "EXP25",
+        "EXP40"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/catalog.py",
+        "pipelines/music-analysis/song_assets/sap_v2_contract.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "receipt source/plan/build/seal and usage rights; actual consumer query",
+      "minimum": "nonblocking, no new authority or training eligibility",
+      "decision": "defer until D01 actual qualified need",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "CPU",
+        "cpu_minutes": 0,
+        "gpu_batches": 0,
+        "provider_calls": 0,
+        "max_new_source_tracks": 0
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    },
+    {
+      "id": "DEFER-01",
+      "revision": 1,
+      "owner": "DEFER",
+      "roles": [
+        "embeddings"
+      ],
+      "baseline": "no required encoder",
+      "candidates": [
+        "MERT / ECAPA historical candidates only"
+      ],
+      "classification": "DEFER",
+      "experience_ids": [
+        "EXP40",
+        "EXP43"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/sap_v2_contract.py"
+      ],
+      "qualification_intent": "bounded role/recipe qualification, not production intent",
+      "hypothesis": "Existing retained recipe satisfies role consumer or a scoped adaptation is necessary; no new model by default.",
+      "input_policy": "Reuse exact retained permitted evidence first; only matched authorized development sources or synthetic known controls, never 12 blind evaluation clips. Record exact source/clock/recipe/tool/runtime/rights before trial.",
+      "procedure": "only demonstrable consumer need and exact checkpoint/rights/fit",
+      "minimum": "NOT_RUN default",
+      "decision": "no model deployment or benchmark",
+      "metrics_policy": "Record applicable denominator, metric units/direction and coverage; reference metrics only on independently admitted labels. Record actual elapsed seconds, peak CPU/GPU memory bytes, I/O bytes and request costs where applicable; unknown not zero.",
+      "budget": {
+        "host": "NONE",
+        "cpu_minutes": 0,
+        "gpu_batches": 0,
+        "provider_calls": 0,
+        "max_new_source_tracks": 0
+      },
+      "limits": "Budget ceilings, not execution authorization. No new GPU without shared lease, exact checkpoint/host rights and explicit bounded admission; no audio transfer without scoped rights. No new trial if prior comparable evidence covers it. Synthetic tests qualify contract only."
+    }
+  ],
+  "formal_tools": {
+    "repo": "kaicreator-mm/formal-tools",
+    "head": "926033e48ab2b0d919313b89f6738b665137f252",
+    "tree": "62b15032553ace5eb8aa8efb3c265e13d21db943",
+    "decision": "R00 deterministic coverage check; R04 bounded real SMT if trusted engine available, enumeration fallback; no new solver dependency"
+  },
+  "acceptedClaims": 0,
+  "version_policy": {
+    "source": "exact R7 base 5e3f0d96230d69b2dc9910b59fd3e51a68b75e79",
+    "tool_identity": "Each in-repo candidate is bound to base Git tree; external runtime must resolve actual package/binary/checkpoint hashes, recipe and license before a trial. A historical version is not a fresh host readback.",
+    "historical_pins": [
+      {
+        "tool": "Demucs",
+        "checkpoint": "955717e8-8726e21a.th",
+        "sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+        "ref": "docs/architecture/v020/r18-native-demucs-and-gpu-residency-plan.md",
+        "blob": "5edffd099cf3090803aa97ef9ec8f053a9db1fbe"
+      },
+      {
+        "tool": "Omni CTC",
+        "model": "omniASR_CTC_1B_v2",
+        "sha256": "354f981756aa8f41591ea363e45b9c4eba1ec5144c2273af82e747efbb08919c",
+        "receipt": "f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40",
+        "ref": "docs/architecture/v020/r18-native-demucs-and-gpu-residency-plan.md"
+      },
+      {
+        "tool": "Whisper",
+        "model": "large-v3",
+        "package": "20250625",
+        "runtime": "torch 2.7.1+cu118",
+        "ref": "docs/architecture/v020/tool-catalog-r9.md",
+        "status": "historical, exact weight hash requires retained receipt resolution"
+      },
+      {
+        "tool": "FFmpeg / FFprobe / CPU DSP",
+        "ref": "tools/music-analysis/research/stage_major_config.py",
+        "blob": "f4ac610e29977a2012bf5b55dba8168dc13c64f9",
+        "status": "resolve actual binary, package and recipe from retained config; version strings alone insufficient"
+      },
+      {
+        "tool": "Gemini Drive",
+        "ref": "docs/architecture/v020/song-assets/T05-GEMINI-DRIVE-ACTUAL-DELIVERY.md",
+        "blob": "2aa86bc2ec5f6aa5bcac50ba32515566db0ac349",
+        "status": "two exact retained returns, model version and provider attestation UNKNOWN; do not claim actual listening or stable model version"
+      }
+    ],
+    "external_alternatives": "Historical R9 tool-catalog licenses/availability are discovery only; no unpinned candidate execution. Primary-source research only if actual gap survives prior-evidence review. Record paper/repo/checkpoint/license at that point."
+  },
+  "reference_policy": {
+    "development": "32 x 20s from 8 source songs; frozen existing development data only, rights and scope verified",
+    "evaluation": "12 x 20s from 3 sources held out, not used for selection",
+    "status": "44 UNANNOTATED; #229 requires qualified independent human authors; CER/chord/beat truth NOT_ASSESSED",
+    "rule": "Independent reference before prediction reveal; no self-label or agreement-as-truth"
+  },
+  "qualification_order": [
+    "R01 and R02 and R03 independent after R00",
+    "P01 generic intake may run in parallel after R00",
+    "R04 only actual implemented qualified component composition"
+  ]
+}
