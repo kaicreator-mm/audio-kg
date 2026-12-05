@@ -79,3 +79,7 @@ G04 R9限定独立PASS已合入；实际44/44，不是摘要43。以[验收候�
 
 ## SAP v2 / Pipeline v2 successor (#237)
 [Independent design freeze](https://github.com/kaicreator-mm/audio-kg/issues/237#issuecomment-7438387301), exact ba20ca7; [implementation DAG R1](../architecture/v020/sap-v2/TASK_DAG.md). Separate #236 execution; native Issues/dependencies govern live implementation. Design-only acceptance, no runtime/rights/training/promotion claim.
+
+
+### #237 scope correction — Task DAG R2
+Current phase is music processing, assetization, knowledge and data production only. [R2](../architecture/v020/sap-v2/TASK_DAG.md), [Pipeline implementation](../architecture/v020/sap-v2/PIPELINE-V2-IMPLEMENTATION.md), [SAP delivery and knowledge](../architecture/v020/sap-v2/SAP-V2-DELIVERY.md). R1 remains history; specialist model training/evaluation/adoption deferred. #236 unchanged.

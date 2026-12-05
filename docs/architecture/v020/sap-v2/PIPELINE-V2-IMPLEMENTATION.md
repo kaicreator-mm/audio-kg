@@ -1,0 +1,15 @@
+# Pipeline v2 implementation contract — current phase R2
+Current authority [TASK_DAG.md](TASK_DAG.md); inherited [DESIGN.md](DESIGN.md), v1 [PIPELINE-DESIGN.md](../song-assets/PIPELINE-DESIGN.md). Long-term model improvement is not current execution scope.
+| Processing phase | Reuse first | Required outputs / consuming task |
+|---|---|---|
+| P01 source/plan | unified.py, language_profile.py, shared_pipeline input_integrity/candidate | source identity/rights/profile/plan/receipt; all stages |
+| P02 decode/preprocess | source_clock.py, acoustic_quality.py, alignment.py, FFmpeg | actual PCM/clock/map/QA; P03–P07 |
+| P03 separation | workers.py, stage_major_engine, lifecycle | estimated vocal/bass/drums/other, alignment/retention/quality; P05/P07/SAP |
+| P04 mix DSP | acoustic.py, features.py, tempo_periodicity.py, harmony_evidence.py | acoustic/rhythm/chord/key/section candidates; P08/S03 |
+| P05 stems DSP | vocal_runs.py, stem_activity.py, harmony_evidence.py | F0/voicing/notes/timbre/activity/arrangement; P08/S03 |
+| P06 Gemini | gemini_drive.py, gemini_batch.py, semantic.py, kg_context.py | bounded authorized audio task and component candidate return, source-bound review and creation suggestions; P08/K01 |
+| P07 independent model observations | existing Omni/Whisper adapters and retained ASR | raw/normalized selected observations, input/recipe/coverage and disagreements; data generation only |
+| P08 normalization/quality | projection.py, existing evidence and record validation | exact source-bound events/relations, component availability and conflicts; SAP |
+| P09 executable integration | unified.py, shared_pipeline/stage_major_engine.py, stage_major_sap.py, lifecycle.py | actual end-to-end entry, persistent stage receipts, partial SAP, component retry/resume, postprocessing hooks |
+
+Technical production path is P01→P02→P03/P04→P05/S03→available fusion and S04. P06 may start on pinned authorized audio/brief; later enriched task is a new identity. P07 selected and independent; primary never sees compared local answer and local never sees Gemini or hidden reference. Shared inputs recorded. No-singing vs no-text vs unknown explicit, NFC and raw text preserved, no fabricated timestamps. No model-quality ranking or CER evaluation requirement now; diagnostic disagreements are data, not ground truth. P08 must operate with any available arms and no external call; produce per-component absence/conflict/coverage. P09 wires actual stages and SAP/KG/data consumers, not another service. Reuse exact completed outputs; bounded retry only affected component, do not re-run separation for semantic gaps. CPU and provider work can overlap GPU stages; shared exclusive lease, bounded queue, resource guard and existing model residency. Distinct stage receipts and output quality checks required. Run one real-song incremental slice before broad batch; six-song final V01. No new model download unless core task requires and scope/rights/resource verified. No training or routing replacement.
