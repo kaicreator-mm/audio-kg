@@ -42,7 +42,9 @@ def draft(source, profile_name, budgets, *, semantic=True, local_asr=False,
     c.need(set(source) == {"content_sha256", "bytes", "source_ref", "group"}
            and c.pin(source["content_sha256"]) and type(source["bytes"]) is int
            and source["bytes"] > 0, "source descriptor")
-    c.need(isinstance(source["source_ref"], str) and source["source_ref"] and\n           isinstance(source["group"], dict) and set(source["group"]) <= {"work","recording","language"} and\n           all(isinstance(v,str) and v for v in source["group"].values()), "source metadata")
+    c.need(isinstance(source["source_ref"], str) and source["source_ref"] and
+           isinstance(source["group"], dict) and set(source["group"]) <= {"work","recording","language"} and
+           all(isinstance(v,str) and v for v in source["group"].values()), "source metadata")
     required_budgets = {"cpu_seconds", "gpu_seconds", "storage_bytes",
                         "provider_calls", "provider_timeout_seconds"}
     c.need(set(budgets) == required_budgets and all(type(v) is int and v >= 0
