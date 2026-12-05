@@ -1,0 +1,122 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "R02BI",
+  "records": [
+    {
+      "id": "IMPL-R02BI-PITCH",
+      "version": 2,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "pYIN and pitch conflict module",
+      "scope": "Actual one-second 16kHz mono test; no natural octave improvement claim.",
+      "refs": {
+        "algorithms": [
+          "ALG-PITCH@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/pitch.py",
+          "commit": "2e752a3c989f17f6db9f7d6e96ea851864db67b6",
+          "blob": "26d8a3b11a0bfc6fa16bf238f54bff1383687fa8"
+        }
+      ],
+      "entry": "estimate_pyin; pitch_diagnostic",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "R02BI:timbre-octave-1"
+      ]
+    },
+    {
+      "id": "CAP-R02BI-PITCH",
+      "version": 2,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "Scoped pitch candidate and optional conflict diagnostic",
+      "scope": "24/24 synthetic correct F0; 15/16 injected wrong candidates rejected; no real-song truth.",
+      "roles": [
+        "pitch"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R02BI-PITCH@2"
+        ]
+      },
+      "evidence": [
+        "R02BI:timbre-octave-1"
+      ],
+      "reason": "Natural baseline had no octave error; one deliberately wrong half-F0 accepted."
+    },
+    {
+      "id": "CAP-R02BI-TIMBRE",
+      "version": 2,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "Grouped spectrum baseline only",
+      "scope": "Limited descriptor; no singer identity or real voice quality claim.",
+      "roles": [
+        "timbre"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R02BI-TIMBRE@1"
+        ]
+      },
+      "evidence": [
+        "R02BI:timbre-octave-1",
+        "R02BI:harmonic-envelope-negative-1"
+      ],
+      "reason": "Use baseline only as descriptor; harmonic envelope not selected."
+    },
+    {
+      "id": "CAP-R02BI-HARMONIC-ENVELOPE",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "REJECTED",
+      "title": "Harmonic envelope default enhancement rejected",
+      "scope": "All three new known-filter conditions worse than baseline; preserve historical failures.",
+      "roles": [
+        "timbre"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R02BI-TIMBRE@1"
+        ]
+      },
+      "evidence": [
+        "R02BI:harmonic-envelope-negative-1"
+      ],
+      "reason": "Failed clean, bleed and reverb nuisance comparison; no default selection."
+    }
+  ],
+  "roles": {
+    "pitch": {
+      "capabilities": [
+        "CAP-R02BI-PITCH@2"
+      ],
+      "gap": "Actual real-song pitch fitness remains P05."
+    },
+    "timbre": {
+      "capabilities": [
+        "CAP-R02BI-TIMBRE@2",
+        "CAP-R02BI-HARMONIC-ENVELOPE@1"
+      ],
+      "gap": "No singer identity or proven enhanced envelope."
+    }
+  },
+  "evaluations": [
+    {
+      "id": "R02BI:timbre-octave-1",
+      "receipt_sha256": "69e87325df369984448ca0bbc3548f1365ce8b9d04764cd356bb0ce45df7118d",
+      "scope": "Actual pitch/nonregression and injected candidate challenge.",
+      "result": "LIMITED"
+    },
+    {
+      "id": "R02BI:harmonic-envelope-negative-1",
+      "receipt_sha256": "69e87325df369984448ca0bbc3548f1365ce8b9d04764cd356bb0ce45df7118d",
+      "scope": "All three harmonic-envelope gates failed.",
+      "result": "FAIL"
+    }
+  ]
+}
