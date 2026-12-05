@@ -6,7 +6,7 @@ Length or a single correlation peak is not a proof of individual-stem alignment.
 from pathlib import Path
 import numpy as np
 import soundfile as sf
-from scipy.signal import correlate,correlation_lags
+from music_algorithms.alignment import correlate_channels
 import sap
 from shared_pipeline.bounded_input import run_decoder
 
@@ -41,17 +41,7 @@ def diagnose(clock,source,inp,stems):
                 h.seek(start);x=h.read(W,dtype="float32",always_2d=True)
             sap.need(x.shape==original.shape and np.isfinite(x).all(),"alignment sample readback")
             reconstruction+=x
-        for channel in range(C):
-            a=original[:,channel];b=reconstruction[:,channel]
-            a=a-a.mean();b=b-b.mean()
-            norm=float(np.linalg.norm(a)*np.linalg.norm(b))
-            if norm<=1e-8:continue
-            scores=correlate(b,a,mode="full",method="fft")
-            lags=correlation_lags(len(b),len(a),mode="full")
-            mask=np.abs(lags)<=lag_bound;v=scores[mask]/norm;ls=lags[mask]
-            i=int(np.argmax(v))
-            result["windows"].append({"start_frame":start,"end_frame":start+W,"channel":channel,
-               "peak_lag_frames":int(ls[i]),"peak_correlation":float(v[i]),"zero_lag_correlation":float(v[ls==0][0])})
+        result["windows"].extend(correlate_channels(original,reconstruction,lag_bound,start))
     clock.check_source(source)
     result["reason"]="DIAGNOSTIC_ONLY_PENDING_ACTUAL_MODEL_QUALIFICATION" if result["windows"] else "NO_NON_SILENT_WINDOWS"
     return result

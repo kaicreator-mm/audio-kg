@@ -1,0 +1,68 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "P03",
+  "records": [
+    {
+      "id": "IMPL-P03-ALIGNMENT",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "ALIGNMENT independent module",
+      "scope": "Reused original stereo reconstruction correlation; actual zero lag in ten non-silent channel windows. Individual stem alignment and reference separation quality unassessed.",
+      "refs": {
+        "algorithms": [
+          "ALG-QUALITY@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/alignment.py",
+          "commit": "1d211e06768c224d44764cb96a08a0e768a68894",
+          "blob": "df935b0b49d43fee5b1f9b6dfaf3c3aabe00e6ee"
+        }
+      ],
+      "entry": "correlate_channels",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "P03:native-asset-delta-1"
+      ]
+    },
+    {
+      "id": "CAP-P03-ALIGNMENT",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "ALIGNMENT candidate",
+      "scope": "Reused original stereo reconstruction correlation; actual zero lag in ten non-silent channel windows. Individual stem alignment and reference separation quality unassessed.",
+      "roles": [
+        "quality"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-P03-ALIGNMENT@1"
+        ]
+      },
+      "evidence": [
+        "P03:native-asset-delta-1"
+      ],
+      "reason": "Actual local scoped diagnostic/asset evidence only; no production qualification."
+    }
+  ],
+  "roles": {
+    "quality": {
+      "capabilities": [
+        "CAP-P03-ALIGNMENT@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "P03:native-asset-delta-1",
+      "receipt_sha256": "de547b0b967241062233224deec01d469f58d1a0f0424a496110ef747dcddfe5",
+      "scope": "Reused original stereo reconstruction correlation; actual zero lag in ten non-silent channel windows. Individual stem alignment and reference separation quality unassessed.",
+      "result": "LIMITED"
+    }
+  ]
+}
