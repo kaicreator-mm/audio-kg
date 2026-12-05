@@ -192,3 +192,92 @@ def readback(root, plan, roles, fitness, applicability=None, rights=None, truth=
                     status=result, missing_required=missing)
     finally:
         db.close()
+
+
+def snapshot(intent_sha, source_sha, clock, recipe_sha, audio, evidence, unavailable):
+    """Canonical preseal bytes; independent of final plan/build/seal."""
+    need(all(pin(x) for x in (intent_sha, source_sha, recipe_sha)), "snapshot identity")
+    clock_check(clock)
+    need(set(audio) == {"sha256", "bytes", "start_frame", "end_frame", "mapping_sha256"}
+         and pin(audio["sha256"]) and pin(audio["mapping_sha256"])
+         and type(audio["bytes"]) is int and audio["bytes"] > 0
+         and audio["end_frame"] is not None, "audio binding")
+    bounds(audio["start_frame"], audio["end_frame"], clock)
+    need(isinstance(evidence, dict) and isinstance(unavailable, dict) and
+         not set(evidence) & set(unavailable), "evidence identities")
+    for key, row in evidence.items():
+        need(isinstance(key, str) and key and set(row) == {"sha256", "provenance_sha256", "locator"}
+             and pin(row["sha256"]) and pin(row["provenance_sha256"])
+             and isinstance(row["locator"], str) and row["locator"], "evidence pin")
+    need(all(isinstance(k, str) and k and isinstance(v, str) and v.strip()
+             for k, v in unavailable.items()), "missing evidence reason")
+    return canonical(dict(format="audio-kg-sap-preseal/2", intent_sha256=intent_sha,
+                          source_sha256=source_sha, clock=clock, recipe_sha256=recipe_sha,
+                          audio=audio, evidence=evidence, unavailable=unavailable))
+
+
+def load_snapshot(data):
+    obj = json.loads(data)
+    need(snapshot(obj["intent_sha256"], obj["source_sha256"], obj["clock"],
+                  obj["recipe_sha256"], obj["audio"], obj["evidence"],
+                  obj["unavailable"]) == data, "snapshot bytes")
+    return obj
+
+
+def request(data, brief_sha, route, prompt_sha, schema_sha, components, limits,
+            permission_sha, permission_resolver):
+    obj = load_snapshot(data)
+    need(all(pin(x) for x in (brief_sha, prompt_sha, schema_sha, permission_sha))
+         and isinstance(route, str) and route, "request pins")
+    need(isinstance(components, list) and components and len(components) == len(set(components))
+         and set(components) <= set(COMPONENTS), "request components")
+    need(set(limits) == {"audio_bytes", "audio_frames", "response_bytes", "calls", "timeout_seconds"}
+         and all(type(x) is int and x > 0 for x in limits.values())
+         and obj["audio"]["bytes"] <= limits["audio_bytes"]
+         and obj["audio"]["end_frame"] - obj["audio"]["start_frame"] <= limits["audio_frames"],
+         "request bounds")
+    need(permission_resolver is not None and permission_resolver(
+        obj["source_sha256"], "external_processing", permission_sha, obj["audio"], route)
+         is True, "external scope unresolved")
+    return canonical(dict(format="audio-kg-sap-request/2",
+                          snapshot_sha256=hashlib.sha256(data).hexdigest(),
+                          brief_sha256=brief_sha, route=route, prompt_sha256=prompt_sha,
+                          schema_sha256=schema_sha, components=components, limits=limits,
+                          permission_sha256=permission_sha))
+
+
+def evidence_map(data, supplied, later):
+    obj = load_snapshot(data)
+    need(set(supplied) == set(obj["evidence"]) and not set(supplied) & set(later),
+         "evidence mapping coverage")
+    for k, row in supplied.items():
+        need(set(row) == {"observation_id", "sha256"} and
+             row["sha256"] == obj["evidence"][k]["sha256"] and
+             isinstance(row["observation_id"], str) and row["observation_id"],
+             "supplied evidence drift")
+    for row in later.values():
+        need(set(row) == {"observation_id", "sha256"} and pin(row["sha256"]) and
+             isinstance(row["observation_id"], str) and row["observation_id"],
+             "later evidence pin")
+    return dict(supplied=supplied, later=later)
+
+
+def technical_alignment(receipt, source, clock, required_phases, resolver):
+    clock_check(clock)
+    need(set(receipt) == {"source_sha256", "clock", "phases", "mapping_sha256", "receipt_sha256"}
+         and pin(source) and receipt["source_sha256"] == source and receipt["clock"] == clock
+         and pin(receipt["mapping_sha256"]) and pin(receipt["receipt_sha256"]),
+         "alignment identity")
+    need(bool(required_phases) and set(receipt["phases"]) == set(required_phases)
+         and all(pin(x) for x in receipt["phases"].values()), "technical phase scope")
+    need(resolver is not None and resolver(receipt) is True, "alignment authority unresolved")
+    return True
+
+
+def compatibility(base_seal, changes_core_wire, extension_hash, resolver):
+    need(pin(base_seal) and type(changes_core_wire) is bool, "base seal")
+    if changes_core_wire:
+        return "SUCCESSOR_REQUIRED"
+    need(pin(extension_hash) and resolver is not None and
+         resolver(base_seal, extension_hash) is True, "unbound extension")
+    return "IMMUTABLE_EXTENSION"
