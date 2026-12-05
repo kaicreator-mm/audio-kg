@@ -4,14 +4,9 @@ import numpy as np
 import librosa
 from tempo_periodicity import candidates
 from music_algorithms.rhythm import choose
+from music_algorithms.harmony import predict_chords
 from beat_reference import compare
 R=22050; HOP=512
-T=[];labels=[]
-for root in range(12):
-    for name,third in (("maj",4),("min",3)):
-        v=np.zeros(12);v[[root,(root+third)%12,(root+7)%12]]=1
-        T.append(v/np.linalg.norm(v));labels.append((root,name))
-T=np.array(T)
 def wave(m,t):return np.sin(2*np.pi*440*2**((m-69)/12)*t)
 def fixture(name,rng):
     if name=="SILENCE":return np.zeros(4*R),[],[]
@@ -33,18 +28,6 @@ def fixture(name,rng):
             x[p:p+m]+=amp*rng.normal(size=m)*np.exp(-np.arange(m)/110)
             s+=((.36,.64)[i%2] if name=="IRREGULAR" else .5);i+=1
     return x, chords,pulse
-def predict(c,windows):
-    idx=np.arange(c.shape[1])*HOP;out=[]
-    for a,b in windows:
-        select=(idx>=a)&(idx<b)
-        label=None
-        if select.any():
-            v=c[:,select].mean(axis=1);norm=np.linalg.norm(v)
-            score=T@v/norm if norm>1e-8 else np.zeros(24)
-            k,j=np.argsort(score)[-2:][::-1]
-            if score[k]>=.65 and score[k]-score[j]>=.035:label=labels[k]
-        out.append((a,b,label))
-    return out
 def score(ref,pred,n):
     count=collections.Counter()
     for p in range(R//20,n,R//10):
@@ -71,7 +54,7 @@ def main():
         arms={"fixed":list(zip(fixed,fixed[1:])),"beat":list(zip(bounds,bounds[1:])),"adaptive":rule["windows"]}
         beat_score=compare([round(i*1000/R) for i in pulse],[round(i*1000/R) for i in beat],round(n*1000/R),70) if pulse else None
         rows.append(dict(case=name,route=rule["route"],reason=rule["reason"],peaks=peaks,beat_count=len(beat),beat_score=beat_score,
-                         scores={k:score(ref,predict(c,w),n) for k,w in arms.items()}))
+                         scores={k:score(ref,predict_chords(c,w,HOP),n) for k,w in arms.items()}))
     total={k:{m:sum(r["scores"][k][m] for r in rows) for m in ("correct","wrong","abstain","negative_false","negative_abstain")} for k in ("fixed","beat","adaptive")}
     print(json.dumps(dict(format="r02ai-paired-cqt/1",numpy=np.__version__,librosa=librosa.__version__,rows=rows,total=total,
             wall_seconds=time.monotonic()-start,peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,acceptedClaims=0),allow_nan=False))
