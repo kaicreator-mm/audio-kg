@@ -1,0 +1,68 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "P05",
+  "records": [
+    {
+      "id": "IMPL-P05-VOCAL-WINDOWS",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "VOCAL-WINDOWS independent module",
+      "scope": "Independent bounded vocal window composition; actual two retained 8s intervals and voiced/silence/cancellation control. No reference pitch truth or singer asset fitness.",
+      "refs": {
+        "algorithms": [
+          "ALG-PITCH@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_windows.py",
+          "commit": "273e3fd2859d7293747be393bcec8b94e6c26e63",
+          "blob": "4086774a4ce4a3033dd9332ec94fa1473e5434d7"
+        }
+      ],
+      "entry": "observe",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "P05:first-adaptation-1"
+      ]
+    },
+    {
+      "id": "CAP-P05-VOCAL-WINDOWS",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "VOCAL-WINDOWS candidate",
+      "scope": "Independent bounded vocal window composition; actual two retained 8s intervals and voiced/silence/cancellation control. No reference pitch truth or singer asset fitness.",
+      "roles": [
+        "pitch"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-P05-VOCAL-WINDOWS@1"
+        ]
+      },
+      "evidence": [
+        "P05:first-adaptation-1"
+      ],
+      "reason": "Actual local scoped diagnostic/asset evidence only; no production qualification."
+    }
+  ],
+  "roles": {
+    "pitch": {
+      "capabilities": [
+        "CAP-P05-VOCAL-WINDOWS@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "P05:first-adaptation-1",
+      "receipt_sha256": "7cb4e95febe7f06bf0693fe6ca225ac4c47c1a4b94ff68effca090e20c1cba46",
+      "scope": "Independent bounded vocal window composition; actual two retained 8s intervals and voiced/silence/cancellation control. No reference pitch truth or singer asset fitness.",
+      "result": "LIMITED"
+    }
+  ]
+}
