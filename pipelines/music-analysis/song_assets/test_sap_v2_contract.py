@@ -119,6 +119,50 @@ class Test(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"indexed output descriptor drift"):
             self.check(bind=False)
 
+
+    def test_both_profiles_complete_then_partial(self):
+        # Exercise every required role through the actual persisted index.
+        # Role payloads and trusted fitness are scoped synthetic contract fixtures,
+        # not proof of actual MIR fitness, waveform alignment or semantic quality.
+        for role in sorted(c.PROFILES["generation-assets"]):
+            comp,layer,paths,predicate=c.ROLES[role]
+            rel=paths[0]
+            path=self.root/rel
+            path.parent.mkdir(parents=True,exist_ok=True)
+            aid=self.db.execute("select id from artifact where path=?",(rel,)).fetchone()
+            if aid:
+                aid=aid[0]
+            else:
+                aid=role
+                path.write_bytes(c.canonical(dict(source=H,clock=CLOCK,path=rel,fixture=True)))
+                self.db.execute("insert into artifact values (?,?,?,?,?,'p','fixture','{}','{}')",
+                    (aid,rel,c.file_sha(path),path.stat().st_size,"application/json"))
+            self.db.execute("insert or ignore into component_artifact values (?,?)",(comp,aid))
+            self.db.execute("update component set status='AVAILABLE' where key=?",(comp,))
+            self.rows[role]=state("AVAILABLE",None,aid,c.file_sha(path))
+        self.db.commit()
+        def fitness(role,predicate,path,source,clock,witness):
+            obj=json.loads(path.read_bytes())
+            return (obj==dict(source=source,clock=clock,path=path.relative_to(self.root).as_posix(),fixture=True)
+                    and predicate==c.ROLES[role][3] and witness==c.file_sha(path))
+        for name in c.PROFILES:
+            self.plan=c.profile(name,H,{})
+            self.bind()
+            result=c.read_indexed_output(self.root,fitness)
+            self.assertEqual(result["status"],"COMPLETE")
+            self.assertEqual(result["missing_required"],[])
+            self.assertEqual(len(result["roles"]),24)
+        # Same persisted content: missing fitness cannot be treated as available.
+        self.rows["song_knowledge"]=state("PARTIAL","missing verified consumer witness","song_knowledge")
+        self.bind()
+        result=c.read_indexed_output(self.root,fitness)
+        self.assertEqual(result["status"],"PARTIAL")
+        self.assertEqual(result["missing_required"],["song_knowledge"])
+        self.db.execute("update package set status='COMPLETE'")
+        self.db.commit()
+        with self.assertRaisesRegex(ValueError,"false completion"):
+            c.read_indexed_output(self.root,fitness)
+
     def test_snapshot_and_request(self):
         audio=dict(sha256=H,bytes=128,start_frame=0,end_frame=100,mapping_sha256=Q)
         evidence={"e1":dict(sha256=H,provenance_sha256=Q,locator="metadata.json#/duration")}
