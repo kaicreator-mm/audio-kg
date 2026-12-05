@@ -1,0 +1,14 @@
+# R03 — semantic/auxiliary data qualification checkpoint (Builder)
+
+Base 8af549c5366a9b2be823dad609d838570434b95d, #261; R00 R03-01/02. Existing Owner route Gemini+Drive retained; no new call/transfer, no training.
+
+| Capability | Decision | Evidence and scope |
+|---|---|---|
+| Existing semantic text return import | REUSE_EXACT scoped historical text-evidence route | EXP09/13/37/38/39; T05-GEMINI-DRIVE-ACTUAL-DELIVERY.md blob 2aa86bc2ec5f6aa5bcac50ba32515566db0ac349; two actual returns, 14 findings, 8 plans, 119 top-level refs; both PARTIAL, no verified lyrics/alignment |
+| Combined authorized audio task | ADAPT selected route, actual new audio authority NOT_ASSESSED | EXP04/12/40; one bounded preseal request for lyrics, form, expression, arrangement, critique, cover/cross-language and feasible adaptation; actual provider/model/audio-access attestation unknown, no assumption |
+| Optional independent ASR | REUSE_EXACT as candidate data only | EXP07/22/24/35, #235 32 dev clips x2=64 candidate rows, 31 differing /1 both abstain; no independent reference; never primary production lyrics or technical alignment prerequisite |
+| Other ASR / student training | DEFER | No new model or model replacement; #229 reference labels unannotated |
+
+Actual source seam: gemini_drive.py blob 63356e808373e26a69d6f4a9d34cd6097f2f7677, gemini_batch.py blob a891f4baf7eb1705635f86788c1639f1b7eb5cdb, semantic.py blob ea0050c9b80c9fb5beb704a4ce0af1054a6fefc2. Existing Drive prepare() calls sap.verify(root, expected_seal), text-pair brief requires sealed package, profile explicitly audio_access NOT_USED and model UNATTESTED. Existing text return validation must remain truthful and unchanged. P06 must implement separate preseal request and independent component validation, bind actual authorized audio bytes/clock/snapshot/request and budget; no existing text task relabelled as audio. P02 minimum snapshot enables parallel lane; later local evidence cannot be retrospectively attributed. P06 failed/unavailable provider leaves PARTIAL, late valid result successor, no compulsory second call. P07 remains optional and independent of Gemini responses.
+
+Historical 119 references passed structural contract; EXP38 nevertheless reports unsupported peak-factor/headroom and dynamics interpretation. Require actual evidence-supported professional usefulness with uncertainty; 11 dimension statuses, 2–4 feasible directions where supported, no forced filler or syllable-note alignment. Actual provider usage and cost unknown; do not infer from local llm_calls=0. No CER/accuracy claim. Method: separate actual transfer/receipt, claimed listening, response correctness, evidence fit and usage permission; retained response replay validates interface, not fresh audio quality. No new EXP. Checkpoint; need exact retained evidence reconciliation and targeted preseal fixture validation before R03 closes.
