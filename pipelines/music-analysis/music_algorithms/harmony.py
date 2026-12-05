@@ -12,6 +12,13 @@ for root in range(12):
         T.append(v/np.linalg.norm(v));labels.append((root,name))
 T=np.array(T)
 def predict_chords(c,windows,hop_frames):
+    c=np.asarray(c)
+    if c.ndim!=2 or c.shape[0]!=12 or c.shape[1]<1 or not np.isfinite(c).all() or np.any(c<0):
+        raise ValueError("finite nonnegative 12-bin chroma")
+    if type(hop_frames) is not int or hop_frames<=0:
+        raise ValueError("positive native hop")
+    if any(type(a) is not int or type(b) is not int or a<0 or b<=a for a,b in windows):
+        raise ValueError("native window geometry")
     idx=np.arange(c.shape[1])*hop_frames;out=[]
     for a,b in windows:
         select=(idx>=a)&(idx<b)
