@@ -111,6 +111,7 @@ def safe_file(root, rel):
     need(isinstance(rel, str) and chr(92) not in rel and
          all(x not in ("", ".", "..") for x in rel.split("/")), "unsafe path")
     path = pathlib.Path(root)
+    need(not path.is_symlink(), "package symlink")
     for x in rel.split("/"):
         path /= x
         need(not path.is_symlink(), "artifact symlink")
@@ -137,6 +138,7 @@ def readback(root, plan, roles, fitness, applicability=None, rights=None, truth=
     try:
         need(db.execute("pragma integrity_check").fetchone()[0] == "ok" and
              not db.execute("pragma foreign_key_check").fetchall(), "index integrity")
+        db.execute("begin")
         p = db.execute("select * from package").fetchone()
         need(p is not None and pin(p["content_sha256"]) and
              p["accepted_claims"] == 0, "source identity")
@@ -196,6 +198,9 @@ def readback(root, plan, roles, fitness, applicability=None, rights=None, truth=
         missing = sorted(r for r in plan["required"] if roles[r]["status"] != "AVAILABLE")
         result = "PARTIAL" if missing else "COMPLETE"
         need(p["status"] != "COMPLETE" or result == "COMPLETE", "false completion")
+        if p["status"] == "COMPLETE":
+            need(all(components[ROLES[r][0]]["status"] == "AVAILABLE"
+                     for r in plan["required"]), "complete component status")
         return dict(format=FORMAT, source_sha256=source, clock=clock,
                     status=result, missing_required=missing, profile=plan["name"],
                     roles={r: dict(roles[r], component=ROLES[r][0], layer=ROLES[r][1],
@@ -309,3 +314,50 @@ def render_role_summary(report):
         lines.append("- " + escape(key) + " (" + row["layer"] + "): " +
                      row["status"] + " — " + escape(detail))
     return (chr(10).join(lines)+chr(10)).encode("utf-8")
+
+
+def read_indexed_output(root, fitness, applicability=None, rights=None, truth=None):
+    """Consumer entry: recover the versioned descriptor from SQLite, not caller memory."""
+    db = sqlite3.connect(safe_file(root, "manifest.sqlite").resolve().as_uri() +
+                         "?mode=ro", uri=True)
+    try:
+        p = db.execute("select summary_json from package").fetchone()
+        need(p is not None, "package missing")
+        descriptor = json.loads(p[0]).get("sap_v2_output")
+        need(isinstance(descriptor, dict) and descriptor.get("format") == FORMAT,
+             "missing v2 descriptor")
+    finally:
+        db.close()
+    return readback(root, descriptor["profile"], descriptor["roles"], fitness,
+                    applicability, rights, truth)
+
+
+def render_indexed_manifest(root, fitness, applicability=None, rights=None, truth=None):
+    """S02 staged composition using existing v1 renderer; S04 owns final seal."""
+    import sap
+    root = pathlib.Path(root)
+    path = safe_file(root, "manifest.sqlite")
+    before = file_sha(path)
+    report = read_indexed_output(root, fitness, applicability, rights, truth)
+    db = sap.ro(path)
+    try:
+        result = sap.render(db) + b"\n" + render_role_summary(report)
+    finally:
+        db.close()
+    need(before == file_sha(path), "index changed during rendering")
+    return result
+
+
+def legacy_identity(root, expected_seal):
+    """Read and verify existing v1 package through its original verifier."""
+    import sap
+    root = pathlib.Path(root)
+    need(pin(expected_seal), "legacy seal anchor")
+    build = sap.verify(root, expected_seal=expected_seal)
+    db = sap.ro(root / "manifest.sqlite")
+    try:
+        source, plan = db.execute("select content_sha256,plan_sha256 from package").fetchone()
+    finally:
+        db.close()
+    return dict(source_sha256=source, plan_sha256=plan, build_id=build,
+                seal_sha256=expected_seal)
