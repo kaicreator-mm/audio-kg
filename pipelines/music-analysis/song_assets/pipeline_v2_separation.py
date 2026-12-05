@@ -8,7 +8,8 @@ import retained_separation as retained
 from music_algorithms import separation,waveform
 
 REQUIRED={"CAP-R01I-RETAINED-DEMUCS@1":"IMPL-R01I-RETAINED-DEMUCS@1",
-          "CAP-R01I-SEPARATION@1":"IMPL-R01I-SEPARATION@1"}
+          "CAP-R01I-SEPARATION@1":"IMPL-R01I-SEPARATION@1",
+          "CAP-P03-WAVEFORM@1":"IMPL-P03-WAVEFORM@1"}
 def analyze(root,path,source,prepared,prepared_sha,track,prepare_pins,demucs_pins,start,end,binding,binding_sha,*,
             authorize_source,authorize_adaptation,authorize_receipts):
     root=pathlib.Path(root)
