@@ -2,7 +2,7 @@
 import itertools,json,time,resource
 import numpy as np
 import librosa
-from music_algorithms.pitch import pitch_diagnostic
+from music_algorithms.pitch import pitch_diagnostic, estimate_pyin
 R=16000
 def signal(f,family):
     n=np.arange(1,int(4000/f)+1);h=n*f
@@ -12,10 +12,7 @@ def signal(f,family):
     x=np.sum(a[:,None]*np.sin(2*np.pi*h[:,None]*np.arange(R)/R+.37*n[:,None]),axis=0)
     return .15*x/np.max(np.abs(x))
 def scale(x,rms):return x*rms/np.sqrt(np.mean(x*x))
-def pitch(x):
-    hz,v,_=librosa.pyin(x,sr=R,fmin=65,fmax=1200,frame_length=2048,hop_length=512,center=False)
-    mask=v & np.isfinite(hz)
-    return float(np.median(hz[mask])) if mask.mean()>=.5 else None
+def pitch(x):return estimate_pyin(x,R)["f0"]
 def main():
     start=time.perf_counter();rows=[]
     for cond,i,f in itertools.product(("CLEAN","BLEED","REVERB"),range(2),(147,196,294,392)):
