@@ -34,3 +34,17 @@ def pitch_diagnostic(samples,rate,f0):
         reason="DOUBLE_AMBIGUITY"
     return {"accepted":reason=="ACCEPTED","reason":reason,"f0":float(f0) if reason=="ACCEPTED" else None,
             "candidates":candidates,"current_correlation":current,"odd_power_ratio":odd}
+
+
+def estimate_pyin(samples,rate):
+    """Original one-second 16kHz median pYIN candidate, with voiced coverage.
+    Lazy optional librosa import; no model or pipeline initialization.
+    """
+    x=np.asarray(samples)
+    if type(rate) is not int or rate!=16000 or x.shape!=(16000,) or not np.isfinite(x).all():
+        raise ValueError("one-second 16kHz mono PCM required")
+    import librosa
+    hz,v,_=librosa.pyin(x,sr=rate,fmin=65,fmax=1200,frame_length=2048,hop_length=512,center=False)
+    mask=v & np.isfinite(hz)
+    coverage=float(mask.mean())
+    return {"f0":float(np.median(hz[mask])) if coverage>=.5 else None,"voiced_coverage":coverage}
