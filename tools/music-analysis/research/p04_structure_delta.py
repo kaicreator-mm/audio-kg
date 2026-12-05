@@ -6,6 +6,8 @@ import pipeline_v2_pcm as pcm
 import pipeline_v2_mix_features as mix
 import scoped_module_binding as bindings
 import scoped_adaptation as adaptation
+import scoped_delivery as delivery
+import mix_event_delivery as normalized
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main(w,repo,evdir):
@@ -42,6 +44,12 @@ def main(w,repo,evdir):
             got=json.loads(observed)
             oh=adaptation.digest(observed)
             decision=adaptation.receipt(recipe,rh,observed,oh,authorize=lambda r:json.loads(r)["production_eligible"] is False)
+            bundle=delivery.make(binding,recipe,observed,decision,authorize=lambda pin,r:r["source_sha256"]==source["content_sha256"] and not r["production_eligible"])
+            dh=adaptation.digest(bundle)
+            assert delivery.verify(bundle,dh,authorize=lambda pin,r:pin==dh and r["source_sha256"]==source["content_sha256"])["observation"]==observed
+            schema=json.loads((repo/"docs/architecture/v020/song-assets/records.schema.json").read_bytes())
+            ev=normalized.events(bundle,dh,schema,authorize=lambda pin,r:pin==dh and r["source_sha256"]==source["content_sha256"])
+            print(json.dumps(dict(archive="P04",alias=i,sha256=dh,raw=bundle.decode(),event_sha256=adaptation.digest(ev),event_raw=ev.decode()),ensure_ascii=False),flush=True)
             assert json.loads(decision)["roles"]=={k:"PARTIAL" for k in ("acoustic","beats","chords","sections")}
             try:adaptation.receipt(recipe,rh,observed,oh,authorize=lambda _:False)
             except ValueError as e:assert str(e)=="adaptation receipt authority"
