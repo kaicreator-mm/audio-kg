@@ -49,7 +49,13 @@ class Test(unittest.TestCase):
         return (role=="metadata" and predicate=="source_identity" and clock==CLOCK
                 and witness==Q and json.loads(path.read_bytes())["content_sha256"]==source)
 
-    def check(self, **kwargs):
+    def bind(self):
+        self.db.execute("update package set summary_json=?", (c.canonical({"sap_v2_output":c.output_descriptor(self.plan,self.rows)}).decode(),))
+        self.db.commit()
+
+    def check(self, bind=True, **kwargs):
+        if bind:
+            self.bind()
         return c.readback(self.root,self.plan,self.rows,self.fitness,**kwargs)
 
     def test_component_and_layer_coverage(self):
@@ -60,8 +66,9 @@ class Test(unittest.TestCase):
 
     def test_real_readback_partial_and_unchanged_index(self):
         self.add_metadata()
+        self.bind()
         before=c.file_sha(self.root/"manifest.sqlite")
-        result=self.check()
+        result=self.check(bind=False)
         self.assertEqual(result["status"],"PARTIAL")
         self.assertNotIn("metadata",result["missing_required"])
         self.assertIn("chords",result["missing_required"])
@@ -96,8 +103,21 @@ class Test(unittest.TestCase):
 
     def test_fitness_required(self):
         self.add_metadata()
+        self.bind()
         with self.assertRaisesRegex(ValueError,"fitness unresolved"):
             c.readback(self.root,self.plan,self.rows,None)
+
+    def test_index_descriptor_and_markdown(self):
+        self.add_metadata()
+        report=self.check()
+        md=c.render_role_summary(report)
+        self.assertIn(b"metadata (L0): AVAILABLE",md)
+        self.assertIn(b"metadata.json",md)
+        self.assertIn(b"chords (L2): NOT_RUN",md)
+        self.assertEqual(md,c.render_role_summary(self.check(bind=False)))
+        self.rows["lyrics"]=state(reason="changed")
+        with self.assertRaisesRegex(ValueError,"indexed output descriptor drift"):
+            self.check(bind=False)
 
     def test_snapshot_and_request(self):
         audio=dict(sha256=H,bytes=128,start_frame=0,end_frame=100,mapping_sha256=Q)
