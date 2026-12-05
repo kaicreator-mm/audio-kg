@@ -74,4 +74,37 @@ class Registry(unittest.TestCase):
             with self.subTest(pattern=pattern):
                 x=copy.deepcopy(self.seed);mutate(x)
                 with self.assertRaisesRegex(ValueError,pattern):self.build(x)
+    def test_positive_exact_successor_and_consumer(self):
+        # Explicitly synthetic qualification resolver; never a production grant.
+        a="a"*64;q="b"*64;ev="R02BI:fixture-evaluation"
+        impl=copy.deepcopy(self.find(self.seed,"IMPL-PITCH"))
+        impl.update(id="IMPL-R02BI-FIXTURE",state="ADAPTED",entry="fixture",license_state="VERIFIED",
+                    runtime_state="VERIFIED",adaptation_sha256=a,evidence=[ev])
+        cap=copy.deepcopy(self.find(self.seed,"CAP-PITCH"))
+        cap.update(id="CAP-R02BI-FIXTURE",state="QUALIFIED",adaptation_sha256=a,qualification_sha256=q,
+                   refs={"implementations":["IMPL-R02BI-FIXTURE@1"]},evidence=[ev])
+        combo=dict(id="COMBO-R02BI-FIXTURE",version=1,kind="COMBINATION",title="Fixture",
+                   state="QUALIFIED",scope="fixture only",refs={"capabilities":["CAP-R02BI-FIXTURE@1"]},
+                   adaptation_sha256=a,qualification_sha256=q,evidence=[ev])
+        fragment=dict(format=t.FORMAT,owner="R02BI",records=[impl,cap,combo],
+             roles={"pitch":{"capabilities":["CAP-R02BI-FIXTURE@1"],"gap":""}},
+             evaluations=[dict(id=ev,receipt_sha256="c"*64,scope="fixture only",result="PASS")])
+        def build(f):
+            return t.build([self.seed,f],self.roles,self.history,verify_git=self.verify_git,
+                   verify_evidence=lambda r,e:bool(e) and e[0].get("receipt_sha256")=="c"*64,
+                   verify_qualification=lambda r,kind:True)
+        idx=build(fragment);h=t.sha(t.canonical(idx))
+        args=(idx,h,"pitch","CAP-R02BI-FIXTURE@1","IMPL-R02BI-FIXTURE@1","COMBO-R02BI-FIXTURE@1",a,q)
+        self.assertEqual(json.loads(t.bind_consumer(*args,authorize=lambda _:True))["implementation"],"IMPL-R02BI-FIXTURE@1")
+        with self.assertRaisesRegex(ValueError,"current authority"):t.bind_consumer(*args,authorize=lambda _:False)
+        with self.assertRaisesRegex(ValueError,"registry anchor"):t.bind_consumer(idx,"0"*64,*args[2:],authorize=lambda _:True)
+        with self.assertRaisesRegex(ValueError,"consumer qualification"):t.bind_consumer(*args[:4],"IMPL-PITCH@1",*args[5:],authorize=lambda _:True)
+        with self.assertRaisesRegex(ValueError,"decision lineage"):t.bind_consumer(*args[:-1],"0"*64,authorize=lambda _:True)
+        negative=copy.deepcopy(fragment);negative["evaluations"][0]["result"]="FAIL"
+        with self.assertRaisesRegex(ValueError,"actual evidence unresolved"):build(negative)
+        negative=copy.deepcopy(fragment);negative["evaluations"][0]["id"]="EXP01"
+        with self.assertRaisesRegex(ValueError,"evaluation identity"):build(negative)
+        with self.assertRaisesRegex(ValueError,"consumer qualification"):
+            t.bind_consumer(self.build(),t.sha(t.canonical(self.build())),"pitch","CAP-PITCH@1","IMPL-PITCH@1",
+                           "COMBO-VOCAL-ASSETS@1",a,q,authorize=lambda _:True)
 if __name__=="__main__":unittest.main()
