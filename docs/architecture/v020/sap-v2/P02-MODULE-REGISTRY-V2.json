@@ -1,0 +1,74 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "P02",
+  "records": [
+    {
+      "id": "IMPL-P02-ENCODING",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "Native PCM16 WAV encoding",
+      "scope": "Actual synthetic independent and S02 adapter tests; no provider qualification.",
+      "refs": {
+        "algorithms": [
+          "ALG-CLOCK@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/encoding.py",
+          "commit": "36d0fdadd205544cc1d960af60a6d5df2e12b301",
+          "blob": "f5cca416a28372785a8e1c8aa9936b5e39092ec7"
+        }
+      ],
+      "entry": "encode_pcm16",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "P02:encoded-audio-1"
+      ]
+    },
+    {
+      "id": "CAP-P02-ENCODING",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "DISCOVERED",
+      "title": "Native encoded audio mapping",
+      "scope": "Local-only actual tests; external processing separately authorized.",
+      "roles": [
+        "metadata",
+        "stage_links"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-P02-ENCODING@1"
+        ]
+      },
+      "evidence": [
+        "P02:encoded-audio-1"
+      ]
+    }
+  ],
+  "roles": {
+    "metadata": {
+      "capabilities": [
+        "CAP-P02-ENCODING@1"
+      ],
+      "gap": ""
+    },
+    "stage_links": {
+      "capabilities": [
+        "CAP-P02-ENCODING@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "P02:encoded-audio-1",
+      "receipt_sha256": "de689e48263508d0a7a3f9a33270f968686ea5bf8d7ab0df64e14abac910c41d",
+      "scope": "Actual local encoded bytes and synthetic S02 permission boundary.",
+      "result": "LIMITED"
+    }
+  ]
+}
