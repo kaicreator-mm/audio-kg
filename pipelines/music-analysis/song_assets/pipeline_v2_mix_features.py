@@ -8,7 +8,7 @@ import numpy as np
 import sap
 import sap_v2_contract as c
 import pipeline_v2_pcm as pcm
-from music_algorithms import channel,features,periodicity,rhythm,harmony
+from music_algorithms import channel,features,periodicity,rhythm,harmony,recurrence
 
 REQUIRED={"CAP-R02AI-FEATURES@1":"IMPL-R02AI-FEATURES@1",
           "CAP-R02AI-PERIODICITY@1":"IMPL-R02AI-PERIODICITY@1",
@@ -46,6 +46,15 @@ def analyze(root,path,prepared,prepared_sha,resampled,resampled_sha,source,start
                          state="ABSTAIN" if label is None else "CANDIDATE"))
     c.need(rows[0]["start_frame"]==start and rows[-1]["end_frame"]==end
            and all(a["end_frame"]==z["start_frame"] for a,z in zip(rows,rows[1:])),"mix mapped coverage")
+    structure=recurrence.observe(chroma,S,hop,len(x))
+    # Convert every observation to original source frames, including interval ends.
+    for z in structure["blocks"]:z["interval"]=[back(v) for v in z["interval"]]
+    for z in structure["boundaries"]:z["frame"]=back(z["frame"])
+    for z in structure["repetition_pairs"]:
+        z["a"]=[back(v) for v in z["a"]];z["b"]=[back(v) for v in z["b"]]
+    structure["analysis_block_frames"]=structure.pop("block_frames")
+    structure["analysis_rate_hz"]=S
+    result["structure"]=structure
     result.update(status="OBSERVED",reason=choice["reason"],route=choice["route"],periodicity=peaks,
                   beats=sorted(set(back(v) for v in beats if back(v)<end)),chords=rows,
                   feature=dict(rate=S,hop_frames=hop,shape=list(chroma.shape),sha256=pcm.digest(np.ascontiguousarray(chroma).tobytes()),
