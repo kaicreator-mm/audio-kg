@@ -640,7 +640,7 @@
         "E18",
         "E19"
       ],
-      "application_note": "本轮独立集成检出超时，无任何测试结果；后续两次SSH banner exchange失败。应将连接/检出失败单独记录，不计为模型/分析失败；恢复先读回远端状态，保持原checkout及证据。实际 jobs job_01M92XWMXD0056BPXQ3Q75GFGM / job_01M92XYXK50063SMPXFZN29APT / job_01M92Y0CVS006TN4RAMHJKQRTT。"
+      "application_note": "本轮独立集成检出超时，无任何测试结果；后续两次SSH banner exchange失败。应将连接/检出失败单独记录，不计为模型/分析失败；恢复先读回远端状态，保持原checkout及证据。实际 jobs job_01M92XWMXD0056BPXQ3Q75GFGM / job_01M92XYXK50063SMPXFZN29APT / job_01M92Y0CVS006TN4RAMHJKQRTT。\n本轮SSH恢复（job_01M92YAPRN00CKCPBB99SZAR1H EXIT0），旧隔离检出不完整；采用独立归档基线及精确运行文件恢复，33/33语法、29/29测试、历史真实语义2/2通过。连接、工具预算及代码失败分别归因。"
     },
     {
       "id": "EXP34",
@@ -759,11 +759,12 @@
         "pipelines/music-analysis/song_assets/gemini_drive.py",
         "pipelines/music-analysis/song_assets/semantic.py",
         "docs/architecture/v020/song-assets/GEMINI-DRIVE-AND-EXPERIENCE.md",
-        "pipelines/music-analysis/song_assets/gemini_batch.py"
+        "pipelines/music-analysis/song_assets/gemini_batch.py",
+        "docs/architecture/v020/song-assets/BATCH-PROCESSING-METHOD.md"
       ],
       "transfer_scope": "通用工程经验候选",
       "legacy_refs": [],
-      "application_note": "新增批量任务/返回入口，真实旧返回2/2与原收据一致，单首缺失/拒绝及新本地任务均已验证；新清单绑定TASK.md。实际Drive传输仍由调用方进行，发布复用DriveReturnRunner。job_01M92XH6WH00X5X469MNNZWT31。"
+      "application_note": "新增批量任务/返回入口，真实旧返回2/2与原收据一致，单首缺失/拒绝及新本地任务均已验证；新清单绑定TASK.md。实际Drive传输仍由调用方进行，发布复用DriveReturnRunner。job_01M92XH6WH00X5X469MNNZWT31。\n当前SAP统一运行代码目录（不依赖历史分散overlay）验证实际旧Gemini KG返回2/2及缺失/错误兄弟独立性；所有历史源/返回pin保持。此次验证不等于新四首完成。"
     },
     {
       "id": "EXP40",
@@ -866,7 +867,7 @@
         "E30",
         "E34"
       ],
-      "application_note": "原生精确运行对象与新语义集成版本分开；当前后继24个提交、0 behind，只证明Git历史关系，仍需独立干净checkout和受影响集成验证。未完成检出不能称整合验证通过，未改变原两组准入。"
+      "application_note": "原生精确运行对象与新语义集成版本分开；当前后继24个提交、0 behind，只证明Git历史关系，仍需独立干净checkout和受影响集成验证。未完成检出不能称整合验证通过，未改变原两组准入。\n运行范围可通过精确基线+完整变更文件列表+实际blob验证重建，在远端fetch不可靠时进行限定集成测试；20/20精确变更，非全仓库clean checkout，需准确报告测试范围。job_01M92YJNVD00MJ405AWF86JH1S EXIT0。"
     }
   ],
   "acceptedClaims": 0,
