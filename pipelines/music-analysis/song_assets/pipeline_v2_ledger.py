@@ -88,23 +88,28 @@ def verified_local_receipts(db, data, receipts, expected_intent_sha, *,
     """
     plan = intent.load_intent(data)
     c.need(set(receipts)<=set(plan["stages"]), "unexpected receipt")
-    checked = {}
-    def resolve(stage):
+    import json
+    frozen = json.loads(c.canonical(receipts))
+    def resolve(stage, checked):
         if stage in checked:
             return checked[stage]
-        row = receipts[stage]
+        row = frozen[stage]
         if row["status"]=="DONE" and stage!="semantic":
             deps=plan["stages"][stage]
-            c.need(all(k in receipts and resolve(k) and receipts[k]["status"]=="DONE"
+            c.need(all(k in frozen and resolve(k, checked) and frozen[k]["status"]=="DONE"
                        for k in deps), "unverified prerequisite")
             c.need(stage in validators, "missing output validator")
-            actual,_=read_receipt(db,data,stage,{k:receipts[k] for k in deps},
+            actual,_=read_receipt(db,data,stage,{k:frozen[k] for k in deps},
                                   expected_intent_sha,validate=validators[stage])
             c.need(actual==row, "local receipt drift")
         c.need(callable(external_authority) and external_authority(row) is True,
                "unresolved external receipt authority")
         checked[stage]=True
         return True
-    for stage in receipts:
-        resolve(stage)
-    return lambda row: row==receipts.get(row["stage"]) and checked.get(row["stage"]) is True
+    initial = {}
+    for stage in frozen:
+        resolve(stage, initial)
+    def verify(row):
+        key = row.get("stage")
+        return key in frozen and row == frozen[key] and resolve(key, {})
+    return verify
