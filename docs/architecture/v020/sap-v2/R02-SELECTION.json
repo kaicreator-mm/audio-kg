@@ -1,0 +1,138 @@
+{
+  "format": "audio-kg-r7-qualification-selection/1",
+  "task": "R02",
+  "issue": 260,
+  "base": "8af549c5366a9b2be823dad609d838570434b95d",
+  "registry": "docs/architecture/v020/sap-v2/R00-EVALUATION-REGISTRY.json",
+  "status": "SCOPED_RESEARCH_SELECTION_NOT_PRODUCTION_ADMISSION",
+  "source_blobs": {
+    "pipelines/music-analysis/features.py": "4a7940c748dc01d1ac5e78860e91e62dc23fc44b",
+    "pipelines/music-analysis/song_assets/acoustic_quality.py": "6b7df260cd79692e2be02ea6af4fc3c43284bac3",
+    "pipelines/music-analysis/song_assets/tempo_periodicity.py": "de7ced3666391966fa3a6c715976bce45bbc3426",
+    "pipelines/music-analysis/song_assets/harmony_evidence.py": "d13f7751e3de04b8bba71776e4374dedadf4feb5",
+    "pipelines/music-analysis/song_assets/vocal_runs.py": "65a5995c58f4ee3995bf111517fdb79e8de66c29",
+    "pipelines/music-analysis/song_assets/stem_activity.py": "c2d3fe2a149c8e33afea2d8197d8e43f4af2b415",
+    "pipelines/music-analysis/song_assets/projection.py": "88cad1ece845f5620650b2fc8cbcebbeb6d35b2a",
+    "tools/music-analysis/research/explicit_features.py": "eef60896b5db18205252ea77ef13f8092943960d",
+    "tools/music-analysis/research/feature_context.py": "b8148d717997e98dd5a975d259eb462178d25b48"
+  },
+  "cards": [
+    {
+      "id": "R02-01",
+      "decision": "ADAPT",
+      "roles": [
+        "quality",
+        "acoustic",
+        "production"
+      ],
+      "baseline": "Native decoded QA sap-decoded-acoustic-qa/2 (FFmpeg ebur128=peak=true); existing acoustic and production proxies; pinned compatible shared feature context",
+      "prior": "Two real SAP acoustic NPZ and decoded QA; historical timing-only QA drift, R29 shared-feature equality",
+      "evidence": [
+        "#236/7413647313",
+        "#236/7430482946",
+        "#236/7435795667",
+        "R29"
+      ],
+      "adapt_at": "P04",
+      "acceptance": "Separate native QA and mono DSP; finite typed units, exact input coverage; true-peak/loudness optional on measurement failure; preserve distinct side-mid RMS vs energy proxy; no new mastering inference",
+      "status": "BASELINE_SELECTED_ADAPTATION_PENDING"
+    },
+    {
+      "id": "R02-02",
+      "decision": "ADAPT",
+      "roles": [
+        "beats"
+      ],
+      "baseline": "features.basic librosa onset strength/beat_track at 22050 Hz hop 512; independent tempo_periodicity spectral flux 30s blocks, 60–190 BPM top five",
+      "prior": "Real 69.837/139.675 and 151.999/74.898 periodicity; original grid-span alternatives; 2% research comparison only",
+      "evidence": [
+        "#236/7418232279",
+        "#236/7420130278"
+      ],
+      "adapt_at": "P04",
+      "acceptance": "Native-frame event mapping; preserve independent periodicity and grid candidates including half/double; no inferred meter or forced winner",
+      "status": "BASELINE_SELECTED_ADAPTATION_PENDING"
+    },
+    {
+      "id": "R02-03",
+      "decision": "ADAPT",
+      "roles": [
+        "chords"
+      ],
+      "baseline": "Existing native 2s chroma_STFT major/minor templates (.65 similarity/.035 margin); existing harmony_evidence bass+other accompaniment candidate; CQT/HPSS retained research alternatives only",
+      "prior": "10/10 synthetic majority windows, 58 accompaniment-only, 23 agree, 8 conflict, 6 native-only on two songs; UNKNOWN dominant in historical six",
+      "evidence": [
+        "#236/7421905856",
+        "#235/7379174956"
+      ],
+      "adapt_at": "P04/P05",
+      "acceptance": "Preserve actual raw candidates, common native timeline and conflict/abstain, no forced triads or truth; reference not admitted; no new model",
+      "status": "BASELINE_SELECTED_ADAPTATION_PENDING"
+    },
+    {
+      "id": "R02-04",
+      "decision": "ADAPT",
+      "roles": [
+        "pitch",
+        "notes",
+        "timbre",
+        "expression"
+      ],
+      "baseline": "Existing YIN 65–1200Hz 2048/512 centered=false 20s chunks, RMS>=.005 candidate gate, sparse valid F0 and semitone runs; projection spectral reference 1s/2048 FFT/24 groups; expression from qualified local pitch movement/dynamics candidates only",
+      "prior": "Actual two pitch/timbre NPZ and 597 note candidates; historical out-of-range rejection; expression NOT_RUN, energy gate is NOT voiced probability",
+      "evidence": [
+        "#236/7413647313",
+        "#236/7430482946"
+      ],
+      "adapt_at": "P05",
+      "acceptance": "Valid frame/Hz/mask/units and actual note bounds; explicit unknown voicing/technique. Derive expression only from sufficient measured contour and dynamics; if insufficient PARTIAL/NOT_RUN, no fabricated vibrato or exact singer identity",
+      "status": "BASELINE_SELECTED_ADAPTATION_PENDING"
+    },
+    {
+      "id": "R02-05",
+      "decision": "ADAPT",
+      "roles": [
+        "sections",
+        "activity"
+      ],
+      "baseline": "Native 4s chroma novelty/recurrence + stem_activity multitrack RMS boundary candidates (max8, >=4s separation)",
+      "prior": "6 unlabeled sections, 364 activity candidates/measures, 12 localizable multitrack changes on retained two songs",
+      "evidence": [
+        "#236/7413647313",
+        "#236/7420401828"
+      ],
+      "adapt_at": "P04/P05",
+      "acceptance": "Native frame boundaries/recurrence and local contrast, explicit estimated stem vs instrument, no forced chorus; preserve true input/recipe sharing only",
+      "status": "BASELINE_SELECTED_ADAPTATION_PENDING"
+    }
+  ],
+  "original_jobs": [
+    {
+      "job_id": "job_01M90NJ9YY00VPEXD30KQ4TFJD",
+      "status": "succeeded",
+      "exit": 0,
+      "scope": "historical original receipt readback, not re-executed"
+    },
+    {
+      "job_id": "job_01M9146NW200X70A8F0F33J0FD",
+      "status": "succeeded",
+      "exit": 0,
+      "scope": "historical original receipt readback, not re-executed"
+    },
+    {
+      "job_id": "job_01M9185THE00J0G942CNTGXA3H",
+      "status": "succeeded",
+      "exit": 0,
+      "scope": "historical original receipt readback, not re-executed"
+    },
+    {
+      "job_id": "job_01M914TJ9J002GEY58G62V51DP",
+      "status": "succeeded",
+      "exit": 0,
+      "scope": "historical original receipt readback, not re-executed"
+    }
+  ],
+  "limits": "No fresh DSP or model comparisons; exact historical candidate observations, not accuracy. 44 independent labels unannotated; expression and new v2 fitness NOT_ASSESSED. Prior R29 whole-pipeline timing not a combined v2 speedup.",
+  "acceptedClaims": 0,
+  "new_experiments": 0
+}
