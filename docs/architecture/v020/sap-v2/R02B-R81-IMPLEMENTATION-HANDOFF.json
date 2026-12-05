@@ -1,0 +1,76 @@
+{
+  "format": "audio-kg-r81-research-handoff/1",
+  "task": "R02B",
+  "issue": 270,
+  "downstream": {
+    "task": "R02BI",
+    "issue": 276
+  },
+  "scope": "implementation-level research only; not SAP production authority",
+  "prior_evidence": [
+    {
+      "card": "R02-04",
+      "scope": "original pYIN/YIN synthetic controls; both 164/164 positives within 50 cents, false periodicity 38/161 vs 81/161",
+      "ref": "docs/architecture/v020/quality-research-203.md"
+    },
+    {
+      "head": "7edf3107896bc39c0a8c810f2ad192d8f7be2e1c",
+      "job": "job_01M93RS5DS00K8C7NMXBBAPS4Z",
+      "scope": "24 oracle F0 controls only",
+      "ratio_baseline": 0.04575317181998462,
+      "ratio_candidate": 0.003367535725098401
+    },
+    {
+      "head": "66438d967c97440236d1c43fc153221455690256",
+      "job": "job_01M93SH2EV00GSQRZ3PQ9AJPMQ",
+      "scope": "18 non-oracle controls; clean/reverb gates failed, each 5/6 correct; high voicing not proof; no singer identity"
+    }
+  ],
+  "decisions": [
+    {
+      "asset": "pYIN/YIN",
+      "disposition": "REUSE_EXACT",
+      "scope": "pYIN preferred scoped F0 candidate, YIN comparator, preserve uncertainty; no verified singing truth"
+    },
+    {
+      "asset": "frequency-group spectral descriptor",
+      "disposition": "REUSE_EXACT",
+      "scope": "limited baseline candidate, not singer identity"
+    },
+    {
+      "asset": "normalized harmonic envelope",
+      "disposition": "ADAPT",
+      "scope": "prototype failed non-oracle gate, cannot select production"
+    },
+    {
+      "asset": "RMVPE/WORLD",
+      "disposition": "DEFER",
+      "scope": "no resolved exact weights/runtime/license or demonstrated marginal consumer gain"
+    }
+  ],
+  "implementation_card": {
+    "goal": "detect or abstain on octave ambiguity before F0-conditioned timbre; assess recording sensitivity separately",
+    "mechanism": "reuse pYIN; compare period/half/double candidates with a bounded independently computed time-domain normalized autocorrelation and harmonic spectral support. Keep evidence separate; shared waveform can cause correlated failures. Prefer abstention on unresolved conflict, not forced octave correction. Scope clean or quality-screened interval; no dereverberation model unless distinct material gap",
+    "inputs": "new deterministic synthetic reference, 2 filter families not tuned to observed historical controls, F0 147/196/294/392 Hz, clean, -18 dB different-F0 bleed and 43ms echo gain .35: 24 controls; add four silence/noise-only negatives. Declare filter formula, seed, thresholds before running; freeze code/card exact. Do not use prior 18 as validation. No real singer reference claim",
+    "comparators": [
+      "unchanged pYIN and existing frequency-group descriptor",
+      "pYIN plus candidate conflict diagnostic; harmonic envelope only when pitch acceptable"
+    ],
+    "metrics": [
+      "pitch accepted correct within 50 cents / total and / accepted",
+      "accepted wrong octave count, abstentions, false voiced acceptance on negatives",
+      "per-condition nuisance within/between ratio on complete paired usable reference with missing denominators explicit",
+      "actual time and peak memory"
+    ],
+    "decision": "Diagnostic scoped admission only if accepted wrong-octave count decreases versus same-input baseline where baseline has errors, no additional accepted wrong F0, clean correct retained >= 7/8, negative false accepts no worse. If baseline has no octave errors, mark improvement NOT_ASSESSED; do not force improvement. Harmonic envelope separately requires actual usable reference, no higher ratio than baseline under admitted conditions, no false singer identity. Preserve failed original gate; no automatic promotion.",
+    "budget": {
+      "cpu_seconds": 120,
+      "host_bytes": 4294967296,
+      "output_bytes": 65536,
+      "gpu_seconds": 0,
+      "provider_calls": 0
+    },
+    "stop": "one bounded matched batch; preserve failure and limited baseline, no threshold sweep or model download"
+  },
+  "registry": "R00A task-owned fragment; reference exact original 44 and staged EXP45/46; publish actual implementation receipt only in R02BI. P05 adapts the same code. No new EXP for this handoff."
+}
