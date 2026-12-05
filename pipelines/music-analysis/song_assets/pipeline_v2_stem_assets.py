@@ -41,3 +41,35 @@ def read_region(raw,anchor,root,role,start,end,*,authorize):
     c.need(len(x)==end-start,"stem read length")
     return x,dict(role=role,asset_sha256=a["sha256"],receipt_sha256=anchor,source_start_frame=start,source_end_frame=end,
                   mapping="NATIVE_GEOMETRY_ONLY")
+
+
+def sap_handoff(raw,anchor,root,*,authorize):
+    """Return a local staging plan for existing S02 roles, not a SAP seal.
+
+    Each source locator is verified again. No implicit copy, rights grant or
+    AVAILABLE role: independent acoustic fitness is still unresolved.
+    """
+    c.need(c.pin(anchor) and hashlib.sha256(raw).hexdigest()==anchor,"stem asset pin")
+    obj=json.loads(raw)
+    c.need(c.canonical(obj)==raw and obj["format"]=="audio-kg-v2-local-stem-assets/1"
+           and obj["acceptedClaims"]==0 and set(obj["assets"])==set(ROLES),"stem asset scope")
+    c.need(callable(authorize) and authorize(anchor,obj) is True,"stem staging authority")
+    clock=obj["clock"];c.clock_check(clock)
+    rows={};artifacts=[]
+    for role in ROLES:
+        a=obj["assets"][role];name="stem_"+role
+        w=a["waveform"]
+        c.need(a["role"]==name and a["status"]=="PARTIAL" and a["source_interval"]==[0,clock["frame_count"]]
+               and w==dict(sample_rate_hz=clock["sample_rate_hz"],frame_count=clock["frame_count"],
+                           channels=clock["source_channels"],encoding="PCM_S16",mapping="NATIVE_GEOMETRY_ONLY"),"stem staging geometry")
+        c.need(retained._wave(root,dict(path=a["locator"],bytes=a["bytes"],sha256=a["sha256"],
+                   pcm=dict(frames=w["frame_count"],rate=w["sample_rate_hz"],channels=w["channels"])))==clock["frame_count"],"stem staging readback")
+        target="audio/"+role+".wav"
+        c.need(target in c.ROLES[name][2],"stem SAP path")
+        aid=name
+        artifacts.append(dict(id=aid,source_locator=a["locator"],path=target,sha256=a["sha256"],bytes=a["bytes"],component="stems"))
+        rows[name]=dict(status="PARTIAL",reason="native geometry verified; acoustic alignment and separation quality unassessed",
+                        artifact_id=aid,witness_sha256=anchor)
+    return c.canonical(dict(format="audio-kg-v2-stem-staging-plan/1",source_sha256=obj["source_sha256"],
+                            clock=clock,stem_asset_sha256=anchor,artifacts=artifacts,roles=rows,
+                            status="PARTIAL",acceptedClaims=0))
