@@ -1,4 +1,6 @@
-# Training and model evolution contract — proposed / #237
+# Data generation and deferred model evolution contract — #237
+
+**Current phase R3 candidate:** only observation, comparison as diagnostic data (not model quality benchmarking), sample/label qualification, rights and dataset receipts apply. Model training, model evaluation for adoption, split experiments, promotion, thresholds/rollback and specialist tuning are deferred roadmap; preserve related-group and reference isolation metadata now, no mandatory experiment. Current task scope/acceptance in [TASK_DAG.md](TASK_DAG.md), [SAP-V2-DELIVERY.md](SAP-V2-DELIVERY.md).
 
 ## Observation and comparison
 Minimum proposed records (versioned JSONL or JSON; index through existing SAP when useful, not new DB):
