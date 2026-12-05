@@ -1,0 +1,113 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "R02AI",
+  "records": [
+    {
+      "id": "IMPL-R02AI-RHYTHM",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "RHYTHM reusable module",
+      "scope": "Conditional window routing; actual trigger counterexamples remain.",
+      "refs": {
+        "algorithms": [
+          "ALG-BEATS@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/rhythm.py",
+          "commit": "6186d1ca56b053b2f91f2b0cc42a17e5f3ea583f",
+          "blob": "0482670501ee03943521a6acf8064b96cd337fc9"
+        }
+      ],
+      "entry": "choose",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "R02AI:module-parity-1"
+      ]
+    },
+    {
+      "id": "CAP-R02AI-RHYTHM",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "DISCOVERED",
+      "title": "RHYTHM candidate capability",
+      "scope": "Conditional window routing; actual trigger counterexamples remain.",
+      "roles": [
+        "chords"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R02AI-RHYTHM@1"
+        ]
+      },
+      "evidence": [
+        "R02AI:module-parity-1"
+      ]
+    },
+    {
+      "id": "IMPL-R02AI-HARMONY",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "HARMONY reusable module",
+      "scope": "Shared chroma major/minor candidates; synthetic parity, no real-song truth.",
+      "refs": {
+        "algorithms": [
+          "ALG-HARMONY@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/harmony.py",
+          "commit": "6186d1ca56b053b2f91f2b0cc42a17e5f3ea583f",
+          "blob": "89838deccdbf6934ccbd18cf7457439ab98ca3c9"
+        }
+      ],
+      "entry": "predict_chords",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "R02AI:module-parity-1"
+      ]
+    },
+    {
+      "id": "CAP-R02AI-HARMONY",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "DISCOVERED",
+      "title": "HARMONY candidate capability",
+      "scope": "Shared chroma major/minor candidates; synthetic parity, no real-song truth.",
+      "roles": [
+        "chords"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R02AI-HARMONY@1"
+        ]
+      },
+      "evidence": [
+        "R02AI:module-parity-1"
+      ]
+    }
+  ],
+  "roles": {
+    "chords": {
+      "capabilities": [
+        "CAP-R02AI-RHYTHM@1",
+        "CAP-R02AI-HARMONY@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "R02AI:module-parity-1",
+      "receipt_sha256": "c8da00a92a6ecf8cd8e0682c7954fb1ead17d6ee018ed7352b584ef874dda178",
+      "scope": "Exact module extraction and actual scoped parity tests; not production qualification",
+      "result": "LIMITED"
+    }
+  ]
+}
