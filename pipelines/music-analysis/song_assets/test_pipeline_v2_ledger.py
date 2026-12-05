@@ -53,6 +53,10 @@ class Ledger(unittest.TestCase):
                                      expected_intent_sha=anchor)
                 self.assertTrue(report["technical_scope_complete"])
                 self.assertEqual(report["stages"]["semantic"]["status"],"NOT_RUN")
+                forged=dict(prior["prepare"],receipt_sha256="9"*64)
+                original=prior["prepare"];prior["prepare"]=forged
+                self.assertFalse(real_verify(forged))
+                prior["prepare"]=original
                 with self.assertRaisesRegex(ValueError,"unresolved external receipt authority"):
                     ledger.verified_local_receipts(db,data,prior,anchor,validators=validators,
                                                   external_authority=None)
@@ -69,6 +73,8 @@ class Ledger(unittest.TestCase):
                 db.commit()
                 with self.assertRaisesRegex(ValueError,"stage integrity drift"):
                     ledger.read_receipt(db,data,"prepare",{},anchor,validate=lambda v:True)
+                with self.assertRaisesRegex(ValueError,"stage integrity drift"):
+                    real_verify(prior["prepare"])
                 with self.assertRaisesRegex(ValueError,"stage integrity drift"):
                     ledger.verified_local_receipts(db,data,prior,anchor,validators=validators,
                                                   external_authority=lambda r:True)
