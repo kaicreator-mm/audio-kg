@@ -15,3 +15,5 @@
 10. 按D25合并低风险研究、普通P2修订及相邻完整模块的独立审核；必要/required阶段和阻断项保留，勿每个小增量重复派审。参见[门禁](docs/product/calibration/stage-review-gates.md)。
 
 11. SAP v1 相关任务（#236、#213 及实际关联任务）开始前必须读取 [SAP v1 正式规范](docs/architecture/v020/song-assets/SAP-V1.md) 和 [实施原则与重构约束](docs/architecture/v020/song-assets/IMPLEMENTATION-PRINCIPLES.md)，依据已独立冻结的精确合同实施；第7条的初始文档研究限制仅适用于历史研究阶段，不阻止已准入的 SAP 实施。保留已有证据与单一生产管线；以可消费的实际资产为交付，不把原观测缓存、结构测试或部分资产宣称为完整 SAP。实际执行边界及进度以 #236/#213 的最新有效记录为准。
+
+12. 实施音乐分析、知识消费、SAP 或相关研究任务前，按任务选择[累计经验索引](docs/architecture/v020/song-assets/EXPERIENCE-INDEX.md)中的适用规则及实际执行入口；不向LLM无选择地提供全部经验，不把历史候选状态当生产许可。真实批次完成后仅对新的有效发现更新/修订经验并落实到受影响资产；不重复历史实验或为经验化另启审核循环。当前 LLM 路线 Gemini + Drive，原Skill E01–E37证据及限制保留。

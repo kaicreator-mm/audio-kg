@@ -15,6 +15,7 @@ knowledge**. Do not promote one to another. The present skill is a candidate
 derived from the six-song Myanmar pilot (#196), not a release or a grant of
 authority. Read [evidence and experience](references/pilot-experience.md) and
 [operator contract](references/operator-workflow.md) before dispatching tools.
+Read the [cumulative experience index](../../docs/architecture/v020/song-assets/EXPERIENCE-INDEX.md) and select the relevant rules from `experience.json` before planning. Historical E01–E37 remain evidence; use the crosswalk rather than duplicating the ledger. Current SAP/Gemini route and #236 supersede historical operational suggestions only in their explicitly qualified scopes.
 
 ## Workflow
 
@@ -73,6 +74,9 @@ authority. Read [evidence and experience](references/pilot-experience.md) and
    skill and its examples only from supported evidence. Keep empirical
    music claims out of the skill's operational rules; create KG candidate
    propositions separately with applicability, reference and review status.
+   At each actual batch close, check for a genuinely new finding; reuse or revise
+   the matching EXP record and execution asset, retaining evidence and limits.
+   No new discovery means no new record. A structural pass is not domain truth.
    A model output, script ratio, a cluster, or technical success is not
    verified cultural knowledge.
 7. **Handoff to other tools.** Return one bounded task with explicit inputs,

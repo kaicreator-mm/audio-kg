@@ -8,7 +8,14 @@
       "rule": "在模型能力评测之前先检查有限 logits 和简单控制问答；失败则只诊断受影响的运行配置。",
       "limitations": "580.196.07/V100/固定检查点；未隔离 NaN 精确来源，不能推广到全部模型。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430279877"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430279877",
+      "application_state": "RESEARCH_REUSE",
+      "apply_when": "重新评测本地综合模型时（当前关闭）",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/research/music_flamingo_text_diagnostic.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
     },
     {
       "id": "EXP02",
@@ -17,7 +24,14 @@
       "rule": "分开记录音频输入链路、实际感知和语义输出质量。",
       "limitations": "仅测试的 MOSS 量化运行配置与样本。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7421062868"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7421062868",
+      "application_state": "RESEARCH_REUSE",
+      "apply_when": "音频模型准入与故障归因",
+      "execution_assets": [
+        "docs/architecture/v020/song-assets/MOSS-VOLTA-ACTUAL-INFERENCE.md"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": []
     },
     {
       "id": "EXP03",
@@ -26,7 +40,14 @@
       "rule": "必要时使用已固定静音及无音频控制；不得将缺失音频解释为听感。",
       "limitations": "不需要每首歌重复控制实验。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430482946"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430482946",
+      "application_state": "RESEARCH_REUSE",
+      "apply_when": "新增音频模型或感知路线的最小控制",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/research/music_flamingo_qualification_fp32.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": []
     },
     {
       "id": "EXP04",
@@ -35,7 +56,15 @@
       "rule": "独立音频候选与确定性证据分层；冲突保留，引用 exact evidence。",
       "limitations": "候选真实性和模型版本未独立证实；不是排名。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7418232279"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7418232279",
+      "application_state": "PARTIAL_PENDING",
+      "apply_when": "Gemini独立感知与综合证据协调",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/semantic.py",
+        "pipelines/music-analysis/song_assets/gemini_drive.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": []
     },
     {
       "id": "EXP05",
@@ -44,7 +73,17 @@
       "rule": "保留混音与伴奏候选；有冲突或弱证据时不确定调性。",
       "limitations": "覆盖不是准确率；估计分轨共源。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7421905856"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7421905856",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "和声候选与伴奏比较",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/harmony_evidence.py",
+        "pipelines/music-analysis/song_assets/semantic.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": [
+        "E04"
+      ]
     },
     {
       "id": "EXP06",
@@ -53,7 +92,15 @@
       "rule": "保留半/倍速，比较网格跨度与独立周期；不把事件复制的 BPM 当独立估计。",
       "limitations": "2%只是候选比较阈值，非真实拍号或速度。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7420130278"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7420130278",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "速度歧义和节拍候选判断",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/tempo_periodicity.py",
+        "pipelines/music-analysis/song_assets/semantic.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": []
     },
     {
       "id": "EXP07",
@@ -62,7 +109,15 @@
       "rule": "ASR段落重叠用于定位人工校对，不确认文字、音节或旋律对齐。",
       "limitations": "无人工歌词/音节真值。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430068228"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430068228",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "双ASR与音符时间关联",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/vocal_runs.py",
+        "pipelines/music-analysis/song_assets/semantic.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": []
     },
     {
       "id": "EXP08",
@@ -71,7 +126,15 @@
       "rule": "用多轨能量变化检索参考片段；不自动命名段落或真实乐器。",
       "limitations": "分离与低电平影响幅度。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7420401828"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7420401828",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "检索多轨活动变化的参考片段",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/stem_activity.py",
+        "pipelines/music-analysis/song_assets/control_view.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": []
     },
     {
       "id": "EXP09",
@@ -80,7 +143,16 @@
       "rule": "专业推理提供准确证据定位、反例、可验证改进；保持候选。",
       "limitations": "结构通过不是审美或知识真值；非认证模型调用。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7434054951"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7434054951",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "生成专业评价、改编及校验引用",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/semantic.py",
+        "pipelines/music-analysis/song_assets/assisted_semantic.py",
+        "pipelines/music-analysis/song_assets/gemini_drive.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": []
     },
     {
       "id": "EXP10",
@@ -89,7 +161,14 @@
       "rule": "选型按实际业务样本和控制测试；不靠公开基准或语言标签推断质量。",
       "limitations": "未证明训练数据缺失是唯一原因，非全模型能力排名。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7434928910"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7434928910",
+      "application_state": "RESEARCH_REUSE",
+      "apply_when": "目标业务模型选型",
+      "execution_assets": [
+        "docs/architecture/v020/song-assets/T05-GENERAL-MODEL-CLOSEOUT-AND-ASSISTED-CONSUMPTION.md"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
     },
     {
       "id": "EXP11",
@@ -98,7 +177,15 @@
       "rule": "输出层升级复用相同源和兼容原生观测；仅重跑受影响阶段。",
       "limitations": "需要精确来源/文件哈希和时间坐标。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430482946"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430482946",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "既有模型观测与输出层后继封装",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/stage_major_sap.py",
+        "pipelines/music-analysis/song_assets/lifecycle.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
     },
     {
       "id": "EXP12",
@@ -107,7 +194,14 @@
       "rule": "当前只实现Gemini Drive辅助语义交换，不引入其他综合LLM。",
       "limitations": "工程决策；专项模型仍使用，未来改变路线须有实际收益证据。",
       "status": "ADOPTED_CURRENT_ROUTE",
-      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435262555"
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435262555",
+      "application_state": "ADOPTED_POLICY",
+      "apply_when": "当前LLM路线和研究退役",
+      "execution_assets": [
+        "docs/architecture/v020/song-assets/GEMINI-DRIVE-AND-EXPERIENCE.md"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
     },
     {
       "id": "EXP13",
@@ -116,8 +210,800 @@
       "rule": "区分稳定分析证据与执行性能记录；只在所有非计时字段一致时复用原证据，不放宽证据哈希。",
       "limitations": "仅本次真实SAP语义后继路径；任意实际观测变化仍需新任务，不能泛化为忽略所有动态字段。",
       "status": "VALIDATED_SCOPED",
-      "evidence": "Gateway job job_01M92RW2VS00MH2Y4AW1SE671B; docs/architecture/v020/song-assets/T05-GEMINI-DRIVE-ACTUAL-DELIVERY.md"
+      "evidence": "Gateway job job_01M92RW2VS00MH2Y4AW1SE671B; docs/architecture/v020/song-assets/T05-GEMINI-DRIVE-ACTUAL-DELIVERY.md",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "真实Drive语义返回后继封装",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/gemini_drive.py",
+        "pipelines/music-analysis/song_assets/projection.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP14",
+      "category": "knowledge",
+      "observation": "v0.1.0 实际完成19域、1024条候选主张、8750记录、3196边、6088绑定和4156案例视图；最终集成保留原冻结树。",
+      "rule": "专业域唯一owner；先按问题/能力/来源建立覆盖，再形式化和跨域校准；保持事实、规则、经验、案例、假设类别，复用原ID和来源，不靠节点数量判专业深度。",
+      "limitations": "计数与结构通过不代表1024条专业主张全部真实或已采纳；冻结源不可静默改写。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/150#issuecomment-7249802562; https://github.com/kaicreator-mm/audio-kg/issues/107#issuecomment-7250475898",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "新增或迁移领域知识",
+      "execution_assets": [
+        "tools/validate-knowledge.mjs",
+        "ontology/knowledge-profile.json"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP15",
+      "category": "knowledge",
+      "observation": "K01冻结发现184行中59行无直接D角色；原F00非空CQ要求迫使支持知识冒充直接根；独立637/637验证了定向修复。",
+      "rule": "区分直接查询根D、支持S与条件/可选证据；支持知识允许无直接CQ，必要闭包单独验证；不要为满足结构约束伪造语义。",
+      "limitations": "该修复按冻结owner/行资格适用，不能任意推广未审核角色映射。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/112#issuecomment-7217724406",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "知识关系、发现和迁移",
+      "execution_assets": [
+        "tools/validate-knowledge.mjs",
+        "ontology/knowledge-profile.json"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP16",
+      "category": "knowledge",
+      "observation": "#157发现自由文本条件和跨语言依赖泄漏：通用association引入缅语特定研究；G07独立复现4266请求并验证LA02/03/13、MU22等真实反例。",
+      "rule": "语言、传统、任务、观测和证据条件显式化；适用/不适用/证据不足三态；未知不等于普适；必要依赖递归检验，阻断时说明缺失。",
+      "limitations": "G07是1024候选映射和精确B离线验证；不代表B原生实歌运行。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/157; https://github.com/kaicreator-mm/audio-kg/issues/212#issuecomment-7282102691",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "选择歌曲或语言的知识上下文",
+      "execution_assets": [
+        "pipelines/music-analysis/knowledge_consumption/discovery.py",
+        "pipelines/music-analysis/knowledge_consumption/conditions.py",
+        "pipelines/music-analysis/knowledge_consumption/runtime.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP17",
+      "category": "knowledge",
+      "observation": "#157八项发现包括静态手选根、只检查知识存在、来源等级/版本/URI及证据身份丢失；G07接受结构化消费与有界方法决策，保留原图。",
+      "rule": "任务目标→相关知识根→适用性/依赖→观测前置→注册工具/补测决策；保留精确来源与限制；候选目录不得自动成为可执行规则或事实。",
+      "limitations": "机械标签回归不是专业相关性Oracle；全量review-only目录不可作为已执行知识。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/157; https://github.com/kaicreator-mm/audio-kg/issues/212#issuecomment-7282102691",
+      "application_state": "PARTIAL_PENDING",
+      "apply_when": "T05-KG选择性知识增强（已有运行时，Gemini任务接入待做）",
+      "execution_assets": [
+        "pipelines/music-analysis/knowledge_consumption/discovery.py",
+        "pipelines/music-analysis/knowledge_consumption/request_plan.py",
+        "pipelines/music-analysis/knowledge_consumption/runtime.py",
+        "pipelines/music-analysis/knowledge_consumption/targets.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP18",
+      "category": "reasoning",
+      "observation": "真实LLM 25任务×4臂：无KG .724、知识 .744、知识+正例 .736、知识+正负例 .776；D对A +.052，W/T/L=13/8/4；D无硬错误而A有1。",
+      "rule": "优先选择与任务匹配的知识、适用条件和反例；正例更多不必然更好；硬错误独立于平均分，记录上下文成本。",
+      "limitations": "单一DeepSeek-Flash别名、25匹配任务、上下文长度不等；非统计显著性、非真实音频、非Gemini结论。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/150#issuecomment-7249802562",
+      "application_state": "PENDING_TARGET_INTEGRATION",
+      "apply_when": "Gemini知识增强任务设计与对照",
+      "execution_assets": [
+        "pipelines/music-analysis/knowledge_consumption/discovery.py",
+        "pipelines/music-analysis/song_assets/gemini_drive.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP19",
+      "category": "evaluation",
+      "observation": "T07预封26新任务/独立评分，实际25匹配任务100有效答复，4个上下文不可行槽保留；先封500评分再揭盲，无揭盲后改分。",
+      "rule": "配对评估固定任务、参数和范围，预声明排除及硬错误；评分与生成分离；不把上下文不可行或未运行算通过。",
+      "limitations": "同账号角色隔离、评分者曾参与选择；无多人一致性或普适显著性证明。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/147; https://github.com/kaicreator-mm/audio-kg/issues/150#issuecomment-7249802562",
+      "application_state": "ADOPTED_POLICY",
+      "apply_when": "实质性知识增强或模型质量对照",
+      "execution_assets": [
+        "docs/architecture/v020/song-assets/IMPLEMENTATION-PRINCIPLES.md"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP20",
+      "category": "knowledge",
+      "observation": "#213实际六首上下文兼容复放：三条继承、三条重放，60阶段、168候选链接、12应用视图；492主张状态次数全为INSUFFICIENT_EVIDENCE。",
+      "rule": "原观测和知识解释分离；只重跑不兼容上下文；每行标明实际B版本与原始A来源，片段关联不冒充同阶段推理；用应用视图验证价值。",
+      "limitations": "非B原生实歌推理；492是出现次数；全部候选未核定。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/213#issuecomment-7389497433",
+      "application_state": "IMPLEMENTED_SCOPED_HISTORICAL",
+      "apply_when": "复用历史知识消费和候选资产",
+      "execution_assets": [
+        "https://github.com/kaicreator-mm/audio-kg/blob/e44032c87deb50a2260806c53bd44e900bbd8934/AB-APPLICATION-VIEW.md",
+        "pipelines/music-analysis/knowledge_consumption/replay.py",
+        "pipelines/music-analysis/song_assets/catalog.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP21",
+      "category": "lyrics",
+      "observation": "六首试点实际Whisper最后段越过242.928秒源时长，修复后3个越界段弃答、66阶段可重放；另有YIN越界原始帧。",
+      "rule": "验证原始和量化后的时间/音高范围；对已明确的局部模型越界显式弃答，不剪歌词凑时间，不降低契约；其他畸形仍拒绝。",
+      "limitations": "不表示ASR歌词准确或独立证实原始文本；源时间窗容差按既定合同。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/179; https://github.com/kaicreator-mm/audio-kg/issues/197#issuecomment-7276660196",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "音高/ASR生产与投影",
+      "execution_assets": [
+        "pipelines/music-analysis/test_pitch_bounds.py",
+        "pipelines/music-analysis/test_whisper_boundary.py",
+        "pipelines/music-analysis/song_assets/projection.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": [
+        "E01"
+      ]
+    },
+    {
+      "id": "EXP22",
+      "category": "lyrics",
+      "observation": "先前六首及三首Whisper目标文字比例与Omni差异明显；32参考片段两路实际64行，31不同、1均弃答。标点曾虚增路由指标。",
+      "rule": "使用合法正时长NFC字母/标记、重复率和覆盖作为候选诊断；脚本比例、空白、模型一致或时间重叠都不是CER/歌声真值；维持双ASR，Omni-first仅独立参考验证后采用。",
+      "limitations": "无参考真值，无实际CER；直接混音片段与全曲分轨输入不可混同。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/204#issuecomment-7280657996; https://github.com/kaicreator-mm/audio-kg/issues/235#issuecomment-7379174956; https://github.com/kaicreator-mm/audio-kg/issues/215",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "缅语ASR候选与回查队列",
+      "execution_assets": [
+        "tools/music-analysis/pilot_triage.py",
+        "pipelines/music-analysis/knowledge_consumption/conditions.py",
+        "pipelines/music-analysis/test_whisper_boundary.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": [
+        "E02",
+        "E03",
+        "E06",
+        "E10",
+        "E14"
+      ]
+    },
+    {
+      "id": "EXP23",
+      "category": "harmony",
+      "observation": "历史六首451/595 UNKNOWN；合成反例显示非三和弦被误标三和弦，强旋律、短和弦、失谐影响候选。",
+      "rule": "明确词汇边界、拒答和文化适用性；比较CQT/伴奏/低频/节拍窗时使用独立参考，不降低门限追求覆盖。",
+      "limitations": "合成反例不能推出真实歌准确率；实际低覆盖是分析局限。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/197#issuecomment-7276660196; https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md#e21-chord-candidates-fail-outside-the-vocabulary-207",
+      "application_state": "RESEARCH_REUSE",
+      "apply_when": "和声候选方法选择和未知诊断",
+      "execution_assets": [
+        "tools/music-analysis/research/harmony_benchmark.py",
+        "pipelines/music-analysis/song_assets/harmony_evidence.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": [
+        "E11",
+        "E21",
+        "E04",
+        "E14"
+      ]
+    },
+    {
+      "id": "EXP24",
+      "category": "evaluation",
+      "observation": "44个20秒参考单元冻结于11首、8开发/3评价；32开发WAV和96音乐候选、64ASR候选已实际打包；44标签仍未人工核定。",
+      "rule": "按整首划分开发/评价，先冻结区间及评价标准；保留精确音频、负例与弃答；只在独立听辨后计算CER、和弦时间准确率/覆盖率。",
+      "limitations": "ZIP完整性不等于最终新工作台浏览器或人工标注验收；12评价单元未读。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/204#issuecomment-7280657996; https://github.com/kaicreator-mm/audio-kg/issues/235#issuecomment-7379174956",
+      "application_state": "RESEARCH_REUSE",
+      "apply_when": "新的音乐识别方法质量评价",
+      "execution_assets": [
+        "tools/music-analysis/research/reference_plan.py",
+        "tools/music-analysis/research/reference_clip_export.py",
+        "tools/music-analysis/research/reference_metrics.py",
+        "tools/music-analysis/research/paired_contracts.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": [
+        "E12",
+        "E13",
+        "E18",
+        "E14"
+      ]
+    },
+    {
+      "id": "EXP25",
+      "category": "knowledge",
+      "observation": "R15证据链17项测试通过，证明同首歌不等于同片段；实际私有scope调用资格仍未完结。",
+      "rule": "观察/统计/经验候选分别保留source SHA、opaque unit、clip SHA、manifest/mapping SHA及精确区间；记录支持歌曲数及最小阈值；不靠调用者提供哈希完成准入。",
+      "limitations": "结构帮助函数不认证参考或人工听辨；不得当作已集成生产知识准入。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/234#issuecomment-7371081201",
+      "application_state": "RESEARCH_REUSE",
+      "apply_when": "从参考片段或观察提取经验/统计候选",
+      "execution_assets": [
+        "tools/music-analysis/research/evidence_chain.py",
+        "pipelines/music-analysis/knowledge_consumption/annotations.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E12"
+      ]
+    },
+    {
+      "id": "EXP26",
+      "category": "intake",
+      "observation": "R4空date可绕过闭窗，整改后零rclone调用；三对象provider revision/MD5及实际下载SHA绑定，累计11首技术完成。",
+      "rule": "源路径/size/ID不是内容身份；校验真实字节、明确作用域、当前profile日期和授权，下载前后校验revision/stat/MD5，按内容去重；失败不替换样本。",
+      "limitations": "provider MD5/revision不是不可变下载或碰撞安全承诺；只适用获准源范围。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/201#issuecomment-7277925035; https://github.com/kaicreator-mm/audio-kg/issues/204#issuecomment-7280657996",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "Drive或本地歌曲入库",
+      "execution_assets": [
+        "tools/music-analysis/intake_three.py",
+        "pipelines/music-analysis/test_exact_content.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E09",
+        "E36",
+        "E10"
+      ]
+    },
+    {
+      "id": "EXP27",
+      "category": "persistence",
+      "observation": "R2 SQLite主文件SHA漏掉已提交未checkpoint WAL；实际4152字节WAL令旧消费者错误接受，R3拒绝并复放六+二首字节一致。",
+      "rule": "封存只读消费者用锁下静止、外部哈希固定的主文件快照；拒绝非空WAL/journal，校验前后；不修改历史库。",
+      "limitations": "不声称防恶意并发写者；可信静止host约束；非一般live SQLite备份方案。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/199#issuecomment-7276678271; https://github.com/kaicreator-mm/audio-kg/issues/200#issuecomment-7277313724",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "历史观测复放、跨会话消费",
+      "execution_assets": [
+        "tools/music-analysis/verified_triage.py",
+        "tools/music-analysis/test_snapshot_triage.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E07",
+        "E08"
+      ]
+    },
+    {
+      "id": "EXP28",
+      "category": "pipeline",
+      "observation": "两首实测跨歌聚合曾因每首harmony identity不同漏歌；后续Skill复放六+二、三新歌33阶段，11实际技术完成。",
+      "rule": "聚合按显式完整内容集合、计划和版本绑定逐首回放，不按单一stage identity扫整库；报分母和unknown，保留失败；队列仅建议，不自动派工。",
+      "limitations": "小样本聚合不证明群体风格或质量；1/50边界为合成测试。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/178; https://github.com/kaicreator-mm/audio-kg/issues/204#issuecomment-7280657996",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "跨歌曲聚合、批次完成判定",
+      "execution_assets": [
+        "pipelines/music-analysis/aggregate.py",
+        "tools/music-analysis/verified_triage.py",
+        "tools/music-analysis/pilot_triage.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E06"
+      ]
+    },
+    {
+      "id": "EXP29",
+      "category": "performance",
+      "observation": "共享CPU特征上下文曾因C/F布局和末位浮点差异导致不等；19合成样本解码4 mono+1 stereo→1+1，stage中位0.42倍，短样本整进程约4.2→4.7秒；resident四文件15.85→7.21秒。",
+      "rule": "只缓存同源/同recipe/同格式的完整解码及共享中间量；保持数组布局、独立立体声分析和数值等价；按实测整批收益决定常驻。",
+      "limitations": "合成及有限resident候选；非生产全流程提速。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md#e19-bounded-cpu-integration-candidate-and-honest-timing-208; https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md",
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "CPU成本优化和共享PCM",
+      "execution_assets": [
+        "pipelines/music-analysis/shared_pipeline/context.py",
+        "pipelines/music-analysis/shared_pipeline/analyses.py",
+        "tools/music-analysis/research/resident_cpu_batch.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E15",
+        "E16",
+        "E19",
+        "E25",
+        "E12"
+      ]
+    },
+    {
+      "id": "EXP30",
+      "category": "performance",
+      "observation": "Demucs/Omni/Whisper短样本常驻分别约2.04/1.80/2.00倍；R29四配对全管线1.076/1.040/1.121/1.063倍（含真实三首）。",
+      "rule": "按阶段让一个模型服务同批多首；不乘/加组件加速比，不泛化短片；记录歌曲时长、数量、load/infer/wall和整机峰值，性能与质量独立。",
+      "limitations": "R03 ACCEPT_SCOPED研究候选非默认生产、非统计提速；GPU-mode harness是原引擎GPU+sealed serving。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md; https://github.com/kaicreator-mm/audio-kg/issues/233",
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "大批量CPU/GPU阶段调度",
+      "execution_assets": [
+        "tools/music-analysis/research/stage_major_run.py",
+        "tools/music-analysis/research/demucs_resident.py",
+        "tools/music-analysis/research/omni_resident.py",
+        "tools/music-analysis/research/resident_benchmark.py",
+        "pipelines/music-analysis/shared_pipeline/stage_major_engine.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E05",
+        "E17",
+        "E26",
+        "E28",
+        "E33",
+        "E11",
+        "E25"
+      ]
+    },
+    {
+      "id": "EXP31",
+      "category": "deployment",
+      "observation": "历史共享V100出现两项目独立锁和单次NVML非零导致停机；后续SAP实际采用共享锁与资源检查，其他任务占用时退出。",
+      "rule": "共享主机用共同租约及兼容既有项目锁；检查显存/计算进程、活动任务、负载与磁盘；利用率仅软信号时有界重采样；不强停任务或降低守卫。",
+      "limitations": "历史双边交接/队列协议未全证；单次空闲不保证未来资源可用；不在GPU空闲时盲目重复实验。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md#e29-a-single-sample-gpu-idle-guard-stops-on-nvmls-stale-utilization; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7434928910",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "共享V100任务准入",
+      "execution_assets": [
+        "tools/music-analysis/research/stage_major_host.py",
+        "pipelines/music-analysis/test_gpu_stage_guard.py",
+        "tools/music-analysis/lease_store.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E20",
+        "E23",
+        "E29",
+        "E17"
+      ]
+    },
+    {
+      "id": "EXP32",
+      "category": "deployment",
+      "observation": "R25差分首轮两个harmony元素差2.4e-7使九阶段identity漂移；实际1线程与16线程对照复现，修复后两首合成轨行相同。",
+      "rule": "数值环境属于运行身份：在导入NumPy/BLAS前设置线程池，记录实际launch env；同环境暖机配对，严格值与输入身份不漂移。",
+      "limitations": "仅测试的实现/线程环境，不代表任何硬件浮点一致；历史不同hash不静默合并。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/231; https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md",
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "差分实验、CPU/GPU阶段部署",
+      "execution_assets": [
+        "tools/music-analysis/research/stage_major_supervisor.py",
+        "tools/music-analysis/research/stage_major_config.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E24",
+        "E31"
+      ]
+    },
+    {
+      "id": "EXP33",
+      "category": "pipeline",
+      "observation": "R23/R27实际发现返回契约timing键、cgroup退出竞态、real entry NameError、readback表名/档位预设不匹配；修复分别进入后继实测。",
+      "rule": "用将运行的精确入口和admitted-shaped输入预检，运行必要依赖；被skip不算通过；读取真实有效资源限制和终态，cgroup消失后读manager终态，不误停活跃任务；工具先核对本批参数。",
+      "limitations": "真实失败与后继成功分别保留，不能反写历史；不是所有主机systemd版本适用。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md; https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md",
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "实际运行、监督与交付工具验收",
+      "execution_assets": [
+        "tools/music-analysis/research/stage_major_admitted.py",
+        "tools/music-analysis/research/stage_major_supervisor.py",
+        "tools/music-analysis/research/stage_major_compare.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E22",
+        "E27",
+        "E30",
+        "E32",
+        "E35",
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "id": "EXP34",
+      "category": "pipeline",
+      "observation": "R29整曲4–360秒合成、真实241.7–249.6秒完整输出对照；历史截断WAV曾被双臂接受，后续严格拒绝。",
+      "rule": "时长档位进入plan identity；有界完整解码到EOF、校验frame与容器完整性；超cap拒绝而非静默截断；输入质量和结果一致性分别验证。",
+      "limitations": "上限360秒，不证明任意更长歌曲或模型内部窗口准确。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md; https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md",
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "整曲解码与时长选择",
+      "execution_assets": [
+        "pipelines/music-analysis/shared_pipeline/bounded_input.py",
+        "pipelines/music-analysis/shared_pipeline/input_integrity.py",
+        "pipelines/music-analysis/test_bounded_input.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E22",
+        "E23",
+        "E24",
+        "E28"
+      ]
+    },
+    {
+      "id": "EXP35",
+      "category": "pipeline",
+      "observation": "#235双ASR首次Omni完成、Whisper前idle失败；后继只运行Whisper，复用原32行，64行完整，原EXIT1不改写。",
+      "rule": "阶段终态独立：只恢复缺失/失败前置且验证原有效结果的所有pin；成功不依赖重跑所有阶段；停止原因和新run分开。",
+      "limitations": "前次idle失败原因未知，非质量或总体吞吐结论；候选未核定。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/235#issuecomment-7379174956",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "局部失败、缺失阶段恢复",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/lifecycle.py",
+        "pipelines/music-analysis/song_assets/stage_major_sap.py",
+        "pipelines/music-analysis/shared_pipeline/stage_major_engine.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E28"
+      ]
+    },
+    {
+      "id": "EXP36",
+      "category": "assets",
+      "observation": "SAP真实历史和live阶段发现观测缓存/临时分轨不能保证可复用资产；后续真实两首8/8波形及46/46可播放片段、统一坐标核验。",
+      "rule": "昂贵波形持久化先于临时清理；实文件/解码/时间坐标/配方及源身份统一；不以hash或completion虚构波形；用PARTIAL保留有效资产。",
+      "limitations": "几何对齐不代表分离质量、词曲真值；训练/声音使用资格另行核定。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7413647313; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430482946",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "生产、重放和消费歌曲素材",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/lifecycle.py",
+        "pipelines/music-analysis/song_assets/live_alignment.py",
+        "pipelines/music-analysis/song_assets/projection.py",
+        "pipelines/music-analysis/song_assets/sap.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP37",
+      "category": "assets",
+      "observation": "两首最终Gemini后继真实27文件各、45/61 parts，46区间回读，zh/en/rearrangement/transferable检索各2；旧包及原观测不变。",
+      "rule": "封装与语义消费共享source-frame索引、证据与seal；检查查询到实际内容和音频回读；引用区间/recipe而非重复生成文件；本地candidate目录与可发布权限分开。",
+      "limitations": "只证明两首PARTIAL实际消费；无训练或完整生成资格。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435795667",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "SAP目录、分析与创作应用",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/catalog.py",
+        "pipelines/music-analysis/song_assets/control_view.py",
+        "pipelines/music-analysis/song_assets/projection.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP38",
+      "category": "reasoning",
+      "observation": "实际Gemini返回两首14评价8计划119引用全部通过合同；其中仍有峰值因数→瞬态余量、宏动态极宽等超出证据的定性解释。",
+      "rule": "结构化校验与专业语义核定分开；正真峰值不等于余量，crest factor代理不等于审美或母带缺陷；相对比较并保留反证，不静默改原回答。",
+      "limitations": "未实际听辨，不能将技术风险判断等同艺术优劣；后继提示词修订尚未实际验证。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435795667",
+      "application_state": "PENDING_TARGET_INTEGRATION",
+      "apply_when": "下一批Gemini任务提示及实际质量复核",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/semantic.py",
+        "docs/architecture/v020/song-assets/GEMINI-DRIVE-TASK.md",
+        "pipelines/music-analysis/song_assets/acoustic_quality.py"
+      ],
+      "transfer_scope": "Audio-KG 领域处理经验",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP39",
+      "category": "reasoning",
+      "observation": "首个真实Drive批次4/4输入上传字节一致，2/2真实返回绑定；源质量计时漂移导致首次入包失败，纠正后真实交付。",
+      "rule": "Drive任务/响应、profile/run/evidence及源seal均需哈希；区分辅助文件导入和认证Provider调用；保留原始返回，明确文本未听音及候选限制。",
+      "limitations": "无模型版本或API认证；结构可消费不是知识真值；音频历史候选与选择性KG待映射。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435468268; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435795667",
+      "application_state": "IMPLEMENTED_SCOPED",
+      "apply_when": "Gemini+Drive正常生产语义候选路径",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/gemini_drive.py",
+        "pipelines/music-analysis/song_assets/semantic.py",
+        "docs/architecture/v020/song-assets/GEMINI-DRIVE-AND-EXPERIENCE.md"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP40",
+      "category": "governance",
+      "observation": "历史引用及权限核定、44未标注参考、SAP明确PARTIAL、acceptedClaims=0；输出任务实际受不同使用资格约束。",
+      "rule": "分别验证技术完成、参考质量、知识准入、分析/声音/训练/发布/改编/外部处理权利；不可因目录可读或候选成功自动升级。",
+      "limitations": "不构成法律授权或真实音乐/歌手身份核定；不让人工参考待办阻塞可合法交付的技术候选。",
+      "status": "ADOPTED_CURRENT_RULE",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/234#issuecomment-7371081201; https://github.com/kaicreator-mm/audio-kg/issues/235#issuecomment-7379174956; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435795667",
+      "application_state": "ADOPTED_POLICY",
+      "apply_when": "所有资产与知识交付",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/sap.py",
+        "docs/architecture/v020/song-assets/IMPLEMENTATION-PRINCIPLES.md",
+        "docs/architecture/v020/song-assets/SAP-V1.md"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E36"
+      ]
+    },
+    {
+      "id": "EXP41",
+      "category": "delivery",
+      "observation": "v0.1.0集成冻结树保持、T07 blind评分先封；R29 merge按执行字节复用；#236实际交付通过小增量修复而非重复设计审核。",
+      "rule": "以真实成果为中心；记录执行代码、证据commit及实际终态，优先复用未受影响证据；必要时在可交付节点批量独立验收；不把审查次数、未执行或子阶段PASS作为业务结果。",
+      "limitations": "实际必需审核或权限仍遵守；历史scope不扩展；不自称独立Reviewer。",
+      "status": "ADOPTED_CURRENT_RULE",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/107#issuecomment-7250475898; https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md; https://github.com/kaicreator-mm/audio-kg/issues/236",
+      "application_state": "ADOPTED_POLICY",
+      "apply_when": "任务推进、合并、经验沉淀",
+      "execution_assets": [
+        "AGENTS.md",
+        "docs/architecture/v020/song-assets/IMPLEMENTATION-PRINCIPLES.md"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E34",
+        "E37"
+      ]
+    },
+    {
+      "id": "EXP42",
+      "category": "delivery",
+      "observation": "六首技术试点产生实际triage Skill；R2专用六首接口不能泛用，后续8首历史回放和三首新批次实际使用成功。",
+      "rule": "从实际失败/结果归纳经验、映射工具/规则/提示词/测试，复用时按范围；每批仅新发现新增或修订，优先复用已有技能，不为重复失败另造经验。",
+      "limitations": "Skill版本、源范围及真实消费验收限定；当前不是自动进化引擎。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/200#issuecomment-7277313724; https://github.com/kaicreator-mm/audio-kg/issues/204#issuecomment-7280657996",
+      "application_state": "ADOPTED_POLICY",
+      "apply_when": "新批次反馈及领域工程进化",
+      "execution_assets": [
+        "skills/music-corpus-analysis/SKILL.md",
+        "skills/music-corpus-analysis/references/pilot-experience.md",
+        "docs/architecture/v020/song-assets/experience.json"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E07"
+      ]
+    },
+    {
+      "id": "EXP43",
+      "category": "deployment",
+      "observation": "两套独立环境因量化路径问题及驱动升级出现NVML mismatch；实际重启恢复驱动，停用后权重/venv回收35.57GB，证据保留。",
+      "rule": "独立环境和真实依赖/版本、可恢复下载及完整hash；驱动用户态/内核匹配检查；退役仅删除不再使用的精确模型/环境，保留实验、许可证、共享模型和有效资产。",
+      "limitations": "硬件修复不推定模型准确；不自动清理其他项目或共享缓存。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/180; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430279877; https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435262555",
+      "application_state": "ADOPTED_POLICY",
+      "apply_when": "模型部署异常、退役及存储维护",
+      "execution_assets": [
+        "docs/architecture/v020/song-assets/MUSIC-FLAMINGO-VOLTA-NUMERICAL-DIAGNOSIS.md"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": []
+    },
+    {
+      "id": "EXP44",
+      "category": "pipeline",
+      "observation": "R9/R23/R29记录工具路径、line ending、hash手抄、systemd env、退出值和合并重封问题；相同音频字节可属于不同track。",
+      "rule": "哈希读实际字节；执行入口用准确版本和参数、真实退出及有效限制；独立复核统计从原始数据重算；artifact需绑定content+track+role，继承条件用字节证据。",
+      "limitations": "仅有文件相等不证明内容/功能正确；若工具限制不可执行则停止而非绕过。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/48c5bd3f86482106ecab032e91f0f474802be9c6/skills/music-corpus-analysis/references/pilot-experience.md; https://github.com/kaicreator-mm/audio-kg/blob/5f27fc7ddff926bbbaddb41bfba2dc592b30eddd/docs/architecture/v020/r29-final-delivery.md",
+      "application_state": "ADOPTED_POLICY",
+      "apply_when": "构建、部署、收据与跨版本回放",
+      "execution_assets": [
+        "tools/music-analysis/research/stage_major_config.py",
+        "tools/music-analysis/research/stage_major_supervisor.py",
+        "tools/music-analysis/research/stage_major_boundary.py"
+      ],
+      "transfer_scope": "通用工程经验候选",
+      "legacy_refs": [
+        "E19",
+        "E27",
+        "E30",
+        "E34"
+      ]
     }
   ],
-  "acceptedClaims": 0
+  "acceptedClaims": 0,
+  "legacy_source": {
+    "path": "skills/music-corpus-analysis/references/pilot-experience.md",
+    "source_git_blob": "a9722aff650ddaf2a399ef97bd4063be222012ae",
+    "source_revision": "48c5bd3f86482106ecab032e91f0f474802be9c6",
+    "mapping": {
+      "E01": [
+        "EXP21"
+      ],
+      "E02": [
+        "EXP22"
+      ],
+      "E03": [
+        "EXP22"
+      ],
+      "E04": [
+        "EXP05",
+        "EXP23"
+      ],
+      "E05": [
+        "EXP30"
+      ],
+      "E06": [
+        "EXP22",
+        "EXP28"
+      ],
+      "E07": [
+        "EXP27",
+        "EXP42"
+      ],
+      "E08": [
+        "EXP27"
+      ],
+      "E09": [
+        "EXP26"
+      ],
+      "E10": [
+        "EXP22",
+        "EXP26"
+      ],
+      "E11": [
+        "EXP23",
+        "EXP30"
+      ],
+      "E12": [
+        "EXP24",
+        "EXP25",
+        "EXP29"
+      ],
+      "E13": [
+        "EXP24"
+      ],
+      "E14": [
+        "EXP22",
+        "EXP23",
+        "EXP24"
+      ],
+      "E15": [
+        "EXP29"
+      ],
+      "E16": [
+        "EXP29"
+      ],
+      "E17": [
+        "EXP30",
+        "EXP31"
+      ],
+      "E18": [
+        "EXP24",
+        "EXP33"
+      ],
+      "E19": [
+        "EXP29",
+        "EXP33",
+        "EXP44"
+      ],
+      "E20": [
+        "EXP31"
+      ],
+      "E21": [
+        "EXP23"
+      ],
+      "E22": [
+        "EXP33",
+        "EXP34"
+      ],
+      "E23": [
+        "EXP31",
+        "EXP34"
+      ],
+      "E24": [
+        "EXP32",
+        "EXP34"
+      ],
+      "E25": [
+        "EXP29",
+        "EXP30"
+      ],
+      "E26": [
+        "EXP30"
+      ],
+      "E27": [
+        "EXP33",
+        "EXP44"
+      ],
+      "E28": [
+        "EXP30",
+        "EXP34",
+        "EXP35"
+      ],
+      "E29": [
+        "EXP31"
+      ],
+      "E30": [
+        "EXP33",
+        "EXP44"
+      ],
+      "E31": [
+        "EXP32"
+      ],
+      "E32": [
+        "EXP33"
+      ],
+      "E33": [
+        "EXP30"
+      ],
+      "E34": [
+        "EXP41",
+        "EXP44"
+      ],
+      "E35": [
+        "EXP33"
+      ],
+      "E36": [
+        "EXP26",
+        "EXP40"
+      ],
+      "E37": [
+        "EXP41"
+      ]
+    },
+    "note": "历史37条记录按主要规则映射，不替代原始细节、资格或实验；同一条可映射多个规则。原账本保留。"
+  },
+  "review_scope": {
+    "source_baseline": "5f27fc7ddff926bbbaddb41bfba2dc592b30eddd",
+    "coverage": "v0.1.0正式知识/LLM实验、v0.2.0 B消费、A1/A2研究、SAP与Gemini；对话与主要任务实际结果、原有经验账本、当前代码及输出收据",
+    "non_inferences": "累计归纳，不是所有Issue逐行重新核定；不新增知识准入或GPU权限；不宣称每个历史研究已生产采纳",
+    "application_states": [
+      "IMPLEMENTED_SCOPED",
+      "IMPLEMENTED_SCOPED_HISTORICAL",
+      "IMPLEMENTED_SCOPED_RESEARCH",
+      "PARTIAL_PENDING",
+      "PENDING_TARGET_INTEGRATION",
+      "RESEARCH_REUSE",
+      "ADOPTED_POLICY"
+    ]
+  }
 }
