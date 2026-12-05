@@ -128,6 +128,29 @@ class Planner(unittest.TestCase):
                             for k in ("demucs","stem_cpu","mix_cpu","semantic")))
         self.assertEqual(report["stages"]["local_asr"]["status"],"NOT_RUN")
 
+    def test_explicit_cpu_only_partial_scope_and_duration(self):
+        import json
+        budgets=dict(B,gpu_seconds=0,provider_calls=0,provider_timeout_seconds=0)
+        plan=p.draft(self.src,"analysis",budgets,separation=False,semantic=False,duration="long-360")
+        data=self.freeze(plan)
+        anchor=hashlib.sha256(data).hexdigest()
+        self.assertEqual(p.load_intent(data)["duration_profile"]["max_seconds"],360)
+        self.assertEqual(set(plan["stages"]),{"prepare","mix_cpu"})
+        row=self.receipt(data,"prepare")
+        raw=p.selected_report(data,{"prepare":row},lambda r:r==row,expected_intent_sha=anchor)
+        report=json.loads(raw)
+        self.assertFalse(report["technical_scope_complete"])
+        self.assertEqual(report["stages"]["demucs"]["status"],"NOT_RUN")
+        self.assertEqual(report["stages"]["stem_cpu"]["status"],"NOT_RUN")
+        self.assertEqual(report["stages"]["mix_cpu"]["status"],"READY")
+        with self.assertRaisesRegex(ValueError,"shadow budget/dependency"):
+            p.draft(self.src,"analysis",budgets,separation=False,semantic=False,local_asr=True)
+        with self.assertRaisesRegex(ValueError,"byte limit"):
+            p.draft(dict(self.src,bytes=65*1024**2),"analysis",budgets,separation=False,semantic=False)
+        plan["duration_profile"]["max_seconds"]=600
+        with self.assertRaisesRegex(ValueError,"draft contract drift"):
+            self.freeze(plan)
+
     def test_no_provider_and_optional_asr(self):
         data=self.freeze(p.draft(self.src,"analysis",B,semantic=False,local_asr=True))
         v=p.load_intent(data)
