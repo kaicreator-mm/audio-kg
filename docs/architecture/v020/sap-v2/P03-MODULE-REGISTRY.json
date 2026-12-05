@@ -1,0 +1,68 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "P03",
+  "records": [
+    {
+      "id": "IMPL-P03-WAVEFORM",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "WAVEFORM independent module",
+      "scope": "Waveform peak, RMS and amplitude diagnostics; actual synthetic and retained inputs. Not separation accuracy.",
+      "refs": {
+        "algorithms": [
+          "ALG-QUALITY@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/waveform.py",
+          "commit": "6d3d4f8590b4dc9a342f324b7b1503863138f8e5",
+          "blob": "0ed2d3de7bf71037b5381289f1ed1c04c693475d"
+        }
+      ],
+      "entry": "describe",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "P03:retained-adaptation-1"
+      ]
+    },
+    {
+      "id": "CAP-P03-WAVEFORM",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "WAVEFORM candidate",
+      "scope": "Waveform peak, RMS and amplitude diagnostics; actual synthetic and retained inputs. Not separation accuracy.",
+      "roles": [
+        "quality"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-P03-WAVEFORM@1"
+        ]
+      },
+      "evidence": [
+        "P03:retained-adaptation-1"
+      ],
+      "reason": "Local bounded adaptation observation; no production or independent musical truth."
+    }
+  ],
+  "roles": {
+    "quality": {
+      "capabilities": [
+        "CAP-P03-WAVEFORM@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "P03:retained-adaptation-1",
+      "receipt_sha256": "1068f5e22e78406a2d9db3e6e9d3040f3c967d80152c369155a1f92f49e0ed3e",
+      "scope": "Waveform peak, RMS and amplitude diagnostics; actual synthetic and retained inputs. Not separation accuracy.",
+      "result": "LIMITED"
+    }
+  ]
+}
