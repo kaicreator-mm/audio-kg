@@ -5,6 +5,7 @@ import pipeline_v2_prepare as prep
 import pipeline_v2_pcm as pcm
 import pipeline_v2_mix_features as mix
 import scoped_module_binding as bindings
+import scoped_adaptation as adaptation
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main(w,repo,evdir):
@@ -19,11 +20,13 @@ def main(w,repo,evdir):
     files=json.loads((old/"sources/manifest.json").read_bytes())["files"]
     assert len(files)==len(allowed)==2 and {f["sha256"] for f in files}==allowed
     fragments=[]
-    for n in ("R02AI-MODULE-REGISTRY.json","R02AI-MODULE-REGISTRY-V2.json"):
+    for n in ("R02AI-MODULE-REGISTRY.json","R02AI-MODULE-REGISTRY-V2.json","P04-MODULE-REGISTRY.json","P04-MODULE-REGISTRY-V3.json"):
         raw=(repo/"docs/architecture/v020/sap-v2"/n).read_bytes();fragments.append((raw,hashlib.sha256(raw).hexdigest()))
     binding=bindings.bind(fragments,list(mix.REQUIRED.items()),read_asset=lambda path:(repo/path).read_bytes(),
         read_evidence=lambda h:(evdir/h).read_bytes(),authorize=lambda raw:json.loads(raw)["scope"]=="ADAPTATION_EVALUATION_ONLY")
     bh=pcm.digest(binding)
+    recipe=adaptation.recipe("mix_cpu",binding,bh,authorize=lambda r:json.loads(r)["scope"]=="ADAPTATION_EVALUATION_ONLY")
+    rh=adaptation.digest(recipe)
     with tempfile.TemporaryDirectory(prefix="audio-p04-") as tmp:
         for i,m in enumerate(files,1):
             t=time.monotonic();path=old/"sources"/m["file"];assert path.resolve().parent==(old/"sources").resolve()
@@ -35,7 +38,15 @@ def main(w,repo,evdir):
             shared=pcm.restore(tmp,receipt,pcm.digest(receipt),raw,h,source,path,authorize=auth)
             rr,y=pcm.resample(tmp,raw,shared,h,source,22050,authorize=auth)
             args=dict(authorize_source=auth,authorize_adaptation=lambda b,s,a,z:b==binding and s==source and (a,z)==(0,end))
-            got=json.loads(mix.analyze(tmp,path,raw,h,rr,pcm.digest(rr),source,0,end,binding,bh,**args))
+            observed=mix.analyze(tmp,path,raw,h,rr,pcm.digest(rr),source,0,end,binding,bh,**args)
+            got=json.loads(observed)
+            oh=adaptation.digest(observed)
+            decision=adaptation.receipt(recipe,rh,observed,oh,authorize=lambda r:json.loads(r)["production_eligible"] is False)
+            assert json.loads(decision)["roles"]=={k:"PARTIAL" for k in ("acoustic","beats","chords","sections")}
+            try:adaptation.receipt(recipe,rh,observed,oh,authorize=lambda _:False)
+            except ValueError as e:assert str(e)=="adaptation receipt authority"
+            else:raise AssertionError("receipt authority accepted")
+            print(json.dumps(dict(alias=i,recipe_sha256=rh,receipt=json.loads(decision),receipt_sha256=adaptation.digest(decision)),allow_nan=False),flush=True)
             assert got["acceptedClaims"]==0 and got["interval"]==[0,end]
             assert got["status"] in ("OBSERVED","PARTIAL")
             if got["status"]=="OBSERVED":
