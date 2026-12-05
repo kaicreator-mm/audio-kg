@@ -22,3 +22,18 @@ Pre-PR tested code HEAD 32c09bba800b3bfcc519c815719b7dd6e9e84dcc, tree 50e1f4521
 6. Engineering observations and proposed implementation choices are separate from empirical music findings. No duplicate experimental EXP entry.
 
 See #248 for live acceptance state; #237 for overall R7 execution. #236 unchanged.
+
+
+## R7 S02 R2 actual consumer and legacy compatibility checkpoint
+
+Tested HEAD 4ff4654bebee86d492f6112f516dfda95d786fa1 / tree 9269b8ca426291fc4e471d782e43c9d7227d1373, Gateway job job_01M93KBVGC00WH7PN6GFAEJSM2 EXIT0. Exact 10 Git blobs verified, including unchanged v1 producer, fixture and five contract files. Python syntax PASS. Python 3.12.3 stdlib/SQLite: 10/10 role-contract tests, 0.403s. Existing CPU runtime Python 3.13.18, numpy 2.3.5, soundfile 0.13.1, SQLite 3.54.1: 1/1 actual v1 sealed package + v2 staged consumer test, 0.133s. No GPU/provider call, no new dependency installation, no new music EXP.
+
+New code entry points read_indexed_output, render_indexed_manifest, legacy_identity recover persisted contract from SQLite, reuse v1 renderer and verify actual anchored v1 seal. Readback transaction and root symlink rejection added; claimed COMPLETE requires required component AVAILABLE. Actual generated synthetic source/stems published through original sap.publish, all legacy file hashes preserved, 4410 PCM frames actually read, wrong seal and extension binding rejected. Separate staged copy drops old seal and manifest before composing v2 view. Both profile role coverage positive fixtures and missing song knowledge -> PARTIAL tested; false COMPLETE rejected. Positive profile fixtures use synthetic role payload bytes and explicit fixture resolver, NOT production NPZ/FLAC/MIR correctness. Actual per-role fitness, provider permission/attestation, final v2 seal and publication remain respective downstream scope. No real-song completeness or truth claim.
+
+Reusable method additions:
+- Test an old format through its actual publisher, verifier and playback path instead of using a mocked seal; verify all original bytes remain unchanged before and after extension/successor experiments.
+- Recover the persisted descriptor at the consumer entry, not from caller memory; render human view from the checked index and retain a read-only transaction. Do not treat staged output as a newly published sealed build.
+- Exercise both positive completion and explicit degradation on the same role matrix; report contract-level qualification separately from real domain-payload qualification.
+- Isolate the cheap stdlib tests from the actual media regression so the latter can reuse existing CPU dependencies without installing models or occupying CUDA.
+ 
+This R2 receipt supersedes the earlier open fixture/legacy-composition items only to the scoped degree described. Required independent review and applicable integration/CI still pending.
