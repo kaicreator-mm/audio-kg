@@ -20,3 +20,7 @@
 4. **经验反馈**：每次真实批次收尾只对新发现记录 observation、适用条件、rule、limitations、原始证据、执行位置及状态。先找相同规则并补充证据或修订，不重复新增；失败保持原记录。若问题确实在上下文、知识、工具、模型或流程，改动对应资产并验证受影响路径；没有新发现正常交付。通用工程类仅是Domain-Harness复用候选，不自动向其他仓库写入。音乐领域知识候选走独立资格，不进入本账本当真值。
 
 旧账本： [music-corpus-analysis pilot-experience.md](../../../../skills/music-corpus-analysis/references/pilot-experience.md)。已覆盖E01–E37各主要规则；历史账本中更细的实验、失败、工具操作和完整限制仍由原文提供。累计归纳使用主要任务实际裁决、历史Skill、现有代码入口和SAP/Gemini实际成果，并非每个历史Issue的逐行独立复审。当前不执行新模型实验、不变更SAP冻结Schema/提示版本、不授权新增来源、不新增accepted knowledge。
+
+## 后继批量执行方法
+
+[批量生产方法论](BATCH-PROCESSING-METHOD.md) 将现有经验落实到入库、原生观测、证据及知识选择、Gemini批次交换、独立返回验证、后继封装及真实反馈。使用 `gemini_batch.py` 复用真实已验证任务，单首返回缺失或不合格不影响其他结果；原生GPU准入和语义批次相互独立。不得将局部成功或候选消费升级为知识真值。

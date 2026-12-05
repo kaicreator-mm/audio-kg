@@ -674,12 +674,14 @@
       "execution_assets": [
         "pipelines/music-analysis/song_assets/lifecycle.py",
         "pipelines/music-analysis/song_assets/stage_major_sap.py",
-        "pipelines/music-analysis/shared_pipeline/stage_major_engine.py"
+        "pipelines/music-analysis/shared_pipeline/stage_major_engine.py",
+        "pipelines/music-analysis/song_assets/gemini_batch.py"
       ],
       "transfer_scope": "通用工程经验候选",
       "legacy_refs": [
         "E28"
-      ]
+      ],
+      "application_note": "真实两首Gemini旧返回批次验证证实：缺失或无效响应仅影响该歌曲，成功兄弟项收据不变；任务/源身份漂移则停止。job_01M92XH6WH00X5X469MNNZWT31。"
     },
     {
       "id": "EXP36",
@@ -732,11 +734,12 @@
         "pipelines/music-analysis/song_assets/semantic.py",
         "docs/architecture/v020/song-assets/GEMINI-DRIVE-TASK.md",
         "pipelines/music-analysis/song_assets/acoustic_quality.py",
-        "pipelines/music-analysis/song_assets/kg_context.py"
+        "pipelines/music-analysis/song_assets/kg_context.py",
+        "docs/architecture/v020/song-assets/GEMINI-DRIVE-BATCH-TASK.md"
       ],
       "transfer_scope": "Audio-KG 领域处理经验",
       "legacy_refs": [],
-      "application_note": "2/2真实知识增强Gemini返回及SAP后继消费通过；8个明确完整知识ID均在提供范围；峰值因数/余量边界与语种比较规则改善，仍有未实测交付标准及声场过度解释。知识与提示同步调整，非孤立因果结论；候选未核定。见 T05-KG-ACTUAL-DELIVERY-AND-REMAINING-PILOT.md。"
+      "application_note": "2/2真实知识增强Gemini返回及SAP后继消费通过；8个明确完整知识ID均在提供范围；峰值因数/余量边界与语种比较规则改善，仍有未实测交付标准及声场过度解释。知识与提示同步调整，非孤立因果结论；候选未核定。见 T05-KG-ACTUAL-DELIVERY-AND-REMAINING-PILOT.md。\n新版批次提示进一步约束声场代理、未复测的流媒体合规与创作效果、速度估计同源性。已实现提示及任务哈希绑定，尚未用新歌曲检验改善幅度。"
     },
     {
       "id": "EXP39",
@@ -751,10 +754,12 @@
       "execution_assets": [
         "pipelines/music-analysis/song_assets/gemini_drive.py",
         "pipelines/music-analysis/song_assets/semantic.py",
-        "docs/architecture/v020/song-assets/GEMINI-DRIVE-AND-EXPERIENCE.md"
+        "docs/architecture/v020/song-assets/GEMINI-DRIVE-AND-EXPERIENCE.md",
+        "pipelines/music-analysis/song_assets/gemini_batch.py"
       ],
       "transfer_scope": "通用工程经验候选",
-      "legacy_refs": []
+      "legacy_refs": [],
+      "application_note": "新增批量任务/返回入口，真实旧返回2/2与原收据一致，单首缺失/拒绝及新本地任务均已验证；新清单绑定TASK.md。实际Drive传输仍由调用方进行，发布复用DriveReturnRunner。job_01M92XH6WH00X5X469MNNZWT31。"
     },
     {
       "id": "EXP40",
@@ -809,12 +814,14 @@
       "execution_assets": [
         "skills/music-corpus-analysis/SKILL.md",
         "skills/music-corpus-analysis/references/pilot-experience.md",
-        "docs/architecture/v020/song-assets/experience.json"
+        "docs/architecture/v020/song-assets/experience.json",
+        "docs/architecture/v020/song-assets/BATCH-PROCESSING-METHOD.md"
       ],
       "transfer_scope": "通用工程经验候选",
       "legacy_refs": [
         "E07"
-      ]
+      ],
+      "application_note": "批量生产方法论固化为七步，直接复用44条累计经验及实际执行资产；只在有新发现时补充原规则，避免重复经验。"
     },
     {
       "id": "EXP43",
