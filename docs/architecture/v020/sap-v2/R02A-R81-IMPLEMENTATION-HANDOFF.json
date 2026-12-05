@@ -1,0 +1,41 @@
+{
+  "format": "audio-kg-r81-research-handoff/1",
+  "scope": "scoped research selection, not implementation or production qualification",
+  "task": "R02A",
+  "downstream": "R02AI #275",
+  "prior_evidence": {
+    "historical": "402 positives/250 negatives same synthetic reference, CQT+estimated beat 393/402 correct vs fixed CQT 264/402, STFT 0/402, HPSS beat identical 393/402; real 32 clips 96 candidates unlabeled, agreement not truth",
+    "card": "R02A-EVALUATION-CARD.md"
+  },
+  "decisions": [
+    {
+      "asset": "CQT beat synchronized",
+      "disposition": "REUSE_EXACT",
+      "scope": "priority scoped synthetic result, not verified real-song accuracy"
+    },
+    {
+      "asset": "CQT fixed",
+      "disposition": "REUSE_EXACT",
+      "scope": "fallback candidate when beat ambiguous; not unconditional improvement"
+    },
+    {
+      "asset": "HPSS/STFT",
+      "disposition": "DEFER",
+      "scope": "HPSS no measured gain, STFT compatibility only"
+    },
+    {
+      "asset": "Beat This!/All-In-One",
+      "disposition": "DEFER",
+      "scope": "weight/runtime/reference unresolved, no demonstrated marginal gap; no model installation"
+    }
+  ],
+  "implementation_card": {
+    "goal": "reusable conditional beat-window choice and shared features; preserve pulse ambiguity and structure boundaries",
+    "mechanism": "reuse tempo_periodicity, beat_reference, harmony_evidence and feature_context/explicit_features. Implement thin deterministic rule over actual candidates, native frame interval and independent reliability evidence: no candidate/weak evidence or material half/double ambiguity→fixed CQT or explicit abstention; stable referenced beat grid→beat-synchronous CQT. Do not claim generic meter. Reuse existing recurrence/stem activity for unlabeled section candidates; no forced verse/chorus.",
+    "evaluation": "predeclare fresh matched controls with known beat/chord references, steady pulse and ambiguous half/double/syncopation plus weak/no pulse negatives; actual baseline fixed vs beat vs conditional, compare 70ms beat F, chord correct/wrong/abstain/negative false labels, choice false triggers and cost; check native mapping and shared feature reuse. Include explicit failure witness rather than only easy controls. Structure boundary labels only independent references; otherwise coverage and timing. Do not rerun old 402/250 solely for registry. If no eligible enhancement report scoped baseline, no invented superiority.",
+    "budget": "one bounded CPU batch ≤180s per arm,4GiB peak RSS,1MiB output; no new weights or GPU",
+    "stop": "no threshold sweep, no forced neural candidate; preserve conflicts and limitations",
+    "adaptation": "P04/P05 consume same reusable method and actual implementation evidence, no duplicate DSP; P05 can use compatible already available evidence, no new hard P04 dependency"
+  },
+  "registry": "task-owned R00A successor, actual implementation and evidence in R02AI, no new EXP from handoff"
+}
