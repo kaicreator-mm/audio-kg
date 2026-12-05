@@ -17,7 +17,7 @@ def encode_pcm16(samples,rate,*,max_bytes=CAP):
     if type(max_bytes) is not int or not 44+n*ch*2<=max_bytes<=CAP:
         raise ValueError("encoding byte bound")
     scaled=np.rint(np.clip(samples.astype(np.float64),-1.,1.)*32768.)
-    clipped=int(np.count_nonzero((samples < -1.) | (samples >= 1.)))
+    clipped=int(np.count_nonzero((samples < -1.) | (scaled > 32767)))
     q=np.clip(scaled,-32768,32767).astype("<i2")
     out=io.BytesIO()
     with wave.open(out,"wb") as f:
