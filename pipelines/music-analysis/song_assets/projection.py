@@ -345,6 +345,8 @@ class Builder:
         links=self.stages.links()
         self.json("stage-links","evidence/stage-links.json","evidence","projection",links,"Exact native stage identities and payload digests",{"stage_count":len(links["stages"])})
         self.json("metadata","metadata.json","metadata","projection",self.meta,"Source and actual feature descriptors")
+        if semantic_runner is not None and callable(getattr(semantic_runner,"reuse_quality",None)):
+            self.quality=semantic_runner.reuse_quality(self.quality)
         self.json("quality","quality.json","metadata","projection",self.quality,"Scoped measurement and projection limitations")
         if "decoded_acoustic_qa" in self.quality or "production_proxy" in self.quality:self.desc["components"]["production"].update(status="PARTIAL",artifacts=["quality"],reason="decoded-file measurements and/or native proxies; no artistic quality verdict")
         import semantic
@@ -361,7 +363,7 @@ class Builder:
                 receipt=semantic_runner.receipt
                 self.methods["semantic-request"]=semantic_runner.profile_sha
                 self.prov("semantic-run","semantic-request",[receipt["evidence_sha256"],receipt["request_sha256"],receipt["response_sha256"]])
-                self.json("semantic-run","evidence/semantic-run.json","semantic","semantic-run",receipt,"Actual callback return and exact evidence pins; scope "+receipt["profile"]["scope"])
+                self.json("semantic-run","evidence/semantic-run.json","semantic","semantic-run",receipt,"Actual semantic return and exact evidence pins; scope "+receipt["profile"]["scope"])
                 review,adapt=pair["review"],pair["adaptation"]
                 self.json("song-review","evidence/song-review.json","semantic","semantic-run",review,"Candidate critique: "+review["summary"]["distinctive"],{"status":review["status"],"finding_count":len(review["findings"]),"scope":receipt["profile"]["scope"]})
                 self.json("creative-adaptation","evidence/creative-adaptation.json","semantic","semantic-run",adapt,"Candidate adaptation: "+adapt["summary"],{"status":adapt["status"],"plan_count":len(adapt["plans"]),"scope":receipt["profile"]["scope"]})
@@ -371,7 +373,7 @@ class Builder:
                 self.desc["components"]["semantic"]["reason"]="candidate review and adaptation; "+receipt["profile"]["scope"]
         self.desc["components"]["metadata"].update(status="AVAILABLE",reason=None)
         b=self.desc["build"];b["profile_sha256"]=sap.digest(sap.canonical(self.profile))
-        plan=dict(format="audio-kg-sap-plan/1",canonicalizer="python-json-sorted-v1",source=self.desc["source"],timeline=self.desc["timeline"],producer_head=b["producer_head"],producer_manifest_sha256=b["producer_manifest_sha256"],profile=self.profile,methods=self.methods,input_pins={"source":self.desc["source"]["content_sha256"],"native_stages":links["stages"],"native_context":links["context_binding"],**({"native_clock":self.source_clock.receipt} if self.source_clock is not None else {}),**semantic_pin},budgets={"llm_calls":1 if semantic_runner is not None else 0},renderer="sap-md/1",contract_pins={n:sap.file_sha(self.contract/n) for n in CONTRACT_FILES})
+        plan=dict(format="audio-kg-sap-plan/1",canonicalizer="python-json-sorted-v1",source=self.desc["source"],timeline=self.desc["timeline"],producer_head=b["producer_head"],producer_manifest_sha256=b["producer_manifest_sha256"],profile=self.profile,methods=self.methods,input_pins={"source":self.desc["source"]["content_sha256"],"native_stages":links["stages"],"native_context":links["context_binding"],**({"native_clock":self.source_clock.receipt} if self.source_clock is not None else {}),**semantic_pin},budgets={"llm_calls":getattr(semantic_runner,"llm_calls",1) if semantic_runner is not None else 0},renderer="sap-md/1",contract_pins={n:sap.file_sha(self.contract/n) for n in CONTRACT_FILES})
         self.json("plan","evidence/build-plan.json","evidence","projection",plan,"Pinned source, native stages and output recipe")
         b["plan_sha256"]=sap.file_sha(self.root/"evidence/build-plan.json")
         self.summaries["package"]={"summary_md":"Scoped candidate music assets; no verified claims","summary_json":{"native_stage_count":len(links["stages"]),"duration_frames":self.N}}

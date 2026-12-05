@@ -108,6 +108,15 @@
       "limitations": "工程决策；专项模型仍使用，未来改变路线须有实际收益证据。",
       "status": "ADOPTED_CURRENT_ROUTE",
       "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435262555"
+    },
+    {
+      "id": "EXP13",
+      "category": "reuse",
+      "observation": "真实Gemini返回通过合同，但CPU后继封装中仅运行计时变化使quality.json哈希改变；复用原QA并单独记录重放耗时后2/2实际封装通过。",
+      "rule": "区分稳定分析证据与执行性能记录；只在所有非计时字段一致时复用原证据，不放宽证据哈希。",
+      "limitations": "仅本次真实SAP语义后继路径；任意实际观测变化仍需新任务，不能泛化为忽略所有动态字段。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "Gateway job job_01M92RW2VS00MH2Y4AW1SE671B; docs/architecture/v020/song-assets/T05-GEMINI-DRIVE-ACTUAL-DELIVERY.md"
     }
   ],
   "acceptedClaims": 0

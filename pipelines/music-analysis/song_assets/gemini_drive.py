@@ -42,3 +42,46 @@ def validate_return(package,seal,task_path,expected_task_sha,response_path,contr
     pair=sap.read_json(rp)
     semantic.validate_text_pair(pair,ev,contract,ph,req["run_provenance_id"],profile["target_languages"])
     return pair,{"format":"sap-gemini-drive-return/1","scope":SCOPE,"task_sha256":expected_task_sha,"response_sha256":sap.file_sha(rp),"build_id":bid,"seal_sha256":seal,"brief_sha256":task["brief_sha256"],"profile_sha256":ph,"run_id":req["run_provenance_id"],"formal_provider_run":False,"acceptedClaims":0}
+
+
+class DriveReturnRunner:
+    """Import one actual file return, not an authenticated provider call."""
+    llm_calls=0
+
+    def __init__(self,package,seal,task_path,task_sha,response_path,response_sha):
+        self.package=Path(package);self.seal=seal
+        self.task_path=Path(task_path);self.task_sha=task_sha
+        self.response_path=Path(response_path);self.response_sha=response_sha
+        sap.need(sap.pin(task_sha) and sap.pin(response_sha) and sap.file_sha(self.task_path)==task_sha,"Drive input pins")
+        task=sap.read_json(self.task_path)
+        self.profile=task["profile"]
+        self.profile_sha=sap.digest(sap.canonical(self.profile))
+        self.run_id=task["request"]["run_provenance_id"]
+        self.result=None;self.receipt=None;self.used=False
+
+    def reuse_quality(self,current):
+        """Retain exact historical QA; separate fresh replay timing.
+        Reject every non-timing change, including unknown fields.
+        """
+        sap.verify(self.package,expected_seal=self.seal)
+        prior=sap.read_json(sap.safe(self.package,"quality.json"))
+        key="runtime_measurements"
+        sap.need(key in prior and key in current,"runtime measurement presence")
+        sap.need({k:v for k,v in prior.items() if k!=key}=={k:v for k,v in current.items() if k!=key},"non-timing quality drift")
+        self.replay_runtime_measurements=current[key]
+        return prior
+
+    def execute(self,evidence,contract):
+        sap.need(not self.used,"one return per runner");self.used=True
+        sap.need(sap.file_sha(self.response_path)==self.response_sha,"Drive response pin")
+        pair,receipt=validate_return(self.package,self.seal,self.task_path,self.task_sha,self.response_path,contract)
+        req=sap.read_json(self.task_path)["request"]
+        sap.need(evidence==req["evidence"],"regenerated evidence drift")
+        raw=self.response_path.read_bytes()
+        sap.need(sap.digest(raw)==self.response_sha and json.loads(raw)==pair,"Drive response drift")
+        self.result=pair
+        self.receipt={"format":"sap-text-run/1","profile":self.profile,"profile_sha256":self.profile_sha,"run_id":self.run_id,"request_sha256":sap.digest(sap.canonical(req)),"response_sha256":self.response_sha,"evidence_sha256":sap.digest(sap.canonical(evidence)),"transport":{"kind":"GEMINI_DRIVE_FILE_IMPORT","formal_provider_run":False,"local_llm_calls":0,"return_receipt":receipt,"qualification":"STRUCTURE_AND_BINDING_ONLY_CONTENT_REMAINS_CANDIDATE","quality_reuse":{"scope":"EXACT_HISTORICAL_QUALITY_ARTIFACT","replay_runtime_measurements":getattr(self,"replay_runtime_measurements",None)}},"raw_response_utf8":raw.decode("utf-8")}
+        return pair
+
+    def resolve(self,root,desc,plan,parts,contract):
+        return semantic.TextRunner.resolve(self,root,desc,plan,parts,contract)
