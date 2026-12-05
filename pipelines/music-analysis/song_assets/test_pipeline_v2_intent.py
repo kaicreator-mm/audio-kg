@@ -90,6 +90,44 @@ class Planner(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"intent anchor"):
             p.ready(data,{},lambda *a:True,expected_intent_sha=Q)
 
+    def test_selected_report_preserves_technical_scope_on_semantic_failure(self):
+        import json
+        data=self.freeze()
+        anchor=hashlib.sha256(data).hexdigest()
+        rows={k:self.receipt(data,k) for k in p.TECHNICAL}
+        rows["semantic"]=self.receipt(data,"semantic","FAILED")
+        args=dict(expected_intent_sha=anchor,reasons={"semantic":"provider timeout"},
+                  verify_reason=lambda row,reason:row==rows["semantic"] and reason=="provider timeout")
+        raw=p.selected_report(data,rows,lambda row:row==rows[row["stage"]],**args)
+        report=p.read_report(raw,hashlib.sha256(raw).hexdigest(),data,lambda row:row==rows[row["stage"]],
+                             expected_intent_sha=anchor,verify_reason=args["verify_reason"])
+        self.assertTrue(report["technical_scope_complete"])
+        self.assertEqual(report["stages"]["local_asr"]["status"],"NOT_RUN")
+        self.assertEqual(report["stages"]["semantic"]["status"],"FAILED")
+        self.assertEqual(report["stages"]["mix_cpu"]["status"],"READY")
+        obj=json.loads(raw);obj["stages"]["semantic"]["status"]="DONE"
+        from sap_v2_contract import canonical
+        changed=canonical(obj)
+        with self.assertRaisesRegex(ValueError,"report scope drift"):
+            p.read_report(changed,hashlib.sha256(changed).hexdigest(),data,lambda row:True,
+                          expected_intent_sha=anchor,verify_reason=args["verify_reason"])
+        with self.assertRaisesRegex(ValueError,"unresolved terminal reason"):
+            p.selected_report(data,rows,lambda row:True,expected_intent_sha=anchor,
+                              reasons={"semantic":"provider success"},verify_reason=args["verify_reason"])
+
+    def test_failed_prepare_blocks_all_descendants(self):
+        import json
+        data=self.freeze()
+        anchor=hashlib.sha256(data).hexdigest()
+        row=self.receipt(data,"prepare","FAILED")
+        raw=p.selected_report(data,{"prepare":row},lambda r:r==row,expected_intent_sha=anchor,
+                              reasons={"prepare":"decoder failed"},verify_reason=lambda r,s:True)
+        report=json.loads(raw)
+        self.assertFalse(report["technical_scope_complete"])
+        self.assertTrue(all(report["stages"][k]["status"]=="BLOCKED"
+                            for k in ("demucs","stem_cpu","mix_cpu","semantic")))
+        self.assertEqual(report["stages"]["local_asr"]["status"],"NOT_RUN")
+
     def test_no_provider_and_optional_asr(self):
         data=self.freeze(p.draft(self.src,"analysis",B,semantic=False,local_asr=True))
         v=p.load_intent(data)
