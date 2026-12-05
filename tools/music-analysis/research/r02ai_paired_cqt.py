@@ -2,7 +2,8 @@
 import collections,json,time,resource
 import numpy as np
 import librosa
-from tempo_periodicity import candidates
+from music_algorithms.periodicity import candidates
+from music_algorithms.features import observe
 from music_algorithms.rhythm import choose
 from music_algorithms.harmony import predict_chords
 from beat_reference import compare
@@ -41,12 +42,7 @@ def main():
     rng=np.random.default_rng(275);start=time.monotonic();rows=[]
     for name in ("STEADY","ALTERNATING","IRREGULAR","WEAK","SILENCE","NOISE"):
         x,ref,pulse=fixture(name,rng);n=len(x);x=x.astype(np.float32)
-        if np.sqrt(np.mean(x*x))<1e-5:
-            c=np.zeros((12,1+n//HOP));beat=[]
-        else:
-            c=librosa.feature.chroma_cqt(y=x,sr=R,hop_length=HOP)
-            _,b=librosa.beat.beat_track(y=x,sr=R,hop_length=HOP)
-            beat=sorted(set(int(i)*HOP for i in b if 0<=int(i)*HOP<n))
+        c,beat,hop=observe(x,R,HOP)
         peaks=candidates(x[:,None],R)
         rule=choose(dict(sample_rate_hz=R,frame_count=n,source_channels=1),beat,peaks)
         bounds=[0]+[i for i in beat if i>0]+[n]
