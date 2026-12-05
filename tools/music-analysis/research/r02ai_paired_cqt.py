@@ -3,7 +3,7 @@ import collections,json,time,resource
 import numpy as np
 import librosa
 from tempo_periodicity import candidates
-from rhythm_window_strategy import choose
+from music_algorithms.rhythm import choose
 from beat_reference import compare
 R=22050; HOP=512
 T=[];labels=[]

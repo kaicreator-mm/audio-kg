@@ -1,5 +1,5 @@
 import unittest
-from rhythm_window_strategy import choose
+from music_algorithms.rhythm import choose
 
 class Routing(unittest.TestCase):
     def test_consistent_and_ambiguous(self):
