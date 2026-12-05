@@ -75,3 +75,7 @@ G04 R9限定独立PASS已合入；实际44/44，不是摘要43。以[验收候�
 
 ## 当前正式建设阶段 G07
 [L2 冻结](../architecture/l2-freeze-record.md)；G06 exact独立PASS合并后冻结有限架构；[规划DAG](../implementation/v0.1.0/TASK_DAG.md)、[Task Packs](../implementation/v0.1.0/TASK_PACKS.json) rev1；#85负责native materialization，#86 F00修复RV04并建立最小知识验证入口，#87–105十九域，#106综合真实LLM验证，#107最终验收。规划文件不表示当前live状态；以各Issue native依赖/metadata/claim/证据为准。历史“L2未冻结”仅对应旧检查点，G07不等于内容已接受。无生产DB/应用，15 OPEN/28 SPLIT_OPEN继续逐项约束准入。
+
+
+## SAP v2 / Pipeline v2 successor (#237)
+[Independent design freeze](https://github.com/kaicreator-mm/audio-kg/issues/237#issuecomment-7438387301), exact ba20ca7; [implementation DAG R1](../architecture/v020/sap-v2/TASK_DAG.md). Separate #236 execution; native Issues/dependencies govern live implementation. Design-only acceptance, no runtime/rights/training/promotion claim.
