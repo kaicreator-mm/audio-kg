@@ -1,0 +1,68 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "P04",
+  "records": [
+    {
+      "id": "IMPL-P04-ACOUSTIC-FRAMES",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "ACOUSTIC-FRAMES independent module",
+      "scope": "Native one-second RMS, peak, sample counts; two actual 20s NPZ assets, independent known-value controls. Not full-song or mastering quality.",
+      "refs": {
+        "algorithms": [
+          "ALG-QUALITY@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/acoustic_frames.py",
+          "commit": "31309b856772f6c55341b367db4958051d9850d7",
+          "blob": "58322a60a9a1f064857aaa533304deb3326233bf"
+        }
+      ],
+      "entry": "measure",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "P04:native-asset-delta-1"
+      ]
+    },
+    {
+      "id": "CAP-P04-ACOUSTIC-FRAMES",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "ACOUSTIC-FRAMES candidate",
+      "scope": "Native one-second RMS, peak, sample counts; two actual 20s NPZ assets, independent known-value controls. Not full-song or mastering quality.",
+      "roles": [
+        "acoustic"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-P04-ACOUSTIC-FRAMES@1"
+        ]
+      },
+      "evidence": [
+        "P04:native-asset-delta-1"
+      ],
+      "reason": "Actual local scoped diagnostic/asset evidence only; no production qualification."
+    }
+  ],
+  "roles": {
+    "acoustic": {
+      "capabilities": [
+        "CAP-P04-ACOUSTIC-FRAMES@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "P04:native-asset-delta-1",
+      "receipt_sha256": "fe40b180ac136fc39f8492aa2f79d13c8afe61e1efa929833f3ac994aac759c3",
+      "scope": "Native one-second RMS, peak, sample counts; two actual 20s NPZ assets, independent known-value controls. Not full-song or mastering quality.",
+      "result": "LIMITED"
+    }
+  ]
+}
