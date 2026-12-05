@@ -1,0 +1,114 @@
+{
+  "format": "audio-kg-engineering-experience/1",
+  "entries": [
+    {
+      "id": "EXP01",
+      "category": "deployment",
+      "observation": "Music Flamingo NF4+FP16 的文本首步 logits 非有限；NF4+FP32 控制恢复。",
+      "rule": "在模型能力评测之前先检查有限 logits 和简单控制问答；失败则只诊断受影响的运行配置。",
+      "limitations": "580.196.07/V100/固定检查点；未隔离 NaN 精确来源，不能推广到全部模型。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430279877"
+    },
+    {
+      "id": "EXP02",
+      "category": "perception",
+      "observation": "MOSS 音频编码器实际调用、音频变化影响中间量，但音乐答案错误。",
+      "rule": "分开记录音频输入链路、实际感知和语义输出质量。",
+      "limitations": "仅测试的 MOSS 量化运行配置与样本。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7421062868"
+    },
+    {
+      "id": "EXP03",
+      "category": "perception",
+      "observation": "静音及无音频控制出现幻觉或混淆。",
+      "rule": "必要时使用已固定静音及无音频控制；不得将缺失音频解释为听感。",
+      "limitations": "不需要每首歌重复控制实验。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430482946"
+    },
+    {
+      "id": "EXP04",
+      "category": "reasoning",
+      "observation": "Gemini 的真实音频候选存在时间/速度/结构差异。",
+      "rule": "独立音频候选与确定性证据分层；冲突保留，引用 exact evidence。",
+      "limitations": "候选真实性和模型版本未独立证实；不是排名。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7418232279"
+    },
+    {
+      "id": "EXP05",
+      "category": "harmony",
+      "observation": "伴奏和声方法在两首歌增加58个候选窗口，有8个冲突。",
+      "rule": "保留混音与伴奏候选；有冲突或弱证据时不确定调性。",
+      "limitations": "覆盖不是准确率；估计分轨共源。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7421905856"
+    },
+    {
+      "id": "EXP06",
+      "category": "rhythm",
+      "observation": "两首歌曲存在约70/140、75/152 BPM 层级和网格差异。",
+      "rule": "保留半/倍速，比较网格跨度与独立周期；不把事件复制的 BPM 当独立估计。",
+      "limitations": "2%只是候选比较阈值，非真实拍号或速度。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7420130278"
+    },
+    {
+      "id": "EXP07",
+      "category": "lyrics",
+      "observation": "75个音符区间中28个与双ASR时间重叠。",
+      "rule": "ASR段落重叠用于定位人工校对，不确认文字、音节或旋律对齐。",
+      "limitations": "无人工歌词/音节真值。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430068228"
+    },
+    {
+      "id": "EXP08",
+      "category": "arrangement",
+      "observation": "两首歌12个多轨变化候选可以实际定位。",
+      "rule": "用多轨能量变化检索参考片段；不自动命名段落或真实乐器。",
+      "limitations": "分离与低电平影响幅度。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7420401828"
+    },
+    {
+      "id": "EXP09",
+      "category": "reasoning",
+      "observation": "两首歌14条评价8项改编36个主要证据引用通过结构校验。",
+      "rule": "专业推理提供准确证据定位、反例、可验证改进；保持候选。",
+      "limitations": "结构通过不是审美或知识真值；非认证模型调用。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7434054951"
+    },
+    {
+      "id": "EXP10",
+      "category": "selection",
+      "observation": "本地模型在目标缅语音乐样本存在语言错判和音乐感知问题。",
+      "rule": "选型按实际业务样本和控制测试；不靠公开基准或语言标签推断质量。",
+      "limitations": "未证明训练数据缺失是唯一原因，非全模型能力排名。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7434928910"
+    },
+    {
+      "id": "EXP11",
+      "category": "reuse",
+      "observation": "两首新版SAP从历史模型观测重放封装、46片段读回通过。",
+      "rule": "输出层升级复用相同源和兼容原生观测；仅重跑受影响阶段。",
+      "limitations": "需要精确来源/文件哈希和时间坐标。",
+      "status": "VALIDATED_SCOPED",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7430482946"
+    },
+    {
+      "id": "EXP12",
+      "category": "route",
+      "observation": "本地综合模型研究结束，释放35.57GB；Owner采用Gemini+Drive。",
+      "rule": "当前只实现Gemini Drive辅助语义交换，不引入其他综合LLM。",
+      "limitations": "工程决策；专项模型仍使用，未来改变路线须有实际收益证据。",
+      "status": "ADOPTED_CURRENT_ROUTE",
+      "evidence": "https://github.com/kaicreator-mm/audio-kg/issues/236#issuecomment-7435262555"
+    }
+  ],
+  "acceptedClaims": 0
+}
