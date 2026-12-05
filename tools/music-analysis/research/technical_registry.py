@@ -42,10 +42,13 @@ def build(fragments,roles,history,*,verify_git,verify_evidence,verify_qualificat
             need(r["id"] not in owners or owners[r["id"]]==(f["owner"],r["kind"]),"record owner/kind conflict")
             owners[r["id"]]=(f["owner"],r["kind"]);index[k]=r
         for role,v in f["roles"].items():
-            need(role in roles and role not in coverage,"role conflict")
+            need(role in roles,"unknown role")
             need(isinstance(v,dict) and set(v)=={"capabilities","gap"} and isinstance(v["capabilities"],list)
                  and isinstance(v["gap"],str) and (v["capabilities"] or v["gap"].strip()),"role coverage")
-            coverage[role]=v
+            slot=coverage.setdefault(role,{"capabilities":set(),"gaps":set()})
+            need(len(set(v["capabilities"]))==len(v["capabilities"]),"role duplicate")
+            slot["capabilities"].update(v["capabilities"])
+            if v["gap"].strip():slot["gaps"].add((f["owner"],v["gap"]))
     need(set(coverage)==roles,"role coverage incomplete")
     for k,r in index.items():
         kind=r["kind"];status=r["state"];rank=RANK.get(status,0)
@@ -72,6 +75,7 @@ def build(fragments,roles,history,*,verify_git,verify_evidence,verify_qualificat
                 need(all(RANK.get(index[v]["state"],0)>=2 for v in refs["implementations"]),"capability implementation not evaluated")
         if kind=="COMBINATION" and rank>=1:
             need(bool(refs.get("capabilities")),"combination capabilities")
+            if rank>=2:need(all(RANK.get(index[v]["state"],0)>=2 for v in refs["capabilities"]),"combination capability not evaluated")
         if rank>=2:
             need(bool(evidence) and verify_evidence(r,tuple(history[v] for v in evidence)) is True,"actual evidence unresolved")
         if rank>=3:
@@ -81,10 +85,12 @@ def build(fragments,roles,history,*,verify_git,verify_evidence,verify_qualificat
         if status in ("BLOCKED","DEFERRED","REJECTED","LIMITED"):
             need(isinstance(r.get("reason"),str) and r["reason"].strip(),"restricted state reason")
     for role,v in coverage.items():
-        need(len(set(v["capabilities"]))==len(v["capabilities"]),"role duplicate")
         for k in v["capabilities"]:
             need(k in index and index[k]["kind"]=="CAPABILITY" and role in index[k]["roles"],"role capability mismatch")
-    return {"format":FORMAT,"records":{k:index[k] for k in sorted(index)},"roles":{k:coverage[k] for k in sorted(coverage)}}
+    return {"format":FORMAT,"records":{k:index[k] for k in sorted(index)},
+            "roles":{k:{"capabilities":sorted(coverage[k]["capabilities"]),
+                        "gaps":[{"owner":o,"reason":r} for o,r in sorted(coverage[k]["gaps"])]}
+                     for k in sorted(coverage)}}
 
 def query(index,record_key):
     """Return the exact typed dependency closure; no implicit revision resolution."""
