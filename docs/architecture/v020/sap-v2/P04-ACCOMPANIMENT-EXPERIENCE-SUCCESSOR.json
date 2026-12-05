@@ -1,0 +1,26 @@
+{
+  "format": "audio-kg-experience-successor/1",
+  "base_experience_count": 44,
+  "proposed_entry": {
+    "id": "EXP50",
+    "category": "harmony",
+    "observation": "Two retained previously admitted real-song first-20s intervals, 10 native 2s windows each. Fixed mix CQT candidates 0/10 and 6/10; existing accompaniment peak estimator 2/10 and 5/10; union 2/10 and 8/10, 3 agreement/0 conflict overall. Added four candidate windows, local supplement .468495/.414125s.",
+    "rule": "When compatible source-bound estimated stems already exist and fixed mix harmonic candidates abstain materially, a bounded accompaniment estimator can provide additional observations. Preserve both candidates and abstentions, compare coverage separately from correctness, do not lower thresholds or invoke a second separator by default.",
+    "limitations": "Two selected excerpts only; no independent chord annotations, acoustic alignment or full-song throughput claim. Trigger >=40% abstention is an uncalibrated engineering hypothesis. No production qualification.",
+    "status": "VALIDATED_SCOPED",
+    "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/3de373a91296bb382ab4a95cfafdd40a57c518ec/docs/architecture/v020/sap-v2/P04-ACCOMPANIMENT-DELTA-RESULT.json; job_01M9466Z22006Z0V8XZ84H9N0B EXIT0",
+    "application_state": "CANDIDATE",
+    "apply_when": "P04/P05/R04 conditional harmony coverage and actual cost comparison",
+    "execution_assets": [
+      "pipelines/music-analysis/music_algorithms/accompaniment.py",
+      "pipelines/music-analysis/song_assets/pipeline_v2_accompaniment.py",
+      "tools/music-analysis/research/p04_accompaniment_delta.py"
+    ],
+    "transfer_scope": "bounded real-song candidate coverage observation only, not confirmed harmonic truth",
+    "legacy_refs": [
+      "EXP48"
+    ]
+  },
+  "acceptedClaims": 0,
+  "publication": "staged observation; reconcile ID at integration; preserve canonical 44 and staged EXP45–49"
+}
