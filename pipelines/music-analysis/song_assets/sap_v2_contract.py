@@ -118,6 +118,12 @@ def safe_file(root, rel):
     return path
 
 
+def output_descriptor(plan, roles):
+    """Store in existing package.summary_json['sap_v2_output'] before sealing."""
+    return dict(format=FORMAT, profile=plan, roles=roles,
+                profile_sha256=hashlib.sha256(canonical(plan)).hexdigest())
+
+
 def readback(root, plan, roles, fitness, applicability=None, rights=None, truth=None):
     """Read-only staged contract check, not publication/seal validation.
 
@@ -139,6 +145,8 @@ def readback(root, plan, roles, fitness, applicability=None, rights=None, truth=
         clock_check(clock)
         need(plan == profile(plan["name"], source, plan["excluded"], applicability),
              "profile drift")
+        stored = json.loads(p["summary_json"]).get("sap_v2_output")
+        need(stored == output_descriptor(plan, roles), "indexed output descriptor drift")
         components = {r["key"]: dict(r) for r in db.execute("select * from component")}
         need(set(components) == set(COMPONENTS), "component coverage")
         grants = {r["usage"]: dict(r) for r in db.execute("select * from rights")}
@@ -189,7 +197,11 @@ def readback(root, plan, roles, fitness, applicability=None, rights=None, truth=
         result = "PARTIAL" if missing else "COMPLETE"
         need(p["status"] != "COMPLETE" or result == "COMPLETE", "false completion")
         return dict(format=FORMAT, source_sha256=source, clock=clock,
-                    status=result, missing_required=missing)
+                    status=result, missing_required=missing, profile=plan["name"],
+                    roles={r: dict(roles[r], component=ROLES[r][0], layer=ROLES[r][1],
+                                  path=artifacts[roles[r]["artifact_id"]]["path"]
+                                  if roles[r]["artifact_id"] is not None else None)
+                           for r in sorted(roles)})
     finally:
         db.close()
 
@@ -281,3 +293,19 @@ def compatibility(base_seal, changes_core_wire, extension_hash, resolver):
     need(pin(extension_hash) and resolver is not None and
          resolver(base_seal, extension_hash) is True, "unbound extension")
     return "IMMUTABLE_EXTENSION"
+
+
+def render_role_summary(report):
+    """Deterministic section for the human manifest, not a second manifest."""
+    need(report["format"] == FORMAT, "report format")
+    def escape(value):
+        return "".join(chr(92)+ch if ch in chr(92)+"`*_{}[]()<>#!|" else ch
+                       for ch in str(value).replace(chr(10), " ").replace(chr(13), " "))
+    lines = ["## SAP v2 output coverage", "",
+             "Profile: " + escape(report["profile"]),
+             "Staged coverage: " + escape(report["status"]), ""]
+    for key, row in sorted(report["roles"].items()):
+        detail = row["path"] if row["reason"] is None else row["reason"]
+        lines.append("- " + escape(key) + " (" + row["layer"] + "): " +
+                     row["status"] + " — " + escape(detail))
+    return (chr(10).join(lines)+chr(10)).encode("utf-8")
