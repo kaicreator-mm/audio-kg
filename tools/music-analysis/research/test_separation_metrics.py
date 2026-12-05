@@ -1,7 +1,7 @@
 import unittest
 import json
 import numpy as np
-from separation_metrics import evaluate,si_sdr
+from music_algorithms.separation import evaluate,si_sdr
 
 class Metrics(unittest.TestCase):
     def test_reference_and_reconstruction_are_distinct(self):
