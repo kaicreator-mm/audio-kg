@@ -30,6 +30,12 @@ class Planner(unittest.TestCase):
         return dict(intent_sha256=hashlib.sha256(data).hexdigest(),stage=stage,
                     recipe_sha256=H,status=status,receipt_sha256=Q)
 
+    def ready(self,data,receipts,verify):
+        return p.ready(data,receipts,verify,expected_intent_sha=hashlib.sha256(data).hexdigest())
+
+    def technical_receipts(self,data,receipts,verify):
+        return p.technical_receipts(data,receipts,verify,expected_intent_sha=hashlib.sha256(data).hexdigest())
+
     def test_duplicate_bytes_not_metadata_identity(self):
         other=self.file.with_name("other.raw")
         other.write_bytes(self.file.read_bytes())
@@ -41,14 +47,14 @@ class Planner(unittest.TestCase):
 
     def test_parallel_and_resume(self):
         data=self.freeze()
-        self.assertEqual(p.ready(data,{},lambda *a:True),["prepare"])
+        self.assertEqual(self.ready(data,{},lambda *a:True),["prepare"])
         receipts={"prepare":self.receipt(data,"prepare")}
-        self.assertEqual(p.ready(data,receipts,lambda *a:True),["demucs","mix_cpu","semantic"])
+        self.assertEqual(self.ready(data,receipts,lambda *a:True),["demucs","mix_cpu","semantic"])
         receipts["demucs"]=self.receipt(data,"demucs")
-        self.assertEqual(p.ready(data,receipts,lambda *a:True),["mix_cpu","semantic","stem_cpu"])
+        self.assertEqual(self.ready(data,receipts,lambda *a:True),["mix_cpu","semantic","stem_cpu"])
         receipts["stem_cpu"]=self.receipt(data,"stem_cpu")
         receipts["semantic"]=self.receipt(data,"semantic","FAILED")
-        self.assertEqual(set(p.technical_receipts(data,receipts,lambda *a:True)),set(p.TECHNICAL))
+        self.assertEqual(set(self.technical_receipts(data,receipts,lambda *a:True)),set(p.TECHNICAL))
         self.assertEqual(p.load_intent(data)["omitted"],{"local_asr":"NOT_RUN"})
 
     def test_changed_intent_and_missing_scope(self):
@@ -56,13 +62,13 @@ class Planner(unittest.TestCase):
         changed=self.freeze(p.draft(self.src,"analysis",B))
         self.assertNotEqual(data,changed)
         with self.assertRaisesRegex(ValueError,"invalid stage receipt"):
-            p.ready(changed,{"prepare":self.receipt(data,"prepare")},lambda *a:True)
+            self.ready(changed,{"prepare":self.receipt(data,"prepare")},lambda *a:True)
         with self.assertRaisesRegex(ValueError,"missing prerequisite"):
-            p.ready(data,{"demucs":self.receipt(data,"demucs")},lambda *a:True)
+            self.ready(data,{"demucs":self.receipt(data,"demucs")},lambda *a:True)
         with self.assertRaisesRegex(ValueError,"incomplete technical scope"):
-            p.technical_receipts(data,{},lambda *a:True)
+            self.technical_receipts(data,{},lambda *a:True)
         with self.assertRaisesRegex(ValueError,"invalid stage receipt"):
-            p.ready(data,{"prepare":self.receipt(data,"prepare")},None)
+            self.ready(data,{"prepare":self.receipt(data,"prepare")},None)
 
     def test_no_unqualified_recipe_or_rights(self):
         plan=p.draft(self.src,"generation-assets",B)
@@ -73,6 +79,16 @@ class Planner(unittest.TestCase):
             p.freeze(plan,pins,pins,{"analysis":H},lambda *a:True,lambda *a:True)
         with self.assertRaisesRegex(ValueError,"unresolved execution right"):
             p.freeze(plan,pins,pins,{"analysis":H,"external_processing":Q},lambda *a:True,None)
+
+    def test_draft_drift_and_external_intent_anchor(self):
+        plan=p.draft(self.src,"generation-assets",B)
+        pins={stage:H for stage in plan["stages"]}
+        plan["profile"]["required"]=[]
+        with self.assertRaisesRegex(ValueError,"draft contract drift"):
+            p.freeze(plan,pins,pins,{"analysis":H,"external_processing":Q},lambda *a:True,lambda *a:True)
+        data=self.freeze()
+        with self.assertRaisesRegex(ValueError,"intent anchor"):
+            p.ready(data,{},lambda *a:True,expected_intent_sha=Q)
 
     def test_no_provider_and_optional_asr(self):
         data=self.freeze(p.draft(self.src,"analysis",B,semantic=False,local_asr=True))
