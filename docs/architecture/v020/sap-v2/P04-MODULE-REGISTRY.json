@@ -1,0 +1,68 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "P04",
+  "records": [
+    {
+      "id": "IMPL-P04-CHANNEL",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "CHANNEL independent module",
+      "scope": "Explicit mono projection and retained energy; actual opposite-phase control and two retained sources. Not stereo quality truth.",
+      "refs": {
+        "algorithms": [
+          "ALG-QUALITY@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/channel.py",
+          "commit": "d6a0883df83d294ed4af71d410b2b7cdeb44406c",
+          "blob": "4f588475968c61fce026d21c648eb781efcdac7d"
+        }
+      ],
+      "entry": "mean_mono",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "P04:retained-adaptation-1"
+      ]
+    },
+    {
+      "id": "CAP-P04-CHANNEL",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "CHANNEL candidate",
+      "scope": "Explicit mono projection and retained energy; actual opposite-phase control and two retained sources. Not stereo quality truth.",
+      "roles": [
+        "acoustic"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-P04-CHANNEL@1"
+        ]
+      },
+      "evidence": [
+        "P04:retained-adaptation-1"
+      ],
+      "reason": "Local bounded adaptation observation; no production or independent musical truth."
+    }
+  ],
+  "roles": {
+    "acoustic": {
+      "capabilities": [
+        "CAP-P04-CHANNEL@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "P04:retained-adaptation-1",
+      "receipt_sha256": "fe97e94c035353733dfd2febe8d54e4df87cf09fa67ae395e149db882fc9dbfb",
+      "scope": "Explicit mono projection and retained energy; actual opposite-phase control and two retained sources. Not stereo quality truth.",
+      "result": "LIMITED"
+    }
+  ]
+}
