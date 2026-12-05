@@ -5,6 +5,7 @@ A draft plan is deliberately not a production execution intent.
 """
 import hashlib
 import pathlib
+import copy
 import sap_v2_contract as c
 
 FORMAT = "audio-kg-pipeline-intent/2"
@@ -41,6 +42,7 @@ def draft(source, profile_name, budgets, *, semantic=True, local_asr=False,
     c.need(set(source) == {"content_sha256", "bytes", "source_ref", "group"}
            and c.pin(source["content_sha256"]) and type(source["bytes"]) is int
            and source["bytes"] > 0, "source descriptor")
+    c.need(isinstance(source["source_ref"], str) and source["source_ref"] and\n           isinstance(source["group"], dict) and set(source["group"]) <= {"work","recording","language"} and\n           all(isinstance(v,str) and v for v in source["group"].values()), "source metadata")
     required_budgets = {"cpu_seconds", "gpu_seconds", "storage_bytes",
                         "provider_calls", "provider_timeout_seconds"}
     c.need(set(budgets) == required_budgets and all(type(v) is int and v >= 0
@@ -53,7 +55,7 @@ def draft(source, profile_name, budgets, *, semantic=True, local_asr=False,
     stages = {k: list(v) for k, v in CORE.items()
               if (k != "semantic" or semantic) and (k != "local_asr" or local_asr)}
     c.need(budgets["gpu_seconds"] > 0, "separation budget")
-    return dict(format=FORMAT, kind="DRAFT", source=source,
+    return dict(format=FORMAT, kind="DRAFT", source=copy.deepcopy(source),
                 profile=c.profile(profile_name, source["content_sha256"], exclusions or {}, applicability),
                 budgets=dict(budgets), stages=stages,
                 omitted={k: "NOT_RUN" for k in CORE if k not in stages})
@@ -122,3 +124,64 @@ def technical_receipts(data, receipts, verify, *, expected_intent_sha):
     c.need(all(receipts.get(k,{}).get("status")=="DONE" for k in TECHNICAL),
            "incomplete technical scope")
     return {k:receipts[k]["receipt_sha256"] for k in TECHNICAL}
+
+
+REPORT_FORMAT = "audio-kg-selected-stage-report/2"
+
+
+def selected_report(data, receipts, verify, *, expected_intent_sha, reasons=None,
+                    verify_reason=None):
+    """Derive a versioned observation, not completion or alignment authority.
+
+    Non-success terminal reasons require verification against their real receipt.
+    Absent selected stages remain pending or dependency-blocked, never DONE.
+    Omitted optional stages are explicit NOT_RUN. No whole-report DONE gate
+    for complete authenticated selected technical scope.
+    """
+    reasons = {} if reasons is None else reasons
+    runnable = set(ready(data, receipts, verify, expected_intent_sha=expected_intent_sha))
+    plan = load_intent(data)
+    failed = {k for k,row in receipts.items() if row["status"] != "DONE"}
+    c.need(set(reasons) == failed, "terminal reason scope")
+    for key in failed:
+        reason = reasons[key]
+        c.need(isinstance(reason,str) and 0 < len(reason) <= 512 and
+               callable(verify_reason) and verify_reason(receipts[key],reason) is True,
+               "unresolved terminal reason")
+    rows = {}
+    for key in CORE:
+        if key in plan["omitted"]:
+            rows[key] = {"status":"NOT_RUN","reason":"not selected","receipt":None}
+        elif key in receipts:
+            rows[key] = {"status":receipts[key]["status"],"reason":reasons.get(key),
+                         "receipt":dict(receipts[key])}
+        else:
+            deps = plan["stages"][key]
+            # A downstream dependency of a failure is blocked, not pending forever.
+            def stopped(stage):
+                return stage in failed or any(stopped(d) for d in plan["stages"][stage])
+            blocked = any(stopped(d) for d in deps)
+            rows[key] = {"status":"BLOCKED" if blocked else "READY" if key in runnable else "PENDING",
+                         "reason":"dependency terminal without success" if blocked else None,
+                         "receipt":None}
+    technical = (all(rows[k]["status"] == "DONE" for k in TECHNICAL))
+    return c.canonical({"format":REPORT_FORMAT,"intent_sha256":expected_intent_sha,
+                        "source_sha256":plan["source"]["content_sha256"],
+                        "stages":rows,"technical_scope_complete":technical,
+                        "acceptedClaims":0})
+
+
+def read_report(raw, expected_report_sha, data, verify, *, expected_intent_sha,
+                verify_reason=None):
+    """Require externally pinned report bytes, then rederive from actual authority."""
+    import json
+    c.need(c.pin(expected_report_sha) and hashlib.sha256(raw).hexdigest()==expected_report_sha,
+           "report anchor")
+    obj=json.loads(raw)
+    c.need(obj.get("format")==REPORT_FORMAT and c.canonical(obj)==raw, "report bytes")
+    receipts={k:v["receipt"] for k,v in obj["stages"].items() if v["receipt"] is not None}
+    reasons={k:obj["stages"][k]["reason"] for k,v in receipts.items() if v["status"]!="DONE"}
+    derived=selected_report(data,receipts,verify,expected_intent_sha=expected_intent_sha,
+                           reasons=reasons,verify_reason=verify_reason)
+    c.need(derived==raw, "report scope drift")
+    return obj
