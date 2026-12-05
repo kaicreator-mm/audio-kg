@@ -1,0 +1,26 @@
+{
+  "format": "audio-kg-experience-successor/1",
+  "base_experience_count": 44,
+  "proposed_entry": {
+    "id": "EXP47",
+    "category": "pitch",
+    "observation": "Fresh synthetic 24 positive controls (8 clean/8 bleed/8 echo) each 24/24 correct within 50 cents for baseline pYIN and added diagnostic; four negatives 0/4 accepted for both. No baseline octave error. Added diagnostic non-regression gate true, octave benefit NOT_ASSESSED.",
+    "rule": "Separate target-failure coverage from non-regression. A fresh paired control batch with no baseline failures cannot establish incremental error reduction; require an independently predeclared failure challenge or retain candidate, do not default extra work.",
+    "limitations": "Synthetic known harmonics and controlled contamination only; no real-song/identity qualification, no timbre-envelope evaluation; prior failed non-oracle 18 controls remain.",
+    "status": "VALIDATED_SCOPED",
+    "evidence": "https://github.com/kaicreator-mm/audio-kg/blob/f60455fee7f6f3c299cdd489d356be9b438f390d/docs/architecture/v020/sap-v2/R02BI-FRESH-CONTROL-CARD.md; job_01M9411RMA0012VSV7GKNE2GVC EXIT0",
+    "application_state": "CANDIDATE",
+    "apply_when": "R02BI/P05 scoped pitch conflict and timbre selection",
+    "execution_assets": [
+      "tools/music-analysis/research/r02bi_pitch_diagnostic.py",
+      "tools/music-analysis/research/r02bi_fresh_control.py"
+    ],
+    "transfer_scope": "synthetic fresh non-regression, target failure not exercised",
+    "legacy_refs": [
+      "EXP45",
+      "EXP46"
+    ]
+  },
+  "acceptedClaims": 0,
+  "publication": "staged observation; reconcile IDs at scoped integration, preserve canonical 44 and staged 45/46"
+}
