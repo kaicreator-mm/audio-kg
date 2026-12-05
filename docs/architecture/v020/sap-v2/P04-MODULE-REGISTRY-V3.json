@@ -1,0 +1,68 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "P04",
+  "records": [
+    {
+      "id": "IMPL-P04-RECURRENCE",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "RECURRENCE independent module",
+      "scope": "Shared chroma novelty and repetition candidates, independently tested exact source-native mapping on two retained excerpts. No labeled sections or independent accuracy.",
+      "refs": {
+        "algorithms": [
+          "ALG-STRUCTURE@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/recurrence.py",
+          "commit": "b7acc43c80b4adc315020850e689030978b4c2ad",
+          "blob": "ecdbb723cf6f7ba94cea34b37233a922c483f1f7"
+        }
+      ],
+      "entry": "observe",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "P04:shared-structure-1"
+      ]
+    },
+    {
+      "id": "CAP-P04-RECURRENCE",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "RECURRENCE candidate",
+      "scope": "Shared chroma novelty and repetition candidates, independently tested exact source-native mapping on two retained excerpts. No labeled sections or independent accuracy.",
+      "roles": [
+        "sections"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-P04-RECURRENCE@1"
+        ]
+      },
+      "evidence": [
+        "P04:shared-structure-1"
+      ],
+      "reason": "Local bounded adaptation observation; no production or independent musical truth."
+    }
+  ],
+  "roles": {
+    "sections": {
+      "capabilities": [
+        "CAP-P04-RECURRENCE@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "P04:shared-structure-1",
+      "receipt_sha256": "780ab4ea17fa894517e343aba82199f2ec19905ae001f262274dea873ed47edd",
+      "scope": "Shared chroma novelty and repetition candidates, independently tested exact source-native mapping on two retained excerpts. No labeled sections or independent accuracy.",
+      "result": "LIMITED"
+    }
+  ]
+}

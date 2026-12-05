@@ -1,0 +1,68 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "P04",
+  "records": [
+    {
+      "id": "IMPL-P04-ACCOMPANIMENT",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "ACCOMPANIMENT independent module",
+      "scope": "Existing spectral peak accompaniment triad candidates, extracted without numerical changes; actual two retained excerpts show four added candidate windows, no reference accuracy or acoustic alignment qualification.",
+      "refs": {
+        "algorithms": [
+          "ALG-HARMONY@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/accompaniment.py",
+          "commit": "1d17b8aae842eff0e35a37ef50854ee5fa7492d3",
+          "blob": "143183492193223139c75b863028404db50ac6ac"
+        }
+      ],
+      "entry": "chroma; estimate",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "P04:accompaniment-delta-1"
+      ]
+    },
+    {
+      "id": "CAP-P04-ACCOMPANIMENT",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "ACCOMPANIMENT candidate",
+      "scope": "Existing spectral peak accompaniment triad candidates, extracted without numerical changes; actual two retained excerpts show four added candidate windows, no reference accuracy or acoustic alignment qualification.",
+      "roles": [
+        "chords"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-P04-ACCOMPANIMENT@1"
+        ]
+      },
+      "evidence": [
+        "P04:accompaniment-delta-1"
+      ],
+      "reason": "Local bounded adaptation observation; no production or independent musical truth."
+    }
+  ],
+  "roles": {
+    "chords": {
+      "capabilities": [
+        "CAP-P04-ACCOMPANIMENT@1"
+      ],
+      "gap": ""
+    }
+  },
+  "evaluations": [
+    {
+      "id": "P04:accompaniment-delta-1",
+      "receipt_sha256": "4df99218c3dd70efff88039a8534b8f89ef7684f8aff0d0ab7ccbdd9501d319a",
+      "scope": "Existing spectral peak accompaniment triad candidates, extracted without numerical changes; actual two retained excerpts show four added candidate windows, no reference accuracy or acoustic alignment qualification.",
+      "result": "LIMITED"
+    }
+  ]
+}
