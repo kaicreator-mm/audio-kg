@@ -13,7 +13,8 @@ from music_algorithms import channel,features,periodicity,rhythm,harmony,recurre
 REQUIRED={"CAP-R02AI-FEATURES@1":"IMPL-R02AI-FEATURES@1",
           "CAP-R02AI-PERIODICITY@1":"IMPL-R02AI-PERIODICITY@1",
           "CAP-R02AI-RHYTHM@1":"IMPL-R02AI-RHYTHM@1",
-          "CAP-R02AI-HARMONY@1":"IMPL-R02AI-HARMONY@1"}
+          "CAP-R02AI-HARMONY@1":"IMPL-R02AI-HARMONY@1",
+          "CAP-P04-CHANNEL@1":"IMPL-P04-CHANNEL@1","CAP-P04-RECURRENCE@1":"IMPL-P04-RECURRENCE@1"}
 def analyze(root,path,prepared,prepared_sha,resampled,resampled_sha,source,start,end,binding,binding_sha,*,
             authorize_source,authorize_adaptation):
     c.need(c.pin(binding_sha) and pcm.digest(binding)==binding_sha,"mix binding pin")
