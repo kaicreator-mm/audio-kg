@@ -1,5 +1,7 @@
 # Data generation and deferred model evolution contract — #237
 
+Current normative phase entry [SAP-V2.md](SAP-V2.md), R5. Data generation companion; model-learning roadmap deferred. SAP contains source/label evidence and sample references; external dataset receipt derived from sealed SAP, not included retroactively in old sealed package. No model-training/evaluation-for-adoption/replacement tasks.
+
 **Current phase R3 candidate:** only observation, comparison as diagnostic data (not model quality benchmarking), sample/label qualification, rights and dataset receipts apply. Model training, model evaluation for adoption, split experiments, promotion, thresholds/rollback and specialist tuning are deferred roadmap; preserve related-group and reference isolation metadata now, no mandatory experiment. Current task scope/acceptance in [TASK_DAG.md](TASK_DAG.md), [SAP-V2-DELIVERY.md](SAP-V2-DELIVERY.md).
 
 ## Observation and comparison
