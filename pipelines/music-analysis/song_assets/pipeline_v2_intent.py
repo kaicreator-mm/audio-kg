@@ -59,7 +59,7 @@ def draft(source, profile_name, budgets, *, semantic=True, local_asr=False,
                 omitted={k: "NOT_RUN" for k in CORE if k not in stages})
 
 
-def freeze(plan, recipe_pins, decisions, rights, qualify, authorize):
+def freeze(plan, recipe_pins, decisions, rights, qualify, authorize, applicability=None):
     """Bind all selected recipes and scoped authority before actual dispatch.
 
     qualify(stage, recipe_sha, decision_sha) resolves actual accepted recipe;
@@ -67,6 +67,10 @@ def freeze(plan, recipe_pins, decisions, rights, qualify, authorize):
     """
     c.need(plan.get("format") == FORMAT and plan.get("kind") == "DRAFT", "draft intent")
     stages = plan["stages"]
+    expected_draft = draft(plan["source"], plan["profile"]["name"], plan["budgets"],
+                           semantic="semantic" in stages, local_asr="local_asr" in stages,
+                           exclusions=plan["profile"]["excluded"], applicability=applicability)
+    c.need(plan == expected_draft, "draft contract drift")
     expected = {k: list(v) for k,v in CORE.items() if k in stages}
     c.need(stages == expected and set(TECHNICAL) | {"mix_cpu"} <= set(stages)
            and plan["omitted"] == {k:"NOT_RUN" for k in CORE if k not in stages}, "stage topology")
@@ -93,10 +97,11 @@ def load_intent(data):
     return p
 
 
-def ready(data, receipts, verify):
+def ready(data, receipts, verify, *, expected_intent_sha):
     """Read actual authenticated prior stage receipts; no status-only reuse."""
     plan=load_intent(data)
     intent_sha=hashlib.sha256(data).hexdigest()
+    c.need(c.pin(expected_intent_sha) and intent_sha==expected_intent_sha, "intent anchor")
     c.need(set(receipts)<=set(plan["stages"]), "unexpected receipt")
     for stage,row in receipts.items():
         c.need(set(row)=={"intent_sha256","stage","recipe_sha256","status","receipt_sha256"}
@@ -111,9 +116,9 @@ def ready(data, receipts, verify):
                   and all(receipts.get(d,{}).get("status")=="DONE" for d in deps))
 
 
-def technical_receipts(data, receipts, verify):
+def technical_receipts(data, receipts, verify, *, expected_intent_sha):
     """Selected technical scope remains independent of semantic/local ASR terminal state."""
-    ready(data, receipts, verify)
+    ready(data, receipts, verify, expected_intent_sha=expected_intent_sha)
     c.need(all(receipts.get(k,{}).get("status")=="DONE" for k in TECHNICAL),
            "incomplete technical scope")
     return {k:receipts[k]["receipt_sha256"] for k in TECHNICAL}
