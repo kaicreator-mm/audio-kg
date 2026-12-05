@@ -38,7 +38,7 @@ def source_identity(path, expected_sha, source_ref, group):
 
 
 def draft(source, profile_name, budgets, *, semantic=True, local_asr=False,
-          exclusions=None, applicability=None):
+          exclusions=None, applicability=None, separation=True, duration="standard-120"):
     c.need(set(source) == {"content_sha256", "bytes", "source_ref", "group"}
            and c.pin(source["content_sha256"]) and type(source["bytes"]) is int
            and source["bytes"] > 0, "source descriptor")
@@ -50,16 +50,20 @@ def draft(source, profile_name, budgets, *, semantic=True, local_asr=False,
     c.need(set(budgets) == required_budgets and all(type(v) is int and v >= 0
            for v in budgets.values()) and budgets["cpu_seconds"] > 0
            and budgets["storage_bytes"] > 0, "budgets")
-    c.need(type(semantic) is bool and type(local_asr) is bool, "lane selection")
+    from shared_pipeline.contracts import duration_profile
+    duration_spec = duration_profile(duration)
+    c.need(source["bytes"] <= duration_spec["max_bytes"], "source duration-profile byte limit")
+    c.need(type(semantic) is bool and type(local_asr) is bool and type(separation) is bool, "lane selection")
     c.need(not semantic or budgets["provider_calls"] > 0 and budgets["provider_timeout_seconds"] > 0,
            "provider budget")
-    c.need(not local_asr or budgets["gpu_seconds"] > 0, "shadow budget")
+    c.need(not local_asr or separation and budgets["gpu_seconds"] > 0, "shadow budget/dependency")
     stages = {k: list(v) for k, v in CORE.items()
-              if (k != "semantic" or semantic) and (k != "local_asr" or local_asr)}
-    c.need(budgets["gpu_seconds"] > 0, "separation budget")
+              if (k != "semantic" or semantic) and (k != "local_asr" or local_asr)
+              and (k not in ("demucs","stem_cpu") or separation)}
+    c.need(not separation or budgets["gpu_seconds"] > 0, "separation budget")
     return dict(format=FORMAT, kind="DRAFT", source=copy.deepcopy(source),
                 profile=c.profile(profile_name, source["content_sha256"], exclusions or {}, applicability),
-                budgets=dict(budgets), stages=stages,
+                budgets=dict(budgets), duration_profile=duration_spec, stages=stages,
                 omitted={k: "NOT_RUN" for k in CORE if k not in stages})
 
 
@@ -73,10 +77,11 @@ def freeze(plan, recipe_pins, decisions, rights, qualify, authorize, applicabili
     stages = plan["stages"]
     expected_draft = draft(plan["source"], plan["profile"]["name"], plan["budgets"],
                            semantic="semantic" in stages, local_asr="local_asr" in stages,
-                           exclusions=plan["profile"]["excluded"], applicability=applicability)
+                           exclusions=plan["profile"]["excluded"], applicability=applicability,
+                           separation="demucs" in stages, duration=plan["duration_profile"]["name"])
     c.need(plan == expected_draft, "draft contract drift")
     expected = {k: list(v) for k,v in CORE.items() if k in stages}
-    c.need(stages == expected and set(TECHNICAL) | {"mix_cpu"} <= set(stages)
+    c.need(stages == expected and {"prepare","mix_cpu"} <= set(stages)
            and plan["omitted"] == {k:"NOT_RUN" for k in CORE if k not in stages}, "stage topology")
     c.need(set(recipe_pins) == set(decisions) == set(stages), "recipe coverage")
     for stage in stages:
