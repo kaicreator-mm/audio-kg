@@ -582,7 +582,8 @@
       "execution_assets": [
         "tools/music-analysis/research/stage_major_host.py",
         "pipelines/music-analysis/test_gpu_stage_guard.py",
-        "tools/music-analysis/lease_store.py"
+        "tools/music-analysis/lease_store.py",
+        "docs/architecture/v020/song-assets/BATCH-PROCESSING-METHOD.md"
       ],
       "transfer_scope": "通用工程经验候选",
       "legacy_refs": [
@@ -590,7 +591,8 @@
         "E23",
         "E29",
         "E17"
-      ]
+      ],
+      "application_note": "本轮 V100 瞬时空闲但正式运行准入缺失，随后主机访问超时；资源、准入、连通性分别记录，不以空闲自动授予执行资格。job_01M92XVH5300P6RA93N6P3CHN1。"
     },
     {
       "id": "EXP32",
@@ -625,7 +627,8 @@
       "execution_assets": [
         "tools/music-analysis/research/stage_major_admitted.py",
         "tools/music-analysis/research/stage_major_supervisor.py",
-        "tools/music-analysis/research/stage_major_compare.py"
+        "tools/music-analysis/research/stage_major_compare.py",
+        "docs/architecture/v020/song-assets/BATCH-PROCESSING-METHOD.md"
       ],
       "transfer_scope": "通用工程经验候选",
       "legacy_refs": [
@@ -636,7 +639,8 @@
         "E35",
         "E18",
         "E19"
-      ]
+      ],
+      "application_note": "本轮独立集成检出超时，无任何测试结果；后续两次SSH banner exchange失败。应将连接/检出失败单独记录，不计为模型/分析失败；恢复先读回远端状态，保持原checkout及证据。实际 jobs job_01M92XWMXD0056BPXQ3Q75GFGM / job_01M92XYXK50063SMPXFZN29APT / job_01M92Y0CVS006TN4RAMHJKQRTT。"
     },
     {
       "id": "EXP34",
@@ -852,7 +856,8 @@
       "execution_assets": [
         "tools/music-analysis/research/stage_major_config.py",
         "tools/music-analysis/research/stage_major_supervisor.py",
-        "tools/music-analysis/research/stage_major_boundary.py"
+        "tools/music-analysis/research/stage_major_boundary.py",
+        "docs/architecture/v020/song-assets/BATCH-PROCESSING-METHOD.md"
       ],
       "transfer_scope": "通用工程经验候选",
       "legacy_refs": [
@@ -860,7 +865,8 @@
         "E27",
         "E30",
         "E34"
-      ]
+      ],
+      "application_note": "原生精确运行对象与新语义集成版本分开；当前后继24个提交、0 behind，只证明Git历史关系，仍需独立干净checkout和受影响集成验证。未完成检出不能称整合验证通过，未改变原两组准入。"
     }
   ],
   "acceptedClaims": 0,
