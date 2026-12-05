@@ -18,6 +18,11 @@ class TestTechnicalSuccessor(unittest.TestCase):
         self.root = Path(self.tmp.name)
         stage = self.root / "stage"
         desc, summaries, parts = fixture(stage)
+        # The generic v1 fixture uses "beat"; native control_view indexes
+        # the producer's canonical "beats" artifact ID.
+        next(a for a in desc["artifacts"] if a["id"] == "beat")["id"] = "beats"
+        desc["components"]["rhythm"]["artifacts"] = ["beats"]
+        summaries["artifacts"]["beats"] = summaries["artifacts"].pop("beat")
         rel = "events/sections.jsonl"
         records = [
             dict(record_type="event", id="section-a", track="mix", kind="section",
