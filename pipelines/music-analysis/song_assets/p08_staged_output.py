@@ -122,15 +122,19 @@ def readback(root,plan,anchor,report,files,schema,**kwargs):
     c.need(not (root/"seal.json").exists(),"P08 unexpected seal")
     db=sap.ro(root/"manifest.sqlite")
     try:
-        bid,head,pm=db.execute("SELECT build_id,producer_head,producer_manifest_sha256 FROM package").fetchone()
+        bid,head,pm,bp=db.execute("SELECT build_id,producer_head,producer_manifest_sha256,plan_sha256 FROM package").fetchone()
+        braw=sap.safe(root,"evidence/build-plan.json").read_bytes();build=json.loads(braw)
+        c.need(n.sha(braw)==bp and build["producer_head"]==head and build["producer_manifest_sha256"]==pm and build["input_pins"]["p08_plan"]==anchor and build["input_pins"]["p08_report"]==n.sha(report),"P08 indexed build plan")
         m=sap.safe(root,"evidence/p08-producer.json").read_bytes();c.need(n.sha(m)==pm and json.loads(m)["head"]==head,"P08 indexed producer manifest")
         c.need(sap.build_identity(db)==bid,"P08 indexed identity")
-        actual={i:(k,aid,a,b,json.loads(loc),json.loads(sm),state) for i,k,aid,a,b,loc,sm,state in db.execute("SELECT id,kind,artifact_id,start_frame,end_frame,locator_json,summary_json,state FROM part")}
+        actual={i:(component,k,aid,a,b,json.loads(loc),json.loads(sm),state) for i,component,k,aid,a,b,loc,sm,state in db.execute("SELECT id,component_key,kind,artifact_id,start_frame,end_frame,locator_json,summary_json,state FROM part")}
         expected={}
         for role,raw in files.items():
             for line in raw.splitlines():
-                x=json.loads(line);expected[x["id"]]=(x["kind"],role,x["start_frame"],x["end_frame"],dict(kind="record",id=x["id"]),dict(original=z["event_refs"][x["id"]]),x["state"])
+                x=json.loads(line);expected[x["id"]]=(c.ROLES[role][0],x["kind"],role,x["start_frame"],x["end_frame"],dict(kind="record",id=x["id"]),dict(original=z["event_refs"][x["id"]]),x["state"])
         c.need(actual==expected,"P08 indexed part lineage")
+        membership={tuple(x) for x in db.execute("SELECT component_key,artifact_id FROM component_artifact")}
+        c.need(all((v[0],v[2]) in membership for v in actual.values()),"P08 indexed part membership")
         c.need(not db.execute("SELECT 1 FROM rights WHERE status='PERMITTED'").fetchone(),"P08 indexed rights")
         count=db.execute("SELECT count(*) FROM artifact").fetchone()[0]
         paths={x[0] for x in db.execute("SELECT path FROM artifact")}
