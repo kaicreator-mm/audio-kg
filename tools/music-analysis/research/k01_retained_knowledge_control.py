@@ -8,7 +8,7 @@ import k01_indexed_successor as ix
 import sqlite3
 import s03_retained_interval_control as s03
 P=pathlib.Path
-def run(w,head):
+def run(w,head,consume_index=None):
     rows=[]
     repo=P(__file__).resolve().parents[3]
     paths=["pipelines/music-analysis/song_assets/"+x for x in ("k01_song_knowledge.py","k01_professional_view.py","k01_indexed_successor.py")]+["tools/music-analysis/research/k01_retained_knowledge_control.py"]
@@ -68,6 +68,7 @@ def run(w,head):
                 reject("self_consistent_candidate_promotion",reopen)
             finally:dbpath.write_bytes(saved)
             c.need(reopen()==indexed,"K01 restored successor reopen")
+            if consume_index is not None:consume_index(alias,dest,indexed,reopen,src,native)
         c.need(before=={p:c.file_sha(stage/p) for p in sap.inventory(stage)},"K01 immutable S03")
         rows.append(dict(alias=alias,source_sha256=z["source_sha256"],projection_sha256=k.sha(raw),parent_build_id=z["parent_build_id"],
             indexed=indexed,professional_sha256=k.sha(view_raw),professional_dimensions={d:len(v["findings"]) for d,v in view["dimensions"].items()},plan_kinds=dict(collections.Counter(v["kind"] for v in view["plans"])),plans_blocked=len(view["plans"]),transition_kinds=dict(collections.Counter(v["value"]["kind"] for v in transitions)),records=len(z["records"]),kinds=dict(counts),states=dict(states),kg_links=sum(map(len,z["kg_links"].values())),
