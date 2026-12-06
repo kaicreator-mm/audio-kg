@@ -75,6 +75,32 @@
         "EXP40",
         "EXP44"
       ]
+    },
+    {
+      "id": "P09A-EXP-04",
+      "category": "failure observation and terminal evidence",
+      "observation": "Earlier actual timeout had direct process observation but FAILED observed=null. New typed failure path recorded actual 1.001997s/40579072B and ceil2s in existing terminal; evidence bound to arm, child, recipe, identity and reservation. Actual ledger reopen and external evidence bytes verified; unknown failure remains null; two charges, zero successful stages; repeated failure and aggregate overbudget denied, four readback tamper/authority/anchor negatives.",
+      "rule": "Extend EXP35/40/44 and P09A-EXP-01/03: preserve known failed-execution cost separately from unknown; authenticate measured failure with exact attempt/recipe/reservation and immutable terminal, verify observed fields from exact evidence bytes on readback. Distinguish actual elapsed from conservative rounded charge and published payload bytes from diagnostic/scratch bytes. Never turn failed payload into success cache, release uncertain spend, or equate typed error with authority. Reuse existing terminal and ledger, no second resource-accounting service.",
+      "limitations": "Actual one timeout and unknown error under synthetic fixture authority; direct-child observation, no aggregate cap, production command binding or independent actual measured overrun control; test-only evidence storage.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "8ee51144c11aa3ee522c2dab0e45c1e9d61fe981",
+        "job_01M952Y5C100TJXQGZVH9JNRK5 EXIT0"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P09A/P09/R04 measured failures and recovery, resource accounting and terminal consumption",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/pipeline_v2_trial_failure.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_trial_invoke.py",
+        "tools/music-analysis/research/p09a_measured_failure_control.py"
+      ],
+      "legacy_refs": [
+        "EXP35",
+        "EXP40",
+        "EXP44",
+        "P09A-EXP-01",
+        "P09A-EXP-03"
+      ]
     }
   ],
   "acceptedClaims": 0,
