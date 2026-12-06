@@ -112,11 +112,14 @@ def stage_candidates(root,bundle,raw,*,provenance_id,**kwargs):
     Return artifact descriptors and role delta for the existing SAP index.
     A partially written stage is never a published result.
     """
+    report,children,roles=import_return(bundle,raw,**kwargs)
+    return _stage_payloads(root,_payloads(bundle,raw,report,children),provenance_id),roles
+
+def _stage_payloads(root,data,provenance_id):
+    """Internal writer; only called after route-specific verified import."""
     root=pathlib.Path(root)
     contract.need(root.is_dir() and not root.is_symlink() and
                   not (root/"manifest.sqlite").exists(),"P06 fresh staging")
-    report,children,roles=import_return(bundle,raw,**kwargs)
-    data=_payloads(bundle,raw,report,children)
     evidence=root/"evidence"
     contract.need(not evidence.is_symlink(),"P06 evidence symlink")
     evidence.mkdir(exist_ok=True)
@@ -130,17 +133,21 @@ def stage_candidates(root,bundle,raw,*,provenance_id,**kwargs):
     for a in artifacts:
         with (root/a["path"]).open("xb") as f:
             f.write(data[a["id"]])
-    return artifacts,roles
+    return artifacts
 
 def read_indexed_candidates(root,bundle,raw,**kwargs):
     """Read actual indexed artifact bytes, membership and source/clock.
     This validates the candidate evidence set; not a substitute for S04 or
     the whole SAP contract readback.
     """
-    root=pathlib.Path(root)
     report,children,roles=import_return(bundle,raw,**kwargs)
-    expected=_payloads(bundle,raw,report,children)
-    snap=contract.load_snapshot(bundle["snapshot"])
+    _read_indexed_payloads(root,bundle["snapshot"],_payloads(bundle,raw,report,children))
+    return report,roles
+
+def _read_indexed_payloads(root,snapshot,expected):
+    """Internal actual index consumer; not a new index or publication path."""
+    root=pathlib.Path(root)
+    snap=contract.load_snapshot(snapshot)
     db=sap.ro(sap.safe(root,"manifest.sqlite"))
     try:
         package=db.execute("SELECT content_sha256,sample_rate_hz,frame_count,source_channels FROM package").fetchone()
@@ -157,4 +164,3 @@ def read_indexed_candidates(root,bundle,raw,**kwargs):
                           pin==combined.sha(value) and sap.safe(root,path).read_bytes()==value,
                           "P06 indexed candidate drift")
     finally:db.close()
-    return report,roles

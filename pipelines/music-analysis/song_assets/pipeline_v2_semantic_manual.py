@@ -114,3 +114,19 @@ def evidence_payloads(bundle,raw,expected_request_sha,expected_response_sha,*arg
     data=sem._payloads(bundle,raw,report,children)
     data.update({"p06-preflight":bundle["preflight"],"p06-scope":bundle["scope"]})
     return data,roles
+
+
+def stage_candidates(root,bundle,raw,expected_request_sha,expected_response_sha,*args,
+                     provenance_id,authorize_import,**kwargs):
+    """Stage independently validated manual-route candidates, without publication."""
+    data,roles=evidence_payloads(bundle,raw,expected_request_sha,expected_response_sha,*args,
+        authorize_import=authorize_import,**kwargs)
+    return sem._stage_payloads(root,data,provenance_id),roles
+
+def read_indexed_candidates(root,bundle,raw,expected_request_sha,expected_response_sha,*args,
+                            authorize_import,**kwargs):
+    """Revalidate current scope, actual request bytes and actual indexed evidence."""
+    data,roles=evidence_payloads(bundle,raw,expected_request_sha,expected_response_sha,*args,
+        authorize_import=authorize_import,**kwargs)
+    sem._read_indexed_payloads(root,bundle["snapshot"],data)
+    return data["p06-report"],roles

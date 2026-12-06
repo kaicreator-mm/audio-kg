@@ -1,5 +1,6 @@
 """Actual local P02 WAV/manual candidate request and bounded return."""
 import pathlib,tempfile,unittest
+import sap
 import numpy as np
 import soundfile as sf
 import pipeline_v2_intent as p
@@ -61,6 +62,53 @@ class Manual(unittest.TestCase):
         self.assertTrue(all(x["status"]!="AVAILABLE" for x in roles.values()))
         self.assertNotIn("permission",data);self.assertNotIn("audio",data)
         with self.assertRaises(ValueError):m.import_return(b,raw,qh,rh,*args,authorize_import=lambda *a:False,**kw)
+    def test_manual_index_actual_readback(self):
+        args=self.args();kw=self.opts();b=m.prepare_request(*args,**kw);qh=r.sha(b["request"])
+        source=self.source["content_sha256"]
+        raw=c.canonical(dict(format="audio-kg-r03q-combined-response/1",source_sha256=source,
+            request_sha256=qh,audio_access="DECLARED",acceptedClaims=0,
+            components={"sections":dict(status="CANDIDATE",reason=None,items=[
+                dict(text="fixture candidate",evidence=[dict(kind="AUDIO_DECLARED",start_seconds=0,end_seconds=.5)])])}))
+        rh=r.sha(raw)
+        auth=lambda s,q,h:(s,q,h)==(source,qh,rh)
+        root=pathlib.Path(self.tmp.name)/"sap";root.mkdir()
+        artifacts,roles=m.stage_candidates(root,b,raw,qh,rh,*args,provenance_id="p06-manual-fixture",authorize_import=auth,**kw)
+        self.assertTrue({"p06-preflight","p06-scope","p06-raw","p06-child-sections"}<={a["id"] for a in artifacts})
+        self.assertNotIn("p06-audio",{a["id"] for a in artifacts})
+        with self.assertRaises(ValueError):m.stage_candidates(root,b,raw,qh,rh,*args,provenance_id="p06-manual-fixture",authorize_import=auth,**kw)
+        meta=c.canonical(dict(content_sha256=source,title=None,artist=None,language=None))
+        (root/"metadata.json").write_bytes(meta)
+        artifacts.append(dict(id="metadata",path="metadata.json",bytes=len(meta),sha256=r.sha(meta),
+            media_type="application/json",provenance_id="p06-manual-fixture",waveform=None))
+        comp={k:dict(status="NOT_RUN",reason="outside fixture scope",artifacts=[]) for k in c.COMPONENTS}
+        comp["metadata"]=dict(status="PARTIAL",reason="fixture only",artifacts=["metadata"])
+        comp["evidence"]=dict(status="PARTIAL",reason="candidate evidence only",artifacts=[a["id"] for a in artifacts if a["id"]!="metadata"])
+        role_rows={k:dict(status="NOT_RUN",reason="not assessed",artifact_id=None,witness_sha256=None) for k in c.ROLES}
+        role_rows.update(roles);role_rows["metadata"]=dict(status="PARTIAL",reason="fixture only",artifact_id="metadata",witness_sha256=None)
+        profile=c.profile("generation-assets",source,{})
+        snap=c.load_snapshot(b["snapshot"])
+        report,_,_=m.import_return(b,raw,qh,rh,*args,authorize_import=auth,**kw)
+        desc=dict(format="audio-kg-song-asset/1",source=dict(content_sha256=source,bytes=self.source["bytes"],source_ref="fixture",decode_recipe_sha256=snap["recipe_sha256"]),
+            timeline=snap["clock"],build=dict(id="0"*64,status="PARTIAL",producer_head="1"*40,
+            producer_manifest_sha256=r.sha(report),plan_sha256=qh,profile_sha256=r.sha(c.canonical(profile))),
+            rights={k:dict(status="UNKNOWN",receipt_sha256=None) for k in sap.USAGES},components=comp,
+            provenance=[dict(id="p06-manual-fixture",method="local manual route synthetic candidate; no provider")],
+            artifacts=artifacts,acceptedClaims=0)
+        summary=lambda text:dict(summary_md=text,summary_json={})
+        sums=dict(package=dict(summary_md="P06 manual route candidate",summary_json={"sap_v2_output":c.output_descriptor(profile,role_rows)}),
+            components={k:summary(k) for k in comp},artifacts={a["id"]:summary(a["path"]) for a in artifacts})
+        sap.index(root,desc,sums,[],ROOT/"docs/architecture/v020/song-assets")
+        index=c.read_indexed_output(root,None)
+        self.assertEqual(index["status"],"PARTIAL")
+        self.assertEqual(len(index["roles"]),24)
+        self.assertTrue(all(v["status"]!="AVAILABLE" for v in index["roles"].values()))
+        self.assertEqual(m.read_indexed_candidates(root,b,raw,qh,rh,*args,authorize_import=auth,**kw),(report,roles))
+        self.assertIn(b"SAP v2 output coverage",c.render_indexed_manifest(root,None))
+        f=root/"evidence/p06-scope.json";original=f.read_bytes();f.write_bytes(original+b"x")
+        with self.assertRaises(ValueError):m.read_indexed_candidates(root,b,raw,qh,rh,*args,authorize_import=auth,**kw)
+        f.write_bytes(original)
+        self.assertEqual(m.read_indexed_candidates(root,b,raw,qh,rh,*args,authorize_import=auth,**kw),(report,roles))
+        with self.assertRaises(ValueError):m.read_indexed_candidates(root,b,raw,qh,rh,*args,authorize_import=auth,**dict(kw,authorize_scope=lambda *a:False))
     def test_reject_drift_or_authority(self):
         args=self.args();kw=self.opts();b=m.prepare_request(*args,**kw);qh=r.sha(b["request"])
         for key in ("audio","mapping","brief","prompt","schema","permission","scope","preflight","binding"):
