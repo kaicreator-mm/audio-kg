@@ -1,0 +1,33 @@
+{
+  "format": "audio-kg-experience-successor-batch/1",
+  "base_experience_count": 44,
+  "acceptedClaims": 0,
+  "proposed_entries": [
+    {
+      "id": "P07-EXP-01",
+      "category": "independent observation reuse and granularity",
+      "observation": "Original independently accepted local ASR pairs re-consumed from private original worker: 32 original clip hashes, 32 PCM input hashes and geometry, 64 raw-to-projected candidates and aggregate provider identity matched. Omni 25 TEXT/7 no-text, Whisper 29 TEXT/2 no-text/1 boundary abstention; 31 disagree/1 both abstain; 4 cross-source and wrong-granularity controls reject. Original model contexts differ, Omni input_chunk_only vs Whisper decoder_segment_candidate. Zero new inference.",
+      "rule": "For optional independent data observations, reuse original scoped audio-only candidates when exact input, context, model, raw/projection and provenance remain valid. Keep time granularity and abstention semantics separate; do not map chunk/decoder timestamps to verified lyric timing, and do not interpret disagreement or silence as ground truth. Re-execute only for a missing material observation with applicable permission, not merely because a newer pipeline is built. Keep private source/lyrics local; summarize only allowed evidence.",
+      "limitations": "Actual retained #235 development data readback; no new inference, independent annotation, accuracy measurement, training or production lyric qualification; historical context/weights evidence reused.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "0e1a22a6fbf95b6cc827a35c357473c38fc8744c",
+        "job_01M9573PRV00Z14038CB6JEJD4 EXIT0",
+        "https://github.com/kaicreator-mm/audio-kg/issues/235#issuecomment-7379174956"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P07/P06/S04 optional independent model observation and future data construction",
+      "execution_assets": [
+        "tools/music-analysis/research/p07_retained_local_observations.py",
+        "tools/music-analysis/research/assisted/local_lyrics_candidates.py"
+      ],
+      "legacy_refs": [
+        "EXP35",
+        "EXP37",
+        "EXP39",
+        "EXP44"
+      ]
+    }
+  ],
+  "publication": "Task-owned proposed successor; existing canonical experience ledger unchanged; reconcile at owning integration."
+}
