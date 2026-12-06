@@ -13,12 +13,15 @@ CONTRACT=("manifest-index.sql","manifest.schema.json","records.schema.json","son
 UNITS={"start_frame":"source-frame","end_frame":"source-frame-exclusive","rms_linear":"linear-full-scale","peak_linear":"linear-full-scale","samples_above_full_scale":"sample-count",
        "frame":"source-frame","hz":"Hz","valid":"boolean","rms":"linear-full-scale","native_interval":"source-frame","voiced_coverage":"fraction","descriptor":"grouped-log-power","native_support":"source-frame"}
 
-def stage(root,source,native,contract,plan,anchor,report,files,*,producer_head,producer_manifest_sha256,read_blob,authorize,verify_receipt):
+def stage(root,source,native,contract,plan,anchor,report,files,*,producer_head,producer_manifest,read_blob,authorize,verify_receipt):
     root=P(root);contract=P(contract);source=P(source)
     c.need(root.is_dir() and not root.is_symlink() and not list(root.iterdir()),"P08 fresh stage")
     schema=(contract/"records.schema.json").read_bytes()
     kwargs=dict(read_blob=read_blob,authorize=authorize,verify_receipt=verify_receipt)
     z=n.readback(plan,anchor,schema,report,files,**kwargs);p=json.loads(plan)
+    pm=json.loads(producer_manifest)
+    c.need(c.canonical(pm)==producer_manifest and set(pm)=={"format","head","assets","acceptedClaims"} and pm["format"]=="audio-kg-p08-producer/1" and pm["head"]==producer_head and pm["acceptedClaims"]==0 and pm["assets"] and all(c.pin(h) for h in pm["assets"].values()),"P08 producer manifest")
+    producer_manifest_sha256=n.sha(producer_manifest)
     s=z["source_sha256"];clock=z["clock"]
     c.need(s==c.file_sha(source) and {k:native.timeline[k] for k in clock}==clock,"P08 stage source")
     comps={k:dict(status="NOT_RUN",reason="no scoped output",artifacts=[]) for k in sap.COMPONENTS}
@@ -49,6 +52,7 @@ def stage(root,source,native,contract,plan,anchor,report,files,*,producer_head,p
     c.need(sum(map(len,data.values()))<=64*1024**2,"P08 staged original bytes bound")
     add("p08-originals","evidence/p08-originals.json",c.canonical(dict(format="audio-kg-p08-original-objects/1",objects={h:base64.b64encode(v).decode("ascii") for h,v in data.items()},acceptedClaims=0)),"evidence")
     add("p08-plan","evidence/p08-plan.json",plan,"evidence")
+    add("p08-producer","evidence/p08-producer.json",producer_manifest,"evidence")
     add("quality","quality.json",report,"metadata")
     attach("quality","quality",n.sha(report))
     features={}
@@ -118,7 +122,8 @@ def readback(root,plan,anchor,report,files,schema,**kwargs):
     c.need(not (root/"seal.json").exists(),"P08 unexpected seal")
     db=sap.ro(root/"manifest.sqlite")
     try:
-        bid=db.execute("SELECT build_id FROM package").fetchone()[0]
+        bid,head,pm=db.execute("SELECT build_id,producer_head,producer_manifest_sha256 FROM package").fetchone()
+        m=sap.safe(root,"evidence/p08-producer.json").read_bytes();c.need(n.sha(m)==pm and json.loads(m)["head"]==head,"P08 indexed producer manifest")
         c.need(sap.build_identity(db)==bid,"P08 indexed identity")
         actual={i:(k,aid,a,b,json.loads(loc),json.loads(sm),state) for i,k,aid,a,b,loc,sm,state in db.execute("SELECT id,kind,artifact_id,start_frame,end_frame,locator_json,summary_json,state FROM part")}
         expected={}
@@ -128,7 +133,34 @@ def readback(root,plan,anchor,report,files,schema,**kwargs):
         c.need(actual==expected,"P08 indexed part lineage")
         c.need(not db.execute("SELECT 1 FROM rights WHERE status='PERMITTED'").fetchone(),"P08 indexed rights")
         count=db.execute("SELECT count(*) FROM artifact").fetchone()[0]
+        paths={x[0] for x in db.execute("SELECT path FROM artifact")}
+        c.need(sap.inventory(root)==paths|{"manifest.sqlite","manifest.md"},"P08 staged inventory")
     finally:db.close()
     return dict(build_id=bid,manifest_sqlite_sha256=c.file_sha(root/"manifest.sqlite"),manifest_md_sha256=c.file_sha(root/"manifest.md"),
         indexed_artifacts=count,indexed_parts=len(actual),original_objects=len(pins),status="PARTIAL",role_states={k:v["status"] for k,v in staged["roles"].items()},
         missing_required=staged["missing_required"],acceptedClaims=0)
+
+def read_staged(root,expected_plan_sha,expected_report_sha,schema,*,authorize,verify_receipt):
+    """Independent consumer reopens the staged inputs, no caller-held blob map.
+
+    Current authority and upstream receipt resolution remain mandatory; local
+    self-consistency alone cannot authenticate external evidence.
+    """
+    root=P(root)
+    plan=sap.safe(root,"evidence/p08-plan.json").read_bytes()
+    report=sap.safe(root,"quality.json").read_bytes()
+    c.need(n.sha(plan)==expected_plan_sha and n.sha(report)==expected_report_sha,"P08 staged anchor")
+    f=sap.safe(root,"evidence/p08-originals.json")
+    c.need(f.stat().st_size<=96*1024**2,"P08 original archive bound")
+    obj=sap.read_json(f)
+    c.need(obj["format"]=="audio-kg-p08-original-objects/1" and obj["acceptedClaims"]==0 and len(obj["objects"])<=260,"P08 staged original scope")
+    blobs={}
+    for h,value in obj["objects"].items():
+        raw=base64.b64decode(value,validate=True)
+        c.need(c.pin(h) and n.sha(raw)==h,"P08 staged object pin")
+        blobs[h]=raw
+    c.need(sum(map(len,blobs.values()))<=64*1024**2,"P08 staged decoded bound")
+    z=json.loads(report);roles=z["normalized_files"]
+    c.need(set(roles)<=set(n.KINDS),"P08 staged normalized role")
+    files={k:sap.safe(root,c.ROLES[k][2][0]).read_bytes() for k in roles}
+    return readback(root,plan,expected_plan_sha,report,files,schema,read_blob=blobs.get,authorize=authorize,verify_receipt=verify_receipt)
