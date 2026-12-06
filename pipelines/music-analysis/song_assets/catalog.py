@@ -6,6 +6,7 @@ from pathlib import Path
 import json
 import sap
 SELECTED_KINDS={"VOCAL_REFERENCE","VOCAL_PHRASE","INSTRUMENT_PHRASE","BASS_LINE","DRUM_LOOP","ACCOMPANIMENT_LOOP","MOTIF","REPEATED_PASSAGE","SECTION","TRANSITION","NOTE_SAMPLE","DRUM_HIT","TRANSFERABLE_PATTERN","COVER","CROSS_LANGUAGE_COVER","REARRANGEMENT","STYLE_TRANSFER","REHARMONIZATION","DUET_CHOIR","INSTRUMENTAL","ACOUSTIC","REMIX","LOCAL_IMPROVEMENT"}
+V2_KINDS={"song_knowledge"}
 def create(db):
     with db:
         db.execute("""CREATE TABLE IF NOT EXISTS sap_build (
@@ -32,8 +33,9 @@ def register(db,package,*,max_parts=256):
         p=index.execute("select content_sha256,build_id,plan_sha256,status,title,artist,language,summary_json from package").fetchone()
         sap.need(p is not None and (root.parent.name,root.name)==(p[0],bid) and p[1]==bid,"catalog directory identity")
         parts=[]
+        v2=sap.read_json(root/"seal.json")["format"]=="audio-kg-sap-seal/2"
         for row in index.execute("select id,kind,start_frame,end_frame,state,summary_json from part order by kind,id"):
-            if row[1] not in SELECTED_KINDS:continue
+            if row[1] not in SELECTED_KINDS and not (v2 and row[1] in V2_KINDS):continue
             j=json.loads(row[5]);lang,style=j.get("target_language"),j.get("target_style")
             sap.need((lang is None or isinstance(lang,str)) and (style is None or isinstance(style,str)),"catalog part summary")
             parts.append((p[0],bid,row[0],row[1],row[2],row[3],lang,style,row[4]))
@@ -66,7 +68,7 @@ def reconcile(db,root,*,limit=50):
                 results.append({"content_sha256":content.name,"build_id":build.name,"status":"REJECTED","error_type":type(e).__name__})
     return results
 def lookup(db,kind,*,target_language=None,limit=50):
-    sap.need(kind in SELECTED_KINDS and type(limit) is int and 1<=limit<=200,"catalog lookup scope")
+    sap.need(kind in SELECTED_KINDS|V2_KINDS and type(limit) is int and 1<=limit<=200,"catalog lookup scope")
     create(db)
     return [dict(zip(("content_sha256","build_id","part_id","status","state","path","seal_sha256"),r))
         for r in db.execute("""select p.content_sha256,p.build_id,p.part_id,b.status,p.state,b.path,b.seal_sha256

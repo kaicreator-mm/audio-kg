@@ -18,7 +18,7 @@ import p08_staged_output as stage
 import p08_optional_observation as optional
 P=pathlib.Path;ROOT=P(__file__).resolve().parents[3];D=ROOT/"docs/architecture/v020/sap-v2"
 SCHEMA=ROOT/"docs/architecture/v020/song-assets/records.schema.json"
-def run(w,producer_head,consume=None):
+def run(w,producer_head,consume=None,consume_technical=None):
     t=time.monotonic();old=w/"t05-execution-7408431366"
     c.need(c.file_sha(old/"admission.json")=="bc96cb03c33327c3f4fa88339af215960652bb8c1be3c859005888a6f8a81895","admission")
     c.need(c.file_sha(w/"t05-live-candidate-7f8ca05.private.json")=="6ff4818fe49c3df4128931a87760f8ab730c401a11abf06757770ff85fbc0db5","manifest")
@@ -131,6 +131,7 @@ def run(w,producer_head,consume=None):
             native=NativeClock(src,s,duration="long-360",keep_pcm=consume is not None)
             prior=sap.read_json(root5/"evidence/build-plan.json")
             c.need(native.receipt==prior["input_pins"]["native_clock"],"fresh native clock equals sealed")
+            if consume_technical is not None:consume_technical(row["alias"],src,native,SCHEMA.parent,raw,blobs.get,verify,producer)
             target=dest/"staged";target.mkdir()
             staged=stage.stage(target,src,native,SCHEMA.parent,raw,anchor,report,assets,producer_head=producer_head,
                 producer_manifest=producer,**kw)
