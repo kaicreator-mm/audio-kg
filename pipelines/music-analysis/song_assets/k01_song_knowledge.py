@@ -1,0 +1,99 @@
+"""K01 source-bound song knowledge projection; existing KG is advisory only.
+
+Reopen authenticated S03/P08 stages, use exact source-local evidence, and
+retain missing semantics. No authoritative claim admission or rights grant.
+"""
+import json,pathlib,base64
+import sap
+import sap_v2_contract as c
+import s03_indexed_successor as s03
+from pipeline_v2_normalize import sha
+from knowledge_consumption import runtime,discovery
+from knowledge_consumption.compile_overlay import LANGS
+
+POLICY={
+ "decoded_peak":("production",("K09-CL-MP16@1","K09-CL-MP40@1")),
+ "pitch_window_coverage":("vocal_pitch",("K10-CL-EV03@1",)),
+ "timbre_window_coverage":("vocal_pitch",("K09-CL-MP08@1",)),
+ "chord_candidate_coverage":("harmony_structure",("K10-CL-EV07@1","K01-CL-05-05-01@1")),
+ "mix_reference":("separation",("K08-CL-DA22@1","K08-CL-DA23@1")),
+}
+def advisory(bundle,kind):
+    """Conservative language-unknown intersection of existing discovery.
+    Not a language identification, actual rule satisfaction or admission.
+    """
+    task,roots=POLICY[kind];visible=None;states={}
+    for lang in sorted(LANGS):
+        d=discovery.discover(bundle,task,lang)
+        q=discovery.resolve_roots(bundle,list(roots),lang)
+        common=set(d["review_refs"])&set(q["review_refs"])
+        visible=common if visible is None else visible&common
+        for i in common:
+            c.need(q["claim_states"][i]=="INSUFFICIENT_EVIDENCE","K01 advisory state")
+    visible=visible or set()
+    # Only retain dependency-closed exact revisions.
+    changed=True
+    while changed:
+        keep={i for i in visible if set(bundle["claims"][i]["requires"])<=visible}
+        changed=keep!=visible;visible=keep
+    return [dict(claim_ref=i,state="INSUFFICIENT_EVIDENCE",condition=bundle["claims"][i]["context"]["condition"],
+        requires=bundle["claims"][i]["requires"],scope="ADVISORY_LANGUAGE_UNKNOWN_NOT_SONG_TRUTH") for i in sorted(visible)]
+
+def derive(parent,stage,contract,plan_sha,report_sha,bundle_sha,producer_sha,*,authorize,verify_receipt):
+    parent,stage,contract=map(pathlib.Path,(parent,stage,contract))
+    checked=s03.readback(parent,stage,contract,plan_sha,report_sha,bundle_sha,producer_sha,authorize=authorize,verify_receipt=verify_receipt)
+    report=sap.read_json(stage/"quality.json");intervals=sap.read_json(stage/"evidence/s03-relations.json")
+    source=report["source_sha256"];clock=report["clock"];bundle=runtime.load()
+    db=sap.ro(stage/"manifest.sqlite")
+    try:
+        assets={i:(p,h) for i,p,h in db.execute("SELECT id,path,sha256 FROM artifact")}
+        parts={i:(a,lo,hi) for i,a,lo,hi in db.execute("SELECT id,artifact_id,start_frame,end_frame FROM part")}
+    finally:db.close()
+    rows=[];links={}
+    def ref(a,pointer=None,part=None):
+        path,h=assets[a];c.need(c.file_sha(sap.safe(stage,path))==h,"K01 actual artifact")
+        if part is not None:c.need(part in parts and parts[part][0]==a,"K01 actual part")
+        return dict(artifact_id=a,artifact_sha256=h,json_pointer=pointer,part_id=part)
+    def add(kind,state,scope,value,evidence,limits,contrasts=None,rule=None):
+        c.need(state in ("MEASURED_SCOPE","CANDIDATE","MISSING") and evidence and isinstance(limits,list) and limits,"K01 fact scope")
+        if scope is not None:c.bounds(*scope,clock)
+        # Stable local ID does not depend on final seal, index build or producer.
+        i="k01-"+sha(c.canonical([source,kind,scope,value,evidence]))[:48]
+        rows.append(dict(id=i,kind=kind,state=state,interval=scope,value=value,evidence=evidence,contrasts=contrasts or [],limits=limits,acceptedClaims=0))
+        if rule:links[i]=advisory(bundle,rule)
+    for oid,q in sorted(report["numeric_quality"].items()):
+        role=report["observations"][oid]["role"]
+        evidence=[ref(role),ref("quality","/numeric_quality/"+oid)]
+        if role=="acoustic":
+            add("decoded_peak","MEASURED_SCOPE",q["scope"],dict(peak_linear=q["peak_linear"],samples_above_full_scale=q["samples_above_full_scale"],windows=q["windows"]),evidence,
+                ["Decoded float samples only; not true peak, clipping origin, headroom or mastering quality"],rule="decoded_peak")
+        elif role in ("pitch","timbre"):
+            add(role+"_window_coverage","MEASURED_SCOPE",q["scope"],dict(windows=q["windows"],valid_windows=q["valid_windows"],abstained_windows=q["abstained_windows"],valid_window_frames=q["valid_frames"]),evidence,
+                ["Validity-mask count, not independent accuracy, voicing duration, singer identity or technique"],rule=role+"_window_coverage")
+    for oid,q in sorted(report["event_coverage"].items()):
+        o=report["observations"][oid]
+        if o["role"]=="chords":
+            add("chord_candidate_coverage","CANDIDATE",o["interval"],q,[ref("chords"),ref("quality","/event_coverage/"+oid)],
+                ["Candidate label coverage, not chord accuracy, harmonic function or key"],rule="chord_candidate_coverage")
+    for x in intervals["intervals"]:
+        i=x["id"];c.need(parts[i]==("s03-intervals",x["start_frame"],x["end_frame"]),"K01 interval part geometry")
+        add("mix_reference","CANDIDATE",[x["start_frame"],x["end_frame"]],dict(kind=x["kind"],track=x["track"],recipe=x["recipe"],quality=x["quality"]["status"]),
+            [ref("s03-intervals",part=i),ref("s03-relations","/evidence/"+i)],["Virtual mix reference only; not isolated voice, loop, musical motif or verified phrase"],rule="mix_reference")
+    # Preserve actual disagreement without claiming a winner.
+    for i,x in enumerate(report["conflicts"]):
+        add("candidate_conflict","CANDIDATE",x["interval"],dict(correlation=x["correlation"],resolution=x["resolution"]),
+            [ref("quality","/conflicts/"+str(i))],["Disagreement is not a correctness judgment"])
+    for role,v in sorted(report["roles"].items()):
+        if v["status"] in ("FAILED","NOT_RUN"):
+            add("missing_"+role,"MISSING",None,dict(status=v["status"],reason=v["reason"]),[ref("quality","/roles/"+role)],
+                ["Missing observation does not mean musical absence"])
+    c.need(len(rows)<=1024 and len({x["id"] for x in rows})==len(rows),"K01 bounded unique facts")
+    return c.canonical(dict(format="audio-kg-k01-song-knowledge/1",source_sha256=source,clock=clock,source_language=None,
+        p08_plan_sha256=plan_sha,p08_report_sha256=report_sha,s03_bundle_sha256=bundle_sha,parent_build_id=checked["build_id"],
+        kg_overlay_sha256=bundle["sha256"],kg_base=bundle["base"],kg_tree=bundle["tree"],
+        records=sorted(rows,key=lambda x:x["id"]),kg_links=links,rights="UNKNOWN",independent_accuracy="NOT_ASSESSED",
+        knowledge_admission="NONE",status="PARTIAL",acceptedClaims=0))
+
+def readback(raw,*args,**kwargs):
+    c.need(derive(*args,**kwargs)==raw,"K01 projection drift")
+    return json.loads(raw)
