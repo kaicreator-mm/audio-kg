@@ -1,0 +1,97 @@
+{
+  "format": "audio-kg-p09a-local-process-result/1",
+  "disposition": "ACTUAL_BOUNDED_LOCAL_PROCESS_AND_LEDGER_CONTROL_PASS",
+  "acceptedClaims": 0,
+  "tested_head": "32f78a021e22a664905d7d5cc9d28f6398c8be7c",
+  "tested_tree": "a05433562749fff0ec6270bf08e943ad81716dae",
+  "active_source_head": "581bd4246faa140e6cbcd754cfab9f13f2d1d7f3",
+  "test": {
+    "job": "job_01M951X3KK001RXRBQ1GD531VF",
+    "exit": 0,
+    "exact_files": 102,
+    "compileall": "PASS",
+    "unit": {
+      "passed": 8,
+      "total": 8,
+      "seconds": 2.019
+    },
+    "initial_job": "job_01M951RF8Q00E5XARGJFWAZBB8",
+    "initial_exit": 1,
+    "initial_failure": "6/7 passed; file-cap test expected nonzero exit but write silently short-wrote and process completed; corrected control to test explicit short-write checking and separately preserve successful exit with 4096/8192 bytes; added nonfinite exponent rejection.",
+    "standalone_success_job": "job_01M951SR0F00D2MJFAR66NFS5R",
+    "blobs": {
+      "adapter": "298de58efd980c67aaa852ddc8ce114ce793c1be",
+      "tests": "a2e96c756d0919afadf62ce8dd507b15b69f2fa7",
+      "ledger_control": "c8669a0f875165376920cfaaa01068a7f531e18d"
+    },
+    "environment": "aliyun-sg temporary CPU Linux Python3.12.3 util-linux prlimit2.39.3 NumPy2.3.5 threads1; no model deployment"
+  },
+  "result": {
+    "acceptedClaims": 0,
+    "actual_invocations": 2,
+    "done_terminal": {
+      "evidence_sha256": "85f5ad7823b8a7c9f5bef65e585509586d6f51149e829fd09318ff20c3a4b818",
+      "format": "audio-kg-arm-terminal/1",
+      "observed": {
+        "gpu_bytes": 0,
+        "host_bytes": 42430464,
+        "output_bytes": 15,
+        "provider_calls": 0,
+        "wall_seconds": 1
+      },
+      "requested_state": "DONE",
+      "reservation_sha256": "28c60efaae4b35b7d0dae6877273ac66c4ca13c76511ae6f19dd80aa75de0d1d",
+      "state": "DONE"
+    },
+    "exact_reuse": true,
+    "failed_terminal": {
+      "evidence_sha256": "a25f696402b24813d7b57f86ca2e7a2ab93247c0754b194eb3451e566d01d886",
+      "format": "audio-kg-arm-terminal/1",
+      "observed": null,
+      "requested_state": "FAILED",
+      "reservation_sha256": "319d7bf9108adb8f3eb2897a45ac214b94cdc384ce57f13af5aba8cf374c4b52",
+      "state": "FAILED"
+    },
+    "note": "Existing FAILED terminal observed=null; actual process observations separate; no automatic authority, production or full aggregate resource cap.",
+    "process_observations": [
+      {
+        "address_space_limit": 536870912,
+        "exit_code": 0,
+        "payload": {
+          "peak_hz": 440
+        },
+        "per_file_limit": 4096,
+        "status": "DONE",
+        "stderr_bytes_observed": 0,
+        "stdout_bytes_observed": 17,
+        "stream_cap": 1024,
+        "wait4_peak_rss_bytes": 42430464,
+        "wall_seconds": 0.18320837430655956,
+        "wall_seconds_ceiling": 1
+      },
+      {
+        "address_space_limit": 536870912,
+        "exit_code": -9,
+        "payload": null,
+        "per_file_limit": 4096,
+        "status": "TIMEOUT",
+        "stderr_bytes_observed": 0,
+        "stdout_bytes_observed": 0,
+        "stream_cap": 1024,
+        "wait4_peak_rss_bytes": 42430464,
+        "wall_seconds": 1.001976084895432,
+        "wall_seconds_ceiling": 2
+      }
+    ],
+    "reservations": 2,
+    "stage_rows": 1,
+    "third_rejected": true,
+    "timeout_rejected": true
+  },
+  "limitations": [
+    "Trusted local CPU worker, no arbitrary/untrusted sandbox or network/GPU isolation. CUDA_VISIBLE_DEVICES empty is configuration, not security enforcement. Existing owner must authorize exact command/recipe/source; fixture-only authority.",
+    "Wall deadline triggers same process-group SIGKILL; observed cleanup may exceed deadline; no guarantee against uninterruptible or escaped descendants. Combined observed stdout/stderr cap+1 sentinel; no unbounded capture. RLIMIT_AS per process virtual address space, RLIMIT_FSIZE per file, not aggregate RSS/disk limits. wait4 peak RSS is OS reported direct-child accounting, not full group or precisely incremental memory.",
+    "JSON stdout only; scratch files not delivered or certified by DONE. Worker and existing asset validator must check actual write lengths/hash/readback; short writes can succeed.",
+    "Existing ledger FAILED terminal observed=null despite separately measured process outcome; actual failure observation not yet authenticated as a terminal evidence field. No hard aggregate budgets/cgroup, actual I/P/R04 binding, automatic reconciliation, production authority, CI or independent review; active branch unchanged."
+  ]
+}
