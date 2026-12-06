@@ -16,7 +16,7 @@ import r04_two_child_control as r
 from mix_event_delivery import NAMES
 from source_clock import NativeClock
 P=pathlib.Path;ROOT=P(__file__).resolve().parents[3];CONTRACT=ROOT/"docs/architecture/v020/song-assets"
-def run(root,head):
+def run(root,head,consume=None):
     t=time.monotonic();path=root/"reference.wav";r.fixture(path);s=c.file_sha(path)
     c.need(s=="c6add76482ab08bb692d098fe0cc02fce613f8f942924c2c63d4b1296b5fed02","frozen synthetic source identity")
     source=intent.source_identity(path,s,"P08-constructed-control",{})
@@ -102,6 +102,7 @@ def run(root,head):
     reject("locator_authority",lambda:n.normalize(raw,anchor,schema,**dict(kw,verify_receipt=lambda row,*v:row["role"]!="preseal_locator" and verify(row,*v))))
     bad=copy.deepcopy(plan);bad["selected"]["lyrics"]=["failed-lyrics"]
     reject("failed_selected",lambda:changed(bad))
+    if consume is not None:consume(root,target,staged,raw,verify,snap)
     print("P08_CONSTRUCTED_CONTROL",json.dumps(dict(source_sha256=s,clock=clock,scope="LOCAL_CONSTRUCTED_SOURCE_NO_PROVIDER",snapshot_sha256=sh,encoded_audio_sha256=n.sha(audio),encoded_audio_bytes=len(audio),
         mapping_sha256=n.sha(mapping),supplied=len(snap["evidence"]),later=len(z["preseal"]["later"]),unavailable=len(snap["unavailable"]),
         feature_sha256=static["feature_sha256"],static_sha256=n.sha(st),oracle_sha256=n.sha(su),fixed_events=len(static["rows"]),alternative_events=len(supplement["rows"]),
