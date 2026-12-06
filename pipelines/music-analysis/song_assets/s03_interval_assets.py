@@ -12,6 +12,7 @@ import sap_v2
 import sap_v2_contract as c
 import p08_staged_output as p08
 import vocal_runs
+import s03_feature_references as fr
 from pipeline_v2_normalize import sha
 
 RECIPE=dict(format="audio-kg-s03-interval-recipe/1",operation="SLICE",coordinates="native-half-open",
@@ -62,6 +63,11 @@ def derive(root,plan_sha,report_sha,schema,*,authorize,verify_receipt):
     for x in notes:
         if x["state"]=="CANDIDATE":
             add("VOCAL_REFERENCE",x["start_frame"],x["end_frame"],[x["id"]],"NOTE_CANDIDATE_NOT_ISOLATED_VOICE")
+    # Candidate rhythmic mix excerpts, not qualified drum or accompaniment loops.
+    beat_groups,rejected=fr.beat_spans([x for role,x in events if role=="beats"],clock)
+    for g in beat_groups:
+        add("MOTIF",g["start_frame"],g["end_frame"],g["record_ids"],"FOUR_BEAT_GAP_REFERENCE_NOT_METER_OR_LOOP")
+    omissions["rhythm_irregular_groups"]=rejected
     rows.sort(key=lambda x:(x["start_frame"],x["end_frame"],x["id"]))
     c.need(len(rows)<=256 and len({x["id"] for x in rows})==len(rows),"S03 interval budget")
     # Reuse S01 relation algebra for stage-local endpoints. No invented seal.
@@ -76,12 +82,17 @@ def derive(root,plan_sha,report_sha,schema,*,authorize,verify_receipt):
             if rel is not None:
                 c.need(len(relations)<sap_v2.MAX_RELATIONS,"S03 relation budget")
                 relations.append(rel)
+    features=fr.feature_windows(root,report,rows)
+    structure=fr.structure_candidates([x for role,x in events if role=="sections" and x["state"]=="CANDIDATE"])
+    for v in structure:
+        v["evidence"]=[dict(artifact_id="sections",artifact_sha256=pins["sections"],record_id=i,original=report["event_refs"][i]) for i in (v["from_record"],v["to_record"])]
     result=dict(format="audio-kg-s03-virtual-intervals/1",source_sha256=source,clock=clock,
         staged_build_id=build,p08_plan_sha256=plan_sha,p08_report_sha256=report_sha,recipe=RECIPE,recipe_sha256=RECIPE_SHA,
         technical_alignment=report["alignment"],intervals=rows,evidence=evidence,relations=relations,
         note_run_summary=None if runs is None else runs["summary"],omissions=omissions,
+        rhythm_recipe=fr.RHYTHM_RECIPE,rhythm_groups=beat_groups,feature_references=features,structure_candidates=structure,
         unavailable=dict(aligned_vocal="NOT_QUALIFIED_NATIVE_GEOMETRY_ONLY",accompaniment="NOT_QUALIFIED_NO_ALIGNED_STEMS",
-            musical_repeat="NOT_ASSESSED",lyric_alignment="NOT_ASSESSED"),
+            musical_repeat="CANDIDATE_UPSTREAM_GROUP_ONLY" if structure else "NOT_ASSESSED",lyric_alignment="NOT_ASSESSED"),
         status="PARTIAL",acceptedClaims=0)
     return c.canonical(result)
 
