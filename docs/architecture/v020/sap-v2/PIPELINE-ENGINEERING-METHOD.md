@@ -40,3 +40,33 @@ Based on actual P05 replay, private SAP seals, and one bounded true-reference De
 5. For each actual delivery, retain original source/time, receipt and code/recipe pins, per-role status, costs, typed readback, negative cases and stop reason. Verify actual downstream use; local PARTIAL seal proves integrity, not completeness/rights. Scope evidence to source/role/interval; no upstream claim expansion or global EXP auto-numbering. Maintain one canonical experience index with task-owned pending successors; R04 reconciles material new rules and legacy evidence, not repeated reviews.
 
 Actual witness: 2/2 original sealed sources verified, 48 indexed role states (10 PARTIAL/38 NOT_RUN), 82 event parts, 0/8 vs 6/8 valid window masks, 3/3 cross-source/wrong-seal/wrong-mask negatives; distinct reference scores retained at checkpoint scope. No candidate registry promotion or formal R04 completion.
+
+## I. Recovered task integration and P06 interface discipline
+
+Actual recovery evidence: #237/7456961889, #237/7457730377, #271/7457699250,
+#277/7457718400. Compute drain, publication currentness and writer authority
+are independent. Supersede an accepted generation only under actual owning
+authority; preserve historical refs, and do not equate logical revocation
+with physical fencing. Separate independent acceptance, combined actual
+validation, exact postmerge identity, closure and terminal dispatch state.
+For disjoint reviewed deltas, prove bidirectional raw Git delta identity
+and run affected controls on the combined tree (job_01M95PH5FC00K18816SS62ZWAK,
+4/4, EXIT0). Read back parents/tree/target (job_01M95PM1K500DNEK2X2X69DPJC).
+Do not claim inherited tests as rerun or CI/production PASS.
+
+Bind actual P02 source, encoded audio mapping, preseal evidence and request
+objects before independent child import. Preserve missing/failed/abstained
+siblings and late evidence separately. Candidate evidence is not a canonical
+SAP event, independent musical truth or provider attestation. Retain actual
+permission and response pins; no automatic second call. Fixture authorization
+never grants real provider access. Operational methods are not new music EXP.
+
+### P06 route-interface experience
+
+Treat retained-file import and external audio as different routes. The former must pin the historical seal, source, task and raw response, revalidate local consumption authority and preserve NOT_USED audio access; the latter requires selected intent, concrete current recipe, exact request/permission/object binding, bounded budget and a separate atomic reservation. Do not infer permission from a fixture or treat a preflight as dispatch. Preserve candidate results and no-provider cost/status without manufacturing verified truth.
+
+Actual transport preflight can succeed while the subsequent SSH execution fails. Keep connectivity, actual execution and artifact readback separate; preserve original historical evidence at its original tuple. Use a real local sealed fixture to exercise the consumer code when original host replay is unavailable; distinguish synthetic semantic content and actual file/index processing. Recover only the necessary temporary dependencies, record missing-dependency imports as NOT_RUN, and do not repeat unrelated tests. P06 cumulative 27/27 and scoped index control at 781c61d9, original real replay NOT_RUN. These are engineering observations, not new global music EXP.
+
+### P06 concrete manual request and consumer
+
+A hash-only evidence brief is not sufficient for model consumption. Carry actual resolved values and their scope along with the immutable evidence pins; for P02 whole-source QA and an encoded excerpt, explicitly distinguish the two time/measurement scopes. Resolve prompt/schema from the actual registered implementation assets rather than substituting an unregistered caller version. A typed request-specific authority must bind the actual encoded excerpt, evidence brief, prompt/schema, current selected intent and permission, not just a role name. Validate actual bytes and recheck current authority at candidate consumption; local preflight is not a reservation or external dispatch. Reconstruct at verification from actual source material, and reuse existing shared writers/readers instead of building another SAP index. If shared code changes, register successor implementation revision and retain old evaluated pins. Preserve candidate states and exact raw evidence through SQLite and Markdown; never convert a declared audio-access flag into attestation. Actual synthetic local request/consumer tests, not empirical song knowledge or new global EXP.
