@@ -1,0 +1,154 @@
+{
+  "acceptedClaims": 0,
+  "budget_controls": [
+    "concurrent_reserve_and_authority",
+    "failure_reopen_and_aggregate",
+    "interrupted_and_overrun"
+  ],
+  "crash": {
+    "acceptedClaims": 0,
+    "charged_reservations": 2,
+    "exact_done_reuse": true,
+    "initial_stage_committed": true,
+    "initial_terminal_missing": true,
+    "interruption_terminal": {
+      "evidence_sha256": "332f8b6a81ec436411d11bfa567b4aa68c0c2532e62cd8734a5c68c314ee8115",
+      "format": "audio-kg-arm-terminal/1",
+      "observed": null,
+      "requested_state": "INTERRUPTED",
+      "reservation_sha256": "75596d8b519543aa6ea990ed72ff4e1cd37c6fca5520c05524d798c1647bfb3e",
+      "state": "INTERRUPTED"
+    },
+    "process_exit": 73,
+    "rejections": [
+      "trial not reusable",
+      "trial not reusable",
+      "arm aggregate budget"
+    ],
+    "restart_no_redispatch": true,
+    "scope": "synthetic actual FFT and fixture authority; explicit conservative reconciliation; no production authority, hard deadline or actual crash-cost claim",
+    "subsequent_done": {
+      "evidence_sha256": "2ae94d9bda26c4dcb5fea87599f744ed94505a8d3d3877ead60dc458fcb19f4a",
+      "format": "audio-kg-arm-terminal/1",
+      "observed": {
+        "gpu_bytes": 0,
+        "host_bytes": 42156032,
+        "output_bytes": 15,
+        "provider_calls": 0,
+        "wall_seconds": 1
+      },
+      "requested_state": "DONE",
+      "reservation_sha256": "2e164bc32a36fc045eb3cade92c667581883e05fc2bbc143847e12cef016da25",
+      "state": "DONE"
+    },
+    "third_attempt_rejected": true,
+    "total_actual_fft_calls": 2,
+    "total_stage_rows": 2
+  },
+  "exact_files": 249,
+  "exact_historical_receipt_digests": 21,
+  "exit": 0,
+  "failure": {
+    "acceptedClaims": 0,
+    "actual_observation": {
+      "address_space_limit": 134217728,
+      "exit_code": -9,
+      "payload": null,
+      "per_file_limit": 4096,
+      "status": "TIMEOUT",
+      "stderr_bytes_observed": 0,
+      "stdout_bytes_observed": 0,
+      "stream_cap": 1024,
+      "wait4_peak_rss_bytes": 41082880,
+      "wall_seconds": 1.0021713330061175,
+      "wall_seconds_ceiling": 2
+    },
+    "actual_process_calls": 1,
+    "evidence": {
+      "arm_sha256": "aa0a115179da7c4a8a3cb40432e5e8ad2a5239c1277ea20b8db4725497dce238",
+      "child_sha256": "2f32093b9527a8aa902ef0ee73f795d681bb1f040498d3e474eeb92271bd9e02",
+      "format": "audio-kg-local-failure-evidence/1",
+      "identity": "898320744e05121bf1d86ad527c044f5189c8574e54514730cee90fcf4009e8c",
+      "observed": {
+        "gpu_bytes": 0,
+        "host_bytes": 41082880,
+        "output_bytes": 0,
+        "provider_calls": 0,
+        "wall_seconds": 2
+      },
+      "process": {
+        "address_space_limit": 134217728,
+        "exit_code": -9,
+        "payload": null,
+        "per_file_limit": 4096,
+        "status": "TIMEOUT",
+        "stderr_bytes_observed": 0,
+        "stdout_bytes_observed": 0,
+        "stream_cap": 1024,
+        "wait4_peak_rss_bytes": 41082880,
+        "wall_seconds": 1.0021713330061175,
+        "wall_seconds_ceiling": 2
+      },
+      "recipe_sha256": "3bca66f50fd7bc70ce13d0e78f9fa9c7b8f9939c3265b4baad70513caff30614",
+      "reservation_sha256": "75596d8b519543aa6ea990ed72ff4e1cd37c6fca5520c05524d798c1647bfb3e",
+      "resource_scope": "DIRECT_CHILD_WAIT4_AND_NO_PUBLISHED_PAYLOAD",
+      "status": "FAILED"
+    },
+    "measured_terminal": {
+      "evidence_sha256": "801125aba2bc6d157e0a5c323abeb2da0e413dc4a793006db4e2ec8df6e6d63f",
+      "format": "audio-kg-arm-terminal/1",
+      "observed": {
+        "gpu_bytes": 0,
+        "host_bytes": 41082880,
+        "output_bytes": 0,
+        "provider_calls": 0,
+        "wall_seconds": 2
+      },
+      "requested_state": "FAILED",
+      "reservation_sha256": "75596d8b519543aa6ea990ed72ff4e1cd37c6fca5520c05524d798c1647bfb3e",
+      "state": "FAILED"
+    },
+    "negative_tests": [
+      "trial not reusable",
+      "unknown worker",
+      "arm aggregate budget",
+      "failure evidence pin",
+      "failure terminal authority",
+      "failure terminal anchor",
+      "failure terminal anchor"
+    ],
+    "reopened_readback": true,
+    "reservations": 2,
+    "scope": "synthetic fixture authority, measured trusted local process timeout and separate unknown failure, no production or group resource qualification",
+    "stage_rows": 0,
+    "terminal_sha256": "695fe222a76c156d3ea3f179b9c71c39fc9d8d64178adf00b0c38704492e304a",
+    "unknown_failure_terminal": {
+      "evidence_sha256": "c5a9411d4bf4a8163ae8dc13d1f1d8ea4e89a6221bba6a1ef097fd3bd090f36c",
+      "format": "audio-kg-arm-terminal/1",
+      "observed": null,
+      "requested_state": "FAILED",
+      "reservation_sha256": "2e164bc32a36fc045eb3cade92c667581883e05fc2bbc143847e12cef016da25",
+      "state": "FAILED"
+    }
+  },
+  "format": "audio-kg-r04-p2-02-regression/1",
+  "historical_refs": [
+    "#277/7445281597",
+    "#277/7453489438",
+    "P09A-PROCESS-CRASH-CONTROL-RESULT.json"
+  ],
+  "job": "job_01M961PZ1N00PVQTZGW11KTH78",
+  "limitations": [
+    "Concurrent actual SQLite independent connections and fixture authority; no production or OS aggregate resource guarantee.",
+    "Crash receipt observed=null is unknown; measured timeout direct-child RSS distinct from aggregate cost. No automatic retry, production authority, GPU or provider calls.",
+    "Actual R04 two-child evidence retained separately; fault fixtures do not establish real-song crash or production dispatch."
+  ],
+  "tested_head": "f137e152cb71b5dd647c728c41c5970a6082f036",
+  "tested_tree": "0ddb192c4d970a31b181619c564d57fc703d3258",
+  "two_child_r04": "R04-TWO-CHILD-CONTROL-RESULT.json",
+  "unit_tests": {
+    "budget": 3,
+    "prior_strategy": 3,
+    "total_pass": 6
+  }
+}
