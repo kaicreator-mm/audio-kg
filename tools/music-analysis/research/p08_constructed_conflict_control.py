@@ -33,8 +33,9 @@ def run(root,head):
     snap=encoded.verify(audio,mapping,snapshot,sh,prepared,samples,ph,source,ih,
         authorize_local=lambda x:x==source,verify_intent=verify_intent,max_bytes=1024**2)
     # Snapshot is local and immutable before the two actual chord outputs.
-    original_snapshot=bytes(snapshot);static=r.static(path,s);st=c.canonical(static)
-    supplement=r.supplement(static,s,n.sha(st));su=c.canonical(supplement)
+    original_snapshot=bytes(snapshot);st=c.canonical(r.static(path,s));static=json.loads(st)
+    # Match the actual R04 JSON worker boundary, not in-process tuples.
+    su=c.canonical(r.supplement(static,s,n.sha(st)));supplement=json.loads(su)
     c.need(static["actual_route"]=="FIXED_CQT_CANDIDATE" and supplement["grid_scope"]=="CONSTRUCTED_ORACLE_ONLY","R04 route boundary")
     c.need(static["feature_sha256"]==supplement["feature_sha256"],"shared feature")
     schema=(CONTRACT/"records.schema.json").read_bytes();blobs={};approved={}
