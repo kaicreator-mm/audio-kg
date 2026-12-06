@@ -91,3 +91,7 @@ R6 architecture/output/runtime accepted #237/7440467347; R7 implementation plan 
 
 ### R7 S02 implementation method checkpoint (Builder candidate)
 [Executable output contract and implementation lessons](../architecture/v020/sap-v2/S02-OUTPUT-CONTRACT.md), #248. Actual 9/9 scoped SQLite/identity/coverage tests; separate role fitness, integrity and authority, persist checked descriptor and derive human summary, independent preseal/final identities. Full positive profile and legacy sealed composition remain unqualified. No new musical EXP or Owner decision; R7 topology unchanged.
+
+
+### #237 P05 actual implementation feedback (candidate)
+[Methodology H](../architecture/v020/sap-v2/PIPELINE-ENGINEERING-METHOD.md), [P05 experience successor](../architecture/v020/sap-v2/P05-EXPERIENCE-SUCCESSOR.json), [R04 consumption witness](../architecture/v020/sap-v2/P05-R04-CONSUMPTION-WITNESS-RESULT.json). Original two private local seals, actual one true-reference separation evaluation, scoped validity and exact version evidence; candidate handoff only, no new Owner design decision, no DAG/registry/production promotion.
