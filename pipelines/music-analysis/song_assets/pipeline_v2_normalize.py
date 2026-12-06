@@ -36,7 +36,7 @@ def normalize(plan,anchor,schema,*,read_blob,authorize,verify_receipt):
     validator=Draft202012Validator(json.loads(schema))
     obs=p["observations"];selected=p["selected"]
     c.need(isinstance(obs,list) and len(obs)<=128 and isinstance(selected,dict) and set(selected)<=set(KINDS),"P08 bounded observation set")
-    byid={};events={};payloads={};originals={};coverage=defaultdict(list)
+    byid={};events={};originals={};coverage=defaultdict(list);total_bytes=0;total_events=0
     for row in obs:
         c.need(set(row)=={"id","role","source_sha256","clock","interval","status","reason","receipt_sha256","payload_sha256","method","correlation_group"}
                and isinstance(row["id"],str) and 0<len(row["id"])<=128 and row["id"] not in byid,"P08 observation identity")
@@ -52,7 +52,9 @@ def normalize(plan,anchor,schema,*,read_blob,authorize,verify_receipt):
         c.need(row["status"]=="PARTIAL" or raw is None,"P08 inactive payload")
         c.need(row["status"]!="PARTIAL" or raw is not None,"P08 missing partial payload")
         c.need(callable(verify_receipt) and verify_receipt(row,receipt,raw) is True,"P08 unresolved receipt")
-        byid[oid]=row;payloads[oid]=raw;rr=[]
+        byid[oid]=row;rr=[];seen=set()
+        total_bytes+=len(raw) if raw is not None else 0
+        c.need(total_bytes<=64*1024**2,"P08 aggregate payload bound")
         if role in KINDS and raw is not None:
             c.need(interval is not None and len(raw)<=16*1024**2,"P08 event interval/size")
             for line in raw.splitlines():
@@ -61,8 +63,9 @@ def normalize(plan,anchor,schema,*,read_blob,authorize,verify_receipt):
                 c.need(x["record_type"]=="event" and x["kind"]==KINDS[role] and x["state"] in ("CANDIDATE","MEASURED","AMBIGUOUS"),"P08 event kind/state")
                 lo,hi=x["start_frame"],x["end_frame"];c.bounds(lo,hi,clock)
                 c.need(interval[0]<=lo<interval[1] and (hi is None or hi<=interval[1]),"P08 event outside observation")
-                c.need(x["id"] not in {v["id"] for v in rr},"P08 duplicate original event")
-                rr.append(x)
+                c.need(x["id"] not in seen,"P08 duplicate original event")
+                seen.add(x["id"]);rr.append(x);total_events+=1
+                c.need(total_events<=100000,"P08 aggregate event bound")
             c.need(len(rr)<=100000,"P08 event count")
         events[oid]=rr
         originals[oid]=dict(payload_sha256=row["payload_sha256"],receipt_sha256=row["receipt_sha256"],method=row["method"],correlation_group=row["correlation_group"],interval=interval,status=row["status"],reason=row["reason"],role=role,event_count=len(rr))
@@ -106,13 +109,14 @@ def normalize(plan,anchor,schema,*,read_blob,authorize,verify_receipt):
         normalized[role]=b"".join(c.canonical(x)+b"\n" for x in out)
     # Compare same-track chord labels on intersecting explicit interval only.
     # Other event types require domain-specific comparators, not generic voting.
-    chord_ids=sorted(coverage["chords"])
+    chord_ids=sorted(coverage["chords"]);comparisons=0
     for i,a in enumerate(chord_ids):
         for b in chord_ids[i+1:]:
             aa=[x for x in events[a] if x["value"]["label_state"]=="LABEL" and x["end_frame"] is not None]
             bb=[x for x in events[b] if x["value"]["label_state"]=="LABEL" and x["end_frame"] is not None]
             # Bounded pairwise comparison, reject unbounded candidate combinations.
-            c.need(len(aa)*len(bb)<=1000000,"P08 chord comparison bound")
+            comparisons+=len(aa)*len(bb)
+            c.need(comparisons<=1000000,"P08 chord comparison bound")
             for x in aa:
                 for y in bb:
                     lo=max(x["start_frame"],y["start_frame"]);hi=min(x["end_frame"],y["end_frame"])
