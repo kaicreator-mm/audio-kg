@@ -13,7 +13,7 @@ FIELDS={"status","exit_code","payload","wall_seconds","wall_seconds_ceiling",
         "stream_cap","address_space_limit","per_file_limit"}
 
 def observation(outcome):
-    c.need(isinstance(outcome,dict) and set(outcome)==FIELDS,"failure process fields")
+    c.need(isinstance(outcome,dict) and set(outcome) in (FIELDS,FIELDS|{"retained_new_pcm_bytes"}),"failure process fields")
     status=outcome["status"];code=outcome["exit_code"];elapsed=outcome["wall_seconds"]
     c.need(status in ("TIMEOUT","STREAM_LIMIT","NONZERO_EXIT","INVALID_OUTPUT") and
            outcome["payload"] is None and type(code) is int,"failure process state")
@@ -27,9 +27,12 @@ def observation(outcome):
     cap=outcome["stream_cap"]
     c.need(cap>0 and n<=cap+1 and (n>cap)==(status=="STREAM_LIMIT"),"failure stream accounting")
     c.need(outcome["address_space_limit"]>0 and outcome["per_file_limit"]>0,"failure limit fields")
-    # output_bytes refers to committed canonical payload, not diagnostic stream bytes.
+    # P09 optionally observes retained attempt-local PCM/scratch bytes even
+    # when no canonical payload was committed. Legacy receipts remain exact.
+    retained=outcome.get("retained_new_pcm_bytes",0)
+    c.need(type(retained) is int and retained>=0,"failure retained bytes")
     return dict(wall_seconds=outcome["wall_seconds_ceiling"],host_bytes=outcome["wait4_peak_rss_bytes"],
-                gpu_bytes=0,output_bytes=0,provider_calls=0)
+                gpu_bytes=0,output_bytes=retained,provider_calls=0)
 
 class ProcessFailure(ValueError):
     def __init__(self,outcome):
@@ -39,10 +42,10 @@ class ProcessFailure(ValueError):
 
 def evidence(reservation,outcome):
     r=json.loads(reservation);cost=observation(outcome)
-    return c.canonical(dict(format="audio-kg-local-failure-evidence/1",identity=r["identity_sha256"],
+    return c.canonical(dict(format="audio-kg-local-failure-evidence/"+("2" if "retained_new_pcm_bytes" in outcome else "1"),identity=r["identity_sha256"],
         arm_sha256=r["arm_sha256"],child_sha256=r["child_sha256"],recipe_sha256=r["recipe_sha256"],
         reservation_sha256=b.sha(reservation),status="FAILED",observed=cost,process=outcome,
-        resource_scope="DIRECT_CHILD_WAIT4_AND_NO_PUBLISHED_PAYLOAD"))
+        resource_scope="DIRECT_CHILD_WAIT4_AND_RETAINED_PCM_SCRATCH_NO_PUBLISHED_PAYLOAD" if "retained_new_pcm_bytes" in outcome else "DIRECT_CHILD_WAIT4_AND_NO_PUBLISHED_PAYLOAD"))
 
 def read_failed(db,anchor,identity,reservation_sha,terminal_sha,*,read_blob,verify_terminal):
     """Read only an externally anchored measured failure, not an authority grant."""
