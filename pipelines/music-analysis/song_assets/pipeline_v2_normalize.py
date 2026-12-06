@@ -152,6 +152,8 @@ def normalize(plan,anchor,schema,*,read_blob,authorize,verify_receipt):
         conflicts=conflicts,alignment=alignment,preseal=mapping,quality=dict(independent_music_accuracy="NOT_ASSESSED",
         production="NOT_QUALIFIED",correlated_agreement="NOT_TRUTH",conflict_comparison_scope="EXPLICIT_OVERLAPPING_SAME_VOCABULARY_CHORD_LABELS_ONLY"),acceptedClaims=0)
     if v2:
+        c.need(not coverage["quality"],"P08 quality role is derived, not an input override")
+        report["roles"]["quality"]=dict(status="PARTIAL",observations=[],selected=[],event_count=0,reason="Normalized technical quality; independent accuracy not assessed")
         report["numeric_quality"]=numeric
         report["event_coverage"]={oid:q.event_coverage(events[oid]) for oid in sorted(byid) if byid[oid]["role"] in KINDS}
         report["historical_text"]=historical
