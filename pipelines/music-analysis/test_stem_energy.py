@@ -1,5 +1,6 @@
 import json
 import math
+from pathlib import Path
 import unittest
 from music_algorithms.stem_energy import measure,ROLES
 from music_algorithms.structure import boundary_candidates
@@ -46,7 +47,7 @@ class Tests(unittest.TestCase):
         self.assertEqual([b["boundary_frame"] for b in out],[30,80])
         self.assertEqual(out[0]["track_count"],3)
     def test_real_archived_observations(self):
-        archive=json.load(open("p05_archive.json",encoding="utf8"))
+        archive=json.loads((Path(__file__).resolve().parents[2] / "docs/architecture/v020/sap-v2/P05-FIRST-ADAPTATION-RESULT.json").read_text(encoding="utf8"))
         for row in archive["rows"]:
             x=json.loads(row["raw"]);start,end=x["interval"];rate=x["clock"]["sample_rate_hz"]
             tracks={}
