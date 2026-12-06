@@ -57,11 +57,17 @@ class Normalize(unittest.TestCase):
         s=c.snapshot("1"*64,self.source,self.clock,"2"*64,dict(sha256="3"*64,bytes=10,start_frame=0,end_frame=200,mapping_sha256="4"*64),
             {"old":dict(sha256=a["payload_sha256"],provenance_sha256="5"*64,locator="old")},{"missing":"not available"})
         self.p["preseal"]=dict(snapshot_sha256=self.put(s),supplied={"old":dict(observation_id="a",sha256=a["payload_sha256"])},later={"new":dict(observation_id="b",sha256=b["payload_sha256"])})
-        z=json.loads(self.runplan()[0]);self.assertEqual(set(z["preseal"]["supplied"]),{"old"})
+        def verify(row,receipt,payload):
+            if row["role"]=="preseal_snapshot":return receipt==s and payload is None
+            if row["role"]=="preseal_locator":return row["key"]=="old" and row["original"]==c.load_snapshot(s)["evidence"]["old"] and row["observation"]==a
+            return self.args()["verify_receipt"](row,receipt,payload)
+        z=json.loads(self.runplan(verify_receipt=verify)[0]);self.assertEqual(set(z["preseal"]["supplied"]),{"old"})
+        with self.assertRaisesRegex(ValueError,"preseal authority"):self.runplan(verify_receipt=lambda row,*args:row["role"]!="preseal_snapshot" and verify(row,*args))
+        with self.assertRaisesRegex(ValueError,"locator authority"):self.runplan(verify_receipt=lambda row,*args:row["role"]!="preseal_locator" and verify(row,*args))
         self.p["preseal"]["later"]["missing"]=self.p["preseal"]["later"].pop("new")
-        with self.assertRaisesRegex(ValueError,"shadows unavailable"):self.runplan()
+        with self.assertRaisesRegex(ValueError,"shadows unavailable"):self.runplan(verify_receipt=verify)
         self.p["preseal"]["later"]={};self.p["preseal"]["supplied"]["old"]=dict(observation_id="b",sha256=b["payload_sha256"])
-        with self.assertRaisesRegex(ValueError,"supplied evidence drift"):self.runplan()
+        with self.assertRaisesRegex(ValueError,"supplied evidence drift"):self.runplan(verify_receipt=verify)
     def test_alignment(self):
         mapping=b"native geometry";h=self.put(mapping)
         core=dict(source_sha256=self.source,clock=self.clock,phases={"prepare":"1"*64,"demucs":"2"*64},mapping_sha256=h)
