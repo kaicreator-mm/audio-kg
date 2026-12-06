@@ -1,0 +1,150 @@
+{
+  "format": "audio-kg-p05-sisec18-demucs-reference/1",
+  "disposition": "LIMITED_ACTUAL_REFERENCE_ONE_EXCERPT_ROLE_QUALITY_GAP",
+  "acceptedClaims": 0,
+  "tested_head": "5616884a9a68462d430cfb2e210458af32ad43b4",
+  "scope": "Educational noncommercial research evaluation only. No training, redistribution, source authority, commercial/production rights or full-song qualification.",
+  "source": {
+    "excerpt_record": "https://zenodo.org/records/3270814",
+    "original_corpus": "https://zenodo.org/records/1117372",
+    "dataset_documentation": "https://sigsep.github.io/datasets/musdb.html",
+    "excerpt_license_metadata": "CC BY 4.0",
+    "original_restriction": "MUSDB18 educational use only, no commercial use without express permission of copyright holders; stricter original restrictions retained.",
+    "fixed_selection": [
+      "test/AM Contra - Heart Peripheral.stem.mp4",
+      "test/Al James - Schoolboy Facination.stem.mp4"
+    ],
+    "actual_members": 1,
+    "fetch_commit": "5f010eccf59f9cad59c291a2a929031c522cbf24",
+    "fetch_blob": "2316877f5ebf35309a8de10150f12f95c848bf12",
+    "download_job": "job_01M94ZY91Q00WS74353V4DH1BS",
+    "download_exit": 143,
+    "limitation": "First selected member ZIP CRC32 and SHA256 verified; second timed out. Full ZIP MD5 not checked. No substitution or selection using scores."
+  },
+  "test": {
+    "job": "job_01M9503K7A00NH12961XVQV84J",
+    "actual_exit": 0,
+    "evaluator_blob": "250d0ac3884963ac096fe835389387454ec3e7cc",
+    "metric_blob": "7ba22ed8e289966bccf898d465f30d33f5e4b929",
+    "py_compile": "PASS",
+    "result_sha256": "4b52f9803f039a5962be2a3a4e2e8f51667db160fe1cbf27ac685990c6618ad7",
+    "local_locator": "sisec18-educational.8sD7zO",
+    "environment": "Original worker via SSH; CPU-only CUDA_VISIBLE_DEVICES empty, 4 threads, torch2.7.1+cu118, Demucs4.0.1. Actual Python executable, checkpoint size/hash, coordinate runtime package RECORD hashes and declared Demucs Python file pins verified. GPU became occupied; no lease or GPU execution, no model download.",
+    "recipe": "Apply actual pinned model directly, normalization by mono mean/std, CPU split segment5s, overlap0.25, shifts0; exact sum of four decoded AAC reference stems, not separately compressed mix; original compressed mix mismatch recorded independently. In-memory float output, not production WAV16 CLI path."
+  },
+  "result": {
+    "format": "audio-kg-sisec18-reference-evaluation/1",
+    "scope": "educational evaluation only; fixed test excerpt selection; AAC-decoded references; checkpoint training overlap not established; no commercial or production claim",
+    "model": "955717e8",
+    "checkpoint_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+    "device": "cpu",
+    "threads": 4,
+    "segment_seconds": 5,
+    "shifts": 0,
+    "overlap": 0.25,
+    "model_load_seconds": 0.8817433759977575,
+    "reference_manifest": {
+      "archive_md5_metadata": "dc2bdfac5b46ce742bd60009866758a5",
+      "archive_md5_verified": false,
+      "excerpt_metadata_license": "CC BY 4.0",
+      "original_license": "MUSDB18 educational only; no commercial use without copyright holders permission",
+      "rows": [
+        {
+          "bytes": 1121410,
+          "crc32": "6898d0a8",
+          "local": "reference-01.stem.mp4",
+          "member": "test/AM Contra - Heart Peripheral.stem.mp4",
+          "sha256": "5e0f133467dd04a2de18f994aec8f0bca419de6e7ba6f963bf37c46198444cb8"
+        }
+      ],
+      "selection": "fixed first sorted test member; second download pending",
+      "source": "https://zenodo.org/records/3270814"
+    },
+    "rows": [
+      {
+        "member": "test/AM Contra - Heart Peripheral.stem.mp4",
+        "input_sha256": "5e0f133467dd04a2de18f994aec8f0bca419de6e7ba6f963bf37c46198444cb8",
+        "sample_rate": 44100,
+        "frames": 300032,
+        "channels": 2,
+        "original_aac_mix_relative_residual": 0.004170458867040306,
+        "baseline": {
+          "vocals": {
+            "state": "MEASURED",
+            "db": -3.7597557443464815
+          },
+          "bass": {
+            "state": "MEASURED",
+            "db": -5.746112925797783
+          },
+          "drums": {
+            "state": "MEASURED",
+            "db": -2.4308057207271365
+          },
+          "other": {
+            "state": "MEASURED",
+            "db": -9.107034663281757
+          }
+        },
+        "metrics": {
+          "reconstruction": {
+            "residual_energy": 10.455552956686592,
+            "mix_energy": 14991.127101665865,
+            "relative_residual": 0.0006974494236343801
+          },
+          "reference_state": "REFERENCE_SUPPLIED",
+          "stems": {
+            "vocals": {
+              "si_sdr": {
+                "state": "MEASURED",
+                "db": 10.934513534148849
+              },
+              "reference_energy": 4462.3915515674835,
+              "estimate_energy": 4176.852411656107,
+              "silent_reference_leakage_ratio": null
+            },
+            "bass": {
+              "si_sdr": {
+                "state": "MEASURED",
+                "db": 1.3958010596376265
+              },
+              "reference_energy": 3439.7651332266396,
+              "estimate_energy": 3735.1823460041874,
+              "silent_reference_leakage_ratio": null
+            },
+            "drums": {
+              "si_sdr": {
+                "state": "MEASURED",
+                "db": 6.870425411904705
+              },
+              "reference_energy": 5494.9686597891905,
+              "estimate_energy": 5107.230790823164,
+              "silent_reference_leakage_ratio": null
+            },
+            "other": {
+              "si_sdr": {
+                "state": "MEASURED",
+                "db": -8.18796997863131
+              },
+              "reference_energy": 1919.3230260253606,
+              "estimate_energy": 156.14310682211638,
+              "silent_reference_leakage_ratio": null
+            }
+          },
+          "acceptedClaims": 0
+        },
+        "inference_seconds": 6.388755573992967,
+        "wall_seconds": 7.3800089090073016,
+        "peak_rss_bytes": 1413300224,
+        "acceptedClaims": 0
+      }
+    ],
+    "acceptedClaims": 0
+  },
+  "decision": "Retain historical limited route and independent per-role evidence requirement. Do not infer role fitness from residual. On this single fixed sample, vocals/drums show strong improvement, bass moderate, other very weak (-8.19dB, +0.92dB); do not claim general model accuracy, corpus score, training-set independence, or replace model. One more fixed excerpt and independent corpus/true full-track references remain relevant when accessible. Prior P05 private source and SAP structural validation remain valid within scope; no promotion.",
+  "limitations": [
+    "Only 300032 stereo frames at 44100 Hz (6.803s), one fixed test excerpt; AAC-decoded reference signals rather than lossless raw masters. No proof of checkpoint training independence.",
+    "CPU direct apply_model inference not CUDA/production CLI parity or end-to-end pipeline qualification; no estimated stems committed or redistributed.",
+    "Original active #250 writer claim unchanged, no registry promotion, no CI, no merge."
+  ]
+}
