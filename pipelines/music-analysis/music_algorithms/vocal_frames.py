@@ -5,12 +5,17 @@ from music_algorithms.pitch import pyin_frames
 from music_algorithms.voiced_descriptor import select
 
 
-def observe(samples, rate):
+def observe(samples, rate, *, minimum_rms=0.0):
     """One pYIN call per eligible second; preserve separate validity masks.
 
     Frame supports are half-open analysis-rate sample intervals, not source
     clock timestamps or note boundaries. No interpolation through abstention.
+    The caller may declare a source-appropriate absolute RMS floor; default
+    zero preserves existing behavior for unspecified PCM precision.
     """
+    if (isinstance(minimum_rms, bool) or not isinstance(minimum_rms, (int, float))
+            or not np.isfinite(minimum_rms) or not 0 <= minimum_rms <= 1):
+        raise ValueError("minimum RMS in linear full-scale units")
     x = np.asarray(samples)
     if (type(rate) is not int or rate != 16000 or x.ndim != 2
             or x.shape[1] not in (1, 2) or x.dtype != np.dtype('<f4')
@@ -24,6 +29,9 @@ def observe(samples, rate):
         if ratio is None or ratio < .1:
             hz, mask = np.zeros(28), np.zeros(28, dtype=bool)
             reason = 'SILENCE_OR_MONO_CANCELLATION'
+        elif projection["mean_square_mono"] <= minimum_rms**2:
+            hz, mask = np.zeros(28), np.zeros(28, dtype=bool)
+            reason = "BELOW_MINIMUM_RMS"
         else:
             hz, mask = pyin_frames(mono, rate)
             reason = 'CANDIDATE' if mask.mean() >= .5 else 'INSUFFICIENT_VOICING'
@@ -38,7 +46,7 @@ def observe(samples, rate):
         rows.append(dict(start_frame=a, end_frame=a+rate,
                          f0=float(np.median(hz[mask])) if pv else None,
                          voiced_coverage=coverage, reason=reason,
-                         projection=projection, pitch_valid=pv,
+                         projection=projection, minimum_rms=float(minimum_rms), pitch_valid=pv,
                          descriptor_valid=dv, descriptor_support=support,
                          frames=frames))
         descriptors.append(d if dv else np.zeros(24))
