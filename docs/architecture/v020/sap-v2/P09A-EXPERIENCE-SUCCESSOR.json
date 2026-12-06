@@ -1,0 +1,136 @@
+{
+  "format": "audio-kg-experience-successor-batch/1",
+  "base_experience_count": 44,
+  "proposed_entries": [
+    {
+      "id": "P09A-EXP-01",
+      "category": "durable execution recovery",
+      "observation": "Actual hard exit 73 after FFT payload committed, before measurement/terminal; reopened SQLite has one stage and RESERVED. Replay rejected without extra FFT; explicit INTERRUPTED null observation retains charge; separate child executes once; third rejected on original aggregate cap. DONE child reuse identical. Actual two calls/two stages/two reservations.",
+      "rule": "Extend EXP35/41/44: distinguish committed computation, durable reservation and authenticated terminal. Never promote orphan payload to DONE or automatically redispatch, never replace unknown measurement with zero or refund uncertain spend. Recover by explicit owner-bound terminal reconciliation; retain original chain and charge across process death; allow a different preadmitted child only within remaining budget. Test real process-death window with reopened storage and a durable side-effect count, not just mocked exceptions.",
+      "limitations": "Synthetic actual FFT, fixture authority; actual one process-death point, no production authority, automatic reconciliation, actual interrupted cost, hard enforcement or full runtime qualification.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "db8663c1636f9c9f3799019903010a9df4b8464a",
+        "job_01M951CEM700CFSECSSXTVX69S EXIT0"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P09A/P09/R04 bounded invocation and restart",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/pipeline_v2_trial_budget.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_trial_invoke.py",
+        "tools/music-analysis/research/p09a_process_crash_control.py"
+      ],
+      "legacy_refs": [
+        "EXP35",
+        "EXP41",
+        "EXP44"
+      ]
+    },
+    {
+      "id": "P09A-EXP-02",
+      "category": "exact execution assets",
+      "observation": "First exact snapshot selected Python files only, import failed before computation because existing profiles/my.json was absent. Second exact snapshot included Python, JSON, SQL and passed with 99 verified blobs.",
+      "rule": "Extend EXP33/44: capture non-code runtime dependencies (profiles, DDL, schemas, fixtures) with actual source tree and preflight the actual entry; retain initial failure, repair missing assets, rerun. Do not classify a syntax-only pass or packaging failure as product runtime result.",
+      "limitations": "One missing profile in temporary test packaging, not defect in P09A source.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "db8663c1636f9c9f3799019903010a9df4b8464a",
+        "job_01M951B7H300T8S152NPTXQ5BP EXIT1",
+        "job_01M951CEM700CFSECSSXTVX69S EXIT0"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "exact test snapshots and local/CI runtime preflight",
+      "execution_assets": [
+        "tools/music-analysis/research/p09a_process_crash_control.py",
+        "pipelines/music-analysis/profiles/my.json"
+      ],
+      "legacy_refs": [
+        "EXP33",
+        "EXP44"
+      ]
+    },
+    {
+      "id": "P09A-EXP-03",
+      "category": "actual resource limits and output integrity",
+      "observation": "First actual RLIMIT_FSIZE case requested 8192 bytes with cap4096 but process exited0 after short write. Explicit write-length check rejected incomplete write; separate short-write control retained DONE with 4096 bytes. Subsequent eight real subprocess tests passed; actual FFT via existing SQLite 0.183s, timeout 1.002s with SIGKILL, exact DONE reuse and two reservations/one stage, third denied before execution. FAILED ledger observed=null while separate subprocess observations exist.",
+      "rule": "Extend EXP33/35/40/44: distinguish admitted budget, actual enforcement scope, observed resource metrics, terminal outcome and artifact completeness. Per-process virtual address, per-file and transport limits are not aggregate RSS/disk caps. Deadline triggers group termination and record actual cleanup time, not a claim of instantaneous kill. Validate short writes and actual asset bytes independently of process exit. Preserve measured failure evidence distinct from unknown ledger cost; no automatic refund or promotion. Require an authorized recipe/command binding before production invocation.",
+      "limitations": "Trusted Linux subprocess fixture, not malicious sandbox, cgroup, full descendant accounting or whole-pipeline resource qualification. Failure observation is supplemental, not yet bound to FAILED terminal. No GPU/provider or private source use.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "165dedfec0b410184a572e04ae1a678aa2da42a4",
+        "job_01M951RF8Q00E5XARGJFWAZBB8 EXIT1",
+        "job_01M951SR0F00D2MJFAR66NFS5R EXIT0",
+        "job_01M951X3KK001RXRBQ1GD531VF EXIT0"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P09A/P09 local callable invocation, resource enforcement and asset readback",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/pipeline_v2_local_process.py",
+        "pipelines/music-analysis/test_pipeline_v2_local_process.py",
+        "tools/music-analysis/research/p09a_local_process_ledger_control.py"
+      ],
+      "legacy_refs": [
+        "EXP33",
+        "EXP35",
+        "EXP40",
+        "EXP44"
+      ]
+    },
+    {
+      "id": "P09A-EXP-04",
+      "category": "failure observation and terminal evidence",
+      "observation": "Earlier actual timeout had direct process observation but FAILED observed=null. New typed failure path recorded actual 1.001997s/40579072B and ceil2s in existing terminal; evidence bound to arm, child, recipe, identity and reservation. Actual ledger reopen and external evidence bytes verified; unknown failure remains null; two charges, zero successful stages; repeated failure and aggregate overbudget denied, four readback tamper/authority/anchor negatives.",
+      "rule": "Extend EXP35/40/44 and P09A-EXP-01/03: preserve known failed-execution cost separately from unknown; authenticate measured failure with exact attempt/recipe/reservation and immutable terminal, verify observed fields from exact evidence bytes on readback. Distinguish actual elapsed from conservative rounded charge and published payload bytes from diagnostic/scratch bytes. Never turn failed payload into success cache, release uncertain spend, or equate typed error with authority. Reuse existing terminal and ledger, no second resource-accounting service.",
+      "limitations": "Actual one timeout and unknown error under synthetic fixture authority; direct-child observation, no aggregate cap, production command binding or independent actual measured overrun control; test-only evidence storage.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "8ee51144c11aa3ee522c2dab0e45c1e9d61fe981",
+        "job_01M952Y5C100TJXQGZVH9JNRK5 EXIT0"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P09A/P09/R04 measured failures and recovery, resource accounting and terminal consumption",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/pipeline_v2_trial_failure.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_trial_invoke.py",
+        "tools/music-analysis/research/p09a_measured_failure_control.py"
+      ],
+      "legacy_refs": [
+        "EXP35",
+        "EXP40",
+        "EXP44",
+        "P09A-EXP-01",
+        "P09A-EXP-03"
+      ]
+    },
+    {
+      "id": "P09A-EXP-05",
+      "category": "registered algorithm composition and verified reuse",
+      "observation": "Actual existing P04 LIMITED acoustic capability on original 8s vocadito PCM16 recording: actual registry/evaluation/code and dependency bytes resolved through existing binder, fixed worker recipe/source/clock/runtime; independent direct NumPy RMS and peak 8/8 exact each. Two separate scoped executions, 0.364s then 0.358s; each one actual process, one reservation and stage; cache and DB reopen reuse without new process. Final added terminal evidence tamper rejected; numeric rows identical.",
+      "rule": "Extend EXP32/35/40/44: qualify a real registered capability through its actual entrypoint, not merely a synthetic callback or record ID. Bind actual upstream source/dependency/evaluation bytes, source geometry, recipe and runtime to the attempt; preserve exact cross-task pins until owning integration. Measure and verify actual output against independent computation. Cache reuse requires authenticated terminal, evidence bytes and payload digest, not only DONE or an existing stage. Keep limited capability scope separate from production admission.",
+      "limitations": "One deterministic bounded PCM16 route, original public reference and fixture authority. Exact selected cross-head overlay is not merged-tree proof. Python and NumPy RECORD identity not full transitive runtime verification. No real I/P/R04 production decision or GPU/provider.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "ac180d49422bdc02ae469a574c0b266d2ce1cece",
+        "job_01M953JQAR00JQW5AEAQZDHHRE EXIT0",
+        "job_01M953P8BY0054F08PGK0PS199 EXIT0"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P09A/P09/R04 registered tool execution and cache consumption",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/pipeline_v2_registered_acoustic.py",
+        "tools/music-analysis/research/p09a_registered_acoustic_control.py",
+        "pipelines/music-analysis/song_assets/scoped_module_binding.py"
+      ],
+      "legacy_refs": [
+        "EXP32",
+        "EXP35",
+        "EXP40",
+        "EXP44",
+        "P09A-EXP-01",
+        "P09A-EXP-04"
+      ]
+    }
+  ],
+  "acceptedClaims": 0,
+  "publication": "task-owned candidate successor, reconcile with canonical ledger and other staged entries at owning integration; no global EXP ID allocation"
+}
