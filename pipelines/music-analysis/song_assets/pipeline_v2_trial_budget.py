@@ -14,6 +14,9 @@ import pipeline_v2_trial as trial
 import pipeline_v2_qualification as q
 
 FORMAT="audio-kg-qualification-arm/1"
+P09_FORMAT="audio-kg-qualification-arm/2"
+# P09 bounds apply across child, interval and recipe identity changes.
+# Keep historical /1 arms and their receipts readable unchanged.
 KEYS=("wall_seconds","host_bytes","gpu_bytes","output_bytes","provider_calls")
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def budget(v):
@@ -47,7 +50,7 @@ def initialize(db):
 
 def _arm(raw,anchor,path,read_blob,admit_arm):
     obj=q.pinned_object(raw,anchor)
-    c.need(obj.get("format")==FORMAT and obj.get("kind")=="QUALIFICATION_ARM"
+    c.need(obj.get("format") in (FORMAT,P09_FORMAT) and obj.get("kind")=="QUALIFICATION_ARM"
            and set(obj)=={"format","kind","source","arm_ref","authority_sha256","children","budget"}
            and c.canonical(obj)==raw,"arm identity")
     c.need(isinstance(obj["arm_ref"],str) and obj["arm_ref"].strip(),"arm reference")
@@ -86,6 +89,8 @@ def reserve(db,raw,anchor,path,child,child_sha,identity,expected_head,*,read_blo
     c.need(child_sha in obj["children"] and c.pin(identity),"child/attempt outside arm")
     ch=trial.authorize(child,child_sha,path,read_blob=read_blob,admit=admit_child)
     c.need(ch["source"]==obj["source"],"child source mismatch")
+    if obj["format"]==P09_FORMAT:
+        c.need(ch["authority_sha256"]==obj["authority_sha256"],"P09 child authority mismatch")
     costs=budget(ch["budget"])
     request=dict(arm_sha256=anchor,child_sha256=child_sha,identity_sha256=identity,
                  stage=ch["stage"],recipe_sha256=ch["recipe_sha256"],reserved=costs)
@@ -98,15 +103,19 @@ def reserve(db,raw,anchor,path,child,child_sha,identity,expected_head,*,read_blo
             c.need(all(r[k]==v for k,v in request.items()),"attempt identity conflict")
             return old[0],False
         c.need(head==expected_head,"stale arm head")
-        used=dict.fromkeys(KEYS,0);seq=0;prior=None
+        used=dict.fromkeys(KEYS,0);seq=0;prior=None;attempts=[]
         for number,h,body,state in db.execute("SELECT sequence,receipt,body,state FROM sap_v2_trial_reservation WHERE arm=? ORDER BY sequence",(anchor,)):
             r=json.loads(body)
             c.need(number==seq+1 and r["previous_sha256"]==prior and sha(body)==h,"reservation chain drift")
             c.need(state!="OVERRUN","arm has resource overrun")
             for k in KEYS:used[k]+=budget(r["reserved"])[k]
-            seq=number;prior=h
+            attempts.append(r);seq=number;prior=h
         c.need(prior==head,"arm head drift")
         c.need(all(used[k]+costs[k]<=obj["budget"][k] for k in KEYS),"arm aggregate budget")
+        if obj["format"]==P09_FORMAT:
+            same=[v for v in attempts if v["stage"]==ch["stage"]]
+            c.need(len(same)<(2 if ch["stage"] in ("demucs","mix_cpu","stem_cpu") else 1),"P09 stage attempt bound")
+            c.need(all(v["child_sha256"]!=child_sha and v["recipe_sha256"]!=ch["recipe_sha256"] for v in same),"P09 child/recipe already reserved")
         body=c.canonical(dict(format="audio-kg-arm-reservation/1",sequence=seq+1,previous_sha256=head,**request))
         receipt=sha(body)
         db.execute("INSERT INTO sap_v2_trial_reservation VALUES(?,?,?,?,?,'RESERVED',NULL)",(anchor,identity,seq+1,receipt,body))
