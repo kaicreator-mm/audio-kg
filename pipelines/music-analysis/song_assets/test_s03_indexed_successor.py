@@ -1,5 +1,5 @@
 """Actual synthetic PCM -> P08 staged -> S03 successor index regression."""
-import pathlib,tempfile,unittest,json
+import pathlib,tempfile,unittest,json,sqlite3
 import numpy as np
 import soundfile as sf
 import sap
@@ -42,4 +42,11 @@ class Successor(unittest.TestCase):
             f=dest/"assets/intervals.jsonl";old=f.read_bytes();f.write_bytes(old+b"x")
             with self.assertRaisesRegex(ValueError,"artifact bytes"):reopen()
             f.write_bytes(old);self.assertEqual(reopen(),res)
+            # Recompute the self-hash after unauthorized semantic mutation;
+            # consistency alone must not pass expected projection readback.
+            dbpath=dest/"manifest.sqlite"
+            with sqlite3.connect(dbpath) as db:
+                db.execute("UPDATE component SET reason=? WHERE key=?",("altered reason","intervals"))
+                db.execute("UPDATE package SET build_id=?",(sap.build_identity(db),))
+            with self.assertRaisesRegex(ValueError,"component state"):reopen()
 if __name__=="__main__":unittest.main()
