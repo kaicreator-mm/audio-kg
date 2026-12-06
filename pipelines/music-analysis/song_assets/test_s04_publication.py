@@ -61,7 +61,7 @@ class Publication(unittest.TestCase):
             finally:db.close()
             fake=root/"downgrade";shutil.copytree(final,fake)
             sd=sap.read_json(fake/"seal.json");sd["format"]="audio-kg-sap-seal/1"
-            sap.put_json(fake/"seal.json",sd)
+            (fake/"seal.json").write_bytes(sap.canonical(sd))
             with self.assertRaisesRegex(ValueError,"version mismatch"):sap.verify(fake)
             self.assertEqual(reopen(),res)
 if __name__=="__main__":unittest.main()
