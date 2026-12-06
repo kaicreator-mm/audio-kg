@@ -40,7 +40,7 @@ def worker(stage,path,root,source,scope,prior,binding):
         rr,y=pcm.resample(root,raw,x,sha(raw),source,22050,authorize=auth)
         lo,hi=scope["start_frame"],scope["end_frame"]
         observed=json.loads(mix.analyze(root,path,raw,sha(raw),rr,sha(rr),source,lo,hi,binding,sha(binding),
-            authorize_source=auth,authorize_adaptation=lambda b,s,a,z:b==binding and s==source and (a,z)==(lo,hi)))
+            authorize_source=auth,authorize_adaptation=lambda b,s,a,z:b==binding and s==source and (a,z)==(lo,hi),allowed_route="FIXED_CQT_CANDIDATE"))
         # Only previously limited fixed route (or explicit cancellation) is
         # consumable in this slice; never promote adaptive candidate output.
         c.need(observed["route"] in (None,"FIXED_CQT_CANDIDATE"),"P09 route outside limited qualification")
@@ -76,23 +76,50 @@ def validate(stage,root,path,source,scope,z,prior,binding,authorize):
     quality.numeric("acoustic",asset,[lo,hi],scope["clock"])
     return True
 
+def check_recipe(obj,scope,impl,evidence,binding,read_blob):
+    raw=read_blob(obj["recipe_sha256"])
+    c.need(isinstance(raw,bytes) and sha(raw)==obj["recipe_sha256"],"P09 recipe pin")
+    z=json.loads(raw);stage=obj["stage"]
+    c.need(c.canonical(z)==raw and z["format"]=="audio-kg-p09-native-recipe/1" and z["stage"]==stage
+        and z["source"]==obj["source"] and z["scope"]==scope and z["implementation_sha256"]==impl and z["acceptedClaims"]==0
+        and z["binding_sha256"]==sha(binding) and z["route"]==("NATIVE_DECODE" if stage=="prepare" else "FIXED_CQT_CANDIDATE"),"P09 recipe scope")
+    c.need(set(evidence)=={z[k] for k in ("binding_sha256","r04_index_sha256","r04_matched_receipt_sha256")},"P09 evidence selection")
+    c.need(z["assets"] and all((ROOT/p).resolve().is_relative_to(ROOT) and c.file_sha(ROOT/p)==h for p,h in z["assets"].items()),"P09 recipe implementation assets")
+    for h in evidence:
+        v=read_blob(h);c.need(isinstance(v,bytes) and sha(v)==h,"P09 recipe evidence pin")
+    index=json.loads(read_blob(z["r04_index_sha256"]));combo=index["records"]["COMBO-R04-MATCHED@1"]
+    c.need(combo["state"]=="LIMITED" and combo["scope"]=="RETAINED_LOCAL" and z["r04_matched_receipt_sha256"]=="0ebf0f04afbdecf02c4ba1aea171efca7ca756d1f5311904bb0a5462f0cf32bd","P09 limited matched route")
+    return z
+
+def scratch_inventory(root):
+    root=P(root);c.need(root.is_dir() and not root.is_symlink(),"P09 private PCM root")
+    result={}
+    for p in root.iterdir():
+        c.need(p.is_file() and not p.is_symlink() and (p.name.endswith(".f32le") or p.name.startswith(".pcm-")),"P09 unexpected PCM scratch")
+        result[p.name]=(p.stat().st_size,c.file_sha(p))
+    return result
+
+def retained_bytes(before,after):
+    c.need(all(after.get(k)==v for k,v in before.items()),"P09 prior PCM changed")
+    return sum(v[0] for k,v in after.items() if k not in before)
+
 def invoke(db,root,path,arm,anchor,child,ch,scope,impl,evidence,prior,prerequisites,head,*,read_blob,put,admit_arm,admit_child,admit_attempt,verify_inputs,verify_terminal,authorize_source,binding,observe):
     obj=json.loads(child);source=obj["source"];stage=obj["stage"];cost=obj["budget"]
     c.need(stage in ("prepare","mix_cpu") and cost["gpu_bytes"]==cost["provider_calls"]==0 and sha(WORKER.read_bytes())==impl,"P09 fixed native CPU worker")
     c.need(callable(authorize_source) and authorize_source(source) is True,"P09 source authority")
     c.need((stage=="prepare" and prior is None and not prerequisites) or
            (stage=="mix_cpu" and prior is not None and prerequisites.get("prepare_payload")==sha(c.canonical(prior))),"P09 stage dependency")
+    check_recipe(obj,scope,impl,evidence,binding,read_blob)
     args=dict(read_blob=read_blob,admit_arm=admit_arm,admit_child=admit_child)
     inp=trial.inputs(arm,anchor,child,ch,path,scope,impl,evidence,prerequisites,**args)
     identity=unified.identity(trial.NAME,inp);runs=[]
     def run():
-        before={p.name:p.stat().st_size for p in P(root).glob("*.f32le")}
+        before=scratch_inventory(root)
         env=dict(os.environ,CUDA_VISIBLE_DEVICES="",OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1",NUMBA_NUM_THREADS="1",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
         out=run_json([sys.executable,str(WORKER),"worker",stage,str(path),str(root),c.canonical(source).decode(),c.canonical(scope).decode(),
             c.canonical(prior).decode(),binding.decode()],cwd=ROOT,env=env,limits=Limits(cost["wall_seconds"],cost["host_bytes"],1024**2,64*1024**2))
-        after={p.name:p.stat().st_size for p in P(root).glob("*.f32le")}
-        c.need(all(after.get(k)==v for k,v in before.items()),"P09 prior PCM changed")
-        out["retained_new_pcm_bytes"]=sum(v for k,v in after.items() if k not in before)
+        after=scratch_inventory(root)
+        out["retained_new_pcm_bytes"]=retained_bytes(before,after)
         runs.append(out);observe(out)
         if out["status"]!="DONE":raise failure.ProcessFailure(out)
         return out["payload"]
