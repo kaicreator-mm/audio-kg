@@ -1,0 +1,205 @@
+{
+  "format": "audio-kg-technical-assets/1",
+  "owner": "R03Q",
+  "records": [
+    {
+      "id": "IMPL-R03Q-PRESEAL",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "PRESEAL",
+      "scope": "Actual synthetic S02 request and strict response validation, no dispatch or real source authority.",
+      "refs": {
+        "algorithms": [
+          "ALG-SEMANTIC@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/song_assets/r03q_combined.py",
+          "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+          "blob": "8c74066bee5e2521b795db04b782b32284eb9345"
+        },
+        {
+          "path": "pipelines/music-analysis/song_assets/sap_v2_contract.py",
+          "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+          "blob": "747f17ad74f34636687fc8657ca7226354ff6ff0"
+        },
+        {
+          "path": "docs/architecture/v020/sap-v2/R03Q-COMBINED-RESPONSE.schema.json",
+          "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+          "blob": "c9a9d57215d3b0cf2bdb7d614e765f1f6f4f58fc"
+        },
+        {
+          "path": "docs/architecture/v020/sap-v2/R03Q-COMBINED-AUDIO-PROMPT.md",
+          "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+          "blob": "8e446ed2497bc9c4d6ef7b6dd8d49e9362082a14"
+        }
+      ],
+      "entry": "prepare",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "R03Q:preseal-interface-1"
+      ]
+    },
+    {
+      "id": "CAP-R03Q-PRESEAL",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "PRESEAL",
+      "scope": "Actual synthetic S02 request and strict response validation, no dispatch or real source authority.",
+      "roles": [
+        "lyrics",
+        "sections",
+        "activity",
+        "expression",
+        "review",
+        "adaptation",
+        "song_knowledge"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R03Q-PRESEAL@1"
+        ]
+      },
+      "evidence": [
+        "R03Q:preseal-interface-1"
+      ],
+      "reason": "Fixture contract and candidate evidence only, no production role or actual audio qualification."
+    },
+    {
+      "id": "IMPL-R03Q-COMPONENT-IMPORT",
+      "version": 1,
+      "kind": "IMPLEMENTATION",
+      "state": "PRESENT",
+      "title": "COMPONENT-IMPORT",
+      "scope": "Actual synthetic independent child import and staged consumer readback, no canonical event or role promotion.",
+      "refs": {
+        "algorithms": [
+          "ALG-SEMANTIC@1"
+        ]
+      },
+      "assets": [
+        {
+          "path": "pipelines/music-analysis/song_assets/r03q_component_import.py",
+          "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+          "blob": "38612884fbf06de13b87ce185ac03d01500cb53d"
+        },
+        {
+          "path": "pipelines/music-analysis/song_assets/r03q_combined.py",
+          "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+          "blob": "8c74066bee5e2521b795db04b782b32284eb9345"
+        },
+        {
+          "path": "pipelines/music-analysis/song_assets/sap_v2_contract.py",
+          "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+          "blob": "747f17ad74f34636687fc8657ca7226354ff6ff0"
+        },
+        {
+          "path": "docs/architecture/v020/sap-v2/R03Q-COMBINED-RESPONSE.schema.json",
+          "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+          "blob": "c9a9d57215d3b0cf2bdb7d614e765f1f6f4f58fc"
+        }
+      ],
+      "entry": "inspect",
+      "license_state": "UNRESOLVED",
+      "runtime_state": "SCOPED_TESTED",
+      "evidence": [
+        "R03Q:component-import-1"
+      ]
+    },
+    {
+      "id": "CAP-R03Q-COMPONENT-IMPORT",
+      "version": 1,
+      "kind": "CAPABILITY",
+      "state": "LIMITED",
+      "title": "COMPONENT-IMPORT",
+      "scope": "Actual synthetic independent child import and staged consumer readback, no canonical event or role promotion.",
+      "roles": [
+        "lyrics",
+        "sections",
+        "activity",
+        "expression",
+        "review",
+        "adaptation",
+        "song_knowledge"
+      ],
+      "refs": {
+        "implementations": [
+          "IMPL-R03Q-COMPONENT-IMPORT@1"
+        ]
+      },
+      "evidence": [
+        "R03Q:component-import-1"
+      ],
+      "reason": "Fixture contract and candidate evidence only, no production role or actual audio qualification."
+    }
+  ],
+  "roles": {
+    "lyrics": {
+      "capabilities": [
+        "CAP-R03Q-PRESEAL@1",
+        "CAP-R03Q-COMPONENT-IMPORT@1"
+      ],
+      "gap": "Audio route BLOCKED; interface/retained text only, actual role fitness NOT_ASSESSED."
+    },
+    "sections": {
+      "capabilities": [
+        "CAP-R03Q-PRESEAL@1",
+        "CAP-R03Q-COMPONENT-IMPORT@1"
+      ],
+      "gap": "Audio route BLOCKED; interface/retained text only, actual role fitness NOT_ASSESSED."
+    },
+    "activity": {
+      "capabilities": [
+        "CAP-R03Q-PRESEAL@1",
+        "CAP-R03Q-COMPONENT-IMPORT@1"
+      ],
+      "gap": "Audio route BLOCKED; interface/retained text only, actual role fitness NOT_ASSESSED."
+    },
+    "expression": {
+      "capabilities": [
+        "CAP-R03Q-PRESEAL@1",
+        "CAP-R03Q-COMPONENT-IMPORT@1"
+      ],
+      "gap": "Audio route BLOCKED; interface/retained text only, actual role fitness NOT_ASSESSED."
+    },
+    "review": {
+      "capabilities": [
+        "CAP-R03Q-PRESEAL@1",
+        "CAP-R03Q-COMPONENT-IMPORT@1"
+      ],
+      "gap": "Audio route BLOCKED; interface/retained text only, actual role fitness NOT_ASSESSED."
+    },
+    "adaptation": {
+      "capabilities": [
+        "CAP-R03Q-PRESEAL@1",
+        "CAP-R03Q-COMPONENT-IMPORT@1"
+      ],
+      "gap": "Audio route BLOCKED; interface/retained text only, actual role fitness NOT_ASSESSED."
+    },
+    "song_knowledge": {
+      "capabilities": [
+        "CAP-R03Q-PRESEAL@1",
+        "CAP-R03Q-COMPONENT-IMPORT@1"
+      ],
+      "gap": "Audio route BLOCKED; interface/retained text only, actual role fitness NOT_ASSESSED."
+    }
+  },
+  "evaluations": [
+    {
+      "id": "R03Q:preseal-interface-1",
+      "receipt_sha256": "552da6d0f160d002453f2a79e8e4bd123090af4e1704fdc020d48f7c04d74a86",
+      "scope": "Actual synthetic S02 request and strict response validation, no dispatch or real source authority.",
+      "result": "LIMITED"
+    },
+    {
+      "id": "R03Q:component-import-1",
+      "receipt_sha256": "010df4bb931b235f0e9e3de2047918fe5d0301721c669c0ea7a7541b23a6a1b5",
+      "scope": "Actual synthetic independent child import and staged consumer readback, no canonical event or role promotion.",
+      "result": "LIMITED"
+    }
+  ]
+}

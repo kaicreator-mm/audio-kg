@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R03Q combined preseal response candidate, not production",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "audio-kg-r03q-combined-response/1"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "audio_access": {
+      "enum": [
+        "DECLARED",
+        "NOT_ACCESSIBLE",
+        "UNKNOWN"
+      ]
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lyrics": {
+          "$ref": "#/$defs/section"
+        },
+        "sections": {
+          "$ref": "#/$defs/section"
+        },
+        "arrangement": {
+          "$ref": "#/$defs/section"
+        },
+        "expression": {
+          "$ref": "#/$defs/section"
+        },
+        "song_knowledge": {
+          "$ref": "#/$defs/section"
+        }
+      },
+      "required": [
+        "lyrics",
+        "sections",
+        "arrangement",
+        "expression",
+        "song_knowledge"
+      ]
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "composition": {
+          "$ref": "#/$defs/section"
+        },
+        "harmony": {
+          "$ref": "#/$defs/section"
+        },
+        "rhythm": {
+          "$ref": "#/$defs/section"
+        },
+        "lyrics": {
+          "$ref": "#/$defs/section"
+        },
+        "lyric_melody": {
+          "$ref": "#/$defs/section"
+        },
+        "vocal": {
+          "$ref": "#/$defs/section"
+        },
+        "arrangement": {
+          "$ref": "#/$defs/section"
+        },
+        "structure": {
+          "$ref": "#/$defs/section"
+        },
+        "production": {
+          "$ref": "#/$defs/section"
+        },
+        "style": {
+          "$ref": "#/$defs/section"
+        },
+        "overall": {
+          "$ref": "#/$defs/section"
+        }
+      },
+      "required": [
+        "composition",
+        "harmony",
+        "rhythm",
+        "lyrics",
+        "lyric_melody",
+        "vocal",
+        "arrangement",
+        "structure",
+        "production",
+        "style",
+        "overall"
+      ]
+    },
+    "adaptation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "CANDIDATE",
+            "ABSTAIN"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "plans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/plan"
+          },
+          "minItems": 0,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "plans"
+      ]
+    },
+    "acceptedClaims": {
+      "const": 0
+    }
+  },
+  "required": [
+    "format",
+    "request_sha256",
+    "source_sha256",
+    "audio_access",
+    "components",
+    "dimensions",
+    "adaptation",
+    "acceptedClaims"
+  ],
+  "$defs": {
+    "reference": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "SUPPLIED"
+            },
+            "evidence_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "evidence_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "AUDIO_DECLARED"
+            },
+            "start_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "end_seconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "start_seconds",
+            "end_seconds"
+          ]
+        }
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "text",
+        "evidence"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "CANDIDATE",
+            "ABSTAIN"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "minItems": 0,
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "items"
+      ]
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "COVER",
+            "CROSS_LANGUAGE_COVER",
+            "REARRANGEMENT"
+          ]
+        },
+        "target_language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "change": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "expected_effect": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "constraints": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "risk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "kind",
+        "target_language",
+        "change",
+        "expected_effect",
+        "constraints",
+        "risk",
+        "evidence"
+      ]
+    }
+  }
+}
