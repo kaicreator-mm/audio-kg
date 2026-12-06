@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 import librosa
 import numpy as np
-from music_algorithms import pitch, vocal_frames as f
+from music_algorithms import pitch, pitch_frames, vocal_frames as f
 
 
 class SharedFramesTest(unittest.TestCase):
@@ -16,7 +16,7 @@ class SharedFramesTest(unittest.TestCase):
         m = v & np.isfinite(hz)
         expected = dict(f0=float(np.median(hz[m])), voiced_coverage=float(m.mean()))
         self.assertEqual(pitch.estimate_pyin(self.x,16000),expected)
-        with patch.object(f,'pyin_frames',wraps=pitch.pyin_frames) as p:
+        with patch.object(f,'pyin_frames',wraps=pitch_frames.pyin_frames) as p:
             rows, d, pv, dv = f.observe(self.x[:,None],16000)
         self.assertEqual(p.call_count,1)
         self.assertEqual({k:rows[0][k] for k in expected},expected)
@@ -38,7 +38,7 @@ class SharedFramesTest(unittest.TestCase):
 
     def test_cancellation_and_two_seconds(self):
         x=np.concatenate([np.column_stack([self.x,-self.x]),np.column_stack([self.x,self.x])])
-        with patch.object(f,'pyin_frames',wraps=pitch.pyin_frames) as p:
+        with patch.object(f,'pyin_frames',wraps=pitch_frames.pyin_frames) as p:
             rows,d,pv,dv=f.observe(x,16000)
         self.assertEqual(p.call_count,1); self.assertEqual(pv.tolist(),[False,True])
         self.assertEqual(dv.tolist(),[False,True]); self.assertIsNone(rows[0]['f0'])
