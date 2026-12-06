@@ -62,6 +62,7 @@ class Publication(unittest.TestCase):
             fake=root/"downgrade";shutil.copytree(final,fake)
             sd=sap.read_json(fake/"seal.json");sd["format"]="audio-kg-sap-seal/1"
             (fake/"seal.json").write_bytes(sap.canonical(sd))
-            with self.assertRaisesRegex(ValueError,"version mismatch"):sap.verify(fake)
+            with self.assertRaisesRegex(ValueError,"markdown mismatch"):sap.verify(fake)
+            with self.assertRaisesRegex(ValueError,"seal anchor"):sap.verify(fake,expected_seal=receipt["seal_sha256"])
             self.assertEqual(reopen(),res)
 if __name__=="__main__":unittest.main()
