@@ -3,9 +3,10 @@ import numpy as np
 from music_algorithms.channel import mean_mono
 from music_algorithms.pitch import pyin_frames
 from music_algorithms.voiced_descriptor import select
+from music_algorithms import local_voicing
 
 
-def observe(samples, rate, *, minimum_rms=0.0):
+def observe(samples, rate, *, minimum_rms=0.0, voicing_policy=None):
     """One pYIN call per eligible second; preserve separate validity masks.
 
     Frame supports are half-open analysis-rate sample intervals, not source
@@ -22,6 +23,9 @@ def observe(samples, rate, *, minimum_rms=0.0):
             or not rate <= len(x) <= 30*rate or len(x) % rate
             or not np.isfinite(x).all()):
         raise ValueError('complete bounded 16kHz vocal windows required')
+    if voicing_policy not in (None, local_voicing.POLICY):
+        raise ValueError('unknown voicing policy')
+    floor = local_voicing.interval_floor(mean_mono(x)[0]) if voicing_policy else None
     rows, descriptors, pitch_valid, descriptor_valid = [], [], [], []
     for a in range(0, len(x), rate):
         mono, projection = mean_mono(x[a:a+rate])
@@ -35,6 +39,12 @@ def observe(samples, rate, *, minimum_rms=0.0):
         else:
             hz, mask = pyin_frames(mono, rate)
             reason = 'CANDIDATE' if mask.mean() >= .5 else 'INSUFFICIENT_VOICING'
+        raw_mask = mask.copy()
+        evidence = None
+        if voicing_policy:
+            mask, evidence = local_voicing.verify(mono, hz, raw_mask, floor)
+            if reason in ('CANDIDATE', 'INSUFFICIENT_VOICING'):
+                reason = 'CANDIDATE' if mask.mean() >= .5 else 'INSUFFICIENT_VOICING'
         coverage = float(mask.mean())
         pv = coverage >= .5
         d, interval = select(mono, mask) if pv else (None, None)
@@ -49,6 +59,15 @@ def observe(samples, rate, *, minimum_rms=0.0):
                          projection=projection, minimum_rms=float(minimum_rms), pitch_valid=pv,
                          descriptor_valid=dv, descriptor_support=support,
                          frames=frames))
+        if voicing_policy:
+            rows[-1].update(voicing_policy=voicing_policy, local_rms_floor=floor,
+                            raw_voiced_coverage=float(raw_mask.mean()))
+            for i, fr in enumerate(frames):
+                local = evidence[i]
+                if local is not None:
+                    local = dict(local, interval=[a+v for v in local['interval']])
+                fr.update(raw_f0_hz=float(hz[i]) if raw_mask[i] else None,
+                          raw_valid=bool(raw_mask[i]), local_voicing=local)
         descriptors.append(d if dv else np.zeros(24))
         pitch_valid.append(pv); descriptor_valid.append(dv)
     return (rows, np.asarray(descriptors, dtype='<f4'),
