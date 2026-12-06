@@ -76,9 +76,14 @@ def stage(root,source,native,contract,plan,anchor,report,files,*,producer_head,p
                 start_frame=event["start_frame"],end_frame=event["end_frame"],locator_json=dict(kind="record",id=event["id"]),
                 summary_md="Scoped normalized candidate; original event preserved",summary_json=dict(original=ref),state=event["state"]))
     # Index references without claiming a waveform or a provider-backed semantic artifact.
-    for role in ("stem_bass","stem_drums","stem_other","stem_vocals","review","adaptation"):
-        if roles[role]["status"]=="PARTIAL":
+    for role,row in roles.items():
+        if row["status"]=="PARTIAL" and row["artifact_id"] is None:
             comp=comps[c.ROLES[role][0]];comp.update(status="PARTIAL",reason="Evidence-only reference; no canonical role artifact")
+            if "p08-originals" not in comp["artifacts"]:comp["artifacts"].append("p08-originals")
+    for role,row in roles.items():
+        if row["status"]=="FAILED":
+            comp=comps[c.ROLES[role][0]]
+            if comp["status"]=="NOT_RUN":comp.update(status="FAILED",reason="Retained failed observation; no qualified output")
             if "p08-originals" not in comp["artifacts"]:comp["artifacts"].append("p08-originals")
     src=dict(content_sha256=s,bytes=source.stat().st_size,source_ref="local-admitted:p08",decode_recipe_sha256=native.recipe_sha256)
     profile=dict(name="analysis",required=sap.PROFILES["analysis"],retention="REFERENCE_ONLY")
