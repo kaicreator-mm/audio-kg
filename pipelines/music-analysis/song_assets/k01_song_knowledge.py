@@ -36,14 +36,20 @@ def advisory(bundle,kind):
     while changed:
         keep={i for i in visible if set(bundle["claims"][i]["requires"])<=visible}
         changed=keep!=visible;visible=keep
-    return [dict(claim_ref=i,state="INSUFFICIENT_EVIDENCE",condition=bundle["claims"][i]["context"]["condition"],
-        requires=bundle["claims"][i]["requires"],scope="ADVISORY_LANGUAGE_UNKNOWN_NOT_SONG_TRUTH") for i in sorted(visible)]
+    out=[]
+    for i in sorted(visible):
+        claim=bundle["claims"][i]
+        neg=next((v["view"] for v in claim["cases"] if v["view"]["direction"]=="FORWARD" and v["view"]["polarity"]=="NEGATIVE"),None)
+        out.append(dict(claim_ref=i,state="INSUFFICIENT_EVIDENCE",condition=claim["context"]["condition"],requires=claim["requires"],
+            scope="ADVISORY_LANGUAGE_UNKNOWN_NOT_SONG_TRUTH",negative_case=None if neg is None else dict(case_ref=neg["id"]+"@"+str(neg["revision"]),evidence_kind=neg["evidenceKind"],scope="SYNTHETIC_EXPECTED_NOT_SONG_OBSERVATION")))
+    return out
 
 def derive(parent,stage,contract,plan_sha,report_sha,bundle_sha,producer_sha,*,authorize,verify_receipt):
     parent,stage,contract=map(pathlib.Path,(parent,stage,contract))
     checked=s03.readback(parent,stage,contract,plan_sha,report_sha,bundle_sha,producer_sha,authorize=authorize,verify_receipt=verify_receipt)
     report=sap.read_json(stage/"quality.json");intervals=sap.read_json(stage/"evidence/s03-relations.json")
     source=report["source_sha256"];clock=report["clock"];bundle=runtime.load()
+    stage_roles=c.read_indexed_output(stage,None)["roles"]
     db=sap.ro(stage/"manifest.sqlite")
     try:
         assets={i:(p,h) for i,p,h in db.execute("SELECT id,path,sha256 FROM artifact")}
@@ -69,7 +75,8 @@ def derive(parent,stage,contract,plan_sha,report_sha,bundle_sha,producer_sha,*,a
                 ["Decoded float samples only; not true peak, clipping origin, headroom or mastering quality"],rule="decoded_peak")
         elif role in ("pitch","timbre"):
             add(role+"_window_coverage","MEASURED_SCOPE",q["scope"],dict(windows=q["windows"],valid_windows=q["valid_windows"],abstained_windows=q["abstained_windows"],valid_window_frames=q["valid_frames"]),evidence,
-                ["Validity-mask count, not independent accuracy, voicing duration, singer identity or technique"],rule=role+"_window_coverage")
+                ["Validity-mask count, not independent accuracy, voicing duration, singer identity or technique"],
+                contrasts=[dict(kind="ACTUAL_ABSTENTION",windows=q["abstained_windows"],evidence=evidence,scope="LIMITS_VALID_WINDOW_COVERAGE_NOT_NEGATIVE_MUSIC_TRUTH")] if q["abstained_windows"] else [],rule=role+"_window_coverage")
     for oid,q in sorted(report["event_coverage"].items()):
         o=report["observations"][oid]
         if o["role"]=="chords":
@@ -99,14 +106,17 @@ def derive(parent,stage,contract,plan_sha,report_sha,bundle_sha,producer_sha,*,a
         add("candidate_conflict","CANDIDATE",x["interval"],dict(correlation=x["correlation"],resolution=x["resolution"]),
             [ref("quality","/conflicts/"+str(i))],["Disagreement is not a correctness judgment"])
     for role,v in sorted(report["roles"].items()):
-        if v["status"] in ("FAILED","NOT_RUN"):
-            add("missing_"+role,"MISSING",None,dict(status=v["status"],reason=v["reason"]),[ref("quality","/roles/"+role)],
+        # An upstream P08 absence is not a current S03 absence. Preserve
+        # lineage without emitting contradictory current knowledge records.
+        if v["status"] in ("FAILED","NOT_RUN") and stage_roles[role]["status"] in ("FAILED","NOT_RUN") and role!="song_knowledge":
+            add("missing_"+role,"MISSING",None,dict(status=stage_roles[role]["status"],reason=v["reason"],scope="P08_AND_S03_MISSING"),[ref("quality","/roles/"+role)],
                 ["Missing observation does not mean musical absence"])
     c.need(len(rows)<=1024 and len({x["id"] for x in rows})==len(rows),"K01 bounded unique facts")
     return c.canonical(dict(format="audio-kg-k01-song-knowledge/1",source_sha256=source,clock=clock,source_language=None,
         p08_plan_sha256=plan_sha,p08_report_sha256=report_sha,s03_bundle_sha256=bundle_sha,parent_build_id=checked["build_id"],
         kg_overlay_sha256=bundle["sha256"],kg_base=bundle["base"],kg_tree=bundle["tree"],
-        records=sorted(rows,key=lambda x:x["id"]),kg_links=links,rights="UNKNOWN",independent_accuracy="NOT_ASSESSED",
+        records=sorted(rows,key=lambda x:x["id"]),kg_links=links,
+        upstream_role_states={role:dict(p08=v["status"],s03=stage_roles[role]["status"]) for role,v in sorted(report["roles"].items())},rights="UNKNOWN",independent_accuracy="NOT_ASSESSED",
         knowledge_admission="NONE",status="PARTIAL",acceptedClaims=0))
 
 def readback(raw,*args,**kwargs):
