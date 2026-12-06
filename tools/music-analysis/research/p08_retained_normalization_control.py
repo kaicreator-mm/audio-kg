@@ -8,6 +8,8 @@ import sap
 import sap_v2_contract as c
 import pipeline_v2_normalize as n
 import p05_r04_consumption_witness as h5
+import pipeline_v2_retained_text as h6
+import pipeline_v2_normalization_quality as q
 P=pathlib.Path;ROOT=P(__file__).resolve().parents[3];D=ROOT/"docs/architecture/v020/sap-v2"
 SCHEMA=ROOT/"docs/architecture/v020/song-assets/records.schema.json"
 def run(w):
@@ -25,6 +27,16 @@ def run(w):
     replay,_=h5.pinned(ROOT,"P05-CANDIDATE-RETAINED-REPLAY-RESULT.json")
     seals,_=h5.pinned(ROOT,"P05-REAL-SOURCE-LOCAL-SAP-RESULT.json")
     schema=SCHEMA.read_bytes();results=[]
+    d=w/"t05-redispatch-7413398464";U=d/"sap-successor-23804e2";B=d/"gemini-drive-dev-v1";Q=B/"sap-g01-g02-v1";A=B/"actual-return-v1"
+    c.need(c.file_sha(Q/"manifest.json")=="1b53b4e22068a55f23000ebfd9f416bcb7cfde0a4ae5441bd728bdc559930df8","original text manifest")
+    pins={"G01":"c4119a9fa323e5da7817615f9d51bd8d3771e9e7a75f78d3b39d48898b9e033e","G02":"efc6601916f7c3a56b0a8d3f07fa05203012b9f39b0c9d30d3fcd165f7a93325"}
+    texts={}
+    for item in sap.read_json(Q/"manifest.json")["rows"]:
+        root=next(x for x in (U/"published").glob("*/*") if x.name==item["build"])
+        brief=sap.safe(root,"evidence/evidence-brief.json").read_bytes()
+        source=json.loads(brief)["content_sha256"];c.need(source in allowed and source not in texts,"text source")
+        texts[source]=(item,root,brief)
+    c.need(set(texts)==allowed,"actual text set")
     for row in a4["rows"]:
         blobs={};approved={}
         def put(raw):
@@ -41,13 +53,14 @@ def run(w):
         z5=h5.witness(w,seal,rr);root5=w/seal["local_locator"]
         c.need(z5["seal_sha256"]==x["components"]["P05"]["evidence_sha256"],"P05 R04 seal")
         root4=w/row["local_locator"];c.need(root4.resolve().is_relative_to(w.resolve()),"P04 scope")
-        plan=dict(format="audio-kg-p08-normalization-plan/1",source_sha256=s,clock=clock,schema_sha256=n.sha(schema),
-            observations=[],selected={},alignment=None,preseal=None,acceptedClaims=0)
+        plan=dict(format="audio-kg-p08-normalization-plan/2",source_sha256=s,clock=clock,schema_sha256=n.sha(schema),
+            observations=[],selected={},alignment=None,preseal=None,numeric=[],historical_text=None,acceptedClaims=0)
         def add(role,method,receipt,data,interval):
             oid=method+"-"+role
             q=dict(id=oid,role=role,source_sha256=s,clock=clock,interval=interval,status="PARTIAL",reason="retained limited candidate",receipt_sha256=put(receipt),payload_sha256=put(data),method=method,correlation_group=method)
             approved[oid]=c.canonical(q);plan["observations"].append(q)
             if role in n.KINDS:plan["selected"][role]=[oid]
+            if role in ("acoustic","pitch","timbre"):plan["numeric"].append(oid)
         for a in z4["artifacts"]:
             data=sap.safe(root4,a["path"]).read_bytes()
             c.need(n.sha(data)==a["sha256"] and len(data)==a["bytes"],"P04 actual payload")
@@ -56,9 +69,27 @@ def run(w):
         c.need(n.sha(sealraw)==seal["seal_sha256"],"P05 actual seal bytes")
         for role,path in (("notes","events/notes.jsonl"),("activity","events/activity.jsonl"),("pitch","features/pitch.npz"),("timbre","features/timbre.npz"),("metadata","metadata.json")):
             add(role,"P05",sealraw,sap.safe(root5,path).read_bytes(),z5["interval_native_frames"])
+        item,root,brief=texts[s];name=item["song"];response=A/(name+".json")
+        c.need(c.file_sha(response)==pins[name],"P06 response pin")
+        def auth(raw):
+            z=json.loads(raw);return (z["source_sha256"],z["seal_sha256"],z["task_sha256"],z["response_sha256"],z["scope"])==(s,item["seal"],item["task_sha256"],pins[name],"RETAINED_TEXT_ONLY")
+        args=(root,item["seal"],Q/item["task"],item["task_sha256"],response,pins[name],SCHEMA.parent)
+        kw6=dict(expected_source_sha=s,authorize=auth)
+        textreport,children=h6.import_retained(*args,**kw6)
+        c.need(n.sha(textreport)==x["components"]["P06"]["evidence_sha256"] and h6.readback(*args,textreport,children,**kw6)==textreport,"P06 exact retained report")
+        db=sap.ro(root/"manifest.sqlite")
+        try:
+            artifacts={i:(p,h) for i,p,h in db.execute("SELECT id,path,sha256 FROM artifact")}
+            def actual_artifact(id,h):
+                return id in artifacts and artifacts[id][1]==h and c.file_sha(sap.safe(root,artifacts[id][0]))==h
+            textmap=q.legacy_text_map(s,clock,brief,(Q/item["task"]).read_bytes(),textreport,children,resolve_artifact=actual_artifact)
+        finally:db.close()
+        for role in ("review","adaptation"):add(role,"P06",textreport,children[role],None)
+        plan["historical_text"]=dict(map_sha256=put(textmap),review_id="P06-review",adaptation_id="P06-adaptation")
         ar=z3["technical_alignment"];m=c.canonical(z3["technical_mapping"]);arraw=c.canonical(ar)
         plan["alignment"]=dict(receipt=ar,mapping_sha256=put(m),receipt_blob_sha256=put(arraw))
         def verify(row,receipt,payload):
+            if row["role"]=="historical_text_map":return row["source_sha256"]==s and row["clock"]==clock and receipt==textreport and payload==textmap
             if row["role"]=="technical_alignment":return row["source_sha256"]==s and row["clock"]==clock and receipt==arraw and payload==m
             return approved.get(row["id"])==c.canonical(row) and n.sha(receipt)==row["receipt_sha256"] and n.sha(payload)==row["payload_sha256"]
         raw=c.canonical(plan);anchor=n.sha(raw)
@@ -71,13 +102,14 @@ def run(w):
             fresh={k:(dest/(k+".jsonl")).read_bytes() for k in assets}
             c.need(n.readback(raw,anchor,schema,(dest/"report.json").read_bytes(),fresh,**kw)==z,"actual normalized readback")
         c.need(z["roles"]["lyrics"]["status"]=="NOT_RUN" and z["quality"]["independent_music_accuracy"]=="NOT_ASSESSED","quality boundary")
-        # No P06 text presented as time-aligned event payload in this slice.
+        h=z["historical_text"];c.need(h["direct_references"] in (59,60) and z["roles"]["review"]["status"]==z["roles"]["adaptation"]["status"]=="PARTIAL","historical text scope")
+        nq=z["numeric_quality"];c.need(nq["P05-pitch"]["valid_windows"]==z5["pitch"]["valid_windows"] and nq["P05-timbre"]["valid_windows"]==z5["timbre"]["valid_windows"],"actual numeric masks")
         results.append(dict(alias=row["alias"],clock=clock,plan_sha256=anchor,report_sha256=n.sha(report),
             observations=len(z["observations"]),normalized_event_counts={k:z["roles"][k]["event_count"] for k in assets},
             normalized_bytes=sum(len(v) for v in assets.values()),role_states={k:v["status"] for k,v in z["roles"].items()},
             event_refs=len(z["event_refs"]),conflicts=len(z["conflicts"]),alignment_sha256=ar["receipt_sha256"],
             P05_pitch_valid_windows=z5["pitch"]["valid_windows"],P05_timbre_valid_windows=z5["timbre"]["valid_windows"],
-            retained_text_status="OUTSIDE_THIS_SLICE",quality=z["quality"],acceptedClaims=0))
+            retained_text_status="PARTIAL_TEXT_ONLY",text_map_sha256=n.sha(textmap),supplied_cards=len(h["supplied_cards"]),direct_references=h["direct_references"],change_scope_references=len(h["references"])-h["direct_references"],numeric_quality=nq,event_coverage=z["event_coverage"],quality=z["quality"],acceptedClaims=0))
     c.need(len(results)==2,"two sources")
     print("P08_ACTUAL_NORMALIZATION",json.dumps(dict(rows=results,elapsed_seconds=time.monotonic()-t,
         actual_dsp_calls=0,provider_calls=0,external_transfer=False,acceptedClaims=0),sort_keys=True,allow_nan=False),flush=True)
