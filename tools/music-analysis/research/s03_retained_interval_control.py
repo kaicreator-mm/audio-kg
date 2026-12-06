@@ -24,6 +24,16 @@ def run(w,head):
                 f=d/(ident+".wav");f.write_bytes(wav);c.need(c.file_sha(f)==receipt["wav_sha256"],"S03 rendered bytes")
                 counts[x["kind"]]=counts.get(x["kind"],0)+1;rendered.append(receipt)
             c.need(rendered,"actual rendered intervals")
+            refs=[v for rr in z["feature_references"].values() for v in rr]
+            c.need(refs and all(v["intersection"][0]<v["intersection"][1] for v in refs),"S03 actual typed window references")
+            # Restore actual staged numeric file after a deliberate corruption.
+            import sap
+            feat=sap.safe(root,"features/pitch.npz");saved=feat.read_bytes()
+            try:
+                feat.write_bytes(saved+b"x")
+                reject("numeric_payload_tamper",lambda:s.derive(root,plan,report,schema,**kw))
+            finally:feat.write_bytes(saved)
+            c.need(s.derive(root,plan,report,schema,**kw)==raw,"S03 restored feature readback")
             reject("wrong_bundle_pin",lambda:s.render(raw,"0"*64,z["intervals"][0]["id"],src,native,authorize=lambda *a:True))
             reject("denied_render",lambda:s.render(raw,h,z["intervals"][0]["id"],src,native,authorize=lambda *a:False))
             reject("unknown_interval",lambda:s.render(raw,h,"not-present",src,native,authorize=lambda *a:True))
@@ -31,7 +41,7 @@ def run(w,head):
             c.need(all(x["scope"]=="TEMPORAL_ONLY_NOT_MUSICAL_ALIGNMENT" for x in z["relations"]),"S03 relation scope")
         results.append(dict(alias=alias,clock=z["clock"],bundle_sha256=h,staged_build_id=z["staged_build_id"],p08_plan_sha256=plan,p08_report_sha256=report,intervals=counts,
             relations=len(z["relations"]),contains=sum(x["predicate"]=="contains" for x in z["relations"]),overlaps=sum(x["predicate"]=="overlaps" for x in z["relations"]),
-            note_run_summary=z["note_run_summary"],rendered=rendered,negative_controls=rejects,unavailable=z["unavailable"],elapsed_seconds=time.monotonic()-t,acceptedClaims=0))
+            note_run_summary=z["note_run_summary"],rhythm_groups=len(z["rhythm_groups"]),rhythm_irregular_groups=z["omissions"]["rhythm_irregular_groups"],structure_candidates=len(z["structure_candidates"]),feature_refs=len(refs),feature_states={k:sum(v["state"]==k for v in refs) for k in ("MEASURED_WINDOW","CANDIDATE_VALID","ABSTAINED")},feature_role_counts={k:sum(v["role"]==k for v in refs) for k in ("acoustic","pitch","timbre")},feature_reference_sha256=s.sha(c.canonical(z["feature_references"])),rendered=rendered,negative_controls=rejects,unavailable=z["unavailable"],elapsed_seconds=time.monotonic()-t,acceptedClaims=0))
     p08.run(w,head,consume=consume)
     c.need(len(results)==2,"two real sources")
     print("S03_ACTUAL_INTERVALS",json.dumps(dict(rows=results,provider_calls=0,external_transfer=False,acceptedClaims=0),sort_keys=True),flush=True)
