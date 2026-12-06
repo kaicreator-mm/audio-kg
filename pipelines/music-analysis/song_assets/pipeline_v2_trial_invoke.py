@@ -77,11 +77,21 @@ def invoke(db,raw,anchor,child,child_sha,path,scope,implementation_sha,evidence,
                    read_blob=read_blob,admit_arm=admit_arm,verify_terminal=verify_terminal)
         c.need(json.loads(terminal)["state"]=="DONE","trial overrun")
         return payload,terminal,True
-    except Exception:
+    except Exception as error:
         state=db.execute("SELECT state FROM sap_v2_trial_reservation WHERE arm=? AND identity=?",
                          (anchor,identity)).fetchone()
         if state and state[0]=="RESERVED":
-            ev=publish_evidence(c.canonical(dict(identity=identity,status="FAILED",observed=None)))
-            b.finish(db,raw,anchor,path,identity,b.sha(res),"FAILED",None,ev,
+            # Only a typed outcome from the owning bounded adapter supplies
+            # measured failure cost. Other failures remain unknown.
+            import pipeline_v2_trial_failure as failure
+            observed=None
+            if isinstance(error,failure.ProcessFailure):
+                evidence_bytes=failure.evidence(res,error.outcome)
+                observed=failure.observation(error.outcome)
+            else:
+                evidence_bytes=c.canonical(dict(identity=identity,status="FAILED",observed=None))
+            ev=publish_evidence(evidence_bytes)
+            c.need(ev==b.sha(evidence_bytes),"failure published evidence drift")
+            b.finish(db,raw,anchor,path,identity,b.sha(res),"FAILED",observed,ev,
                      read_blob=read_blob,admit_arm=admit_arm,verify_terminal=verify_terminal)
         raise
