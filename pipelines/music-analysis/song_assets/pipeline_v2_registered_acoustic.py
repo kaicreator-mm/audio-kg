@@ -114,11 +114,30 @@ def invoke(db,arm,anchor,child,child_sha,path,rec_raw,binding,expected_head,*,re
         o=result[0]
         return dict(wall_seconds=o["wall_seconds_ceiling"],host_bytes=o["wait4_peak_rss_bytes"],gpu_bytes=0,
                     output_bytes=len(canonical(payload)),provider_calls=0)
-    return v.invoke(db,arm,anchor,child,child_sha,path,s,rec["source_pins"][WORKER],
+    import unified
+    from knowledge_consumption import integrity
+    execution=[]
+    def check_inputs(raw):
+        if not verify_inputs(raw):return False
+        execution.append(unified.identity(v.NAME,json.loads(raw)))
+        return True
+    def check_terminal(raw):
+        term=json.loads(raw)
+        if term["requested_state"]=="DONE":
+            ev_raw=read_blob(term["evidence_sha256"])
+            need(isinstance(ev_raw,bytes) and sha(ev_raw)==term["evidence_sha256"],"registered terminal evidence pin")
+            ev=json.loads(ev_raw)
+            need(canonical(ev)==ev_raw and set(ev)=={"identity","payload_sha256","observed"} and
+                 ev["identity"]==execution[0] and ev["observed"]==term["observed"],"registered terminal evidence binding")
+        return verify_terminal(raw) is True
+    payload,terminal,ran=v.invoke(db,arm,anchor,child,child_sha,path,s,rec["source_pins"][WORKER],
                     [sha(binding),rec["registry_sha256"],*rec["evaluation_sha256"],rec["source_pins"][ASSET],rec["source_pins"][DEPENDENCY]],
                     {},expected_head,read_blob=read_blob,admit_arm=admit_arm,admit_child=admit_child,
-                    admit_attempt=admit_attempt,verify_inputs=verify_inputs,run=run,validate=lambda z:valid(z,rec),
-                    measure=measure,publish_evidence=publish_evidence,verify_terminal=verify_terminal)
+                    admit_attempt=admit_attempt,verify_inputs=check_inputs,run=run,validate=lambda z:valid(z,rec),
+                    measure=measure,publish_evidence=publish_evidence,verify_terminal=check_terminal)
+    ev=json.loads(read_blob(json.loads(terminal)["evidence_sha256"]))
+    need(ev["payload_sha256"]==integrity.digest(payload),"registered terminal payload drift")
+    return payload,terminal,ran
 if __name__=="__main__":
     need(len(sys.argv)==4 and sys.argv[1]=="worker","fixed worker entry")
     worker(P(sys.argv[2]),sys.argv[3].encode())
