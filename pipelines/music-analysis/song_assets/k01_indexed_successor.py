@@ -12,17 +12,25 @@ import k01_song_knowledge as k
 import k01_professional_view as pv
 from pipeline_v2_normalize import sha
 P=pathlib.Path
+def build_id(root):
+    db=sap.ro(root/"manifest.sqlite")
+    try:
+        bid=db.execute("SELECT build_id FROM package").fetchone()[0]
+        c.need(sap.build_identity(db)==bid,"K01 logical build identity")
+        return bid
+    finally:db.close()
+
 RECIPE_SHA=sha(c.canonical(dict(format="audio-kg-k01-index-recipe/1",scope="SOURCE_LOCAL_CANDIDATES",stable_ids="K01",rights="UNCHANGED")))
 
 def projection(parent,raw,producer):
     z=json.loads(raw);old=s03.parent_snapshot(parent);p=old["package"][0]
     pm=json.loads(producer)
     c.need(c.canonical(pm)==producer and set(pm)=={"format","head","assets","acceptedClaims"} and pm["format"]=="audio-kg-k01-producer/1" and pm["acceptedClaims"]==0 and len(pm["head"])==40 and all(x in "0123456789abcdef" for x in pm["head"]) and pm["assets"] and all(c.pin(h) for h in pm["assets"].values()),"K01 producer manifest")
-    c.need(z["source_sha256"]==p["content_sha256"] and z["clock"]=={a:p[a] for a in z["clock"]} and z["parent_build_id"]==p["build_id"] and z["acceptedClaims"]==0,"K01 parent binding")
+    c.need(z["source_sha256"]==p["content_sha256"] and z["clock"]=={a:p[a] for a in z["clock"]} and z["parent_build_id"]==build_id(parent) and z["acceptedClaims"]==0,"K01 parent binding")
     buildplan=sap.read_json(parent/"evidence/build-plan.json")
     buildplan["producer_head"]=pm["head"];buildplan["producer_manifest_sha256"]=sha(producer)
     buildplan["methods"]["k01-song-knowledge"]=RECIPE_SHA
-    buildplan["input_pins"].update(k01_parent_build=p["build_id"],k01_parent_index=c.file_sha(parent/"manifest.sqlite"),k01_projection=sha(raw),k01_kg_overlay=z["kg_overlay_sha256"])
+    buildplan["input_pins"].update(k01_parent_build=z["parent_build_id"],k01_parent_index=c.file_sha(parent/"manifest.sqlite"),k01_projection=sha(raw),k01_kg_overlay=z["kg_overlay_sha256"])
     buildplan["budgets"]["k01_scope"]="source-local advisory knowledge only"
     bp=c.canonical(buildplan)
     comps={v["key"]:dict(status=v["status"],reason=v["reason"],artifacts=[]) for v in old["component"]}
@@ -60,7 +68,7 @@ def projection(parent,raw,producer):
     c.need(roles["song_knowledge"]["status"]=="NOT_RUN","K01 prior role")
     roles["song_knowledge"]=dict(status="PARTIAL",reason="Scoped measured/candidate knowledge; no claim admission",artifact_id="song-knowledge",witness_sha256=sha(raw))
     sums["package"]["summary_md"]="Private K01 successor; source-bound advisory song knowledge"
-    sums["package"]["summary_json"]["k01"]=dict(parent_build_id=p["build_id"],projection_sha256=sha(raw),professional_sha256=sha(view),acceptedClaims=0)
+    sums["package"]["summary_json"]["k01"]=dict(parent_build_id=z["parent_build_id"],projection_sha256=sha(raw),professional_sha256=sha(view),acceptedClaims=0)
     for x in ("semantic","evidence"):sums["components"][x]=dict(summary_md="Scoped K01 evidence",summary_json={})
     desc=dict(format=p["format"],source=buildplan["source"],timeline=buildplan["timeline"],
         build=dict(id="0"*64,status="PARTIAL",producer_head=pm["head"],producer_manifest_sha256=sha(producer),
@@ -102,12 +110,12 @@ def readback(p08,parent,dest,contract,plan_sha,report_sha,bundle_sha,s03_produce
     import tempfile
     with tempfile.TemporaryDirectory(prefix="k01-expected-index-") as d:
         expected_root=P(d);shutil.copyfile(sap.safe(parent,"metadata.json"),expected_root/"metadata.json")
-        sap.index(expected_root,desc,sums,parts,contract)
+        expected_bid=sap.index(expected_root,desc,sums,parts,contract)
         expected=s03.parent_snapshot(expected_root)
     actual=s03.parent_snapshot(dest)
-    c.need(actual==expected,"K01 successor index drift")
+    c.need(actual==expected and build_id(dest)==expected_bid,"K01 successor index drift")
     c.need((dest/"manifest.md").read_bytes()==c.render_indexed_manifest(dest,None),"K01 successor Markdown")
     c.need(all(v["status"]=="UNKNOWN" for v in actual["rights"]),"K01 no rights")
-    return dict(build_id=actual["package"][0]["build_id"],parent_build_id=json.loads(raw)["parent_build_id"],
+    return dict(build_id=expected_bid,parent_build_id=json.loads(raw)["parent_build_id"],
         knowledge_sha256=knowledge_sha,producer_sha256=producer_sha,manifest_sqlite_sha256=c.file_sha(dest/"manifest.sqlite"),
         manifest_md_sha256=c.file_sha(dest/"manifest.md"),assets=len(desc["artifacts"]),parts=len(parts),knowledge_parts=len(json.loads(raw)["records"]),status="PARTIAL",acceptedClaims=0)
