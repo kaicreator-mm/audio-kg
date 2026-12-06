@@ -8,7 +8,7 @@ import k01_indexed_successor as ix
 import sqlite3
 import s03_retained_interval_control as s03
 P=pathlib.Path
-def run(w,head,consume_index=None):
+def run(w,head,consume_index=None,consume_technical=None):
     rows=[]
     repo=P(__file__).resolve().parents[3]
     paths=["pipelines/music-analysis/song_assets/"+x for x in ("k01_song_knowledge.py","k01_professional_view.py","k01_indexed_successor.py")]+["tools/music-analysis/research/k01_retained_knowledge_control.py"]
@@ -75,7 +75,7 @@ def run(w,head,consume_index=None):
             distinct_claim_refs=sorted({v["claim_ref"] for ll in z["kg_links"].values() for v in ll}),original_text_refs=refs,
             overlay_sha256=z["kg_overlay_sha256"],knowledge_admission=z["knowledge_admission"],negative_controls=neg,actual_abstention_contrasts=sum(len(x["contrasts"]) for x in z["records"]),synthetic_negative_case_links=sum(v["negative_case"] is not None for ll in z["kg_links"].values() for v in ll),upstream_interval_states=z["upstream_role_states"]["intervals"],
             parent_unchanged=True,elapsed_seconds=time.monotonic()-t,acceptedClaims=0))
-    s03.run(w,head,consume_successor=consume)
+    s03.run(w,head,consume_successor=consume,consume_technical=consume_technical)
     c.need(len(rows)==2,"K01 two real sources")
     print("K01_ACTUAL_PROJECTION",json.dumps(dict(rows=rows,provider_calls=0,external_transfer=False,acceptedClaims=0),sort_keys=True),flush=True)
 if __name__=="__main__":run(P(sys.argv[1]),sys.argv[2])
