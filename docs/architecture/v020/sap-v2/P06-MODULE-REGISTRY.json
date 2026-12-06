@@ -5,6 +5,12 @@
       "receipt_sha256": "b6c2be1c47479995e5d4da893ed0943e80f15eb8f9197992f01f8e1c0375ddf5",
       "result": "LIMITED",
       "scope": "actual synthetic local encoded WAV and staged semantic evidence; fixture only, no provider"
+    },
+    {
+      "id": "P06:route-interface-1",
+      "receipt_sha256": "904cd8b15852501b9133f60e01097ca942c854fb3976de7959b66b4edefe3d7c",
+      "result": "LIMITED",
+      "scope": "Synthetic audio preflight and actual sealed local text fixture; original real return replay NOT_RUN; cumulative 27/27."
     }
   ],
   "format": "audio-kg-technical-assets/1",
@@ -96,48 +102,186 @@
       "state": "LIMITED",
       "title": "P06 bounded semantic candidate adapter",
       "version": 1
+    },
+    {
+      "assets": [
+        {
+          "blob": "c6cd500f6ddf4a91d7d64503fb03032f79fa64f9",
+          "commit": "781c61d984ee8e0f3f8c7383a6eda18f216674df",
+          "path": "pipelines/music-analysis/song_assets/pipeline_v2_retained_text.py"
+        },
+        {
+          "blob": "63356e808373e26a69d6f4a9d34cd6097f2f7677",
+          "commit": "781c61d984ee8e0f3f8c7383a6eda18f216674df",
+          "path": "pipelines/music-analysis/song_assets/gemini_drive.py"
+        },
+        {
+          "blob": "ea0050c9b80c9fb5beb704a4ce0af1054a6fefc2",
+          "commit": "781c61d984ee8e0f3f8c7383a6eda18f216674df",
+          "path": "pipelines/music-analysis/song_assets/semantic.py"
+        },
+        {
+          "blob": "ef0e4093d9bfd54c8eb949cc2f88d42f818d5904",
+          "commit": "781c61d984ee8e0f3f8c7383a6eda18f216674df",
+          "path": "pipelines/music-analysis/song_assets/sap.py"
+        }
+      ],
+      "entry": "import_retained/readback",
+      "evidence": [
+        "P06:route-interface-1"
+      ],
+      "id": "IMPL-P06-RETAINED-TEXT",
+      "kind": "IMPLEMENTATION",
+      "license_state": "UNRESOLVED",
+      "refs": {
+        "algorithms": [
+          "ALG-SEMANTIC@1"
+        ]
+      },
+      "runtime_state": "SCOPED_TESTED",
+      "scope": "Actual sealed local fixture, original validator, exact source/seal/task/return and current local authority. Historical real replay blocked by transport.",
+      "state": "PRESENT",
+      "title": "Retained sealed text candidate import",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "P06:route-interface-1"
+      ],
+      "id": "CAP-P06-RETAINED-TEXT",
+      "kind": "CAPABILITY",
+      "reason": "No actual audio provider dispatch or independent semantic quality/production qualification.",
+      "refs": {
+        "implementations": [
+          "IMPL-P06-RETAINED-TEXT@1"
+        ]
+      },
+      "roles": [
+        "review",
+        "adaptation"
+      ],
+      "scope": "Actual sealed local fixture, original validator, exact source/seal/task/return and current local authority. Historical real replay blocked by transport.",
+      "state": "LIMITED",
+      "title": "Retained sealed text candidate import",
+      "version": 1
+    },
+    {
+      "assets": [
+        {
+          "blob": "06a83fc1354ed4d1016a039a0c5da06de86d734b",
+          "commit": "781c61d984ee8e0f3f8c7383a6eda18f216674df",
+          "path": "pipelines/music-analysis/song_assets/pipeline_v2_semantic_admission.py"
+        },
+        {
+          "blob": "a0bcf1cffbadc8354988e574e8c58d0e9cbfbe18",
+          "commit": "781c61d984ee8e0f3f8c7383a6eda18f216674df",
+          "path": "pipelines/music-analysis/song_assets/pipeline_v2_intent.py"
+        },
+        {
+          "blob": "8c74066bee5e2521b795db04b782b32284eb9345",
+          "commit": "781c61d984ee8e0f3f8c7383a6eda18f216674df",
+          "path": "pipelines/music-analysis/song_assets/r03q_combined.py"
+        },
+        {
+          "blob": "747f17ad74f34636687fc8657ca7226354ff6ff0",
+          "commit": "781c61d984ee8e0f3f8c7383a6eda18f216674df",
+          "path": "pipelines/music-analysis/song_assets/sap_v2_contract.py"
+        }
+      ],
+      "entry": "preflight",
+      "evidence": [
+        "P06:route-interface-1"
+      ],
+      "id": "IMPL-P06-AUDIO-PREFLIGHT",
+      "kind": "IMPLEMENTATION",
+      "license_state": "UNRESOLVED",
+      "refs": {
+        "algorithms": [
+          "ALG-SEMANTIC@1"
+        ]
+      },
+      "runtime_state": "SCOPED_TESTED",
+      "scope": "Selected intent and current object/recipe/authority/budget gate, synthetic control; no dispatch, P09 owns reservation.",
+      "state": "PRESENT",
+      "title": "Bounded audio request preflight",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "P06:route-interface-1"
+      ],
+      "id": "CAP-P06-AUDIO-PREFLIGHT",
+      "kind": "CAPABILITY",
+      "reason": "No actual audio provider dispatch or independent semantic quality/production qualification.",
+      "refs": {
+        "implementations": [
+          "IMPL-P06-AUDIO-PREFLIGHT@1"
+        ]
+      },
+      "roles": [
+        "lyrics",
+        "sections",
+        "activity",
+        "expression",
+        "review",
+        "adaptation",
+        "song_knowledge"
+      ],
+      "scope": "Selected intent and current object/recipe/authority/budget gate, synthetic control; no dispatch, P09 owns reservation.",
+      "state": "LIMITED",
+      "title": "Bounded audio request preflight",
+      "version": 1
     }
   ],
   "roles": {
     "activity": {
       "capabilities": [
-        "CAP-P06-SEMANTIC-ADAPTER@1"
+        "CAP-P06-SEMANTIC-ADAPTER@1",
+        "CAP-P06-AUDIO-PREFLIGHT@1"
       ],
       "gap": "No actual provider audio authority, independent semantic quality or production qualification."
     },
     "adaptation": {
       "capabilities": [
-        "CAP-P06-SEMANTIC-ADAPTER@1"
+        "CAP-P06-SEMANTIC-ADAPTER@1",
+        "CAP-P06-RETAINED-TEXT@1",
+        "CAP-P06-AUDIO-PREFLIGHT@1"
       ],
       "gap": "No actual provider audio authority, independent semantic quality or production qualification."
     },
     "expression": {
       "capabilities": [
-        "CAP-P06-SEMANTIC-ADAPTER@1"
+        "CAP-P06-SEMANTIC-ADAPTER@1",
+        "CAP-P06-AUDIO-PREFLIGHT@1"
       ],
       "gap": "No actual provider audio authority, independent semantic quality or production qualification."
     },
     "lyrics": {
       "capabilities": [
-        "CAP-P06-SEMANTIC-ADAPTER@1"
+        "CAP-P06-SEMANTIC-ADAPTER@1",
+        "CAP-P06-AUDIO-PREFLIGHT@1"
       ],
       "gap": "No actual provider audio authority, independent semantic quality or production qualification."
     },
     "review": {
       "capabilities": [
-        "CAP-P06-SEMANTIC-ADAPTER@1"
+        "CAP-P06-SEMANTIC-ADAPTER@1",
+        "CAP-P06-RETAINED-TEXT@1",
+        "CAP-P06-AUDIO-PREFLIGHT@1"
       ],
       "gap": "No actual provider audio authority, independent semantic quality or production qualification."
     },
     "sections": {
       "capabilities": [
-        "CAP-P06-SEMANTIC-ADAPTER@1"
+        "CAP-P06-SEMANTIC-ADAPTER@1",
+        "CAP-P06-AUDIO-PREFLIGHT@1"
       ],
       "gap": "No actual provider audio authority, independent semantic quality or production qualification."
     },
     "song_knowledge": {
       "capabilities": [
-        "CAP-P06-SEMANTIC-ADAPTER@1"
+        "CAP-P06-SEMANTIC-ADAPTER@1",
+        "CAP-P06-AUDIO-PREFLIGHT@1"
       ],
       "gap": "No actual provider audio authority, independent semantic quality or production qualification."
     }

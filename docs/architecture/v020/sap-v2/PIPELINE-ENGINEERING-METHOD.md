@@ -60,3 +60,9 @@ siblings and late evidence separately. Candidate evidence is not a canonical
 SAP event, independent musical truth or provider attestation. Retain actual
 permission and response pins; no automatic second call. Fixture authorization
 never grants real provider access. Operational methods are not new music EXP.
+
+### P06 route-interface experience
+
+Treat retained-file import and external audio as different routes. The former must pin the historical seal, source, task and raw response, revalidate local consumption authority and preserve NOT_USED audio access; the latter requires selected intent, concrete current recipe, exact request/permission/object binding, bounded budget and a separate atomic reservation. Do not infer permission from a fixture or treat a preflight as dispatch. Preserve candidate results and no-provider cost/status without manufacturing verified truth.
+
+Actual transport preflight can succeed while the subsequent SSH execution fails. Keep connectivity, actual execution and artifact readback separate; preserve original historical evidence at its original tuple. Use a real local sealed fixture to exercise the consumer code when original host replay is unavailable; distinguish synthetic semantic content and actual file/index processing. Recover only the necessary temporary dependencies, record missing-dependency imports as NOT_RUN, and do not repeat unrelated tests. P06 cumulative 27/27 and scoped index control at 781c61d9, original real replay NOT_RUN. These are engineering observations, not new global music EXP.
