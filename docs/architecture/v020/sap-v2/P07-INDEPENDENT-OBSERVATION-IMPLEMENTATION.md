@@ -1,0 +1,7 @@
+# P07 independent local observation implementation
+
+#240, approved R8.1; P03/S02/R03 native dependencies closed. Claim #240/7454300061. Optional task, no dependency added to core route.
+
+Actual [readback](P07-RETAINED-OBSERVATION-RESULT.json) on original worker, exact retained #235 scope and inputs; job job_01M9573PRV00Z14038CB6JEJD4 EXIT0, exact c4a7075536d6efda8d4faeb87d66ff733f7fe40a/tree 4400c2d6d5c4a032c7c176b6ba0b0e8bfecdfaeb, compile PASS, actual 32 source/32 PCM/64 candidates and aggregate provider values, 4 rejection controls. Existing original projection reused, no new DSP/model or training. Omni chunk granularity vs Whisper decoder-segment candidate, context and input identities kept. All 44 manifest reference units unannotated; 31 disagreement and one both-abstain agreement are not quality. No actual new source transfer or model call; no claim of same source as P05.
+
+Methodology: [P07 experience successor](P07-EXPERIENCE-SUCCESSOR.json). Prefer exact retained observations, preserve actual context/time and abstention, compare candidate differences only, and defer new inference until a material missing observation and authority exist. Avoid repeating full old GPU deployment or human packaging. Historical independent #235 acceptance applies to original candidate bytes; new runner is Builder-tested, not an independent review. Raw text/audio remains local; receipts contain only aggregate counts/hashes. P07 does not block R04/P08/S04/V01. No CI or production/knowledge grant. Existing three formal task claims unchanged.
