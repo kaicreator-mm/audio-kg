@@ -112,7 +112,7 @@ def run(root,evdir):
         read_evidence=read,authorize=lambda raw:json.loads(raw)["scope"]=="ADAPTATION_EVALUATION_ONLY")
     bh=put(binding);impl=put(WORKER.read_bytes())
     reference=put(c.canonical(dict(scope="CONSTRUCTED_ORACLE_ONLY",source_sha256=source_sha,clock=scope["clock"],chords=REF,grid=GRID)))
-    auth=put(c.canonical(dict(scope="SYNTHETIC_LOCAL_ONLY",source_sha256=source_sha,issue="#262",claim=7459402397,reference_sha256=reference)))
+    auth=put(c.canonical(dict(scope="SYNTHETIC_LOCAL_ONLY",source_sha256=source_sha,issue="#262",claim=7459402397,experiment_revision=2,prior_failed_job="job_01M95ZSAAN00X656C1FFAG6TGW",reference_sha256=reference)))
     costs=[dict(wall_seconds=80,host_bytes=2*1024**3,gpu_bytes=0,output_bytes=262144,provider_calls=0),
            dict(wall_seconds=15,host_bytes=512*1024**2,gpu_bytes=0,output_bytes=16384,provider_calls=0)]
     total={k:sum(z[k] for z in costs) for k in b.KEYS}
@@ -120,7 +120,7 @@ def run(root,evdir):
     for stage,cost in zip(("STATIC","SUPPLEMENT"),costs):
         rec=put(c.canonical(dict(stage=stage,scope=scope,source_sha256=source_sha,implementation_sha256=impl,binding_sha256=bh,
             reference_sha256=reference,grid_scope="CONSTRUCTED_ORACLE_ONLY" if stage=="SUPPLEMENT" else "ACTUAL_DETECTOR",
-            acceptedClaims=0)))
+            per_file_limit=64*1024**2 if stage=="STATIC" else 4096,acceptedClaims=0)))
         recipes.append(rec)
         card=put(c.canonical(dict(format="audio-kg-trial-card/1",task="R02A",stage="mix_cpu",recipe_sha256=rec,source_sha256=source_sha,
             budget=cost,metrics=["exact frame reference score","bounded process resource","shared feature identity"],
@@ -133,7 +133,7 @@ def run(root,evdir):
     extra=t.freeze(path,source,"mix_cpu",extra_rec,extra_card,auth,costs[1],read_blob=read,admit=lambda x:json.loads(x)["authority_sha256"]==auth)
     children.append(extra);recipes.append(extra_rec)
     hashes=[sha(x) for x in children]
-    arm=c.canonical(dict(format=b.FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="R04-two-child-constructed-v1",
+    arm=c.canonical(dict(format=b.FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="R04-two-child-constructed-v2",
         authority_sha256=auth,children=hashes,budget=total))
     anchor=sha(arm);dbpath=root/"unified.sqlite";db=unified.open_db(dbpath);b.initialize(db)
     b.open_arm(db,arm,anchor,path,read_blob=read,admit_arm=lambda x:x==arm)
@@ -155,7 +155,7 @@ def run(root,evdir):
             need(i<2,"extra worker must not execute")
             cost=costs[i]
             args=[sys.executable,str(WORKER),"worker",str(path),source_sha,"static"] if i==0 else [sys.executable,str(WORKER),"worker",str(path),source_sha,"supplement",str(store/prior["static_payload"]),prior["static_payload"]]
-            o=run_json(args,cwd=ROOT,env=env,limits=Limits(cost["wall_seconds"],cost["host_bytes"],cost["output_bytes"],4096))
+            o=run_json(args,cwd=ROOT,env=env,limits=Limits(cost["wall_seconds"],cost["host_bytes"],cost["output_bytes"],64*1024**2 if i==0 else 4096))
             obs.append(o)
             if o["status"]!="DONE":raise failure.ProcessFailure(o)
             return o["payload"]
@@ -190,6 +190,7 @@ def run(root,evdir):
         payloads.append(zz);terms.append(term2);last=json.loads(term2)["reservation_sha256"]
         reject(lambda:call(2,last,{},lambda _:True),"arm aggregate budget")
         need(len(obs)==2,"exact two processes")
+        reject(lambda:supplement(dict(z,feature_sha256="0"*64),source_sha,prereq["static_payload"]),"static payload pin")
         db.close();db=unified.open_db(dbpath)
         need(call(0,None,{},lambda x:x==terms[0])==(z,terms[0],False),"static reopen")
         need(call(1,head,prereq,lambda x:x==terms[1])==(zz,terms[1],False),"supplement reopen")
