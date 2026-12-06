@@ -55,7 +55,7 @@ def projection(parent,raw,producer):
         parts.append(dict(id=x["id"],component_key="semantic",artifact_id="song-knowledge",label=x["kind"],kind="song_knowledge",
             start_frame=None,end_frame=None,locator_json=dict(kind="json_pointer",pointer="/records/"+str(i)),
             summary_md="Source-local "+x["state"]+"; no independent truth",summary_json=dict(knowledge_state=x["state"],native_interval=x["interval"]),
-            state="MISSING" if x["state"]=="MISSING" else "CANDIDATE"))
+            state={"MISSING":"AMBIGUOUS","MEASURED_SCOPE":"MEASURED","CANDIDATE":"CANDIDATE"}[x["state"]]))
     roles=sums["package"]["summary_json"]["sap_v2_output"]["roles"]
     c.need(roles["song_knowledge"]["status"]=="NOT_RUN","K01 prior role")
     roles["song_knowledge"]=dict(status="PARTIAL",reason="Scoped measured/candidate knowledge; no claim admission",artifact_id="song-knowledge",witness_sha256=sha(raw))
@@ -101,7 +101,8 @@ def readback(p08,parent,dest,contract,plan_sha,report_sha,bundle_sha,s03_produce
     # table projection; compare actual tables, not a self-computed identity.
     import tempfile
     with tempfile.TemporaryDirectory(prefix="k01-expected-index-") as d:
-        expected_root=P(d);sap.index(expected_root,desc,sums,parts,contract)
+        expected_root=P(d);shutil.copyfile(sap.safe(parent,"metadata.json"),expected_root/"metadata.json")
+        sap.index(expected_root,desc,sums,parts,contract)
         expected=s03.parent_snapshot(expected_root)
     actual=s03.parent_snapshot(dest)
     c.need(actual==expected,"K01 successor index drift")
