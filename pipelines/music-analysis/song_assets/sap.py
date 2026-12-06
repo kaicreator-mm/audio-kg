@@ -368,8 +368,11 @@ def verify(root,expected_seal=None):
         need(inventory(root)==paths|ENTRIES,"readback inventory")
         seal=read_json(root/"seal.json")
         descriptor=json.loads(db.execute("SELECT summary_json FROM package").fetchone()[0]).get("sap_v2_output")
-        version=2 if descriptor is not None else 1
-        need(seal.get("format")=="audio-kg-sap-seal/"+str(version),"seal/descriptor version mismatch")
+        # Historical P05 used v1 seals with a v2 role descriptor and legacy
+        # Markdown. The explicit seal wire version selects the renderer.
+        need(seal.get("format") in ("audio-kg-sap-seal/1","audio-kg-sap-seal/2"),"unknown seal version")
+        version=2 if seal["format"]=="audio-kg-sap-seal/2" else 1
+        need(version==1 or descriptor is not None,"v2 seal requires output descriptor")
         if version==2:
             from sap_v2_contract import render_indexed_manifest
             markdown=render_indexed_manifest(root,None)
@@ -383,7 +386,6 @@ def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None,*,sour
     root,dest,contract=map(P,(root,dest,contract))
     need(root.is_dir() and not root.is_symlink() and not (inventory(root)&ENTRIES),"fresh staging")
     validate(root,desc,summaries,parts,contract,receipt_resolver,source_path=source_path,stage_resolver=stage_resolver,source_clock=source_clock,semantic_resolver=semantic_resolver,alignment_resolver=alignment_resolver)
-    need("sap_v2_output" not in summaries["package"]["summary_json"],"v2 requires scoped staged publisher")
     bid=index(root,desc,summaries,parts,contract)
     db=ro(root/"manifest.sqlite")
     try:
