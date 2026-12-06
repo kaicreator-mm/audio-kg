@@ -37,6 +37,8 @@ def run(w,producer_head):
     replay,_=h5.pinned(ROOT,"P05-CANDIDATE-RETAINED-REPLAY-RESULT.json")
     seals,_=h5.pinned(ROOT,"P05-REAL-SOURCE-LOCAL-SAP-RESULT.json")
     schema=SCHEMA.read_bytes();results=[]
+    codepaths=["pipelines/music-analysis/song_assets/"+x for x in ("pipeline_v2_normalize.py","pipeline_v2_normalization_quality.py","p08_staged_output.py","p08_optional_observation.py")]+["tools/music-analysis/research/p08_retained_normalization_control.py"]
+    producer=c.canonical(dict(format="audio-kg-p08-producer/1",head=producer_head,assets={p:c.file_sha(ROOT/p) for p in codepaths},acceptedClaims=0))
     d=w/"t05-redispatch-7413398464";U=d/"sap-successor-23804e2";B=d/"gemini-drive-dev-v1";Q=B/"sap-g01-g02-v1";A=B/"actual-return-v1"
     c.need(c.file_sha(Q/"manifest.json")=="1b53b4e22068a55f23000ebfd9f416bcb7cfde0a4ae5441bd728bdc559930df8","original text manifest")
     pins={"G01":"c4119a9fa323e5da7817615f9d51bd8d3771e9e7a75f78d3b39d48898b9e033e","G02":"efc6601916f7c3a56b0a8d3f07fa05203012b9f39b0c9d30d3fcd165f7a93325"}
@@ -131,7 +133,9 @@ def run(w,producer_head):
             c.need(native.receipt==prior["input_pins"]["native_clock"],"fresh native clock equals sealed")
             target=dest/"staged";target.mkdir()
             staged=stage.stage(target,src,native,SCHEMA.parent,raw,anchor,report,assets,producer_head=producer_head,
-                producer_manifest_sha256=n.sha((D/"R04-CROSS-COMPONENT-RESULT.json").read_bytes()),**kw)
+                producer_manifest=producer,**kw)
+            consumer_kw=dict(authorize=kw["authorize"],verify_receipt=kw["verify_receipt"])
+            c.need(stage.read_staged(target,anchor,n.sha(report),schema,**consumer_kw)==staged,"P08 independent staged reopening")
             # Corrupt actual indexed event, ensure readback denies then restore.
             event=target/"events/beats.jsonl";saved=event.read_bytes()
             try:
@@ -141,6 +145,18 @@ def run(w,producer_head):
                 else:raise AssertionError("P08 corrupt event accepted")
             finally:event.write_bytes(saved)
             c.need(stage.readback(target,raw,anchor,report,assets,schema,**kw)==staged,"P08 restored staged readback")
+            rejects=[]
+            def reject(label,fn):
+                try:fn()
+                except ValueError:rejects.append(label)
+                else:raise AssertionError(label)
+            reject("wrong_anchor",lambda:stage.read_staged(target,"0"*64,n.sha(report),schema,**consumer_kw))
+            reject("current_authority",lambda:stage.read_staged(target,anchor,n.sha(report),schema,authorize=lambda _:False,verify_receipt=kw["verify_receipt"]))
+            reject("receipt_authority",lambda:stage.read_staged(target,anchor,n.sha(report),schema,authorize=kw["authorize"],verify_receipt=lambda *a:False))
+            extra=target/"unindexed.json";extra.write_bytes(b"{}")
+            try:reject("unindexed_artifact",lambda:stage.read_staged(target,anchor,n.sha(report),schema,**consumer_kw))
+            finally:extra.unlink()
+            c.need(stage.read_staged(target,anchor,n.sha(report),schema,**consumer_kw)==staged,"P08 final independent staged reopening")
         c.need(z["roles"]["lyrics"]["status"]=="NOT_RUN" and z["quality"]["independent_music_accuracy"]=="NOT_ASSESSED","quality boundary")
         h=z["historical_text"];c.need(h["direct_references"] in (59,60) and z["roles"]["review"]["status"]==z["roles"]["adaptation"]["status"]=="PARTIAL","historical text scope")
         nq=z["numeric_quality"];c.need(nq["P05-pitch"]["valid_windows"]==z5["pitch"]["valid_windows"] and nq["P05-timbre"]["valid_windows"]==z5["timbre"]["valid_windows"],"actual numeric masks")
@@ -149,7 +165,7 @@ def run(w,producer_head):
             normalized_bytes=sum(len(v) for v in assets.values()),role_states={k:v["status"] for k,v in z["roles"].items()},
             event_refs=len(z["event_refs"]),conflicts=len(z["conflicts"]),alignment_sha256=ar["receipt_sha256"],
             P05_pitch_valid_windows=z5["pitch"]["valid_windows"],P05_timbre_valid_windows=z5["timbre"]["valid_windows"],
-            stem_bytes_verified=stem_bytes,stem_roles=4,staged=staged,corrupt_event_rejected=True,optional_P07="NOT_RUN_NO_VERIFIED_SOURCE_MAPPING",retained_text_status="PARTIAL_TEXT_ONLY",text_map_sha256=n.sha(textmap),supplied_cards=len(h["supplied_cards"]),direct_references=h["direct_references"],change_scope_references=len(h["references"])-h["direct_references"],numeric_quality=nq,event_coverage=z["event_coverage"],quality=z["quality"],acceptedClaims=0))
+            stem_bytes_verified=stem_bytes,stem_roles=4,staged=staged,corrupt_event_rejected=True,staged_reopen_controls=rejects,producer_manifest_sha256=n.sha(producer),optional_P07="NOT_RUN_NO_VERIFIED_SOURCE_MAPPING",retained_text_status="PARTIAL_TEXT_ONLY",text_map_sha256=n.sha(textmap),supplied_cards=len(h["supplied_cards"]),direct_references=h["direct_references"],change_scope_references=len(h["references"])-h["direct_references"],numeric_quality=nq,event_coverage=z["event_coverage"],quality=z["quality"],acceptedClaims=0))
     c.need(len(results)==2,"two sources")
     print("P08_ACTUAL_NORMALIZATION",json.dumps(dict(rows=results,elapsed_seconds=time.monotonic()-t,
         actual_dsp_calls=0,native_clock_decodes=2,provider_calls=0,external_transfer=False,acceptedClaims=0),sort_keys=True,allow_nan=False),flush=True)
