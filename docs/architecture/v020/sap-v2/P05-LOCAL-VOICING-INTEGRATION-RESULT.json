@@ -1,0 +1,155 @@
+{
+  "format": "audio-kg-local-voicing-integration/1",
+  "status": "CANDIDATE_IMPLEMENTED_LIMITED_REFERENCE",
+  "acceptedClaims": 0,
+  "source_head": "e7518391c6583b3a79931010caea645a7bcd63c5",
+  "tested_candidate_head": "6b68e050755d90145d16f386dcc3d4a867c5e2f3",
+  "previous_reference_receipts": [
+    "f66f722e10e72c521ce9d041123a719fbfce14a3",
+    "e7518391c6583b3a79931010caea645a7bcd63c5"
+  ],
+  "policy": {
+    "id": "LOCAL_RMS_CORR_V1",
+    "default": null,
+    "local_support_ms": 64,
+    "relative_interval_mono_rms": 0.1,
+    "correlation_floor": 0.6,
+    "scope": "explicit optional policy; no calibration or new F0 search"
+  },
+  "tested_blobs": {
+    "music_algorithms/local_voicing.py": "73ad8fa952dd4a92f13bf5d79f828ffc76d2638c",
+    "music_algorithms/vocal_frames.py": "986eb69768f24fc8793f426abe9fb8362374eb70",
+    "test_local_voicing.py": "f4049bf338fc06c2b84a815c869e994568f82ac7",
+    "test_local_voicing_actual.py": "65d87e0074393d871695c069fe3d87d5e083bfcc"
+  },
+  "unit": {
+    "job": "job_01M94FX7EQ00SRJTYZPQGCJWNY",
+    "exit": 0,
+    "compileall": "PASS",
+    "passed": 26,
+    "total": 26,
+    "new_tests": 6,
+    "seconds": 8.353
+  },
+  "actual": {
+    "job": "job_01M94FYQKH00QZ78QKQYMB48S5",
+    "exit": 0,
+    "reference": "vocadito 30 and 1 original first 12 seconds, pinned sources; reused existing observations and fixed gates, not additional independent data",
+    "result_sha256": "d6560cd2b0832f13613576a78a18cc1ee3dadfa9370b2cd15be2f9dcd445732e",
+    "result": {
+      "acceptedClaims": 0,
+      "rows": [
+        {
+          "acceptedClaims": 0,
+          "array_bytes": 1533,
+          "array_sha256": "288950750759100c1382aa0a0808e37ca320816573c0593340137f13c9c989a5",
+          "descriptor_valid_windows": 9,
+          "filtered_candidates": 212,
+          "id": 30,
+          "metrics": {
+            "detected": 176,
+            "false_voiced": 36,
+            "notes": {
+              "A1": {
+                "onset_pitch": {
+                  "f1": 0.4470588235294118,
+                  "matched": 19
+                },
+                "onset_pitch_offset": {
+                  "f1": 0.35294117647058826,
+                  "matched": 15
+                },
+                "predicted": 33,
+                "reference": 52
+              },
+              "A2": {
+                "onset_pitch": {
+                  "f1": 0.6197183098591549,
+                  "matched": 22
+                },
+                "onset_pitch_offset": {
+                  "f1": 0.4507042253521127,
+                  "matched": 16
+                },
+                "predicted": 33,
+                "reference": 38
+              }
+            },
+            "unscored": 0,
+            "unvoiced": 151,
+            "voiced": 185,
+            "within50": 140
+          },
+          "parity": true,
+          "pitch_valid_windows": 9,
+          "raw_candidates": 283,
+          "seconds": 12,
+          "wall_seconds": 8.683516542427242
+        },
+        {
+          "acceptedClaims": 0,
+          "array_bytes": 1424,
+          "array_sha256": "6bb60b4e391d28a712a64530051a056e35ac92f9212a71f029a96233c72e0db7",
+          "descriptor_valid_windows": 8,
+          "filtered_candidates": 225,
+          "id": 1,
+          "metrics": {
+            "detected": 209,
+            "false_voiced": 16,
+            "notes": {
+              "A1": {
+                "onset_pitch": {
+                  "f1": 0.3673469387755102,
+                  "matched": 9
+                },
+                "onset_pitch_offset": {
+                  "f1": 0.2857142857142857,
+                  "matched": 7
+                },
+                "predicted": 26,
+                "reference": 23
+              },
+              "A2": {
+                "onset_pitch": {
+                  "f1": 0.3137254901960784,
+                  "matched": 8
+                },
+                "onset_pitch_offset": {
+                  "f1": 0.19607843137254902,
+                  "matched": 5
+                },
+                "predicted": 26,
+                "reference": 25
+              }
+            },
+            "unscored": 0,
+            "unvoiced": 124,
+            "voiced": 212,
+            "within50": 189
+          },
+          "parity": true,
+          "pitch_valid_windows": 8,
+          "raw_candidates": 256,
+          "seconds": 12,
+          "wall_seconds": 5.532976679503918
+        }
+      ]
+    },
+    "aggregate": {
+      "seconds": 24,
+      "raw_candidates": 539,
+      "filtered_candidates": 437,
+      "raw_f0_preserved": true,
+      "validity_consistent": true,
+      "reference_metric_parity": true,
+      "descriptor_arrays_roundtrip": 2
+    }
+  },
+  "environment": "aliyun-sg /tmp CPU, numpy2.3.5 scipy1.17.0 librosa0.11.0",
+  "limitations": [
+    "optional candidate on separate branch; default and active P05 branch untouched",
+    "no full SAP integration; NPZ in-memory test only",
+    "same two references, not fresh independent validation; no ID15, no independent separation, private P05 song rerun, CI/GPU or production grant",
+    "relative RMS floor computed over selected mono interval; stereo cancellation retains existing per-window abstention, no full-song equivalence asserted"
+  ]
+}

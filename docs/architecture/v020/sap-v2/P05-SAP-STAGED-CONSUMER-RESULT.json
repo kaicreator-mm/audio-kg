@@ -1,0 +1,86 @@
+{
+  "format": "audio-kg-p05-sap-staged-consumer/1",
+  "disposition": "STAGED_PARTIAL_CONSUMER_PASS_NOT_SEALED",
+  "acceptedClaims": 0,
+  "source_head": "fa382edb9e0f237c450339ff95ea55ee315fc703",
+  "tested_candidate_head": "87475953fd1178d27cc3f9432d2a78781a8855a4",
+  "scope": "constructed four-role public recording fixture from prior receipt; not genuine song stems; no authority/production or rights grant",
+  "source_receipt": "fa382edb9e0f237c450339ff95ea55ee315fc703",
+  "test": {
+    "job": "job_01M94Y0G66002PSG9DFR2K63WR",
+    "exit": 0,
+    "compileall": "PASS",
+    "blobs": {
+      "song_assets/p05_sap_projection.py": "ac31f08be1645c0e5305770f3480c3463dd86149",
+      "test_p05_sap_projection.py": "a9d970c0aae30b6fc3fe066952e541ab0add9f9f"
+    },
+    "exact_existing_consumer_blobs": {
+      "sap": "ef0e4093d9bfd54c8eb949cc2f88d42f818d5904",
+      "sap_v2_contract": "747f17ad74f34636687fc8657ca7226354ff6ff0",
+      "record_schema": "fa0e4a88452beaf01d601f97b031bf6459672fa1",
+      "index_ddl": "70dd683c14c4e6612680617f26356ac60da2081b"
+    },
+    "result_sha256": "6448ecbf7ed91c01b116afe225f76468a3439d47df0854379111a1125842dc0b",
+    "prior_attempt": "Combined dependency/script input exceeded tool limit, no execution; transferred exact dependency bytes in chunks then successful job."
+  },
+  "result": {
+    "acceptedClaims": 0,
+    "activity": 32,
+    "assets": {
+      "events/activity.jsonl": {
+        "bytes": 9340,
+        "sha256": "fc409db3ac1032042830a6fa11d257887901b89ba0f135b067ac64f95d7ea7af"
+      },
+      "events/notes.jsonl": {
+        "bytes": 6979,
+        "sha256": "fdcbac0916c20327e95064f958c827512483022ca6a307d018eba5a11af6b5ec"
+      },
+      "evidence/p05-payload.json": {
+        "bytes": 88486,
+        "sha256": "e5755baea66f120f07ca860f2b6bfe9813d837ccf6efabd3d6a2fd1533cd8254"
+      },
+      "features/pitch-frames.npz": {
+        "bytes": 3959,
+        "sha256": "e9b44ee32e2950b8bc5f073b7855e7bad656891692afdadbf41adcd9c0569247"
+      },
+      "features/pitch.npz": {
+        "bytes": 1324,
+        "sha256": "9f16739624a4075ac49b20ac837168f7e4c100f96d226ccb41f2e88c6bd812dc"
+      },
+      "features/timbre.npz": {
+        "bytes": 1514,
+        "sha256": "6d6407af400b2ebef3bb94a8e561276881b545b19b303758f265f8a3bc873c8e"
+      }
+    },
+    "build_id": "37a16d749a675078f7c36e642e8890a69ea127f17520ae4f4188d66fae8dcf5a",
+    "indexed_artifacts": 7,
+    "markdown_bytes": 3421,
+    "markdown_sha256": "452ffb1b5a414621f50317f72b18e5b0c251ca089e1937be5f9a9faf6f65ee7f",
+    "missing_required": [
+      "acoustic",
+      "activity",
+      "beats",
+      "chords",
+      "lyrics",
+      "metadata",
+      "pitch",
+      "production",
+      "quality",
+      "sections",
+      "stage_links"
+    ],
+    "negative_tests": 4,
+    "notes": 21,
+    "parts": 53,
+    "payload_sha256": "e5755baea66f120f07ca860f2b6bfe9813d837ccf6efabd3d6a2fd1533cd8254",
+    "role_status": "PARTIAL",
+    "scope": "constructed public-recording fixture; staged index only, no sap.validate/publish/seal",
+    "source_sha256": "fcab6b4208720b933bf6b21cd689dba5b45b97ad933edcab44e381827831fcdf"
+  },
+  "notes": [
+    "Existing SAP index(), read_indexed_output(), render_indexed_manifest() exercised; no full sap.validate(), publish() or seal verification.",
+    "Pitch legacy role uses one-second window midpoint, measured same-window RMS, and separate dense raw/filtered frame artifact; notes CANDIDATE, activity MEASURED on estimated stems; no technique inference.",
+    "Test-only index construction, fixture authorization callback binds known fixture identity/payload/clock/region, not actual source registry or rights authentication. All roles partial/not run; no role fitness availability test.",
+    "No full descriptor/plan validation, production integration, registry binding, actual Demucs inference, authorized private song replay, CI or GPU. Gateway still only aliyun-sg; active P05 branch unchanged."
+  ]
+}

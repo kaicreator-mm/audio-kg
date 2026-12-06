@@ -24,3 +24,8 @@
 ## 后继批量执行方法
 
 [批量生产方法论](BATCH-PROCESSING-METHOD.md) 将现有经验落实到入库、原生观测、证据及知识选择、Gemini批次交换、独立返回验证、后继封装及真实反馈。使用 `gemini_batch.py` 复用真实已验证任务，单首返回缺失或不合格不影响其他结果；原生GPU准入和语义批次相互独立。不得将局部成功或候选消费升级为知识真值。
+
+
+## P05 实际处理经验后继（#237 / #250，候选待累计集成）
+
+[P05 经验后继](../sap-v2/P05-EXPERIENCE-SUCCESSOR.json) 固化四项实际增量，分别补强 EXP40/44 分轨角色质量、EXP21/24/EXP49 多粒度有效性、EXP32/44 精确版本组合、EXP33/35/41/44 原环境恢复及真实消费；[实施方法论 H](../sap-v2/PIPELINE-ENGINEERING-METHOD.md) 和 [R04 实际消费收据](../sap-v2/P05-R04-CONSUMPTION-WITNESS-RESULT.json) 是执行入口。采用任务局部 ID，原44条及其它已存在后继不改号；正式累计索引由拥有者在R04/集成时核对合并。限定候选范围，无新增accepted knowledge，不把外部参考分数当私有歌曲质量，不把PARTIAL封存当生产可用。
