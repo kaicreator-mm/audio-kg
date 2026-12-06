@@ -1,0 +1,110 @@
+{
+  "format": "audio-kg-r03q-candidate-binding-result/1",
+  "disposition": "TWO_LIMITED_MODULE_BINDINGS_PASS",
+  "acceptedClaims": 0,
+  "tested_registry_head": "aa0af2e97baebfe3c5f202c589bf5e86854a5e86",
+  "job": "job_01M954ZMD600KW4DYW1V391AHT",
+  "exit": 0,
+  "upstream_exact": {
+    "head": "97c2a4c3a9b28665a8ec47a16dde2c0913e4105f",
+    "scoped_module_binding": "327ae15b9a2dfea521271ee03e1189f9f849e104",
+    "pipeline_v2_qualification": "7ca072b7a29fcd2c881c7a36ecd56c67274116ac"
+  },
+  "result": {
+    "acceptedClaims": 0,
+    "binding": {
+      "acceptedClaims": 0,
+      "format": "audio-kg-scoped-module-binding/1",
+      "modules": [
+        {
+          "assets": [
+            {
+              "blob": "8c74066bee5e2521b795db04b782b32284eb9345",
+              "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+              "path": "pipelines/music-analysis/song_assets/r03q_combined.py"
+            },
+            {
+              "blob": "747f17ad74f34636687fc8657ca7226354ff6ff0",
+              "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+              "path": "pipelines/music-analysis/song_assets/sap_v2_contract.py"
+            },
+            {
+              "blob": "c9a9d57215d3b0cf2bdb7d614e765f1f6f4f58fc",
+              "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+              "path": "docs/architecture/v020/sap-v2/R03Q-COMBINED-RESPONSE.schema.json"
+            },
+            {
+              "blob": "8e446ed2497bc9c4d6ef7b6dd8d49e9362082a14",
+              "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+              "path": "docs/architecture/v020/sap-v2/R03Q-COMBINED-AUDIO-PROMPT.md"
+            }
+          ],
+          "capability": "CAP-R03Q-PRESEAL@1",
+          "entry": "prepare",
+          "evaluations": [
+            {
+              "id": "R03Q:preseal-interface-1",
+              "receipt_sha256": "552da6d0f160d002453f2a79e8e4bd123090af4e1704fdc020d48f7c04d74a86",
+              "result": "LIMITED",
+              "scope": "Actual synthetic S02 request and strict response validation, no dispatch or real source authority."
+            }
+          ],
+          "implementation": "IMPL-R03Q-PRESEAL@1"
+        },
+        {
+          "assets": [
+            {
+              "blob": "38612884fbf06de13b87ce185ac03d01500cb53d",
+              "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+              "path": "pipelines/music-analysis/song_assets/r03q_component_import.py"
+            },
+            {
+              "blob": "8c74066bee5e2521b795db04b782b32284eb9345",
+              "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+              "path": "pipelines/music-analysis/song_assets/r03q_combined.py"
+            },
+            {
+              "blob": "747f17ad74f34636687fc8657ca7226354ff6ff0",
+              "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+              "path": "pipelines/music-analysis/song_assets/sap_v2_contract.py"
+            },
+            {
+              "blob": "c9a9d57215d3b0cf2bdb7d614e765f1f6f4f58fc",
+              "commit": "697f62d06fa768a73f49a09eee3430a8d6cbc824",
+              "path": "docs/architecture/v020/sap-v2/R03Q-COMBINED-RESPONSE.schema.json"
+            }
+          ],
+          "capability": "CAP-R03Q-COMPONENT-IMPORT@1",
+          "entry": "inspect",
+          "evaluations": [
+            {
+              "id": "R03Q:component-import-1",
+              "receipt_sha256": "010df4bb931b235f0e9e3de2047918fe5d0301721c669c0ea7a7541b23a6a1b5",
+              "result": "LIMITED",
+              "scope": "Actual synthetic independent child import and staged consumer readback, no canonical event or role promotion."
+            }
+          ],
+          "implementation": "IMPL-R03Q-COMPONENT-IMPORT@1"
+        }
+      ],
+      "registry_sha256": [
+        "e73a0f94f191e03f328167e370560cd0c8d605eddc6f9aefde731bf3884bd921"
+      ],
+      "scope": "ADAPTATION_EVALUATION_ONLY"
+    },
+    "binding_sha256": "876780915aec649025f31158d25ba47104a8c99522f911291fcb24222857e324",
+    "negatives": [
+      "source_drift",
+      "receipt_drift",
+      "authority_denied"
+    ],
+    "receipts": 2,
+    "registry_blob": "6c738153c49403c927bdd3e2116e05871e5d45aa",
+    "registry_sha256": "e73a0f94f191e03f328167e370560cd0c8d605eddc6f9aefde731bf3884bd921",
+    "unique_assets": 5
+  },
+  "limitations": [
+    "Actual existing binder checks exact registered bytes/receipt bytes and fixture authorization; R00A global aggregation and actual consumer production authorization not executed.",
+    "Both capability records LIMITED and implementation PRESENT, no production eligibility, actual model or real semantic truth. Selected upstream binder overlay not merged tree proof. No P06 dispatch, no external call, no CI."
+  ]
+}
