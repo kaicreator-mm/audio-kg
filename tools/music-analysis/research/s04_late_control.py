@@ -14,13 +14,18 @@ import catalog
 import k01_retained_knowledge_control as k01
 P=pathlib.Path
 def pins(x):return {k:x[k] for k in ("build_id","manifest_sqlite_sha256","manifest_md_sha256")}
-def run(w,head):
+def run(w,head,retain=None):
+    if retain is not None:
+        retain=P(retain)
+        c.need(retain.parent.resolve()==w.resolve() and not retain.exists() and not retain.is_symlink(),"S04 fresh private retained root")
+        retain.mkdir(mode=0o700)
     repo=P(__file__).resolve().parents[3];contract=repo/"docs/architecture/v020/song-assets"
     schema=(contract/"records.schema.json").read_bytes()
     producer=c.canonical(dict(format="audio-kg-s04-producer/1",head=head,assets={p:c.file_sha(repo/p) for p in ("pipelines/music-analysis/song_assets/s04_late_successor.py","pipelines/music-analysis/song_assets/s04_publication.py","tools/music-analysis/research/s04_late_control.py")},acceptedClaims=0))
     rows=[];parents={}
     with tempfile.TemporaryDirectory(prefix="s04-late-") as tmp:
-        root=P(tmp);out=root/"published";out.mkdir(mode=0o700);dbpath=root/"catalog.sqlite"
+        root=P(tmp);delivery=retain if retain is not None else root
+        out=delivery/"published";out.mkdir(mode=0o700);dbpath=delivery/"catalog.sqlite"
         db=sqlite3.connect(dbpath);catalog.create(db);db.close()
         def technical(alias,src,native,contract,full,read_blob,verify,pm):
             t=time.monotonic();raw=late.technical_plan(full);h=n.sha(raw)
@@ -91,5 +96,10 @@ def run(w,head):
         db=sqlite3.connect(dbpath)
         try:c.need(len(rows)==2 and db.execute("SELECT count(*) FROM sap_build").fetchone()[0]==4,"S04 four immutable builds")
         finally:db.close()
-    print("S04_LATE_ACTUAL",json.dumps(dict(rows=rows,scope="RETAINED_TEXT_DELAYED_DELIVERY_PRIVATE_CONTROL",native_analysis_calls_in_late=0,provider_calls=0,acceptedClaims=0),sort_keys=True),flush=True)
-if __name__=="__main__":run(P(sys.argv[1]),sys.argv[2])
+    result=dict(rows=rows,scope="RETAINED_TEXT_DELAYED_DELIVERY_PRIVATE_CONTROL",native_analysis_calls_in_late=0,provider_calls=0,acceptedClaims=0)
+    if retain is not None:
+        f=retain/"delivery-receipt.json"
+        sap.put_json(f,result);pub._sync(f);pub._sync(retain);pub._sync(w)
+        print("S04_RETAINED_RECEIPT",c.file_sha(f),flush=True)
+    print("S04_LATE_ACTUAL",json.dumps(result,sort_keys=True),flush=True)
+if __name__=="__main__":run(P(sys.argv[1]),sys.argv[2],P(sys.argv[3]) if len(sys.argv)>3 else None)
