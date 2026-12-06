@@ -1,7 +1,7 @@
 """Shared frame-level vocal candidates. No note or singer identity truth."""
 import numpy as np
 from music_algorithms.channel import mean_mono
-from music_algorithms.pitch import pyin_frames
+from music_algorithms.pitch_frames import pyin_frames
 from music_algorithms.voiced_descriptor import select
 from music_algorithms import local_voicing
 
