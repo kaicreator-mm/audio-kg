@@ -1,0 +1,55 @@
+{
+  "format": "audio-kg-experience-successor-batch/1",
+  "base_experience_count": 44,
+  "proposed_entries": [
+    {
+      "id": "P09A-EXP-01",
+      "category": "durable execution recovery",
+      "observation": "Actual hard exit 73 after FFT payload committed, before measurement/terminal; reopened SQLite has one stage and RESERVED. Replay rejected without extra FFT; explicit INTERRUPTED null observation retains charge; separate child executes once; third rejected on original aggregate cap. DONE child reuse identical. Actual two calls/two stages/two reservations.",
+      "rule": "Extend EXP35/41/44: distinguish committed computation, durable reservation and authenticated terminal. Never promote orphan payload to DONE or automatically redispatch, never replace unknown measurement with zero or refund uncertain spend. Recover by explicit owner-bound terminal reconciliation; retain original chain and charge across process death; allow a different preadmitted child only within remaining budget. Test real process-death window with reopened storage and a durable side-effect count, not just mocked exceptions.",
+      "limitations": "Synthetic actual FFT, fixture authority; actual one process-death point, no production authority, automatic reconciliation, actual interrupted cost, hard enforcement or full runtime qualification.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "db8663c1636f9c9f3799019903010a9df4b8464a",
+        "job_01M951CEM700CFSECSSXTVX69S EXIT0"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P09A/P09/R04 bounded invocation and restart",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/pipeline_v2_trial_budget.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_trial_invoke.py",
+        "tools/music-analysis/research/p09a_process_crash_control.py"
+      ],
+      "legacy_refs": [
+        "EXP35",
+        "EXP41",
+        "EXP44"
+      ]
+    },
+    {
+      "id": "P09A-EXP-02",
+      "category": "exact execution assets",
+      "observation": "First exact snapshot selected Python files only, import failed before computation because existing profiles/my.json was absent. Second exact snapshot included Python, JSON, SQL and passed with 99 verified blobs.",
+      "rule": "Extend EXP33/44: capture non-code runtime dependencies (profiles, DDL, schemas, fixtures) with actual source tree and preflight the actual entry; retain initial failure, repair missing assets, rerun. Do not classify a syntax-only pass or packaging failure as product runtime result.",
+      "limitations": "One missing profile in temporary test packaging, not defect in P09A source.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "db8663c1636f9c9f3799019903010a9df4b8464a",
+        "job_01M951B7H300T8S152NPTXQ5BP EXIT1",
+        "job_01M951CEM700CFSECSSXTVX69S EXIT0"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "exact test snapshots and local/CI runtime preflight",
+      "execution_assets": [
+        "tools/music-analysis/research/p09a_process_crash_control.py",
+        "pipelines/music-analysis/profiles/my.json"
+      ],
+      "legacy_refs": [
+        "EXP33",
+        "EXP44"
+      ]
+    }
+  ],
+  "acceptedClaims": 0,
+  "publication": "task-owned candidate successor, reconcile with canonical ledger and other staged entries at owning integration; no global EXP ID allocation"
+}
