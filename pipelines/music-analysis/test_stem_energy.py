@@ -1,4 +1,5 @@
 import json
+import hashlib
 import math
 from pathlib import Path
 import unittest
@@ -47,13 +48,21 @@ class Tests(unittest.TestCase):
         self.assertEqual([b["boundary_frame"] for b in out],[30,80])
         self.assertEqual(out[0]["track_count"],3)
     def test_real_archived_observations(self):
-        archive=json.loads((Path(__file__).resolve().parents[2] / "docs/architecture/v020/sap-v2/P05-FIRST-ADAPTATION-RESULT.json").read_text(encoding="utf8"))
+        archive_path=Path(__file__).resolve().parents[2] / "docs/architecture/v020/sap-v2/P05-FIRST-ADAPTATION-RESULT.json"
+        raw=archive_path.read_bytes()
+        self.assertEqual(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest(),"3cd36744a8c7c1c27eb3602b81c3bb87c0ed6827")
+        archive=json.loads(raw)
+        # Exact retained P03 manifests 101faae3771512d28085af4e1cbd4da578c27bf9
+        # and ff648b3d231af14ce17dbe764e3d57ccd1f86281 record four stereo stems each.
+        channels_by_delivery={"428e824eaa19a93779a6cae741fcce5ed317a290603674c4d9d732e2e817072a":2,
+                              "2c2936d800b010d48c93d1050cbbfd4c6c2cdc74d6b7ff11dba6fe473196b2bb":2}
         for row in archive["rows"]:
             x=json.loads(row["raw"]);start,end=x["interval"];rate=x["clock"]["sample_rate_hz"]
+            self.assertEqual(hashlib.sha256(row["raw"].encode()).hexdigest(),row["sha256"])
+            channels=channels_by_delivery[x["delivery_sha256"]]
             tracks={}
             for role,t in x["activity"].items():
-                # Equal channel count across the retained native intervals; RMS aggregation is channel-count invariant.
-                tracks[role]=[dict(start_frame=a,end_frame=b,sample_values=b-a,rms=v)
+                tracks[role]=[dict(start_frame=a,end_frame=b,sample_values=(b-a)*channels,rms=v)
                               for a,b,v in zip(t["start_frame"],t["end_frame"],t["rms_linear"])]
             z=measure(tracks,rate,start,end)
             self.assertEqual(z["acceptedClaims"],0)
