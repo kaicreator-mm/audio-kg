@@ -1,0 +1,89 @@
+{
+  "format": "audio-kg-p07-retained-observation-result/1",
+  "disposition": "REUSE_EXACT_ACTUAL_INDEPENDENT_LOCAL_CANDIDATES",
+  "acceptedClaims": 0,
+  "task": 240,
+  "claim": 7454300061,
+  "base": "dc426fb64eea0823f0c4230f1c71e554a2d683ff",
+  "tested_head": "c4a7075536d6efda8d4faeb87d66ff733f7fe40a",
+  "tested_tree": "4400c2d6d5c4a032c7c176b6ba0b0e8bfecdfaeb",
+  "runner_blob": "cd66ebd1f46aa89283c268fe942e3a52f94adc3f",
+  "actual_job": "job_01M9573PRV00Z14038CB6JEJD4",
+  "exit": 0,
+  "compile": "PASS",
+  "historical_authority": {
+    "issue": 235,
+    "independent_comment": 7379174956,
+    "head": "75075a29d8fa862ef67fb0507458b20b3a453fb5",
+    "tree": "114d4c045d30be9d800a5757731a3bc97a548678",
+    "actual_omni_job": "job_01M8XQT31B004M3DRQEFFCPC40 EXIT1 entire dual batch; Omni child succeeded, separate original evidence",
+    "actual_whisper_job": "job_01M8XY8G7G004G9EE154FFK7KH EXIT0",
+    "independent_actual_readback": "job_01M8XZMYV400NZ4HKJKWBJVYSB EXIT0",
+    "input_independence": "historical pinned original independent audio-only invocation; exact six deployed producer files rehashed, existing projection imported from historical code; no provider reference/answer input in historical source path, not a new inference trace"
+  },
+  "result": {
+    "acceptedClaims": 0,
+    "actual_inference_calls": 0,
+    "agreement": {
+      "AGREE": 1,
+      "DISAGREE": 31
+    },
+    "bundle_sha256": "3cd15753ac31568ca91e12b6671a51c86b882e4f71feaecf5cdaf8f3c10edd76",
+    "continuation_sha256": "ede27341dd074870ca31925c29d8e6a778e634028ecc1b6f416256d09f44bef1",
+    "external_transfers": 0,
+    "input_sha256": "346bf0a0ad804fceb955622ab9fc218bc5a57de72f701c744e2317f339246f72",
+    "manifest_sha256": "2b2a80e5d60713331a73ed8261e0f65a0e7321eb25e7e655e89895099e4b662d",
+    "negative_tests": [
+      "omni_cross_source",
+      "omni_wrong_granularity",
+      "whisper_cross_source",
+      "whisper_wrong_granularity"
+    ],
+    "original_contract_sha256": "f8669f6a567d519ae8812f1f46398fc3ebbbf976a26fb573ed7df61880a2d874",
+    "pcm_inputs_verified": 32,
+    "providers": [
+      {
+        "backend": "omni",
+        "candidate_sha256": "fd06425ad5fc7cc9450f50211d444f5c24d859db562f27821f051a6fc27fb8e9",
+        "context": "UNCONDITIONED_TARGET_mya_Mymr",
+        "granularity": "input_chunk_only",
+        "model": "omniASR_CTC_1B_v2",
+        "model_receipt_sha256": "f636c98f8f83ce2ed7b3b2f6ce240ca3a2e35511ae04d98f5fd9308231d8fe40",
+        "projection": {
+          "CANDIDATE_TEXT": 25,
+          "NO_TEXT_NOT_NO_SINGING": 7
+        },
+        "qualification": "CANDIDATE_ONLY",
+        "raw_sha256": "3be9d7d03517a55f414dd3f0c268a966d01c20f7f9864d935f93f17ffa9ee7ec",
+        "rows": 32
+      },
+      {
+        "backend": "whisper",
+        "candidate_sha256": "82222cc172c9bbdbf2dea23694899f891db5c5db847db266d826a00c6433a0dd",
+        "context": "my_transcribe_no_previous_text",
+        "granularity": "decoder_segment_candidate",
+        "model": "whisper-large-v3",
+        "model_receipt_sha256": "8960ce3107a4ab496175c819f958767f1a1efa7e61d5696900c5f76f02c73b6d",
+        "projection": {
+          "CANDIDATE_TEXT": 29,
+          "DECODER_BOUNDARY_ABSTENTION": 1,
+          "NO_TEXT_NOT_NO_SINGING": 2
+        },
+        "qualification": "CANDIDATE_ONLY",
+        "raw_sha256": "04e4c24ab851de853937e4f697b5ab4720d0b23cd39b746efef1000ee2835882",
+        "rows": 32
+      }
+    ],
+    "quality": "NOT_ASSESSED",
+    "scope_sha256": "756c421291fdb649a670445d959598d4dc5c53af3d17e7e4f707ef8ee52a2f35",
+    "source_clips_verified": 32,
+    "training": "NOT_AUTHORIZED",
+    "unannotated_manifest_units": 44
+  },
+  "limitations": [
+    "Retained 32 development 20s mixed clips and two actual 32-row independent candidate sets; not the two P05 private-song source intervals, no source identity equivalence asserted. 44 original manifest units UNANNOTATED.",
+    "Existing raw outputs and projected candidates remain private in original worker; only aggregate counts, exact hashes, model and granularity metadata exported. No new inference or audio/lyrics transfer, new model load, GPU lease, training or quality claim.",
+    "Omni input_chunk_only and Whisper decoder_segment_candidate cannot be treated as word/note boundaries or aligned lyric truth. Agreement/disagreement is candidate comparison, not accuracy. No-text does not establish no singing.",
+    "Current readback checks historical model receipt identities in contract, not current weight hashes; prior accepted deployment evidence reused. No actual new provider/audio access, CI or independent review of new runner yet. P07 optional, not blocker for R04/P08/S04/V01."
+  ]
+}
