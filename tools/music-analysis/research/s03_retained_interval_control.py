@@ -6,7 +6,7 @@ import p08_retained_normalization_control as p08
 import s03_indexed_successor as successor
 import sap
 P=pathlib.Path
-def run(w,head):
+def run(w,head,consume_successor=None):
     results=[]
     repo=P(__file__).resolve().parents[3];contract=repo/"docs/architecture/v020/song-assets"
     codepaths=["pipelines/music-analysis/song_assets/"+x for x in ("s03_interval_assets.py","s03_feature_references.py","s03_indexed_successor.py")]+["tools/music-analysis/research/s03_retained_interval_control.py"]
@@ -56,6 +56,7 @@ def run(w,head):
             finally:f.write_bytes(saved)
             reject("indexed_upstream_authority",lambda:reopen(authorize=lambda _:False))
             c.need(reopen()==indexed and before=={k:c.file_sha(root/k) for k in sap.inventory(root)},"S03 immutable parent and restored successor")
+            if consume_successor is not None:consume_successor(alias,root,dest,contract,plan,report,h,s.sha(producer),kw)
         results.append(dict(alias=alias,clock=z["clock"],bundle_sha256=h,staged_build_id=z["staged_build_id"],p08_plan_sha256=plan,p08_report_sha256=report,intervals=counts,
             relations=len(z["relations"]),contains=sum(x["predicate"]=="contains" for x in z["relations"]),overlaps=sum(x["predicate"]=="overlaps" for x in z["relations"]),
             note_run_summary=z["note_run_summary"],rhythm_groups=len(z["rhythm_groups"]),rhythm_irregular_groups=z["omissions"]["rhythm_irregular_groups"],structure_candidates=len(z["structure_candidates"]),feature_refs=len(refs),feature_states={k:sum(v["state"]==k for v in refs) for k in ("MEASURED_WINDOW","CANDIDATE_VALID","ABSTAINED")},feature_role_counts={k:sum(v["role"]==k for v in refs) for k in ("acoustic","pitch","timbre")},feature_reference_sha256=s.sha(c.canonical(z["feature_references"])),indexed=indexed,parent_unchanged=True,rendered=rendered,negative_controls=rejects,unavailable=z["unavailable"],elapsed_seconds=time.monotonic()-t,acceptedClaims=0))
