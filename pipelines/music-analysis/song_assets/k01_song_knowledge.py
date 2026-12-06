@@ -79,6 +79,21 @@ def derive(parent,stage,contract,plan_sha,report_sha,bundle_sha,producer_sha,*,a
         i=x["id"];c.need(parts[i]==("s03-intervals",x["start_frame"],x["end_frame"]),"K01 interval part geometry")
         add("mix_reference","CANDIDATE",[x["start_frame"],x["end_frame"]],dict(kind=x["kind"],track=x["track"],recipe=x["recipe"],quality=x["quality"]["status"]),
             [ref("s03-intervals",part=i),ref("s03-relations","/evidence/"+i)],["Virtual mix reference only; not isolated voice, loop, musical motif or verified phrase"],rule="mix_reference")
+    # Preserve actual historical text candidates and original card identities.
+    hist=report.get("historical_text")
+    if hist is not None:
+        archive=sap.read_json(stage/"evidence/p08-originals.json")["objects"]
+        cards={x["card_id"]:x for x in hist["supplied_cards"]}
+        for role,key,kind in (("review","findings","finding"),("adaptation","plans","plan")):
+            h=hist[role+"_sha256"];raw=base64.b64decode(archive[h],validate=True)
+            c.need(sha(raw)==h,"K01 historical object pin")
+            obj=json.loads(raw)
+            for j,item in enumerate(obj[key]):
+                refs=[x for x in hist["references"] if x["kind"]==kind and x["owner"]==item["id"]]
+                c.need(refs and all(x["card_id"] in cards for x in refs),"K01 historical reference")
+                ev=[dict(**ref("p08-originals"),object_sha256=h,object_json_pointer="/"+key+"/"+str(j)),ref("quality","/historical_text")]
+                add("historical_"+kind,"CANDIDATE",None,dict(original=item,original_cards=[dict(relation=x["relation"],card=cards[x["card_id"]]) for x in refs]),ev,
+                    ["Original retained text-task candidate; audio NOT_USED, provider attestation unresolved, no independent correctness or new usage permission"])
     # Preserve actual disagreement without claiming a winner.
     for i,x in enumerate(report["conflicts"]):
         add("candidate_conflict","CANDIDATE",x["interval"],dict(correlation=x["correlation"],resolution=x["resolution"]),
