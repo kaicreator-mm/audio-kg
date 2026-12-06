@@ -29,9 +29,9 @@ def arrays(raw,keys):
 def numeric(role,raw,interval,clock):
     c.need(role in ("acoustic","pitch","timbre") and interval is not None,"P08 numeric role")
     c.bounds(*interval,clock);a,b=interval;r=clock["sample_rate_hz"]
-    starts=np.arange(a,b,r,dtype=np.int64);ends=np.minimum(starts+r,b);n=len(starts)
+    n=(b-a+r-1)//r;c.need(n<=10000 and b<=np.iinfo(np.int64).max-r,"P08 numerical window bound")
+    starts=np.arange(a,b,r,dtype=np.int64);ends=np.minimum(starts+r,b)
     spans=np.column_stack((starts,ends))
-    c.need(n<=10000,"P08 numerical window bound")
     if role=="acoustic":
         q=arrays(raw,{"start_frame","end_frame","rms_linear","peak_linear","samples_above_full_scale"})
         c.need(all(v.shape==(n,) for v in q.values()) and all(q[k].dtype==np.dtype("<i8") for k in ("start_frame","end_frame","samples_above_full_scale"))
