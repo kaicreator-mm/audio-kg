@@ -50,7 +50,7 @@ def stage(root,source,native,contract,plan,anchor,report,files,*,producer_head,p
     add("p08-originals","evidence/p08-originals.json",c.canonical(dict(format="audio-kg-p08-original-objects/1",objects={h:base64.b64encode(v).decode("ascii") for h,v in data.items()},acceptedClaims=0)),"evidence")
     add("p08-plan","evidence/p08-plan.json",plan,"evidence")
     add("quality","quality.json",report,"metadata")
-    roles["quality"]=dict(status="PARTIAL",reason="normalized technical quality, independent accuracy not assessed",artifact_id="quality",witness_sha256=n.sha(report))
+    attach("quality","quality",n.sha(report))
     features={}
     for oid in sorted(p.get("numeric",[])):
         x=byid[oid];role=x["role"]
@@ -101,6 +101,7 @@ def readback(root,plan,anchor,report,files,schema,**kwargs):
     root=P(root);z=n.readback(plan,anchor,schema,report,files,**kwargs)
     staged=c.read_indexed_output(root,None)
     c.need(staged["source_sha256"]==z["source_sha256"] and staged["clock"]==z["clock"] and staged["status"]=="PARTIAL","P08 indexed scope")
+    c.need({k:v["status"] for k,v in staged["roles"].items()}=={k:v["status"] for k,v in z["roles"].items()},"P08 indexed role drift")
     c.need(sap.safe(root,"quality.json").read_bytes()==report and sap.safe(root,"evidence/p08-plan.json").read_bytes()==plan,"P08 indexed normalization bytes")
     for role,raw in files.items():c.need(sap.safe(root,c.ROLES[role][2][0]).read_bytes()==raw,"P08 indexed event bytes")
     p=json.loads(plan);obs={o["id"]:o for o in p["observations"]}
