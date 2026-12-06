@@ -40,3 +40,23 @@ Based on actual P05 replay, private SAP seals, and one bounded true-reference De
 5. For each actual delivery, retain original source/time, receipt and code/recipe pins, per-role status, costs, typed readback, negative cases and stop reason. Verify actual downstream use; local PARTIAL seal proves integrity, not completeness/rights. Scope evidence to source/role/interval; no upstream claim expansion or global EXP auto-numbering. Maintain one canonical experience index with task-owned pending successors; R04 reconciles material new rules and legacy evidence, not repeated reviews.
 
 Actual witness: 2/2 original sealed sources verified, 48 indexed role states (10 PARTIAL/38 NOT_RUN), 82 event parts, 0/8 vs 6/8 valid window masks, 3/3 cross-source/wrong-seal/wrong-mask negatives; distinct reference scores retained at checkpoint scope. No candidate registry promotion or formal R04 completion.
+
+## I. Recovered task integration and P06 interface discipline
+
+Actual recovery evidence: #237/7456961889, #237/7457730377, #271/7457699250,
+#277/7457718400. Compute drain, publication currentness and writer authority
+are independent. Supersede an accepted generation only under actual owning
+authority; preserve historical refs, and do not equate logical revocation
+with physical fencing. Separate independent acceptance, combined actual
+validation, exact postmerge identity, closure and terminal dispatch state.
+For disjoint reviewed deltas, prove bidirectional raw Git delta identity
+and run affected controls on the combined tree (job_01M95PH5FC00K18816SS62ZWAK,
+4/4, EXIT0). Read back parents/tree/target (job_01M95PM1K500DNEK2X2X69DPJC).
+Do not claim inherited tests as rerun or CI/production PASS.
+
+Bind actual P02 source, encoded audio mapping, preseal evidence and request
+objects before independent child import. Preserve missing/failed/abstained
+siblings and late evidence separately. Candidate evidence is not a canonical
+SAP event, independent musical truth or provider attestation. Retain actual
+permission and response pins; no automatic second call. Fixture authorization
+never grants real provider access. Operational methods are not new music EXP.
