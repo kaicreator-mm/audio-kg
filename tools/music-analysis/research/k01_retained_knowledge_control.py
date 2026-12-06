@@ -4,11 +4,16 @@ import sap
 import sap_v2_contract as c
 import k01_song_knowledge as k
 import k01_professional_view as pv
+import k01_indexed_successor as ix
+import sqlite3
 import s03_retained_interval_control as s03
 P=pathlib.Path
 def run(w,head):
     rows=[]
-    def consume(alias,parent,stage,contract,plan,report,bundle,producer,kw):
+    repo=P(__file__).resolve().parents[3]
+    paths=["pipelines/music-analysis/song_assets/"+x for x in ("k01_song_knowledge.py","k01_professional_view.py","k01_indexed_successor.py")]+["tools/music-analysis/research/k01_retained_knowledge_control.py"]
+    own_producer=c.canonical(dict(format="audio-kg-k01-producer/1",head=head,assets={p:c.file_sha(repo/p) for p in paths},acceptedClaims=0))
+    def consume(alias,parent,stage,contract,plan,report,bundle,producer,kw,src,native):
         t=time.monotonic()
         before={p:c.file_sha(stage/p) for p in sap.inventory(stage)}
         args=(parent,stage,contract,plan,report,bundle,producer)
@@ -42,9 +47,30 @@ def run(w,head):
             bad=json.loads(raw);plan_row=next(x for x in bad["records"] if x["kind"]=="historical_plan");plan_row["value"]["original"]["review_finding_ids"]=["foreign"]
             reject("foreign_finding",lambda:pv.professional(bad))
             c.need(k.readback(f.read_bytes(),*args,**kw)==z,"K01 restored readback")
+            dest=P(d)/"successor";dest.mkdir()
+            indexed=ix.stage(parent,stage,dest,src,native,contract,plan,report,bundle,producer,own_producer,**kw)
+            def reopen(**over):
+                return ix.readback(parent,stage,dest,contract,plan,report,bundle,producer,k.sha(raw),k.sha(own_producer),**dict(kw,**over))
+            c.need(reopen()==indexed,"K01 actual successor reopen")
+            c.need((dest/"evidence/song-knowledge.json").read_bytes()==raw and (dest/"evidence/k01-professional.json").read_bytes()==view_raw,"K01 indexed canonical bytes")
+            reject("indexed_authority",lambda:reopen(authorize=lambda _:False))
+            q=dest/"evidence/k01-professional.json";saved=q.read_bytes()
+            try:
+                q.write_bytes(saved+b"x");reject("indexed_view_tamper",reopen)
+            finally:q.write_bytes(saved)
+            dbpath=dest/"manifest.sqlite";saved=dbpath.read_bytes()
+            try:
+                db=sqlite3.connect(dbpath)
+                try:
+                    db.execute("UPDATE part SET state='MEASURED' WHERE id=?",(next(x["id"] for x in z["records"] if x["state"]=="CANDIDATE"),))
+                    db.execute("UPDATE package SET build_id=?",(sap.build_identity(db),));db.commit()
+                finally:db.close()
+                reject("self_consistent_candidate_promotion",reopen)
+            finally:dbpath.write_bytes(saved)
+            c.need(reopen()==indexed,"K01 restored successor reopen")
         c.need(before=={p:c.file_sha(stage/p) for p in sap.inventory(stage)},"K01 immutable S03")
         rows.append(dict(alias=alias,source_sha256=z["source_sha256"],projection_sha256=k.sha(raw),parent_build_id=z["parent_build_id"],
-            professional_sha256=k.sha(view_raw),professional_dimensions={d:len(v["findings"]) for d,v in view["dimensions"].items()},plan_kinds=dict(collections.Counter(v["kind"] for v in view["plans"])),plans_blocked=len(view["plans"]),transition_kinds=dict(collections.Counter(v["value"]["kind"] for v in transitions)),records=len(z["records"]),kinds=dict(counts),states=dict(states),kg_links=sum(map(len,z["kg_links"].values())),
+            indexed=indexed,professional_sha256=k.sha(view_raw),professional_dimensions={d:len(v["findings"]) for d,v in view["dimensions"].items()},plan_kinds=dict(collections.Counter(v["kind"] for v in view["plans"])),plans_blocked=len(view["plans"]),transition_kinds=dict(collections.Counter(v["value"]["kind"] for v in transitions)),records=len(z["records"]),kinds=dict(counts),states=dict(states),kg_links=sum(map(len,z["kg_links"].values())),
             distinct_claim_refs=sorted({v["claim_ref"] for ll in z["kg_links"].values() for v in ll}),original_text_refs=refs,
             overlay_sha256=z["kg_overlay_sha256"],knowledge_admission=z["knowledge_admission"],negative_controls=neg,actual_abstention_contrasts=sum(len(x["contrasts"]) for x in z["records"]),synthetic_negative_case_links=sum(v["negative_case"] is not None for ll in z["kg_links"].values() for v in ll),upstream_interval_states=z["upstream_role_states"]["intervals"],
             parent_unchanged=True,elapsed_seconds=time.monotonic()-t,acceptedClaims=0))
