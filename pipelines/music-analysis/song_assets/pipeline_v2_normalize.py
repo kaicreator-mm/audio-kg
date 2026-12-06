@@ -102,11 +102,15 @@ def normalize(plan,anchor,schema,*,read_blob,authorize,verify_receipt):
         c.need(set(pre)=={"snapshot_sha256","supplied","later"},"P08 preseal fields")
         snap=resolve(pre["snapshot_sha256"],read_blob);s=c.load_snapshot(snap)
         c.need(s["source_sha256"]==source and s["clock"]==clock,"P08 snapshot source")
+        c.need(verify_receipt({"role":"preseal_snapshot","source_sha256":source,"clock":clock},snap,None) is True,"P08 preseal authority")
         mapping=c.evidence_map(snap,pre["supplied"],pre["later"])
         for group in ("supplied","later"):
             for k,v in mapping[group].items():
                 oid=v["observation_id"]
-                c.need(oid in byid and byid[oid]["payload_sha256"]==v["sha256"],"P08 evidence locator unresolved")
+                c.need(oid in byid and byid[oid]["status"]=="PARTIAL" and byid[oid]["payload_sha256"]==v["sha256"],"P08 evidence locator unresolved")
+                if group=="supplied":
+                    original=s["evidence"][k];receipt=resolve(byid[oid]["receipt_sha256"],read_blob)
+                    c.need(verify_receipt({"role":"preseal_locator","source_sha256":source,"clock":clock,"key":k,"original":original,"observation":byid[oid]},receipt,resolve(v["sha256"],read_blob)) is True,"P08 original locator authority")
         c.need(not set(mapping["later"]) & set(s["unavailable"]),"P08 later evidence shadows unavailable key")
         mapping=dict(mapping,snapshot_sha256=pre["snapshot_sha256"],unavailable=s["unavailable"])
     # Only explicitly selected observed inputs produce normalized event files.
