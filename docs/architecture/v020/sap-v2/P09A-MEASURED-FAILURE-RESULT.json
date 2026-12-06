@@ -1,0 +1,115 @@
+{
+  "format": "audio-kg-p09a-measured-failure-result/1",
+  "disposition": "ACTUAL_MEASURED_FAILURE_AND_REOPENED_TERMINAL_PASS",
+  "acceptedClaims": 0,
+  "tested_head": "07c382efdf6fcc589d6fe53ddf24edc316b03cd1",
+  "tested_tree": "1888024c18c22eb67a8d2efe08ef959bc105d27c",
+  "active_source_head": "581bd4246faa140e6cbcd754cfab9f13f2d1d7f3",
+  "test": {
+    "job": "job_01M952Y5C100TJXQGZVH9JNRK5",
+    "exit": 0,
+    "exact_files": 103,
+    "compileall": "PASS",
+    "unit": {
+      "passed": 18,
+      "total": 18,
+      "seconds": 0.353,
+      "scope": "existing song_assets/test_pipeline_v2_*.py; standalone 8 process tests inherited, not rerun here"
+    },
+    "blobs": {
+      "failure": "008873fc6cc85ae64d4bdd50fe84d3f723305ecd",
+      "invoke": "02d541d75009a046293bf028b9b98bcf02bf3354",
+      "runner": "d7909d3408dd589cad2fb775e2a31efa4c7d9520"
+    },
+    "environment": "aliyun-sg temporary Linux CPU Python3.12.3, NumPy2.3.5, thread limits 1",
+    "actual": "actual one timed-out worker, separate unknown failure, two reservations, no successful stage, fsync evidence files, close/reopen existing SQLite, pin/authorization/cross-identity rejection, no redispatch"
+  },
+  "result": {
+    "acceptedClaims": 0,
+    "actual_observation": {
+      "address_space_limit": 134217728,
+      "exit_code": -9,
+      "payload": null,
+      "per_file_limit": 4096,
+      "status": "TIMEOUT",
+      "stderr_bytes_observed": 0,
+      "stdout_bytes_observed": 0,
+      "stream_cap": 1024,
+      "wait4_peak_rss_bytes": 40579072,
+      "wall_seconds": 1.001997048035264,
+      "wall_seconds_ceiling": 2
+    },
+    "actual_process_calls": 1,
+    "evidence": {
+      "arm_sha256": "aa0a115179da7c4a8a3cb40432e5e8ad2a5239c1277ea20b8db4725497dce238",
+      "child_sha256": "2f32093b9527a8aa902ef0ee73f795d681bb1f040498d3e474eeb92271bd9e02",
+      "format": "audio-kg-local-failure-evidence/1",
+      "identity": "a330f76335860862637113f6c7c4f656eccdec85dd150f9fc3176f7d9b555a75",
+      "observed": {
+        "gpu_bytes": 0,
+        "host_bytes": 40579072,
+        "output_bytes": 0,
+        "provider_calls": 0,
+        "wall_seconds": 2
+      },
+      "process": {
+        "address_space_limit": 134217728,
+        "exit_code": -9,
+        "payload": null,
+        "per_file_limit": 4096,
+        "status": "TIMEOUT",
+        "stderr_bytes_observed": 0,
+        "stdout_bytes_observed": 0,
+        "stream_cap": 1024,
+        "wait4_peak_rss_bytes": 40579072,
+        "wall_seconds": 1.001997048035264,
+        "wall_seconds_ceiling": 2
+      },
+      "recipe_sha256": "3bca66f50fd7bc70ce13d0e78f9fa9c7b8f9939c3265b4baad70513caff30614",
+      "reservation_sha256": "28c60efaae4b35b7d0dae6877273ac66c4ca13c76511ae6f19dd80aa75de0d1d",
+      "resource_scope": "DIRECT_CHILD_WAIT4_AND_NO_PUBLISHED_PAYLOAD",
+      "status": "FAILED"
+    },
+    "measured_terminal": {
+      "evidence_sha256": "d5697e4a02c6e85742d833cd476df95641614fe4eb14d75bd2368ad0b4c347c7",
+      "format": "audio-kg-arm-terminal/1",
+      "observed": {
+        "gpu_bytes": 0,
+        "host_bytes": 40579072,
+        "output_bytes": 0,
+        "provider_calls": 0,
+        "wall_seconds": 2
+      },
+      "requested_state": "FAILED",
+      "reservation_sha256": "28c60efaae4b35b7d0dae6877273ac66c4ca13c76511ae6f19dd80aa75de0d1d",
+      "state": "FAILED"
+    },
+    "negative_tests": [
+      "trial not reusable",
+      "unknown worker",
+      "arm aggregate budget",
+      "failure evidence pin",
+      "failure terminal authority",
+      "failure terminal anchor",
+      "failure terminal anchor"
+    ],
+    "reopened_readback": true,
+    "reservations": 2,
+    "scope": "synthetic fixture authority, measured trusted local process timeout and separate unknown failure, no production or group resource qualification",
+    "stage_rows": 0,
+    "terminal_sha256": "9995c767c583bef46ebcb5ab4ff9404ffd239128b883461e248cba3eb8228a36",
+    "unknown_failure_terminal": {
+      "evidence_sha256": "a25f696402b24813d7b57f86ca2e7a2ab93247c0754b194eb3451e566d01d886",
+      "format": "audio-kg-arm-terminal/1",
+      "observed": null,
+      "requested_state": "FAILED",
+      "reservation_sha256": "319d7bf9108adb8f3eb2897a45ac214b94cdc384ce57f13af5aba8cf374c4b52",
+      "state": "FAILED"
+    }
+  },
+  "limitations": [
+    "Trusted process outcome supplied by owning adapter; typed exception itself does not grant authority. Verification relies on external authenticated terminal anchors and fixture callbacks in test. Production I/P/R04 authorization and approved command/recipe binding remain.",
+    "Direct-child wait4 observation, not aggregate memory/disk, not security isolation. output_bytes=0 refers to no committed canonical result, not all temporary or transport bytes; stdout/stderr separately recorded. Rounded observed time includes cleanup.",
+    "Existing budget.finish handles overrun; inherited overrun regression passes, no new actual measured overrun control. Unknown non-typed errors preserve null. External evidence file store is test-only, not production CAS durability guarantee. No automatic reconciliation, GPU/provider, CI, review or merge."
+  ]
+}
