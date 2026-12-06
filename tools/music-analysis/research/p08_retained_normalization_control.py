@@ -18,7 +18,7 @@ import p08_staged_output as stage
 import p08_optional_observation as optional
 P=pathlib.Path;ROOT=P(__file__).resolve().parents[3];D=ROOT/"docs/architecture/v020/sap-v2"
 SCHEMA=ROOT/"docs/architecture/v020/song-assets/records.schema.json"
-def run(w,producer_head):
+def run(w,producer_head,consume=None):
     t=time.monotonic();old=w/"t05-execution-7408431366"
     c.need(c.file_sha(old/"admission.json")=="bc96cb03c33327c3f4fa88339af215960652bb8c1be3c859005888a6f8a81895","admission")
     c.need(c.file_sha(w/"t05-live-candidate-7f8ca05.private.json")=="6ff4818fe49c3df4128931a87760f8ab730c401a11abf06757770ff85fbc0db5","manifest")
@@ -128,7 +128,7 @@ def run(w,producer_head):
             fresh={k:(dest/(k+".jsonl")).read_bytes() for k in assets}
             c.need(n.readback(raw,anchor,schema,(dest/"report.json").read_bytes(),fresh,**kw)==z,"actual normalized readback")
             src=sap.safe(old/"sources",next(f["file"] for f in files if f["sha256"]==s))
-            native=NativeClock(src,s,duration="long-360")
+            native=NativeClock(src,s,duration="long-360",keep_pcm=consume is not None)
             prior=sap.read_json(root5/"evidence/build-plan.json")
             c.need(native.receipt==prior["input_pins"]["native_clock"],"fresh native clock equals sealed")
             target=dest/"staged";target.mkdir()
@@ -157,6 +157,7 @@ def run(w,producer_head):
             try:reject("unindexed_artifact",lambda:stage.read_staged(target,anchor,n.sha(report),schema,**consumer_kw))
             finally:extra.unlink()
             c.need(stage.read_staged(target,anchor,n.sha(report),schema,**consumer_kw)==staged,"P08 final independent staged reopening")
+            if consume is not None:consume(row["alias"],target,src,native,anchor,n.sha(report),schema,consumer_kw)
         c.need(z["roles"]["lyrics"]["status"]=="NOT_RUN" and z["quality"]["independent_music_accuracy"]=="NOT_ASSESSED","quality boundary")
         h=z["historical_text"];c.need(h["direct_references"] in (59,60) and z["roles"]["review"]["status"]==z["roles"]["adaptation"]["status"]=="PARTIAL","historical text scope")
         nq=z["numeric_quality"];c.need(nq["P05-pitch"]["valid_windows"]==z5["pitch"]["valid_windows"] and nq["P05-timbre"]["valid_windows"]==z5["timbre"]["valid_windows"],"actual numeric masks")
