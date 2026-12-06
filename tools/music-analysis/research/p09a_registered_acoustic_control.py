@@ -85,6 +85,8 @@ def run(path,root):
         assert db.execute("SELECT count(*) FROM sap_v2_trial_reservation").fetchone()[0]==1
         assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
         reject(lambda:call(db,verify_terminal=lambda _:False),"trial not reusable")
+        reject(lambda:call(db,read_blob=lambda h:read(h)+b"x" if h==term["evidence_sha256"] else read(h)),"registered terminal evidence pin")
+        assert len(observations)==1
         z=dict(source_sha256=SOURCE,scope=r["interval"],recipe_sha256=rh,binding_sha256=bh,registry_sha256=gh,evaluation_sha256=eh,
             source_pins=r["source_pins"],runtime=r["runtime"],observed=observations[0],terminal=term,terminal_sha256=b.sha(terminal),
             output_rows=len(payload["rows"]),independent_rms_peak_parity=True,exact_cache_reuse=True,reopen_reuse=True,actual_process_calls=1,
