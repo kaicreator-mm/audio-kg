@@ -124,7 +124,12 @@ def readback(parent,dest,contract,plan_sha,report_sha,bundle_sha,producer_sha,*,
         c.need({v["id"]:v["descriptor_json"] for v in actual["artifact"]}=={v["id"]:v for v in desc["artifacts"]},"S03 successor descriptors")
         c.need({v["id"]:v["descriptor_json"] for v in actual["provenance"]}=={v["id"]:v for v in desc["provenance"]},"S03 successor provenance")
         c.need({(v["component_key"],v["artifact_id"]) for v in actual["component_artifact"]}=={(k,i) for k,v in desc["components"].items() for i in v["artifacts"]},"S03 successor membership")
-        c.need(actual["package"][0]["summary_json"]==sums["package"]["summary_json"] and actual["package"][0]["plan_sha256"]==desc["build"]["plan_sha256"],"S03 successor package binding")
+        p=actual["package"][0];src=desc["source"];b=desc["build"];clock=desc["timeline"]
+        expected=dict(format=desc["format"],content_sha256=src["content_sha256"],source_bytes=src["bytes"],source_ref=src["source_ref"],decode_recipe_sha256=src["decode_recipe_sha256"],producer_head=b["producer_head"],producer_manifest_sha256=b["producer_manifest_sha256"],profile_sha256=b["profile_sha256"],plan_sha256=b["plan_sha256"],status=b["status"],sample_rate_hz=clock["sample_rate_hz"],frame_count=clock["frame_count"],source_channels=clock["source_channels"],summary_md=sums["package"]["summary_md"],summary_json=sums["package"]["summary_json"],accepted_claims=0)
+        c.need(all(p[k]==v for k,v in expected.items()),"S03 successor package binding")
+        c.need(all(all(a[k]==a["descriptor_json"][k] for k in ("id","path","sha256","bytes","media_type","provenance_id")) and _summary(a)==sums["artifacts"][a["id"]] for a in actual["artifact"]),"S03 indexed artifact columns")
+        c.need(all(v["status"]==desc["components"][v["key"]]["status"] and v["reason"]==desc["components"][v["key"]]["reason"] and _summary(v)==sums["components"][v["key"]] for v in actual["component"]),"S03 indexed component state")
+        c.need({v["usage"]:dict(status=v["status"],receipt_sha256=v["receipt_sha256"]) for v in actual["rights"]}==desc["rights"],"S03 indexed rights binding")
         c.need(all(v["status"]=="UNKNOWN" for v in actual["rights"]),"S03 no rights")
     finally:db.close()
     c.need((dest/"manifest.md").read_bytes()==c.render_indexed_manifest(dest,None),"S03 successor Markdown")
