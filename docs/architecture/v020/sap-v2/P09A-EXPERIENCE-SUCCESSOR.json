@@ -48,6 +48,33 @@
         "EXP33",
         "EXP44"
       ]
+    },
+    {
+      "id": "P09A-EXP-03",
+      "category": "actual resource limits and output integrity",
+      "observation": "First actual RLIMIT_FSIZE case requested 8192 bytes with cap4096 but process exited0 after short write. Explicit write-length check rejected incomplete write; separate short-write control retained DONE with 4096 bytes. Subsequent eight real subprocess tests passed; actual FFT via existing SQLite 0.183s, timeout 1.002s with SIGKILL, exact DONE reuse and two reservations/one stage, third denied before execution. FAILED ledger observed=null while separate subprocess observations exist.",
+      "rule": "Extend EXP33/35/40/44: distinguish admitted budget, actual enforcement scope, observed resource metrics, terminal outcome and artifact completeness. Per-process virtual address, per-file and transport limits are not aggregate RSS/disk caps. Deadline triggers group termination and record actual cleanup time, not a claim of instantaneous kill. Validate short writes and actual asset bytes independently of process exit. Preserve measured failure evidence distinct from unknown ledger cost; no automatic refund or promotion. Require an authorized recipe/command binding before production invocation.",
+      "limitations": "Trusted Linux subprocess fixture, not malicious sandbox, cgroup, full descendant accounting or whole-pipeline resource qualification. Failure observation is supplemental, not yet bound to FAILED terminal. No GPU/provider or private source use.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "165dedfec0b410184a572e04ae1a678aa2da42a4",
+        "job_01M951RF8Q00E5XARGJFWAZBB8 EXIT1",
+        "job_01M951SR0F00D2MJFAR66NFS5R EXIT0",
+        "job_01M951X3KK001RXRBQ1GD531VF EXIT0"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P09A/P09 local callable invocation, resource enforcement and asset readback",
+      "execution_assets": [
+        "pipelines/music-analysis/song_assets/pipeline_v2_local_process.py",
+        "pipelines/music-analysis/test_pipeline_v2_local_process.py",
+        "tools/music-analysis/research/p09a_local_process_ledger_control.py"
+      ],
+      "legacy_refs": [
+        "EXP33",
+        "EXP35",
+        "EXP40",
+        "EXP44"
+      ]
     }
   ],
   "acceptedClaims": 0,
