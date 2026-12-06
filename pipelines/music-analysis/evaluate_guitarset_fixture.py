@@ -1,5 +1,7 @@
-"""Scoped natural recording reference evaluation: GuitarSet 2s test excerpt.
-Reference is instrument pitch, not singer qualification. No threshold tuning.
+"""Fail-closed reference admission for the mirdata GuitarSet test fixture.
+The pinned audio was found to contain only +/-1 PCM16 LSB. Never treat
+its retained annotations as corresponding musical truth. Preserve the
+original failed attempted comparison separately, as invalid evidence.
 """
 import hashlib
 import json
@@ -24,6 +26,10 @@ def evaluate(root):
         if (w.getnchannels(),w.getsampwidth(),w.getframerate(),w.getnframes())!=(1,2,44100,88200):
             raise ValueError("fixture geometry")
         x=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").astype("<f4")/32768.
+    if float(np.max(np.abs(x))) <= 1/32768:
+        return dict(scope="test fixture, not a musical recording", status="INVALID_REFERENCE",
+                    reason="PCM16_ONLY_ONE_QUANTIZATION_LEVEL", reference_quality="NOT_ASSESSED",
+                    acceptedClaims=0)
     annotations=json.loads((root/"reference.jams").read_text())["annotations"]
     p=[a["data"] for a in annotations if a["namespace"]=="pitch_contour" and a["data"]["time"]]
     if len(p)!=1:raise ValueError("monophonic reference expected")
