@@ -347,10 +347,11 @@ def render(db):
     return ("\n".join(lines)+"\n").encode("utf-8")
 def ro(p):
     db=sqlite3.connect(p.resolve().as_uri()+"?mode=ro&immutable=1",uri=True);db.execute("PRAGMA foreign_keys=ON");return db
-def seal_value(root,db):
+def seal_value(root,db,*,version=1):
+    need(version in (1,2),"seal version")
     p=db.execute("SELECT content_sha256,plan_sha256,build_id FROM package").fetchone()
     a=[list(x) for x in db.execute("SELECT id,path,bytes,sha256 FROM artifact ORDER BY id")]
-    return dict(format="audio-kg-sap-seal/1",content_sha256=p[0],plan_sha256=p[1],build_id=p[2],manifest_sqlite_sha256=file_sha(root/"manifest.sqlite"),manifest_md_sha256=file_sha(root/"manifest.md"),artifact_inventory_sha256=digest(canonical(a)))
+    return dict(format="audio-kg-sap-seal/"+str(version),content_sha256=p[0],plan_sha256=p[1],build_id=p[2],manifest_sqlite_sha256=file_sha(root/"manifest.sqlite"),manifest_md_sha256=file_sha(root/"manifest.md"),artifact_inventory_sha256=digest(canonical(a)))
 def verify(root,expected_seal=None):
     need(not any((root/x).exists() for x in ("manifest.sqlite-wal","manifest.sqlite-shm","manifest.sqlite-journal")),"open journal")
     for x in ENTRIES:safe(root,x)
@@ -365,8 +366,16 @@ def verify(root,expected_seal=None):
         for path,n,h in db.execute("SELECT path,bytes,sha256 FROM artifact"):
             f=safe(root,path);need(f.stat().st_size==n and file_sha(f)==h,"artifact readback");paths.add(path)
         need(inventory(root)==paths|ENTRIES,"readback inventory")
-        need(render(db)==(root/"manifest.md").read_bytes(),"markdown mismatch")
-        need(read_json(root/"seal.json")==seal_value(root,db),"seal mismatch")
+        seal=read_json(root/"seal.json")
+        descriptor=json.loads(db.execute("SELECT summary_json FROM package").fetchone()[0]).get("sap_v2_output")
+        version=2 if descriptor is not None else 1
+        need(seal.get("format")=="audio-kg-sap-seal/"+str(version),"seal/descriptor version mismatch")
+        if version==2:
+            from sap_v2_contract import render_indexed_manifest
+            markdown=render_indexed_manifest(root,None)
+        else:markdown=render(db)
+        need(markdown==(root/"manifest.md").read_bytes(),"markdown mismatch")
+        need(seal==seal_value(root,db,version=version),"seal mismatch")
         return p[0]
     finally:db.close()
 def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None,*,source_path=None,stage_resolver=None,source_clock=None,semantic_resolver=None,alignment_resolver=None):
@@ -374,6 +383,7 @@ def publish(root,dest,desc,summaries,parts,contract,receipt_resolver=None,*,sour
     root,dest,contract=map(P,(root,dest,contract))
     need(root.is_dir() and not root.is_symlink() and not (inventory(root)&ENTRIES),"fresh staging")
     validate(root,desc,summaries,parts,contract,receipt_resolver,source_path=source_path,stage_resolver=stage_resolver,source_clock=source_clock,semantic_resolver=semantic_resolver,alignment_resolver=alignment_resolver)
+    need("sap_v2_output" not in summaries["package"]["summary_json"],"v2 requires scoped staged publisher")
     bid=index(root,desc,summaries,parts,contract)
     db=ro(root/"manifest.sqlite")
     try:
