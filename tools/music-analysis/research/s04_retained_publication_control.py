@@ -53,7 +53,7 @@ def run(w,head):
                 reject("foreign_part",lambda:catalog.resolve(db,sid,bid,"foreign"))
                 fake=root/"downgrade";shutil.copytree(final,fake)
                 try:
-                    sd=sap.read_json(fake/"seal.json");sd["format"]="audio-kg-sap-seal/1";sap.put_json(fake/"seal.json",sd)
+                    sd=sap.read_json(fake/"seal.json");sd["format"]="audio-kg-sap-seal/1";(fake/"seal.json").write_bytes(sap.canonical(sd))
                     reject("version_downgrade",lambda:sap.verify(fake))
                 finally:shutil.rmtree(fake)
                 c.need(sap.verify(final,expected_seal=seal)==bid and before=={p:c.file_sha(stage/p) for p in sap.inventory(stage)},"S04 immutable stage/final")
