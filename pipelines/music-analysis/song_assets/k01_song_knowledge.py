@@ -7,6 +7,7 @@ import json,pathlib,base64
 import sap
 import sap_v2_contract as c
 import s03_indexed_successor as s03
+import k01_professional_view as professional
 from pipeline_v2_normalize import sha
 from knowledge_consumption import runtime,discovery
 from knowledge_consumption.compile_overlay import LANGS
@@ -101,6 +102,29 @@ def derive(parent,stage,contract,plan_sha,report_sha,bundle_sha,producer_sha,*,a
                 ev=[dict(**ref("p08-originals"),object_sha256=h,object_json_pointer="/"+key+"/"+str(j)),ref("quality","/historical_text")]
                 add("historical_"+kind,"CANDIDATE",None,dict(original=item,original_cards=[dict(relation=x["relation"],card=cards[x["card_id"]]) for x in refs]),ev,
                     ["Original retained text-task candidate; audio NOT_USED, provider attestation unresolved, no independent correctness or new usage permission"])
+    # Selected normalized candidates only; retain every original event reference.
+    events=[]
+    for role in ("chords","notes"):
+        if role not in report["normalized_files"]:continue
+        path,h=assets[role];raw=sap.safe(stage,path).read_bytes()
+        c.need(sha(raw)==h==report["normalized_files"][role]["sha256"],"K01 sequence artifact pin")
+        for line in raw.splitlines():
+            x=json.loads(line);i=x["id"];orig=report["event_refs"][i]
+            c.need(parts[i]==(role,x["start_frame"],x["end_frame"]) and x["end_frame"] is not None,"K01 sequence locator")
+            events.append(dict(x,observation_id=orig["observation_id"],artifact_id=role))
+    c.need(len(events)<=12000,"K01 sequence budget")
+    byid={x["id"]:x for x in events}
+    for x in professional.sequence(events):
+        ids=(x["from_record"],x["to_record"])
+        evidence=[dict(**ref(byid[i]["artifact_id"],part=i),original=report["event_refs"][i]) for i in ids]
+        add("musical_label_transition","CANDIDATE",x["interval"],x,evidence,
+            ["Adjacent labels from same original observation; no harmonic function, key, independent pitch truth or verified melody"],
+            rule="chord_candidate_coverage" if x["kind"]=="CHORD_LABEL_TRANSITION" else "pitch_window_coverage")
+    # Explicit repeat groups only; preserve absence without guessing repetition.
+    for x in intervals["structure_candidates"]:
+        ids=(x["from_record"],x["to_record"])
+        add("repeat_group_candidate","CANDIDATE",None,x,[ref("sections",part=i) for i in ids],
+            ["Upstream explicit repeat-group candidate, not independently verified musical recurrence"])
     # Preserve actual disagreement without claiming a winner.
     for i,x in enumerate(report["conflicts"]):
         add("candidate_conflict","CANDIDATE",x["interval"],dict(correlation=x["correlation"],resolution=x["resolution"]),
