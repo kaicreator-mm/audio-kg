@@ -8,6 +8,7 @@ import hashlib,json
 from collections import defaultdict
 from jsonschema import Draft202012Validator
 import sap_v2_contract as c
+import pipeline_v2_normalization_quality as q
 
 FORMAT="audio-kg-p08-event-quality/1"
 KINDS={"beats":"beat","chords":"chord","sections":"section","notes":"note","activity":"activity","lyrics":"lyric","expression":"expression"}
@@ -28,15 +29,18 @@ def normalize(plan,anchor,schema,*,read_blob,authorize,verify_receipt):
     """
     c.need(sha(plan)==anchor,"P08 plan anchor")
     p=json.loads(plan);c.need(c.canonical(p)==plan,"P08 canonical plan")
-    c.need(set(p)=={"format","source_sha256","clock","schema_sha256","observations","selected","alignment","preseal","acceptedClaims"}
-           and p["format"]=="audio-kg-p08-normalization-plan/1" and p["acceptedClaims"]==0,"P08 plan format")
+    fields={"format","source_sha256","clock","schema_sha256","observations","selected","alignment","preseal","acceptedClaims"}
+    v2=p["format"]=="audio-kg-p08-normalization-plan/2"
+    c.need(set(p)==(fields|{"numeric","historical_text"} if v2 else fields) and p["format"] in ("audio-kg-p08-normalization-plan/1","audio-kg-p08-normalization-plan/2") and p["acceptedClaims"]==0,"P08 plan format")
     source=p["source_sha256"];clock=p["clock"];c.clock_check(clock)
     c.need(c.pin(source) and p["schema_sha256"]==sha(schema),"P08 source/schema")
     c.need(callable(authorize) and authorize(plan) is True,"P08 current authority")
     validator=Draft202012Validator(json.loads(schema))
     obs=p["observations"];selected=p["selected"]
     c.need(isinstance(obs,list) and len(obs)<=128 and isinstance(selected,dict) and set(selected)<=set(KINDS),"P08 bounded observation set")
-    byid={};events={};originals={};coverage=defaultdict(list);total_bytes=0;total_events=0
+    byid={};events={};originals={};coverage=defaultdict(list);total_bytes=0;total_events=0;numeric={}
+    numeric_ids=p["numeric"] if v2 else []
+    c.need(isinstance(numeric_ids,list) and len(numeric_ids)==len(set(numeric_ids)) and len(numeric_ids)<=128,"P08 numeric selection")
     for row in obs:
         c.need(set(row)=={"id","role","source_sha256","clock","interval","status","reason","receipt_sha256","payload_sha256","method","correlation_group"}
                and isinstance(row["id"],str) and 0<len(row["id"])<=128 and row["id"] not in byid,"P08 observation identity")
@@ -67,9 +71,22 @@ def normalize(plan,anchor,schema,*,read_blob,authorize,verify_receipt):
                 seen.add(x["id"]);rr.append(x);total_events+=1
                 c.need(total_events<=100000,"P08 aggregate event bound")
             c.need(len(rr)<=100000,"P08 event count")
+        if oid in numeric_ids:
+            c.need(row["status"]=="PARTIAL" and raw is not None,"P08 numeric selected state")
+            numeric[oid]=q.numeric(role,raw,interval,clock)
         events[oid]=rr
         originals[oid]=dict(payload_sha256=row["payload_sha256"],receipt_sha256=row["receipt_sha256"],method=row["method"],correlation_group=row["correlation_group"],interval=interval,status=row["status"],reason=row["reason"],role=role,event_count=len(rr))
         coverage[role].append(oid)
+    c.need(set(numeric)==set(numeric_ids),"P08 numeric observation identity")
+    historical=None
+    if v2 and p["historical_text"] is not None:
+        h=p["historical_text"];c.need(set(h)=={"map_sha256","review_id","adaptation_id"},"P08 historical text fields")
+        raw=resolve(h["map_sha256"],read_blob);historical=json.loads(raw)
+        c.need(c.canonical(historical)==raw and historical["format"]=="audio-kg-p08-original-text-evidence/1" and historical["source_sha256"]==source and historical["clock"]==clock and historical["audio_access"]=="NOT_USED" and historical["later_evidence_can_replace"] is False and historical["acceptedClaims"]==0,"P08 historical scope")
+        for role in ("review","adaptation"):
+            oid=h[role+"_id"];c.need(oid in byid and byid[oid]["role"]==role and byid[oid]["interval"] is None and byid[oid]["payload_sha256"]==historical[role+"_sha256"] and byid[oid]["receipt_sha256"]==historical["report_sha256"],"P08 historical child binding")
+        receipt=resolve(historical["report_sha256"],read_blob)
+        c.need(verify_receipt({"role":"historical_text_map","source_sha256":source,"clock":clock},receipt,raw) is True,"P08 historical mapping authority")
     # Technical alignment is not a claim of musical alignment or source truth.
     alignment=p["alignment"]
     if alignment is not None:
@@ -134,6 +151,10 @@ def normalize(plan,anchor,schema,*,read_blob,authorize,verify_receipt):
         observations=originals,event_refs=refs,normalized_files={k:dict(sha256=sha(v),bytes=len(v)) for k,v in normalized.items()},
         conflicts=conflicts,alignment=alignment,preseal=mapping,quality=dict(independent_music_accuracy="NOT_ASSESSED",
         production="NOT_QUALIFIED",correlated_agreement="NOT_TRUTH",conflict_comparison_scope="EXPLICIT_OVERLAPPING_SAME_VOCABULARY_CHORD_LABELS_ONLY"),acceptedClaims=0)
+    if v2:
+        report["numeric_quality"]=numeric
+        report["event_coverage"]={oid:q.event_coverage(events[oid]) for oid in sorted(byid) if byid[oid]["role"] in KINDS}
+        report["historical_text"]=historical
     return c.canonical(report),normalized
 
 def readback(plan,anchor,schema,report,files,**kwargs):
