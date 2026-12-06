@@ -15,8 +15,21 @@ REQUIRED={"CAP-R02AI-FEATURES@1":"IMPL-R02AI-FEATURES@1",
           "CAP-R02AI-RHYTHM@1":"IMPL-R02AI-RHYTHM@1",
           "CAP-R02AI-HARMONY@1":"IMPL-R02AI-HARMONY@1",
           "CAP-P04-CHANNEL@1":"IMPL-P04-CHANNEL@1","CAP-P04-RECURRENCE@1":"IMPL-P04-RECURRENCE@1"}
+def route_choice(clock,beats,peaks,allowed_route=None):
+    """Route selection happens before chord inference. Historical callers
+    retain automatic selection; a fixed-only admission never executes an
+    unadmitted beat-synchronous chord calculation."""
+    c.need(allowed_route in (None,"FIXED_CQT_CANDIDATE"),"mix route admission")
+    choice=rhythm.choose(clock,beats,peaks)
+    if allowed_route=="FIXED_CQT_CANDIDATE" and choice["route"]!=allowed_route:
+        r,n=clock["sample_rate_hz"],clock["frame_count"]
+        bounds=list(range(0,n,2*r))+[n]
+        choice=dict(choice,route=allowed_route,reason="FIXED_ONLY_ADMISSION",windows=[list(x) for x in zip(bounds,bounds[1:])])
+    return choice
+
 def analyze(root,path,prepared,prepared_sha,resampled,resampled_sha,source,start,end,binding,binding_sha,*,
-            authorize_source,authorize_adaptation):
+            authorize_source,authorize_adaptation,allowed_route=None):
+    c.need(allowed_route in (None,"FIXED_CQT_CANDIDATE"),"mix route admission")
     c.need(c.pin(binding_sha) and pcm.digest(binding)==binding_sha,"mix binding pin")
     b=json.loads(binding);c.need(b["format"]=="audio-kg-scoped-module-binding/1" and b["scope"]=="ADAPTATION_EVALUATION_ONLY"
            and {m["capability"]:m["implementation"] for m in b["modules"]}==REQUIRED,"mix module selection")
@@ -39,7 +52,7 @@ def analyze(root,path,prepared,prepared_sha,resampled,resampled_sha,source,start
         return c.canonical(result)
     chroma,beats,hop=features.observe(mono,S)
     peaks=periodicity.candidates(x,S)
-    choice=rhythm.choose(dict(sample_rate_hz=S,frame_count=len(x),source_channels=1),beats,peaks)
+    choice=route_choice(dict(sample_rate_hz=S,frame_count=len(x),source_channels=1),beats,peaks,allowed_route)
     rows=[]
     for a,z,label in harmony.predict_chords(chroma,choice["windows"],hop):
         lo,hi=back(a),back(z);c.need(lo<hi,"mix mapped window collapsed")
