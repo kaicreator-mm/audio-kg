@@ -1,0 +1,145 @@
+{
+  "format": "audio-kg-s04-publication-first-result/1",
+  "status": "PASS_SCOPED_REAL_PRIVATE_PUBLICATION",
+  "tested_head": "fb3c2b0f7ada7bfc47f673fbab73141dc58c20a4",
+  "tested_tree": "da9b7dcd19332b4194042d36dfb294322e605f4e",
+  "job": "job_01M96E9CC90081RYYSNQY0XR8W",
+  "exit": 0,
+  "exact_files": 276,
+  "syntax": "PASS",
+  "tests": {
+    "passed": 29,
+    "total": 29,
+    "s04": 1,
+    "prior": 28
+  },
+  "result": {
+    "acceptedClaims": 0,
+    "provider_calls": 0,
+    "rows": [
+      {
+        "alias": 1,
+        "assets": 21,
+        "catalog_parts": 45,
+        "elapsed_seconds": 0.8754518300120253,
+        "knowledge_queries": 33,
+        "negative_controls": [
+          "denied_stage_authority",
+          "wrong_seal",
+          "foreign_part",
+          "version_downgrade"
+        ],
+        "parts": 249,
+        "receipt": {
+          "acceptedClaims": 0,
+          "build_id": "3f85c36250da3e28da65510d2d4da743737891d3d3e26e80bfdccbb61a6ed6f1",
+          "seal_sha256": "f8ee0601f16bc9be75ed99eae70a7e2fd9654df9848c95457c8ef394a4b919ad",
+          "source_sha256": "8db8c65d6ab0da941ee0072e2a9d0599c3a1bb88464cc239d207475e0cc129e7",
+          "status": "PARTIAL"
+        },
+        "render": {
+          "acceptedClaims": 0,
+          "bytes": 581720,
+          "channels": 2,
+          "clock": {
+            "frame_count": 8006796,
+            "sample_rate_hz": 44100,
+            "source_channels": 2
+          },
+          "frames": 72704,
+          "interval": [
+            61440,
+            134144
+          ],
+          "interval_id": "s03-051c002d95b884f87a764e0c2063f13aa62175fb408ab90c",
+          "pcm_sha256": "7a4a99f9b14db72300c055c4173dbba5d68c1bfdb5f8205d38df8c329208f4fb",
+          "sample_equal": true,
+          "scope": "INTERNAL_DECODED_MIX_REFERENCE_ONLY",
+          "source_sha256": "8db8c65d6ab0da941ee0072e2a9d0599c3a1bb88464cc239d207475e0cc129e7",
+          "wav_sha256": "57cb0ed7c53d4a6755604ff0528ffbe16c345ecc949b2850396b0575eee14020"
+        },
+        "stage_unchanged": true
+      },
+      {
+        "alias": 2,
+        "assets": 21,
+        "catalog_parts": 74,
+        "elapsed_seconds": 1.4398311529948842,
+        "knowledge_queries": 50,
+        "negative_controls": [
+          "denied_stage_authority",
+          "wrong_seal",
+          "foreign_part",
+          "version_downgrade"
+        ],
+        "parts": 476,
+        "receipt": {
+          "acceptedClaims": 0,
+          "build_id": "998c651ff56fa4777b71300bc52430f5e0ed0b0cb254bc610f177a2652406e2f",
+          "seal_sha256": "de23a14456449cd9d271f6bd11b0b004f01b54d35f68c5166e1fd6f6ece9da3f",
+          "source_sha256": "435c7489fef80c1482479bfbedb08463df9eebc95ba20cebfd0f49ba6908e375",
+          "status": "PARTIAL"
+        },
+        "render": {
+          "acceptedClaims": 0,
+          "bytes": 1409112,
+          "channels": 2,
+          "clock": {
+            "frame_count": 8076651,
+            "sample_rate_hz": 44100,
+            "source_channels": 2
+          },
+          "frames": 176128,
+          "interval": [
+            0,
+            176128
+          ],
+          "interval_id": "s03-f54bfb29e7c32a18322b550d64d3fe6c8b7fb717aaf590b6",
+          "pcm_sha256": "339718febdba473f247e87f6f19aa6fdedf398191b175f232851ed61376392fd",
+          "sample_equal": true,
+          "scope": "INTERNAL_DECODED_MIX_REFERENCE_ONLY",
+          "source_sha256": "435c7489fef80c1482479bfbedb08463df9eebc95ba20cebfd0f49ba6908e375",
+          "wav_sha256": "563db0d364c916950dad1c76b4daecd7a9d5f0de8f3eaaaf8e2ea22e643bfd15"
+        },
+        "stage_unchanged": true
+      }
+    ],
+    "scope": "PRIVATE_TEMPORARY_PUBLICATION_CONTROL"
+  },
+  "aggregate": {
+    "sources": 2,
+    "assets": 42,
+    "parts": 725,
+    "catalog_parts": 119,
+    "knowledge_queries": 83,
+    "rendered_clips": 2,
+    "rendered_frames": 248832,
+    "rendered_bytes": 1990832,
+    "actual_negative_controls": 8,
+    "stage_unchanged": 2,
+    "local_consumer_seconds": 2.3152829830069095,
+    "accepted_claims": 0
+  },
+  "prior": [
+    {
+      "job": "job_01M96E3VVS00BMA068Z1EXSC76",
+      "head": "fadd94c343c0aa4ff2de330257542fbbf74abcef",
+      "exit": 1,
+      "cause": "Test called exclusive-create put_json on existing isolated seal copy; publication/catalog assertions preceding test passed. Corrected copy-only mutation."
+    },
+    {
+      "job": "job_01M96E6E4K00VVSRG045WVCMV2",
+      "head": "9a8ddfd3d8890e1afabda002004c01579541b514",
+      "exit": 1,
+      "tests": 29,
+      "cause": "Historical actual P05 seal wire v1 includes v2 role descriptor; descriptor-based dispatch wrongly rejected historical seal. Corrected explicit wire-version selection and legacy v1 renderer."
+    }
+  ],
+  "limitations": [
+    "Private temporary controller-owned publication root and catalog removed after actual test. No durable production deployment, external publication or permission grant.",
+    "Catalog recovery exercised actual missing registration following completed publication, not actual process interruption during rename/fsync. Caller serializes destination writer and owns trusted root; a self-computed seal is not external authority. Anchored verification rejects seal replacement; format-only downgrade rejected by renderer mismatch. Full re-seal is not authentication without trusted expected seal.",
+    "Only PARTIAL outputs with no AVAILABLE role or PERMITTED rights admitted by new publisher. Actual old P05/P06 source-local verification preserved; new v2 scoped rendering uses existing S02 contract. No schema/DDL change. Knowledge query resolves actual JSON pointers; source-master playback is decoded mix reference only.",
+    "Late semantic successor bound to original sealed technical parent, no native rerun, actual interrupted recovery and durable retained delivery remain pending. No GPU/provider/new music truth; CI NOT_RUN. Required independent review pending."
+  ],
+  "acceptedClaims": 0
+}
