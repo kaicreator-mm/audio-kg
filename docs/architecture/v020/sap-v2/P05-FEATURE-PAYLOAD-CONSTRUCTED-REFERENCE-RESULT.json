@@ -1,0 +1,201 @@
+{
+  "format": "audio-kg-p05-feature-payload-receipt/1",
+  "status": "CANDIDATE_PAYLOAD_IMPLEMENTED_CONSTRUCTED_REFERENCE_PASS",
+  "acceptedClaims": 0,
+  "source_head": "5ece501cbafb85ee2d477f7de41d7bc3e0404c05",
+  "tested_candidate_head": "287cda042ddba20269bc27d252e3f6fc49c35489",
+  "existing_formal_adapter": {
+    "path": "pipelines/music-analysis/song_assets/pipeline_v2_stem_features.py",
+    "blob": "9fbee4bf560090bd95bebc343ebd8a996989047e",
+    "status": "UNCHANGED",
+    "reason": "active task claim, exact new module/recipe binding and source authorization not yet integrated"
+  },
+  "scope": "bounded post-authority PCM payload composition, not full P05/SAP delivery; original public vocals and guitar recordings assigned four fixture roles, not natural stems or instrument identity",
+  "source_attribution": [
+    {
+      "dataset": "vocadito",
+      "url": "https://zenodo.org/records/5578807",
+      "license": "CC BY 4.0",
+      "previous_receipt": "4e0496885b63bb6bc351fa0d47cd3d52f4cff701"
+    },
+    {
+      "dataset": "GuitarSet",
+      "url": "https://zenodo.org/records/3371780",
+      "license": "CC BY 4.0",
+      "previous_receipt": "6782b90b159fd784a6018852a21055f1a5cee78a"
+    }
+  ],
+  "test": {
+    "job": "job_01M94XD4G90016CFMCPR36AJ7G",
+    "exit": 0,
+    "compileall": "PASS",
+    "unit": {
+      "passed": 2,
+      "total": 2,
+      "seconds": 0.011
+    },
+    "actual": "8s native 44.1kHz, source-clock offset 44100, four recorded mono components, optional LOCAL_RMS_CORR_V1, 3 NPZ exact roundtrips, reference identity and deliberate swap",
+    "blobs": {
+      "song_assets/p05_feature_payload.py": "3da5c1472b48af5d3d9fde88e43d88a4a80a9fef",
+      "test_p05_feature_payload.py": "9c20f359dc1c189ee9f615b4e2d5705a7f167e51"
+    },
+    "dependencies": {
+      "stem_energy": "1323e02a4f596479369ff7859b7cf419e37ee6cd",
+      "structure": "23bf260e01ed4bdee217ce6bf65f15fa0082d2ac",
+      "waveform": "0ed2d3de7bf71037b5381289f1ed1c04c693475d",
+      "acoustic_frames": "58322a60a9a1f064857aaa533304deb3326233bf",
+      "separation": "7ba22ed8e289966bccf898d465f30d33f5e4b929",
+      "local_voicing": "73ad8fa952dd4a92f13bf5d79f828ffc76d2638c",
+      "vocal_frames": "986eb69768f24fc8793f426abe9fb8362374eb70"
+    },
+    "result_sha256": "37ae0734210f21f1925516f19ca11fd40d4440e12a2efa4b4dbd9f806c98b27c"
+  },
+  "environment": "aliyun-sg temporary CPU, NumPy2.3.5 SciPy1.17.0 librosa0.11.0; no PyTorch, approximately 1.4GiB available RAM, no new GPU inference",
+  "result": {
+    "acceptedClaims": 0,
+    "activity_rows": 32,
+    "arrays": {
+      "features/pitch-frames.npz": {
+        "bytes": 3959,
+        "sha256": "e9b44ee32e2950b8bc5f073b7855e7bad656891692afdadbf41adcd9c0569247",
+        "status": "PARTIAL"
+      },
+      "features/pitch-windows.npz": {
+        "bytes": 900,
+        "sha256": "ff29d2e40234ee910214ea3f28b4f9668297d78d19ca083bc9bf0686888be435",
+        "status": "PARTIAL"
+      },
+      "features/timbre.npz": {
+        "bytes": 1514,
+        "sha256": "6d6407af400b2ebef3bb94a8e561276881b545b19b303758f265f8a3bc873c8e",
+        "status": "PARTIAL"
+      }
+    },
+    "boundary_candidates": 0,
+    "frames": 224,
+    "input_pins": {
+      "bass": [
+        "00_BN1-129-Eb_solo_mic.wav",
+        "2a6057d0485d8ee2f4a04175ee085d610c0f7a13194e083b13ce803bec091d43"
+      ],
+      "drums": [
+        "01_BN1-129-Eb_solo_mic.wav",
+        "76330537c6a88df56c7e338da9dd81d84cbf7f3a5ae7cd1b32a663bded6b76b4"
+      ],
+      "other": [
+        "03_BN3-119-G_solo_mic.wav",
+        "363ecc7d9a3817fb48e20a81889021734f6c1070a106131a8c132868a37be057"
+      ],
+      "vocals": [
+        "vocadito_ref/Audio/vocadito_30.wav",
+        "ce2128d9bfcd434a9c1507d1f2fcd504677e0b1e0fb5fe8bbe07406158df144f"
+      ]
+    },
+    "notes": 21,
+    "payload_sha256": "e5755baea66f120f07ca860f2b6bfe9813d837ccf6efabd3d6a2fd1533cd8254",
+    "reference_control": {
+      "exact": {
+        "acceptedClaims": 0,
+        "reconstruction": {
+          "mix_energy": 8848.795760738663,
+          "relative_residual": 0,
+          "residual_energy": 0
+        },
+        "reference_state": "REFERENCE_SUPPLIED",
+        "stems": {
+          "bass": {
+            "estimate_energy": 685.5152728706598,
+            "reference_energy": 685.5152728706598,
+            "si_sdr": {
+              "db": null,
+              "state": "PERFECT_SCALE_MATCH"
+            },
+            "silent_reference_leakage_ratio": null
+          },
+          "drums": {
+            "estimate_energy": 124.02840362675488,
+            "reference_energy": 124.02840362675488,
+            "si_sdr": {
+              "db": null,
+              "state": "PERFECT_SCALE_MATCH"
+            },
+            "silent_reference_leakage_ratio": null
+          },
+          "other": {
+            "estimate_energy": 1922.445078914985,
+            "reference_energy": 1922.445078914985,
+            "si_sdr": {
+              "db": null,
+              "state": "PERFECT_SCALE_MATCH"
+            },
+            "silent_reference_leakage_ratio": null
+          },
+          "vocals": {
+            "estimate_energy": 6086.171177995391,
+            "reference_energy": 6086.171177995391,
+            "si_sdr": {
+              "db": null,
+              "state": "PERFECT_SCALE_MATCH"
+            },
+            "silent_reference_leakage_ratio": null
+          }
+        }
+      },
+      "swapped": {
+        "acceptedClaims": 0,
+        "reconstruction": {
+          "mix_energy": 8848.795760738663,
+          "relative_residual": 0,
+          "residual_energy": 0
+        },
+        "reference_state": "REFERENCE_SUPPLIED",
+        "stems": {
+          "bass": {
+            "estimate_energy": 6086.171177995391,
+            "reference_energy": 685.5152728706598,
+            "si_sdr": {
+              "db": -49.07414242759429,
+              "state": "MEASURED"
+            },
+            "silent_reference_leakage_ratio": null
+          },
+          "drums": {
+            "estimate_energy": 124.02840362675488,
+            "reference_energy": 124.02840362675488,
+            "si_sdr": {
+              "db": null,
+              "state": "PERFECT_SCALE_MATCH"
+            },
+            "silent_reference_leakage_ratio": null
+          },
+          "other": {
+            "estimate_energy": 1922.445078914985,
+            "reference_energy": 1922.445078914985,
+            "si_sdr": {
+              "db": null,
+              "state": "PERFECT_SCALE_MATCH"
+            },
+            "silent_reference_leakage_ratio": null
+          },
+          "vocals": {
+            "estimate_energy": 685.5152728706598,
+            "reference_energy": 6086.171177995391,
+            "si_sdr": {
+              "db": -49.074142427594296,
+              "state": "MEASURED"
+            },
+            "silent_reference_leakage_ratio": null
+          }
+        }
+      }
+    },
+    "scope": "constructed four-role fixture using original vocal and guitar recordings; not genuine stems or Demucs inference",
+    "windows": 8
+  },
+  "limitations": [
+    "constructed independent known-mixture metric control, NOT actual separator inference or Demucs quality",
+    "assigned bass/drums/other fixture roles are guitar recordings, not actual instruments in those roles",
+    "no real source authority or new recipe/registry binding, no private two-song replay, no production SAP seal, no CI/GPU",
+    "payload stores analysis and native supports explicitly; caller must provide authorized aligned PCM; source identity is not inferred by helper"
+  ]
+}

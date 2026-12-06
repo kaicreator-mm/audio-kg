@@ -1,0 +1,191 @@
+{
+  "format": "audio-kg-p05-version-isolation/1",
+  "disposition": "LIMITED_CANDIDATE_REGRESSION_PASS",
+  "acceptedClaims": 0,
+  "source_head": "22b32029cd72dccf5ee2cc6ce3ead37a33d8580e",
+  "tested_head": "62a8efe3bb22e9c429ba135e2a6bd0c4fc71f849",
+  "reason": "historical registered pitch.py must retain original Git blob; separate frame recipe avoids invalidating prior bindings; one pYIN invocation per eligible window; no production replacement",
+  "test": {
+    "job": "job_01M94Y70PQ00PQPJZCZESEPBCS",
+    "exit": 0,
+    "compileall": "PASS",
+    "unit": {
+      "passed": 28,
+      "total": 28,
+      "seconds": 7.458
+    },
+    "actual_reused_reference": "vocadito30 and 1, each 12s, integrated metrics match previous comparison; constructed 8s SAP staged consumer identical payload hash, index build identity and Markdown hash; 4/4 negative cases",
+    "blobs": {
+      "music_algorithms/pitch.py": "26d8a3b11a0bfc6fa16bf238f54bff1383687fa8",
+      "music_algorithms/pitch_frames.py": "0bf88ad016e7e27106c482c6740b848816cb6a24",
+      "music_algorithms/vocal_frames.py": "2830b737c6626166649fcecae23708c64dc43e2e",
+      "test_vocal_frames.py": "4c471f6375c00f04e3b20b0a0e495e7c55b7f5fc"
+    }
+  },
+  "results": {
+    "vocadito_ref/integrated_voicing_result.json": {
+      "sha256": "170aebe3fa0a61ef3ac6d79816ece93946ef8fe544507d9c050d7b49c96e80c7",
+      "value": {
+        "acceptedClaims": 0,
+        "rows": [
+          {
+            "acceptedClaims": 0,
+            "array_bytes": 1533,
+            "array_sha256": "288950750759100c1382aa0a0808e37ca320816573c0593340137f13c9c989a5",
+            "descriptor_valid_windows": 9,
+            "filtered_candidates": 212,
+            "id": 30,
+            "metrics": {
+              "detected": 176,
+              "false_voiced": 36,
+              "notes": {
+                "A1": {
+                  "onset_pitch": {
+                    "f1": 0.4470588235294118,
+                    "matched": 19
+                  },
+                  "onset_pitch_offset": {
+                    "f1": 0.35294117647058826,
+                    "matched": 15
+                  },
+                  "predicted": 33,
+                  "reference": 52
+                },
+                "A2": {
+                  "onset_pitch": {
+                    "f1": 0.6197183098591549,
+                    "matched": 22
+                  },
+                  "onset_pitch_offset": {
+                    "f1": 0.4507042253521127,
+                    "matched": 16
+                  },
+                  "predicted": 33,
+                  "reference": 38
+                }
+              },
+              "unscored": 0,
+              "unvoiced": 151,
+              "voiced": 185,
+              "within50": 140
+            },
+            "parity": true,
+            "pitch_valid_windows": 9,
+            "raw_candidates": 283,
+            "seconds": 12,
+            "wall_seconds": 6.5669186701998115
+          },
+          {
+            "acceptedClaims": 0,
+            "array_bytes": 1424,
+            "array_sha256": "6bb60b4e391d28a712a64530051a056e35ac92f9212a71f029a96233c72e0db7",
+            "descriptor_valid_windows": 8,
+            "filtered_candidates": 225,
+            "id": 1,
+            "metrics": {
+              "detected": 209,
+              "false_voiced": 16,
+              "notes": {
+                "A1": {
+                  "onset_pitch": {
+                    "f1": 0.3673469387755102,
+                    "matched": 9
+                  },
+                  "onset_pitch_offset": {
+                    "f1": 0.2857142857142857,
+                    "matched": 7
+                  },
+                  "predicted": 26,
+                  "reference": 23
+                },
+                "A2": {
+                  "onset_pitch": {
+                    "f1": 0.3137254901960784,
+                    "matched": 8
+                  },
+                  "onset_pitch_offset": {
+                    "f1": 0.19607843137254902,
+                    "matched": 5
+                  },
+                  "predicted": 26,
+                  "reference": 25
+                }
+              },
+              "unscored": 0,
+              "unvoiced": 124,
+              "voiced": 212,
+              "within50": 189
+            },
+            "parity": true,
+            "pitch_valid_windows": 8,
+            "raw_candidates": 256,
+            "seconds": 12,
+            "wall_seconds": 5.01750114839524
+          }
+        ]
+      }
+    },
+    "p05_sap_projection_result.json": {
+      "sha256": "6448ecbf7ed91c01b116afe225f76468a3439d47df0854379111a1125842dc0b",
+      "value": {
+        "acceptedClaims": 0,
+        "activity": 32,
+        "assets": {
+          "events/activity.jsonl": {
+            "bytes": 9340,
+            "sha256": "fc409db3ac1032042830a6fa11d257887901b89ba0f135b067ac64f95d7ea7af"
+          },
+          "events/notes.jsonl": {
+            "bytes": 6979,
+            "sha256": "fdcbac0916c20327e95064f958c827512483022ca6a307d018eba5a11af6b5ec"
+          },
+          "evidence/p05-payload.json": {
+            "bytes": 88486,
+            "sha256": "e5755baea66f120f07ca860f2b6bfe9813d837ccf6efabd3d6a2fd1533cd8254"
+          },
+          "features/pitch-frames.npz": {
+            "bytes": 3959,
+            "sha256": "e9b44ee32e2950b8bc5f073b7855e7bad656891692afdadbf41adcd9c0569247"
+          },
+          "features/pitch.npz": {
+            "bytes": 1324,
+            "sha256": "9f16739624a4075ac49b20ac837168f7e4c100f96d226ccb41f2e88c6bd812dc"
+          },
+          "features/timbre.npz": {
+            "bytes": 1514,
+            "sha256": "6d6407af400b2ebef3bb94a8e561276881b545b19b303758f265f8a3bc873c8e"
+          }
+        },
+        "build_id": "37a16d749a675078f7c36e642e8890a69ea127f17520ae4f4188d66fae8dcf5a",
+        "indexed_artifacts": 7,
+        "markdown_bytes": 3421,
+        "markdown_sha256": "452ffb1b5a414621f50317f72b18e5b0c251ca089e1937be5f9a9faf6f65ee7f",
+        "missing_required": [
+          "acoustic",
+          "activity",
+          "beats",
+          "chords",
+          "lyrics",
+          "metadata",
+          "pitch",
+          "production",
+          "quality",
+          "sections",
+          "stage_links"
+        ],
+        "negative_tests": 4,
+        "notes": 21,
+        "parts": 53,
+        "payload_sha256": "e5755baea66f120f07ca860f2b6bfe9813d837ccf6efabd3d6a2fd1533cd8254",
+        "role_status": "PARTIAL",
+        "scope": "constructed public-recording fixture; staged index only, no sap.validate/publish/seal",
+        "source_sha256": "fcab6b4208720b933bf6b21cd689dba5b45b97ad933edcab44e381827831fcdf"
+      }
+    }
+  },
+  "limits": [
+    "Historical pitch pin restored, candidate uses distinct pitch_frames.py implementation; identical pYIN call parameters, not a new DSP algorithm.",
+    "Actual tests on temporary CPU environment, not new independent recordings, not actual Demucs or private P05 songs.",
+    "No full SAP validation/seal or actual source registry/rights binding; existing exclusive writer unchanged; CI not run."
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "format": "audio-kg-experience-successor-batch/1",
+  "base_experience_count": 44,
+  "proposed_entries": [
+    {
+      "id": "P05-EXP-01",
+      "category": "separation",
+      "observation": "One fixed real SiSEC18 reference excerpt: relative mix residual 0.0006974494, vocals 10.9345 dB, drums 6.8704 dB, bass 1.3958 dB, other -8.1880 dB. Prior actual recorded-component swap control preserved mixture yet produced -49.074 dB for swapped roles.",
+      "rule": "Extend EXP40/44: validate mixture reconstruction and per-role quality independently; reference scores only attach to exact reference source/model/recipe. Downstream fitness requires its own source/role witness. Never infer true stems or reliable accompaniment from low residual.",
+      "limitations": "Single AAC-decoded educational test excerpt, CPU direct model, no training independence/generalization/production CLI equivalence. Constructed swap is metric control, not model inference.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "bd50ec72fb26a9adefe0e2f3df8dc10de3d2118c",
+        "3a31460ac23e731aa96f28fe2cd2b995eba0aa47",
+        "job_01M9503K7A00NH12961XVQV84J",
+        "job_01M950VYSC005C9XNFV841TMB5"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P03/P05/R04 separation reference and role-specific consumption",
+      "execution_assets": [
+        "pipelines/music-analysis/music_algorithms/separation.py",
+        "tools/music-analysis/research/evaluate_sisec18_demucs.py",
+        "tools/music-analysis/research/p05_r04_consumption_witness.py"
+      ],
+      "legacy_refs": [
+        "EXP40",
+        "EXP44"
+      ]
+    },
+    {
+      "id": "P05-EXP-02",
+      "category": "vocal validity",
+      "observation": "Two fixed original vocadito recordings: joint 64ms gate reduced false voicing 144→52, correct within50c 332→329; two admitted song regions now have 0/8 and 6/8 valid pitch and timbre windows, while frame-based note candidates remain 2 and 16.",
+      "rule": "Extend EXP21/24 and staged EXP49: preserve raw F0, filtered frame mask, window pitch validity, independent descriptor validity and support intervals. A valid frame is not a valid one-second window or note boundary. Recompute downstream descriptors from filtered support; when window valid count is zero abstain. Fixed post-filter comparisons must report both rejected false candidates and lost correct candidates.",
+      "limitations": "Two development/other recordings, no independent corpus confirmation; private song reference truth NOT_ASSESSED; window abstention is algorithm policy, not absence of singing. Optional gate not default.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "e7518391c6583b3a79931010caea645a7bcd63c5",
+        "180501483bfae91411435fa8999e2f8c504e8457",
+        "3a31460ac23e731aa96f28fe2cd2b995eba0aa47"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P05/R04/P08 pitch, note, timbre and semantic evidence consumption",
+      "execution_assets": [
+        "pipelines/music-analysis/music_algorithms/local_voicing.py",
+        "pipelines/music-analysis/music_algorithms/vocal_frames.py",
+        "pipelines/music-analysis/song_assets/p05_feature_payload.py",
+        "tools/music-analysis/research/p05_r04_consumption_witness.py"
+      ],
+      "legacy_refs": [
+        "EXP21",
+        "EXP24",
+        "EXP49"
+      ]
+    },
+    {
+      "id": "P05-EXP-03",
+      "category": "versioned composition",
+      "observation": "Candidate pitch.py modification would invalidate R02BI pinned historical implementation; restoring old blob and distinct pitch_frames.py yielded 28/28 regression, two actual vocal reference metric parity, same staged package identity, existing binder verified 14 source paths and two capability pairs.",
+      "rule": "Extend EXP32/44: keep prior registered implementation bytes; use distinct new module/recipe pin for new interface when historical binding must remain valid. Verify actual unchanged output and shared compute rather than claiming semantic equivalence by inspection. Exact source and receipt pin failures must reject.",
+      "limitations": "Scoped candidate branch, no global registry merge or production qualification. No blanket rule requiring duplicate source for all versions.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "6a4d3227556c5f9f6e58913a332280541273af85",
+        "ba120e7da2aa7d45fee08633cabbe2ffcc5fb35f",
+        "job_01M94Y70PQ00PQPJZCZESEPBCS",
+        "job_01M94YCES800NYF35Y0S9B11KS"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "R00A/R04/P-stage pinned capability upgrades",
+      "execution_assets": [
+        "pipelines/music-analysis/music_algorithms/pitch_frames.py",
+        "pipelines/music-analysis/song_assets/scoped_module_binding.py",
+        "docs/architecture/v020/sap-v2/P05-CANDIDATE-MODULE-REGISTRY.json"
+      ],
+      "legacy_refs": [
+        "EXP32",
+        "EXP44"
+      ]
+    },
+    {
+      "id": "P05-EXP-04",
+      "category": "execution recovery and delivery",
+      "observation": "Direct Gateway inventory exposed only jump host; historic exact job recovered original reverse SSH route. Original retained source dirs and CPU dependencies proved ready, two original 8s regions reran in 2.845s, 12 assets exact hash; actual SAP full validation and local seals 2/2, 20 assets/82 parts; actual 3/3 consumption negatives.",
+      "rule": "Extend EXP33/35/41/44: before rebuilding or substituting fixtures, inspect known authorized successful job route and exact retained artifact identity, probe access/readiness, run missing stage on original worker. Keep private bytes local and report only hashes/counts/locators. Verify full native source clock and actual typed artifacts; local PARTIAL seal is integrity, not role fitness or publication. Do not modify prior seals.",
+      "limitations": "Known historical authorized route only; no network scanning or new host access, no universal host readiness. Original scope two 8s regions; no publish, CI or production rights.",
+      "status": "VALIDATED_SCOPED",
+      "evidence": [
+        "180501483bfae91411435fa8999e2f8c504e8457",
+        "cb4ecb35468ec711a13ac5ad60a5e803a91b910d",
+        "3a31460ac23e731aa96f28fe2cd2b995eba0aa47",
+        "job_01M94Z55V7008QSJ7SECTBABK9",
+        "job_01M94Z9AGK00CA31N6C1DSEYN4",
+        "job_01M94ZPVC5009XYTG0RW5MW6MN"
+      ],
+      "application_state": "IMPLEMENTED_SCOPED_RESEARCH",
+      "apply_when": "P-stage actual retained-source replay, SAP integrity and recovery",
+      "execution_assets": [
+        "tools/music-analysis/research/p05_candidate_retained_replay.py",
+        "tools/music-analysis/research/p05_candidate_local_sap.py",
+        "tools/music-analysis/research/p05_r04_consumption_witness.py"
+      ],
+      "legacy_refs": [
+        "EXP33",
+        "EXP35",
+        "EXP41",
+        "EXP44"
+      ]
+    }
+  ],
+  "acceptedClaims": 0,
+  "publication": "Candidate task-owned supplement, local stable IDs P05-EXP-01..04; reconcile with existing 44 and staged successors on R04/owning integration; do not assign global EXP IDs or duplicate canonical ledger."
+}
