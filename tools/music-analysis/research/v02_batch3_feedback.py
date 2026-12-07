@@ -33,7 +33,7 @@ def load_wave(d,head,start,bpin,cpin):
     return verify_rows(b,z,ords,head,cpin,cohort="B3")
 
 def verify_rows(b,z,ords,head,cpin,*,cohort):
-    need(cohort in ("B3","B4_ENGINEERING"),"explicit cohort")
+    need(cohort in ("B3","B4_ENGINEERING","E01_ENGINEERING"),"explicit cohort")
     out=[]
     for item in z["rows"]:
         r=item["result"];n,k=r["ordinal"],r["section"];base=b["rows"][ords.index(n)]
@@ -43,7 +43,7 @@ def verify_rows(b,z,ords,head,cpin,*,cohort):
             expected=(22050,2) if n==41 else (44100,1) if n==51 else (48000,2) if n in (53,55) else (44100,2)
             geometry=(rate,ch)==expected and 41<=n<=60
         else:
-            geometry=61<=n<=80 and rate in (22050,44100,48000) and ch in (1,2) and N<=360*rate and N*ch*4<=128*1024**2
+            geometry=((61<=n<=80) if cohort=="B4_ENGINEERING" else (1<=n<=20)) and rate in (22050,44100,48000) and ch in (1,2) and N<=360*rate and N*ch*4<=128*1024**2
         need(geometry and N>=L and r["interval"]==[lo,hi] and r["baseline_exact"]==(k==0) and r["native_decodes"]==r["resample_calls"]==r["acceptedClaims"]==0 and r["independent_accuracy"]=="NOT_ASSESSED","B3 interval scope")
         candidates=r["candidate_rows"];need(set(candidates)==set(ROUTES),"candidate routes")
         for rr in candidates.values():check_rows(rr,lo,hi)

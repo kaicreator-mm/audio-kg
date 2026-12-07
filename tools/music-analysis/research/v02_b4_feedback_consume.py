@@ -18,9 +18,13 @@ STARTS=(61,65,69,73,77)
 need=sap.need
 def terminal(z):
     need(z["format"]=="audio-kg-r82-b4-engineering/1" and z["head"]==HEAD and z["partition_sha256"]==PART and z["scope"]=="ENGINEERING_FEEDBACK_ONLY" and z["planned"]==20 and z["final_access"]==z["acceptedClaims"]==0 and z["independent_accuracy"]=="NOT_ASSESSED","terminal scope")
-    need(tuple(w["start"] for w in z["waves"])==STARTS,"wave order")
+    return terminal_members(z,STARTS)
+
+def terminal_members(z,starts):
+    first=starts[0]
+    need(tuple(w["start"] for w in z["waves"])==starts,"wave order")
     ns=[n for w in z["waves"] for n in w["valid"]];fail=[r["ordinal"] for r in z["failures"]]
-    need(len(ns)==len(set(ns)) and len(fail)==len(set(fail)) and not set(ns)&set(fail) and set(ns+fail)==set(range(61,81)),"terminal denominator")
+    need(len(ns)==len(set(ns)) and len(fail)==len(set(fail)) and not set(ns)&set(fail) and set(ns+fail)==set(range(first,first+20)),"terminal denominator")
     for w in z["waves"]:
         s=w["start"];v=w["valid"];need(v==sorted(v) and all(s<=n<s+4 for n in v) and w["actual_calls"]==2*len(v) and w["candidate_calls"]==len(v)+2*int(s in v),"wave counts")
     need(z["native_calls"]==2*len(ns) and z["candidate_calls"]==sum(w["candidate_calls"] for w in z["waves"]),"terminal calls")
@@ -29,20 +33,26 @@ def load(w,root,pin):
     part=e.load_pinned(w/"v02-b0-clock-244-951b6e2f/partition-candidate.private.json",PART)
     selected=part["iteration_candidate"];need(len(part["dev"])==60 and len(selected)==len(part["locked_final_candidate"])==20 and len(set(part["dev"]+selected+part["locked_final_candidate"]))==100,"partition")
     z=e.load_pinned(root/"result.private.json",pin);ns,failed=terminal(z)
-    members={};observed=[];items=[];native_seconds=0.;native_peak=0;source_seconds=0.
+    return load_members(root,z,selected,ns,head=HEAD,cohort="B4_ENGINEERING",first=61,batch_id="b4",prior_clocks=4)
+
+def load_members(root,z,selected,ns,*,head,cohort,first,batch_id,prior_clocks):
+    members={};observed=[];items=[];native_seconds=0.;native_peak=0;source_seconds=0.;rhythm=[];gap=[]
     for wv in z["waves"]:
         s=wv["start"];ords=wv["valid"]
         if not ords:continue
         d=root/("wave-"+str(s));bp,cp=wv["batch_sha256"],wv["candidate_sha256"]
         b=e.load_pinned(d/"batch-result.json",bp);cand=e.load_pinned(d/"candidate-tools/result.private.json",cp)
-        need(b["scope"]=="R82_B4_ENGINEERING_BASELINE_ACTUAL" and b["actual_calls"]==2*len(ords) and b["acceptedClaims"]==b["gpu_calls"]==b["provider_calls"]==b["asr_calls"]==0 and b["cache_reopen_hits"]==2*len(ords),"native receipt")
-        need([r["source_sha256"] for r in b["rows"]]==[selected[n-61] for n in ords],"source membership")
-        need(cand["format"]=="audio-kg-r82-b4-candidate/1" and cand["head"]==HEAD and cand["batch_sha256"]==bp and cand["acceptedClaims"]==0 and cand["independent_accuracy"]=="NOT_ASSESSED","candidate receipt")
+        need(b["scope"]=="R82_"+batch_id.upper()+"_ENGINEERING_BASELINE_ACTUAL" and b["actual_calls"]==2*len(ords) and b["acceptedClaims"]==b["gpu_calls"]==b["provider_calls"]==b["asr_calls"]==0 and b["cache_reopen_hits"]==2*len(ords),"native receipt")
+        need([r["source_sha256"] for r in b["rows"]]==[selected[n-first] for n in ords],"source membership")
+        need(cand["format"]=="audio-kg-r82-"+batch_id+"-candidate/1" and cand["head"]==head and cand["batch_sha256"]==bp and cand["acceptedClaims"]==0 and cand["independent_accuracy"]=="NOT_ASSESSED","candidate receipt")
         tasks=[(n,0) for n in ords]+([(s,1),(s,2)] if s in ords else [])
         need([(q["result"]["ordinal"],q["result"]["section"]) for q in cand["rows"]]==tasks,"exact candidate tasks")
-        rows=fb.verify_rows(b,cand,ords,HEAD,cp,cohort="B4_ENGINEERING");observed+=rows
+        rows=fb.verify_rows(b,cand,ords,head,cp,cohort=cohort);observed+=rows
         for v,item in zip(rows,cand["rows"]):
             r=item["result"];items.append(dict(key=[v["ordinal"],v["section"]],source=v["source_sha256"],rate=v["rate"],lo=r["interval"][0],hi=r["interval"][1],routes={key:r["candidate_rows"][key] for key in bridge.BASE}))
+            if batch_id=="e01":
+                from v02_rhythm_evidence import verify_interval
+                rr,gg=verify_interval(r,v,cp);rhythm.append(rr);gap.append(gg)
         for n,r in zip(ords,b["rows"]):
             a={key:r["seal"][key] for key in ("source_sha256","build_id","seal_sha256")};h=a["source_sha256"]
             need(h==r["source_sha256"] and all(sap.pin(v) for v in a.values()),"sealed anchor")
@@ -51,10 +61,15 @@ def load(w,root,pin):
             for o in r["observed"]:
                 if "wait4_peak_rss_bytes" in o:native_peak=max(native_peak,o["wait4_peak_rss_bytes"])
     need(sorted(members)==ns and len(observed)==len(items)==z["candidate_calls"],"complete actual members")
-    return z,members,observed,items,dict(source_seconds=source_seconds,native_process_seconds=native_seconds,native_peak_rss_bytes=native_peak or None,clock_calls=z["clock_calls"],prior_failed_attempt_clock_calls=4)
+    return z,members,observed,items,dict(source_seconds=source_seconds,native_process_seconds=native_seconds,native_peak_rss_bytes=native_peak or None,clock_calls=z["clock_calls"],prior_failed_attempt_clock_calls=prior_clocks,extension_rhythm=rhythm,extension_gap=gap)
 def run(w,root,dest,pin,head):
     need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh output")
-    tick=time.monotonic();z,members,obs,items,resources=load(w,root,pin);need(bool(members),"no valid sources")
+    return consume(w,root,dest,pin,head,load(w,root,pin),batch_id="b4",cohort="B4_ENGINEERING",source_head=HEAD)
+
+def consume(w,root,dest,pin,head,loaded,*,batch_id,cohort,source_head):
+    need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh output")
+    tick=time.monotonic();z,members,obs,items,resources=loaded;need(bool(members),"no valid sources")
+    rhythm=resources.pop("extension_rhythm",[]);gap=resources.pop("extension_gap",[])
     by={v["anchor"]["source_sha256"]:v for v in members.values()}
     def auth(s,b,h):
         return s in by and by[s]["anchor"]==dict(source_sha256=s,build_id=b,seal_sha256=h)
@@ -68,13 +83,18 @@ def run(w,root,dest,pin,head):
     dest.mkdir(mode=0o700)
     qp=i.write_private(dest/"query.private.json",q);lp=i.write_private(dest/"library.private.json",l)
     need(e.load_pinned(dest/"query.private.json",qp)==q and e.load_pinned(dest/"library.private.json",lp)==l,"K02 readback")
-    report=fb.aggregate(obs);report["format"]="audio-kg-r82-b4-capability-feedback/1";report["scope"]="ENGINEERING_FEEDBACK_ONLY";report["planned"]=20;report["failed"]=[r["ordinal"] for r in z["failures"]]
+    report=fb.aggregate(obs);report["format"]="audio-kg-r82-"+batch_id+"-capability-feedback/1";report["scope"]="ENGINEERING_FEEDBACK_ONLY";report["planned"]=20;report["failed"]=[r["ordinal"] for r in z["failures"]]
     report["first_planned_denominator_seconds"]=400;report["first_planned_coverage"]={k:v*report["first"]["seconds"]/400 for k,v in report["first"]["coverage"].items()}
     cap=fb.persist(dest/"capability",obs,report)
-    preds,budgets=bridge.build(items,cohort="B4_ENGINEERING")
+    preds,budgets=bridge.build(items,cohort=cohort)
     dbpath=dest/"song-evidence.sqlite";db=sqlite3.connect(dbpath)
     try:
         counts=view.create(db,members,obs,preds,[])
+        rhythm_summary=None
+        if batch_id=="e01":
+            from v02_rhythm_evidence import persist,check_gap
+            check_gap(gap,preds);rhythm_summary=persist(db,rhythm)
+            counts["rhythm"]=len(rhythm)
         policy={}
         for kind,cond in (("first","h.section=0"),("representative","h.section!=0")):
             d={}
@@ -87,14 +107,18 @@ def run(w,root,dest,pin,head):
             stats=[]
             with out:
                 for n in sorted(members):
-                    v=analysis.project(db,n);out.execute("INSERT INTO analysis VALUES(?,?,?)",(n,v["anchor"]["source_sha256"],analysis.encode(v).decode()))
+                    v=analysis.project(db,n,route="gap_all" if batch_id=="e01" else "raw_fusion")
+                    if batch_id=="e01":
+                        from v02_rhythm_evidence import add_findings
+                        add_findings(db,v,n)
+                    out.execute("INSERT INTO analysis VALUES(?,?,?)",(n,v["anchor"]["source_sha256"],analysis.encode(v).decode()))
                     lines=[f"# Song {n} — engineering technical candidates","", "Independent accuracy NOT_ASSESSED; professional review MISSING; whole-song diagnosis not performed in this batch.",""]
                     for key,d in v["dimensions"].items():
                         lines.extend([f"## {key}: {d['state']}",""])
                         for finding in d["findings"]:lines.extend([json.dumps(finding,sort_keys=True,ensure_ascii=False),""])
                     lines.extend(["## Conditional arrangement preparation",""])
                     for action in v["conditional_actions"]:lines.extend([json.dumps(action,sort_keys=True,ensure_ascii=False),""])
-                    md=dest/f"D{n}.md";md.write_text("\n".join(lines)+"\n",encoding="utf-8");md.chmod(0o600)
+                    md=dest/(f"E01-{n:02d}.md" if batch_id=="e01" else f"D{n}.md");md.write_text("\n".join(lines)+"\n",encoding="utf-8");md.chmod(0o600)
                     need(json.loads(out.execute("SELECT body FROM analysis WHERE ordinal=?",(n,)).fetchone()[0])==v,"technical readback")
                     stats.append(dict(ordinal=n,findings=sum(len(d["findings"]) for d in v["dimensions"].values()),dimensions=sum(d["state"]!="MISSING" for d in v["dimensions"].values()),conditional_actions=len(v["conditional_actions"]),markdown_sha256=sap.file_sha(md)))
             need(out.execute("PRAGMA integrity_check").fetchone()==("ok",),"analysis integrity")
@@ -102,8 +126,9 @@ def run(w,root,dest,pin,head):
     finally:db.close()
     for f in (dbpath,dest/"analysis.sqlite",dest/"capability"/"capability-evidence.sqlite",dest/"capability"/"feedback.json"):f.chmod(0o600)
     need(sap.file_sha(root/"result.private.json")==pin,"unchanged terminal")
-    result=dict(format="audio-kg-r82-b4-feedback-consumption/1",head=head,source_head=HEAD,source_receipt=pin,scope="ENGINEERING_FEEDBACK_ONLY",planned=20,valid=len(members),failed=[r["ordinal"] for r in z["failures"]],capability=cap,policy=policy,budgets=budgets,consumer=summary,query_file_sha256=qp,library_file_sha256=lp,counts=counts,technical=stats,sqlite_sha256=sap.file_sha(dbpath),analysis_sqlite_sha256=sap.file_sha(dest/"analysis.sqlite"),resources=resources,elapsed_seconds=time.monotonic()-tick,independent_accuracy="NOT_ASSESSED",professional_review="MISSING",whole_song="NOT_RUN",final_access=0,new_audio_calls=0,acceptedClaims=0)
-    h=i.write_private(dest/"result.private.json",result);print("B4_FEEDBACK "+json.dumps(dict(result_sha256=h,**result),sort_keys=True,allow_nan=False),flush=True)
+    result=dict(format="audio-kg-r82-"+batch_id+"-feedback-consumption/1",head=head,source_head=source_head,source_receipt=pin,scope="ENGINEERING_FEEDBACK_ONLY",planned=20,valid=len(members),failed=[r["ordinal"] for r in z["failures"]],capability=cap,policy=policy,budgets=budgets,consumer=summary,query_file_sha256=qp,library_file_sha256=lp,counts=counts,technical=stats,sqlite_sha256=sap.file_sha(dbpath),analysis_sqlite_sha256=sap.file_sha(dest/"analysis.sqlite"),resources=resources,elapsed_seconds=time.monotonic()-tick,independent_accuracy="NOT_ASSESSED",professional_review="MISSING",whole_song="NOT_RUN",final_access=0,new_audio_calls=0,acceptedClaims=0)
+    if batch_id=="e01":result.update(batch="E01",rhythm=rhythm_summary,conditional_hpss_calls=sum(x["conditional_hpss_calls"] for x in gap),audit_only_hpss_calls=sum(x["audit_only_hpss_calls"] for x in gap),audit_only_seconds=sum(x["audit_only_seconds"] for x in gap))
+    h=i.write_private(dest/"result.private.json",result);print(batch_id.upper()+"_FEEDBACK "+json.dumps(dict(result_sha256=h,**result),sort_keys=True,allow_nan=False),flush=True)
 class Tests(unittest.TestCase):
     def test_terminal(self):
         z=dict(format="audio-kg-r82-b4-engineering/1",head=HEAD,partition_sha256=PART,scope="ENGINEERING_FEEDBACK_ONLY",planned=20,final_access=0,acceptedClaims=0,independent_accuracy="NOT_ASSESSED",waves=[dict(start=s,valid=list(range(s,s+4)),actual_calls=8,candidate_calls=6) for s in STARTS],failures=[],native_calls=40,candidate_calls=30)
