@@ -36,7 +36,7 @@ def load(w,root,pin):
     return load_members(root,z,selected,ns,head=HEAD,cohort="B4_ENGINEERING",first=61,batch_id="b4",prior_clocks=4)
 
 def load_members(root,z,selected,ns,*,head,cohort,first,batch_id,prior_clocks):
-    members={};observed=[];items=[];native_seconds=0.;native_peak=0;source_seconds=0.;rhythm=[];gap=[];pitch=[]
+    members={};observed=[];items=[];native_seconds=0.;native_peak=0;source_seconds=0.;rhythm=[];gap=[];pitch=[];whole=[]
     for wv in z["waves"]:
         s=wv["start"];ords=wv["valid"]
         if not ords:continue
@@ -50,12 +50,16 @@ def load_members(root,z,selected,ns,*,head,cohort,first,batch_id,prior_clocks):
         rows=fb.verify_rows(b,cand,ords,head,cp,cohort=cohort);observed+=rows
         for v,item in zip(rows,cand["rows"]):
             r=item["result"];items.append(dict(key=[v["ordinal"],v["section"]],source=v["source_sha256"],rate=v["rate"],lo=r["interval"][0],hi=r["interval"][1],routes={key:r["candidate_rows"][key] for key in bridge.BASE}))
-            if batch_id in ("e01","e02"):
+            if batch_id in ("e01","e02","e03"):
                 from v02_rhythm_evidence import verify_interval
                 rr,gg=verify_interval(r,v,cp);rhythm.append(rr);gap.append(gg)
-            if batch_id=="e02":
+            if batch_id in ("e02","e03"):
                 from v02_pitch_evidence import verify_interval as verify_pitch
                 pitch.append(verify_pitch(r,v,cp))
+            if batch_id=="e03":
+                from v02_whole_evidence import verify_whole
+                need(("whole" in r)==(v["section"]==0),"whole per valid source")
+                if v["section"]==0:whole.append(verify_whole(r,v,cp))
         for n,r in zip(ords,b["rows"]):
             a={key:r["seal"][key] for key in ("source_sha256","build_id","seal_sha256")};h=a["source_sha256"]
             need(h==r["source_sha256"] and all(sap.pin(v) for v in a.values()),"sealed anchor")
@@ -64,7 +68,7 @@ def load_members(root,z,selected,ns,*,head,cohort,first,batch_id,prior_clocks):
             for o in r["observed"]:
                 if "wait4_peak_rss_bytes" in o:native_peak=max(native_peak,o["wait4_peak_rss_bytes"])
     need(sorted(members)==ns and len(observed)==len(items)==z["candidate_calls"],"complete actual members")
-    return z,members,observed,items,dict(source_seconds=source_seconds,native_process_seconds=native_seconds,native_peak_rss_bytes=native_peak or None,clock_calls=z["clock_calls"],prior_failed_attempt_clock_calls=prior_clocks,extension_rhythm=rhythm,extension_gap=gap,extension_pitch=pitch)
+    return z,members,observed,items,dict(source_seconds=source_seconds,native_process_seconds=native_seconds,native_peak_rss_bytes=native_peak or None,clock_calls=z["clock_calls"],prior_failed_attempt_clock_calls=prior_clocks,extension_rhythm=rhythm,extension_gap=gap,extension_pitch=pitch,extension_whole=whole)
 def run(w,root,dest,pin,head):
     need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh output")
     return consume(w,root,dest,pin,head,load(w,root,pin),batch_id="b4",cohort="B4_ENGINEERING",source_head=HEAD)
@@ -72,7 +76,7 @@ def run(w,root,dest,pin,head):
 def consume(w,root,dest,pin,head,loaded,*,batch_id,cohort,source_head):
     need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh output")
     tick=time.monotonic();z,members,obs,items,resources=loaded;need(bool(members),"no valid sources")
-    rhythm=resources.pop("extension_rhythm",[]);gap=resources.pop("extension_gap",[]);pitch=resources.pop("extension_pitch",[])
+    rhythm=resources.pop("extension_rhythm",[]);gap=resources.pop("extension_gap",[]);pitch=resources.pop("extension_pitch",[]);whole=resources.pop("extension_whole",[])
     by={v["anchor"]["source_sha256"]:v for v in members.values()}
     def auth(s,b,h):
         return s in by and by[s]["anchor"]==dict(source_sha256=s,build_id=b,seal_sha256=h)
@@ -94,14 +98,18 @@ def consume(w,root,dest,pin,head,loaded,*,batch_id,cohort,source_head):
     try:
         counts=view.create(db,members,obs,preds,[])
         rhythm_summary=None
-        if batch_id in ("e01","e02"):
+        if batch_id in ("e01","e02","e03"):
             from v02_rhythm_evidence import persist,check_gap
             check_gap(gap,preds);rhythm_summary=persist(db,rhythm)
             counts["rhythm"]=len(rhythm)
         pitch_summary=None
-        if batch_id=="e02":
+        if batch_id in ("e02","e03"):
             from v02_pitch_evidence import persist as persist_pitch
             pitch_summary=persist_pitch(db,pitch);counts["pitch"]=len(pitch)
+        whole_summary=None
+        if batch_id=="e03":
+            from v02_whole_evidence import persist as persist_whole
+            whole_summary=persist_whole(db,whole);counts["whole"]=len(whole)
         policy={}
         for kind,cond in (("first","h.section=0"),("representative","h.section!=0")):
             d={}
@@ -114,34 +122,38 @@ def consume(w,root,dest,pin,head,loaded,*,batch_id,cohort,source_head):
             stats=[]
             with out:
                 for n in sorted(members):
-                    v=analysis.project(db,n,route="gap_all" if batch_id in ("e01","e02") else "raw_fusion")
-                    if batch_id in ("e01","e02"):
+                    v=analysis.project(db,n,route="gap_all" if batch_id in ("e01","e02","e03") else "raw_fusion")
+                    if batch_id in ("e01","e02","e03"):
                         from v02_rhythm_evidence import add_findings
                         add_findings(db,v,n)
-                    if batch_id=="e02":
+                    if batch_id in ("e02","e03"):
                         from v02_pitch_evidence import add_findings as add_pitch_findings
                         add_pitch_findings(db,v,n)
+                    if batch_id=="e03":
+                        from v02_whole_evidence import add_findings as add_whole_findings
+                        add_whole_findings(db,v,n)
                     out.execute("INSERT INTO analysis VALUES(?,?,?)",(n,v["anchor"]["source_sha256"],analysis.encode(v).decode()))
-                    lines=[f"# Song {n} — engineering technical candidates","", "Independent accuracy NOT_ASSESSED; professional review MISSING; whole-song diagnosis not performed in this batch.",""]
+                    lines=[f"# Song {n} — engineering technical candidates","", ("Independent accuracy NOT_ASSESSED; professional review MISSING; whole-song candidate structure, not verified section labels." if batch_id=="e03" else "Independent accuracy NOT_ASSESSED; professional review MISSING; whole-song diagnosis not performed in this batch."),""]
                     for key,d in v["dimensions"].items():
                         lines.extend([f"## {key}: {d['state']}",""])
                         for finding in d["findings"]:lines.extend([json.dumps(finding,sort_keys=True,ensure_ascii=False),""])
-                    if batch_id=="e02":
+                    if batch_id in ("e02","e03"):
                         lines.extend(["## Mixed-signal pitch candidates (not vocal melody)","",json.dumps(v["mix_pitch"],sort_keys=True,ensure_ascii=False),""])
                     lines.extend(["## Conditional arrangement preparation",""])
                     for action in v["conditional_actions"]:lines.extend([json.dumps(action,sort_keys=True,ensure_ascii=False),""])
-                    md=dest/(f"{batch_id.upper()}-{n:02d}.md" if batch_id in ("e01","e02") else f"D{n}.md");md.write_text("\n".join(lines)+"\n",encoding="utf-8");md.chmod(0o600)
+                    md=dest/(f"{batch_id.upper()}-{n:02d}.md" if batch_id in ("e01","e02","e03") else f"D{n}.md");md.write_text("\n".join(lines)+"\n",encoding="utf-8");md.chmod(0o600)
                     need(json.loads(out.execute("SELECT body FROM analysis WHERE ordinal=?",(n,)).fetchone()[0])==v,"technical readback")
                     stats.append(dict(ordinal=n,findings=sum(len(d["findings"]) for d in v["dimensions"].values()),dimensions=sum(d["state"]!="MISSING" for d in v["dimensions"].values()),conditional_actions=len(v["conditional_actions"]),markdown_sha256=sap.file_sha(md)))
-                    if batch_id=="e02":stats[-1]["mix_pitch_findings"]=len(v["mix_pitch"]["findings"])
+                    if batch_id in ("e02","e03"):stats[-1]["mix_pitch_findings"]=len(v["mix_pitch"]["findings"])
             need(out.execute("PRAGMA integrity_check").fetchone()==("ok",),"analysis integrity")
         finally:out.close()
     finally:db.close()
     for f in (dbpath,dest/"analysis.sqlite",dest/"capability"/"capability-evidence.sqlite",dest/"capability"/"feedback.json"):f.chmod(0o600)
     need(sap.file_sha(root/"result.private.json")==pin,"unchanged terminal")
     result=dict(format="audio-kg-r82-"+batch_id+"-feedback-consumption/1",head=head,source_head=source_head,source_receipt=pin,scope="ENGINEERING_FEEDBACK_ONLY",planned=20,valid=len(members),failed=[r["ordinal"] for r in z["failures"]],capability=cap,policy=policy,budgets=budgets,consumer=summary,query_file_sha256=qp,library_file_sha256=lp,counts=counts,technical=stats,sqlite_sha256=sap.file_sha(dbpath),analysis_sqlite_sha256=sap.file_sha(dest/"analysis.sqlite"),resources=resources,elapsed_seconds=time.monotonic()-tick,independent_accuracy="NOT_ASSESSED",professional_review="MISSING",whole_song="NOT_RUN",final_access=0,new_audio_calls=0,acceptedClaims=0)
-    if batch_id in ("e01","e02"):result.update(batch=batch_id.upper(),rhythm=rhythm_summary,conditional_hpss_calls=sum(x["conditional_hpss_calls"] for x in gap),audit_only_hpss_calls=sum(x["audit_only_hpss_calls"] for x in gap),audit_only_seconds=sum(x["audit_only_seconds"] for x in gap))
-    if batch_id=="e02":result.update(pitch=pitch_summary,adoption="PENDING_EVIDENCE_DECISION")
+    if batch_id in ("e01","e02","e03"):result.update(batch=batch_id.upper(),rhythm=rhythm_summary,conditional_hpss_calls=sum(x["conditional_hpss_calls"] for x in gap),audit_only_hpss_calls=sum(x["audit_only_hpss_calls"] for x in gap),audit_only_seconds=sum(x["audit_only_seconds"] for x in gap))
+    if batch_id in ("e02","e03"):result.update(pitch=pitch_summary,adoption="PENDING_EVIDENCE_DECISION")
+    if batch_id=="e03":result.update(whole_song="CANDIDATE_DIAGNOSTICS",whole_structure=whole_summary)
     h=i.write_private(dest/"result.private.json",result);print(batch_id.upper()+"_FEEDBACK "+json.dumps(dict(result_sha256=h,**result),sort_keys=True,allow_nan=False),flush=True)
 class Tests(unittest.TestCase):
     def test_terminal(self):

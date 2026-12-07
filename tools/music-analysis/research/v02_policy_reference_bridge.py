@@ -12,8 +12,8 @@ ROUTES = BASE + ('raw_fusion', 'full_fusion', 'gap_half', 'gap_all')
 
 
 def build(items,*,cohort='B3'):
-    need(bool(items) and cohort in ('B3','B4_ENGINEERING','E01_ENGINEERING','E02_ENGINEERING'), 'nonempty observed cohort')
-    first,last={'B3':(41,60),'B4_ENGINEERING':(61,80),'E01_ENGINEERING':(1,20),'E02_ENGINEERING':(1,20)}[cohort]
+    need(bool(items) and cohort in ('B3','B4_ENGINEERING','E01_ENGINEERING','E02_ENGINEERING','E03_ENGINEERING'), 'nonempty observed cohort')
+    first,last={'B3':(41,60),'B4_ENGINEERING':(61,80),'E01_ENGINEERING':(1,20),'E02_ENGINEERING':(1,20),'E03_ENGINEERING':(1,20)}[cohort]
     keys = set(); groups = {0: [], 1: []}
     for x in items:
         key = tuple(x['key']); lo, hi, rate = (x[k] for k in ('lo','hi','rate'))

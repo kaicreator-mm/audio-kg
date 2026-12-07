@@ -33,7 +33,7 @@ def load_wave(d,head,start,bpin,cpin):
     return verify_rows(b,z,ords,head,cpin,cohort="B3")
 
 def verify_rows(b,z,ords,head,cpin,*,cohort):
-    need(cohort in ("B3","B4_ENGINEERING","E01_ENGINEERING","E02_ENGINEERING"),"explicit cohort")
+    need(cohort in ("B3","B4_ENGINEERING","E01_ENGINEERING","E02_ENGINEERING","E03_ENGINEERING"),"explicit cohort")
     out=[]
     for item in z["rows"]:
         r=item["result"];n,k=r["ordinal"],r["section"];base=b["rows"][ords.index(n)]
