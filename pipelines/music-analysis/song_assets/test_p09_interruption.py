@@ -23,7 +23,7 @@ class Fixture:
         self.impl=self.put(b"actual FFT fixture worker");self.evidence=self.put(b"constructed 440hz only")
         self.db=unified.open_db(self.root/"unified.sqlite");b.initialize(self.db);recovery.initialize(self.db)
     @classmethod
-    def create(cls,root):
+    def create(cls,root,cost=COST):
         root=P(root);(root/"objects").mkdir()
         import numpy as np
         (root/"source.raw").write_bytes(np.sin(2*np.pi*440*np.arange(8000)/8000).astype("<f4").tobytes())
@@ -34,10 +34,10 @@ class Fixture:
         children=[]
         for stage,task in (("prepare","R01"),("mix_cpu","R02A"),("demucs","R01Q"),("stem_cpu","R02B")):
             rec=put(c.canonical(dict(stage=stage,scope=SCOPE)))
-            card=put(c.canonical(dict(format="audio-kg-trial-card/1",task=task,stage=stage,recipe_sha256=rec,source_sha256=source["content_sha256"],budget=COST,metrics=["FFT"],decision_rule="fixture only")))
-            child=trial.freeze(root/"source.raw",source,stage,rec,card,auth,COST,read_blob=lambda h:(root/"objects"/h).read_bytes(),admit=lambda x:True)
+            card=put(c.canonical(dict(format="audio-kg-trial-card/1",task=task,stage=stage,recipe_sha256=rec,source_sha256=source["content_sha256"],budget=cost,metrics=["FFT"],decision_rule="fixture only")))
+            child=trial.freeze(root/"source.raw",source,stage,rec,card,auth,cost,read_blob=lambda h:(root/"objects"/h).read_bytes(),admit=lambda x:True)
             children.append(put(child))
-        raw=c.canonical(dict(format=b.AGGREGATE_FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="interrupt-fixture",authority_sha256=auth,children=children,budget={k:4*v for k,v in COST.items()}))
+        raw=c.canonical(dict(format=b.AGGREGATE_FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="interrupt-fixture",authority_sha256=auth,children=children,budget={k:4*v for k,v in cost.items()}))
         (root/"arm.json").write_bytes(raw);f=cls(root);b.open_arm(f.db,raw,f.anchor,f.path,**f.args());return f
     def read(self,h):return (self.store/h).read_bytes()
     def put(self,raw):
@@ -78,8 +78,8 @@ class Fixture:
         return recovery.reconcile(self.db,self.raw,self.anchor,self.path,inp,res,**args)
 
 class Interruptions(unittest.TestCase):
-    def setup_run(self,mode):
-        tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup);root=P(tmp.name);f=Fixture.create(root);f.db.close()
+    def setup_run(self,mode,cost=COST):
+        tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup);root=P(tmp.name);f=Fixture.create(root,cost);f.db.close()
         p=subprocess.run([sys.executable,str(P(__file__).resolve()),"child",str(root),mode],env=dict(os.environ,CUDA_VISIBLE_DEVICES=""),timeout=30,capture_output=True)
         self.assertEqual(p.returncode,{"after_payload":73,"before_compute":74,"before_payload":75}[mode],p.stderr.decode())
         f=Fixture(root);self.addCleanup(f.db.close)
@@ -113,6 +113,14 @@ class Interruptions(unittest.TestCase):
         self.assertGreater(json.loads(t)["observed"]["host_bytes"],0)
         self.assertEqual((f.root/"dispatch.log").read_text().splitlines(),["0"])
         self.assertEqual(f.db.execute("SELECT count(*) FROM stage").fetchone()[0],0)
+    def test_measured_overrun_never_consumable(self):
+        f,code=self.setup_run("after_payload",dict(COST,output_bytes=1))
+        z,t=f.reconcile("after_payload",code)
+        self.assertIsNone(z);self.assertEqual(json.loads(t)["state"],"OVERRUN")
+        self.assertGreater(json.loads(t)["observed"]["output_bytes"],1)
+        with self.assertRaisesRegex(ValueError,"not reusable"):f.invoke(0,None,{})
+        with self.assertRaisesRegex(ValueError,"resource overrun"):f.invoke(1,json.loads(t)["reservation_sha256"],{})
+        self.assertEqual((f.root/"dispatch.log").read_text().splitlines(),["0"])
     def test_tampered_checkpoint_stays_reserved(self):
         f,code=self.setup_run("after_payload")
         row=f.db.execute("SELECT evidence FROM sap_v2_trial_checkpoint").fetchone()
