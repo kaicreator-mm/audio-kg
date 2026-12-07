@@ -147,6 +147,22 @@
         "job": "job_01M98WYV6B00HDJQBQN071KBX3",
         "receipt": "d784d8ead15fa1a58de627f10cf88765d5377260b641aa2a9c15f1a8641bc3fe",
         "scope": "same B4 retained intervals, exact gap semantics, actual lazy HPSS and 2 matched controls"
+      },
+      {
+        "id": "E01_ENGINEERING",
+        "sources": 20,
+        "intervals": 30,
+        "scope": "extension engineering only",
+        "receipt": "1c59534d3f73e9a6d4bebbca6d91e759d956b0768a3606ac658d9536f555cd1c",
+        "exact_head": "55d079d7b635d987b76ccba2de07ce332d78accf"
+      },
+      {
+        "id": "E01_R5_PULSE",
+        "sources": 20,
+        "intervals": 30,
+        "receipt": "02175b287d125dc6f482c78173236189f7e729f42d516ff53140e6f77f133776",
+        "exact_head": "b1892b7aa2ba467f35dfd7a3921e9f7f9c635ed1",
+        "scope": "same retained 600 seconds, candidate agreement only"
       }
     ]
   },
@@ -201,6 +217,12 @@
           "first": 0.455,
           "representative": 0.2,
           "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E01_ENGINEERING": {
+          "first": 0.38,
+          "representative": 0.3700001041666667,
+          "evidence": "V02-E01-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
           "independent_accuracy": "NOT_ASSESSED"
         }
       },
@@ -274,6 +296,12 @@
           "representative": 0.44,
           "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
           "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E01_ENGINEERING": {
+          "first": 0.45,
+          "representative": 0.51,
+          "evidence": "V02-E01-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
         }
       },
       "limitations": [
@@ -330,6 +358,12 @@
           "first_eligible": 5,
           "representative_eligible": 1,
           "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E01_ENGINEERING": {
+          "first": 0.351342839781746,
+          "representative": 0.412004375,
+          "evidence": "V02-E01-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
           "independent_accuracy": "NOT_ASSESSED"
         }
       },
@@ -414,6 +448,18 @@
             "stft": 0.63
           },
           "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E01_ENGINEERING": {
+          "first": {
+            "cqt": 0.475,
+            "stft": 0.53
+          },
+          "representative": {
+            "cqt": 0.5400001041666667,
+            "stft": 0.5900001041666667
+          },
+          "evidence": "V02-E01-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
           "independent_accuracy": "NOT_ASSESSED"
         }
       },
@@ -591,6 +637,76 @@
           "independent_accuracy": "NOT_ASSESSED"
         }
       }
+    },
+    {
+      "id": "R82-EVAL-LIBROSA-PULSE-1",
+      "tool": "Librosa beat tracking + project spectral flux periodicity",
+      "implementation": "pipelines/music-analysis/music_algorithms/features.py",
+      "role": "retained pulse baseline",
+      "status": "LIMITED",
+      "scope": "E01 retained20s intervals",
+      "observations": {
+        "E01_R5_PULSE": {
+          "events": 956,
+          "consistent": 11,
+          "intervals": 30,
+          "evidence": "V02-E01-R5-BIDIRECTIONAL-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "no independent beat truth",
+        "uncertain gate does not mean no events"
+      ],
+      "appropriate": "baseline candidate evidence",
+      "cost": "CQT+beat+periodicity composite only"
+    },
+    {
+      "id": "R82-EVAL-R5-MULTIBAND-PULSE-1",
+      "tool": "SciPy multiband time-domain energy envelope / ACF / phase",
+      "implementation": "tools/music-analysis/research/r5_pulse_grid.py",
+      "implementation_blob": "93ab574e4a247fce43832d1ce587f390b0b1af04",
+      "role": "supplementary pulse grid diagnostic",
+      "status": "LIMITED",
+      "scope": "retained finite 22050Hz mono/stereo 20s, 60–190 BPM candidates",
+      "observations": {
+        "E01_R5_PULSE": {
+          "intervals": 30,
+          "baseline_consistent": 11,
+          "candidate_grid": 12,
+          "baseline_events": 956,
+          "candidate_events": 386,
+          "matched_events": 149,
+          "baseline_only": 807,
+          "candidate_only": 237,
+          "candidate_reasons": {
+            "HALF_DOUBLE_AMBIGUITY": 13,
+            "PERIODIC_ENERGY_GRID": 12,
+            "WEAK_PERIODICITY": 5
+          },
+          "joint_gate": {
+            "BASE_NOT_CONSISTENT__ABSTAIN": 12,
+            "BASE_CONSISTENT__CANDIDATE_GRID": 5,
+            "BASE_NOT_CONSISTENT__CANDIDATE_GRID": 7,
+            "BASE_CONSISTENT__ABSTAIN": 6
+          },
+          "child_wall_seconds": 30.590304303885205,
+          "component_seconds": 1.0373680599441286,
+          "baseline_composite_seconds": 56.810931905085454,
+          "peak_individual_rss_bytes": 196386816,
+          "max_child_wall_seconds": 1.558242686005542,
+          "symmetric_agreement": 0.22205663189269748,
+          "evidence": "V02-E01-R5-BIDIRECTIONAL-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      },
+      "limitations": [
+        "18/30 abstain",
+        "phase divergence even on both-positive cases",
+        "no reference truth or meter",
+        "not a default replacement"
+      ],
+      "appropriate": "additional listening evidence",
+      "cost": "1.037368s isolated component; 30.590304s child wall sum"
     }
   ],
   "combinations": [
@@ -1280,9 +1396,72 @@
           "markdown": 20,
           "professional_review": "MISSING",
           "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E01_ENGINEERING": {
+          "first": {
+            "coverage": 0.64,
+            "labeled_seconds": 256,
+            "seconds": 400
+          },
+          "representative": {
+            "coverage": 0.73,
+            "labeled_seconds": 146,
+            "seconds": 200
+          },
+          "conditional_calls": 28,
+          "audit_only_calls": 2,
+          "audit_only_seconds": 1.8328822830226272,
+          "evidence": "V02-E01-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
         }
       },
       "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "R82-COMBO-R5-PULSE-DIAGNOSTIC-1",
+      "members": [
+        "R82-EVAL-LIBROSA-PULSE-1",
+        "R82-EVAL-R5-MULTIBAND-PULSE-1"
+      ],
+      "implementation": "tools/music-analysis/research/v02_r5_pulse_comparison.py",
+      "status": "LIMITED",
+      "scope": "20 E01 songs/30 retained intervals with readback",
+      "evidence": "V02-E01-R5-BIDIRECTIONAL-ACTUAL-RESULT.json",
+      "adoption": "NO_CHANGE_DEFAULT",
+      "observations": {
+        "E01_R5_PULSE": {
+          "intervals": 30,
+          "baseline_consistent": 11,
+          "candidate_grid": 12,
+          "baseline_events": 956,
+          "candidate_events": 386,
+          "matched_events": 149,
+          "baseline_only": 807,
+          "candidate_only": 237,
+          "candidate_reasons": {
+            "HALF_DOUBLE_AMBIGUITY": 13,
+            "PERIODIC_ENERGY_GRID": 12,
+            "WEAK_PERIODICITY": 5
+          },
+          "joint_gate": {
+            "BASE_NOT_CONSISTENT__ABSTAIN": 12,
+            "BASE_CONSISTENT__CANDIDATE_GRID": 5,
+            "BASE_NOT_CONSISTENT__CANDIDATE_GRID": 7,
+            "BASE_CONSISTENT__ABSTAIN": 6
+          },
+          "child_wall_seconds": 30.590304303885205,
+          "component_seconds": 1.0373680599441286,
+          "baseline_composite_seconds": 56.810931905085454,
+          "peak_individual_rss_bytes": 196386816,
+          "max_child_wall_seconds": 1.558242686005542,
+          "symmetric_agreement": 0.22205663189269748,
+          "technical_findings_added": 30,
+          "conditional_checks_added": 30,
+          "successor_songs": 20
+        }
+      },
+      "appropriate": "paired diagnostic and conditional listening checks",
+      "not_appropriate": "automatic tempo grid selection or accuracy claim"
     }
   ],
   "operational_failures": [
@@ -1316,6 +1495,14 @@
       "recovery_job": "job_01M98V8EFS00PEGHDPNHQGAC1H",
       "recovery_status": "PASS_SCOPED_20_SOURCES",
       "classification": "integration version drift, not musical algorithm failure"
+    },
+    {
+      "job": "job_01M990812P00X0RJVAMW2MM0SR",
+      "status": "FAILED_COMMAND_INVOCATION",
+      "reason": "incorrect unittest invocation; no output or audio worker started",
+      "recovery_job": "job_01M990AST400BCAAGC5RVXXRW8",
+      "recovery_status": "PASS_SCOPED",
+      "classification": "orchestration, not algorithm"
     }
   ],
   "feedback_projection": {
