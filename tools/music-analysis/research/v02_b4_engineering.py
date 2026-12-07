@@ -44,11 +44,11 @@ def run(w,ev,dest,head,raw,pin):
 
 def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,worker_path):
     """Common stage-major engineering execution; wrappers authenticate exact membership."""
-    c.need(profile in ("R82_B4_ENGINEERING","R82_E01_ENGINEERING") and len(selected_all)==len(set(selected_all))==20,"explicit engineering scope")
-    extension=profile=="R82_E01_ENGINEERING"
+    c.need(profile in ("R82_B4_ENGINEERING","R82_E01_ENGINEERING","R82_E02_ENGINEERING") and len(selected_all)==len(set(selected_all))==20,"explicit engineering scope")
+    extension=profile!="R82_B4_ENGINEERING"
     starts=(1,5,9,13,17) if extension else STARTS
-    first=starts[0];batch_id="e01" if extension else "b4"
-    scope="R82_E01_ENGINEERING_BASELINE_ACTUAL" if extension else "R82_B4_ENGINEERING_BASELINE_ACTUAL"
+    first=starts[0];batch_id={"R82_B4_ENGINEERING":"b4","R82_E01_ENGINEERING":"e01","R82_E02_ENGINEERING":"e02"}[profile]
+    scope="R82_"+batch_id.upper()+"_ENGINEERING_BASELINE_ACTUAL"
     c.need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh engineering output")
     z=e.load_pinned(w/"v02-b0-intake-244-b09fc6d2/intake.private.json",e.PIN)
     by={r["source_sha256"]:r for r in e.source_rows(z)}
@@ -84,7 +84,7 @@ def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,w
                 source=intent.source_identity(path,h,"r82-"+batch_id+"-"+str(n),{})
                 c.need(source["bytes"]==r["bytes"],"source size")
                 authority=dict(format="audio-kg-r82-"+batch_id+"-engineering-wave/1",head=head,source=source,clock=clock,ordinal=n,admission_sha256=pin,partition_candidate_sha256=PART,scope="ENGINEERING_FEEDBACK_ONLY",native_receipt_sha256=i.digest(i.canonical(native.receipt)),acceptedClaims=0)
-                if extension:authority.update(membership_sha256=membership_pin,batch="E01")
+                if extension:authority.update(membership_sha256=membership_pin,batch=batch_id.upper())
                 rows.append(dict(path=path,source=source,clock=clock,costs=costs,authority=authority));valid.append(n)
                 clock_receipts.append(dict(ordinal=n,receipt=native.receipt))
             cp=i.write_private(wave/"native-clocks.private.json",clock_receipts)
@@ -96,6 +96,8 @@ def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,w
             assets={"tools/music-analysis/research/v02_b4_engineering.py":c.file_sha(P(__file__))}
             if extension:
                 for p in (worker_path,P(__file__).with_name("v02_batch3_tools.py"),P(__file__).with_name("v02_r4_gap_policy.py")):assets["tools/music-analysis/research/"+p.name]=c.file_sha(p)
+            if batch_id=="e02":
+                for p in (P(__file__).with_name("r6_pitch_pair.py"),P(__file__).with_name("v02_e02_proposal.py")):assets["tools/music-analysis/research/"+p.name]=c.file_sha(p)
             kw=dict(geometry_profile=profile,authorize=auth,arm_ref="R82-"+batch_id+"-engineering-"+str(start),result_scope=scope,slots=1,output_capacity=max(v["output_bytes"] for r in rows for v in r["costs"].values()),extra_assets=assets)
             with tempfile.TemporaryDirectory(dir=w) as t:plan=batch.run_batch(w,head,ev,P(t),rows,freeze_only=True,**kw)
             fp=i.write_private(wave/"plan.private.json",plan)
@@ -120,12 +122,15 @@ def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,w
             if extension:
                 for zrow,item in zip(stats,cand):
                     q=item["result"];zrow["conditional_gap"]={k:v for k,v in q["conditional_gap"].items() if k!="rows"};zrow["rhythm_observations"]=dict(beat_events=len(q["rhythm"]["beats"]),periodicity_candidates=len(q["rhythm"]["periodicity"]))
+            if batch_id=="e02":
+                for zr,item in zip(stats,cand):
+                    v=item["result"]["pitch"];zr["pitch_summary"]=v["summary"];zr["pitch_seconds"]=v["seconds"]
             summary=dict(start=start,valid=valid,clock_sha256=cp,plan_sha256=fp,batch_sha256=bp,candidate_sha256=cp2,actual_calls=result["actual_calls"],candidate_calls=len(cand),elapsed_seconds=elapsed,stats=stats)
             i.write_private(wave/"summary.private.json",summary);results.append(summary)
             print(batch_id.upper()+"_WAVE_DONE",start,len(valid),len(cand),flush=True)
         c.need(sum(len(x["valid"]) for x in results)+len(failures)==20,"B4 terminal denominator")
         obj=dict(format="audio-kg-r82-"+batch_id+"-engineering/1",head=head,partition_sha256=PART,admission_sha256=pin,scope="ENGINEERING_FEEDBACK_ONLY",planned=20,waves=results,failures=failures,clock_calls=clocks,native_calls=sum(x["actual_calls"] for x in results),candidate_calls=candidate_calls,native_output_reserved=native_output,native_wall_reserved=native_wall,independent_accuracy="NOT_ASSESSED",final_access=0,acceptedClaims=0)
-        if extension:obj.update(batch="E01",membership_sha256=membership_pin,original100_unchanged=True)
+        if extension:obj.update(batch=batch_id.upper(),membership_sha256=membership_pin,original100_unchanged=True)
         h=i.write_private(dest/"result.private.json",obj);print(batch_id.upper()+"_RESULT "+json.dumps(dict(result_sha256=h,**obj),sort_keys=True),flush=True)
 class Tests(unittest.TestCase):
     def test_partition(self):

@@ -95,6 +95,14 @@ def batch_clock_gate(clock, *, geometry_profile="R81_STEREO", authority=None):
                and authority.get("scope")=="ENGINEERING_FEEDBACK_ONLY" and authority.get("acceptedClaims")==0
                and rate in (22050,44100,48000) and channels in (1,2) and 20*rate<=frames<=360*rate
                and frames*channels*4<=128*1024**2,"P09 E01 bounded engineering input")
+    elif geometry_profile=="R82_E02_ENGINEERING":
+        c.need(isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-e02-engineering-wave/1"
+               and type(authority.get("ordinal")) is int and 1<=authority["ordinal"]<=20
+               and authority.get("batch")=="E02" and authority.get("membership_sha256")=="ca3c74a1e1bd490e16b6329bf17ee0f6e686d0fdd19dfda3423edabe6f84214d"
+               and authority.get("clock")==clock and authority.get("partition_candidate_sha256")=="ac225b689df822f5cb5a63c2ebdab9953f6c185dcad919d6d5b7a4502d21ba68"
+               and authority.get("scope")=="ENGINEERING_FEEDBACK_ONLY" and authority.get("acceptedClaims")==0
+               and rate in (22050,44100,48000) and channels in (1,2) and 20*rate<=frames<=360*rate
+               and frames*channels*4<=128*1024**2,"P09 E02 bounded engineering input")
     else:raise ValueError("P09 geometry profile")
 
 def run_batch(w,head,evdir,root,rows,*,authorize,arm_ref,result_scope,slots,output_capacity,freeze_only=False,extra_assets=None,geometry_profile="R81_STEREO"):
