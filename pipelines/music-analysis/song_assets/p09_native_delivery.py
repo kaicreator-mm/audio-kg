@@ -19,7 +19,7 @@ from p09_native_mix import restore,sha
 P=pathlib.Path
 NAMES=("C","C#","D","D#","E","F","F#","G","G#","A","A#","B")
 
-def plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,*,verify_attempt):
+def plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,*,verify_attempt,extra=None):
     c.need(callable(verify_attempt) and verify_attempt("prepare",prepared,prepare_terminal) is True and verify_attempt("mix_cpu",mix,mix_terminal) is True,"P09 actual stage receipt authority")
     clock=prepared["prepared"]["clock"];s=source["content_sha256"];o=mix["observation"]
     c.need(prepared["prepared"]["source"]==source and o["source_sha256"]==s and o["clock"]==clock,"P09 delivery scope")
@@ -51,26 +51,47 @@ def plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,*,verify_attem
     event("chords",[row(i,"chord",x["start_frame"],x["end_frame"],"CANDIDATE" if x["label"] else "AMBIGUOUS",
         dict(label=NAMES[x["label"][0]]+":"+x["label"][1] if x["label"] else None,vocabulary="major-minor-triads",score=None,
         label_state="LABEL" if x["label"] else "AMBIGUOUS")) for i,x in enumerate(o["chords"])])
+    if extra is not None:
+        for stage,z,t in (("demucs",extra["gpu"],extra["gpu_terminal"]),("stem_cpu",extra["feature"],extra["feature_terminal"])):
+            c.need(z["source_sha256"]==s and z["clock"]==clock and verify_attempt(stage,z,t) is True,"P09 supplemental stage authority")
+            receipts[stage]=c.canonical(dict(stage=stage,terminal=json.loads(t),payload=z))
+        manifest=extra["manifest"];g=extra["gpu"];v=extra["feature"];a=extra["assets"]
+        c.need(sha(manifest)==g["asset_sha256"]==v["manifest_sha256"] and sha(c.canonical(g))==v["gpu_delivery_sha256"] and sha(extra["gpu_terminal"])==v["gpu_terminal_sha256"],"P09 feature dependency")
+        c.need(set(a)==set(v["artifacts"]) and all(sha(raw)==v["artifacts"][k]["sha256"] and len(raw)==v["artifacts"][k]["bytes"] for k,raw in a.items()),"P09 feature assets")
+        for k in ("vocals","bass","drums","other"):
+            add("native-stem-"+k,"stem_"+k,"demucs",manifest,[0,clock["frame_count"]])
+        for role in ("pitch","timbre"):
+            oid="native-"+role;add(oid,role,"stem_cpu",a["features/"+role+".npz"],v["interval"]);p["numeric"].append(oid)
+        for role in ("notes","activity"):
+            key="events/"+role+".jsonl"
+            if key in a:
+                oid="native-"+role;add(oid,role,"stem_cpu",a[key],v["interval"]);p["selected"][role]=[oid]
+        # Preserve dense contour/payload provenance as evidence, not a new canonical feature role.
+        add("native-stem-payload","evidence","stem_cpu",a["evidence/p05-payload.json"],v["interval"])
+        add("native-stem-frames","evidence","stem_cpu",a["features/pitch-frames.npz"],v["interval"])
     raw=c.canonical(p)
     def verify(row,receipt,payload):
         entry=approved.get(row.get("id"))
         if entry is None:return False
         expected,stage,rec,data=entry
-        return c.canonical(row)==expected and receipt==rec and payload==data and verify_attempt(stage,prepared if stage=="prepare" else mix,prepare_terminal if stage=="prepare" else mix_terminal) is True
+        z,t={"prepare":(prepared,prepare_terminal),"mix_cpu":(mix,mix_terminal)}.get(stage,(None,None))
+        if stage=="demucs":z,t=extra["gpu"],extra["gpu_terminal"]
+        if stage=="stem_cpu":z,t=extra["feature"],extra["feature_terminal"]
+        return c.canonical(row)==expected and receipt==rec and payload==data and verify_attempt(stage,z,t) is True
     return raw,dict(read_blob=blobs.get,authorize=lambda x:x==raw,verify_receipt=verify)
 
-def deliver(root,pcm_root,source_path,source,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,*,authorize_source,verify_attempt):
+def deliver(root,pcm_root,source_path,source,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,*,authorize_source,verify_attempt,extra=None):
     root,contract=map(P,(root,contract))
     c.need(root.is_dir() and not root.is_symlink() and not list(root.iterdir()),"P09 fresh delivery")
     raw,x=restore(pcm_root,source_path,source,prepared,prepared["prepared"]["clock"],authorize_source)
     receipt=prepared["prepared"]["native"]
     native=NativeClock.restore(source_path,receipt,x,authorize=lambda r:r==receipt and verify_attempt("prepare",prepared,prepare_terminal) is True)
     schema=(contract/"records.schema.json").read_bytes()
-    plan_raw,kw=plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,verify_attempt=verify_attempt)
+    plan_raw,kw=plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,verify_attempt=verify_attempt,extra=extra)
     ph=sha(plan_raw);report,files=n.normalize(plan_raw,ph,schema,**kw);rh=sha(report)
     def pm(fmt):return c.canonical(dict(format=fmt,head=head,assets=producer_assets,acceptedClaims=0))
     a=root/"p08";a.mkdir();b=root/"s03";b.mkdir();d=root/"k01";d.mkdir();out=root/"published";out.mkdir(mode=0o700)
-    p=p08.stage(a,source_path,native,contract,plan_raw,ph,report,files,producer_head=head,producer_manifest=pm("audio-kg-p08-producer/1"),**kw)
+    p=p08.stage(a,source_path,native,contract,plan_raw,ph,report,files,producer_head=head,producer_manifest=pm("audio-kg-p08-producer/1"),stem_files=None if extra is None else extra["stem_files"],**kw)
     verify=dict(authorize=kw["authorize"],verify_receipt=kw["verify_receipt"])
     s=s03.stage(a,b,source_path,native,contract,ph,rh,pm("audio-kg-s03-producer/1"),**verify)
     args=(a,b,contract,ph,rh,s["bundle_sha256"],s["producer_sha256"])
@@ -80,7 +101,7 @@ def deliver(root,pcm_root,source_path,source,prepared,mix,prepare_terminal,mix_t
     sealed,seal=pub.publish(d,out,pins,verify_stage=lambda path,e:path==d and e==pins and reopen()==k)
     c.need(pub.publish(d,out,pins,verify_stage=lambda path,e:path==d and e==pins and reopen()==k)==(sealed,seal),"P09 exact publication reuse")
     v=final.open_result(sealed,seal["source_sha256"],seal["build_id"],seal["seal_sha256"],authorize=lambda a,b,h:authorize_source(source) is True and (a,b,h)==(seal["source_sha256"],seal["build_id"],seal["seal_sha256"]))
-    c.need(all(v["roles"][r]["status"]=="NOT_RUN" for r in ("lyrics","review","adaptation","notes","pitch","timbre")),"P09 unavailable lane")
+    c.need(all(v["roles"][r]["status"]=="NOT_RUN" for r in (("lyrics","review","adaptation","notes","pitch","timbre") if extra is None else ("lyrics","review","adaptation"))),"P09 unavailable lane")
     bundle=(sealed/"evidence/s03-relations.json").read_bytes();rows=json.loads(bundle)["intervals"]
     render=None
     if rows:
