@@ -30,7 +30,7 @@ def observe(w,d,pin,n,k,start):
     c.need((n,k) in tasks(start,partial) and d.name=="wave-"+str(start),"B3 exact interval")
     return observe_retained(n,k,*retained.load_wave(w,n,k,d,pin,start))
 
-def observe_retained(n,k,r,old,x,mp):
+def observe_retained(n,k,r,old,x,mp,*,conditional_audit=False):
     """Shared unchanged feature comparison on admitted retained PCM."""
     mono,projection=channel.mean_mono(x)
     c.need(projection["retained_energy_ratio"] is None or projection["retained_energy_ratio"]>=.1,"B3 mono cancellation")
@@ -45,13 +45,31 @@ def observe_retained(n,k,r,old,x,mp):
         native=[dict(start_frame=back(a),end_frame=back(b),label=None if z is None else list(z),state="ABSTAIN" if z is None else "CANDIDATE") for a,b,z in fixed]
         c.need(old["feature"]["sha256"]==digest and old["chords"]==native and old["beats"]==sorted(set(back(v) for v in beats if back(v)<hi)) and old["periodicity"]==peaks,"B3 exact baseline")
     t=time.monotonic();alt=stft.stft_chroma(mono);raw_stft_sec=time.monotonic()-t
-    t=time.monotonic();h,split=hpss.split(mono);split_sec=time.monotonic()-t
-    t=time.monotonic();hc=np.zeros((12,1+len(h)//512)) if np.sqrt(np.mean(h*h))<1e-5 else librosa.feature.chroma_cqt(y=h,sr=RATE,hop_length=512);hc_sec=time.monotonic()-t
-    t=time.monotonic();hs=stft.stft_chroma(h);hs_sec=time.monotonic()-t
+    def rows(v):return [dict(start_frame=back(a),end_frame=back(b),label=None if z is None else list(z)) for a,b,z in v]
+    raw=dict(raw_cqt=rows(fixed),raw_stft=rows(harmony.predict_chords(alt,windows,hop)))
+    calls=[]
+    def enhance():
+        nonlocal split,split_sec,hc,hc_sec,hs,hs_sec
+        t=time.monotonic();h,split=hpss.split(mono);split_sec=time.monotonic()-t
+        t=time.monotonic();hc=np.zeros((12,1+len(h)//512)) if np.sqrt(np.mean(h*h))<1e-5 else librosa.feature.chroma_cqt(y=h,sr=RATE,hop_length=512);hc_sec=time.monotonic()-t
+        t=time.monotonic();hs=stft.stft_chroma(h);hs_sec=time.monotonic()-t
+        calls.append(1)
+        return dict(hpss_cqt=rows(harmony.predict_chords(hc,windows,hop)),hpss_stft=rows(harmony.predict_chords(hs,windows,hop)))
+    split=split_sec=hc=hc_sec=hs=hs_sec=None
+    gap=None
+    if conditional_audit:
+        import v02_r4_gap_policy as policy
+        from v02_cost_policy import compare
+        t=time.monotonic();z=policy.execute(raw,lo,hi,enhance);elapsed=time.monotonic()-t
+        if z["selected"]:supp=z["enhanced"];audit_seconds=0.
+        else:
+            t=time.monotonic();supp=enhance();audit_seconds=time.monotonic()-t
+        c.need(len(calls)==1 and z["rows"]==policy.semantic(compare({**raw,**supp},lo,hi,selected=z["selected"])["rows"]),"R4 conditional audit parity")
+        gap=dict(selected=z["selected"],candidate_frames=z["candidate_frames"],raw_gap_frames=z["raw_gap_frames"],rows=z["rows"],conditional_hpss_calls=int(z["selected"]),audit_only_hpss_calls=int(not z["selected"]),conditional_seconds=elapsed,audit_only_seconds=audit_seconds)
+    else:supp=enhance()
     choice=rhythm.choose(dict(sample_rate_hz=RATE,frame_count=len(mono),source_channels=1),beats,peaks)
     eligible=choice["route"]=="BEAT_SYNC_CQT"
-    def rows(v):return [dict(start_frame=back(a),end_frame=back(b),label=None if z is None else list(z)) for a,b,z in v]
-    candidates=dict(raw_cqt=rows(fixed),raw_stft=rows(harmony.predict_chords(alt,windows,hop)),adaptive_cqt=rows(harmony.predict_chords(chroma,choice["windows"],hop) if eligible else fixed),hpss_cqt=rows(harmony.predict_chords(hc,windows,hop)),hpss_stft=rows(harmony.predict_chords(hs,windows,hop)))
+    candidates=dict(**raw,adaptive_cqt=rows(harmony.predict_chords(chroma,choice["windows"],hop) if eligible else fixed),**supp)
     for rr in candidates.values():fb.check_rows(rr,lo,hi)
     coverage={v:sum(q["end_frame"]-q["start_frame"] for q in rr if q["label"] is not None)/(hi-lo) for v,rr in candidates.items()}
     comparisons={a+"__"+b:fb.overlap(candidates[a],candidates[b],lo,hi) for a,b in PAIRS}
@@ -67,7 +85,11 @@ def observe_retained(n,k,r,old,x,mp):
     if k==0:
         z=dict(structures["raw_cqt"]);z["analysis_block_frames"]=z.pop("block_frames");z["analysis_rate_hz"]=RATE
         c.need(z==old["structure"],"B3 exact structure baseline")
-    return dict(ordinal=n,section=k,source_sha256=r["source_sha256"],clock=r["clock"],interval=[lo,hi],original_seal_sha256=r["seal"]["seal_sha256"],original_mix_terminal_sha256=r["terminal_sha256"][1],baseline_exact=k==0,feature_sha256={name:i.digest(np.ascontiguousarray(feat).tobytes()) for name,feat in (("raw_cqt",chroma),("raw_stft",alt),("hpss_cqt",hc),("hpss_stft",hs))},coverage=coverage,candidate_rows=candidates,comparison_native_frames=comparisons,adaptive=dict(eligible=eligible,reason=choice["reason"]),structure_candidates=structures,split=split,seconds=dict(raw_cqt_beat_periodicity=raw_cqt_sec,raw_stft=raw_stft_sec,hpss=split_sec,hpss_cqt=hc_sec,hpss_stft=hs_sec,recurrence_all=structure_sec),native_decodes=0,resample_calls=0,independent_accuracy="NOT_ASSESSED",acceptedClaims=0)
+    result=dict(ordinal=n,section=k,source_sha256=r["source_sha256"],clock=r["clock"],interval=[lo,hi],original_seal_sha256=r["seal"]["seal_sha256"],original_mix_terminal_sha256=r["terminal_sha256"][1],baseline_exact=k==0,feature_sha256={name:i.digest(np.ascontiguousarray(feat).tobytes()) for name,feat in (("raw_cqt",chroma),("raw_stft",alt),("hpss_cqt",hc),("hpss_stft",hs))},coverage=coverage,candidate_rows=candidates,comparison_native_frames=comparisons,adaptive=dict(eligible=eligible,reason=choice["reason"]),structure_candidates=structures,split=split,seconds=dict(raw_cqt_beat_periodicity=raw_cqt_sec,raw_stft=raw_stft_sec,hpss=split_sec,hpss_cqt=hc_sec,hpss_stft=hs_sec,recurrence_all=structure_sec),native_decodes=0,resample_calls=0,independent_accuracy="NOT_ASSESSED",acceptedClaims=0)
+    if conditional_audit:
+        result.update(conditional_gap=gap,rhythm=dict(beats=sorted(set(back(v) for v in beats if back(v)<hi)),periodicity=peaks,truth="NOT_ASSESSED"))
+    return result
+
 def run(w,d,pin,head,start):
     batch=e.load_pinned(d/"batch-result.json",pin);partial=start==45 and len(batch["rows"])==2
     c.need(len(batch["rows"])==(2 if partial else 4),"B3 native wave")

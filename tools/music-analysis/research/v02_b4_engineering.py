@@ -39,8 +39,17 @@ def worker(w,d,bpin,n,k,start,apin,head):
     return tools.observe_retained(n,k,*retained.load_member(w,k,d,native,h))
 def run(w,ev,dest,head,raw,pin):
     a=admission(raw,head,pin)
-    c.need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh B4 output")
     part=e.load_pinned(w/"v02-b0-clock-244-951b6e2f/partition-candidate.private.json",PART)
+    return run_members(w,ev,dest,head,raw,pin,a,part["iteration_candidate"],profile="R82_B4_ENGINEERING",membership_pin=PART,worker_path=P(__file__))
+
+def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,worker_path):
+    """Common stage-major engineering execution; wrappers authenticate exact membership."""
+    c.need(profile in ("R82_B4_ENGINEERING","R82_E01_ENGINEERING") and len(selected_all)==len(set(selected_all))==20,"explicit engineering scope")
+    extension=profile=="R82_E01_ENGINEERING"
+    starts=(1,5,9,13,17) if extension else STARTS
+    first=starts[0];batch_id="e01" if extension else "b4"
+    scope="R82_E01_ENGINEERING_BASELINE_ACTUAL" if extension else "R82_B4_ENGINEERING_BASELINE_ACTUAL"
+    c.need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh engineering output")
     z=e.load_pinned(w/"v02-b0-intake-244-b09fc6d2/intake.private.json",e.PIN)
     by={r["source_sha256"]:r for r in e.source_rows(z)}
     root=P(z["root"]);c.need(root==P("/mnt/e/Music/MM"),"B4 local root")
@@ -52,8 +61,8 @@ def run(w,ev,dest,head,raw,pin):
         c.need(mem>=6*1024**3 and shutil.disk_usage(w).free>=12*1024**3,"B4 resources")
         dest.mkdir(mode=0o700);(dest/"controller-admission.json").write_bytes(raw);(dest/"controller-admission.json").chmod(0o600)
         results=[];failures=[];native_output=0;native_wall=0;candidate_calls=0;clocks=0
-        for start in STARTS:
-            ords=list(range(start,start+4));selected=select(part,ords)
+        for start in starts:
+            ords=list(range(start,start+4));selected=selected_all[start-first:start-first+4]
             wave=dest/("wave-"+str(start));wave.mkdir(mode=0o700);rows=[];valid=[];clock_receipts=[]
             for n,h in zip(ords,selected):
                 r=by[h];m=r["metadata"];path=root/r["path"]
@@ -72,9 +81,10 @@ def run(w,ev,dest,head,raw,pin):
                     failures.append(dict(ordinal=n,status="UNSUPPORTED_NATIVE_GEOMETRY"));continue
                 budget=bc.clock_budget(clock["frame_count"],rate,ch)
                 costs={stage:dict(wall_seconds=sec,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=budget[key],provider_calls=0) for stage,sec,key in (("prepare",100,"prepare_output_bytes"),("mix_cpu",120,"mix_output_bytes"))}
-                source=intent.source_identity(path,h,"r82-b4-"+str(n),{})
+                source=intent.source_identity(path,h,"r82-"+batch_id+"-"+str(n),{})
                 c.need(source["bytes"]==r["bytes"],"source size")
-                authority=dict(format="audio-kg-r82-b4-engineering-wave/1",head=head,source=source,clock=clock,ordinal=n,admission_sha256=pin,partition_candidate_sha256=PART,scope="ENGINEERING_FEEDBACK_ONLY",native_receipt_sha256=i.digest(i.canonical(native.receipt)),acceptedClaims=0)
+                authority=dict(format="audio-kg-r82-"+batch_id+"-engineering-wave/1",head=head,source=source,clock=clock,ordinal=n,admission_sha256=pin,partition_candidate_sha256=PART,scope="ENGINEERING_FEEDBACK_ONLY",native_receipt_sha256=i.digest(i.canonical(native.receipt)),acceptedClaims=0)
+                if extension:authority.update(membership_sha256=membership_pin,batch="E01")
                 rows.append(dict(path=path,source=source,clock=clock,costs=costs,authority=authority));valid.append(n)
                 clock_receipts.append(dict(ordinal=n,receipt=native.receipt))
             cp=i.write_private(wave/"native-clocks.private.json",clock_receipts)
@@ -83,7 +93,10 @@ def run(w,ev,dest,head,raw,pin):
             native_output+=sum(v["output_bytes"] for r in rows for v in r["costs"].values());native_wall+=220*len(rows)
             c.need(clocks<=a["clock_calls"] and native_output<=a["native_output_cap"] and native_wall<=a["native_wall_cap"],"B4 aggregate reservation")
             def auth(r):return r in rows and i.digest(raw)==pin and sap.file_sha(r["path"])==r["source"]["content_sha256"]
-            kw=dict(geometry_profile="R82_B4_ENGINEERING",authorize=auth,arm_ref="R82-b4-engineering-"+str(start),result_scope="R82_B4_ENGINEERING_BASELINE_ACTUAL",slots=1,output_capacity=max(v["output_bytes"] for r in rows for v in r["costs"].values()),extra_assets={"tools/music-analysis/research/v02_b4_engineering.py":c.file_sha(P(__file__))})
+            assets={"tools/music-analysis/research/v02_b4_engineering.py":c.file_sha(P(__file__))}
+            if extension:
+                for p in (worker_path,P(__file__).with_name("v02_batch3_tools.py"),P(__file__).with_name("v02_r4_gap_policy.py")):assets["tools/music-analysis/research/"+p.name]=c.file_sha(p)
+            kw=dict(geometry_profile=profile,authorize=auth,arm_ref="R82-"+batch_id+"-engineering-"+str(start),result_scope=scope,slots=1,output_capacity=max(v["output_bytes"] for r in rows for v in r["costs"].values()),extra_assets=assets)
             with tempfile.TemporaryDirectory(dir=w) as t:plan=batch.run_batch(w,head,ev,P(t),rows,freeze_only=True,**kw)
             fp=i.write_private(wave/"plan.private.json",plan)
             tick=time.monotonic()
@@ -96,18 +109,24 @@ def run(w,ev,dest,head,raw,pin):
             cand=[];stats=[]
             for n,k in tasks:
                 candidate_calls+=1;c.need(candidate_calls<=a["candidate_calls"],"B4 candidate budget")
-                o=run_json([sys.executable,str(P(__file__).resolve()),"worker",str(w),str(wave),bp,str(n),str(k),str(start),pin,head],cwd=P(__file__).resolve().parents[3],env=dict(os.environ,CUDA_VISIBLE_DEVICES="",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1"),limits=Limits(80,4*1024**3,262144,262144))
+                o=run_json([sys.executable,str(worker_path.resolve()),"worker",str(w),str(wave),bp,str(n),str(k),str(start),pin,head],cwd=P(__file__).resolve().parents[3],env=dict(os.environ,CUDA_VISIBLE_DEVICES="",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1"),limits=Limits(80,4*1024**3,262144,262144))
                 i.write_private(target/("attempt-%02d-%d.json"%(n,k)),o);c.need(o["status"]=="DONE","B4 candidate worker")
                 q=o["payload"];c.need(q["ordinal"]==n and q["section"]==k and q["source_sha256"]==selected[n-start] and q["baseline_exact"]==(k==0) and q["native_decodes"]==q["resample_calls"]==q["acceptedClaims"]==0,"B4 candidate lineage")
+                if extension:
+                    gate=q["conditional_gap"];c.need(gate["conditional_hpss_calls"]+gate["audit_only_hpss_calls"]==1,"one HPSS per audit interval")
                 cand.append(dict(result=q,observed={k:o[k] for k in ("wall_seconds","wait4_peak_rss_bytes","stdout_bytes_observed","stderr_bytes_observed")}))
                 stats.append(dict(ordinal=n,section=k,coverage=q["coverage"],adaptive=q["adaptive"],seconds=q["seconds"],wall_seconds=o["wall_seconds"],peak_rss=o["wait4_peak_rss_bytes"]))
-            cp2=i.write_private(target/"result.private.json",dict(format="audio-kg-r82-b4-candidate/1",head=head,batch_sha256=bp,rows=cand,independent_accuracy="NOT_ASSESSED",acceptedClaims=0))
+            cp2=i.write_private(target/"result.private.json",dict(format="audio-kg-r82-"+batch_id+"-candidate/1",head=head,batch_sha256=bp,rows=cand,independent_accuracy="NOT_ASSESSED",acceptedClaims=0))
+            if extension:
+                for zrow,item in zip(stats,cand):
+                    q=item["result"];zrow["conditional_gap"]={k:v for k,v in q["conditional_gap"].items() if k!="rows"};zrow["rhythm_observations"]=dict(beat_events=len(q["rhythm"]["beats"]),periodicity_candidates=len(q["rhythm"]["periodicity"]))
             summary=dict(start=start,valid=valid,clock_sha256=cp,plan_sha256=fp,batch_sha256=bp,candidate_sha256=cp2,actual_calls=result["actual_calls"],candidate_calls=len(cand),elapsed_seconds=elapsed,stats=stats)
             i.write_private(wave/"summary.private.json",summary);results.append(summary)
-            print("B4_WAVE_DONE",start,len(valid),len(cand),flush=True)
+            print(batch_id.upper()+"_WAVE_DONE",start,len(valid),len(cand),flush=True)
         c.need(sum(len(x["valid"]) for x in results)+len(failures)==20,"B4 terminal denominator")
-        obj=dict(format="audio-kg-r82-b4-engineering/1",head=head,partition_sha256=PART,admission_sha256=pin,scope="ENGINEERING_FEEDBACK_ONLY",planned=20,waves=results,failures=failures,clock_calls=clocks,native_calls=sum(x["actual_calls"] for x in results),candidate_calls=candidate_calls,native_output_reserved=native_output,native_wall_reserved=native_wall,independent_accuracy="NOT_ASSESSED",final_access=0,acceptedClaims=0)
-        h=i.write_private(dest/"result.private.json",obj);print("B4_RESULT "+json.dumps(dict(result_sha256=h,**obj),sort_keys=True),flush=True)
+        obj=dict(format="audio-kg-r82-"+batch_id+"-engineering/1",head=head,partition_sha256=PART,admission_sha256=pin,scope="ENGINEERING_FEEDBACK_ONLY",planned=20,waves=results,failures=failures,clock_calls=clocks,native_calls=sum(x["actual_calls"] for x in results),candidate_calls=candidate_calls,native_output_reserved=native_output,native_wall_reserved=native_wall,independent_accuracy="NOT_ASSESSED",final_access=0,acceptedClaims=0)
+        if extension:obj.update(batch="E01",membership_sha256=membership_pin,original100_unchanged=True)
+        h=i.write_private(dest/"result.private.json",obj);print(batch_id.upper()+"_RESULT "+json.dumps(dict(result_sha256=h,**obj),sort_keys=True),flush=True)
 class Tests(unittest.TestCase):
     def test_partition(self):
         p=dict(dev=list(range(60)),iteration_candidate=list(range(60,80)),locked_final_candidate=list(range(80,100)))
