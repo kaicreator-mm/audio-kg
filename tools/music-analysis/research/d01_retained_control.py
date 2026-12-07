@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as t:
     p=P(t)/"candidate.json";sap.put_json(p,v);assert d.readback(root,members,sap.read_json(p),**kw)==v
 # Attempted promotion with constructed receipt shapes cannot override package UNKNOWN.
 fake=dict(kw,resolve_group=lambda s:dict(source_sha256=s,work_family="fixture-"+s,receipt_sha256="a"*64),resolve_label=lambda x:dict(candidate_id=x["id"],source_sha256=x["member"]["source_sha256"],purpose=x["purpose"],state="INDEPENDENT_VERIFIED",receipt_sha256="b"*64),resolve_rights=lambda x:dict(candidate_id=x["id"],source_sha256=x["member"]["source_sha256"],purpose=x["purpose"],source_permission="ALLOWED",label_permission="ALLOWED",receipt_sha256="c"*64))
-z=d.build(root,members,**fake);assert not z["eligible"] and all(x["reasons"]==["PACKAGE_PURPOSE_RIGHTS_NOT_ALLOWED"] for x in z["excluded"])
+z=d.build(root,members,**fake);assert not z["eligible"] and all("PACKAGE_PURPOSE_RIGHTS_NOT_ALLOWED" in x["reasons"] and "INDEPENDENT_LABEL_UNVERIFIED" in x["reasons"] and "CURRENT_SOURCE_LABEL_RIGHTS_UNVERIFIED" in x["reasons"] for x in z["excluded"])
 def refuse(fn,word):
     try:fn()
     except ValueError as e:assert word in str(e),str(e)
@@ -33,6 +33,8 @@ def refuse(fn,word):
 refuse(lambda:d.build(root,[members[0],members[0]],**kw),"duplicate source")
 refuse(lambda:d.build(root,members,**dict(kw,authorize=lambda *a:False)),"authority")
 refuse(lambda:d.readback(root,members,dict(v,source_count=3),**kw),"manifest drift")
+eval_view=d.build(root,members,**dict(kw,purpose="EVALUATION"))
+assert not eval_view["eligible"] and all("PACKAGE_PURPOSE_NOT_SUPPORTED" in x["reasons"] for x in eval_view["excluded"])
 renders=[]
 for m in members:
     s=m["source_sha256"];pkg=root/s/m["build_id"]
@@ -43,5 +45,17 @@ for m in members:
     wav,receipt=intervals.render(raw,sap.digest(raw),item["part_id"],paths[s],native,authorize=lambda b,i:b==raw and i==item["part_id"] and auth(s,m["build_id"],m["seal_sha256"]))
     assert receipt["sample_equal"] and receipt["interval"]==item["interval"] and sap.digest(wav)==receipt["wav_sha256"]
     renders.append(receipt);del native,wav
+# Persist only private metadata, atomically under a fresh source-local root.
+dest=P(sys.argv[2]);assert dest.parent.resolve()==w.resolve() and not dest.exists()
+import os
+with tempfile.TemporaryDirectory(prefix=".d01-stage-",dir=w) as td:
+    stage=P(td)/"delivery";stage.mkdir(mode=0o700)
+    for name,body in (("candidate-manifest.json",v),("eligible-manifest.json",dict(format="audio-kg-d01-eligible/1",candidate_manifest_sha256=v["manifest_sha256"],eligible=v["eligible"],excluded=v["excluded"])),("playback-receipts.json",renders)):
+        p=stage/name;p.write_bytes(sap.canonical(body));p.chmod(0o600)
+        with p.open("rb") as f:os.fsync(f.fileno())
+    fd=os.open(stage,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)
+    os.rename(stage,dest);fd=os.open(w,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)
+assert d.readback(root,members,sap.read_json(dest/"candidate-manifest.json"),**kw)==v
+assert sap.read_json(dest/"eligible-manifest.json")["eligible"]==[]
 from collections import Counter
-print("D01_ACTUAL",json.dumps(dict(sources=2,candidates=len(v["candidates"]),eligible=len(v["eligible"]),excluded=len(v["excluded"]),by_task=dict(Counter(x["task"] for x in v["candidates"])),missing=dict(Counter(x["task"] for x in v["missing"])),manifest_sha256=v["manifest_sha256"],renders=renders,controls=["reverse_order","persisted_readback","constructed_rights_not_override","duplicate_source","denied_authority","tampered_manifest"],acceptedClaims=0),sort_keys=True),flush=True)
+print("D01_ACTUAL",json.dumps(dict(sources=2,candidates=len(v["candidates"]),eligible=len(v["eligible"]),excluded=len(v["excluded"]),by_task=dict(Counter(x["task"] for x in v["candidates"])),missing=dict(Counter(x["task"] for x in v["missing"])),manifest_sha256=v["manifest_sha256"],renders=renders,retained_manifest_sha256=sap.file_sha(dest/"candidate-manifest.json"),retained_eligible_sha256=sap.file_sha(dest/"eligible-manifest.json"),controls=["evaluation_unsupported","private_persisted_readback","reverse_order","persisted_readback","constructed_rights_not_override","duplicate_source","denied_authority","tampered_manifest"],acceptedClaims=0),sort_keys=True),flush=True)

@@ -7,14 +7,15 @@ import json,base64
 from pathlib import Path
 import sap
 import s04_final_evidence as final
+import d01_eligibility as gate
 
 PURPOSES={"TRAINING","EVALUATION"}
 TASKS={"pitch":"F0","notes":"NOTE","beats":"RHYTHM","chords":"HARMONY","sections":"STRUCTURE","timbre":"TIMBRE","acoustic":"ACOUSTIC","activity":"ACTIVITY","lyrics":"LYRIC_ASR","review":"SEMANTIC_REVIEW","adaptation":"CREATIVE_PLAN","s03-intervals":"AUDIO_SEGMENT"}
 def identity(row):return sap.digest(sap.canonical(row))
 
-def build(root,members,*,purpose,authorize,resolve_group,resolve_label,resolve_rights):
+def build(root,members,*,purpose,authorize,resolve_group,resolve_label,resolve_rights,read_receipt=lambda _:None,verify_receipt=lambda *a:False):
     sap.need(purpose in PURPOSES and isinstance(members,list) and 1<=len(members)<=50,"D01 scope")
-    sap.need(all(callable(x) for x in (authorize,resolve_group,resolve_label,resolve_rights)),"D01 authority callbacks")
+    sap.need(all(callable(x) for x in (authorize,resolve_group,resolve_label,resolve_rights,read_receipt,verify_receipt)),"D01 authority callbacks")
     sap.need(len({m["source_sha256"] for m in members})==len(members),"D01 duplicate source")
     candidates=[];eligible=[];excluded=[];missing=[];groups={}
     for m in sorted(members,key=lambda x:x["source_sha256"]):
@@ -34,7 +35,8 @@ def build(root,members,*,purpose,authorize,resolve_group,resolve_label,resolve_r
         db=sap.ro(pkg/"manifest.sqlite")
         try:
             arts={i:(p,h0) for i,p,h0 in db.execute("SELECT id,path,sha256 FROM artifact")}
-            rights={u:state for u,state in db.execute("SELECT usage,status FROM rights")}
+            grants={u:dict(status=state,receipt_sha256=pin) for u,state,pin in db.execute("SELECT usage,status,receipt_sha256 FROM rights")}
+            rights={u:g["status"] for u,g in grants.items()}
             parts={i:(a,json.loads(l),lo,hi,state) for i,a,l,lo,hi,state in db.execute("SELECT id,artifact_id,locator_json,start_frame,end_frame,state FROM part")}
         finally:db.close()
         def blob(a):
@@ -47,17 +49,9 @@ def build(root,members,*,purpose,authorize,resolve_group,resolve_label,resolve_r
             ident=identity(row);row=dict(row,id=ident)
             candidates.append(row)
             label=resolve_label(row);rights_receipt=resolve_rights(row)
-            reasons=[]
-            if group["work_family"] is None or not group["receipt_sha256"]:reasons.append("WORK_FAMILY_UNVERIFIED")
-            # A label resolver is not a grant. Both independently bound
-            # receipt types must be supplied and scope-checked by the caller.
-            if not isinstance(label,dict) or set(label)!={"candidate_id","source_sha256","purpose","state","receipt_sha256"} or label.get("candidate_id")!=ident or label.get("source_sha256")!=s or label.get("purpose")!=purpose or label.get("state")!="INDEPENDENT_VERIFIED" or not sap.pin(label.get("receipt_sha256")):reasons.append("INDEPENDENT_LABEL_UNVERIFIED")
-            if not isinstance(rights_receipt,dict) or set(rights_receipt)!={"candidate_id","source_sha256","purpose","source_permission","label_permission","receipt_sha256"} or rights_receipt.get("candidate_id")!=ident or rights_receipt.get("source_sha256")!=s or rights_receipt.get("purpose")!=purpose or rights_receipt.get("source_permission")!="ALLOWED" or rights_receipt.get("label_permission")!="ALLOWED" or not sap.pin(rights_receipt.get("receipt_sha256")):reasons.append("CURRENT_SOURCE_LABEL_RIGHTS_UNVERIFIED")
-            # No external receipt overrides immutable package permissions.
-            # Current v2 S04 delivery has UNKNOWN rights; no promotion.
-            if rights.get("training" if purpose=="TRAINING" else "evaluation")!="ALLOWED":reasons.append("PACKAGE_PURPOSE_RIGHTS_NOT_ALLOWED")
+            admitted,reasons=gate.qualify(row,label,rights_receipt,grants.get("training"),read_receipt=read_receipt,verify_receipt=verify_receipt)
             if reasons:excluded.append(dict(id=ident,reasons=reasons))
-            else:eligible.append(dict(id=ident,label_receipt_sha256=label["receipt_sha256"],rights_receipt_sha256=rights_receipt["receipt_sha256"],group_receipt_sha256=group["receipt_sha256"]))
+            else:eligible.append(admitted)
         for role,task in TASKS.items():
             if role=="s03-intervals":
                 if role not in arts:missing.append(dict(source_sha256=s,task=task,reason="NO_INTERVAL_ASSET"));continue
