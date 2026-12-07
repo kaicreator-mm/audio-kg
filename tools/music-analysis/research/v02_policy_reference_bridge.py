@@ -11,12 +11,13 @@ BASE = ALL + ('adaptive_cqt',)
 ROUTES = BASE + ('raw_fusion', 'full_fusion', 'gap_half', 'gap_all')
 
 
-def build(items):
-    need(bool(items), 'nonempty observed cohort')
+def build(items,*,cohort='B3'):
+    need(bool(items) and cohort in ('B3','B4_ENGINEERING'), 'nonempty observed cohort')
+    first,last=(41,60) if cohort=='B3' else (61,80)
     keys = set(); groups = {0: [], 1: []}
     for x in items:
         key = tuple(x['key']); lo, hi, rate = (x[k] for k in ('lo','hi','rate'))
-        need(len(key)==2 and all(type(v) is int for v in key) and 41<=key[0]<=60
+        need(len(key)==2 and all(type(v) is int for v in key) and first<=key[0]<=last
              and key[1] in (0,1,2) and key not in keys, 'development interval identity')
         need(type(rate) is int and rate>0 and type(lo) is int and type(hi) is int
              and 0<=lo<hi and hi-lo==20*rate, 'native clock')
