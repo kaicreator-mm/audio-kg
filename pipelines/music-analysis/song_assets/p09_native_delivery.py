@@ -67,8 +67,8 @@ def plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,*,verify_attem
             if key in a:
                 oid="native-"+role;add(oid,role,"stem_cpu",a[key],v["interval"]);p["selected"][role]=[oid]
         # Preserve dense contour/payload provenance as evidence, not a new canonical feature role.
-        add("native-stem-payload","evidence","stem_cpu",a["evidence/p05-payload.json"],v["interval"])
-        add("native-stem-frames","evidence","stem_cpu",a["features/pitch-frames.npz"],v["interval"])
+        add("native-stem-payload","production","stem_cpu",a["evidence/p05-payload.json"],v["interval"])
+        add("native-stem-frames","pitch","stem_cpu",a["features/pitch-frames.npz"],v["interval"])
     raw=c.canonical(p)
     def verify(row,receipt,payload):
         entry=approved.get(row.get("id"))
