@@ -23,7 +23,7 @@ def select(part,ordinals,prior):
 def run(w,head,ev,dest,admission,verify):
     c.need(callable(verify) and verify(admission) is True,"current controller admission")
     a=json.loads(admission)
-    scopes={"ADMIT_DEV_5_12_CPU_ONLY":(5,13),"ADMIT_DEV_13_20_CPU_ONLY":(13,21),"ADMIT_DEV_21_24_PAIRED_TOOLS":(21,25),"ADMIT_DEV_25_40_PAIRED_TOOLS":(25,41),"ADMIT_DEV_41_60_ENHANCED_TOOLS":(41,61)}
+    scopes={"ADMIT_DEV_5_12_CPU_ONLY":(5,13),"ADMIT_DEV_13_20_CPU_ONLY":(13,21),"ADMIT_DEV_21_24_PAIRED_TOOLS":(21,25),"ADMIT_DEV_25_40_PAIRED_TOOLS":(25,41),"ADMIT_DEV_41_60_ENHANCED_TOOLS":(41,61),"ADMIT_DEV_45_60_RESUME":(45,61)}
     c.need(a["decision"] in scopes,"development wave scope")
     lo,hi=scopes[a["decision"]]
     c.need(a["head"]==head and a["ordinals"]==list(range(lo,hi)) and a["max_attempts_per_stage"]==1 and a["stage_output_cap"]==((hi-lo)*207*1024**2) and a["stage_wall_cap"]==((hi-lo)*220) and a["gpu_calls"]==a["provider_calls"]==a["asr_calls"]==0,"wave admission scope")
@@ -42,20 +42,29 @@ def run(w,head,ev,dest,admission,verify):
         for wave in prev["waves"]:
             done.extend(x["source_sha256"] for x in wave["rows"])
         c.need(done==p["dev"][:20],"previous twenty exact actual order")
-        calls=6*((hi-lo)//4)
+        calls=6*((hi-lo)//4)-(2 if lo==45 else 0)
         c.need(a.get("candidate_calls")==calls and a.get("candidate_wall_cap")==80*calls and a.get("candidate_output_cap")==262144*calls,"second batch candidate admission")
     if lo>=25:
         prev=e.load_pinned(w/"v02-b2-dev-21-24-244-4f2670be/result.private.json","8ea90698a863834248e7765ba73bf3fe62d4104e1a32c7e4e93017f6ba856a12")
         c.need(len(prev["waves"])==1 and prev["waves"][0]["candidate"]["calls"]==6,"previous paired execution")
         done.extend(x["source_sha256"] for x in prev["waves"][0]["rows"])
         c.need(done==p["dev"][:24],"previous twenty-four exact actual order")
-    if lo==41:
+    if lo>=41:
         prev=e.load_pinned(w/"v02-b2-dev-25-40-244-5d23861b/result.private.json","3f63620d545b59e6a65c35068a13957d97e3e5d70cc45dc1e6edb676760dd8f5")
         c.need(len(prev["waves"])==4 and all(x["candidate"]["calls"]==6 for x in prev["waves"]),"prior B2 full candidate evidence")
         for wave in prev["waves"]:done.extend(x["source_sha256"] for x in wave["rows"])
         c.need(done==p["dev"][:40],"previous forty exact actual order")
         r2=e.load_pinned(w/"v02-r2-hpss-244-c10398aa/result.private.json","92e3ecbf9b0f8997cb376d9fb120f207f04e9d6b60f36ea987a6b059b52e8ccf")
         c.need(len(r2["rows"])==6 and r2["acceptedClaims"]==0,"R2 actual intervention evidence")
+    exclusions=[]
+    if lo==45:
+        d=w/"v02-b3-dev-41-60-244-0ca321d4/wave-41"
+        prev=e.load_pinned(d/"paired-summary.private.json","fc5bc6de7b037bce4e10f7b9c2850e83135ccb8d6d6a0b0b13d2b06a29806d50")
+        c.need(prev["candidate"]["calls"]==6 and prev["batch_sha256"]=="35425f3b705d56a13722256eca0d422938b322e68d58e9308faf5057ebe57170" and prev["candidate"]["result_sha256"]=="228b2fa2a6240496a706a2c863a20ff78a8b023b68be194d628d93dfd1a82473","prior B3 wave")
+        e.load_pinned(d/"batch-result.json",prev["batch_sha256"]);e.load_pinned(d/"candidate-tools/result.private.json",prev["candidate"]["result_sha256"])
+        done.extend(x["source_sha256"] for x in prev["rows"])
+        c.need(done==p["dev"][:44] and a.get("known_decode_failures")==[46,47],"resume exact exclusions")
+        exclusions=[dict(ordinal=n,source_sha256=p["dev"][n-1],status="FAILED_STRICT_DECODE",evidence_job="job_01M98JETHC00HD4CRFA8W2WTSG",reason="DECODER_FAILED_INVALID_DATA",acceptedClaims=0) for n in (46,47)]
     by={r["source_sha256"]:r for r in e.source_rows(z)};root=P(z["root"]);c.need(root==P("/mnt/e/Music/MM"),"authorized root")
     cfg=sap.read_json(w/"config-7f8ca05.json");lock=P(cfg["locks"]["akg_manual"])
     c.need(lock.is_file() and not lock.is_symlink(),"manual lock")
@@ -66,8 +75,11 @@ def run(w,head,ev,dest,admission,verify):
         c.need(mem>=6*1024**3 and disk>=12*1024**3,"resources")
         dest.mkdir(mode=0o700);ap=i.write_private(dest/"admission.private.json",dict(controller=a,ram=mem,disk=disk))
         results=[];total_output=0;total_wall=0
+        if exclusions:i.write_private(dest/"failed-sources.private.json",exclusions)
         for start in range(lo,hi,4):
             ords=list(range(start,start+4));selected=select(p,ords,done)
+            if lo==45 and start==45:
+                ords=[45,48];selected=[p["dev"][n-1] for n in ords]
             rows=[];cards=[];clocks=[]
             for n,h in zip(ords,selected):
                 r=by[h];path=root/r["path"];m=r["metadata"]
@@ -92,18 +104,18 @@ def run(w,head,ev,dest,admission,verify):
             cp=i.write_private(wave/"reference-scope.private.json",dict(protocol=ref.cards(),cards=cards,partition_candidate_sha256=canary.PART,acceptedClaims=0))
             np=i.write_private(wave/"native-clocks.private.json",clocks)
             def auth(r):return r in rows and verify(admission) is True and sap.file_sha(r["path"])==r["source"]["content_sha256"]
-            kw=dict(geometry_profile="R82_DEV_41_60" if lo==41 else ("R82_DEV_25_40" if lo==25 else ("R82_DEV_21_24" if lo==21 else ("R82_DEV_13_20" if lo==13 else "R81_STEREO"))),authorize=auth,arm_ref="R82-dev-wave-"+str(start),result_scope="R82_DEV_FIXED_BASELINE_ACTUAL",slots=1,output_capacity=max(v["output_bytes"] for r in rows for v in r["costs"].values()),extra_assets={"tools/music-analysis/research/v02_dev_wave.py":c.file_sha(P(__file__))})
+            kw=dict(geometry_profile="R82_DEV_41_60" if lo>=41 else ("R82_DEV_25_40" if lo==25 else ("R82_DEV_21_24" if lo==21 else ("R82_DEV_13_20" if lo==13 else "R81_STEREO"))),authorize=auth,arm_ref="R82-dev-wave-"+str(start),result_scope="R82_DEV_FIXED_BASELINE_ACTUAL",slots=1,output_capacity=max(v["output_bytes"] for r in rows for v in r["costs"].values()),extra_assets={"tools/music-analysis/research/v02_dev_wave.py":c.file_sha(P(__file__))})
             with tempfile.TemporaryDirectory(dir=w) as t:plan=batch.run_batch(w,head,ev,P(t),rows,freeze_only=True,**kw)
             fp=i.write_private(wave/"plan.private.json",plan)
             print("WAVE_ADMITTED",start,fp,cp,np,flush=True)
             tick=time.monotonic()
             result=batch.run_batch(w,head,ev,wave,rows,**kw)
             elapsed=time.monotonic()-tick
-            c.need(result["actual_calls"]==8 and len(result["rows"])==4 and [x["source_sha256"] for x in result["rows"]]==selected,"wave result")
+            c.need(result["actual_calls"]==2*len(ords) and len(result["rows"])==len(ords) and [x["source_sha256"] for x in result["rows"]]==selected,"wave result")
             done+=selected
             summary=dict(ordinals=ords,batch_sha256=sap.file_sha(wave/"batch-result.json"),plan_sha256=fp,reference_scope_sha256=cp,native_clock_sha256=np,elapsed=elapsed,rows=result["rows"])
             results.append(summary);i.write_private(wave/"summary.private.json",summary)
-            if lo==41:
+            if lo>=41:
                 import v02_batch3_tools
                 summary["candidate"]=v02_batch3_tools.run(w,wave,summary["batch_sha256"],head,start)
                 i.write_private(wave/"paired-summary.private.json",summary)
@@ -113,6 +125,7 @@ def run(w,head,ev,dest,admission,verify):
                 i.write_private(wave/"paired-summary.private.json",summary)
             print("WAVE_DONE",start,"elapsed",elapsed,flush=True)
         obj=dict(format="audio-kg-r82-dev-waves/1",head=head,admission_sha256=ap,waves=results,stage_output_reserved=total_output,stage_wall_reserved=total_wall,heldout_decodes=0,acceptedClaims=0)
+        if exclusions:obj["failed_sources"]=exclusions
         pin=i.write_private(dest/"result.private.json",obj);print("R82_WAVES",json.dumps(dict(result_sha256=pin,**obj),sort_keys=True),flush=True)
 if __name__=="__main__":
     w,ev,dest=map(P,sys.argv[1:4]);head=sys.argv[4];raw=(ev/"controller-admission.json").read_bytes()

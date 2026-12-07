@@ -7,9 +7,9 @@ ROUTES=("raw_cqt","raw_stft","adaptive_cqt","hpss_cqt","hpss_stft")
 STRUCT=("raw_cqt","raw_stft","hpss_cqt","hpss_stft")
 PAIRS=(("raw_cqt","raw_stft"),("raw_cqt","adaptive_cqt"),("raw_cqt","hpss_cqt"),("raw_stft","hpss_stft"),("hpss_cqt","hpss_stft"))
 STARTS=(41,45,49,53,57)
-def tasks(start):
+def tasks(start,partial=False):
     need(start in STARTS,"B3 wave")
-    return [(n,0) for n in range(start,start+4)]+[(start,1),(start,2)]
+    return [(n,0) for n in ([45,48] if partial and start==45 else range(start,start+4))]+[(start,1),(start,2)]
 def structure(z,lo,hi):
     need(z["section_truth"]=="NOT_ASSESSED" and z["state"] in ("CANDIDATE","INSUFFICIENT_FEATURES"),"section truth/scope")
     blocks=z["blocks"];need(bool(blocks),"structure blocks")
@@ -26,12 +26,13 @@ def structure(z,lo,hi):
 def load_wave(d,head,start,bpin,cpin):
     need(d.name=="wave-"+str(start),"wave path")
     b=read(d/"batch-result.json",bpin);z=read(d/"candidate-tools/result.private.json",cpin)
-    need(b["actual_calls"]==8 and len(b["rows"])==4 and b["acceptedClaims"]==0,"native result")
+    partial=start==45 and len(b["rows"])==2;ords=[45,48] if partial else list(range(start,start+4))
+    need(b["actual_calls"]==2*len(ords) and len(b["rows"])==len(ords) and b["acceptedClaims"]==0,"native result")
     need(z["format"]=="audio-kg-r82-batch3-candidate/1" and z["head"]==head and z["batch_sha256"]==bpin and z["acceptedClaims"]==0 and z["independent_accuracy"]=="NOT_ASSESSED","candidate pin")
-    need([(x["result"]["ordinal"],x["result"]["section"]) for x in z["rows"]]==tasks(start),"exact tasks")
+    need([(x["result"]["ordinal"],x["result"]["section"]) for x in z["rows"]]==tasks(start,partial),"exact tasks")
     out=[]
     for item in z["rows"]:
-        r=item["result"];n,k=r["ordinal"],r["section"];base=b["rows"][n-start]
+        r=item["result"];n,k=r["ordinal"],r["section"];base=b["rows"][ords.index(n)]
         need(r["source_sha256"]==base["source_sha256"] and r["clock"]==base["clock"] and r["original_seal_sha256"]==base["seal"]["seal_sha256"] and r["original_mix_terminal_sha256"]==base["terminal_sha256"][1],"lineage")
         rate,N,ch=(r["clock"][q] for q in ("sample_rate_hz","frame_count","source_channels"));L=20*rate;lo=(0,(N-L)//2,N-L)[k];hi=lo+L
         expected=(22050,2) if n==41 else (44100,1) if n==51 else (48000,2) if n in (53,55) else (44100,2)
@@ -53,10 +54,13 @@ def load_wave(d,head,start,bpin,cpin):
 def load(run,pin,head):
     z=read(run/"result.private.json",pin)
     need(z["format"]=="audio-kg-r82-dev-waves/1" and z["head"]==head and z["heldout_decodes"]==z["acceptedClaims"]==0,"terminal scope")
-    need([w["ordinals"] for w in z["waves"]]==[list(range(s,s+4)) for s in STARTS],"full B3 cohort")
+    actual=[w["ordinals"] for w in z["waves"]]
+    resume=actual==[[45,48],[49,50,51,52],[53,54,55,56],[57,58,59,60]]
+    need(resume or actual==[list(range(s,s+4)) for s in STARTS],"B3 cohort")
+    if resume:need([x["ordinal"] for x in z["failed_sources"]]==[46,47],"failure denominator")
     out=[]
     for w in z["waves"]:
-        s=w["ordinals"][0];need(w["candidate"]["calls"]==6,"candidate count")
+        s=w["ordinals"][0];need(w["candidate"]["calls"]==len(w["ordinals"])+2,"candidate count")
         out+=load_wave(run/("wave-"+str(s)),head,s,w["batch_sha256"],w["candidate"]["result_sha256"])
     return out
 def aggregate(rows):
@@ -117,9 +121,10 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:self.assertEqual(persist(P(d)/"out",rows,q)["sqlite_rows"],[3,15,75,12])
         with self.assertRaises(ValueError):aggregate(rows+[rows[0]])
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--test",action="store_true");p.add_argument("--run",nargs=3);p.add_argument("--wave",nargs=5);p.add_argument("--dest",type=P);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--test",action="store_true");p.add_argument("--run",nargs=3);p.add_argument("--wave",nargs=5,action="append");p.add_argument("--dest",type=P);a=p.parse_args()
     if a.test:unittest.main(argv=["test"],verbosity=2)
     else:
-        need(bool(a.run)!=bool(a.wave) and a.dest,"one pinned input")
-        rows=load(P(a.run[0]),a.run[1],a.run[2]) if a.run else load_wave(P(a.wave[0]),a.wave[1],int(a.wave[2]),a.wave[3],a.wave[4])
+        need((a.run or a.wave) and a.dest,"pinned input")
+        rows=load(P(a.run[0]),a.run[1],a.run[2]) if a.run else []
+        for wave in a.wave or []:rows+=load_wave(P(wave[0]),wave[1],int(wave[2]),wave[3],wave[4])
         print("B3_FEEDBACK "+json.dumps(persist(a.dest,rows,aggregate(rows)),sort_keys=True,allow_nan=False),flush=True)

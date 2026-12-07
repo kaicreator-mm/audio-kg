@@ -21,11 +21,13 @@ RATE=22050
 STARTS=(41,45,49,53,57)
 ROUTES=("raw_cqt","raw_stft","adaptive_cqt","hpss_cqt","hpss_stft")
 PAIRS=(("raw_cqt","raw_stft"),("raw_cqt","adaptive_cqt"),("raw_cqt","hpss_cqt"),("raw_stft","hpss_stft"),("hpss_cqt","hpss_stft"))
-def tasks(start):
+def tasks(start,partial=False):
     c.need(start in STARTS,"B3 exact wave scope")
-    return [(n,0) for n in range(start,start+4)]+[(start,1),(start,2)]
+    ords=[45,48] if partial and start==45 else list(range(start,start+4))
+    return [(n,0) for n in ords]+[(start,1),(start,2)]
 def observe(w,d,pin,n,k,start):
-    c.need((n,k) in tasks(start) and d.name=="wave-"+str(start),"B3 exact interval")
+    partial=start==45 and len(e.load_pinned(d/"batch-result.json",pin)["rows"])==2
+    c.need((n,k) in tasks(start,partial) and d.name=="wave-"+str(start),"B3 exact interval")
     r,old,x,mp=retained.load_wave(w,n,k,d,pin,start)
     mono,projection=channel.mean_mono(x)
     c.need(projection["retained_energy_ratio"] is None or projection["retained_energy_ratio"]>=.1,"B3 mono cancellation")
@@ -64,12 +66,14 @@ def observe(w,d,pin,n,k,start):
         c.need(z==old["structure"],"B3 exact structure baseline")
     return dict(ordinal=n,section=k,source_sha256=r["source_sha256"],clock=r["clock"],interval=[lo,hi],original_seal_sha256=r["seal"]["seal_sha256"],original_mix_terminal_sha256=r["terminal_sha256"][1],baseline_exact=k==0,feature_sha256={name:i.digest(np.ascontiguousarray(feat).tobytes()) for name,feat in (("raw_cqt",chroma),("raw_stft",alt),("hpss_cqt",hc),("hpss_stft",hs))},coverage=coverage,candidate_rows=candidates,comparison_native_frames=comparisons,adaptive=dict(eligible=eligible,reason=choice["reason"]),structure_candidates=structures,split=split,seconds=dict(raw_cqt_beat_periodicity=raw_cqt_sec,raw_stft=raw_stft_sec,hpss=split_sec,hpss_cqt=hc_sec,hpss_stft=hs_sec,recurrence_all=structure_sec),native_decodes=0,resample_calls=0,independent_accuracy="NOT_ASSESSED",acceptedClaims=0)
 def run(w,d,pin,head,start):
-    batch=e.load_pinned(d/"batch-result.json",pin);c.need(len(batch["rows"])==4,"B3 native wave")
+    batch=e.load_pinned(d/"batch-result.json",pin);partial=start==45 and len(batch["rows"])==2
+    c.need(len(batch["rows"])==(2 if partial else 4),"B3 native wave")
+    ords=[45,48] if partial else list(range(start,start+4))
     target=d/"candidate-tools";target.mkdir(mode=0o700);rows=[]
-    for n,k in tasks(start):
+    for n,k in tasks(start,partial):
         o=run_json([sys.executable,str(P(__file__).resolve()),"worker",str(w),str(d),pin,str(n),str(k),str(start)],cwd=P(__file__).resolve().parents[3],env=dict(os.environ,CUDA_VISIBLE_DEVICES="",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1"),limits=Limits(80,4*1024**3,262144,262144))
         i.write_private(target/("attempt-%02d-%d.json"%(n,k)),o);c.need(o["status"]=="DONE","B3 actual candidate worker")
-        z=o["payload"];c.need(z["ordinal"]==n and z["section"]==k and z["source_sha256"]==batch["rows"][n-start]["source_sha256"] and z["baseline_exact"]==(k==0) and z["native_decodes"]==z["resample_calls"]==z["acceptedClaims"]==0,"B3 candidate lineage")
+        z=o["payload"];c.need(z["ordinal"]==n and z["section"]==k and z["source_sha256"]==batch["rows"][ords.index(n)]["source_sha256"] and z["baseline_exact"]==(k==0) and z["native_decodes"]==z["resample_calls"]==z["acceptedClaims"]==0,"B3 candidate lineage")
         rows.append(dict(result=z,observed={q:o[q] for q in ("wall_seconds","wait4_peak_rss_bytes","stdout_bytes_observed","stderr_bytes_observed")}))
         print("BATCH3_TOOL_DONE",n,k,json.dumps(z["coverage"],sort_keys=True),flush=True)
     obj=dict(format="audio-kg-r82-batch3-candidate/1",head=head,batch_sha256=pin,rows=rows,acceptedClaims=0,independent_accuracy="NOT_ASSESSED")
@@ -77,6 +81,7 @@ def run(w,d,pin,head,start):
 class Tests(unittest.TestCase):
     def test_scope(self):
         for start in STARTS:self.assertEqual(len(tasks(start)),6)
+        self.assertEqual(tasks(45,True),[(45,0),(48,0),(45,1),(45,2)])
         with self.assertRaises(ValueError):tasks(61)
     def test_geometry(self):
         import p09_native_batch_control as b
