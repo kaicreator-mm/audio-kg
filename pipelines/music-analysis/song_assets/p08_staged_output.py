@@ -25,7 +25,7 @@ def stem_rows(p,data):
         c.need(z["source_sha256"]==p["source_sha256"] and z["clock"]==p["clock"] and z["acceptedClaims"]==0,"P08 stem scope")
         k=role.removeprefix("stem_");a=z["assets"][k];w=a["waveform"]
         c.need(role not in rows and a["role"]==role and a["status"]=="PARTIAL" and a["source_interval"]==[0,p["clock"]["frame_count"]] and w["mapping"]=="NATIVE_GEOMETRY_ONLY","P08 stem geometry")
-        rows[role]=dict(path=c.ROLES[role][2][0],sha256=a["sha256"],bytes=a["bytes"],receipt=x["receipt_sha256"],waveform=dict(track=k,recipe_sha256=z["binding_sha256"],**{key:v for key,v in w.items() if key!="mapping"},mapping="UNKNOWN"))
+        rows[role]=dict(path="audio/"+k+".wav",sha256=a["sha256"],bytes=a["bytes"],receipt=x["receipt_sha256"],waveform=dict(track=k,recipe_sha256=z["binding_sha256"],**{key:v for key,v in w.items() if key!="mapping"},mapping="UNKNOWN"))
     return rows
 
 def stage(root,source,native,contract,plan,anchor,report,files,*,producer_head,producer_manifest,read_blob,authorize,verify_receipt,stem_files=None):
