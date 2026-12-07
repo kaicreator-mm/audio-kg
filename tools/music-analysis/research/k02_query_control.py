@@ -2,6 +2,7 @@
 import json,pathlib,sys,tempfile,unittest
 import sap
 import k02_corpus_consume as k
+import k02_library as lib
 from source_clock import NativeClock
 P=pathlib.Path
 w=P(sys.argv[1]);d=w/"s04-retained-254-1f4b2538";root=d/"published"
@@ -52,3 +53,36 @@ refuse(lambda:k.pointer({"x":1},"/~2"),"pointer escape")
 with tempfile.TemporaryDirectory() as t:
     f=P(t)/"query.json";sap.put_json(f,v);assert sap.read_json(f)==k.query(root,members,authorize=auth)
 print("K02_QUERY_ACTUAL",json.dumps(dict(source_count=2,records=83,patterns=len(v["patterns"]),typed_observed_denominators=[x["observed_denominator"] for x in v["patterns"]],actual_contrasts=len(v["actual_contrasts"]),dimensions=22,creative_plans=8,lineage=lineage,renders=renders,query_sha256=v["query_sha256"],controls=controls,acceptedClaims=0),sort_keys=True),flush=True)
+
+# Representative actual library queries: all proposals are blocked, no inferred cover edges.
+library=lib.library(root,members,authorize=auth)
+assert len(library["creative_patterns"])==4 and all(len(p["supporting_sources"])==2 and p["execution_state"]=="BLOCKED_UNQUALIFIED" for p in library["creative_patterns"])
+assert len(library["coverage_contrasts"])==2 and all(sorted(x["valid_windows"] for x in p["rows"])==[0,6] for p in library["coverage_contrasts"])
+assert library["work_edges"]==[] and library["work_family_scope"]=="NOT_ASSESSED"
+assert library==lib.library(root,list(reversed(members)),authorize=auth)
+# Every proposed plan/finding and contrast resolves to exact retained K01 evidence.
+for p in library["creative_patterns"]:
+    for ref in p["evidence"]:
+        m=k.Member(root,ref["member"],authorize=auth)
+        for ident in [ref["record_id"]]+ref["finding_record_ids"]:m.resolve(m.records[ident][1])
+        assert k.pointer(json.loads(m.bytes("k01-professional")),ref["pointer"])["record_id"]==ref["record_id"]
+for p in library["coverage_contrasts"]:
+    for x in p["rows"]:
+        ref=x["ref"];a={key:ref[key] for key in ("source_sha256","build_id","seal_sha256")}
+        m=k.Member(root,a,authorize=auth);r0,_=m.resolve(ref);assert r0["value"]["valid_windows"]==x["valid_windows"]
+# Verify explicit version replacement: parent membership yields no historical proposals.
+parent_view=lib.library(root,parents,authorize=auth)
+assert parent_view["creative_patterns"]==[] and parent_view["library_sha256"]!=library["library_sha256"]
+refuse(lambda:lib.library(root,[members[0],parents[0]],authorize=auth),"duplicate source")
+refuse(lambda:lib.readback(root,members,dict(library,acceptedClaims=1),authorize=auth),"library drift")
+dest=P(sys.argv[2]);assert dest.parent.resolve()==w.resolve() and not dest.exists()
+import os
+with tempfile.TemporaryDirectory(prefix=".k02-stage-",dir=w) as td:
+    stage=P(td)/"delivery";stage.mkdir(mode=0o700)
+    for name,body in (("library.json",library),("query.json",v)):
+        f=stage/name;f.write_bytes(sap.canonical(body));f.chmod(0o600)
+        with f.open("rb") as h:os.fsync(h.fileno())
+    fd=os.open(stage,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)
+    os.rename(stage,dest);fd=os.open(w,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)
+assert lib.readback(root,members,sap.read_json(dest/"library.json"),authorize=auth)==library
+print("K02_LIBRARY_ACTUAL",json.dumps(dict(library_sha256=library["library_sha256"],retained_sha256=sap.file_sha(dest/"library.json"),query_file_sha256=sap.file_sha(dest/"query.json"),creative_patterns=[dict(kind=p["kind"],target_language=p["target_language"],support=len(p["supporting_sources"]),denominator=p["denominator"]) for p in library["creative_patterns"]],coverage_contrasts=[dict(kind=p["kind"],observed_denominator=p["observed_denominator"],valid_windows=[x["valid_windows"] for x in p["rows"]],windows=8) for p in library["coverage_contrasts"]],work_edges=0,parent_creative_patterns=0,source_count=2,acceptedClaims=0),sort_keys=True),flush=True)
