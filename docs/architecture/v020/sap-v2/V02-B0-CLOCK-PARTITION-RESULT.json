@@ -1,0 +1,144 @@
+{
+  "format": "audio-kg-r82-b0-clock-partition-result/1",
+  "status": "PASS_SCOPED_ACTUAL_FOUR_SOURCE_DECODE_PREFLIGHT_AND_PARTITION_CANDIDATE",
+  "claim": "#244/7483385214",
+  "tested_head": "951b6e2fdb3e898981ff0424a151e94f31fc134f",
+  "tested_tree": "d8503a2691fa0f2bcbcd8c22c00c6e6e045b9de6",
+  "job": "job_01M98CJERG005KWNKDKAPAVR1V",
+  "exit": 0,
+  "exact_code_blobs": 8,
+  "tests": {
+    "passed": 21,
+    "total": 21,
+    "new": 3
+  },
+  "retention": "v02-b0-clock-244-951b6e2f",
+  "result": {
+    "acceptedClaims": 0,
+    "clock_sha256": "32754b65ab036bb038ef757aeec1cc83d7bfc7ca60f24525ea5d5b8453213d5d",
+    "cohort": "NOT_FROZEN",
+    "dev": 60,
+    "distinct_hint_groups": 100,
+    "done": 4,
+    "failed": 0,
+    "final_candidate": 20,
+    "heldout_audio_decodes": 0,
+    "holdout_cleared": 0,
+    "iteration_candidate": 20,
+    "outcomes": [
+      {
+        "clock": {
+          "frame_count": 10503936,
+          "sample_rate_hz": 44100,
+          "source_channels": 2
+        },
+        "clock_scope": "FFMPEG_NATIVE_DECODE_PREFLIGHT_NOT_WORKER_LOADER_EQUIVALENCE",
+        "decoded_bytes": 84031488,
+        "decoded_seconds": 238.18448979591838,
+        "delta_seconds": 0.0000517959183810035,
+        "legacy_geometry": true,
+        "metadata_seconds": 238.184438,
+        "ordinal": 1,
+        "prospective_budget": {
+          "host_bytes_per_stage": 4294967296,
+          "mix_output_bytes": 59768832,
+          "mix_pcm_upper_bytes": 42015744,
+          "prepare_output_bytes": 93323264,
+          "raw_pcm_bytes": 84031488,
+          "wall_seconds_reserved": 220
+        },
+        "status": "DONE"
+      },
+      {
+        "clock": {
+          "frame_count": 9721728,
+          "sample_rate_hz": 44100,
+          "source_channels": 1
+        },
+        "clock_scope": "FFMPEG_NATIVE_DECODE_PREFLIGHT_NOT_WORKER_LOADER_EQUIVALENCE",
+        "decoded_bytes": 38886912,
+        "decoded_seconds": 220.4473469387755,
+        "delta_seconds": -0.007966061224493615,
+        "legacy_geometry": false,
+        "metadata_seconds": 220.455313,
+        "ordinal": 2,
+        "prospective_budget": {
+          "host_bytes_per_stage": 4294967296,
+          "mix_output_bytes": 36700160,
+          "mix_pcm_upper_bytes": 19443456,
+          "prepare_output_bytes": 48234496,
+          "raw_pcm_bytes": 38886912,
+          "wall_seconds_reserved": 220
+        },
+        "status": "DONE"
+      },
+      {
+        "clock": {
+          "frame_count": 12318717,
+          "sample_rate_hz": 44100,
+          "source_channels": 2
+        },
+        "clock_scope": "FFMPEG_NATIVE_DECODE_PREFLIGHT_NOT_WORKER_LOADER_EQUIVALENCE",
+        "decoded_bytes": 98549736,
+        "decoded_seconds": 279.33598639455784,
+        "delta_seconds": 3.9455784417441464e-7,
+        "legacy_geometry": true,
+        "metadata_seconds": 279.335986,
+        "ordinal": 3,
+        "prospective_budget": {
+          "host_bytes_per_stage": 4294967296,
+          "mix_output_bytes": 66060288,
+          "mix_pcm_upper_bytes": 49274872,
+          "prepare_output_bytes": 106954752,
+          "raw_pcm_bytes": 98549736,
+          "wall_seconds_reserved": 220
+        },
+        "status": "DONE"
+      },
+      {
+        "clock": {
+          "frame_count": 15038208,
+          "sample_rate_hz": 44100,
+          "source_channels": 2
+        },
+        "clock_scope": "FFMPEG_NATIVE_DECODE_PREFLIGHT_NOT_WORKER_LOADER_EQUIVALENCE",
+        "decoded_bytes": 120305664,
+        "decoded_seconds": 341.00244897959186,
+        "delta_seconds": -2.0408151613082737e-8,
+        "legacy_geometry": true,
+        "metadata_seconds": 341.002449,
+        "ordinal": 4,
+        "prospective_budget": {
+          "host_bytes_per_stage": 4294967296,
+          "mix_output_bytes": 77594624,
+          "mix_pcm_upper_bytes": 60152832,
+          "prepare_output_bytes": 128974848,
+          "raw_pcm_bytes": 120305664,
+          "wall_seconds_reserved": 220
+        },
+        "status": "DONE"
+      }
+    ],
+    "partition_sha256": "ac225b689df822f5cb5a63c2ebdab9953f6c185dcad919d6d5b7a4502d21ba68",
+    "planned": 4,
+    "prospective_output_bytes": 617611264,
+    "runtime": "NOT_ADMITTED",
+    "worker_calls": 0
+  },
+  "planning": {
+    "first_four_stage_output_bytes": 617611264,
+    "first_four_stage_wall_reservation_seconds": 880,
+    "per_file_cap_bytes": 134217728,
+    "decode_preflight_per_source_timeout_seconds": 50,
+    "decode_preflight_cpu_seconds": 40,
+    "decode_preflight_address_space_bytes": 2147483648,
+    "actual_features": 0,
+    "holdout_audio_decodes": 0
+  },
+  "limitations": [
+    "Provisional 60/20/20 from 100 distinct metadata hint components, no verified work-group independence or final holdout clearance; proposed 40 validation members not decoded, no formal freeze. Prior history/title uncertainty retained.",
+    "Native ffmpeg f32le frame count, not established equality with P09 worker loader; rate/channel metadata from pinned prior probe. One mono source outside historical V01 scope; require adapter and actual independent loader compatibility test before admission. Prospective byte/time reservations are not actual worker costs or full publication/storage budgets.",
+    "No feature worker, GPU, provider, ASR, external transfer or training. Temporary raw PCM discarded automatically. CI NOT_RUN."
+  ],
+  "acceptedClaims": 0
+}
