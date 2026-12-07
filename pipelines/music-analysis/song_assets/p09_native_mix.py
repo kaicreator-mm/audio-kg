@@ -5,6 +5,7 @@ current authority are supplied by the controller. No ASR/provider/GPU.
 """
 import base64,io,json,os,pathlib,sys
 import numpy as np
+import sap
 import sap_v2_contract as c
 import pipeline_v2_prepare as prep
 import pipeline_v2_pcm as pcm
@@ -13,7 +14,7 @@ import pipeline_v2_normalization_quality as quality
 import pipeline_v2_trial_budget as budget
 import pipeline_v2_trial_invoke as trial
 import pipeline_v2_trial_failure as failure
-from song_assets.pipeline_v2_local_process import Limits,run_json
+from song_assets.pipeline_v2_local_process import Limits,run_json,MAX_FILE_BYTES
 from music_algorithms.acoustic_frames import measure
 from knowledge_consumption import integrity
 import unified
@@ -103,6 +104,17 @@ def retained_bytes(before,after):
     c.need(all(after.get(k)==v for k,v in before.items()),"P09 prior PCM changed")
     return sum(v[0] for k,v in after.items() if k not in before)
 
+def file_limit(stage,clock,cost):
+    """Per-file enforcement must fit the full retained PCM and stage budget."""
+    c.need(stage in ("prepare","mix_cpu"),"P09 native file stage")
+    c.clock_check(clock)
+    frames=clock["frame_count"];channels=clock["source_channels"]
+    if stage=="mix_cpu":frames=sap.mapped(frames,clock["sample_rate_hz"],22050)
+    required=frames*channels*4
+    cap=min(cost["output_bytes"],max(64*1024**2,required),MAX_FILE_BYTES)
+    c.need(cap>=max(4096,required),"P09 PCM file limit exceeds bounded output budget")
+    return cap
+
 def invoke(db,root,path,arm,anchor,child,ch,scope,impl,evidence,prior,prerequisites,head,*,read_blob,put,admit_arm,admit_child,admit_attempt,verify_inputs,verify_terminal,authorize_source,binding,observe):
     obj=json.loads(child);source=obj["source"];stage=obj["stage"];cost=obj["budget"]
     c.need(stage in ("prepare","mix_cpu") and cost["gpu_bytes"]==cost["provider_calls"]==0 and sha(WORKER.read_bytes())==impl,"P09 fixed native CPU worker")
@@ -110,6 +122,7 @@ def invoke(db,root,path,arm,anchor,child,ch,scope,impl,evidence,prior,prerequisi
     c.need((stage=="prepare" and prior is None and not prerequisites) or
            (stage=="mix_cpu" and prior is not None and prerequisites.get("prepare_payload")==sha(c.canonical(prior))),"P09 stage dependency")
     check_recipe(obj,scope,impl,evidence,binding,read_blob)
+    file_bytes=file_limit(stage,scope["clock"],cost)
     args=dict(read_blob=read_blob,admit_arm=admit_arm,admit_child=admit_child)
     inp=trial.inputs(arm,anchor,child,ch,path,scope,impl,evidence,prerequisites,**args)
     identity=unified.identity(trial.NAME,inp);runs=[]
@@ -120,7 +133,7 @@ def invoke(db,root,path,arm,anchor,child,ch,scope,impl,evidence,prior,prerequisi
         before=scratch_inventory(root)
         env=dict(os.environ,CUDA_VISIBLE_DEVICES="",OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1",NUMBA_NUM_THREADS="1",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
         out=run_json([sys.executable,str(WORKER),"worker",stage,str(path),str(root),c.canonical(source).decode(),c.canonical(scope).decode(),
-            c.canonical(prior).decode(),binding.decode()],cwd=ROOT,env=env,limits=Limits(cost["wall_seconds"],cost["host_bytes"],1024**2,64*1024**2))
+            c.canonical(prior).decode(),binding.decode()],cwd=ROOT,env=env,limits=Limits(cost["wall_seconds"],cost["host_bytes"],1024**2,file_bytes))
         after=scratch_inventory(root)
         out["retained_new_pcm_bytes"]=retained_bytes(before,after)
         runs.append(out);observe(out)
