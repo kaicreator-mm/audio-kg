@@ -103,6 +103,21 @@
         "job": "job_01M98P7WWJ00MP95K0PXN777DM",
         "receipt": "f1b07e47e06da67a6103f841120bda55da7a2e8f26a190855094a31504f9af2a",
         "scope": "same whole retained PCM, exact legacy structures unchanged"
+      },
+      {
+        "id": "R3_TEMPORAL",
+        "sources": 5,
+        "ordinals": [
+          41,
+          45,
+          49,
+          53,
+          57
+        ],
+        "exact_head": "5f14f7e1949fc598699add7cb55e282d1cf7dc8e",
+        "job": "job_01M98PSXG900S1AW6413M385ZW",
+        "receipt": "3284dea47cdac41ed7d8b46aac7432cda87833d553c4962140e5ce28650e7ed3",
+        "scope": "same full retained PCM, matched eligible block pairs, exact old outputs"
       }
     ]
   },
@@ -444,6 +459,74 @@
               "sequence_cap_truncated_sources": 4
             }
           },
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      }
+    },
+    {
+      "id": "R82-EVAL-RECURRENCE-TEMPORAL-1",
+      "linked_capability": "CAP-P04-RECURRENCE@1",
+      "tool": "project temporal recurrence",
+      "version": "1",
+      "implementation": "pipelines/music-analysis/music_algorithms/recurrence_temporal.py",
+      "role": "ordered-chroma supplementary repeated-passage diagnostic",
+      "status": "LIMITED",
+      "scope": "5 development whole songs, same .95 cosine threshold, four normalized ordered subparts",
+      "appropriate": "additional evidence for distinguishing harmonic block sequence patterns",
+      "not_appropriate": "replace mean recurrence, label musical sections, infer accuracy from fewer candidates",
+      "limitations": [
+        "no temporal-only high pair on actual cohort",
+        "possible loss of true variations",
+        "D53 STFT sequence count increases 60 to 90",
+        "193 STFT pairs excluded on matched scope",
+        "independent reference missing"
+      ],
+      "observations": {
+        "R3_TEMPORAL": {
+          "evidence": "V02-R3-TEMPORAL-RECURRENCE-ACTUAL-RESULT.json",
+          "aggregate": {
+            "raw_cqt": {
+              "eligible": 7789,
+              "legacy_eligible": 7789,
+              "baseline_high": 4792,
+              "temporal_high": 1018,
+              "both_high": 1018,
+              "baseline_only": 3774,
+              "temporal_only": 0,
+              "both_low": 2997,
+              "baseline_sequences": 555,
+              "temporal_sequences": 112,
+              "baseline_max_blocks": 23,
+              "temporal_max_blocks": 9,
+              "excluded_blocks": 0,
+              "baseline_sequence_cap_truncated_routes": 5,
+              "temporal_sequence_cap_truncated_routes": 2,
+              "baseline_fraction": 0.615226601617666,
+              "temporal_fraction": 0.1306971369880601,
+              "retention": 0.2124373956594324
+            },
+            "raw_stft": {
+              "eligible": 7596,
+              "legacy_eligible": 7789,
+              "baseline_high": 5443,
+              "temporal_high": 1475,
+              "both_high": 1475,
+              "baseline_only": 3968,
+              "temporal_only": 0,
+              "both_low": 2153,
+              "baseline_sequences": 581,
+              "temporal_sequences": 165,
+              "baseline_max_blocks": 24,
+              "temporal_max_blocks": 13,
+              "excluded_blocks": 3,
+              "baseline_sequence_cap_truncated_routes": 4,
+              "temporal_sequence_cap_truncated_routes": 2,
+              "baseline_fraction": 0.7165613480779357,
+              "temporal_fraction": 0.19418114797261718,
+              "retention": 0.27099026272276316
+            }
+          },
+          "component_seconds": 0.23192627498065121,
           "independent_accuracy": "NOT_ASSESSED"
         }
       }
