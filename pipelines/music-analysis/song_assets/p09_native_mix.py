@@ -113,6 +113,9 @@ def invoke(db,root,path,arm,anchor,child,ch,scope,impl,evidence,prior,prerequisi
     args=dict(read_blob=read_blob,admit_arm=admit_arm,admit_child=admit_child)
     inp=trial.inputs(arm,anchor,child,ch,path,scope,impl,evidence,prerequisites,**args)
     identity=unified.identity(trial.NAME,inp);runs=[]
+    if db.execute("SELECT 1 FROM sap_v2_trial_reservation WHERE arm=? AND identity=?",(anchor,identity)).fetchone() is None:
+        from p09_stage_major_admission import require_ready
+        require_ready(db,arm,anchor,path,child,head,**args)
     def run():
         before=scratch_inventory(root)
         env=dict(os.environ,CUDA_VISIBLE_DEVICES="",OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1",NUMBA_NUM_THREADS="1",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1")

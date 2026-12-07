@@ -40,6 +40,9 @@ def reserve(db,arm,anchor,child,child_sha,expected_head,bundle,request_sha,*requ
     binding=bind(db,arm,anchor,child,child_sha,bundle,request_sha,*request_args,
         read_blob=read_blob,admit_arm=admit_arm,admit_child=admit_child,verify_prepare=verify_prepare,**request_opts)
     identity=budget.sha(c.canonical(binding))
+    if db.execute("SELECT 1 FROM sap_v2_trial_reservation WHERE arm=? AND identity=?",(anchor,identity)).fetchone() is None:
+        from p09_stage_major_admission import require_ready
+        require_ready(db,arm,anchor,path,child,expected_head,read_blob=read_blob,admit_arm=admit_arm,admit_child=admit_child)
     def authorize(raw):
         q=json.loads(raw)
         return q["identity_sha256"]==identity and q["arm_sha256"]==anchor and q["child_sha256"]==child_sha and q["recipe_sha256"]==binding["recipe_sha256"]
