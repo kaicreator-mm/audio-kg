@@ -2,8 +2,10 @@
 
 状态 DRAFT planning authority index，2026-11-26，Issue #1/#3。为跨对话 Agent/LLM 恢复工作提供入口，不是第二事实源；具体约束以链接文档为准，历史方案以 Git history 为准。本索引按用户确认与研究建议分别记录，未完成 L1/L2 freeze。
 
-## 当前恢复入口：SAP v2 R8.1
+## 当前恢复入口：SAP v2 R8.1 / R8.2 候选
 [R8.1 限定交付与累计经验索引](../architecture/v020/sap-v2/R81-CLOSEOUT-INDEX.md)；31/32 DONE，V02 条件暂缓，保留 #236。实际独立裁决、合并、原生 DAG 和后继边界以 #237/#242/#244 为准。不是新 Owner scope 或生产资格。
+
+Owner #237/7482747969 确认 R8.2 方向：[V02 100首反馈优化合同](../architecture/v020/sap-v2/R82-V02-CORPUS-FEEDBACK-METHOD.md)，保留31已验收节点及67边。待独立增量裁决、合同同步和实际准入；无新运行许可。
 
 | ID | 来源性质 | 讨论结论 | 权威位置 |
 |---|---|---|---|

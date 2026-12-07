@@ -1,6 +1,8 @@
-# SAP v2 / Pipeline v2 — Task DAG R8.1 (Owner-approved implementation successor)
+# SAP v2 / Pipeline v2 — Task DAG R8.2 (Owner-directed V02 delta candidate)
 
-**Owner-approved / native frozen.** Exact independently accepted candidate 8ae14dfa6e6b0895090264d34fbfbada2f583e9f/16275e8a2eacb76f93f52789b5d32fd6e77ab794, independent #237/7444928416 ACCEPT_SCOPED_IMPLEMENTATION_PLAN (0 P0, 0 P1, 2 nonblocking P2), Owner continuation #237/7445109799. Native reconciliation job job_01M93ZCZ0900G2YN26JG1KV0QV EXIT0 (32 nodes, 67 edges, each predecessor list read back). Native reconciliation EXIT0; applicable JIT claim and exact scoped verification gates apply. 32 nodes, 67 edges, 7 DONE, 5 IMPLEMENTING, 20 PLANNED at mapping. All original edges retained; #236 unchanged, #243 excluded. Candidate planning text below is preserved as reviewed scope; future-tense creation/review statements in historical rationale do not override this header. [Machine-readable current DAG](TASK_DAG.json).
+**R8.1 inherited authority (historical freeze, unchanged except V02 after R8.2 acceptance).** Exact independently accepted candidate 8ae14dfa6e6b0895090264d34fbfbada2f583e9f/16275e8a2eacb76f93f52789b5d32fd6e77ab794, independent #237/7444928416 ACCEPT_SCOPED_IMPLEMENTATION_PLAN (0 P0, 0 P1, 2 nonblocking P2), Owner continuation #237/7445109799. Native reconciliation job job_01M93ZCZ0900G2YN26JG1KV0QV EXIT0 (32 nodes, 67 edges, each predecessor list read back). Native reconciliation EXIT0; applicable JIT claim and exact scoped verification gates apply. 32 nodes, 67 edges, 7 DONE, 5 IMPLEMENTING, 20 PLANNED at mapping. All original edges retained; #236 unchanged, #243 excluded. Candidate planning text below is preserved as reviewed scope; future-tense creation/review statements in historical rationale do not override this header. [Machine-readable current DAG](TASK_DAG.json).
+
+**R8.2 current candidate:** Owner #237/7482747969 confirmed direction; independent exact delta and merge/contract synchronization pending. Live readback 31 DONE, V02 planned, 32 nodes/67 edges unchanged. [R8.2 scope and method](R82-V02-CORPUS-FEEDBACK-METHOD.md). Historical status and rationale below remain snapshots, not live dispatch authority. No new runtime admission.
 
 ## Accepted implementation clarifications (binding)
 - P2-01 (R00A, R01I, R02AI, R02BI, P06, P09A, R04): Task-owned independently versioned fragments, deterministic index/readback and conflict rejection. Pin exact capability→implementation version→adaptation→combination refs; preserve negative history. R00 original 12 cards and 44 EXP referenced. Adapt consumer qualification binding to I and P exact records without reopening P01.
@@ -275,13 +277,12 @@ Original 28/55 R8 split P09A from P09, to enable actual bounded execution and le
 
 **范围与继承：** 不可只计文件数；未授权语义PARTIAL，独立音乐真值另核；D01单独报告不阻塞。
 
-### V02 — 有条件20–50首批量交付与策略反馈
-**交付物：** 实际批次质量/资源/选择分布、失败及方法经验，针对真缺口提出有界后继。
+### V02 — R8.2 100首新增真实歌曲反馈驱动优化（候选）
+**交付物：** 100新增去重来源、60/20/20分组隔离，实际处理与SAP知识消费、能力缺口、同输入配对整改、迭代及锁定最终验证。详见 [R8.2执行合同](R82-V02-CORPUS-FEEDBACK-METHOD.md)。
 
-**评价与验收：** 仅在V01实用性和资源证据支持、实际授权时运行，记录样本范围、吞吐和策略改进效果。
+**评价与验收：** B0–B7，实际100交付或明确不足、真实资源与策略分布、独立参考和正确性边界、实际配对收益或负结果、累计独立产品验收；原V01证据保留。
 
-**范围与继承：** 非核心验收、无全组合扫测或模型训练。
-
+**范围与继承：** 只调整V02；100->200+须新决策；不运行全组合或模型训练，不从规划取得运行权限；不把20秒Mix称为全曲。不重复已验收31节点。
 
 ## 5. Technical asset registry and paper-to-capability contract
 Logical asset kinds (stable typed IDs, versioned relationships, files in existing monorepo, no forced top-level restructuring):
@@ -318,7 +319,7 @@ Default scope and resource constraints: P01 already supports finite up to 3 rout
 ## 7. Evaluation and delivery sequence
 - Before trials: actual consumer gap, precise historical evidence reuse scope, matched input/baseline/candidate and reference, predeclare metrics/denominator/limits/stop, real version/license/host/source rights. R01Q–R03Q need not rerun old controls. No tuning to evaluation set, no self-label or agreement-as-truth, no unknown as zero. If no reference report proxy/coverage and NOT_ASSESSED accuracy.
 - R04: paired actual fixed baseline, fixed enhancement only when eligible and meaningful, bounded adaptive using P09A. Measure actual quality where independent reference exists, coverage, trigger false/missed supplements, costs, actual extra processing, compatibility. If no eligible alternative, scoped baseline/blocked alternative not an invented adaptive gain. Actual same inputs and output consumer. Formal-tools trusted pinned typed bounded SMT where useful; actual engine receipt and feasible/infeasible/unknown distinct; if unavailable transparent finite enumeration + explicit blocked; solver cannot prove music correctness. Keep output normalization P08, use thin predeclared comparator and actual stage evidence here; not duplicate pipeline or reclassify partial as full.
-- P09 first actual authorized single song source-to-SAP before V01 six authorized development songs, read/query/playback/knowledge plus actual time/storage/cost/choice/partial/recovery. D01 companion separate, V02 conditional. Six development songs not population-wide. If actual audio transfer not authorized, preserve technical partial and meaningful deterministic/source-bound knowledge, explicit semantic absence; no full completion claim.
+- P09 first actual authorized single song source-to-SAP before V01 six authorized development songs, read/query/playback/knowledge plus actual time/storage/cost/choice/partial/recovery. D01 companion separate; V02 R8.2 100-source feedback candidate, gated exact admission. Six development songs not population-wide. If actual audio transfer not authorized, preserve technical partial and meaningful deterministic/source-bound knowledge, explicit semantic absence; no full completion claim.
 - Reuse 44 canonical EXP, existing R29/#229/#235/#236, EXP45/46 staged positive and negative experiments (not overwritten). Each new observed result exact evidence, condition, denominator, recipe, limitation and application state, append only on scoped integration; engineering methods separately. Methodology: actual consumer deficit→conditional capability evaluation→independent counterevidence→minimal complementary route→matched strategy comparison→bounded real execution→actual consumer feedback. No repeat experiments or audit for count.
 - Common execution: pinned ADS claim/JIT, exact source/receipt/test tree, real CPU or V100 shared exclusive lease, aliyun-sg only jump/temp, pre-PR actual checks, required scoped review and independent product acceptance #242; preserve #238/#239/#241/#254/#256/#257 requirements and other material authority/ledger/schema/knowledge changes. No new authorization, training, provider transfer, GPU dispatch from planning. CI NOT_RUN not PASS when not configured.
 - New paper-derived methods: implementation-level scoped actual test precedes capability eligibility; compare against matching actual existing baseline, record method fidelity and divergence, preserve negative results, no mandatory GPU/model trial if no justified/authorized alternative. No re-run of exact historical evidence to populate list. R00A inventory implementation and verification is not a quality experiment; update engineering methods separately from measured EXP. Actual improvements/failed experimental outcomes may enter EXP only with evidence.
@@ -340,7 +341,7 @@ Topological layers (not runtime barrier):
 - 13: P09, K02, D01
 - 14: V01
 - 15: V02
-Seven DONE, five existing active. After approval R00A and P09A ready, alongside P02 and four ongoing Q tasks; I tracks start when their own Q and R00A finish (not a global research finish). P06 can start when P02/R03Q/R00A available, not wait I nodes. P03/P04 start per relevant I qualification; P05 after P03 and both feature I outputs; optional P07 independent. R04 waits actual stage and P09A evidence; P08→S03→K01→S04; P09 and K02 parallel, D01 independent companion. V01 then V02 conditional. More explicit nodes and one extra dependency layer vs R8, but not a global serial barrier. Do not artificially stall current research by treating registry/schema as permission to read a paper. Native edges describe implementation readiness, not per-song success requirements.
+Seven DONE, five existing active. After approval R00A and P09A ready, alongside P02 and four ongoing Q tasks; I tracks start when their own Q and R00A finish (not a global research finish). P06 can start when P02/R03Q/R00A available, not wait I nodes. P03/P04 start per relevant I qualification; P05 after P03 and both feature I outputs; optional P07 independent. R04 waits actual stage and P09A evidence; P08→S03→K01→S04; P09 and K02 parallel, D01 independent companion. V01 then V02 R8.2 gated corpus feedback. More explicit nodes and one extra dependency layer vs R8, but not a global serial barrier. Do not artificially stall current research by treating registry/schema as permission to read a paper. Native edges describe implementation readiness, not per-song success requirements.
 
 ## 9. Historical targeted author adversarial check (pre-freeze)
 | Attack / issue | Correction and remaining verification |
