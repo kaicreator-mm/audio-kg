@@ -76,4 +76,6 @@ def reconcile(db,raw,anchor,path,inp,reservation_sha,*,read_blob,admit_arm,verif
             checkpoint_sha256=b.sha(cp[2]) if cp else None,checkpoint_evidence_sha256=cp[1] if cp else None,observed=observed))
         eh=publish_evidence(ev);c.need(eh==b.sha(ev) and read_blob(eh)==ev,"recovery interruption evidence")
     t=b.finish(db,raw,anchor,path,identity,reservation_sha,state,observed,eh,read_blob=read_blob,admit_arm=admit_arm,verify_terminal=verify_terminal)
-    return payload,t
+    # finish can persist OVERRUN even when the measured payload exists.
+    # Never return that payload as a usable completion.
+    return (payload if json.loads(t)["state"]=="DONE" else None),t
