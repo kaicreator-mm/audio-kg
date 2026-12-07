@@ -16,7 +16,9 @@ import pipeline_v2_qualification as q
 FORMAT="audio-kg-qualification-arm/1"
 P09_FORMAT="audio-kg-qualification-arm/2"
 AGGREGATE_FORMAT="audio-kg-qualification-arm/3"
+OPTIONAL_FORMAT="audio-kg-qualification-arm/4"
 DEPENDENCIES={"prepare":(),"mix_cpu":("prepare",),"demucs":("prepare",),"stem_cpu":("demucs",)}
+OPTIONAL_DEPENDENCIES={**DEPENDENCIES,"semantic":("prepare",)}
 # P09 bounds apply across child, interval and recipe identity changes.
 # Keep historical /1 arms and their receipts readable unchanged.
 KEYS=("wall_seconds","host_bytes","gpu_bytes","output_bytes","provider_calls")
@@ -52,7 +54,7 @@ def initialize(db):
 
 def _arm(raw,anchor,path,read_blob,admit_arm):
     obj=q.pinned_object(raw,anchor)
-    c.need(obj.get("format") in (FORMAT,P09_FORMAT,AGGREGATE_FORMAT) and obj.get("kind")=="QUALIFICATION_ARM"
+    c.need(obj.get("format") in (FORMAT,P09_FORMAT,AGGREGATE_FORMAT,OPTIONAL_FORMAT) and obj.get("kind")=="QUALIFICATION_ARM"
            and set(obj)=={"format","kind","source","arm_ref","authority_sha256","children","budget"}
            and c.canonical(obj)==raw,"arm identity")
     c.need(isinstance(obj["arm_ref"],str) and obj["arm_ref"].strip(),"arm reference")
@@ -65,15 +67,23 @@ def _arm(raw,anchor,path,read_blob,admit_arm):
     c.need(isinstance(children,list) and 1<=len(children)<=32 and
            all(c.pin(x) for x in children) and len(set(children))==len(children),"arm child scope")
     budget(obj["budget"])
-    if obj["format"]==AGGREGATE_FORMAT:
-        stages=[]
+    if obj["format"] in (AGGREGATE_FORMAT,OPTIONAL_FORMAT):
+        deps=OPTIONAL_DEPENDENCIES if obj["format"]==OPTIONAL_FORMAT else DEPENDENCIES
+        stages=[];reserved=dict.fromkeys(KEYS,0)
         for h in children:
             child=read_blob(h)
             c.need(isinstance(child,bytes) and sha(child)==h,"aggregate child bytes")
             z=json.loads(child)
-            c.need(z["source"]==source and z["authority_sha256"]==a and z["stage"] in DEPENDENCIES,"aggregate child scope")
+            c.need(z["source"]==source and z["authority_sha256"]==a and z["stage"] in deps,"aggregate child scope")
+            if obj["format"]==OPTIONAL_FORMAT:
+                for k,v in budget(z["budget"]).items():reserved[k]+=v
             stages.append(z["stage"])
-        c.need(set(stages)==set(DEPENDENCIES) and stages.count("prepare")==1,"aggregate native stage coverage")
+        c.need(set(stages)==set(deps) and stages.count("prepare")==1,"aggregate native stage coverage")
+        if obj["format"]==OPTIONAL_FORMAT:
+            c.need(stages.count("semantic")==1,"optional semantic attempt coverage")
+            # Conservative full planned-child envelope protects native spend
+            # from an outstanding or failed optional provider reservation.
+            c.need(all(reserved[k]<=obj["budget"][k] for k in KEYS),"optional arm full child budget")
     c.need(callable(admit_arm) and admit_arm(raw) is True,"arm not admitted")
     return obj
 
@@ -94,18 +104,20 @@ def _stored(db,anchor,raw):
     c.need(row is not None and row[0]==raw,"arm not opened or drift")
     return row[1]
 
-def reserve(db,raw,anchor,path,child,child_sha,identity,expected_head,*,read_blob,admit_arm,admit_child,admit_attempt):
+def reserve(db,raw,anchor,path,child,child_sha,identity,expected_head,*,read_blob,admit_arm,admit_child,admit_attempt,admit_semantic=None):
     """Return (reservation bytes, newly created). A replay is never dispatch."""
     obj=_arm(raw,anchor,path,read_blob,admit_arm)
     c.need(child_sha in obj["children"] and c.pin(identity),"child/attempt outside arm")
     ch=trial.authorize(child,child_sha,path,read_blob=read_blob,admit=admit_child)
     c.need(ch["source"]==obj["source"],"child source mismatch")
-    if obj["format"] in (P09_FORMAT,AGGREGATE_FORMAT):
+    if obj["format"] in (P09_FORMAT,AGGREGATE_FORMAT,OPTIONAL_FORMAT):
         c.need(ch["authority_sha256"]==obj["authority_sha256"],"P09 child authority mismatch")
     costs=budget(ch["budget"])
     request=dict(arm_sha256=anchor,child_sha256=child_sha,identity_sha256=identity,
                  stage=ch["stage"],recipe_sha256=ch["recipe_sha256"],reserved=costs)
     c.need(callable(admit_attempt) and admit_attempt(c.canonical(request)) is True,"attempt not admitted")
+    if obj["format"]==OPTIONAL_FORMAT and ch["stage"]=="semantic":
+        c.need(callable(admit_semantic) and admit_semantic(c.canonical(request)) is True,"optional semantic current preflight authority")
     with atomic(db):
         head=_stored(db,anchor,raw)
         old=db.execute("SELECT body FROM sap_v2_trial_reservation WHERE arm=? AND identity=?",(anchor,identity)).fetchone()
@@ -123,22 +135,27 @@ def reserve(db,raw,anchor,path,child,child_sha,identity,expected_head,*,read_blo
             attempts.append(r);seq=number;prior=h
         c.need(prior==head,"arm head drift")
         c.need(all(used[k]+costs[k]<=obj["budget"][k] for k in KEYS),"arm aggregate budget")
-        if obj["format"] in (P09_FORMAT,AGGREGATE_FORMAT):
+        if obj["format"] in (P09_FORMAT,AGGREGATE_FORMAT,OPTIONAL_FORMAT):
             same=[v for v in attempts if v["stage"]==ch["stage"]]
             c.need(len(same)<(2 if ch["stage"] in ("demucs","mix_cpu","stem_cpu") else 1),"P09 stage attempt bound")
             c.need(all(v["child_sha256"]!=child_sha and v["recipe_sha256"]!=ch["recipe_sha256"] for v in same),"P09 child/recipe already reserved")
-        if obj["format"]==AGGREGATE_FORMAT:
+        if obj["format"] in (AGGREGATE_FORMAT,OPTIONAL_FORMAT):
+            deps=OPTIONAL_DEPENDENCIES if obj["format"]==OPTIONAL_FORMAT else DEPENDENCIES
             # Check prerequisites under the same write transaction. A failed,
             # interrupted or uncommitted predecessor is not a usable result.
             done={}
             for h,body,state,terminal in db.execute("SELECT receipt,body,state,terminal FROM sap_v2_trial_reservation WHERE arm=?",(anchor,)):
                 if state!="DONE":continue
-                t=json.loads(terminal);r=json.loads(body)
+                r=json.loads(body)
+                # Semantic output is never a native dependency. Its reserved
+                # costs remain charged above; do not consume semantic evidence.
+                if obj["format"]==OPTIONAL_FORMAT and r["stage"]=="semantic":continue
+                t=json.loads(terminal)
                 c.need(t["reservation_sha256"]==h and t["state"]=="DONE" and t["observed"] is not None and c.pin(t["evidence_sha256"]),"aggregate prerequisite terminal drift")
                 ev=read_blob(t["evidence_sha256"])
                 c.need(isinstance(ev,bytes) and sha(ev)==t["evidence_sha256"],"aggregate prerequisite evidence drift")
                 done[r["stage"]]=True
-            c.need(all(done.get(k) for k in DEPENDENCIES[ch["stage"]]),"aggregate prerequisite not DONE")
+            c.need(all(done.get(k) for k in deps[ch["stage"]]),"aggregate prerequisite not DONE")
         body=c.canonical(dict(format="audio-kg-arm-reservation/1",sequence=seq+1,previous_sha256=head,**request))
         receipt=sha(body)
         db.execute("INSERT INTO sap_v2_trial_reservation VALUES(?,?,?,?,?,'RESERVED',NULL)",(anchor,identity,seq+1,receipt,body))
