@@ -1,8 +1,11 @@
 import unittest
-import v02_exposure_groups as g
+import v02_exposure_control as g
 def row(h,title,path,geometry="HISTORICAL_SUPPORTED_METADATA"):
     return dict(status="READ_OK",disposition="CANDIDATE_NOT_SELECTED",source_sha256=h*64,path=path,geometry=geometry,metadata=dict(tags=dict(title=title)))
 class TestExposure(unittest.TestCase):
+    def test_null_historical_metadata(self):
+        self.assertEqual(g.hints(dict(metadata=None)),set())
+        self.assertEqual(g.hints(dict(metadata=None,path='Track.mp3')) , {'track'})
     def test_transitive_collision_and_exact_exclusion(self):
         rows=[row("a","X","a.mp3"),row("b","X","Y.mp3"),row("c","Y","z.mp3"),row("d","Other","other.mp3")]
         groups,c=g.cluster(dict(rows=rows),{"a"*64:{"x"}})
