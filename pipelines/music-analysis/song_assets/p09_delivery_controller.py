@@ -15,7 +15,7 @@ P=pathlib.Path
 def package(root,receipt):
     root=P(root)
     c.need(set(receipt)=={"source_sha256","build_id","seal_sha256","status","acceptedClaims"} and receipt["status"]=="PARTIAL" and receipt["acceptedClaims"]==0 and all(c.pin(receipt[k]) for k in ("source_sha256","build_id","seal_sha256")),"P09 delivery receipt")
-    return sap.safe(root,"published/"+receipt["source_sha256"]+"/"+receipt["build_id"])
+    return sap.safe(root,"published/"+receipt["source_sha256"]+"/"+receipt["build_id"]+"/seal.json").parent
 
 def open_native(root,receipt,*,authorize):
     """Read-only exact native result; no catalog discovery or optional wait."""
