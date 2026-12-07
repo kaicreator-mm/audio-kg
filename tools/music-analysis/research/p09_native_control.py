@@ -18,7 +18,7 @@ import p09_native_delivery as delivery
 from knowledge_consumption import integrity
 P=pathlib.Path;ROOT=P(__file__).resolve().parents[3];D=ROOT/"docs/architecture/v020/sap-v2";sha=b.sha
 
-def run(w,head,evdir,root,with_stems=False):
+def run(w,head,evdir,root,with_stems=False,aggregate=False):
     old=w/"t05-execution-7408431366";d=w/"t05-redispatch-7413398464"
     c.need(c.file_sha(old/"admission.json")=="bc96cb03c33327c3f4fa88339af215960652bb8c1be3c859005888a6f8a81895","P09 original admission")
     mf=w/"t05-live-candidate-7f8ca05.private.json"
@@ -73,8 +73,26 @@ def run(w,head,evdir,root,with_stems=False):
         card=put(c.canonical(dict(format="audio-kg-trial-card/1",task=trial.TASKS[stage],stage=stage,recipe_sha256=recipe,
             source_sha256=source["content_sha256"],budget=cost,metrics=["native clock","bounded observed process costs","actual output bytes","no independent music accuracy"],decision_rule="limited local source candidate only")))
         children.append(trial.freeze(path,source,stage,recipe,card,authority,cost,read_blob=read,admit=lambda x:json.loads(x)["authority_sha256"]==authority,duration="long-360"))
+    if aggregate:
+        import p09_gpu_control as gpu
+        import p09_stem_features as sfstage
+        config=w/"config-7f8ca05.json";c.need(c.file_sha(config)==gpu.CONFIG,"P09 runtime pin")
+        cfg=sap.read_json(config)
+        for stage,sc,cost in (
+            ("demucs",scope[0],dict(wall_seconds=630,host_bytes=cfg["limits"]["demucs"]["memory_max"],gpu_bytes=16*1024**3,output_bytes=300*1024**2,provider_calls=0)),
+            ("stem_cpu",dict(scope[0],track="vocals",end_frame=8*44100),dict(wall_seconds=120,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=16*1024**2,provider_calls=0))):
+            recipe=put(c.canonical(dict(format="audio-kg-p09-aggregate-recipe/1",stage=stage,source=source,clock=clock,scope=sc,config_sha256=gpu.CONFIG,
+                model=cfg["gpu"]["demucs_whisper"]["models"]["models/955717e8-8726e21a.th"],selected_asr="NOT_SELECTED",
+                controller_sha256=c.file_sha(P(gpu.__file__)),stem_worker_sha256=c.file_sha(P(sfstage.__file__)),legacy_binding=sfstage.LEGACY,candidate_binding=sfstage.CANDIDATE,
+                input_mapping="AUTHENTICATED_NATIVE_F32_ROUND_NEAREST_PCM16",acceptedClaims=0)))
+            card=put(c.canonical(dict(format="audio-kg-trial-card/1",task=trial.TASKS[stage],stage=stage,recipe_sha256=recipe,source_sha256=source["content_sha256"],budget=cost,
+                metrics=["actual supervised resources","exact stage dependency"],decision_rule="limited local source candidate only")))
+            children.append(trial.freeze(path,source,stage,recipe,card,authority,cost,read_blob=read,admit=lambda x:json.loads(x)["authority_sha256"]==authority,duration="long-360"))
+            recipes.append(recipe);costs.append(cost);scope.append(sc)
+        for p in (gpu.__file__,sfstage.__file__):
+            q=P(p);assets[str(q.relative_to(ROOT))]=c.file_sha(q)
     hashes=[sha(x) for x in children]
-    arm=c.canonical(dict(format=b.P09_FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="P09-one-real-native-local-v1",authority_sha256=authority,children=hashes,budget={k:sum(v[k] for v in costs) for k in b.KEYS}))
+    arm=c.canonical(dict(format=b.P09_FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="P09-one-real-aggregate-v1" if aggregate else "P09-one-real-native-local-v1",authority_sha256=authority,children=hashes,budget={k:sum(v[k] for v in costs) for k in b.KEYS}))
     anchor=sha(arm);dbpath=root/"unified.sqlite";db=unified.open_db(dbpath);b.initialize(db);b.open_arm(db,arm,anchor,path,read_blob=read,admit_arm=lambda x:x==arm)
     actual=[];payloads=[];terms=[];inputs=[];neg=[]
     evidence=[bh,ix,rh]
@@ -111,7 +129,16 @@ def run(w,head,evdir,root,with_stems=False):
             row=db.execute("SELECT state,terminal FROM sap_v2_trial_reservation WHERE arm=? AND identity=?",(anchor,identity)).fetchone()
             return auth(source) and actual_in==inp and a==z==payloads[i] and row==("DONE",t) and t==terms[i] and json.loads(read(json.loads(t)["evidence_sha256"]))["payload_sha256"]==integrity.digest(z)
         extra=None
-        if with_stems:
+        if aggregate:
+            import p09_aggregate_stem as combined
+            extra,verify_extra,stage_stats=combined.execute(w,root,db,arm,anchor,path,source,children[2:],payloads[0],terms[0],pcmroot,json.loads(terms[1])["reservation_sha256"],evdir,ROOT,put=put,read=read,authorize=auth,verify_prepare=lambda z,t:verify("prepare",z,t))
+            verify_cpu=verify
+            def verify(stage,z,t):
+                return verify_cpu(stage,z,t) if stage in ("prepare","mix_cpu") else verify_extra(db,stage,z,t)
+            db.close();db=unified.open_db(dbpath)
+            stage_stats["reopened_extra_terminals"]=sum(verify(stage,extra[k],extra[t]) for stage,k,t in (("demucs","gpu","gpu_terminal"),("stem_cpu","feature","feature_terminal")))
+            c.need(stage_stats["reopened_extra_terminals"]==2,"P09 aggregate reopen")
+        elif with_stems:
             import p09_retained_stem_delivery as retained
             extra,verify_extra=retained.open_retained(w,source,authorize=auth)
             verify_cpu=verify
@@ -121,14 +148,14 @@ def run(w,head,evdir,root,with_stems=False):
         started=time.monotonic()
         receipt=delivery.deliver(target,pcmroot,path,source,*payloads,*terms,ROOT/"docs/architecture/v020/song-assets",head,assets,authorize_source=auth,verify_attempt=verify,extra=extra)
         elapsed=time.monotonic()-started
-        c.need(len(actual)==2 and db.execute("SELECT count(*) FROM sap_v2_trial_reservation WHERE arm=? AND state='DONE'",(anchor,)).fetchone()[0]==2,"P09 final stage ledger")
+        c.need(len(actual)==2 and db.execute("SELECT count(*) FROM sap_v2_trial_reservation WHERE arm=? AND state='DONE'",(anchor,)).fetchone()[0]==(4 if aggregate else 2),"P09 final stage ledger")
         o=payloads[1]["observation"];result=dict(scope="ONE_REAL_SOURCE_LOCAL_LIMITED_NATIVE_MIX",source_sha256=source["content_sha256"],clock=clock,
             interval=o["interval"],route=o["route"],beats=len(o["beats"]),chords=len(o["chords"]),labeled_chords=sum(x["label"] is not None for x in o["chords"]),
             arm_sha256=anchor,recipes=recipes,binding_sha256=bh,r04_index_sha256=ix,terminal_sha256=[sha(t) for t in terms],
             reserved=json.loads(arm)["budget"],observed=[json.loads(t)["observed"] for t in terms],process_seconds=[x["wall_seconds"] for x in actual],
             new_pcm_bytes=[x["retained_new_pcm_bytes"] for x in actual],actual_process_calls=2,cache_reopen_hits=2,delivery=receipt,delivery_seconds=elapsed,
             negative_controls=neg,provider_calls=0,asr_calls=0,gpu_calls=0,acceptedClaims=0)
-        if with_stems:
+        if with_stems or aggregate:
             import s04_final_evidence as final
             sealed=target/"published"/source["content_sha256"]/receipt["seal"]["build_id"]
             e=receipt["seal"];v=final.open_result(sealed,e["source_sha256"],e["build_id"],e["seal_sha256"],authorize=lambda s,b,h:auth(source) and (s,b,h)==(e["source_sha256"],e["build_id"],e["seal_sha256"]))
@@ -139,6 +166,12 @@ def run(w,head,evdir,root,with_stems=False):
             result["retained_p05_artifacts"]=len(extra["assets"])
             result["same_arm_all_stages"]=False
             result["retained_scope"]="GPU prior ledger DONE; P05 prior direct execution"
+        if aggregate:
+            result.update(scope="ONE_REAL_SOURCE_FOUR_NATIVE_STAGES_SINGLE_ARM",same_arm_all_stages=True,retained_scope="NEW_ACTUAL_FOUR_STAGE_EXECUTION",gpu_calls=1,actual_process_calls=4,cache_reopen_hits=4,aggregate=stage_stats)
+            result["terminal_sha256"] += [sha(extra["gpu_terminal"]),sha(extra["feature_terminal"])]
+            result["observed"] += [json.loads(extra[k])["observed"] for k in ("gpu_terminal","feature_terminal")]
+            result["retained_gpu_receipt"]=None
+            (root/"aggregate-result.json").write_bytes(c.canonical(result))
         print("P09_NATIVE_ACTUAL",json.dumps(result,sort_keys=True),flush=True)
     except Exception:
         print("P09_NATIVE_FAILURE",json.dumps(dict(processes=[{k:o[k] for k in ("status","exit_code","wall_seconds","wait4_peak_rss_bytes","stderr_bytes_observed","retained_new_pcm_bytes")} for o in actual],states=db.execute("SELECT sequence,state FROM sap_v2_trial_reservation WHERE arm=?",(anchor,)).fetchall())),flush=True)
@@ -147,6 +180,6 @@ def run(w,head,evdir,root,with_stems=False):
 if __name__=="__main__":
     if len(sys.argv)>4:
         w=P(sys.argv[1]);d=P(sys.argv[4]);c.need(d.parent.resolve()==w.resolve() and not d.exists(),"P09 fresh private run root");d.mkdir(mode=0o700)
-        run(w,sys.argv[2],P(sys.argv[3]),d,with_stems=True)
+        run(w,sys.argv[2],P(sys.argv[3]),d,with_stems=True,aggregate=len(sys.argv)>5 and sys.argv[5]=='aggregate')
     else:
         with tempfile.TemporaryDirectory(prefix="p09-native-") as d:run(P(sys.argv[1]),sys.argv[2],P(sys.argv[3]),P(d))
