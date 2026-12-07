@@ -4,7 +4,7 @@ from collections import Counter
 P=pathlib.Path
 EXT={".mp3",".flac",".ogg",".m4a",".wav",".aac",".opus"}
 SEED="R82-B0-intake-v1"
-OLD={"8db8c65d6ab0da941ee0072e2a9d0599c3a1bb88464cc239d207475e0cc129e7","435c7489fef80c1482479bfbedb08463df9eebc95ba20cebfd0f49ba6908e375","ceb7ac1117dc07846cbe01ea1dad186210bfe4adb1b30888a4d6d2b31aa7f21c","d937657256bb0cda616a919a0a8ad29b7597ec1ed91e40b90a02a4dc129d6c2e","b85dd929c059f899f0ffdcc7893e905234c3ce90617c0fa3a42c02dea","06cd467b8e2f16c0661af7317e0df7d0ec0e4bc23ebd8ca3a0b11b9bf844e8e4"}
+HISTORY_PIN="148d49935e1d143522543a184b2e045b001b253fa2e74b4f5617e45ec72560de"
 def need(ok,msg):
     if not ok:raise ValueError(msg)
 def canonical(x):return json.dumps(x,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()
@@ -45,18 +45,20 @@ def identity(p,rel):
         return dict(path=rel,status="INTAKE_FAILED")
 def historical(w):
     f=w/"v01-fixed-cohort-242-18708a13/cpu-candidate.private.json"
-    need(file_sha(f)=="148d49935e1d143522543a184b2e045b001b253fa2e74b4f5617e45ec72560de","historical candidate pin")
+    need(file_sha(f)==HISTORY_PIN,"historical candidate pin")
     z=json.loads(f.read_bytes());m=w/"t05-execution-7408431366/sources/manifest.json"
     paths={x["sha256"]:m.parent/x["file"] for x in json.loads(m.read_bytes())["files"]}
     paths.update({x["source_sha256"]:P(x["input_locator"]) for x in z["fresh"]})
-    need(set(paths)==OLD,"historical six membership")
+    expected={x["source_sha256"] for x in z["retained_members"]+z["fresh"]}
+    need(len(expected)==len(paths)==6 and set(paths)==expected,"historical six membership")
     rows=[identity(p,str(p)) for h,p in sorted(paths.items())]
-    need({x.get("source_sha256") for x in rows}==OLD,"historical actual six identity")
+    need({x.get("source_sha256") for x in rows}==expected,"historical actual six identity")
     return rows
 def classify(rows,history):
     hist_titles={title_hint(x["metadata"]["tags"]) for x in history if x["status"]=="READ_OK"}
     hist_titles.discard("")
-    seen=set(OLD);counts=Counter();group_counts=Counter()
+    old={x["source_sha256"] for x in history if x["status"]=="READ_OK"}
+    seen=set(old);counts=Counter();group_counts=Counter()
     for row in rows:
         if row["status"]!="READ_OK":counts["INTAKE_FAILED"]+=1;continue
         h=row["source_sha256"];m=row["metadata"];g=title_hint(m["tags"])
@@ -69,7 +71,7 @@ def classify(rows,history):
         counts[row["geometry"]]+=1;counts[row["group_status"]]+=1
         if g:group_counts[g]+=1
     counts["within_pool_title_collision_groups"]=sum(n>1 for n in group_counts.values())
-    counts["distinct_new_content_candidates"]=len(seen-OLD)
+    counts["distinct_new_content_candidates"]=len(seen-old)
     return dict(counts)
 def write_private(path,obj):
     raw=canonical(obj)
