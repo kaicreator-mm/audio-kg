@@ -118,6 +118,22 @@
         "job": "job_01M98PSXG900S1AW6413M385ZW",
         "receipt": "3284dea47cdac41ed7d8b46aac7432cda87833d553c4962140e5ce28650e7ed3",
         "scope": "same full retained PCM, matched eligible block pairs, exact old outputs"
+      },
+      {
+        "id": "B4_ENGINEERING",
+        "planned_sources": 20,
+        "sources": 20,
+        "intervals": 30,
+        "first_intervals": 20,
+        "representative_intervals": 10,
+        "ordinals": [
+          61,
+          80
+        ],
+        "scope": "ENGINEERING_FEEDBACK_ONLY",
+        "exact_head": "2a627f368d12bec1841b6e4d6c35b2d11a8c1666",
+        "receipt": "59a24fcce666b87084aa3c99532f2b799f5ac60e035ff0de1c8ae57d0ab09352",
+        "local_execution_comment": 7492098684
       }
     ]
   },
@@ -166,6 +182,12 @@
           "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
           "first": 0.3333333333333333,
           "representative": 0.18,
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "B4_ENGINEERING": {
+          "first": 0.455,
+          "representative": 0.2,
+          "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
           "independent_accuracy": "NOT_ASSESSED"
         }
       },
@@ -233,6 +255,12 @@
           "first": 0.42777777777777776,
           "representative": 0.24999988662131517,
           "independent_accuracy": "NOT_ASSESSED"
+        },
+        "B4_ENGINEERING": {
+          "first": 0.61,
+          "representative": 0.44,
+          "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
+          "independent_accuracy": "NOT_ASSESSED"
         }
       },
       "limitations": [
@@ -281,6 +309,14 @@
           "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
           "first": 0.3020554394211388,
           "representative": 0.20469038194444444,
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "B4_ENGINEERING": {
+          "first": 0.44683901466836734,
+          "representative": 0.20743038548752835,
+          "first_eligible": 5,
+          "representative_eligible": 1,
+          "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
           "independent_accuracy": "NOT_ASSESSED"
         }
       },
@@ -353,6 +389,18 @@
             "left_only": 2,
             "right_only": 26
           },
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "B4_ENGINEERING": {
+          "first": {
+            "cqt": 0.55,
+            "stft": 0.655
+          },
+          "representative": {
+            "cqt": 0.38,
+            "stft": 0.63
+          },
+          "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
           "independent_accuracy": "NOT_ASSESSED"
         }
       },
@@ -1133,6 +1181,33 @@
             ]
           }
         ]
+      },
+      "actual_B4_replay": {
+        "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
+        "receipt": "59a24fcce666b87084aa3c99532f2b799f5ac60e035ff0de1c8ae57d0ab09352",
+        "scope": "retained actual candidate rows, counterfactual scheduling",
+        "first": {
+          "seconds": 400,
+          "raw": 0.63,
+          "full": 0.7,
+          "half": 0.7,
+          "all_gaps": 0.71,
+          "all_gaps_calls": 18,
+          "full_conflict_seconds": 18,
+          "all_gaps_conflict_seconds": 14
+        },
+        "representative": {
+          "seconds": 200,
+          "raw": 0.47,
+          "full": 0.62,
+          "half": 0.58,
+          "all_gaps": 0.65,
+          "all_gaps_calls": 10,
+          "full_conflict_seconds": 8,
+          "all_gaps_conflict_seconds": 2
+        },
+        "runtime_saving": "NOT_MEASURED",
+        "independent_accuracy": "NOT_ASSESSED"
       }
     },
     {
@@ -1169,6 +1244,17 @@
       "classification": "input decode failure, not algorithm failure",
       "recovery_comment": 7488553277,
       "source_replacement": false
+    },
+    {
+      "job": "job_01M98V290X00E9V1JH5PYF8VW2",
+      "status": "FAILED_EXACT_IMPLEMENTATION_BINDING",
+      "tests_passed": 74,
+      "new_native_stage_calls": 0,
+      "clock_preflight_success": 4,
+      "reason": "research refactor changed frozen recurrence blob",
+      "recovery_job": "job_01M98V8EFS00PEGHDPNHQGAC1H",
+      "recovery_status": "PASS_SCOPED_20_SOURCES",
+      "classification": "integration version drift, not musical algorithm failure"
     }
   ],
   "feedback_projection": {
