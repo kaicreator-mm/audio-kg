@@ -40,10 +40,11 @@ def run(w):
         req=json.loads(data["request.json"]);samples=[json.loads(x) for x in data["resource-samples.jsonl"].splitlines()]
         c.need(cg["invocation_id"]==end["InvocationID"]==INVOCATION and cg["child_returncode"]==1 and end["ExecMainStatus"]=="1" and end["ActiveState"]=="failed" and end["MainPID"]=="0" and ret["ActiveState"]=="inactive" and ret["MainPID"]=="0" and b"ValueError: native output naming" in data["child-stderr.txt"] and not (work/"child-result.json").exists(),"P09 authenticated failed child terminal")
         c.need(req["inputs"][f["id"]]["separation_input"]["path"]=="demucs-input.wav" and req["inputs"][f["id"]]["separation_input"]["sha256"]==c.file_sha(root/"demucs-input.wav"),"P09 failed input pin")
-        c.need(samples and all(v["gpu_memory_used_mib"]==0 and v["gpu_util_pct"]==0 for v in samples),"P09 failed sampled GPU")
+        device=[v for v in samples if "gpu_memory_used_mib" in v and "gpu_util_pct" in v]
+        c.need(device and all(v["gpu_memory_used_mib"]==0 and v["gpu_util_pct"]==0 for v in device),"P09 failed sampled GPU")
         evidence=dict(format="audio-kg-p09-reconciled-supervised-failure/1",arm_sha256=ARM,reservation_sha256=RES,identity=identity,source_sha256=SOURCE,
             source_job="job_01M979X6TQ0048X93RXREMGCFD",invocation_id=INVOCATION,exit_code=1,cause="NATIVE_OUTPUT_NAMING",child_wall_ns=cg["child_wall_ns"],
-            cgroup_memory_peak=cg["memory_peak"],sampled_gpu_peak_mib=0,gpu_samples=len(samples),input_wav_bytes=(root/"demucs-input.wav").stat().st_size,
+            cgroup_memory_peak=cg["memory_peak"],sampled_gpu_peak_mib=0,gpu_samples=len(device),resource_samples=len(samples),input_wav_bytes=(root/"demucs-input.wav").stat().st_size,
             receipt_pins={k:put(v) for k,v in data.items()},observed=None,observed_scope="CHILD_ONLY; WHOLE_ATTEMPT_COST_UNKNOWN",acceptedClaims=0)
         eh=put(c.canonical(evidence));term=b.finish(db,raw,ARM,path,identity,RES,"FAILED",None,eh,read_blob=read,admit_arm=lambda x:x==raw,verify_terminal=lambda x:json.loads(x)["evidence_sha256"]==eh)
         c.need(json.loads(term)["state"]=="FAILED" and (oldterm is None or oldterm==term),"P09 failure terminal")
