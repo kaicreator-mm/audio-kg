@@ -168,6 +168,8 @@ def execute_stage(w,root,db,arm,anchor,src,source,child,expected_head,prepared_p
     with locks:
         pre,samples=host.settled([root],need=host.IDLE_NEEDED)
         c.need(not host.conflicts(pre),"P09 GPU preflight "+str(host.conflicts(pre)))
+        from p09_stage_major_admission import require_ready
+        require_ready(db,arm,anchor,src,child,expected_head,**args,admit_child=lambda x:x==child)
         res,new=b.reserve(db,arm,anchor,src,child,ch,identity,expected_head,**args,admit_child=lambda x:x==child,admit_attempt=lambda x:json.loads(x)["identity_sha256"]==identity)
         c.need(new,"P09 no automatic redispatch")
         # Materialize the exact native PCM as Demucs' PCM16 input under the reservation.
