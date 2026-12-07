@@ -210,6 +210,38 @@
       ],
       "appropriate": "eligible pulse candidate and interval-sensitive supplementation",
       "not_appropriate": "forced adaptive route or coverage-only promotion"
+    },
+    {
+      "id": "R82-EVAL-HPSS-1",
+      "tool": "Librosa",
+      "version": "0.11.0",
+      "implementation": "tools/music-analysis/research/v02_r2_hpss.py:split",
+      "role": "harmonic-percussive preprocessing for harmony candidates",
+      "status": "LIMITED",
+      "scope": "fixed 20s mono, FFT2048/hop512/kernel31/power2/margin1; not instrument or vocal separation",
+      "observations": {
+        "R2": {
+          "sources": 6,
+          "means": {
+            "hpss_cqt": 0.5,
+            "hpss_stft": 0.45,
+            "raw_cqt": 0.39999999999999997,
+            "raw_stft": 0.3666666666666667
+          },
+          "baseline_labeled_loss_seconds": 0,
+          "baseline_label_conflict_seconds": 0,
+          "hpss_seconds": 8.152148745022714,
+          "peak_individual_rss": 483180544,
+          "evidence": "V02-R2-HPSS-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "risk-selected six, not random sample",
+        "D21 no candidates after HPSS",
+        "independent accuracy missing"
+      ],
+      "appropriate": "bounded complementary candidate on same source; B3 generalization check",
+      "not_appropriate": "singer/stem extraction or default production replacement"
     }
   ],
   "combinations": [
@@ -503,6 +535,18 @@
         },
         "evidence": "V02-B2-FULL-CAPABILITY-FEEDBACK.json"
       }
+    },
+    {
+      "id": "R82-COMBO-R2-HPSS-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-HPSS-1",
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1"
+      ],
+      "evidence": "V02-R2-HPSS-ACTUAL-RESULT.json",
+      "scope": "six matched selected development intervals",
+      "independent_accuracy": "NOT_ASSESSED"
     }
   ],
   "operational_failures": [
