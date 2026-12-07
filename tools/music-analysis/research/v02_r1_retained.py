@@ -28,7 +28,8 @@ def bound(clock,k):
 def load(w,n,k):
     start=task(n,k);d=w/RUN/("wave-"+str(start))
     return load_wave(w,n,k,d,PINS[start],start)
-def load_wave(w,n,k,d,expected_pin,start):
+def load_wave(w,n,k,d,expected_pin,start,*,whole=False):
+    c.need(type(whole) is bool and (not whole or k==0),"retained whole scope")
     batch=e.load_pinned(d/"batch-result.json",expected_pin)
     part=e.load_pinned(w/"v02-b0-clock-244-951b6e2f/partition-candidate.private.json",canary.PART)
     matches=[x for x in batch["rows"] if x["source_sha256"]==part["dev"][n-1]]
@@ -52,7 +53,7 @@ def load_wave(w,n,k,d,expected_pin,start):
     finally:db.close()
     prep,mix=payloads;raw=c.canonical(prep["prepared"]);rr=c.canonical(mix["resampled"]);source=prep["prepared"]["source"];obs=mix["observation"]
     c.need(source["content_sha256"]==h and obs["clock"]==r["clock"] and obs["interval"]==r["interval"]==bound(r["clock"],0) and obs["prepared_sha256"]==i.digest(raw) and obs["resampled_sha256"]==i.digest(rr),"R1 exact prior payload")
-    lo,hi=bound(r["clock"],k)
+    lo,hi=(0,r["clock"]["frame_count"]) if whole else bound(r["clock"],k)
     x,mp=pcm.region(d/h,rr,i.digest(rr),raw,i.digest(raw),source,source_path,lo,hi,authorize=lambda s:s==source)
     return r,obs,x,mp
 def observed(w,n,k):

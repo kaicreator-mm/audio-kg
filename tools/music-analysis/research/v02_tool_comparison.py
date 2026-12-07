@@ -16,9 +16,9 @@ HOP=512
 NFFT=4096
 TASKS=(5,6,8)
 
-def stft_chroma(samples):
+def stft_chroma(samples,*,whole=False):
     x=np.asarray(samples)
-    if x.ndim!=1 or not 4*RATE<=len(x)<=30*RATE or not np.isfinite(x).all():
+    if type(whole) is not bool or x.ndim!=1 or not 4*RATE<=len(x)<=(360 if whole else 30)*RATE or not np.isfinite(x).all():
         raise ValueError("bounded finite mono PCM")
     f,t,z=signal.stft(x.astype(np.float32,copy=False),fs=RATE,nperseg=NFFT,
         noverlap=NFFT-HOP,boundary="zeros",padded=True)
