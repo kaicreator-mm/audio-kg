@@ -18,7 +18,7 @@ import p09_native_delivery as delivery
 from knowledge_consumption import integrity
 P=pathlib.Path;ROOT=P(__file__).resolve().parents[3];D=ROOT/"docs/architecture/v020/sap-v2";sha=b.sha
 
-def run(w,head,evdir,root):
+def run(w,head,evdir,root,with_stems=False):
     old=w/"t05-execution-7408431366";d=w/"t05-redispatch-7413398464"
     c.need(c.file_sha(old/"admission.json")=="bc96cb03c33327c3f4fa88339af215960652bb8c1be3c859005888a6f8a81895","P09 original admission")
     mf=w/"t05-live-candidate-7f8ca05.private.json"
@@ -110,9 +110,16 @@ def run(w,head,evdir,root):
             integrity.check_history(db,source["content_sha256"],invoke.NAME,identity,a,unified.identity)
             row=db.execute("SELECT state,terminal FROM sap_v2_trial_reservation WHERE arm=? AND identity=?",(anchor,identity)).fetchone()
             return auth(source) and actual_in==inp and a==z==payloads[i] and row==("DONE",t) and t==terms[i] and json.loads(read(json.loads(t)["evidence_sha256"]))["payload_sha256"]==integrity.digest(z)
+        extra=None
+        if with_stems:
+            import p09_retained_stem_delivery as retained
+            extra,verify_extra=retained.open_retained(w,source,authorize=auth)
+            verify_cpu=verify
+            def verify(stage,z,t):
+                return verify_cpu(stage,z,t) if stage in ("prepare","mix_cpu") else verify_extra(stage,z,t)
         target=root/"delivery";target.mkdir()
         started=time.monotonic()
-        receipt=delivery.deliver(target,pcmroot,path,source,*payloads,*terms,ROOT/"docs/architecture/v020/song-assets",head,assets,authorize_source=auth,verify_attempt=verify)
+        receipt=delivery.deliver(target,pcmroot,path,source,*payloads,*terms,ROOT/"docs/architecture/v020/song-assets",head,assets,authorize_source=auth,verify_attempt=verify,extra=extra)
         elapsed=time.monotonic()-started
         c.need(len(actual)==2 and db.execute("SELECT count(*) FROM sap_v2_trial_reservation WHERE arm=? AND state='DONE'",(anchor,)).fetchone()[0]==2,"P09 final stage ledger")
         o=payloads[1]["observation"];result=dict(scope="ONE_REAL_SOURCE_LOCAL_LIMITED_NATIVE_MIX",source_sha256=source["content_sha256"],clock=clock,
@@ -121,10 +128,25 @@ def run(w,head,evdir,root):
             reserved=json.loads(arm)["budget"],observed=[json.loads(t)["observed"] for t in terms],process_seconds=[x["wall_seconds"] for x in actual],
             new_pcm_bytes=[x["retained_new_pcm_bytes"] for x in actual],actual_process_calls=2,cache_reopen_hits=2,delivery=receipt,delivery_seconds=elapsed,
             negative_controls=neg,provider_calls=0,asr_calls=0,gpu_calls=0,acceptedClaims=0)
+        if with_stems:
+            import s04_final_evidence as final
+            sealed=target/"published"/source["content_sha256"]/receipt["seal"]["build_id"]
+            e=receipt["seal"];v=final.open_result(sealed,e["source_sha256"],e["build_id"],e["seal_sha256"],authorize=lambda s,b,h:auth(source) and (s,b,h)==(e["source_sha256"],e["build_id"],e["seal_sha256"]))
+            c.need(all(v["roles"][r]["status"]=="PARTIAL" and v["roles"][r]["artifact_id"]==r and c.file_sha(sealed/v["roles"][r]["path"])==extra["gpu"]["stem_sha256"][r.removeprefix("stem_")] for r in extra["stem_files"]),"P09 sealed actual stems")
+            result["scope"]="ONE_REAL_SOURCE_CPU_NATIVE_AND_RETAINED_GPU_P05_COMPOSED"
+            result["retained_gpu_receipt"]=sha(c.canonical(extra["gpu"]))
+            result["fresh_stem_artifacts"]=4
+            result["retained_p05_artifacts"]=len(extra["assets"])
+            result["same_arm_all_stages"]=False
+            result["retained_scope"]="GPU prior ledger DONE; P05 prior direct execution"
         print("P09_NATIVE_ACTUAL",json.dumps(result,sort_keys=True),flush=True)
     except Exception:
         print("P09_NATIVE_FAILURE",json.dumps(dict(processes=[{k:o[k] for k in ("status","exit_code","wall_seconds","wait4_peak_rss_bytes","stderr_bytes_observed","retained_new_pcm_bytes")} for o in actual],states=db.execute("SELECT sequence,state FROM sap_v2_trial_reservation WHERE arm=?",(anchor,)).fetchall())),flush=True)
         raise
     finally:db.close()
 if __name__=="__main__":
-    with tempfile.TemporaryDirectory(prefix="p09-native-") as d:run(P(sys.argv[1]),sys.argv[2],P(sys.argv[3]),P(d))
+    if len(sys.argv)>4:
+        w=P(sys.argv[1]);d=P(sys.argv[4]);c.need(d.parent.resolve()==w.resolve() and not d.exists(),"P09 fresh private run root");d.mkdir(mode=0o700)
+        run(w,sys.argv[2],P(sys.argv[3]),d,with_stems=True)
+    else:
+        with tempfile.TemporaryDirectory(prefix="p09-native-") as d:run(P(sys.argv[1]),sys.argv[2],P(sys.argv[3]),P(d))
