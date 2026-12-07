@@ -134,6 +134,19 @@
         "exact_head": "2a627f368d12bec1841b6e4d6c35b2d11a8c1666",
         "receipt": "59a24fcce666b87084aa3c99532f2b799f5ac60e035ff0de1c8ae57d0ab09352",
         "local_execution_comment": 7492098684
+      },
+      {
+        "id": "R4_GAP_ACTUAL",
+        "sources": 20,
+        "intervals": 30,
+        "ordinals": [
+          61,
+          80
+        ],
+        "exact_head": "91aa8acb45c7f535665b3bb13373c175ccf433d9",
+        "job": "job_01M98WYV6B00HDJQBQN071KBX3",
+        "receipt": "d784d8ead15fa1a58de627f10cf88765d5377260b641aa2a9c15f1a8641bc3fe",
+        "scope": "same B4 retained intervals, exact gap semantics, actual lazy HPSS and 2 matched controls"
       }
     ]
   },
@@ -1221,6 +1234,54 @@
       ],
       "evidence": "V02-R3-WHOLE-STRUCTURE-ACTUAL-RESULT.json",
       "scope": "paired whole-song candidate observations, no validated fusion or section label",
+      "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "R82-COMBO-R4-LAZY-GAP-HPSS-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1",
+        "R82-EVAL-HPSS-1"
+      ],
+      "implementation": "tools/music-analysis/research/v02_r4_gap_policy.py",
+      "evidence": "V02-R4-GAP-EXECUTION-ACTUAL-RESULT.json",
+      "scope": "20 B4 development sources, retained 20s excerpts, actual conditional execution and technical consumer",
+      "appropriate": "engineering harmony candidate path, preserve raw candidates and conflicts, call HPSS only for common abstention",
+      "not_appropriate": "independent accuracy, full-song understanding, skipping HPSS for independent diagnostic path, production qualification",
+      "observations": {
+        "R4_GAP_ACTUAL": {
+          "tests_passed": 83,
+          "intervals": 30,
+          "exact_raw_and_gap_semantics": 30,
+          "conditional_calls": 28,
+          "skipped": [
+            [
+              67,
+              0
+            ],
+            [
+              72,
+              0
+            ]
+          ],
+          "extra_control_calls": 2,
+          "actual_hpss_seconds": 25.827131362922955,
+          "extra_control_seconds": 1.871766416967148,
+          "matched_component_total_seconds": 27.698897779890103,
+          "hpss_component_avoided_fraction": 0.06757548375538915,
+          "raw_seconds": 56.89506076302496,
+          "conditional_seconds": 25.83686103200307,
+          "child_wall_seconds": 123.16521754706628,
+          "peak_rss_bytes": 472289280,
+          "technical_findings": 30,
+          "technical_dimensions": 20,
+          "conditional_actions": 53,
+          "markdown": 20,
+          "professional_review": "MISSING",
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      },
       "independent_accuracy": "NOT_ASSESSED"
     }
   ],
