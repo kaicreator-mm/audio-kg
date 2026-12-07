@@ -70,9 +70,8 @@ for p in library["coverage_contrasts"]:
     for x in p["rows"]:
         ref=x["ref"];a={key:ref[key] for key in ("source_sha256","build_id","seal_sha256")}
         m=k.Member(root,a,authorize=auth);r0,_=m.resolve(ref);assert r0["value"]["valid_windows"]==x["valid_windows"]
-# Verify explicit version replacement: parent membership yields no historical proposals.
-parent_view=lib.library(root,parents,authorize=auth)
-assert parent_view["creative_patterns"]==[] and parent_view["library_sha256"]!=library["library_sha256"]
+# Technical parent has no K01 projection: it is not a zero-pattern knowledge member.
+refuse(lambda:lib.library(root,parents,authorize=auth),"knowledge missing")
 refuse(lambda:lib.library(root,[members[0],parents[0]],authorize=auth),"duplicate source")
 refuse(lambda:lib.readback(root,members,dict(library,acceptedClaims=1),authorize=auth),"library drift")
 dest=P(sys.argv[2]);assert dest.parent.resolve()==w.resolve() and not dest.exists()
@@ -85,4 +84,4 @@ with tempfile.TemporaryDirectory(prefix=".k02-stage-",dir=w) as td:
     fd=os.open(stage,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)
     os.rename(stage,dest);fd=os.open(w,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)
 assert lib.readback(root,members,sap.read_json(dest/"library.json"),authorize=auth)==library
-print("K02_LIBRARY_ACTUAL",json.dumps(dict(library_sha256=library["library_sha256"],retained_sha256=sap.file_sha(dest/"library.json"),query_file_sha256=sap.file_sha(dest/"query.json"),creative_patterns=[dict(kind=p["kind"],target_language=p["target_language"],support=len(p["supporting_sources"]),denominator=p["denominator"]) for p in library["creative_patterns"]],coverage_contrasts=[dict(kind=p["kind"],observed_denominator=p["observed_denominator"],valid_windows=[x["valid_windows"] for x in p["rows"]],windows=8) for p in library["coverage_contrasts"]],work_edges=0,parent_creative_patterns=0,source_count=2,acceptedClaims=0),sort_keys=True),flush=True)
+print("K02_LIBRARY_ACTUAL",json.dumps(dict(library_sha256=library["library_sha256"],retained_sha256=sap.file_sha(dest/"library.json"),query_file_sha256=sap.file_sha(dest/"query.json"),creative_patterns=[dict(kind=p["kind"],target_language=p["target_language"],support=len(p["supporting_sources"]),denominator=p["denominator"]) for p in library["creative_patterns"]],coverage_contrasts=[dict(kind=p["kind"],observed_denominator=p["observed_denominator"],valid_windows=[x["valid_windows"] for x in p["rows"]],windows=8) for p in library["coverage_contrasts"]],work_edges=0,parent_membership="REJECTED_K01_MISSING",source_count=2,acceptedClaims=0),sort_keys=True),flush=True)
