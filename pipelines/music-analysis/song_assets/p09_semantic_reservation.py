@@ -11,8 +11,8 @@ import pipeline_v2_trial as trial
 import pipeline_v2_trial_budget as budget
 import pipeline_v2_semantic_manual as manual
 
-def reserve(db,arm,anchor,child,child_sha,expected_head,bundle,request_sha,*request_args,
-            read_blob,admit_arm,admit_child,admit_attempt,verify_prepare,**request_opts):
+def bind(db,arm,anchor,child,child_sha,bundle,request_sha,*request_args,
+         read_blob,admit_arm,admit_child,verify_prepare,**request_opts):
     path=request_args[0]
     a=budget._arm(arm,anchor,path,read_blob,admit_arm)
     c.need(a["format"]==budget.OPTIONAL_FORMAT,"P09 semantic arm format")
@@ -32,10 +32,17 @@ def reserve(db,arm,anchor,child,child_sha,expected_head,bundle,request_sha,*requ
         source_sha256=pre["source_sha256"],prepared_sha256=prepared_sha,prepare_terminal_sha256=budget.sha(terminal),
         prepare_reservation_sha256=receipt,request_sha256=request_sha,preflight_sha256=budget.sha(bundle["preflight"]),
         permission_sha256=pre["permission_sha256"],recipe_sha256=pre["recipe_sha256"],decision_sha256=pre["decision_sha256"])
+    return binding
+
+def reserve(db,arm,anchor,child,child_sha,expected_head,bundle,request_sha,*request_args,
+            read_blob,admit_arm,admit_child,admit_attempt,verify_prepare,**request_opts):
+    path=request_args[0]
+    binding=bind(db,arm,anchor,child,child_sha,bundle,request_sha,*request_args,
+        read_blob=read_blob,admit_arm=admit_arm,admit_child=admit_child,verify_prepare=verify_prepare,**request_opts)
     identity=budget.sha(c.canonical(binding))
     def authorize(raw):
         q=json.loads(raw)
-        return q["identity_sha256"]==identity and q["arm_sha256"]==anchor and q["child_sha256"]==child_sha and q["recipe_sha256"]==pre["recipe_sha256"]
+        return q["identity_sha256"]==identity and q["arm_sha256"]==anchor and q["child_sha256"]==child_sha and q["recipe_sha256"]==binding["recipe_sha256"]
     reservation,new=budget.reserve(db,arm,anchor,path,child,child_sha,identity,expected_head,
         read_blob=read_blob,admit_arm=admit_arm,admit_child=admit_child,admit_attempt=admit_attempt,admit_semantic=authorize)
     return binding,reservation,new
