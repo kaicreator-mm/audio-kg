@@ -12,6 +12,7 @@ class TestDevWave(unittest.TestCase):
         p=dict(dev=list(range(60)),iteration_candidate=list(range(60,80)),locked_final_candidate=list(range(80,100)))
         self.assertEqual(v.select(p,[5,6,7,8],list(range(4))),list(range(4,8)))
         self.assertEqual(v.select(p,[13,14,15,16],list(range(12))),list(range(12,16)))
+        self.assertEqual(v.select(p,[37,38,39,40],list(range(36))),list(range(36,40)))
         for ords,prior in [([1,2,3,4],[]),([5,6,7,8],[4]),([60,61,62,63],[])]:
             with self.assertRaises(ValueError):v.select(p,ords,prior)
         with self.assertRaises(ValueError):v.select(dict(p,locked_final_candidate=list(range(79,99))),[5,6,7,8],[])
