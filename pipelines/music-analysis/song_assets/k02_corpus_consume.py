@@ -94,8 +94,8 @@ class Member:
         sap.need(set(z["preserved_native_parts"])==ids and ids<=set(self.parts) and all(old.get(a)==v==self.assets[a][1] for a,v in z["preserved_assets"].items()),"K02 preserved lineage")
         return dict(parent=parent,successor=self.anchor,binding_sha256=h,preserved_parts=len(ids),preserved_assets=len(z["preserved_assets"]))
     def professional(self):
-        z=json.loads(self.bytes("k01-professional"));body=dict(z);h=body.pop("projection_sha256")
-        sap.need(sap.digest(sap.canonical(body))==h and z["source_sha256"]==self.anchor["source_sha256"] and z["acceptedClaims"]==0 and z["rights"]=="UNKNOWN","K02 professional projection")
+        z=json.loads(self.bytes("k01-professional"));h=z["projection_sha256"]
+        sap.need(sap.digest(self.bytes("song-knowledge"))==h and z["source_sha256"]==self.anchor["source_sha256"] and z["acceptedClaims"]==0 and z["rights"]=="UNKNOWN","K02 professional projection")
         return dict(anchor=self.anchor,artifact_sha256=self.assets["k01-professional"][1],dimensions={k:dict(pointer="/dimensions/"+k,value=v) for k,v in z["dimensions"].items()},plans=[dict(pointer="/plans/"+str(i),value=v) for i,v in enumerate(z["plans"])],acceptedClaims=0)
     def render(self,ref,source,native):
         import s03_interval_assets as intervals
