@@ -30,6 +30,22 @@ def run(w,head,evdir,root):
     retained=w/"s04-retained-254-1f4b2538"
     c.need(c.file_sha(retained/"delivery-receipt.json")=="19daf25d8d3e199f957dedac97f5da4feb0287033f241dde67c04c87d2a0bdea","P09 retained exact source clocks")
     oldrows={x["parent"]["source_sha256"]:x["parent"] for x in sap.read_json(retained/"delivery-receipt.json")["rows"]}
+    rows=[]
+    for f in files:
+        path=sap.safe(old/"sources",f["file"]);source=intent.source_identity(path,f["sha256"],f["id"],{})
+        s=source["content_sha256"];row=oldrows[s];pkg=retained/"published"/s/row["build_id"]
+        c.need(sap.verify(pkg,expected_seal=row["seal_sha256"])==row["build_id"],"P09 retained clock seal")
+        conn=sap.ro(pkg/"manifest.sqlite")
+        try:rate,frames,channels=conn.execute("SELECT sample_rate_hz,frame_count,source_channels FROM package").fetchone()
+        finally:conn.close()
+        clock=dict(sample_rate_hz=rate,frame_count=frames,source_channels=channels)
+        rows.append(dict(path=path,source=source,clock=clock,costs={"prepare":dict(wall_seconds=100,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=70*1024**2,provider_calls=0),"mix_cpu":dict(wall_seconds=120,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=40*1024**2,provider_calls=0)},authority=dict(format="audio-kg-p09-local-scope/1",source=source,claim_comment=7471985771,original_admission=c.file_sha(old/"admission.json"),scope="LOCAL_LIMITED_NATIVE_CPU_BATCH_ONLY",provider_calls=0,acceptedClaims=0)))
+    return run_batch(w,head,evdir,root,rows,authorize=lambda row:row in rows and c.file_sha(row["path"])==row["source"]["content_sha256"],arm_ref="P09-two-real-CPU-stage-major-v1",result_scope="TWO_ADMITTED_REAL_SOURCES_CPU_ONLY_LIMITED",slots=2,output_capacity=70*1024**2)
+
+def run_batch(w,head,evdir,root,rows,*,authorize,arm_ref,result_scope,slots,output_capacity,freeze_only=False,extra_assets=None):
+    """Shared actual batch execution. Caller must authenticate fresh scope; freeze is not dispatch."""
+    c.need(callable(authorize) and 1<=len(rows)<=4 and len({r["source"]["content_sha256"] for r in rows})==len(rows) and all(authorize(r) is True for r in rows),"P09 batch source authority")
+    c.need(all(set(r["costs"])=={"prepare","mix_cpu"} and all(v["gpu_bytes"]==v["provider_calls"]==0 and v["host_bytes"]<=4*1024**3 and v["output_bytes"]<=output_capacity for v in r["costs"].values()) for r in rows),"P09 bounded CPU batch")
     store=root/"objects";store.mkdir()
     def put(raw):
         h=sha(raw);f=store/h
@@ -57,30 +73,31 @@ def run(w,head,evdir,root):
         "pipelines/music-analysis/song_assets/p09_stage_major_admission.py","pipelines/music-analysis/song_assets/pipeline_v2_prepare.py",
         "pipelines/music-analysis/song_assets/pipeline_v2_pcm.py","pipelines/music-analysis/song_assets/pipeline_v2_mix_features.py",
         "pipelines/music-analysis/song_assets/source_clock.py","tools/music-analysis/research/p09_native_batch_control.py")}
-    dbpath=root/"unified.sqlite";db=unified.open_db(dbpath);b.initialize(db)
+    if extra_assets:assets.update(extra_assets)
+    dbpath=root/"unified.sqlite";db=None if freeze_only else unified.open_db(dbpath)
+    if db is not None:b.initialize(db)
     states={};order=[];controls=[]
-    for f in files:
-        path=sap.safe(old/"sources",f["file"]);source=intent.source_identity(path,f["sha256"],f["id"],{})
-        s=source["content_sha256"];row=oldrows[s];pkg=retained/"published"/s/row["build_id"]
-        c.need(sap.verify(pkg,expected_seal=row["seal_sha256"])==row["build_id"],"P09 retained clock seal")
-        conn=sap.ro(pkg/"manifest.sqlite")
-        try:rate,frames,channels=conn.execute("SELECT sample_rate_hz,frame_count,source_channels FROM package").fetchone()
-        finally:conn.close()
-        clock=dict(sample_rate_hz=rate,frame_count=frames,source_channels=channels)
-        c.need(rate==44100 and channels==2 and frames>=20*rate,"P09 bounded real input clock")
+    for row in rows:
+        path=row["path"];source=row["source"];s=source["content_sha256"];clock=row["clock"]
+        rate,frames,channels=(clock[k] for k in ("sample_rate_hz","frame_count","source_channels"))
+        c.need(rate==44100 and channels==2 and frames>=20*rate and authorize(row) is True,"P09 bounded real input clock and authority")
         pcmroot=root/s;pcmroot.mkdir(mode=0o700)
-        authority=put(c.canonical(dict(format="audio-kg-p09-local-scope/1",source=source,claim_comment=7471985771,original_admission=c.file_sha(old/"admission.json"),scope="LOCAL_LIMITED_NATIVE_CPU_BATCH_ONLY",provider_calls=0,acceptedClaims=0)))
+        authority=put(c.canonical(row["authority"]))
         children={};scopes={};costs={}
-        for stage,end,cost in (("prepare",frames,dict(wall_seconds=100,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=70*1024**2,provider_calls=0)),("mix_cpu",20*rate,dict(wall_seconds=120,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=40*1024**2,provider_calls=0))):
+        for stage,end in (("prepare",frames),("mix_cpu",20*rate)):
+            cost=row["costs"][stage]
             sc=dict(track="mix",clock=clock,start_frame=0,end_frame=end);scopes[stage]=sc;costs[stage]=cost
             recipe=put(c.canonical(dict(format="audio-kg-p09-native-recipe/1",stage=stage,source=source,scope=sc,implementation_sha256=impl,assets=assets,binding_sha256=bh,r04_index_sha256=ix,r04_matched_receipt_sha256=rh,route="NATIVE_DECODE" if stage=="prepare" else "FIXED_CQT_CANDIDATE",acceptedClaims=0)))
             card=put(c.canonical(dict(format="audio-kg-trial-card/1",task=trial.TASKS[stage],stage=stage,recipe_sha256=recipe,source_sha256=s,budget=cost,metrics=["actual bounded native worker","exact source and output","no independent music accuracy"],decision_rule="limited local batch CPU candidate")))
             child=trial.freeze(path,source,stage,recipe,card,authority,cost,read_blob=read,admit=lambda x:json.loads(x)["authority_sha256"]==authority,duration="long-360")
             put(child);children[stage]=child
-        arm=c.canonical(dict(format=b.P09_FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="P09-two-real-CPU-stage-major-v1",authority_sha256=authority,children=[sha(x) for x in children.values()],budget={k:sum(v[k] for v in costs.values()) for k in b.KEYS}))
-        anchor=sha(arm);b.open_arm(db,arm,anchor,path,read_blob=read,admit_arm=lambda x:x==arm)
-        states[anchor]=dict(arm=arm,source=source,path=path,clock=clock,children=children,scopes=scopes,pcmroot=pcmroot,payloads={},terms={},inputs={},observations=[])
-    def auth(st,s):return s==st["source"] and c.file_sha(st["path"])==s["content_sha256"]
+        arm=c.canonical(dict(format=b.P09_FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref=arm_ref,authority_sha256=authority,children=[sha(x) for x in children.values()],budget={k:sum(v[k] for v in costs.values()) for k in b.KEYS}))
+        anchor=put(arm)
+        if db is not None:b.open_arm(db,arm,anchor,path,read_blob=read,admit_arm=lambda x:x==arm and authorize(row) is True)
+        states[anchor]=dict(row=row,arm=arm,source=source,path=path,clock=clock,children=children,scopes=scopes,pcmroot=pcmroot,payloads={},terms={},inputs={},observations=[])
+    if freeze_only:
+        return dict(format="audio-kg-p09-batch-frozen/1",head=head,arm_ref=arm_ref,scope=result_scope,assets=assets,binding_sha256=bh,r04_index_sha256=ix,matched_receipt_sha256=rh,implementation_sha256=impl,arms=[dict(source_sha256=st["source"]["content_sha256"],arm_sha256=a,children={k:sha(v) for k,v in st["children"].items()}) for a,st in states.items()],acceptedClaims=0)
+    def auth(st,s):return s==st["source"] and authorize(st["row"]) is True and c.file_sha(st["path"])==s["content_sha256"]
     def entries(stage):
         return [dict(arm=st["arm"],anchor=a,path=st["path"],child=st["children"][stage],read_blob=read,admit_arm=lambda x,st=st:x==st["arm"] and auth(st,st["source"]),admit_child=lambda x,st=st:x==st["children"][stage]) for a,st in states.items()]
     def call(st,anchor,stage,expected_head,verify_term):
@@ -98,16 +115,16 @@ def run(w,head,evdir,root):
         c.need(ran,"P09 actual fresh native batch")
         st["payloads"][stage]=z;st["terms"][stage]=t;order.append([stage,st["source"]["content_sha256"]])
         return t
-    opts=dict(slots=dict(cpu=2,gpu=0,provider=0),capacity=dict(host_bytes=4*1024**3,gpu_bytes=0,output_bytes=70*1024**2),max_batch=2)
+    opts=dict(slots=dict(cpu=slots,gpu=0,provider=0),capacity=dict(host_bytes=4*1024**3,gpu_bytes=0,output_bytes=output_capacity),max_batch=len(rows))
     try:
         # Capacity fits only one fresh child per pass. Two stage-major passes
         # per phase; no implicit GPU/provider work.
         for stage in ("prepare","mix_cpu"):
-            for i in range(2):
+            for i in range(len(rows)):
                 result=sched.run_native_phase(db,entries(stage),stage,invoke_child=dispatch,**opts)
                 c.need(len(result["completed"])==1,"P09 actual stage batch backpressure")
                 controls.append(dict(stage=stage,completed=len(result["completed"]),blocked=[x["reason"] for x in result["blocked"]]))
-        c.need([v[0] for v in order]==["prepare","prepare","mix_cpu","mix_cpu"],"P09 actual stage-major order")
+        c.need([v[0] for v in order]==["prepare"]*len(rows)+["mix_cpu"]*len(rows),"P09 actual stage-major order")
         db.close();db=unified.open_db(dbpath)
         results=[]
         for a,st in states.items():
@@ -126,10 +143,11 @@ def run(w,head,evdir,root):
             receipt=delivery.deliver(target,st["pcmroot"],st["path"],st["source"],p["prepare"],p["mix_cpu"],t["prepare"],t["mix_cpu"],ROOT/"docs/architecture/v020/song-assets",head,assets,authorize_source=lambda s:auth(st,s),verify_attempt=verify)
             o=p["mix_cpu"]["observation"]
             results.append(dict(source_sha256=st["source"]["content_sha256"],arm_sha256=a,clock=st["clock"],interval=o["interval"],beats=len(o["beats"]),chords=len(o["chords"]),terminal_sha256=[sha(t[k]) for k in ("prepare","mix_cpu")],observed=[json.loads(t[k])["observed"] for k in ("prepare","mix_cpu")],process_seconds=[o["wall_seconds"] for o in st["observations"]],seal=receipt["seal"],knowledge_queries=receipt["knowledge_queries"],render=receipt["render"],cache_reopen_hits=2))
-        c.need(db.execute("SELECT count(*) FROM sap_v2_trial_reservation WHERE state='DONE'").fetchone()[0]==4,"P09 batch ledger")
-        result=dict(format="audio-kg-p09-real-native-batch-result/1",scope="TWO_ADMITTED_REAL_SOURCES_CPU_ONLY_LIMITED",rows=results,order=order,controls=controls,actual_calls=4,cache_reopen_hits=4,gpu_calls=0,asr_calls=0,provider_calls=0,acceptedClaims=0)
+        c.need(db.execute("SELECT count(*) FROM sap_v2_trial_reservation WHERE state='DONE'").fetchone()[0]==2*len(rows),"P09 batch ledger")
+        result=dict(format="audio-kg-p09-real-native-batch-result/1",scope=result_scope,rows=results,order=order,controls=controls,actual_calls=2*len(rows),cache_reopen_hits=2*len(rows),gpu_calls=0,asr_calls=0,provider_calls=0,acceptedClaims=0)
         (root/"batch-result.json").write_bytes(c.canonical(result))
         print("P09_BATCH_ACTUAL",json.dumps(result,sort_keys=True),flush=True)
+        return result
     finally:db.close()
 if __name__=="__main__":
     w=P(sys.argv[1]);root=P(sys.argv[4]);c.need(root.parent.resolve()==w.resolve() and not root.exists(),"P09 fresh private batch root");root.mkdir(mode=0o700)
