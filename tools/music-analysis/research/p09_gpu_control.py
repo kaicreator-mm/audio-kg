@@ -128,6 +128,10 @@ def run(w,head,root):
 if __name__=="__main__":
     os.umask(0o077);run(P(sys.argv[1]),sys.argv[2],P(sys.argv[3]))
 
+def native_input_path(root,track_id):
+    c.need(sm.track_ids_ok([track_id]),"P09 admitted single track ID")
+    return P(root)/(track_id+".wav")
+
 def execute_stage(w,root,db,arm,anchor,src,source,child,expected_head,prepared_payload,prepared_terminal,pcm_root,*,put,read,authorize,verify_prepare):
     """Actual supervised GPU attempt in the caller's already opened arm.
     Reservation identity includes the real predecessor terminal and payload.
@@ -144,12 +148,12 @@ def execute_stage(w,root,db,arm,anchor,src,source,child,expected_head,prepared_p
     c.need(json.loads(prepared_terminal)["state"]=="DONE","P09 prepare terminal")
     ch=sha(child);z=json.loads(child);recipe=z["recipe_sha256"];cost=z["budget"]
     spec=json.loads(read(recipe))
-    c.need(z["stage"]=="demucs" and z["source"]==source and spec["config_sha256"]==CONFIG and spec["source"]==source and spec["clock"]==CLOCK and spec["model"]==cfg["gpu"]["demucs_whisper"]["models"]["models/955717e8-8726e21a.th"] and spec["selected_asr"]=="NOT_SELECTED" and spec["controller_sha256"]==c.file_sha(P(__file__)),"P09 GPU recipe")
+    c.need(z["stage"]=="demucs" and z["source"]==source and spec["stage"]=="demucs" and spec["config_sha256"]==CONFIG and spec["source"]==source and spec["clock"]==CLOCK and spec["model"]==cfg["gpu"]["demucs_whisper"]["models"]["models/955717e8-8726e21a.th"] and spec["selected_asr"]=="NOT_SELECTED" and spec["input_mapping"]=="AUTHENTICATED_NATIVE_F32_ROUND_NEAREST_PCM16" and spec["controller_sha256"]==c.file_sha(P(__file__)),"P09 GPU recipe")
     limits=cfg["limits"]["demucs"];c.need(cost["host_bytes"]>=limits["memory_max"] and cost["gpu_bytes"]>0 and cost["provider_calls"]==0,"P09 GPU budget")
     prepare_receipts=dict(payload=put(c.canonical(prepared_payload)),terminal=put(prepared_terminal))
     args=dict(read_blob=read,admit_arm=lambda x:x==arm)
     identity=sha(c.canonical(dict(arm_sha256=anchor,child_sha256=ch,recipe_sha256=recipe,prepare_receipts=prepare_receipts,source=source)))
-    work=root/"phase-demucs";prepared=root/"demucs-input.wav"
+    work=root/"phase-demucs";prepared=native_input_path(root,f["id"])
     c.need(not work.exists() and not prepared.exists(),"P09 GPU fresh attempt paths")
     work.mkdir(mode=0o700)
     def prepare_input():
