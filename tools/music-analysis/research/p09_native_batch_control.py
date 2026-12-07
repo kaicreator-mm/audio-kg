@@ -42,7 +42,20 @@ def run(w,head,evdir,root):
         rows.append(dict(path=path,source=source,clock=clock,costs={"prepare":dict(wall_seconds=100,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=70*1024**2,provider_calls=0),"mix_cpu":dict(wall_seconds=120,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=40*1024**2,provider_calls=0)},authority=dict(format="audio-kg-p09-local-scope/1",source=source,claim_comment=7471985771,original_admission=c.file_sha(old/"admission.json"),scope="LOCAL_LIMITED_NATIVE_CPU_BATCH_ONLY",provider_calls=0,acceptedClaims=0)))
     return run_batch(w,head,evdir,root,rows,authorize=lambda row:row in rows and c.file_sha(row["path"])==row["source"]["content_sha256"],arm_ref="P09-two-real-CPU-stage-major-v1",result_scope="TWO_ADMITTED_REAL_SOURCES_CPU_ONLY_LIMITED",slots=2,output_capacity=70*1024**2)
 
-def run_batch(w,head,evdir,root,rows,*,authorize,arm_ref,result_scope,slots,output_capacity,freeze_only=False,extra_assets=None):
+def batch_clock_gate(clock, *, geometry_profile="R81_STEREO", authority=None):
+    """Keep R8.1 default intact; only the explicit R8.2 dev canary may add mono."""
+    c.clock_check(clock)
+    rate,frames,channels=(clock[k] for k in ("sample_rate_hz","frame_count","source_channels"))
+    if geometry_profile=="R81_STEREO":
+        c.need(rate==44100 and channels==2 and frames>=20*rate,"P09 bounded historical input clock")
+    elif geometry_profile=="R82_DEV_CANARY":
+        c.need(rate==44100 and channels in (1,2) and 20*rate<=frames<=360*rate
+               and isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-dev-canary-scope/1"
+               and authority.get("clock")==clock and authority.get("ordinal") in (1,2,3,4)
+               and authority.get("acceptedClaims")==0,"P09 R8.2 bounded canary input")
+    else:raise ValueError("P09 geometry profile")
+
+def run_batch(w,head,evdir,root,rows,*,authorize,arm_ref,result_scope,slots,output_capacity,freeze_only=False,extra_assets=None,geometry_profile="R81_STEREO"):
     """Shared actual batch execution. Caller must authenticate fresh scope; freeze is not dispatch."""
     c.need(callable(authorize) and 1<=len(rows)<=4 and len({r["source"]["content_sha256"] for r in rows})==len(rows) and all(authorize(r) is True for r in rows),"P09 batch source authority")
     c.need(all(set(r["costs"])=={"prepare","mix_cpu"} and all(v["gpu_bytes"]==v["provider_calls"]==0 and v["host_bytes"]<=4*1024**3 and v["output_bytes"]<=output_capacity for v in r["costs"].values()) for r in rows),"P09 bounded CPU batch")
@@ -80,7 +93,8 @@ def run_batch(w,head,evdir,root,rows,*,authorize,arm_ref,result_scope,slots,outp
     for row in rows:
         path=row["path"];source=row["source"];s=source["content_sha256"];clock=row["clock"]
         rate,frames,channels=(clock[k] for k in ("sample_rate_hz","frame_count","source_channels"))
-        c.need(rate==44100 and channels==2 and frames>=20*rate and authorize(row) is True,"P09 bounded real input clock and authority")
+        batch_clock_gate(clock,geometry_profile=geometry_profile,authority=row["authority"])
+        c.need(authorize(row) is True,"P09 bounded real input authority")
         pcmroot=root/s;pcmroot.mkdir(mode=0o700)
         authority=put(c.canonical(row["authority"]))
         children={};scopes={};costs={}
