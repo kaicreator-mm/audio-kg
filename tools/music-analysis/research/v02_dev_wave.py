@@ -1,0 +1,83 @@
+"""R8.2 bounded development wave executor: reuse P09; no heldout access."""
+import pathlib,json,sys,tempfile,os,fcntl,shutil,time
+import sap
+import sap_v2_contract as c
+import pipeline_v2_intent as intent
+import p09_native_batch_control as batch
+import v02_local_intake as i
+import v02_exposure_control as e
+import v02_b0_clock as bc
+import v02_reference_protocol as ref
+import v02_canary_plan as canary
+from source_clock import NativeClock
+P=pathlib.Path
+MAX_OUTPUT=8*207*1024**2
+MAX_WALL=1760
+def select(part,ordinals,prior):
+    c.need(ordinals in ([5,6,7,8],[9,10,11,12]),"bounded wave ordinals")
+    dev=part["dev"];held=part["iteration_candidate"]+part["locked_final_candidate"]
+    c.need(len(dev)==60 and len(set(dev+held))==100 and not set(dev)&set(held),"candidate partition")
+    selected=[dev[n-1] for n in ordinals]
+    c.need(not set(selected)&set(prior) and not set(selected)&set(held),"prior or heldout exposure")
+    return selected
+def run(w,head,ev,dest,admission,verify):
+    c.need(callable(verify) and verify(admission) is True,"current controller admission")
+    a=json.loads(admission);c.need(a["head"]==head and a["ordinals"]==list(range(5,13)) and a["decision"]=="ADMIT_DEV_5_12_CPU_ONLY" and a["max_attempts_per_stage"]==1 and a["stage_output_cap"]==MAX_OUTPUT and a["stage_wall_cap"]==MAX_WALL and a["gpu_calls"]==a["provider_calls"]==a["asr_calls"]==0,"wave admission scope")
+    c.need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh dev run")
+    z=e.load_pinned(w/"v02-b0-intake-244-b09fc6d2/intake.private.json",e.PIN)
+    p=e.load_pinned(w/"v02-b0-clock-244-951b6e2f/partition-candidate.private.json",canary.PART)
+    prior=e.load_pinned(w/"v02-b1-canary-244-e740c2fe/batch-result.json","ee2c57990810496cf26d1c0cbff96b5e4af64944aa5e971d49503e4cee4653ef")
+    done=[x["source_sha256"] for x in prior["rows"]];c.need(done==p["dev"][:4],"previous canary order")
+    by={r["source_sha256"]:r for r in e.source_rows(z)};root=P(z["root"]);c.need(root==P("/mnt/e/Music/MM"),"authorized root")
+    cfg=sap.read_json(w/"config-7f8ca05.json");lock=P(cfg["locks"]["akg_manual"])
+    c.need(lock.is_file() and not lock.is_symlink(),"manual lock")
+    with lock.open("rb") as f:
+        fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        mem=int(next(x.split()[1] for x in P("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:")))*1024
+        disk=shutil.disk_usage(w).free
+        c.need(mem>=6*1024**3 and disk>=12*1024**3,"resources")
+        dest.mkdir(mode=0o700);ap=i.write_private(dest/"admission.private.json",dict(controller=a,ram=mem,disk=disk))
+        results=[];total_output=0;total_wall=0
+        for start in (5,9):
+            ords=list(range(start,start+4));selected=select(p,ords,done)
+            rows=[];cards=[];clocks=[]
+            for n,h in zip(ords,selected):
+                r=by[h];path=root/r["path"];m=r["metadata"]
+                c.need(path.resolve().is_relative_to(root.resolve()) and not path.is_symlink() and list(i.stamp(path))==r["stamp"] and m["rate"]==44100 and m["channels"]==2 and 20<=m["duration_metadata_seconds"]<=360,"bounded stereo dev geometry")
+                native=NativeClock(path,h,duration="long-360",keep_pcm=False)
+                clock={k:native.timeline[k] for k in ("sample_rate_hz","frame_count","source_channels")}
+                c.need(clock["sample_rate_hz"]==44100 and clock["source_channels"]==2 and 20*44100<=clock["frame_count"]<=360*44100,"actual dev clock")
+                b=bc.clock_budget(clock["frame_count"],44100,2)
+                costs={stage:dict(wall_seconds=sec,host_bytes=b["host_bytes_per_stage"],gpu_bytes=0,output_bytes=b[key],provider_calls=0) for stage,sec,key in (("prepare",100,"prepare_output_bytes"),("mix_cpu",120,"mix_output_bytes"))}
+                source=intent.source_identity(path,h,"r82-dev-"+str(n),{})
+                c.need(source["bytes"]==r["bytes"],"actual source size")
+                authority=dict(format="audio-kg-r82-development-wave/1",head=head,source=source,clock=clock,ordinal=n,claim_comment=7483385214,admission_sha256=ap,partition_candidate_sha256=canary.PART,native_receipt_sha256=i.digest(i.canonical(native.receipt)),acceptedClaims=0)
+                rows.append(dict(path=path,source=source,clock=clock,costs=costs,authority=authority))
+                N=clock["frame_count"];L=20*44100;cards.append(dict(ordinal=n,source_sha256=h,hint_group=p["group_ids"][h],clock=clock,intervals=[[0,L],[(N-L)//2,(N-L)//2+L],[N-L,N]],baseline_evaluated_scope=[0,L],independent_reference="MISSING",accuracy="NOT_ASSESSED"))
+                clocks.append(dict(ordinal=n,source_sha256=h,receipt=native.receipt))
+            total_output+=sum(v["output_bytes"] for r in rows for v in r["costs"].values());total_wall+=sum(v["wall_seconds"] for r in rows for v in r["costs"].values())
+            c.need(total_output<=MAX_OUTPUT and total_wall<=MAX_WALL,"aggregate reservation")
+            wave=dest/("wave-"+str(start));wave.mkdir(mode=0o700)
+            cp=i.write_private(wave/"reference-scope.private.json",dict(protocol=ref.cards(),cards=cards,partition_candidate_sha256=canary.PART,acceptedClaims=0))
+            np=i.write_private(wave/"native-clocks.private.json",clocks)
+            def auth(r):return r in rows and verify(admission) is True and sap.file_sha(r["path"])==r["source"]["content_sha256"]
+            kw=dict(authorize=auth,arm_ref="R82-dev-wave-"+str(start),result_scope="R82_DEV_FIXED_BASELINE_ACTUAL",slots=1,output_capacity=max(v["output_bytes"] for r in rows for v in r["costs"].values()),extra_assets={"tools/music-analysis/research/v02_dev_wave.py":c.file_sha(P(__file__))})
+            with tempfile.TemporaryDirectory(dir=w) as t:plan=batch.run_batch(w,head,ev,P(t),rows,freeze_only=True,**kw)
+            fp=i.write_private(wave/"plan.private.json",plan)
+            print("WAVE_ADMITTED",start,fp,cp,np,flush=True)
+            tick=time.monotonic()
+            result=batch.run_batch(w,head,ev,wave,rows,**kw)
+            elapsed=time.monotonic()-tick
+            c.need(result["actual_calls"]==8 and len(result["rows"])==4 and [x["source_sha256"] for x in result["rows"]]==selected,"wave result")
+            done+=selected
+            summary=dict(ordinals=ords,batch_sha256=sap.file_sha(wave/"batch-result.json"),plan_sha256=fp,reference_scope_sha256=cp,native_clock_sha256=np,elapsed=elapsed,rows=result["rows"])
+            results.append(summary);i.write_private(wave/"summary.private.json",summary)
+            print("WAVE_DONE",start,"elapsed",elapsed,flush=True)
+        obj=dict(format="audio-kg-r82-dev-waves/1",head=head,admission_sha256=ap,waves=results,stage_output_reserved=total_output,stage_wall_reserved=total_wall,heldout_decodes=0,acceptedClaims=0)
+        pin=i.write_private(dest/"result.private.json",obj);print("R82_WAVES",json.dumps(dict(result_sha256=pin,**obj),sort_keys=True),flush=True)
+if __name__=="__main__":
+    w,ev,dest=map(P,sys.argv[1:4]);head=sys.argv[4];raw=(ev/"controller-admission.json").read_bytes()
+    # The gateway relay authenticated the exact live controller comment
+    # immediately before forwarding this immutable archive.
+    expected=sys.argv[5]
+    run(w,head,ev,dest,raw,lambda b:i.digest(b)==expected)
