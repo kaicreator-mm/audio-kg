@@ -2,6 +2,9 @@
 
 状态 DRAFT planning authority index，2026-11-26，Issue #1/#3。为跨对话 Agent/LLM 恢复工作提供入口，不是第二事实源；具体约束以链接文档为准，历史方案以 Git history 为准。本索引按用户确认与研究建议分别记录，未完成 L1/L2 freeze。
 
+## 当前恢复入口：SAP v2 R8.1
+[R8.1 限定交付与累计经验索引](../architecture/v020/sap-v2/R81-CLOSEOUT-INDEX.md)；31/32 DONE，V02 条件暂缓，保留 #236。实际独立裁决、合并、原生 DAG 和后继边界以 #237/#242/#244 为准。不是新 Owner scope 或生产资格。
+
 | ID | 来源性质 | 讨论结论 | 权威位置 |
 |---|---|---|---|
 | D01 | 用户方向 | 先分析与计划，再逐步建设音乐及声乐知识图谱；不提前开发应用或训练模型 | [领域范围](knowledge-scope.md)、[计划](../implementation/knowledge-graph-plan.md) |
@@ -85,7 +88,7 @@ G04 R9限定独立PASS已合入；实际44/44，不是摘要43。以[验收候�
 Current phase is music processing, assetization, knowledge and data production only. [R2](../architecture/v020/sap-v2/TASK_DAG.md), [Pipeline implementation](../architecture/v020/sap-v2/PIPELINE-V2-IMPLEMENTATION.md), [SAP delivery and knowledge](../architecture/v020/sap-v2/SAP-V2-DELIVERY.md). R1 remains history; specialist model training/evaluation/adoption deferred. #236 unchanged.
 
 
-## #237 R7 Owner-approved output-driven implementation plan (current)
+## #237 R7 Owner-approved output-driven implementation plan (historical)
 R6 architecture/output/runtime accepted #237/7440467347; R7 implementation plan independently accepted #7440984197 at 87b11220981b71afa97136d8b26be4d6759f6923 / 9f636fe366ac74ff8d3710da566e106fe7d245c4, Owner approved #7441424476. [R7 frozen DAG](../architecture/v020/sap-v2/TASK_DAG.md), [methodology](../architecture/v020/sap-v2/PIPELINE-ENGINEERING-METHOD.md), [SAP v2](../architecture/v020/sap-v2/SAP-V2.md). Actual native 23/43 verified job job_01M93H54MZ008D9YBX2JFV30N7; R00–R04 #258–262; roots #238/#248. Prior R1–R6 planning checkpoints historical; R6 architecture and runtime unchanged. SAP-first, actual tool fitness, evidence reuse, bounded formal-tools and rolling specialization, separate qualification vs production intent; no student-model training/adoption, no empirical EXP claimed by freeze. #236 unchanged.
 
 
