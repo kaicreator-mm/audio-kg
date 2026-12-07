@@ -19,7 +19,7 @@ pins={(x["source_sha256"],x["build_id"],x["seal_sha256"]) for x in members}
 auth=lambda s,b,h:(s,b,h) in pins and s in paths
 kw=dict(purpose="TRAINING",authorize=auth,resolve_group=lambda s:dict(source_sha256=s,work_family=None,receipt_sha256=None),resolve_label=lambda _:None,resolve_rights=lambda _:None)
 v=d.build(root,members,**kw)
-assert v["candidates"] and not v["eligible"] and len(v["excluded"])==len(v["candidates"])
+assert len(v["candidates"])==56 and {x["task"] for x in v["missing"]}=={"LYRIC_ASR"} and not v["eligible"] and len(v["excluded"])==len(v["candidates"])
 assert d.build(root,list(reversed(members)),**kw)==v
 with tempfile.TemporaryDirectory() as t:
     p=P(t)/"candidate.json";sap.put_json(p,v);assert d.readback(root,members,sap.read_json(p),**kw)==v

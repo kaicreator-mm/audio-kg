@@ -74,11 +74,14 @@ def build(root,members,*,purpose,authorize,resolve_group,resolve_label,resolve_r
                 missing.append(dict(source_sha256=s,task=task,reason=rr["reason"] if rr else "NOT_AVAILABLE"));continue
             blob(role)
             selected=plan["selected"].get(role,[])
+            if role in ("acoustic","pitch","timbre"):
+                selected=[oid for oid in plan["numeric"] if observations[oid]["role"]==role]
+                sap.need(all(oid in quality["numeric_quality"] for oid in selected),"D01 numeric quality evidence")
             if not selected:
                 missing.append(dict(source_sha256=s,task=task,reason="NO_SELECTED_OBSERVATION"));continue
             for oid in selected:
                 obs=observations[oid];h0=obs["payload_sha256"];original(h0);original(obs["receipt_sha256"])
-                add(task,role,None,obs["interval"],"CANDIDATE" if role not in ("acoustic","pitch","timbre") else "MEASURED_SCOPE",[h0],[obs["receipt_sha256"]],dict(kind="selected_observation",id=oid))
+                add(task,role,None,obs["interval"],"CANDIDATE" if role not in ("acoustic","pitch","timbre") else "MEASURED_SCOPE",[h0],[obs["receipt_sha256"]],dict(kind="numeric_observation" if role in ("acoustic","pitch","timbre") else "selected_observation",id=oid))
         sap.need(authorize(s,b,h) is True,"D01 current authority")
     sap.need(len(candidates)==len({x["id"] for x in candidates}) and len(candidates)==len(eligible)+len(excluded),"D01 partition")
     body=dict(format="audio-kg-d01-task-manifests/1",purpose=purpose,source_count=len(members),groups=groups,candidates=candidates,eligible=eligible,excluded=excluded,missing=missing,training_executed=False,export_executed=False,acceptedClaims=0)
