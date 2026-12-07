@@ -88,6 +88,21 @@
         "exact_head": "c1b35df35822d47b383c4571235a38e931a1146a",
         "job": "job_01M98NZQDF00S4TWGM9MNRSD5V",
         "receipt": "95c7652351db2c621b8c4e7286f2cf4bc50208729dd4e06eb3d05f1be57e38ab"
+      },
+      {
+        "id": "R3_WHOLE_SEQUENCE",
+        "sources": 5,
+        "ordinals": [
+          41,
+          45,
+          49,
+          53,
+          57
+        ],
+        "exact_head": "f143cf8f67d6c6e29d52e2b92b351573693d8710",
+        "job": "job_01M98P7WWJ00MP95K0PXN777DM",
+        "receipt": "f1b07e47e06da67a6103f841120bda55da7a2e8f26a190855094a31504f9af2a",
+        "scope": "same whole retained PCM, exact legacy structures unchanged"
       }
     ]
   },
@@ -386,6 +401,49 @@
           "evidence": "V02-R3-WHOLE-STRUCTURE-ACTUAL-RESULT.json",
           "boundaries": 16,
           "component_seconds": 0.04590105000534095,
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      }
+    },
+    {
+      "id": "R82-EVAL-RECURRENCE-SEQUENCES-1",
+      "linked_capability": "CAP-P04-RECURRENCE@1",
+      "tool": "project recurrence sequences",
+      "version": "1",
+      "implementation": "pipelines/music-analysis/music_algorithms/recurrence_sequences.py",
+      "role": "uncapped pair diagnostics and contiguous repeat candidate",
+      "status": "LIMITED",
+      "scope": "same four-second profiles, cosine .95, >=3 blocks, nonoverlap",
+      "appropriate": "diagnose harmonic similarity saturation and candidate sequence lengths",
+      "not_appropriate": "independent section truth, repeated chorus identification",
+      "limitations": [
+        "large high-pair fractions on same five songs",
+        "sequence output cap hides candidate list length; uncapped counts retained",
+        "no independent reference"
+      ],
+      "observations": {
+        "R3_WHOLE_SEQUENCE": {
+          "evidence": "V02-R3-RECURRENCE-SEQUENCE-ACTUAL-RESULT.json",
+          "totals": {
+            "raw_cqt": {
+              "eligible_pairs": 7789,
+              "high_pairs": 4792,
+              "high_pair_fraction": 0.615226601617666,
+              "sequence_candidates": 555,
+              "max_sequence_blocks": 23,
+              "legacy_cap_truncated_sources": 5,
+              "sequence_cap_truncated_sources": 5
+            },
+            "raw_stft": {
+              "eligible_pairs": 7789,
+              "high_pairs": 5591,
+              "high_pair_fraction": 0.7178071639491591,
+              "sequence_candidates": 596,
+              "max_sequence_blocks": 24,
+              "legacy_cap_truncated_sources": 5,
+              "sequence_cap_truncated_sources": 4
+            }
+          },
           "independent_accuracy": "NOT_ASSESSED"
         }
       }

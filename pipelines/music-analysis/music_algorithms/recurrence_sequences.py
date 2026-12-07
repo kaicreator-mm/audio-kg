@@ -7,6 +7,9 @@ from .recurrence import block_profiles
 
 def observe(chroma,rate,hop,frames):
     A,spans,valid,block_frames=block_profiles(chroma,rate,hop,frames)
+    return observe_profiles(A,spans,valid,block_frames)
+
+def observe_profiles(A,spans,valid,block_frames):
     n=len(spans); tested=high=0; runs=[]; offsets=[]
     for d in range(3,n):
         flags=[]; count=eligible=0
