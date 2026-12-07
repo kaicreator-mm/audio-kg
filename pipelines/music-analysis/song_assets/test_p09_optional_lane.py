@@ -48,7 +48,10 @@ class OptionalLane(TrialBudget):
         with self.assertRaisesRegex(ValueError,"full child budget"):b.open_arm(self.db,raw,b.sha(raw),self.path,**self.arm_args())
     def test_optional_done_evidence_is_not_native_dependency(self):
         h=self.prep();sem,_=self.sem(h)
-        terminal=self.terminal(self.db,b.sha(b"4"),sem,"DONE",self.semantic_cost)
+        ev=self.put({"fixture":"semantic DONE","scope":"distinct optional receipt"})
+        terminal=b.finish(self.db,self.raw,self.anchor,self.path,b.sha(b"4"),b.sha(sem),"DONE",self.semantic_cost,ev,**self.arm_args(),verify_terminal=lambda _:True)
+        native_ev=self.put({"fixture":"DONE"})
+        self.assertNotEqual(ev,native_ev)
         self.blobs[json.loads(terminal)["evidence_sha256"]]=b"unavailable optional receipt"
         # Native stage must not consume the optional evidence. A consumer of
         # semantic results still has to independently verify its receipt.
