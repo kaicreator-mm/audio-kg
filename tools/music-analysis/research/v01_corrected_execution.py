@@ -15,7 +15,10 @@ def load(w):
     p=sap.read_json(f)
     c.need(p["head"]==PLAN_HEAD and p["old_ledger_sha256"]==cont.OLD_LEDGER and p["new_attempts"]==7,"V01 continuation scope")
     return p
+def actual_assets():
+    return {name:sap.file_sha(P(__file__).parent/name) for name in ("v01_corrected_execution.py","v01_historical_mix.py","v01_continuation_gate.py")}
 def admit(raw,plan,controller_head,controller_assets,verify):
+    c.need(controller_assets==actual_assets(),"V01 continuation controller bytes")
     expected=dict(format="audio-kg-v01-continuation-execution/1",plan_sha256=sap.digest(sap.canonical(plan)),plan_head=plan["head"],controller_head=controller_head,controller_assets=controller_assets,old_head=plan["old_head"],old_ledger_sha256=plan["old_ledger_sha256"],decision="ADMIT_SEVEN_TARGETED_CPU_STAGES",new_attempts=7,failed_stage_reattempts=1,gpu_calls=0,provider_calls=0,asr_calls=0)
     c.need(raw==sap.canonical(expected) and callable(verify) and verify(raw) is True,"V01 current continuation authority")
     return expected
