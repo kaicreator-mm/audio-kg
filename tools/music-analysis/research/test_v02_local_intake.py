@@ -9,7 +9,7 @@ class TestIntake(unittest.TestCase):
         self.assertEqual(v.norm("မြန်မာ"),"မြန်မာ")
         self.assertEqual(v.title_hint({}),"")
     def test_duplicate_and_history_collision(self):
-        old=next(iter(v.OLD));h="a"*64
+        old="9"*64;h="a"*64
         rows=[row(old,"song"),row(h,"S O N G",48000),row(h,"song"),row("b"*64,"other",duration=400),{"status":"INTAKE_FAILED"}]
         z=v.classify(rows,[row(old,"song")])
         self.assertEqual(z["distinct_new_content_candidates"],2)
