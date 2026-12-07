@@ -11,7 +11,7 @@ import pipeline_v2_trial_invoke as inv
 import pipeline_v2_intent as intent
 import p09_native_mix as native
 import pipeline_v2_stem_assets as stems
-import s04_final_evidence as final
+import p09_delivery_controller as controller
 import unified
 from knowledge_consumption import integrity
 P=pathlib.Path;sha=b.sha
@@ -77,11 +77,11 @@ def recover(root,path,receipt,receipt_sha,*,authorize):
         c.need(prev==head and reserved==arm["budget"],"P09 recovery aggregate head/budget")
     finally:db.close()
     s=z["delivery"]["seal"];package=root/"delivery/published"/source_sha/s["build_id"]
-    view=final.open_result(package,source_sha,s["build_id"],s["seal_sha256"],authorize=lambda a,bb,h:(a,bb,h)==(source_sha,s["build_id"],s["seal_sha256"]) and authorize(source_sha,anchor,receipt_sha) is True)
+    view=controller.open_native(root/"delivery",s,authorize=lambda a,bb,h:(a,bb,h)==(source_sha,s["build_id"],s["seal_sha256"]) and authorize(source_sha,anchor,receipt_sha) is True)
     db=sap.ro(root/"delivery/catalog.sqlite")
     try:
         import catalog
-        hits=catalog.lookup(db,"song_knowledge",limit=200)
+        hits=[x for x in catalog.lookup(db,"song_knowledge",limit=200) if (x["content_sha256"],x["build_id"])==(source_sha,s["build_id"])]
         c.need(len(hits)==z["delivery"]["knowledge_queries"] and all(catalog.resolve(db,source_sha,s["build_id"],x["part_id"])==package for x in hits),"P09 recovery catalog")
     finally:db.close()
     return dict(format="audio-kg-p09-detached-recovery/1",source_sha256=source_sha,arm_sha256=anchor,receipt_sha256=receipt_sha,terminal_sha256=z["terminal_sha256"],reservation_head=head,

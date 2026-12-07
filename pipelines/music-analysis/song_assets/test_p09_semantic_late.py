@@ -9,6 +9,7 @@ import s03_indexed_successor as s03
 import pipeline_v2_trial_budget as b
 import p09_semantic_late as late
 import catalog
+import p09_delivery_controller as controller
 from source_clock import NativeClock
 from test_p09_semantic_reservation import SemanticReservation
 
@@ -65,6 +66,16 @@ class Late(SemanticReservation):
         self.assertEqual(a["package"][0]["summary_json"]["sap_v2_output"],q["package"][0]["summary_json"]["sap_v2_output"])
         actual={x["id"]:x for x in q["artifact"]}
         self.assertTrue(all(actual[v["id"]]==v for v in a["artifact"] if v["id"]!="build-plan"))
+        # Simulate retirement after publish and before catalog registration.
+        # The real controller must recover the exact existing successor.
+        auth_result=lambda s,bid,h:(s,bid,h)==(source,seal["build_id"],anchor)
+        self.assertEqual(controller.open_native(self.root,seal,authorize=auth_result)["status"],"PARTIAL")
+        with self.assertRaises(ValueError):controller.open_native(self.root,seal,authorize=lambda *a:False)
+        with self.assertRaises(ValueError):controller.continue_late(self.root,seal,self.path,native,contract,prod,authorize=auth_result,consume_current=lambda:consume(authorize_import=lambda *a:False))
+        self.assertFalse((self.root/"catalog.sqlite").exists())
+        self.assertEqual(controller.continue_late(self.root,seal,self.path,native,contract,prod,authorize=auth_result,consume_current=consume),receipt)
+        self.assertEqual(controller.continue_late(self.root,seal,self.path,native,contract,prod,authorize=auth_result,consume_current=consume),receipt)
+        self.assertEqual(before,{p:c.file_sha(parent/p) for p in sap.inventory(parent)})
         db=sqlite3.connect(self.root/"catalog.sqlite")
         try:
             self.assertEqual(len(catalog.reconcile(db,out)),2)

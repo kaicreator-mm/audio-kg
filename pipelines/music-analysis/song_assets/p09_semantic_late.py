@@ -20,11 +20,11 @@ def consume(db,arm,anchor,child,child_sha,bundle,request_sha,response,response_s
     c.need(row is not None and row[2]=="DONE" and row[3] is not None,"P09 late semantic not DONE")
     rh,raw,_,term=row;rr=json.loads(raw);tt=json.loads(term)
     c.need(b.sha(raw)==rh and rr["arm_sha256"]==anchor and rr["child_sha256"]==child_sha and rr["identity_sha256"]==ident and rr["stage"]=="semantic","P09 late reservation binding")
-    c.need(tt["reservation_sha256"]==rh and tt["state"]=="DONE" and tt["observed"] is not None and all(b.budget(tt["observed"])[k]<=rr["reserved"][k] for k in b.KEYS),"P09 late terminal binding")
+    c.need(tt["reservation_sha256"]==rh and tt["state"]==tt["requested_state"]=="DONE" and tt["observed"] is not None and all(b.budget(tt["observed"])[k]<=rr["reserved"][k] for k in b.KEYS),"P09 late terminal binding")
     c.need(callable(verify_terminal) and verify_terminal(term) is True,"P09 late terminal authority")
     ev=read_blob(tt["evidence_sha256"])
     expected=c.canonical(dict(format="audio-kg-p09-semantic-return/1",binding_sha256=ident,request_sha256=request_sha,response_sha256=response_sha))
-    c.need(ev==expected and b.sha(ev)==tt["evidence_sha256"] and b.sha(response)==response_sha,"P09 late response evidence")
+    c.need(ev==expected and b.sha(ev)==tt["evidence_sha256"] and b.sha(response)==response_sha and len(response)<=tt["observed"]["output_bytes"],"P09 late response evidence")
     data,roles=manual.evidence_payloads(bundle,response,request_sha,response_sha,*args,authorize_import=authorize_import,**opts)
     return dict(binding=binding,reservation_sha256=rh,terminal_sha256=b.sha(term),response_sha256=response_sha,roles=roles,acceptedClaims=0),data
 
@@ -72,7 +72,7 @@ def readback(parent,seal,dest,contract,producer,*,authorize_parent,consume_curre
     result,data=consume_current()
     desc,sums,parts,out,record=projection(parent,seal,producer,result,data,authorize_parent=authorize_parent)
     for a in desc["artifacts"]:
-        f=sap.safe(dest,a["path"]);c.need(f.stat().st_size==a["bytes"] and b.sha(f.read_bytes())==a["sha256"],"P09 late successor bytes")
+        f=sap.safe(dest,a["path"]);c.need(f.stat().st_size==a["bytes"] and c.file_sha(f)==a["sha256"],"P09 late successor bytes")
     c.need(sap.inventory(dest)-{"seal.json"}=={a["path"] for a in desc["artifacts"]}|{"manifest.sqlite","manifest.md"},"P09 late inventory")
     with tempfile.TemporaryDirectory(prefix="p09-late-expected-") as td:
         q=P(td);shutil.copyfile(parent/"metadata.json",q/"metadata.json");bid=sap.index(q,desc,sums,parts,contract)

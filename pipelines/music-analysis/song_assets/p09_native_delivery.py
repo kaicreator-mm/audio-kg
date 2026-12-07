@@ -13,7 +13,7 @@ import s03_indexed_successor as s03
 import s03_interval_assets as intervals
 import k01_indexed_successor as k01
 import s04_publication as pub
-import s04_final_evidence as final
+import p09_delivery_controller as controller
 from source_clock import NativeClock
 from p09_native_mix import restore,sha
 P=pathlib.Path
@@ -100,7 +100,7 @@ def deliver(root,pcm_root,source_path,source,prepared,mix,prepare_terminal,mix_t
     pins={i:k[i] for i in ("build_id","manifest_sqlite_sha256","manifest_md_sha256")}
     sealed,seal=pub.publish(d,out,pins,verify_stage=lambda path,e:path==d and e==pins and reopen()==k)
     c.need(pub.publish(d,out,pins,verify_stage=lambda path,e:path==d and e==pins and reopen()==k)==(sealed,seal),"P09 exact publication reuse")
-    v=final.open_result(sealed,seal["source_sha256"],seal["build_id"],seal["seal_sha256"],authorize=lambda a,b,h:authorize_source(source) is True and (a,b,h)==(seal["source_sha256"],seal["build_id"],seal["seal_sha256"]))
+    v=controller.open_native(root,seal,authorize=lambda a,b,h:authorize_source(source) is True and (a,b,h)==(seal["source_sha256"],seal["build_id"],seal["seal_sha256"]))
     c.need(all(v["roles"][r]["status"]=="NOT_RUN" for r in (("lyrics","review","adaptation","notes","pitch","timbre") if extra is None else ("lyrics","review","adaptation"))),"P09 unavailable lane")
     bundle=(sealed/"evidence/s03-relations.json").read_bytes();rows=json.loads(bundle)["intervals"]
     render=None
