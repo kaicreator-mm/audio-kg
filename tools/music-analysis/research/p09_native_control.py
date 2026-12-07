@@ -91,8 +91,8 @@ def run(w,head,evdir,root,with_stems=False,aggregate=False):
             recipes.append(recipe);costs.append(cost);scope.append(sc)
         for p in (gpu.__file__,sfstage.__file__):
             q=P(p);assets[str(q.relative_to(ROOT))]=c.file_sha(q)
-    hashes=[sha(x) for x in children]
-    arm=c.canonical(dict(format=b.P09_FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="P09-one-real-aggregate-v1" if aggregate else "P09-one-real-native-local-v1",authority_sha256=authority,children=hashes,budget={k:sum(v[k] for v in costs) for k in b.KEYS}))
+    hashes=[put(x) for x in children]
+    arm=c.canonical(dict(format=b.AGGREGATE_FORMAT if aggregate else b.P09_FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="P09-one-real-aggregate-v1" if aggregate else "P09-one-real-native-local-v1",authority_sha256=authority,children=hashes,budget={k:sum(v[k] for v in costs) for k in b.KEYS}))
     anchor=sha(arm);dbpath=root/"unified.sqlite";db=unified.open_db(dbpath);b.initialize(db);b.open_arm(db,arm,anchor,path,read_blob=read,admit_arm=lambda x:x==arm)
     actual=[];payloads=[];terms=[];inputs=[];neg=[]
     evidence=[bh,ix,rh]
