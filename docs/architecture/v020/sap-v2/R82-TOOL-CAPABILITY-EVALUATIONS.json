@@ -55,6 +55,24 @@
         ],
         "job": "job_01M98HTX0W00ZVV0JZTRZ8ZWZF",
         "receipt": "be159953cf66260bf82691c69223290799700b752e758bb4efff845a4568b321"
+      },
+      {
+        "id": "B3_FULL",
+        "planned_sources": 20,
+        "sources": 18,
+        "failed_ordinals": [
+          46,
+          47
+        ],
+        "intervals": 28,
+        "first_intervals": 18,
+        "representative_intervals": 10,
+        "input_heads": [
+          "0ca321d4302e1e5b02b37862b14fe9e207029e54",
+          "d6fedc30a2434e5016208f27402ab8965f9a8db8"
+        ],
+        "receipt": "836f9a449359224458fa0b6a1d6e1384fd470ad4aa632a8bd2accb73505291b2",
+        "local_execution_comment": 7488553277
       }
     ]
   },
@@ -98,6 +116,12 @@
           "representative_seconds": 200,
           "independent_accuracy": "NOT_ASSESSED",
           "evidence": "V02-B2-FULL-CAPABILITY-FEEDBACK.json"
+        },
+        "B3_FULL": {
+          "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
+          "first": 0.3333333333333333,
+          "representative": 0.18,
+          "independent_accuracy": "NOT_ASSESSED"
         }
       },
       "limitations": [
@@ -158,6 +182,12 @@
           "representative_seconds": 200,
           "independent_accuracy": "NOT_ASSESSED",
           "evidence": "V02-B2-FULL-CAPABILITY-FEEDBACK.json"
+        },
+        "B3_FULL": {
+          "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
+          "first": 0.42777777777777776,
+          "representative": 0.24999988662131517,
+          "independent_accuracy": "NOT_ASSESSED"
         }
       },
       "limitations": [
@@ -201,6 +231,12 @@
           "representative_seconds": 200,
           "independent_accuracy": "NOT_ASSESSED",
           "evidence": "V02-B2-FULL-CAPABILITY-FEEDBACK.json"
+        },
+        "B3_FULL": {
+          "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
+          "first": 0.3020554394211388,
+          "representative": 0.20469038194444444,
+          "independent_accuracy": "NOT_ASSESSED"
         }
       },
       "limitations": [
@@ -233,6 +269,46 @@
           "hpss_seconds": 8.152148745022714,
           "peak_individual_rss": 483180544,
           "evidence": "V02-R2-HPSS-ACTUAL-RESULT.json"
+        },
+        "B3_FULL": {
+          "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
+          "first": {
+            "cqt": 0.5,
+            "stft": 0.5388888888888889
+          },
+          "representative": {
+            "cqt": 0.29,
+            "stft": 0.3699998866213152
+          },
+          "first_cqt_pair": {
+            "both_abstain": 178,
+            "both_agree": 118,
+            "both_conflict": 0,
+            "left_only": 2,
+            "right_only": 62
+          },
+          "first_stft_pair": {
+            "both_abstain": 160,
+            "both_agree": 148,
+            "both_conflict": 0,
+            "left_only": 6,
+            "right_only": 46
+          },
+          "representative_cqt_pair": {
+            "both_abstain": 136,
+            "both_agree": 30,
+            "both_conflict": 0,
+            "left_only": 6,
+            "right_only": 28
+          },
+          "representative_stft_pair": {
+            "both_abstain": 124.00002267573696,
+            "both_agree": 47.999977324263035,
+            "both_conflict": 0,
+            "left_only": 2,
+            "right_only": 26
+          },
+          "independent_accuracy": "NOT_ASSESSED"
         }
       },
       "limitations": [
@@ -547,6 +623,305 @@
       "evidence": "V02-R2-HPSS-ACTUAL-RESULT.json",
       "scope": "six matched selected development intervals",
       "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "R82-COMBO-R3-RAW-FUSION-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1"
+      ],
+      "implementation": "tools/music-analysis/research/v02_candidate_fusion.py",
+      "evidence": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json",
+      "scope": "development retained row counterfactual",
+      "independent_accuracy": "NOT_ASSESSED",
+      "actual_B3_replay": {
+        "evidence": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json",
+        "receipt": "1f6bf8f6b9f96e6660c6965d0141e280b0dfa3de320139e85f2f9a0d2e68299e",
+        "scope": "development retained row counterfactual",
+        "first": {
+          "coverage": 0.5277777777777778,
+          "candidate_seconds": 190
+        },
+        "representative": {
+          "coverage": 0.29999988662131516,
+          "candidate_seconds": 59.999977324263035
+        }
+      }
+    },
+    {
+      "id": "R82-COMBO-R3-GAP-HPSS-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1",
+        "R82-EVAL-HPSS-1"
+      ],
+      "implementation": "tools/music-analysis/research/v02_cost_policy.py",
+      "evidence": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json",
+      "scope": "development retained row counterfactual",
+      "independent_accuracy": "NOT_ASSESSED",
+      "actual_B3_replay": {
+        "evidence": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json",
+        "receipt": "1f6bf8f6b9f96e6660c6965d0141e280b0dfa3de320139e85f2f9a0d2e68299e",
+        "scope": "development retained row counterfactual",
+        "first": [
+          {
+            "added_candidate_seconds": 0,
+            "budget": 0,
+            "calls": 0,
+            "candidate_seconds": 190,
+            "counterfactual_avoided_component_seconds": 16.66789702413371,
+            "counterfactual_component_seconds": 0,
+            "coverage": 0.5277777777777778,
+            "eligible": 17,
+            "missed_gap_fill_seconds": 52,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "NONE",
+            "selected": []
+          },
+          {
+            "added_candidate_seconds": 40,
+            "budget": 9,
+            "calls": 9,
+            "candidate_seconds": 230,
+            "counterfactual_avoided_component_seconds": 8.298411998111987,
+            "counterfactual_component_seconds": 8.36948502602172,
+            "coverage": 0.6388888888888888,
+            "eligible": 17,
+            "missed_gap_fill_seconds": 12,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "HALF_INTERVAL_BUDGET",
+            "selected": [
+              [
+                55,
+                0
+              ],
+              [
+                41,
+                0
+              ],
+              [
+                53,
+                0
+              ],
+              [
+                56,
+                0
+              ],
+              [
+                44,
+                0
+              ],
+              [
+                50,
+                0
+              ],
+              [
+                57,
+                0
+              ],
+              [
+                42,
+                0
+              ],
+              [
+                52,
+                0
+              ]
+            ]
+          },
+          {
+            "added_candidate_seconds": 52,
+            "budget": 18,
+            "calls": 17,
+            "candidate_seconds": 242,
+            "counterfactual_avoided_component_seconds": 0.9043662100157235,
+            "counterfactual_component_seconds": 15.763530814117985,
+            "coverage": 0.6722222222222223,
+            "eligible": 17,
+            "missed_gap_fill_seconds": 0,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "ALL_GAPS",
+            "selected": [
+              [
+                55,
+                0
+              ],
+              [
+                41,
+                0
+              ],
+              [
+                53,
+                0
+              ],
+              [
+                56,
+                0
+              ],
+              [
+                44,
+                0
+              ],
+              [
+                50,
+                0
+              ],
+              [
+                57,
+                0
+              ],
+              [
+                42,
+                0
+              ],
+              [
+                52,
+                0
+              ],
+              [
+                49,
+                0
+              ],
+              [
+                54,
+                0
+              ],
+              [
+                59,
+                0
+              ],
+              [
+                51,
+                0
+              ],
+              [
+                45,
+                0
+              ],
+              [
+                48,
+                0
+              ],
+              [
+                58,
+                0
+              ],
+              [
+                60,
+                0
+              ]
+            ]
+          }
+        ],
+        "representative": [
+          {
+            "added_candidate_seconds": 0,
+            "budget": 0,
+            "calls": 0,
+            "candidate_seconds": 59.999977324263035,
+            "counterfactual_avoided_component_seconds": 9.1993164519954,
+            "counterfactual_component_seconds": 0,
+            "coverage": 0.29999988662131516,
+            "eligible": 10,
+            "missed_gap_fill_seconds": 42,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "NONE",
+            "selected": []
+          },
+          {
+            "added_candidate_seconds": 24,
+            "budget": 5,
+            "calls": 5,
+            "candidate_seconds": 83.99997732426303,
+            "counterfactual_avoided_component_seconds": 4.568207233998692,
+            "counterfactual_component_seconds": 4.631109217996709,
+            "coverage": 0.41999988662131515,
+            "eligible": 10,
+            "missed_gap_fill_seconds": 18,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "HALF_INTERVAL_BUDGET",
+            "selected": [
+              [
+                41,
+                1
+              ],
+              [
+                53,
+                1
+              ],
+              [
+                57,
+                1
+              ],
+              [
+                57,
+                2
+              ],
+              [
+                45,
+                2
+              ]
+            ]
+          },
+          {
+            "added_candidate_seconds": 42,
+            "budget": 10,
+            "calls": 10,
+            "candidate_seconds": 101.99997732426303,
+            "counterfactual_avoided_component_seconds": 0,
+            "counterfactual_component_seconds": 9.1993164519954,
+            "coverage": 0.5099998866213151,
+            "eligible": 10,
+            "missed_gap_fill_seconds": 0,
+            "observed_supplemental_contradiction_seconds": 4,
+            "policy": "ALL_GAPS",
+            "selected": [
+              [
+                41,
+                1
+              ],
+              [
+                53,
+                1
+              ],
+              [
+                57,
+                1
+              ],
+              [
+                57,
+                2
+              ],
+              [
+                45,
+                2
+              ],
+              [
+                41,
+                2
+              ],
+              [
+                53,
+                2
+              ],
+              [
+                45,
+                1
+              ],
+              [
+                49,
+                1
+              ],
+              [
+                49,
+                2
+              ]
+            ]
+          }
+        ]
+      }
     }
   ],
   "operational_failures": [
@@ -558,6 +933,17 @@
       "reason": "BlockingIOError EAGAIN on akg_manual before new batch destination creation",
       "reprobe": "job_01M98HAC5H00AVE022QBZSF7TJ",
       "classification": "scheduler contention, not tool failure"
+    },
+    {
+      "job": "job_01M98JETHC00HD4CRFA8W2WTSG",
+      "status": "FAILED_STRICT_DECODE",
+      "ordinals": [
+        46,
+        47
+      ],
+      "classification": "input decode failure, not algorithm failure",
+      "recovery_comment": 7488553277,
+      "source_replacement": false
     }
   ],
   "feedback_projection": {
@@ -591,6 +977,50 @@
       "sqlite_sha256": "66979857d828c2f2f41b968030b9aead4d0f4af9df35d858dfe670b6d4e6bb61",
       "job": "job_01M98HTX0W00ZVV0JZTRZ8ZWZF",
       "status": "PASS_SCOPED"
+    },
+    "B3": {
+      "status": "PASS_SCOPED_ACTUAL",
+      "receipt": "836f9a449359224458fa0b6a1d6e1384fd470ad4aa632a8bd2accb73505291b2",
+      "sqlite_sha256": "c5698ec6816a8b3c8917e2e4626c8e406660ec0ebefa4ffb5a0cc1235b098006",
+      "sqlite_rows": [
+        28,
+        140,
+        700,
+        112
+      ],
+      "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
+      "replay": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json"
     }
-  }
+  },
+  "r3_evaluators": [
+    {
+      "id": "R82-EVAL-REFERENCE-SCORE-1",
+      "status": "IMPLEMENTED_SYNTHETIC_TESTED",
+      "implementation": {
+        "path": "tools/music-analysis/research/v02_reference_score.py",
+        "blob": "59d12f34420b2563356a821cd230bdc947386c82"
+      },
+      "evidence": {
+        "kind": "SYNTHETIC_KNOWN_ANSWER",
+        "tests": 7,
+        "test_blob": "727c2cd5c99a06b4840848a1af441e284ee2f5ce"
+      },
+      "pending": "actual independent reference"
+    },
+    {
+      "id": "R82-EVAL-BEAT-REFERENCE-SCORE-1",
+      "status": "IMPLEMENTED_SYNTHETIC_TESTED",
+      "implementation": {
+        "path": "tools/music-analysis/research/v02_beat_reference_score.py",
+        "blob": "b42ee17305336670bc2d87a7fdd3493d8a92ca2d"
+      },
+      "evidence": {
+        "kind": "SYNTHETIC_KNOWN_ANSWER",
+        "tests": 8,
+        "exhaustive_dp_pairs": 1024,
+        "test_blob": "028f874b2979a869d003987805fce98faa16c913"
+      },
+      "pending": "actual authorized frozen reference and same-scope prediction event receipt binding"
+    }
+  ]
 }
