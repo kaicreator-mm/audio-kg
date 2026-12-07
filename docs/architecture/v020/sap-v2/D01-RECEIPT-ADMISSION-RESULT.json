@@ -1,0 +1,124 @@
+{
+  "format": "audio-kg-d01-receipt-admission-result/1",
+  "status": "PASS_SCOPED_RECEIPT_GATE_PRIVATE_CANDIDATE_DELIVERY_ELIGIBILITY_BLOCKED",
+  "claim": "#241/7473198842",
+  "tested_head": "0309749c0b247d446d5093ae200e84cc949a344b",
+  "tested_tree": "2fecd1df3f51b67a47978643d4b0b8d2ab81ac3c",
+  "exact_files": 250,
+  "syntax": "PASS",
+  "unit_tests": {
+    "passed": 8,
+    "total": 8,
+    "positive_constructed": 1,
+    "negative": 7
+  },
+  "jobs": {
+    "actual": "job_01M97J46WZ002ZCXP4YCKYYYMH",
+    "fast_forward": "job_01M97J5YBE006SWN5F0A2XWSAD",
+    "exit_codes": [
+      0,
+      0
+    ]
+  },
+  "result": {
+    "acceptedClaims": 0,
+    "by_task": {
+      "ACOUSTIC": 2,
+      "ACTIVITY": 2,
+      "AUDIO_SEGMENT": 36,
+      "CREATIVE_PLAN": 2,
+      "F0": 2,
+      "HARMONY": 2,
+      "NOTE": 2,
+      "RHYTHM": 2,
+      "SEMANTIC_REVIEW": 2,
+      "STRUCTURE": 2,
+      "TIMBRE": 2
+    },
+    "candidates": 56,
+    "controls": [
+      "evaluation_unsupported",
+      "private_persisted_readback",
+      "reverse_order",
+      "persisted_readback",
+      "constructed_rights_not_override",
+      "duplicate_source",
+      "denied_authority",
+      "tampered_manifest"
+    ],
+    "eligible": 0,
+    "excluded": 56,
+    "manifest_sha256": "149bbb35920605c6b8e9e85a9ef8b61b2e3fc94779ad100ca0afc2ea194e9a82",
+    "missing": {
+      "LYRIC_ASR": 2
+    },
+    "renders": [
+      {
+        "acceptedClaims": 0,
+        "bytes": 581720,
+        "channels": 2,
+        "clock": {
+          "frame_count": 8006796,
+          "sample_rate_hz": 44100,
+          "source_channels": 2
+        },
+        "frames": 72704,
+        "interval": [
+          61440,
+          134144
+        ],
+        "interval_id": "s03-051c002d95b884f87a764e0c2063f13aa62175fb408ab90c",
+        "pcm_sha256": "7a4a99f9b14db72300c055c4173dbba5d68c1bfdb5f8205d38df8c329208f4fb",
+        "sample_equal": true,
+        "scope": "INTERNAL_DECODED_MIX_REFERENCE_ONLY",
+        "source_sha256": "8db8c65d6ab0da941ee0072e2a9d0599c3a1bb88464cc239d207475e0cc129e7",
+        "wav_sha256": "69ef77a1694fc555743b89548e467955f28e3f0db590a794e9bc9bd06fff786a"
+      },
+      {
+        "acceptedClaims": 0,
+        "bytes": 1409112,
+        "channels": 2,
+        "clock": {
+          "frame_count": 8076651,
+          "sample_rate_hz": 44100,
+          "source_channels": 2
+        },
+        "frames": 176128,
+        "interval": [
+          0,
+          176128
+        ],
+        "interval_id": "s03-f54bfb29e7c32a18322b550d64d3fe6c8b7fb717aaf590b6",
+        "pcm_sha256": "339718febdba473f247e87f6f19aa6fdedf398191b175f232851ed61376392fd",
+        "sample_equal": true,
+        "scope": "INTERNAL_DECODED_MIX_REFERENCE_ONLY",
+        "source_sha256": "435c7489fef80c1482479bfbedb08463df9eebc95ba20cebfd0f49ba6908e375",
+        "wav_sha256": "1661ede7f1c05d756988e27414166db6abc2e0de6ecaf98d693005f62ff0528d"
+      }
+    ],
+    "retained_eligible_sha256": "884dc782d663913f6c6f677013da7cf2356367c0385cf4022ef4a42d192bfa8e",
+    "retained_manifest_sha256": "72072952bac7873411a747b4c162e54e06af6363b38306f55b78186c7349fbae",
+    "sources": 2
+  },
+  "retention": {
+    "relative_root": "d01-task-data-241-0309749c",
+    "host_scope": "original private source-local CPU runtime",
+    "files": [
+      "candidate-manifest.json",
+      "eligible-manifest.json",
+      "playback-receipts.json"
+    ],
+    "mode": "0700 directory, 0600 files",
+    "audio_export": false
+  },
+  "corrections": [
+    "Existing SAP rights enum is PERMITTED, not ALLOWED; no evaluation rights field.",
+    "Shape-only resolver insufficient; exact canonical receipt bytes and current trusted authority required; purpose receipt binds exact label and package grant."
+  ],
+  "limitations": [
+    "Positive eligibility gate is a constructed unit fixture, not a real rights grant or sealed positive SAP end-to-end qualification. Actual sources UNKNOWN, no verified labels/work family/rights, zero eligible.",
+    "Metadata-only private retention, not external dataset delivery; two sample-equal render checks, no training/export/GPU/provider, no new DSP except playback decode.",
+    "Caller must provide trustworthy current authority resolver; no external real authority provider qualified. CI NOT_RUN, independent acceptance pending."
+  ],
+  "acceptedClaims": 0
+}
