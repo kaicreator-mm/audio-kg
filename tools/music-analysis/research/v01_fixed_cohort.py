@@ -33,7 +33,7 @@ def scope(w):
         retained.append({k:a[k] for k in ("source_sha256","build_id","seal_sha256")})
     c.need({x["source_sha256"] for x in retained}==allowed,"V01 retained set")
     prep=read(i/"remaining-four-preparation.private.json","c6fb69fca0d935b6d6d27842794e639503598a7fdf18d97803d19f80180895f6")
-    rows=read(i/"receipt.private.json","75f13c9d8966b7fd08c2b083a7d9004c612218ae30c2e63519e4ba14")["rows"]
+    rows=read(i/"receipt.private.json","75f13c9d8966b7fd08c2b083a7d9004c612218ae30c2ac4a30c2e63519e4ba14")["rows"]
     clocks=read(i/"clock-preflight.private.json","e25d59c08b0017c9d82f34d6b4923743efa388161428ee2c428d77bf13286ff0")["rows"]
     loaders=read(i/"loader-preflight.private.json","e2cde881b8ac820c9f4246f58d00ff1d339561ba26f844a560be6368395711f3")["rows"]
     c.need(len(rows)==len(clocks)==len(loaders)==4,"V01 intake count")
