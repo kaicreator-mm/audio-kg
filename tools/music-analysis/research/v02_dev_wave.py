@@ -14,7 +14,7 @@ P=pathlib.Path
 MAX_OUTPUT=8*207*1024**2
 MAX_WALL=1760
 def select(part,ordinals,prior):
-    c.need(ordinals in ([5,6,7,8],[9,10,11,12]),"bounded wave ordinals")
+    c.need(ordinals in ([5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19,20]),"bounded wave ordinals")
     dev=part["dev"];held=part["iteration_candidate"]+part["locked_final_candidate"]
     c.need(len(dev)==60 and len(set(dev+held))==100 and not set(dev)&set(held),"candidate partition")
     selected=[dev[n-1] for n in ordinals]
@@ -22,12 +22,21 @@ def select(part,ordinals,prior):
     return selected
 def run(w,head,ev,dest,admission,verify):
     c.need(callable(verify) and verify(admission) is True,"current controller admission")
-    a=json.loads(admission);c.need(a["head"]==head and a["ordinals"]==list(range(5,13)) and a["decision"]=="ADMIT_DEV_5_12_CPU_ONLY" and a["max_attempts_per_stage"]==1 and a["stage_output_cap"]==MAX_OUTPUT and a["stage_wall_cap"]==MAX_WALL and a["gpu_calls"]==a["provider_calls"]==a["asr_calls"]==0,"wave admission scope")
+    a=json.loads(admission)
+    scopes={"ADMIT_DEV_5_12_CPU_ONLY":(5,13),"ADMIT_DEV_13_20_CPU_ONLY":(13,21)}
+    c.need(a["decision"] in scopes,"development wave scope")
+    lo,hi=scopes[a["decision"]]
+    c.need(a["head"]==head and a["ordinals"]==list(range(lo,hi)) and a["max_attempts_per_stage"]==1 and a["stage_output_cap"]==MAX_OUTPUT and a["stage_wall_cap"]==MAX_WALL and a["gpu_calls"]==a["provider_calls"]==a["asr_calls"]==0,"wave admission scope")
     c.need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh dev run")
     z=e.load_pinned(w/"v02-b0-intake-244-b09fc6d2/intake.private.json",e.PIN)
     p=e.load_pinned(w/"v02-b0-clock-244-951b6e2f/partition-candidate.private.json",canary.PART)
     prior=e.load_pinned(w/"v02-b1-canary-244-e740c2fe/batch-result.json","ee2c57990810496cf26d1c0cbff96b5e4af64944aa5e971d49503e4cee4653ef")
     done=[x["source_sha256"] for x in prior["rows"]];c.need(done==p["dev"][:4],"previous canary order")
+    if lo==13:
+        prev=e.load_pinned(w/"v02-b1-dev-5-12-244-4a9d3bf0/result.private.json","869daa8a633b2a0e582df5bf503a46f2d00a26b06518997d7412685fedfcb4c8")
+        for wave in prev["waves"]:
+            done.extend(x["source_sha256"] for x in wave["rows"])
+        c.need(done==p["dev"][:12],"previous twelve exact actual order")
     by={r["source_sha256"]:r for r in e.source_rows(z)};root=P(z["root"]);c.need(root==P("/mnt/e/Music/MM"),"authorized root")
     cfg=sap.read_json(w/"config-7f8ca05.json");lock=P(cfg["locks"]["akg_manual"])
     c.need(lock.is_file() and not lock.is_symlink(),"manual lock")
@@ -38,22 +47,23 @@ def run(w,head,ev,dest,admission,verify):
         c.need(mem>=6*1024**3 and disk>=12*1024**3,"resources")
         dest.mkdir(mode=0o700);ap=i.write_private(dest/"admission.private.json",dict(controller=a,ram=mem,disk=disk))
         results=[];total_output=0;total_wall=0
-        for start in (5,9):
+        for start in range(lo,hi,4):
             ords=list(range(start,start+4));selected=select(p,ords,done)
             rows=[];cards=[];clocks=[]
             for n,h in zip(ords,selected):
                 r=by[h];path=root/r["path"];m=r["metadata"]
-                c.need(path.resolve().is_relative_to(root.resolve()) and not path.is_symlink() and list(i.stamp(path))==r["stamp"] and m["rate"]==44100 and m["channels"]==2 and 20<=m["duration_metadata_seconds"]<=360,"bounded stereo dev geometry")
+                c.need(path.resolve().is_relative_to(root.resolve()) and not path.is_symlink() and list(i.stamp(path))==r["stamp"] and m["rate"] in ((44100,48000) if n in (13,19) else (44100,)) and m["channels"]==2 and 20<=m["duration_metadata_seconds"]<=360,"bounded stereo dev geometry")
                 native=NativeClock(path,h,duration="long-360",keep_pcm=False)
                 clock={k:native.timeline[k] for k in ("sample_rate_hz","frame_count","source_channels")}
-                c.need(clock["sample_rate_hz"]==44100 and clock["source_channels"]==2 and 20*44100<=clock["frame_count"]<=360*44100,"actual dev clock")
-                b=bc.clock_budget(clock["frame_count"],44100,2)
+                rate=clock["sample_rate_hz"]
+                c.need(rate==m["rate"] and clock["source_channels"]==2 and 20*rate<=clock["frame_count"]<=360*rate,"actual dev clock")
+                b=bc.clock_budget(clock["frame_count"],rate,2)
                 costs={stage:dict(wall_seconds=sec,host_bytes=b["host_bytes_per_stage"],gpu_bytes=0,output_bytes=b[key],provider_calls=0) for stage,sec,key in (("prepare",100,"prepare_output_bytes"),("mix_cpu",120,"mix_output_bytes"))}
                 source=intent.source_identity(path,h,"r82-dev-"+str(n),{})
                 c.need(source["bytes"]==r["bytes"],"actual source size")
                 authority=dict(format="audio-kg-r82-development-wave/1",head=head,source=source,clock=clock,ordinal=n,claim_comment=7483385214,admission_sha256=ap,partition_candidate_sha256=canary.PART,native_receipt_sha256=i.digest(i.canonical(native.receipt)),acceptedClaims=0)
                 rows.append(dict(path=path,source=source,clock=clock,costs=costs,authority=authority))
-                N=clock["frame_count"];L=20*44100;cards.append(dict(ordinal=n,source_sha256=h,hint_group=p["group_ids"][h],clock=clock,intervals=[[0,L],[(N-L)//2,(N-L)//2+L],[N-L,N]],baseline_evaluated_scope=[0,L],independent_reference="MISSING",accuracy="NOT_ASSESSED"))
+                N=clock["frame_count"];L=20*rate;cards.append(dict(ordinal=n,source_sha256=h,hint_group=p["group_ids"][h],clock=clock,intervals=[[0,L],[(N-L)//2,(N-L)//2+L],[N-L,N]],baseline_evaluated_scope=[0,L],independent_reference="MISSING",accuracy="NOT_ASSESSED"))
                 clocks.append(dict(ordinal=n,source_sha256=h,receipt=native.receipt))
             total_output+=sum(v["output_bytes"] for r in rows for v in r["costs"].values());total_wall+=sum(v["wall_seconds"] for r in rows for v in r["costs"].values())
             c.need(total_output<=MAX_OUTPUT and total_wall<=MAX_WALL,"aggregate reservation")
@@ -61,7 +71,7 @@ def run(w,head,ev,dest,admission,verify):
             cp=i.write_private(wave/"reference-scope.private.json",dict(protocol=ref.cards(),cards=cards,partition_candidate_sha256=canary.PART,acceptedClaims=0))
             np=i.write_private(wave/"native-clocks.private.json",clocks)
             def auth(r):return r in rows and verify(admission) is True and sap.file_sha(r["path"])==r["source"]["content_sha256"]
-            kw=dict(authorize=auth,arm_ref="R82-dev-wave-"+str(start),result_scope="R82_DEV_FIXED_BASELINE_ACTUAL",slots=1,output_capacity=max(v["output_bytes"] for r in rows for v in r["costs"].values()),extra_assets={"tools/music-analysis/research/v02_dev_wave.py":c.file_sha(P(__file__))})
+            kw=dict(geometry_profile="R82_DEV_13_20" if lo==13 else "R81_STEREO",authorize=auth,arm_ref="R82-dev-wave-"+str(start),result_scope="R82_DEV_FIXED_BASELINE_ACTUAL",slots=1,output_capacity=max(v["output_bytes"] for r in rows for v in r["costs"].values()),extra_assets={"tools/music-analysis/research/v02_dev_wave.py":c.file_sha(P(__file__))})
             with tempfile.TemporaryDirectory(dir=w) as t:plan=batch.run_batch(w,head,ev,P(t),rows,freeze_only=True,**kw)
             fp=i.write_private(wave/"plan.private.json",plan)
             print("WAVE_ADMITTED",start,fp,cp,np,flush=True)

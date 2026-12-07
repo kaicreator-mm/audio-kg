@@ -53,6 +53,13 @@ def batch_clock_gate(clock, *, geometry_profile="R81_STEREO", authority=None):
                and isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-dev-canary-scope/1"
                and authority.get("clock")==clock and authority.get("ordinal") in (1,2,3,4)
                and authority.get("acceptedClaims")==0,"P09 R8.2 bounded canary input")
+    elif geometry_profile=="R82_DEV_13_20":
+        c.need(rate in (44100,48000) and channels==2 and 20*rate<=frames<=360*rate
+               and isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-development-wave/1"
+               and authority.get("clock")==clock and authority.get("ordinal") in range(13,21)
+               and (rate!=48000 or authority.get("ordinal") in (13,19))
+               and frames*channels*4<=128*1024**2
+               and authority.get("acceptedClaims")==0,"P09 R8.2 bounded 48k development wave")
     else:raise ValueError("P09 geometry profile")
 
 def run_batch(w,head,evdir,root,rows,*,authorize,arm_ref,result_scope,slots,output_capacity,freeze_only=False,extra_assets=None,geometry_profile="R81_STEREO"):
