@@ -1,19 +1,21 @@
 {
   "format": "audio-kg-task-dag/8",
-  "status": "OWNER_APPROVED_NATIVE_FROZEN",
+  "status": "OWNER_DIRECTION_CONFIRMED_PENDING_INDEPENDENT_DELTA_REVIEW",
   "base": "bf17dff88a6d14121007e0d04d8c7ec3451d6b24",
   "predecessor": {
-    "version": "R7 adaptive",
-    "nodes": 27,
-    "edges": 52
+    "version": "R8.1",
+    "head": "8273aff7f50e43d9571943aaf6d301c7b4395211",
+    "nodes": 32,
+    "edges": 67
   },
   "counts": {
     "nodes": 32,
     "edges": 67,
-    "done": 7,
-    "implementing": 5,
+    "done": 31,
+    "implementing": 0,
     "new": 0,
-    "ready": 0
+    "ready": 0,
+    "planned": 1
   },
   "waves": [
     [
@@ -530,13 +532,13 @@
       "deps": [
         "V01"
       ],
-      "goal": "有条件20–50首批量交付与策略反馈",
-      "deliverable": "实际批次质量/资源/选择分布、失败及方法经验，针对真缺口提出有界后继",
-      "acceptance": "仅在V01实用性和资源证据支持、实际授权时运行，记录样本范围、吞吐和策略改进效果",
-      "limits": "非核心验收、无全组合扫测或模型训练"
+      "goal": "100首新增真实歌曲验证、实际反馈与V01版本化后继优化",
+      "deliverable": "100新增去重来源60/20/20分组隔离；实际分层处理、SAP与知识消费；真实缺口、同输入配对整改及迭代/最终保留集验证；资源、策略、失败和能力经验后继",
+      "acceptance": "按R82-V02-CORPUS-FEEDBACK-METHOD.md B0–B7；源/分组/参考/实际预算冻结，4首先导、<=4首原生波次；实际100交付或明确不足，独立参考/正确性和候选覆盖分离，实测配对收益或负结果，保留旧账本，累计独立产品验收required",
+      "limits": "保留V01 ACCEPT_SCOPED和31旧节点；原SAP/架构与67边不变；仅本地验证授权，独立具体执行准入，外部/训练/发布不推定；无全组合扫测、训练、新通用模型；100->200+非自动；不将20秒分析当全曲，不将候选当真值"
     }
   ],
-  "revision": "R8.1-capability-implementation",
+  "revision": "R8.2-corpus-feedback",
   "prior_candidate": "b90146c340364fd0570bd8aee232f28773ef1ee8",
   "reviewed": {
     "head": "8ae14dfa6e6b0895090264d34fbfbada2f583e9f",
@@ -568,5 +570,32 @@
       "contract": "One admitted bounded experiment arm/source aggregate lineage with child single-stage qualification intents, current atomic budget across static/adaptive/failure/restart. No authorization amplification or reset by new child ID/segment/recipe. Distinguish reservations, measured per-arm costs, reused output and total experiment budget. Actual SQLite two-stage static+supplement, concurrent reservation and interrupted resume."
     }
   ],
-  "native_reconciliation_job": "job_01M93ZCZ0900G2YN26JG1KV0QV"
+  "native_reconciliation_job": "job_01M93ZCZ0900G2YN26JG1KV0QV",
+  "r82": {
+    "owner_direction_comment": 7482747969,
+    "proposal_comment": 7482595533,
+    "inherited_review_scope": "R8.1 unchanged 31 nodes and topology; not R8.2 independent verdict",
+    "planning_issue": 311,
+    "execution_issue": 244,
+    "target_new_distinct_sources": 100,
+    "partition": {
+      "dev": 60,
+      "iteration": 20,
+      "locked_final": 20
+    },
+    "internal_stages": [
+      "B0",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7"
+    ],
+    "native_scope": "V02 only; 31 closed historical contracts remain byte-equivalent as JSON objects; historical node state fields are snapshot not live",
+    "method": "R82-V02-CORPUS-FEEDBACK-METHOD.md",
+    "survey_job": "job_01M989BFKW005MAP5M4QVZG984",
+    "runtime_admission": "NOT_ADMITTED"
+  }
 }

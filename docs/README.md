@@ -1,8 +1,8 @@
 # 文档索引
 
-## SAP v2 / Pipeline v2 — R8.1 限定核心交付完成
+## SAP v2 / Pipeline v2 — R8.1 核心交付；R8.2 V02 调整候选
 
-- [R8.1 交付与恢复索引](architecture/v020/sap-v2/R81-CLOSEOUT-INDEX.md) · [SAP v2 规范](architecture/v020/sap-v2/SAP-V2.md) · [冻结 R8.1 DAG](architecture/v020/sap-v2/TASK_DAG.md) · [实证建设方法](architecture/v020/sap-v2/PIPELINE-ENGINEERING-METHOD.md)。32 节点 / 67 边，31 非条件任务 DONE；V02 条件暂缓，6 首实际 PARTIAL SAP。实际状态以 [#237](https://github.com/kaicreator-mm/audio-kg/issues/237) 为准；#236 独立保留。非完整音乐理解、生产资格或版本发布。
+- [R8.1 交付与恢复索引](architecture/v020/sap-v2/R81-CLOSEOUT-INDEX.md) · [SAP v2 规范](architecture/v020/sap-v2/SAP-V2.md) · [冻结 R8.1 DAG](architecture/v020/sap-v2/TASK_DAG.md) · [实证建设方法](architecture/v020/sap-v2/PIPELINE-ENGINEERING-METHOD.md)。32 节点 / 67 边，31 已验收节点 DONE；6 首实际 PARTIAL SAP。[R8.2 V02 100首反馈方案](architecture/v020/sap-v2/R82-V02-CORPUS-FEEDBACK-METHOD.md) 为 Owner 方向确认的窄增量，独立裁决及合同同步后执行。实际状态以 [#237](https://github.com/kaicreator-mm/audio-kg/issues/237) 为准；#236 独立保留。非完整音乐理解、生产资格或版本发布。
 
 ## SAP v1 音乐资产及统一处理管线（设计已冻结，实施中）
 
