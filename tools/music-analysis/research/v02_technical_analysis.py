@@ -26,14 +26,15 @@ def harmony(rows,lo,hi):
             if s=="CROSS_FAMILY_AGREEMENT":examples.append(dict(interval=[a,b],label=v))
     need(at==hi and hi>lo,"complete interval")
     return dict(frames=hi-lo,states=dict(counts),candidate_labels=[dict(label=list(k),frames=n) for k,n in sorted(labels.items(),key=lambda z:(-z[1],z[0]))],agreement_examples=sorted(examples,key=lambda x:(-(x["interval"][1]-x["interval"][0]),x["interval"][0]))[:3])
-def project(db,n):
+def project(db,n,*,route="raw_fusion"):
+    need(route in ("raw_fusion","gap_all"),"technical candidate route")
     a=db.execute("SELECT source_sha256,build_id,seal_sha256,clock_json FROM song WHERE ordinal=?",(n,)).fetchone()
     need(a is not None,"song anchor")
     clock=json.loads(a[3]);rate=clock["sample_rate_hz"]
     dimensions={d:dict(state="MISSING",findings=[]) for d in DIMENSIONS};actions=[]
-    for k,lo,hi,pin,raw in db.execute("SELECT i.section,i.lo,i.hi,i.evidence_sha256,h.rows_json FROM interval i JOIN harmony h USING(ordinal,section) WHERE i.ordinal=? AND h.route='raw_fusion' ORDER BY i.section",(n,)):
+    for k,lo,hi,pin,raw in db.execute("SELECT i.section,i.lo,i.hi,i.evidence_sha256,h.rows_json FROM interval i JOIN harmony h USING(ordinal,section) WHERE i.ordinal=? AND h.route=? ORDER BY i.section",(n,route)):
         need(0<=lo<hi<=clock["frame_count"] and hi-lo==20*rate,"native interval")
-        v=harmony(json.loads(raw),lo,hi);ref=dict(table="harmony",ordinal=n,section=k,route="raw_fusion",receipt_sha256=pin)
+        v=harmony(json.loads(raw),lo,hi);ref=dict(table="harmony",ordinal=n,section=k,route=route,receipt_sha256=pin)
         dimensions["harmony"]["findings"].append(dict(state="CANDIDATE_TECHNICAL",interval=[lo,hi],evidence=ref,observation=v,limits="major/minor candidate vocabulary only; no key, function or correctness inferred"))
         if v["agreement_examples"]:
             actions.append(dict(kind="CHORD_CHECK_FOR_ARRANGEMENT",state="CONDITIONAL_NOT_QUALIFIED",evidence=ref,interval=v["agreement_examples"][0]["interval"],candidate_label=v["agreement_examples"][0]["label"],instruction="Verify this candidate chord by listening before using it as an arrangement anchor. Do not infer key or transpose a full song from this excerpt."))
