@@ -68,7 +68,7 @@ def build(root,members,*,purpose,authorize,resolve_group,resolve_label,resolve_r
                 continue
             rr=quality["roles"].get(role)
             if role in ("review","adaptation") and quality.get("historical_text"):
-                ht=quality["historical_text"];obs=observations[ht[role+"_id"]];h0=obs["payload_sha256"];original(h0);original(obs["receipt_sha256"])
+                ht=plan["historical_text"];obs=observations[ht[role+"_id"]];h0=obs["payload_sha256"];original(h0);original(obs["receipt_sha256"])
                 add(task,"p08-originals",None,None,"RETAINED_TEXT_CANDIDATE",[h0],[obs["receipt_sha256"]],dict(kind="archive",pointer="/objects/"+h0));continue
             if role not in arts or not rr or rr["status"] in ("FAILED","NOT_RUN"):
                 missing.append(dict(source_sha256=s,task=task,reason=rr["reason"] if rr else "NOT_AVAILABLE"));continue
