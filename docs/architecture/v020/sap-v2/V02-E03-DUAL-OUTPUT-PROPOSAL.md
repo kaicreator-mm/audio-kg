@@ -1,0 +1,2 @@
+# E03 next20 and R6 actual asset reopen
+Reopen exact R6 pinned original engineering and consumer assets (19 Markdown/SQLite and27 pitch intervals, verify source and evidence), then select20 from pinned inventory excluding original100 and both E01/E02 full membership including failures and hints. No audio or B5 access. R7 prioritizes full-song structure versus excerpt-only analysis; reuse existing recurrence baseline and compare materially different novelty segmentation, shared feature computation, no section truth. No new review or scope approval.
