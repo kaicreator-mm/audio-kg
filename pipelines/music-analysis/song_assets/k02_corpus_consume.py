@@ -29,8 +29,8 @@ def scope(key):return key[:3] if key[0]=="CHORD_LABEL_TRANSITION" else key[:2]
 
 class Member:
     def __init__(self,root,anchor,*,authorize):
-        self.anchor=anchor;self.root=Path(root);self.auth=authorize
-        self.member,rows=base._member(root,anchor,authorize);self.records={r["id"]:(r,ref) for r,ref in rows}
+        self.anchor=anchor;self.root=base.member_root(root,anchor);self.auth=authorize
+        self.member,rows=base._member(self.root,anchor,authorize);self.records={r["id"]:(r,ref) for r,ref in rows}
         self.path=self.root/anchor["source_sha256"]/anchor["build_id"]
         db=sap.ro(self.path/"manifest.sqlite")
         try:
