@@ -1,0 +1,109 @@
+{
+  "format": "audio-kg-d01-task-data-first-result/1",
+  "status": "PASS_SCOPED_ACTUAL_CANDIDATES_ELIGIBILITY_BLOCKED",
+  "claim": "#241/7473198842",
+  "tested_head": "0c5ccef13e09ff3d521d8e81f1012d62b2b516f7",
+  "tested_tree": "e21c62b1ac99cefb69ac3a9579477a8c7b59214a",
+  "exact_files": 248,
+  "syntax": "PASS",
+  "jobs": {
+    "admission": "job_01M97GZ3HN00EEC0XAWX5VCJJ5",
+    "initial": "job_01M97H312300ANKBY8340E6QM9",
+    "intermediate": "job_01M97H55PF00QWJ47AB15R4BHP",
+    "actual": "job_01M97H7VBV00Y2642PWQJH3X3K",
+    "fast_forward_pr": "job_01M97H9NAG00G1G68S9E04SAQE",
+    "exit_codes": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "corrections": [
+    "Historical observation ID belongs to normalization plan, not quality report; first actual run KeyError review_id.",
+    "Intermediate 50 candidates omitted numeric observations because selection was event-only; actual plan numeric and quality evidence now consumed, 56 candidates."
+  ],
+  "result": {
+    "acceptedClaims": 0,
+    "by_task": {
+      "ACOUSTIC": 2,
+      "ACTIVITY": 2,
+      "AUDIO_SEGMENT": 36,
+      "CREATIVE_PLAN": 2,
+      "F0": 2,
+      "HARMONY": 2,
+      "NOTE": 2,
+      "RHYTHM": 2,
+      "SEMANTIC_REVIEW": 2,
+      "STRUCTURE": 2,
+      "TIMBRE": 2
+    },
+    "candidates": 56,
+    "controls": [
+      "reverse_order",
+      "persisted_readback",
+      "constructed_rights_not_override",
+      "duplicate_source",
+      "denied_authority",
+      "tampered_manifest"
+    ],
+    "eligible": 0,
+    "excluded": 56,
+    "manifest_sha256": "149bbb35920605c6b8e9e85a9ef8b61b2e3fc94779ad100ca0afc2ea194e9a82",
+    "missing": {
+      "LYRIC_ASR": 2
+    },
+    "renders": [
+      {
+        "acceptedClaims": 0,
+        "bytes": 581720,
+        "channels": 2,
+        "clock": {
+          "frame_count": 8006796,
+          "sample_rate_hz": 44100,
+          "source_channels": 2
+        },
+        "frames": 72704,
+        "interval": [
+          61440,
+          134144
+        ],
+        "interval_id": "s03-051c002d95b884f87a764e0c2063f13aa62175fb408ab90c",
+        "pcm_sha256": "7a4a99f9b14db72300c055c4173dbba5d68c1bfdb5f8205d38df8c329208f4fb",
+        "sample_equal": true,
+        "scope": "INTERNAL_DECODED_MIX_REFERENCE_ONLY",
+        "source_sha256": "8db8c65d6ab0da941ee0072e2a9d0599c3a1bb88464cc239d207475e0cc129e7",
+        "wav_sha256": "d8257e1d2972616998e98355e6db43079e3bab0db7af6544eec8d607c3b27964"
+      },
+      {
+        "acceptedClaims": 0,
+        "bytes": 1409112,
+        "channels": 2,
+        "clock": {
+          "frame_count": 8076651,
+          "sample_rate_hz": 44100,
+          "source_channels": 2
+        },
+        "frames": 176128,
+        "interval": [
+          0,
+          176128
+        ],
+        "interval_id": "s03-f54bfb29e7c32a18322b550d64d3fe6c8b7fb717aaf590b6",
+        "pcm_sha256": "339718febdba473f247e87f6f19aa6fdedf398191b175f232851ed61376392fd",
+        "sample_equal": true,
+        "scope": "INTERNAL_DECODED_MIX_REFERENCE_ONLY",
+        "source_sha256": "435c7489fef80c1482479bfbedb08463df9eebc95ba20cebfd0f49ba6908e375",
+        "wav_sha256": "b2d2134ac72d3e55ab10caeea11215eb79690b71460e21b93cf601582e58f2d9"
+      }
+    ],
+    "sources": 2
+  },
+  "limitations": [
+    "Metadata-only candidates; selected observation granularity for numeric/event and historical roles, not per-note/frame independent truth or ready-to-train examples.",
+    "Two real private sources; no verified independent labels, work family, intended-use rights. Zero eligible; package UNKNOWN cannot be overridden by constructed callback receipt shapes. No actual positive eligibility path qualified.",
+    "Two sample-equal internal playback controls, not all 36 renders, no new DSP except source decode, no P07 requirement, no training/export/provider/GPU. Manifest rebuilt and temporary persisted readback, not durable external dataset delivery. CI NOT_RUN, required review pending."
+  ],
+  "acceptedClaims": 0
+}
