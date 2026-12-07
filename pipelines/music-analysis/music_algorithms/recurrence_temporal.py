@@ -2,7 +2,7 @@
 Same cosine threshold as legacy; diagnostic candidate, not section truth.
 """
 import numpy as np
-from .recurrence import block_profiles
+from .recurrence_profiles import block_profiles
 from .recurrence_sequences import observe_profiles
 
 def profiles(chroma,rate,hop,frames):

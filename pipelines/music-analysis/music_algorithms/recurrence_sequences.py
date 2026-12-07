@@ -3,7 +3,7 @@
 Same block profiles and >=.95 similarity as legacy recurrence. No section labels.
 """
 import numpy as np
-from .recurrence import block_profiles
+from .recurrence_profiles import block_profiles
 
 def observe(chroma,rate,hop,frames):
     A,spans,valid,block_frames=block_profiles(chroma,rate,hop,frames)
