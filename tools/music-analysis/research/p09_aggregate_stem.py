@@ -75,7 +75,7 @@ def execute(w,root,db,arm,anchor,path,source,children,prepared,pt,pcmroot,head,e
     def call():
         return inv.invoke(db,arm,anchor,child,ch,path,sc,impl,evidence,pr,json.loads(gt)["reservation_sha256"],**args,
             admit_attempt=lambda r:json.loads(r)["identity_sha256"]==identity,verify_inputs=lambda r:r==c.canonical(inp) and gpu_ok(db,g,gt),
-            run=run,validate=validate,measure=measure,publish_evidence=put,verify_terminal=verify_terminal)
+            run=run,validate=validate,measure=measure,publish_evidence=put,verify_terminal=verify_terminal,durable_checkpoint=True)
     f,ft,ran=call();c.need(ran and len(observed)==1,"P09 actual stem CPU worker")
     c.need(call()==(f,ft,False) and len(observed)==1,"P09 exact stem cache")
     assets={k:sap.safe(root/"stem-features",k).read_bytes() for k in f["artifacts"]}
