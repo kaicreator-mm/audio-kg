@@ -10,7 +10,7 @@ UNION="186fbb5bb59823cec109bbc960fa7a98b0596861b9b45613f57101cbc6c34221"
 B4="959a709faaccebfdd427d2276f79e91d186cf3fc42fdd932af9fd83bf549b04c"
 R4="d784d8ead15fa1a58de627f10cf88765d5377260b641aa2a9c15f1a8641bc3fe"
 SEED="r82-extension-E01-v1"
-def choose(z,g,p,*,count=20):
+def choose(z,g,p,*,count=20,prior_members=(),seed=SEED):
     i.need(type(count) is int and count==20,"one engineering batch")
     old=p["dev"]+p["iteration_candidate"]+p["locked_final_candidate"]
     i.need(len(p["dev"])==60 and len(p["iteration_candidate"])==len(p["locked_final_candidate"])==20 and len(set(old))==100,"original partition")
@@ -23,10 +23,15 @@ def choose(z,g,p,*,count=20):
     i.need(set(grouped)==set(rows) and all(h in grouped for h in old),"group completeness")
     i.need(all(p["group_ids"][h]==grouped[h]["group_id"] for h in old),"original group pin")
     used={grouped[h]["group_id"] for h in old};i.need(len(used)==100,"original hint groups")
+    prior=list(prior_members)
+    i.need(len(prior)==len(set(prior)) and len(prior)%20==0 and all(h in grouped for h in prior) and not set(prior)&set(old),"prior extension membership")
+    prior_groups={grouped[h]["group_id"] for h in prior}
+    i.need(len(prior_groups)==len(prior) and not prior_groups&used,"prior extension group isolation")
+    used.update(prior_groups)
     history=set(g["historical_hints"])
-    blocked=history|set(old)
+    blocked=history|set(old)|set(prior)
     # Also exclude all hints associated with the original100 or historical inventory.
-    hints=set().union(*(set(e.hints(rows[h])) for h in old),*(set(x) for x in g["historical_hints"].values()))
+    hints=set().union(*(set(e.hints(rows[h])) for h in old+prior),*(set(x) for x in g["historical_hints"].values()))
     choices=[];counts=collections.Counter()
     for a in g["groups"]:
         if a["group_id"] in used or a["state"]!="UNVERIFIED_WORK_GROUP":
@@ -38,8 +43,8 @@ def choose(z,g,p,*,count=20):
                 counts["excluded_member"]+=1;continue
             options.append(r)
         if options:
-            choices.append(min(options,key=lambda r:i.digest((SEED+":member:"+r["source_sha256"]).encode())))
-    choices.sort(key=lambda r:i.digest((SEED+":order:"+r["source_sha256"]).encode()))
+            choices.append(min(options,key=lambda r:i.digest((seed+":member:"+r["source_sha256"]).encode())))
+    choices.sort(key=lambda r:i.digest((seed+":order:"+r["source_sha256"]).encode()))
     i.need(len(choices)>=count,"new non-original candidate shortfall")
     # Keep geometry diversity in original deterministic ordering; no quality-based selection.
     chosen=choices[:count];ids=[r["source_sha256"] for r in chosen]
