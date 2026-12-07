@@ -1,0 +1,79 @@
+{
+  "format": "audio-kg-v01-fixed-cohort-result/1",
+  "status": "PASS_SCOPED_ACTUAL_SIX_INPUTS_CPU_CANDIDATE_NOT_ADMITTED",
+  "claim": "#242/7477187909",
+  "tested_head": "18708a1359ba2aac3c73c209914ec29cde11092b",
+  "tested_tree": "a0f7a2721fc62bb93bfd2d8ab8b6c563527583ac",
+  "exact_files": 331,
+  "syntax": "PASS",
+  "unit_tests": {
+    "passed": 3,
+    "total": 3
+  },
+  "jobs": {
+    "admission": "job_01M97W70AM00ECQNSRRMKC19HM",
+    "initial": "job_01M97WBRZQ00FQXT8JX8KN2BA6",
+    "actual": "job_01M97WEB5500V0A833MESGDRPE",
+    "fast_forward_pr": "job_01M97WG3MB006VB12F2P2Y1G8Y",
+    "exit_codes": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  "result": {
+    "acceptedClaims": 0,
+    "aggregate_reservation": {
+      "gpu_bytes": 0,
+      "host_bytes": 34359738368,
+      "output_bytes": 537919488,
+      "provider_calls": 0,
+      "wall_seconds": 880
+    },
+    "candidate_sha256": "148d49935e1d143522543a184b2e045b001b253fa2e74b4f5617e45ec72560de",
+    "capacity": {
+      "cpu_slots": 1,
+      "gpu_bytes": 0,
+      "host_bytes": 4294967296,
+      "output_bytes": 110100480
+    },
+    "dispatch": "NOT_ADMITTED",
+    "fresh": [
+      {
+        "frames": 8199983,
+        "mix_output_bytes": 50331648,
+        "ordinal": 3,
+        "prepare_output_bytes": 74448896
+      },
+      {
+        "frames": 10713125,
+        "mix_output_bytes": 59768832,
+        "ordinal": 4,
+        "prepare_output_bytes": 94371840
+      },
+      {
+        "frames": 12653568,
+        "mix_output_bytes": 68157440,
+        "ordinal": 5,
+        "prepare_output_bytes": 110100480
+      },
+      {
+        "frames": 4525056,
+        "mix_output_bytes": 35651584,
+        "ordinal": 6,
+        "prepare_output_bytes": 45088768
+      }
+    ],
+    "retained": 2
+  },
+  "private_retention": "v01-fixed-cohort-242-18708a13/cpu-candidate.private.json",
+  "corrections": [
+    "First actual input read refused a transcribed truncated SHA256; corrected from already independently pinned historical intake receipt, no relaxed check."
+  ],
+  "limitations": [
+    "Six inputs are present, two existing S04 knowledge-bearing members, four additional fixed sources not yet executed under V01. Candidate plans first CPU prepare+mix only; no fresh runtime authority, no GPU/provider/ASR or inference. Exact fresh runtime admission and reusable controller wiring required.",
+    "Output budget includes full native f32 and full stereo resample plus slack; aggregate reserved host sum not peak, wall reservation not observed; first20s mix scope, not whole-song musical coverage. V01 actual matched strategy, six song delivery and independent accuracy remain open. CI NOT_RUN."
+  ],
+  "acceptedClaims": 0
+}

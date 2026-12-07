@@ -15,6 +15,8 @@ import subprocess
 import sys
 import time
 
+MAX_FILE_BYTES=128*1024**2  # bounded long-360 44.1kHz stereo float32 native PCM
+
 @dataclasses.dataclass(frozen=True)
 class Limits:
     wall_seconds: int
@@ -24,7 +26,7 @@ class Limits:
 
     def check(self):
         for x,lo,hi in [(self.wall_seconds,1,120),(self.address_bytes,64*1024**2,4*1024**3),
-                        (self.stream_bytes,64,1024**2),(self.file_bytes,4096,64*1024**2)]:
+                        (self.stream_bytes,64,1024**2),(self.file_bytes,4096,MAX_FILE_BYTES)]:
             if type(x) is not int or not lo<=x<=hi:raise ValueError("bounded local limits")
 
 def run_json(argv,*,cwd,env,limits):

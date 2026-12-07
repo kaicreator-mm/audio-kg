@@ -4,11 +4,15 @@ from pathlib import Path
 from collections import defaultdict
 import sap
 
+def member_root(root, anchor):
+    """Explicit member-specific root resolver; legacy common root unchanged."""
+    return Path(root(anchor) if callable(root) else root)
+
 def _member(root, anchor, authorize):
     source,build,seal=(anchor[k] for k in ("source_sha256","build_id","seal_sha256"))
     sap.need(set(anchor)=={"source_sha256","build_id","seal_sha256"} and all(sap.pin(x) for x in (source,build,seal)),"K02 member pins")
     sap.need(authorize(source,build,seal) is True,"K02 current member authority")
-    p=Path(root)/source/build
+    p=member_root(root,anchor)/source/build
     sap.need(p.is_dir() and not p.is_symlink() and not p.parent.is_symlink(),"K02 member path")
     sap.need(sap.verify(p,expected_seal=seal)==build and sap.read_json(p/"seal.json")["format"]=="audio-kg-sap-seal/2","K02 seal identity")
     db=sap.ro(p/"manifest.sqlite")
