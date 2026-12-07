@@ -47,7 +47,7 @@ def execute(w,root,db,arm,anchor,path,source,children,prepared,pt,pcmroot,head,e
     pins=dict(gpu=put(c.canonical(g)),gpu_terminal=put(gt),manifest=put(manifest),legacy=put(legacy),candidate=put(candidate),schema=put(schema))
     clock=g["clock"];sc=dict(track="vocals",clock=clock,start_frame=0,end_frame=8*clock["sample_rate_hz"])
     child=children[1];ch=sha(child);z=json.loads(child);cost=z["budget"];recipe=json.loads(read(z["recipe_sha256"]))
-    c.need(recipe["stage"]=="stem_cpu" and recipe["source"]==source and recipe["scope"]==sc and recipe["stem_worker_sha256"]==c.file_sha(P(sfstage.__file__)) and recipe["legacy_binding"]==pins["legacy"] and recipe["candidate_binding"]==pins["candidate"],"P09 stem recipe scope")
+    c.need(recipe["stage"]=="stem_cpu" and recipe["source"]==source and recipe["scope"]==sc and recipe["stem_worker_sha256"]==c.file_sha(P(sfstage.__file__)) and recipe["aggregate_worker_sha256"]==c.file_sha(WORKER) and recipe["legacy_binding"]==pins["legacy"] and recipe["candidate_binding"]==pins["candidate"],"P09 stem recipe scope")
     impl=put(WORKER.read_bytes());pr={k:pins[k] for k in ("gpu","gpu_terminal","manifest")};evidence=[pins[k] for k in ("legacy","candidate","schema")]
     args=dict(read_blob=read,admit_arm=lambda x:x==arm,admit_child=lambda x:x==child)
     inp=inv.inputs(arm,anchor,child,ch,path,sc,impl,evidence,pr,**args);identity=unified.identity(inv.NAME,inp)
