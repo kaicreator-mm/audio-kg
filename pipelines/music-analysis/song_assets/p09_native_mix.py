@@ -136,7 +136,7 @@ def invoke(db,root,path,arm,anchor,child,ch,scope,impl,evidence,prior,prerequisi
     z,term,ran=trial.invoke(db,arm,anchor,child,ch,path,scope,impl,evidence,prerequisites,head,**args,
         admit_attempt=admit_attempt,verify_inputs=lambda raw:raw==c.canonical(inp) and verify_inputs(raw) is True,
         run=run,validate=lambda z:validate(stage,root,path,source,scope,z,prior,binding,authorize_source),
-        measure=measure_cost,publish_evidence=put,verify_terminal=terminal)
+        measure=measure_cost,publish_evidence=put,verify_terminal=terminal,durable_checkpoint=True)
     c.need(json.loads(read_blob(json.loads(term)["evidence_sha256"]))["payload_sha256"]==integrity.digest(z),"P09 terminal payload binding")
     return z,term,ran
 
