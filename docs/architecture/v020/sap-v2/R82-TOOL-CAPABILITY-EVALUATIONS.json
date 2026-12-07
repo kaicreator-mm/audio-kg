@@ -73,6 +73,21 @@
         ],
         "receipt": "836f9a449359224458fa0b6a1d6e1384fd470ad4aa632a8bd2accb73505291b2",
         "local_execution_comment": 7488553277
+      },
+      {
+        "id": "R3_WHOLE_STRUCTURE",
+        "sources": 5,
+        "ordinals": [
+          41,
+          45,
+          49,
+          53,
+          57
+        ],
+        "scope": "complete retained PCM, no stem, source-native time",
+        "exact_head": "c1b35df35822d47b383c4571235a38e931a1146a",
+        "job": "job_01M98NZQDF00S4TWGM9MNRSD5V",
+        "receipt": "95c7652351db2c621b8c4e7286f2cf4bc50208729dd4e06eb3d05f1be57e38ab"
       }
     ]
   },
@@ -318,6 +333,62 @@
       ],
       "appropriate": "bounded complementary candidate on same source; B3 generalization check",
       "not_appropriate": "singer/stem extraction or default production replacement"
+    },
+    {
+      "id": "R82-EVAL-WHOLE-RECURRENCE-1",
+      "linked_capability": "CAP-P04-RECURRENCE@1",
+      "tool": "project recurrence",
+      "version": "1",
+      "implementation": "pipelines/music-analysis/music_algorithms/recurrence.py",
+      "role": "whole-song chroma novelty and repeat-pair candidate",
+      "status": "LIMITED",
+      "scope": "five development complete songs, 4s block grid, 40 pair cap",
+      "appropriate": "whole-song similarity candidates; compare alternate features",
+      "not_appropriate": "section labels or repeat density from capped list",
+      "limitations": [
+        "all five songs hit repeat pair cap on both feature routes",
+        "CQT zero boundary in four songs; STFT zero in three",
+        "no independent section reference"
+      ],
+      "observations": {
+        "R3_WHOLE_STRUCTURE": {
+          "evidence": "V02-R3-WHOLE-STRUCTURE-ACTUAL-RESULT.json",
+          "counts": {
+            "raw_cqt": 7,
+            "raw_stft": 3,
+            "mix_energy": 16
+          },
+          "repeat_intersection": 91,
+          "repeat_cap_hits": {
+            "raw_cqt": 5,
+            "raw_stft": 5
+          },
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      }
+    },
+    {
+      "id": "R82-EVAL-MIX-ENERGY-1",
+      "tool": "project NumPy",
+      "version": "1",
+      "implementation": "pipelines/music-analysis/music_algorithms/mix_energy.py",
+      "role": "single-mix energy change boundary candidate",
+      "status": "LIMITED",
+      "scope": "same recurrence grid, 6dB adjacent change; not multitrack",
+      "appropriate": "complementary boundary evidence",
+      "not_appropriate": "section truth or stem-specific arrangement changes",
+      "limitations": [
+        "fixed threshold diagnostic; no independent reference",
+        "zero exact overlap with CQT boundaries in this cohort"
+      ],
+      "observations": {
+        "R3_WHOLE_STRUCTURE": {
+          "evidence": "V02-R3-WHOLE-STRUCTURE-ACTUAL-RESULT.json",
+          "boundaries": 16,
+          "component_seconds": 0.04590105000534095,
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      }
     }
   ],
   "combinations": [
@@ -922,6 +993,19 @@
           }
         ]
       }
+    },
+    {
+      "id": "R82-COMBO-R3-WHOLE-STRUCTURE-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1",
+        "R82-EVAL-WHOLE-RECURRENCE-1",
+        "R82-EVAL-MIX-ENERGY-1"
+      ],
+      "evidence": "V02-R3-WHOLE-STRUCTURE-ACTUAL-RESULT.json",
+      "scope": "paired whole-song candidate observations, no validated fusion or section label",
+      "independent_accuracy": "NOT_ASSESSED"
     }
   ],
   "operational_failures": [
