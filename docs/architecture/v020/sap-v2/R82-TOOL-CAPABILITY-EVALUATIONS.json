@@ -1,0 +1,199 @@
+{
+  "format": "audio-kg-r82-tool-capability-evaluations/1",
+  "scope": "DEVELOPMENT_MATCHED_CANDIDATE_ONLY",
+  "technical_index": "R04-UNIFIED-TECHNICAL-INDEX.json",
+  "acceptedClaims": 0,
+  "independent_accuracy": "NOT_ASSESSED",
+  "common": {
+    "input": "source-bound retained mix mono PCM 22050 Hz",
+    "interval": "first20s; additional D21 middle/end separately",
+    "hop_frames": 512,
+    "classifier": "music_algorithms.harmony.predict_chords major/minor triad candidate",
+    "metric": "candidate labeled-frame fraction, not accuracy",
+    "reference": "MISSING",
+    "evaluation_sets": [
+      {
+        "id": "R1",
+        "sources": 3,
+        "intervals": 3,
+        "ordinal": [
+          5,
+          6,
+          8
+        ],
+        "exact_head": "d0790b8257d4af438a1cffac592feb0aefb0fd1e",
+        "job": "job_01M98G4WD600N9KFKDS8M544RP",
+        "receipt": "77b0d8cde65f36e46795ffc6b7147b54166e51a55eaf069afe0e67d4308257ad"
+      },
+      {
+        "id": "B2_CANARY",
+        "sources": 4,
+        "intervals": 6,
+        "first_intervals": 4,
+        "ordinal": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "exact_head": "4f2670be562f1a89b539684623f1e1e18e21ccb9",
+        "job": "job_01M98GTCT400Z2CKCXRXZS1PNW",
+        "receipt": "25e936454241d2053e850a42595fe2015d9f259600798f8e02743ff402f28319"
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "R82-EVAL-CQT-FIXED-1",
+      "linked_capability": "CAP-R02AI-FEATURES@1",
+      "tool": "Librosa",
+      "version": "0.11.0",
+      "implementation": "pipelines/music-analysis/music_algorithms/features.py",
+      "role": "fixed-window chroma chord candidate baseline",
+      "status": "LIMITED",
+      "scope": "shared CQT, fixed 2s triads",
+      "observations": {
+        "R1_first": {
+          "coverage": [
+            0.4,
+            0,
+            0.3
+          ],
+          "mean": 0.23333333333333334
+        },
+        "B2_CANARY_first": {
+          "coverage": [
+            0,
+            0,
+            0.3,
+            0
+          ],
+          "mean": 0.075
+        },
+        "D21_middle_end": [
+          0,
+          0
+        ]
+      },
+      "limitations": [
+        "abstention on multiple real mix excerpts",
+        "independent reference missing",
+        "no whole-song quality claim"
+      ],
+      "appropriate": "exact historical baseline and paired comparison",
+      "cost": "shared CQT/beat cost measured jointly, not feature-only comparable"
+    },
+    {
+      "id": "R82-EVAL-STFT-1",
+      "tool": "SciPy",
+      "version": "1.17.0",
+      "implementation": "tools/music-analysis/research/v02_tool_comparison.py:stft_chroma",
+      "role": "alternative pitch-class feature for fixed-window chord candidates",
+      "status": "LIMITED",
+      "scope": "4096-point STFT, hop512, pitch-class magnitude pooling 55–2000Hz, same classifier",
+      "observations": {
+        "R1_first": {
+          "coverage": [
+            0.9,
+            0,
+            0.5
+          ],
+          "mean": 0.4666666666666666,
+          "disagreement_frames": [
+            308700,
+            0,
+            176400
+          ],
+          "feature_seconds_sum": 0.12777870398713276
+        },
+        "B2_CANARY_first": {
+          "coverage": [
+            0,
+            0.5,
+            0.7,
+            0.1
+          ],
+          "mean": 0.325,
+          "disagreement_frames": [
+            0,
+            220500,
+            264600,
+            44100
+          ]
+        },
+        "D21_middle_end": [
+          0,
+          0.4
+        ]
+      },
+      "limitations": [
+        "zero candidate coverage for D06 and D21 first/middle",
+        "label disagreements",
+        "not measured independent correctness or full-song performance"
+      ],
+      "appropriate": "bounded complementary development candidate when comparing fixed-window harmony",
+      "not_appropriate": "unconditional CQT replacement",
+      "cost": "R1 STFT-only timing not comparable to CQT+beat timing"
+    },
+    {
+      "id": "R82-EVAL-ADAPTIVE-CQT-1",
+      "linked_capability": "CAP-R04-MATCHED@1",
+      "linked_combination": "COMBO-R04-MATCHED@1",
+      "tool": "Librosa plus project rhythm/periodicity modules",
+      "version": "Librosa 0.11.0; exact source commits in receipts",
+      "implementation": "tools/music-analysis/research/r04_matched_strategy.py",
+      "role": "pulse-gated beat-synchronous harmony candidate",
+      "status": "LIMITED",
+      "observations": {
+        "B2_CANARY_first": {
+          "coverage": [
+            0,
+            0,
+            0.28328344671201816,
+            0
+          ],
+          "mean": 0.07082086167800454,
+          "eligible": 2
+        },
+        "D21_middle_end": [
+          0.07778684807256236,
+          0.2438095238095238
+        ]
+      },
+      "limitations": [
+        "half/double ambiguity, insufficient pulse, grid conflict; fallback preserved",
+        "D23 candidate coverage below fixed",
+        "no independent reference"
+      ],
+      "appropriate": "eligible pulse candidate and interval-sensitive supplementation",
+      "not_appropriate": "forced adaptive route or coverage-only promotion"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "R82-COMBO-B2-PAIR-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1",
+        "R82-EVAL-ADAPTIVE-CQT-1"
+      ],
+      "shared": "native prepare and resampled PCM, common CQT for fixed/adaptive within candidate child",
+      "output": "baseline SAP and separate source-native candidate rows",
+      "evidence": "V02-B2-CANARY-ACTUAL-RESULT.json",
+      "candidate_calls": 6,
+      "independent_accuracy": "NOT_ASSESSED"
+    }
+  ],
+  "operational_failures": [
+    {
+      "job": "job_01M98H3EX700EF0PFPG0S2P17H",
+      "status": "NOT_RUN_RESOURCE_LOCK_BUSY",
+      "tests_passed": 48,
+      "new_sources_processed": 0,
+      "reason": "BlockingIOError EAGAIN on akg_manual before new batch destination creation",
+      "reprobe": "job_01M98HAC5H00AVE022QBZSF7TJ",
+      "classification": "scheduler contention, not tool failure"
+    }
+  ]
+}
