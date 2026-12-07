@@ -32,10 +32,17 @@ def load_wave(w,n,k,d,expected_pin,start,*,whole=False):
     c.need(type(whole) is bool and (not whole or k==0),"retained whole scope")
     batch=e.load_pinned(d/"batch-result.json",expected_pin)
     part=e.load_pinned(w/"v02-b0-clock-244-951b6e2f/partition-candidate.private.json",canary.PART)
-    matches=[x for x in batch["rows"] if x["source_sha256"]==part["dev"][n-1]]
+    c.need(type(n) is int and 1<=n<=60,"R1 bounded development ordinal")
+    h=part["dev"][n-1]
+    c.need(h not in part["iteration_candidate"]+part["locked_final_candidate"],"R1 exact dev source")
+    return load_member(w,k,d,batch,h,whole=whole)
+
+def load_member(w,k,d,batch,h,*,whole=False):
+    """Shared retained member mechanics; caller binds exact admitted membership."""
+    c.need(type(whole) is bool and (not whole or k==0),"retained whole scope")
+    matches=[x for x in batch["rows"] if x["source_sha256"]==h]
     c.need(len(matches)==1,"exact retained wave member")
-    r=matches[0];h=r["source_sha256"]
-    c.need(part["dev"][n-1]==h and h not in part["iteration_candidate"]+part["locked_final_candidate"],"R1 exact dev source")
+    r=matches[0]
     z=e.load_pinned(w/"v02-b0-intake-244-b09fc6d2/intake.private.json",e.PIN);row=next(x for x in e.source_rows(z) if x["source_sha256"]==h)
     source_path=P(z["root"])/row["path"];c.need(P(z["root"])==P("/mnt/e/Music/MM") and source_path.resolve().is_relative_to(P(z["root"]).resolve()) and not source_path.is_symlink() and list(i.stamp(source_path))==row["stamp"],"R1 source drift")
     seal=r["seal"];pkg=d/("delivery-"+h)/"published"/h/seal["build_id"]

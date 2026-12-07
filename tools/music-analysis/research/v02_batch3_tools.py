@@ -28,7 +28,10 @@ def tasks(start,partial=False):
 def observe(w,d,pin,n,k,start):
     partial=start==45 and len(e.load_pinned(d/"batch-result.json",pin)["rows"])==2
     c.need((n,k) in tasks(start,partial) and d.name=="wave-"+str(start),"B3 exact interval")
-    r,old,x,mp=retained.load_wave(w,n,k,d,pin,start)
+    return observe_retained(n,k,*retained.load_wave(w,n,k,d,pin,start))
+
+def observe_retained(n,k,r,old,x,mp):
+    """Shared unchanged feature comparison on admitted retained PCM."""
     mono,projection=channel.mean_mono(x)
     c.need(projection["retained_energy_ratio"] is None or projection["retained_energy_ratio"]>=.1,"B3 mono cancellation")
     c.need(len(mono)==20*RATE,"B3 retained 20s")
