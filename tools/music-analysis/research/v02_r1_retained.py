@@ -27,7 +27,9 @@ def bound(clock,k):
     return [start,start+L]
 def load(w,n,k):
     start=task(n,k);d=w/RUN/("wave-"+str(start))
-    batch=e.load_pinned(d/"batch-result.json",PINS[start])
+    return load_wave(w,n,k,d,PINS[start],start)
+def load_wave(w,n,k,d,expected_pin,start):
+    batch=e.load_pinned(d/"batch-result.json",expected_pin)
     r=batch["rows"][n-start];h=r["source_sha256"]
     part=e.load_pinned(w/"v02-b0-clock-244-951b6e2f/partition-candidate.private.json",canary.PART)
     c.need(part["dev"][n-1]==h and h not in part["iteration_candidate"]+part["locked_final_candidate"],"R1 exact dev source")
