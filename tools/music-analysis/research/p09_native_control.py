@@ -63,8 +63,16 @@ def run(w,head,evdir,root,with_stems=False,aggregate=False):
     scope=[dict(track="mix",clock=clock,start_frame=0,end_frame=end) for end in (clock["frame_count"],20*44100)]
     costs=[dict(wall_seconds=100,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=70*1024**2,provider_calls=0),
            dict(wall_seconds=120,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=40*1024**2,provider_calls=0)]
+    prior_failure=None
+    if aggregate:
+        from p09_reconcile_first_gpu_failure import ARM,RES
+        prev=sap.ro(w/"p09-aggregate-255-6eb1ee80"/"unified.sqlite")
+        try:state,terminal=prev.execute("SELECT state,terminal FROM sap_v2_trial_reservation WHERE arm=? AND receipt=?",(ARM,RES)).fetchone()
+        finally:prev.close()
+        c.need(state=="FAILED" and json.loads(terminal)["state"]=="FAILED","P09 prior failed control reconciled before new corrected control")
+        prior_failure=dict(arm_sha256=ARM,reservation_sha256=RES,terminal_sha256=put(terminal))
     authority=put(c.canonical(dict(format="audio-kg-p09-local-scope/1",source=source,claim_comment=7464465721,original_admission=c.file_sha(old/"admission.json"),
-        scope="LOCAL_LIMITED_NATIVE_CANDIDATE_ONLY",provider_calls=0,acceptedClaims=0)))
+        scope="LOCAL_LIMITED_NATIVE_CANDIDATE_ONLY",provider_calls=0,acceptedClaims=0,**({"prior_control_failure":prior_failure} if aggregate else {}))))
     children=[];recipes=[]
     for stage,sc,cost in zip(("prepare","mix_cpu"),scope,costs):
         recipe=put(c.canonical(dict(format="audio-kg-p09-native-recipe/1",stage=stage,source=source,scope=sc,implementation_sha256=impl,assets=assets,
@@ -76,6 +84,7 @@ def run(w,head,evdir,root,with_stems=False,aggregate=False):
     if aggregate:
         import p09_gpu_control as gpu
         import p09_stem_features as sfstage
+        import p09_aggregate_stem as combined
         config=w/"config-7f8ca05.json";c.need(c.file_sha(config)==gpu.CONFIG,"P09 runtime pin")
         cfg=sap.read_json(config)
         for stage,sc,cost in (
@@ -83,16 +92,16 @@ def run(w,head,evdir,root,with_stems=False,aggregate=False):
             ("stem_cpu",dict(scope[0],track="vocals",end_frame=8*44100),dict(wall_seconds=120,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=16*1024**2,provider_calls=0))):
             recipe=put(c.canonical(dict(format="audio-kg-p09-aggregate-recipe/1",stage=stage,source=source,clock=clock,scope=sc,config_sha256=gpu.CONFIG,
                 model=cfg["gpu"]["demucs_whisper"]["models"]["models/955717e8-8726e21a.th"],selected_asr="NOT_SELECTED",
-                controller_sha256=c.file_sha(P(gpu.__file__)),stem_worker_sha256=c.file_sha(P(sfstage.__file__)),legacy_binding=sfstage.LEGACY,candidate_binding=sfstage.CANDIDATE,
+                controller_sha256=c.file_sha(P(gpu.__file__)),stem_worker_sha256=c.file_sha(P(sfstage.__file__)),aggregate_worker_sha256=c.file_sha(P(combined.__file__)),legacy_binding=sfstage.LEGACY,candidate_binding=sfstage.CANDIDATE,
                 input_mapping="AUTHENTICATED_NATIVE_F32_ROUND_NEAREST_PCM16",acceptedClaims=0)))
             card=put(c.canonical(dict(format="audio-kg-trial-card/1",task=trial.TASKS[stage],stage=stage,recipe_sha256=recipe,source_sha256=source["content_sha256"],budget=cost,
                 metrics=["actual supervised resources","exact stage dependency"],decision_rule="limited local source candidate only")))
             children.append(trial.freeze(path,source,stage,recipe,card,authority,cost,read_blob=read,admit=lambda x:json.loads(x)["authority_sha256"]==authority,duration="long-360"))
             recipes.append(recipe);costs.append(cost);scope.append(sc)
-        for p in (gpu.__file__,sfstage.__file__):
+        for p in (gpu.__file__,sfstage.__file__,combined.__file__):
             q=P(p);assets[str(q.relative_to(ROOT))]=c.file_sha(q)
     hashes=[put(x) for x in children]
-    arm=c.canonical(dict(format=b.AGGREGATE_FORMAT if aggregate else b.P09_FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="P09-one-real-aggregate-v1" if aggregate else "P09-one-real-native-local-v1",authority_sha256=authority,children=hashes,budget={k:sum(v[k] for v in costs) for k in b.KEYS}))
+    arm=c.canonical(dict(format=b.AGGREGATE_FORMAT if aggregate else b.P09_FORMAT,kind="QUALIFICATION_ARM",source=source,arm_ref="P09-one-real-aggregate-corrected-v2" if aggregate else "P09-one-real-native-local-v1",authority_sha256=authority,children=hashes,budget={k:sum(v[k] for v in costs) for k in b.KEYS}))
     anchor=sha(arm);dbpath=root/"unified.sqlite";db=unified.open_db(dbpath);b.initialize(db);b.open_arm(db,arm,anchor,path,read_blob=read,admit_arm=lambda x:x==arm)
     actual=[];payloads=[];terms=[];inputs=[];neg=[]
     evidence=[bh,ix,rh]
@@ -167,7 +176,7 @@ def run(w,head,evdir,root,with_stems=False,aggregate=False):
             result["same_arm_all_stages"]=False
             result["retained_scope"]="GPU prior ledger DONE; P05 prior direct execution"
         if aggregate:
-            result.update(scope="ONE_REAL_SOURCE_FOUR_NATIVE_STAGES_SINGLE_ARM",same_arm_all_stages=True,retained_scope="NEW_ACTUAL_FOUR_STAGE_EXECUTION",gpu_calls=1,actual_process_calls=4,cache_reopen_hits=4,aggregate=stage_stats)
+            result.update(scope="ONE_REAL_SOURCE_FOUR_NATIVE_STAGES_SINGLE_ARM",same_arm_all_stages=True,retained_scope="NEW_ACTUAL_FOUR_STAGE_EXECUTION",gpu_calls=1,actual_process_calls=4,cache_reopen_hits=2,aggregate=stage_stats,prior_control_failure=prior_failure)
             result["terminal_sha256"] += [sha(extra["gpu_terminal"]),sha(extra["feature_terminal"])]
             result["observed"] += [json.loads(extra[k])["observed"] for k in ("gpu_terminal","feature_terminal")]
             result["retained_gpu_receipt"]=None
