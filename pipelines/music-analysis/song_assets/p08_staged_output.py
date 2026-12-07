@@ -3,7 +3,7 @@
 No publisher, seal, source acquisition or rights grant. Only the normalized
 report drives quality; all referenced original evidence bytes remain indexed.
 """
-import base64,json,pathlib,io
+import base64,json,pathlib,io,shutil
 import numpy as np
 import sap
 import sap_v2_contract as c
@@ -13,7 +13,22 @@ CONTRACT=("manifest-index.sql","manifest.schema.json","records.schema.json","son
 UNITS={"start_frame":"source-frame","end_frame":"source-frame-exclusive","rms_linear":"linear-full-scale","peak_linear":"linear-full-scale","samples_above_full_scale":"sample-count",
        "frame":"source-frame","hz":"Hz","valid":"boolean","rms":"linear-full-scale","native_interval":"source-frame","voiced_coverage":"fraction","descriptor":"grouped-log-power","native_support":"source-frame"}
 
-def stage(root,source,native,contract,plan,anchor,report,files,*,producer_head,producer_manifest,read_blob,authorize,verify_receipt):
+def stem_rows(p,data):
+    """Optional canonical waveform delivery from an authenticated P03 manifest.
+    Legacy observations remain evidence-only; never infer ALIGNED_FULL."""
+    rows={}
+    for x in p["observations"]:
+        role=x["role"]
+        if not role.startswith("stem_") or x["status"]!="PARTIAL":continue
+        raw=data[x["payload_sha256"]];z=json.loads(raw)
+        if z.get("format")!="audio-kg-v2-local-stem-assets/1":continue
+        c.need(z["source_sha256"]==p["source_sha256"] and z["clock"]==p["clock"] and z["acceptedClaims"]==0,"P08 stem scope")
+        k=role.removeprefix("stem_");a=z["assets"][k];w=a["waveform"]
+        c.need(role not in rows and a["role"]==role and a["status"]=="PARTIAL" and a["source_interval"]==[0,p["clock"]["frame_count"]] and w["mapping"]=="NATIVE_GEOMETRY_ONLY","P08 stem geometry")
+        rows[role]=dict(path="audio/"+k+".wav",sha256=a["sha256"],bytes=a["bytes"],receipt=x["receipt_sha256"],waveform=dict(track=k,recipe_sha256=z["binding_sha256"],**{key:v for key,v in w.items() if key!="mapping"},mapping="UNKNOWN"))
+    return rows
+
+def stage(root,source,native,contract,plan,anchor,report,files,*,producer_head,producer_manifest,read_blob,authorize,verify_receipt,stem_files=None):
     root=P(root);contract=P(contract);source=P(source)
     c.need(root.is_dir() and not root.is_symlink() and not list(root.iterdir()),"P08 fresh stage")
     schema=(contract/"records.schema.json").read_bytes()
@@ -75,7 +90,18 @@ def stage(root,source,native,contract,plan,anchor,report,files,*,producer_head,p
             parts.append(dict(id=event["id"],component_key=c.ROLES[role][0],artifact_id=role,label=event["kind"],kind=event["kind"],
                 start_frame=event["start_frame"],end_frame=event["end_frame"],locator_json=dict(kind="record",id=event["id"]),
                 summary_md="Scoped normalized candidate; original event preserved",summary_json=dict(original=ref),state=event["state"]))
-    # Index references without claiming a waveform or a provider-backed semantic artifact.
+    # Actual waveform bytes remain outside the bounded original-object archive.
+    wave_rows=stem_rows(p,data) if stem_files is not None else {}
+    if stem_files is not None:
+        c.need(set(wave_rows)==set(stem_files) and len(wave_rows)==4,"P08 complete four-stem delivery")
+        for role,row in sorted(wave_rows.items()):
+            src=P(stem_files[role]);c.need(src.is_file() and not src.is_symlink() and src.stat().st_size==row["bytes"] and c.file_sha(src)==row["sha256"],"P08 actual stem file")
+            dest=root/row["path"];dest.parent.mkdir(exist_ok=True);shutil.copyfile(src,dest)
+            pid="p08-"+role;prov(pid,row["receipt"])
+            arts.append(dict(id=role,path=row["path"],sha256=row["sha256"],bytes=row["bytes"],media_type="audio/wav",provenance_id=pid,waveform=row["waveform"]))
+            comps["stems"].update(status="PARTIAL",reason="Native geometry only; acoustic fitness unassessed");comps["stems"]["artifacts"].append(role)
+            attach(role,role,row["receipt"])
+    # Index references without claiming unqualified waveform alignment or semantic fitness.
     for role,row in roles.items():
         if row["status"]=="PARTIAL" and row["artifact_id"] is None:
             comp=comps[c.ROLES[role][0]];comp.update(status="PARTIAL",reason="Evidence-only reference; no canonical role artifact")
@@ -141,6 +167,14 @@ def readback(root,plan,anchor,report,files,schema,**kwargs):
         membership={tuple(x) for x in db.execute("SELECT component_key,artifact_id FROM component_artifact")}
         c.need(all((v[0],v[2]) in membership for v in actual.values()),"P08 indexed part membership")
         c.need(not db.execute("SELECT 1 FROM rights WHERE status='PERMITTED'").fetchone(),"P08 indexed rights")
+        if any(staged["roles"][r]["artifact_id"] is not None for r in ("stem_vocals","stem_bass","stem_drums","stem_other")):
+            data={h:n.resolve(h,kwargs["read_blob"]) for h in pins}
+            rows=stem_rows(p,data);c.need(len(rows)==4,"P08 actual stem inventory")
+            for role,row in rows.items():
+                got=db.execute("SELECT descriptor_json FROM artifact WHERE id=?",(role,)).fetchone()
+                c.need(got is not None and staged["roles"][role]["artifact_id"]==role and staged["roles"][role]["witness_sha256"]==row["receipt"],"P08 indexed stem binding")
+                desc=json.loads(got[0]);c.need(all(desc[k]==row[k] for k in ("path","sha256","bytes","waveform")) and desc["provenance_id"]=="p08-"+role,"P08 indexed stem descriptor")
+                f=sap.safe(root,row["path"]);c.need(f.stat().st_size==row["bytes"] and c.file_sha(f)==row["sha256"],"P08 indexed stem bytes")
         count=db.execute("SELECT count(*) FROM artifact").fetchone()[0]
         paths={x[0] for x in db.execute("SELECT path FROM artifact")}
         c.need(sap.inventory(root)==paths|{"manifest.sqlite","manifest.md"},"P08 staged inventory")

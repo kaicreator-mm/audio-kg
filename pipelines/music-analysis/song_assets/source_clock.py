@@ -35,6 +35,24 @@ class NativeClock:
             from acoustic_quality import measure
             self.acoustic_quality=measure(pcm,R,self.executables["ffmpeg"])
         self.check_source(src)
+    @classmethod
+    def restore(cls,source,receipt,pcm,*,authorize):
+        """Reopen retained exact native PCM; caller authenticates original
+        decode receipt against current stage authority. No FFmpeg rerun."""
+        sap.need(callable(authorize) and authorize(receipt) is True,"native retained receipt authority")
+        sap.need(receipt["format"]=="sap-native-clock-receipt/1" and receipt["recipe"]["format"]=="sap-native-clock/1","native retained format")
+        obj=cls.__new__(cls)
+        obj.receipt=receipt;obj.recipe=receipt["recipe"];obj.timeline=receipt["timeline"];obj.recipe_sha256=receipt["recipe_sha256"]
+        sap.need(sap.digest(sap.canonical(obj.recipe))==obj.recipe_sha256 and obj.timeline["kind"]=="DECODED_SOURCE_FRAME" and obj.timeline["interval_semantics"]=="HALF_OPEN","native retained recipe")
+        R,N,C=(obj.timeline[k] for k in ("sample_rate_hz","frame_count","source_channels"))
+        sap.need(obj.recipe["rate_hz"]==R and obj.recipe["channels"]==C and isinstance(pcm,np.ndarray) and pcm.dtype==np.dtype("<f4") and pcm.shape==(N,C) and np.isfinite(pcm).all(),"native retained PCM geometry")
+        raw=pcm.tobytes(order="C")
+        sap.need(len(raw)==receipt["decoded_pcm_bytes"] and sap.digest(raw)==receipt["decoded_pcm_sha256"],"native retained PCM bytes")
+        obj.executables={n:Path(shutil.which(n)).resolve() for n in ("ffmpeg","ffprobe")}
+        obj.pcm=pcm;obj.acoustic_quality=None
+        obj.check_source(source)
+        return obj
+
     def check_source(self,src):
         src=Path(src)
         sap.need(src.is_file() and not src.is_symlink() and src.stat().st_size==self.receipt["source_bytes"] and sap.file_sha(src)==self.receipt["source_sha256"],"native clock source drift")

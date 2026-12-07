@@ -1,0 +1,337 @@
+{
+  "format": "audio-kg-p09-interruption-first-result/1",
+  "status": "PASS_SCOPED_LOCAL_CPU_INTERRUPTION_AND_SAME_ARM_CONTINUATION",
+  "tested_head": "f5ee0dd8cba980f9fdd24f41e88f032b3838517c",
+  "tested_tree": "03b6017ba8e958d414d567ed310e15ff6d69beb3",
+  "exact_files": 305,
+  "exact_historical_evidence": 22,
+  "syntax": "PASS",
+  "tests": {
+    "passed": 39,
+    "total": 39,
+    "distinct": 39,
+    "new_interruption": 5,
+    "elapsed_seconds": 1.541
+  },
+  "jobs": {
+    "detached_and_interruptions": "job_01M97BKYBR00HP2Q37DCWESREF",
+    "native_regression": "job_01M97BPQ7X00BDMDB3SDVMF82P",
+    "exit_codes": [
+      0,
+      0
+    ]
+  },
+  "actual_control_scope": {
+    "source": "constructed 8000-frame 440Hz float PCM",
+    "controller_exit_codes": {
+      "after_payload": 73,
+      "before_compute": 74,
+      "before_payload": 75
+    },
+    "tests": [
+      "Committed stage payload + measured checkpoint: retired controller, recovered original DONE idempotently, no redispatch, next actual FFT child DONE in same /3 arm; denied retired/checkpoint authority rejected.",
+      "Reservation only: retired before compute, INTERRUPTED with unknown observation, no dispatch or downstream.",
+      "Measured checkpoint before payload commit: INTERRUPTED with actual retained measured cost, no stage payload.",
+      "Actual committed payload exceeds 1-byte reserved output allowance: OVERRUN, no usable payload, no next dispatch.",
+      "Tampered measured evidence: original attempt remains RESERVED."
+    ],
+    "synthetic_gpu_stage_not_dispatched": true
+  },
+  "detached": {
+    "acceptedClaims": 0,
+    "actual_detector_gate": {
+      "observed_beats": 44,
+      "periodicity": [
+        {
+          "autocorrelation": 0.582989,
+          "bpm": 69.837
+        },
+        {
+          "autocorrelation": 0.475047,
+          "bpm": 139.675
+        },
+        {
+          "autocorrelation": 0.124112,
+          "bpm": 86.133
+        },
+        {
+          "autocorrelation": 0.112673,
+          "bpm": 101.333
+        }
+      ],
+      "qualification": "LIMITED_NO_AUTOMATIC_ENHANCEMENT",
+      "reason": "HALF_DOUBLE_AMBIGUITY",
+      "route": "FIXED_CQT_CANDIDATE",
+      "supplement_state": "NOT_TRIGGERED"
+    },
+    "arm_sha256": "cb7598bae7a65c56052adcaba56671f958e4a1fb66c6be95ceae7deff3e55df4",
+    "format": "audio-kg-p09-detached-recovery/1",
+    "immutable_ledger": true,
+    "knowledge_queries": 24,
+    "negative_controls": [
+      "wrong_anchor",
+      "denied_authority",
+      "altered_receipt"
+    ],
+    "new_dispatches": 0,
+    "receipt_sha256": "a40f630a8e132dd3881b1ad2495a25f8749df1b6aa1cdb9e7bab690069bd7abf",
+    "reservation_head": "dac9deaf78172e2b67f320d237bb1cd455f291a3a177b24d4b0f4f72375ad073",
+    "roles": {
+      "acoustic": "PARTIAL",
+      "activity": "PARTIAL",
+      "adaptation": "NOT_RUN",
+      "beats": "PARTIAL",
+      "chords": "PARTIAL",
+      "dataset_receipt": "NOT_RUN",
+      "embeddings": "NOT_RUN",
+      "expression": "NOT_RUN",
+      "intervals": "PARTIAL",
+      "lyrics": "NOT_RUN",
+      "metadata": "PARTIAL",
+      "notes": "PARTIAL",
+      "pitch": "PARTIAL",
+      "production": "PARTIAL",
+      "quality": "PARTIAL",
+      "review": "NOT_RUN",
+      "sections": "NOT_RUN",
+      "song_knowledge": "PARTIAL",
+      "stage_links": "NOT_RUN",
+      "stem_bass": "PARTIAL",
+      "stem_drums": "PARTIAL",
+      "stem_other": "PARTIAL",
+      "stem_vocals": "PARTIAL",
+      "timbre": "PARTIAL"
+    },
+    "seal": {
+      "acceptedClaims": 0,
+      "build_id": "4bca53f52d8204dace721b09f5f9b545b4b928d731155a24ee1a39912614cc44",
+      "seal_sha256": "1ec5d2391e86895712aa1707082c95da20abfc36765da32139b4edd1c8cd6c5f",
+      "source_sha256": "8db8c65d6ab0da941ee0072e2a9d0599c3a1bb88464cc239d207475e0cc129e7",
+      "status": "PARTIAL"
+    },
+    "source_sha256": "8db8c65d6ab0da941ee0072e2a9d0599c3a1bb88464cc239d207475e0cc129e7",
+    "stage_states": {
+      "demucs": "DONE",
+      "mix_cpu": "DONE",
+      "prepare": "DONE",
+      "stem_cpu": "DONE"
+    },
+    "terminal_sha256": [
+      "11e1d0308236f3eaca2768f283358a3453fa2f01d154db2f0b7185ded90e62bb",
+      "e7e0058c3e9ba2ea9c2ad26ac4c85aa3584f01cdfd957de7a268351090da8505",
+      "960ade0d0108114f77598b10e8520ce0bfeedcd0fc1ae687373e2b877e95daa1",
+      "9c8ab886f9709f1d18378da115d59aca51ea072594d46af9e54b9fc9d1b13081"
+    ]
+  },
+  "native_regression": {
+    "acceptedClaims": 0,
+    "actual_process_calls": 2,
+    "arm_sha256": "db29f980088fcab937a68e9d67c063689d9f9afa793da8a757be178213d541ad",
+    "asr_calls": 0,
+    "beats": 44,
+    "binding_sha256": "8c742a72b1a7a65744c85915d9c240a814e0ed33104f322f6f3b9bb71f00e2c6",
+    "cache_reopen_hits": 2,
+    "chords": 10,
+    "clock": {
+      "frame_count": 8006796,
+      "sample_rate_hz": 44100,
+      "source_channels": 2
+    },
+    "delivery": {
+      "acceptedClaims": 0,
+      "k01": {
+        "acceptedClaims": 0,
+        "assets": 16,
+        "build_id": "6ebdb24cb5ad98766679f2a5b4ec810249584fb7ccc564292f8a86f0e1aea1d4",
+        "knowledge_parts": 28,
+        "knowledge_sha256": "c3736a2658e1cf6ce68f52682a62038a84b250dfb66891863630e0719f78a128",
+        "manifest_md_sha256": "fd1a6a071deb79ea35ebab1fd6f8190b3ec5acfcfd7c0d7632bc816f73c58508",
+        "manifest_sqlite_sha256": "fb9e9f107b931f81beed0f9417764a004b73c41609e2ca2be742c9049543ee9b",
+        "parent_build_id": "25151f73c5d5d28ac6fc00b866d9e539e5758b881c39075e764e47d3695804c4",
+        "parts": 151,
+        "producer_sha256": "964a023fb7451d64266a4cce80f0835737e686793f2e33af94c687773e6cd2cc",
+        "status": "PARTIAL"
+      },
+      "knowledge_queries": 28,
+      "p08": {
+        "acceptedClaims": 0,
+        "build_id": "561a7f68e5e1dccf1daa7c438a03966803df2f81dde757acac97688acda1d605",
+        "indexed_artifacts": 9,
+        "indexed_parts": 54,
+        "manifest_md_sha256": "8cd2a605920bd74b7b66ef2e07b6be0d6989192af0d5c427d8c656915148b608",
+        "manifest_sqlite_sha256": "70b8ff57f85165a823eff4202c11c2e66bb0576e6d699d47a456671c3004e6b5",
+        "missing_required": [
+          "acoustic",
+          "activity",
+          "beats",
+          "chords",
+          "lyrics",
+          "metadata",
+          "pitch",
+          "production",
+          "quality",
+          "sections",
+          "stage_links"
+        ],
+        "original_objects": 7,
+        "role_states": {
+          "acoustic": "PARTIAL",
+          "activity": "NOT_RUN",
+          "adaptation": "NOT_RUN",
+          "beats": "PARTIAL",
+          "chords": "PARTIAL",
+          "dataset_receipt": "NOT_RUN",
+          "embeddings": "NOT_RUN",
+          "expression": "NOT_RUN",
+          "intervals": "NOT_RUN",
+          "lyrics": "NOT_RUN",
+          "metadata": "PARTIAL",
+          "notes": "NOT_RUN",
+          "pitch": "NOT_RUN",
+          "production": "PARTIAL",
+          "quality": "PARTIAL",
+          "review": "NOT_RUN",
+          "sections": "NOT_RUN",
+          "song_knowledge": "NOT_RUN",
+          "stage_links": "NOT_RUN",
+          "stem_bass": "NOT_RUN",
+          "stem_drums": "NOT_RUN",
+          "stem_other": "NOT_RUN",
+          "stem_vocals": "NOT_RUN",
+          "timbre": "NOT_RUN"
+        },
+        "status": "PARTIAL"
+      },
+      "render": {
+        "acceptedClaims": 0,
+        "bytes": 581720,
+        "channels": 2,
+        "clock": {
+          "frame_count": 8006796,
+          "sample_rate_hz": 44100,
+          "source_channels": 2
+        },
+        "frames": 72704,
+        "interval": [
+          61440,
+          134144
+        ],
+        "interval_id": "s03-a25795e371f60fe131be970f8b821c73ff9e8a33e20af29a",
+        "pcm_sha256": "7a4a99f9b14db72300c055c4173dbba5d68c1bfdb5f8205d38df8c329208f4fb",
+        "sample_equal": true,
+        "scope": "INTERNAL_DECODED_MIX_REFERENCE_ONLY",
+        "source_sha256": "8db8c65d6ab0da941ee0072e2a9d0599c3a1bb88464cc239d207475e0cc129e7",
+        "wav_sha256": "cee193e1ed7bc8518861790715646cb396cc5348619b48907830bc4310770948"
+      },
+      "roles": {
+        "acoustic": "PARTIAL",
+        "activity": "NOT_RUN",
+        "adaptation": "NOT_RUN",
+        "beats": "PARTIAL",
+        "chords": "PARTIAL",
+        "dataset_receipt": "NOT_RUN",
+        "embeddings": "NOT_RUN",
+        "expression": "NOT_RUN",
+        "intervals": "PARTIAL",
+        "lyrics": "NOT_RUN",
+        "metadata": "PARTIAL",
+        "notes": "NOT_RUN",
+        "pitch": "NOT_RUN",
+        "production": "PARTIAL",
+        "quality": "PARTIAL",
+        "review": "NOT_RUN",
+        "sections": "NOT_RUN",
+        "song_knowledge": "PARTIAL",
+        "stage_links": "NOT_RUN",
+        "stem_bass": "NOT_RUN",
+        "stem_drums": "NOT_RUN",
+        "stem_other": "NOT_RUN",
+        "stem_vocals": "NOT_RUN",
+        "timbre": "NOT_RUN"
+      },
+      "s03": {
+        "acceptedClaims": 0,
+        "assets": 13,
+        "build_id": "25151f73c5d5d28ac6fc00b866d9e539e5758b881c39075e764e47d3695804c4",
+        "bundle_sha256": "2e9e2b75be0e18441eec92ae452ceb07e601b62786cbff1e5ae529d543484222",
+        "interval_parts": 10,
+        "manifest_md_sha256": "d977c057f7f2a45a307a95b2cd62a62823f84e946f495ddd9be94f5444da89c9",
+        "manifest_sqlite_sha256": "e2df747f6e1e75464087395fa565d9dc91891e7dd36430512c17998957d40721",
+        "parent_build_id": "561a7f68e5e1dccf1daa7c438a03966803df2f81dde757acac97688acda1d605",
+        "parts": 123,
+        "producer_sha256": "e5aa9302b96f7984cf96e353c22a3487e5b307ab559d2e4aba230b072ccb55be",
+        "relation_parts": 59,
+        "status": "PARTIAL"
+      },
+      "seal": {
+        "acceptedClaims": 0,
+        "build_id": "6ebdb24cb5ad98766679f2a5b4ec810249584fb7ccc564292f8a86f0e1aea1d4",
+        "seal_sha256": "9e609eab2d19bb024b0bac3be7561b7a05cae2eed5116d46ba2a67443dbfa31e",
+        "source_sha256": "8db8c65d6ab0da941ee0072e2a9d0599c3a1bb88464cc239d207475e0cc129e7",
+        "status": "PARTIAL"
+      }
+    },
+    "delivery_seconds": 1.8734768319991417,
+    "gpu_calls": 0,
+    "interval": [
+      0,
+      882000
+    ],
+    "labeled_chords": 0,
+    "negative_controls": [
+      "input_authority",
+      "terminal_authority"
+    ],
+    "new_pcm_bytes": [
+      64054368,
+      32027184
+    ],
+    "observed": [
+      {
+        "gpu_bytes": 0,
+        "host_bytes": 539865088,
+        "output_bytes": 64057854,
+        "provider_calls": 0,
+        "wall_seconds": 4
+      },
+      {
+        "gpu_bytes": 0,
+        "host_bytes": 500658176,
+        "output_bytes": 32035113,
+        "provider_calls": 0,
+        "wall_seconds": 4
+      }
+    ],
+    "process_seconds": [
+      3.030251756979851,
+      3.446542630001204
+    ],
+    "provider_calls": 0,
+    "r04_index_sha256": "ff24455bb30a64eb416c915a66288b65bd947b4a12319bff7687bde9cfcc588a",
+    "recipes": [
+      "4eab643dc6e8814093bf7c16ac12ac8bd5a84262782d529cde80b6167fef267e",
+      "1f92f9c7c6319d9231a0726a99ce1f1f95624c765701c2e28b704534ecb4124c"
+    ],
+    "reserved": {
+      "gpu_bytes": 0,
+      "host_bytes": 8589934592,
+      "output_bytes": 115343360,
+      "provider_calls": 0,
+      "wall_seconds": 220
+    },
+    "route": "FIXED_CQT_CANDIDATE",
+    "scope": "ONE_REAL_SOURCE_LOCAL_LIMITED_NATIVE_MIX",
+    "source_sha256": "8db8c65d6ab0da941ee0072e2a9d0599c3a1bb88464cc239d207475e0cc129e7",
+    "terminal_sha256": [
+      "44091d8ccb1ddcddb756b8912e68f7285dadfa281b2bbf18ab955795e85d966a",
+      "a7541d031b94474b61242496a087f3c14b194f19287eb64a9dbf3ebbcc5ce324"
+    ]
+  },
+  "limitations": [
+    "Actual independent controller os._exit injections and real bounded FFT subprocesses on constructed local input, not uncontrolled power loss or mid-GPU interruption. Same-arm continuation demonstrated for two local fixture stages, not a real four-stage song interrupted then resumed.",
+    "New opt-in checkpoint enabled in native CPU and P05 adapter, actual normal G01 prepare/mix regression with checkpoint path and SAP verifies compatibility; new checkpoint-enabled P05 adapter not freshly executed here. GPU not modified or rerun. Previous completed native arm independently reopened unchanged.",
+    "Reconciliation requires external owning controller exclusive retired-attempt authority and checkpoint authenticity callback, not just local self-consistency; fixture verifies controlled child exit, no general host lease retirement authenticator or production resume command established. Existing stage transaction unchanged, two durable transactions separated; process crash scope, not power-failure durability guarantee. No automatic retry/refund, unknown costs stay null.",
+    "CI NOT_RUN; optional semantic parallel path and general controller integration/refactor remain pending. No ASR/provider/production/rights."
+  ],
+  "acceptedClaims": 0
+}
