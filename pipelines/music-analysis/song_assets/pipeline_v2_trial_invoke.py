@@ -35,7 +35,7 @@ def inputs(raw,anchor,child,child_sha,path,scope,implementation_sha,evidence,pre
 
 def invoke(db,raw,anchor,child,child_sha,path,scope,implementation_sha,evidence,prerequisites,
            expected_head,*,read_blob,admit_arm,admit_child,admit_attempt,verify_inputs,
-           run,validate,measure,publish_evidence,verify_terminal):
+           run,validate,measure,publish_evidence,verify_terminal,durable_checkpoint=False):
     """Execute one newly reserved local attempt or read its exact DONE result.
 
     run/measure must be bounded by the owning adapter; measure reports actual
@@ -47,6 +47,9 @@ def invoke(db,raw,anchor,child,child_sha,path,scope,implementation_sha,evidence,
     inp=inputs(raw,anchor,child,child_sha,path,scope,implementation_sha,evidence,prerequisites,**args)
     c.need(callable(verify_inputs) and verify_inputs(c.canonical(inp)) is True,"trial input authority")
     identity=unified.identity(NAME,inp);c.need(c.pin(identity),"trial stage identity")
+    if durable_checkpoint:
+        import p09_trial_recovery as recovery
+        recovery.initialize(db)
     res,new=b.reserve(db,raw,anchor,path,child,child_sha,identity,expected_head,
                       **args,admit_attempt=admit_attempt)
     source=inp["source"];h=source["content_sha256"]
@@ -69,10 +72,20 @@ def invoke(db,raw,anchor,child,child_sha,path,scope,implementation_sha,evidence,
         # a new spend; do not silently recover a prior interrupted invocation.
         c.need(db.execute("SELECT 1 FROM stage WHERE content_sha=? AND name=? AND identity=?",
                           (h,NAME,identity)).fetchone() is None,"unreconciled trial payload")
-        payload,_=unified.stage(db,source["source_ref"],h,NAME,inp,run,validator=check)
+        checkpoint=None
+        def measured_run():
+            nonlocal checkpoint
+            out=run();check(out)
+            checkpoint=recovery.save(db,anchor,identity,res,inp,out,measure(out),publish_evidence=publish_evidence,read_blob=read_blob)
+            return out
+        payload,_=unified.stage(db,source["source_ref"],h,NAME,inp,measured_run if durable_checkpoint else run,validator=check)
         payload=read()
-        observed=measure(payload)
-        ev=publish_evidence(c.canonical(dict(identity=identity,payload_sha256=integrity.digest(payload),observed=observed)))
+        if durable_checkpoint:
+            q=json.loads(checkpoint);observed=q["observed"];ev=q["evidence_sha256"]
+            c.need(q["payload_sha256"]==integrity.digest(payload),"checkpoint committed payload")
+        else:
+            observed=measure(payload)
+            ev=publish_evidence(c.canonical(dict(identity=identity,payload_sha256=integrity.digest(payload),observed=observed)))
         terminal=b.finish(db,raw,anchor,path,identity,b.sha(res),"DONE",observed,ev,
                    read_blob=read_blob,admit_arm=admit_arm,verify_terminal=verify_terminal)
         c.need(json.loads(terminal)["state"]=="DONE","trial overrun")
