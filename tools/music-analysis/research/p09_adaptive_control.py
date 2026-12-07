@@ -71,7 +71,8 @@ def run(root):
             if i==0:
                 a=np.asarray(z["feature"],dtype="<f4")
                 return z["stage"]=="STATIC" and z["clock"]==CLOCK and a.shape==(12,1+N//HOP) and np.isfinite(a).all() and b.sha(a.tobytes())==z["feature_sha256"] and z["shared_feature_calls"]==1
-            return z==json.loads(c.canonical(adaptive.supplement(payloads[0],pr["static_payload"],authorize=lambda a,p:a==pr["static_payload"] and p==payloads[0])))
+            p=payloads[0];choice=adaptive.trigger(p,pr["static_payload"],authorize=lambda a,z:z==p)
+            return z["stage"]=="SUPPLEMENT" and z["static_sha256"]==pr["static_payload"] and z["feature_sha256"]==p["feature_sha256"] and z["shared_feature_calls"]==0 and z["route"]==choice["route"]=="BEAT_SYNC_CQT" and z["reason"]==choice["reason"] and [[a,b] for a,b,label in z["rows"]]==choice["windows"] and all(label is None or (len(label)==2 and type(label[0]) is int and 0<=label[0]<12 and label[1] in ("maj","min")) for a,b,label in z["rows"]) and z["beat_truth"]==z["chord_truth"]=="NOT_ASSESSED"
         def gate(raw):
             if raw!=c.canonical(inp):return False
             if i==0:return True
@@ -90,8 +91,10 @@ def run(root):
         def terminal(raw):
             q=json.loads(raw);ev=json.loads(read(q["evidence_sha256"]))
             return (expected is None or raw==expected) and (q["requested_state"]!="DONE" or ev["identity"]==identity and ev["observed"]==q["observed"])
-        return inv.invoke(db,arm,anchor,child,hashes[i],path,scope,impl,[algorithm,authority],pr,head,**args,
+        result,term,ran=inv.invoke(db,arm,anchor,child,hashes[i],path,scope,impl,[algorithm,authority],pr,head,**args,
             admit_attempt=lambda raw:json.loads(raw)["identity_sha256"]==identity,verify_inputs=gate,run=run_worker,validate=validate,measure=measure,publish_evidence=put,verify_terminal=terminal)
+        c.need(json.loads(read(json.loads(term)["evidence_sha256"]))["payload_sha256"]==integrity.digest(result),"P09 adaptive terminal payload pin")
+        return result,term,ran
     try:
         p,tt,ran=call(0,None,{});c.need(ran,"P09 actual baseline");payloads.append(p);terms.append(tt)
         pr=dict(static_payload=put(c.canonical(p)),static_terminal=put(tt));head=json.loads(tt)["reservation_sha256"]
