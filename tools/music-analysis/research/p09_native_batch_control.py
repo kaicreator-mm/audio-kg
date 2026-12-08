@@ -42,7 +42,110 @@ def run(w,head,evdir,root):
         rows.append(dict(path=path,source=source,clock=clock,costs={"prepare":dict(wall_seconds=100,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=70*1024**2,provider_calls=0),"mix_cpu":dict(wall_seconds=120,host_bytes=4*1024**3,gpu_bytes=0,output_bytes=40*1024**2,provider_calls=0)},authority=dict(format="audio-kg-p09-local-scope/1",source=source,claim_comment=7471985771,original_admission=c.file_sha(old/"admission.json"),scope="LOCAL_LIMITED_NATIVE_CPU_BATCH_ONLY",provider_calls=0,acceptedClaims=0)))
     return run_batch(w,head,evdir,root,rows,authorize=lambda row:row in rows and c.file_sha(row["path"])==row["source"]["content_sha256"],arm_ref="P09-two-real-CPU-stage-major-v1",result_scope="TWO_ADMITTED_REAL_SOURCES_CPU_ONLY_LIMITED",slots=2,output_capacity=70*1024**2)
 
-def run_batch(w,head,evdir,root,rows,*,authorize,arm_ref,result_scope,slots,output_capacity,freeze_only=False,extra_assets=None):
+def batch_clock_gate(clock, *, geometry_profile="R81_STEREO", authority=None):
+    """Keep R8.1 default intact; only the explicit R8.2 dev canary may add mono."""
+    c.clock_check(clock)
+    rate,frames,channels=(clock[k] for k in ("sample_rate_hz","frame_count","source_channels"))
+    if geometry_profile=="R81_STEREO":
+        c.need(rate==44100 and channels==2 and frames>=20*rate,"P09 bounded historical input clock")
+    elif geometry_profile=="R82_DEV_CANARY":
+        c.need(rate==44100 and channels in (1,2) and 20*rate<=frames<=360*rate
+               and isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-dev-canary-scope/1"
+               and authority.get("clock")==clock and authority.get("ordinal") in (1,2,3,4)
+               and authority.get("acceptedClaims")==0,"P09 R8.2 bounded canary input")
+    elif geometry_profile=="R82_DEV_13_20":
+        c.need(rate in (44100,48000) and channels==2 and 20*rate<=frames<=360*rate
+               and isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-development-wave/1"
+               and authority.get("clock")==clock and authority.get("ordinal") in range(13,21)
+               and (rate!=48000 or authority.get("ordinal") in (13,19))
+               and frames*channels*4<=128*1024**2
+               and authority.get("acceptedClaims")==0,"P09 R8.2 bounded 48k development wave")
+    elif geometry_profile=="R82_DEV_21_24":
+        c.need(rate in (44100,48000) and channels==2 and 20*rate<=frames<=360*rate
+               and isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-development-wave/1"
+               and authority.get("clock")==clock and authority.get("ordinal") in range(21,25)
+               and (rate!=48000 or authority.get("ordinal")==23)
+               and frames*channels*4<=128*1024**2
+               and authority.get("acceptedClaims")==0,"P09 R8.2 bounded second-batch canary")
+    elif geometry_profile=="R82_DEV_25_40":
+        c.need(rate in (44100,48000) and channels==2 and 20*rate<=frames<=360*rate
+               and isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-development-wave/1"
+               and authority.get("clock")==clock and authority.get("ordinal") in range(25,41)
+               and (rate!=48000 or authority.get("ordinal") in (26,33,40))
+               and frames*channels*4<=128*1024**2
+               and authority.get("acceptedClaims")==0,"P09 R8.2 bounded second-batch continuation")
+    elif geometry_profile=="R82_DEV_41_60":
+        n=authority.get("ordinal") if isinstance(authority,dict) else None
+        expected=(22050,2) if n==41 else (44100,1) if n==51 else (48000,2) if n in (53,55) else (44100,2)
+        c.need(type(n) is int and n in range(41,61) and (rate,channels)==expected and 20*rate<=frames<=360*rate
+               and authority.get("format")=="audio-kg-r82-development-wave/1" and authority.get("clock")==clock
+               and frames*channels*4<=128*1024**2 and authority.get("acceptedClaims")==0,"P09 R8.2 third batch exact geometry")
+    elif geometry_profile=="R82_B4_ENGINEERING":
+        c.need(isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-b4-engineering-wave/1"
+               and type(authority.get("ordinal")) is int and 61<=authority["ordinal"]<=80
+               and authority.get("clock")==clock and authority.get("partition_candidate_sha256")=="ac225b689df822f5cb5a63c2ebdab9953f6c185dcad919d6d5b7a4502d21ba68"
+               and authority.get("scope")=="ENGINEERING_FEEDBACK_ONLY" and authority.get("acceptedClaims")==0
+               and rate in (22050,44100,48000) and channels in (1,2) and 20*rate<=frames<=360*rate
+               and frames*channels*4<=128*1024**2,"P09 B4 bounded engineering input")
+    elif geometry_profile=="R82_E01_ENGINEERING":
+        c.need(isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-e01-engineering-wave/1"
+               and type(authority.get("ordinal")) is int and 1<=authority["ordinal"]<=20
+               and authority.get("batch")=="E01" and authority.get("membership_sha256")=="833de103460e602d7751641bb46b67d9be50609a4d3315a018939644e89dcefc"
+               and authority.get("clock")==clock and authority.get("partition_candidate_sha256")=="ac225b689df822f5cb5a63c2ebdab9953f6c185dcad919d6d5b7a4502d21ba68"
+               and authority.get("scope")=="ENGINEERING_FEEDBACK_ONLY" and authority.get("acceptedClaims")==0
+               and rate in (22050,44100,48000) and channels in (1,2) and 20*rate<=frames<=360*rate
+               and frames*channels*4<=128*1024**2,"P09 E01 bounded engineering input")
+    elif geometry_profile=="R82_E02_ENGINEERING":
+        c.need(isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-e02-engineering-wave/1"
+               and type(authority.get("ordinal")) is int and 1<=authority["ordinal"]<=20
+               and authority.get("batch")=="E02" and authority.get("membership_sha256")=="ca3c74a1e1bd490e16b6329bf17ee0f6e686d0fdd19dfda3423edabe6f84214d"
+               and authority.get("clock")==clock and authority.get("partition_candidate_sha256")=="ac225b689df822f5cb5a63c2ebdab9953f6c185dcad919d6d5b7a4502d21ba68"
+               and authority.get("scope")=="ENGINEERING_FEEDBACK_ONLY" and authority.get("acceptedClaims")==0
+               and rate in (22050,44100,48000) and channels in (1,2) and 20*rate<=frames<=360*rate
+               and frames*channels*4<=128*1024**2,"P09 E02 bounded engineering input")
+    elif geometry_profile=="R82_E03_ENGINEERING":
+        c.need(isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-e03-engineering-wave/1"
+               and type(authority.get("ordinal")) is int and 1<=authority["ordinal"]<=20
+               and authority.get("batch")=="E03" and authority.get("membership_sha256")=="7e31b642caeb010c9803e86604d3c3b336307dbaa8f620336625aa2a759b91b2"
+               and authority.get("clock")==clock and authority.get("partition_candidate_sha256")=="ac225b689df822f5cb5a63c2ebdab9953f6c185dcad919d6d5b7a4502d21ba68"
+               and authority.get("scope")=="ENGINEERING_FEEDBACK_ONLY" and authority.get("acceptedClaims")==0
+               and rate in (22050,44100,48000) and channels in (1,2) and 20*rate<=frames<=360*rate
+               and frames*channels*4<=128*1024**2,"P09 E03 bounded engineering input")
+    elif geometry_profile=="R82_E04_ENGINEERING":
+        c.need(isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-e04-engineering-wave/1"
+               and type(authority.get("ordinal")) is int and 1<=authority["ordinal"]<=20
+               and authority.get("batch")=="E04" and authority.get("membership_sha256")=="4cea625b7c0660f91b5a1254ed02ff1fa3a1358a3f6d565e3effe9871b19ddec"
+               and authority.get("clock")==clock and authority.get("partition_candidate_sha256")=="ac225b689df822f5cb5a63c2ebdab9953f6c185dcad919d6d5b7a4502d21ba68"
+               and authority.get("scope")=="ENGINEERING_FEEDBACK_ONLY" and authority.get("acceptedClaims")==0
+               and rate in (22050,44100,48000) and channels in (1,2) and 20*rate<=frames<=360*rate
+               and frames*channels*4<=128*1024**2,"P09 E04 bounded engineering input")
+    elif geometry_profile=="R82_E05_ENGINEERING":
+        c.need(isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-e05-engineering-wave/1"
+               and type(authority.get("ordinal")) is int and 1<=authority["ordinal"]<=20
+               and authority.get("batch")=="E05" and authority.get("membership_sha256")=="89b4ab205ebd3a03d6e8976ef2e3d2e6e4c77ef6f11c6537a6a1d3cdb62a4751"
+               and authority.get("clock")==clock and authority.get("partition_candidate_sha256")=="ac225b689df822f5cb5a63c2ebdab9953f6c185dcad919d6d5b7a4502d21ba68"
+               and authority.get("scope")=="ENGINEERING_FEEDBACK_ONLY" and authority.get("acceptedClaims")==0
+               and rate in (22050,44100,48000) and channels in (1,2) and 20*rate<=frames<=360*rate
+               and frames*channels*4<=128*1024**2,"P09 E05 bounded engineering input")
+    elif geometry_profile=="R82_E06_ENGINEERING":
+        c.need(isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-e06-engineering-wave/1"
+               and type(authority.get("ordinal")) is int and 1<=authority["ordinal"]<=20
+               and authority.get("batch")=="E06" and authority.get("membership_sha256")=="3127ed3c7252ac4217e8af21a8dd6009bad44447590b6117e25ee28bb628beea"
+               and authority.get("clock")==clock and authority.get("partition_candidate_sha256")=="ac225b689df822f5cb5a63c2ebdab9953f6c185dcad919d6d5b7a4502d21ba68"
+               and authority.get("scope")=="ENGINEERING_FEEDBACK_ONLY" and authority.get("acceptedClaims")==0
+               and rate in (22050,44100,48000) and channels in (1,2) and 20*rate<=frames<=360*rate
+               and frames*channels*4<=128*1024**2,"P09 E06 bounded engineering input")
+    elif geometry_profile=="R82_E07_ENGINEERING":
+        c.need(isinstance(authority,dict) and authority.get("format")=="audio-kg-r82-e07-engineering-wave/1"
+               and type(authority.get("ordinal")) is int and 1<=authority["ordinal"]<=20
+               and authority.get("batch")=="E07" and authority.get("membership_sha256")=="c46b467175d4931e22ac4021231b9e54ae1fd6d6181df78292a89804135d0fea"
+               and authority.get("clock")==clock and authority.get("partition_candidate_sha256")=="ac225b689df822f5cb5a63c2ebdab9953f6c185dcad919d6d5b7a4502d21ba68"
+               and authority.get("scope")=="ENGINEERING_FEEDBACK_ONLY" and authority.get("acceptedClaims")==0
+               and rate in (22050,44100,48000) and channels in (1,2) and 20*rate<=frames<=360*rate
+               and frames*channels*4<=128*1024**2,"P09 E07 bounded engineering input")
+    else:raise ValueError("P09 geometry profile")
+
+def run_batch(w,head,evdir,root,rows,*,authorize,arm_ref,result_scope,slots,output_capacity,freeze_only=False,extra_assets=None,geometry_profile="R81_STEREO"):
     """Shared actual batch execution. Caller must authenticate fresh scope; freeze is not dispatch."""
     c.need(callable(authorize) and 1<=len(rows)<=4 and len({r["source"]["content_sha256"] for r in rows})==len(rows) and all(authorize(r) is True for r in rows),"P09 batch source authority")
     c.need(all(set(r["costs"])=={"prepare","mix_cpu"} and all(v["gpu_bytes"]==v["provider_calls"]==0 and v["host_bytes"]<=4*1024**3 and v["output_bytes"]<=output_capacity for v in r["costs"].values()) for r in rows),"P09 bounded CPU batch")
@@ -80,7 +183,8 @@ def run_batch(w,head,evdir,root,rows,*,authorize,arm_ref,result_scope,slots,outp
     for row in rows:
         path=row["path"];source=row["source"];s=source["content_sha256"];clock=row["clock"]
         rate,frames,channels=(clock[k] for k in ("sample_rate_hz","frame_count","source_channels"))
-        c.need(rate==44100 and channels==2 and frames>=20*rate and authorize(row) is True,"P09 bounded real input clock and authority")
+        batch_clock_gate(clock,geometry_profile=geometry_profile,authority=row["authority"])
+        c.need(authorize(row) is True,"P09 bounded real input authority")
         pcmroot=root/s;pcmroot.mkdir(mode=0o700)
         authority=put(c.canonical(row["authority"]))
         children={};scopes={};costs={}

@@ -1,0 +1,104 @@
+{
+  "format": "audio-kg-r82-b0-exposure-reference-result/1",
+  "status": "PASS_SCOPED_ACTUAL_EXPOSURE_SCREEN_AND_PROTOCOL_TEST",
+  "task": "#244",
+  "claim": "#244/7483385214",
+  "tested_head": "469098066ba1368b8d2b32632bb2a3c69b9a262a",
+  "tested_tree": "ad93b50578930a85a19ca563b86720ee36ebfa17",
+  "job": "job_01M98BJX9100RXSDZ06YFRPCG6",
+  "exit": 0,
+  "exact_code_blobs": 5,
+  "tests": {
+    "passed": 12,
+    "total": 12,
+    "new": 6
+  },
+  "actual": {
+    "acceptedClaims": 0,
+    "candidate_count": 239,
+    "cohort": "NOT_FROZEN",
+    "counts": {
+      "HISTORICAL_COLLISION_DEV_OR_EXCLUDE": 1,
+      "METADATA_MISSING_DEV_OR_EXCLUDE": 1,
+      "WITHIN_POOL_COLLISION_DEV_OR_EXCLUDE": 4,
+      "WORK_RELATION_UNVERIFIED": 233
+    },
+    "exposure_sha256": "fd943cbe96a2b7803f81bf4d824fe0c3c77fc95a1f64ad1e698b52b38a59bb2b",
+    "historical_manifest_count": 2,
+    "history_sources": 9,
+    "history_without_title": 3,
+    "holdout_cleared": 0,
+    "new_audio_decodes": 0,
+    "runtime": "NOT_ADMITTED"
+  },
+  "reference": {
+    "protocol": {
+      "acceptedClaims": 0,
+      "final_claim": "NOT_ASSESSED",
+      "format": "audio-kg-r82-reference-protocol/1",
+      "labels": "independent listener or qualified existing reference; model suggestions not independent truth",
+      "metrics": {
+        "beat": {
+          "denominator": "all predeclared independently labeled paired scope; unmatched reference and extra predictions counted",
+          "higher_is_better": [
+            "f1"
+          ],
+          "match": "one-to-one event matching within tolerance; report precision, recall, F1, half/double-rate separately",
+          "min_groups": 6,
+          "min_reference_events": 120,
+          "pair": "same source, native interval, reference and consumer",
+          "report": [
+            "matched_events",
+            "missed_events",
+            "extra_events",
+            "excluded_events",
+            "precision",
+            "recall",
+            "f1",
+            "half_double_diagnostic"
+          ],
+          "tolerance_seconds": 0.07,
+          "unit": "reference_event"
+        },
+        "chord": {
+          "denominator": "all predeclared independently labeled paired scope; candidate abstain is not excluded",
+          "higher_is_better": [
+            "accuracy_on_all_reference"
+          ],
+          "labels": "frozen common chord vocabulary; explicit N distinct from abstain",
+          "match": "exact normalized label on intersecting reference/prediction intervals",
+          "min_evaluated_seconds": 240,
+          "min_groups": 6,
+          "pair": "same source, native interval, reference and consumer",
+          "report": [
+            "correct_seconds",
+            "wrong_seconds",
+            "abstained_seconds",
+            "excluded_seconds",
+            "coverage",
+            "accuracy_on_labeled",
+            "accuracy_on_all_reference"
+          ],
+          "unit": "native_time_duration"
+        }
+      },
+      "planned_sources": {
+        "dev": 12,
+        "iteration": 8,
+        "locked_final": 8
+      },
+      "scope": "three predeclared 20s native-time windows per chosen source where supported; short scope explicit",
+      "selection": "stratified group-disjoint deterministic allocation before predictions; no post-output label selection",
+      "state": "PROTOCOL_CANDIDATE_NO_CONCRETE_REFERENCE_FREEZE"
+    },
+    "protocol_sha256": "13f8a1887cc1fe808cc0251e29c9900c2c52ea3c42760f0b71c745410d7b2ad9"
+  },
+  "retention": "v02-b0-exposure-244-46909806/exposure.private.json",
+  "limitations": [
+    "Pinned V01 six plus two R27 manifests with same three additional identities; broader exposed work inventory not complete, three historical original files missing at recorded paths and title metadata unavailable. No independent work group clearance.",
+    "Normalized title collision is conservative risk evidence, not positive work identification. 233 unverified, six explicit collision/missing-metadata candidates; zero final holdout clearance, no cohort freeze.",
+    "Reference protocol 28-source proposed allocation and minimums; no concrete selected reference sources/windows/label vocabulary/paired set frozen, no actual independent labels, no accuracy/generalization conclusion.",
+    "Gateway four-job saturation observed and resolved for focused test; no other jobs interrupted, no actual audio decode or worker dispatch, GPU/provider/ASR/training/CI NOT_RUN."
+  ],
+  "acceptedClaims": 0
+}

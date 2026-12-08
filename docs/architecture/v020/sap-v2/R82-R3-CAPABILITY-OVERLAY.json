@@ -1,0 +1,378 @@
+{
+  "format": "audio-kg-r82-capability-overlay/1",
+  "status": "DEVELOPMENT_ONLY",
+  "base_registry": {
+    "commit": "d757381e2d0bc393610c657a00f8a5a12a89dac9",
+    "path": "docs/architecture/v020/sap-v2/R82-TOOL-CAPABILITY-EVALUATIONS.json",
+    "blob": "6a61138ae9d38edf2bb295a17a2629b99efac009"
+  },
+  "acceptedClaims": 0,
+  "independent_accuracy": "NOT_ASSESSED",
+  "records": [
+    {
+      "id": "R82-COMBO-R3-RAW-FUSION-1",
+      "kind": "COMBINATION",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1"
+      ],
+      "implementation": {
+        "path": "tools/music-analysis/research/v02_candidate_fusion.py",
+        "blob": "db6eae0fa3d14631e19105f86356501462e29b5f"
+      },
+      "evidence": {
+        "kind": "DERIVED_ACTUAL_AGGREGATE",
+        "path": "docs/architecture/v020/sap-v2/V02-R3-B2-FUSION-PROJECTION.json",
+        "blob": "158eb88a13f02097f366cded549f75d98dfe2d25",
+        "scope": "B2 paired first400s",
+        "observed_candidate_fraction": 0.585,
+        "agreement_fraction": 0.32,
+        "conflict_fraction": 0.025
+      },
+      "appropriate": "development candidate complement; explicit disagreement and abstention",
+      "prohibited": "semantic accuracy or production claim",
+      "actual_B3_replay": {
+        "evidence": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json",
+        "receipt": "1f6bf8f6b9f96e6660c6965d0141e280b0dfa3de320139e85f2f9a0d2e68299e",
+        "scope": "development retained row counterfactual",
+        "first": {
+          "coverage": 0.5277777777777778,
+          "candidate_seconds": 190
+        },
+        "representative": {
+          "coverage": 0.29999988662131516,
+          "candidate_seconds": 59.999977324263035
+        }
+      },
+      "pending": "independent reference and actual conditional runtime verification"
+    },
+    {
+      "id": "R82-COMBO-R3-GAP-HPSS-1",
+      "kind": "COMBINATION",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1",
+        "R82-EVAL-HPSS-1"
+      ],
+      "implementation": {
+        "path": "tools/music-analysis/research/v02_cost_policy.py",
+        "blob": "3c2caa42d95c40282173b63c1c3c9d4ff33ccdee"
+      },
+      "evidence": {
+        "kind": "DERIVED_ACTUAL_MARGINAL_BOUNDS",
+        "path": "docs/architecture/v020/sap-v2/V02-R3-R2-COST-BOUNDS.json",
+        "blob": "789f68558c5c687ec3de2b62c8884ef389c09fa0",
+        "scope": "six risk-selected R2 sources",
+        "eligible_call_bounds": [
+          3,
+          5
+        ],
+        "component_seconds_bounds": [
+          1.372103525995044,
+          4.082498725998448
+        ]
+      },
+      "appropriate": "evaluate bounded whole-interval gap-fill budget",
+      "prohibited": "measured speedup or correctness claim",
+      "pending": "independent reference and actual conditional runtime verification",
+      "actual_B3_replay": {
+        "evidence": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json",
+        "receipt": "1f6bf8f6b9f96e6660c6965d0141e280b0dfa3de320139e85f2f9a0d2e68299e",
+        "scope": "development retained row counterfactual",
+        "first": [
+          {
+            "added_candidate_seconds": 0,
+            "budget": 0,
+            "calls": 0,
+            "candidate_seconds": 190,
+            "counterfactual_avoided_component_seconds": 16.66789702413371,
+            "counterfactual_component_seconds": 0,
+            "coverage": 0.5277777777777778,
+            "eligible": 17,
+            "missed_gap_fill_seconds": 52,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "NONE",
+            "selected": []
+          },
+          {
+            "added_candidate_seconds": 40,
+            "budget": 9,
+            "calls": 9,
+            "candidate_seconds": 230,
+            "counterfactual_avoided_component_seconds": 8.298411998111987,
+            "counterfactual_component_seconds": 8.36948502602172,
+            "coverage": 0.6388888888888888,
+            "eligible": 17,
+            "missed_gap_fill_seconds": 12,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "HALF_INTERVAL_BUDGET",
+            "selected": [
+              [
+                55,
+                0
+              ],
+              [
+                41,
+                0
+              ],
+              [
+                53,
+                0
+              ],
+              [
+                56,
+                0
+              ],
+              [
+                44,
+                0
+              ],
+              [
+                50,
+                0
+              ],
+              [
+                57,
+                0
+              ],
+              [
+                42,
+                0
+              ],
+              [
+                52,
+                0
+              ]
+            ]
+          },
+          {
+            "added_candidate_seconds": 52,
+            "budget": 18,
+            "calls": 17,
+            "candidate_seconds": 242,
+            "counterfactual_avoided_component_seconds": 0.9043662100157235,
+            "counterfactual_component_seconds": 15.763530814117985,
+            "coverage": 0.6722222222222223,
+            "eligible": 17,
+            "missed_gap_fill_seconds": 0,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "ALL_GAPS",
+            "selected": [
+              [
+                55,
+                0
+              ],
+              [
+                41,
+                0
+              ],
+              [
+                53,
+                0
+              ],
+              [
+                56,
+                0
+              ],
+              [
+                44,
+                0
+              ],
+              [
+                50,
+                0
+              ],
+              [
+                57,
+                0
+              ],
+              [
+                42,
+                0
+              ],
+              [
+                52,
+                0
+              ],
+              [
+                49,
+                0
+              ],
+              [
+                54,
+                0
+              ],
+              [
+                59,
+                0
+              ],
+              [
+                51,
+                0
+              ],
+              [
+                45,
+                0
+              ],
+              [
+                48,
+                0
+              ],
+              [
+                58,
+                0
+              ],
+              [
+                60,
+                0
+              ]
+            ]
+          }
+        ],
+        "representative": [
+          {
+            "added_candidate_seconds": 0,
+            "budget": 0,
+            "calls": 0,
+            "candidate_seconds": 59.999977324263035,
+            "counterfactual_avoided_component_seconds": 9.1993164519954,
+            "counterfactual_component_seconds": 0,
+            "coverage": 0.29999988662131516,
+            "eligible": 10,
+            "missed_gap_fill_seconds": 42,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "NONE",
+            "selected": []
+          },
+          {
+            "added_candidate_seconds": 24,
+            "budget": 5,
+            "calls": 5,
+            "candidate_seconds": 83.99997732426303,
+            "counterfactual_avoided_component_seconds": 4.568207233998692,
+            "counterfactual_component_seconds": 4.631109217996709,
+            "coverage": 0.41999988662131515,
+            "eligible": 10,
+            "missed_gap_fill_seconds": 18,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "HALF_INTERVAL_BUDGET",
+            "selected": [
+              [
+                41,
+                1
+              ],
+              [
+                53,
+                1
+              ],
+              [
+                57,
+                1
+              ],
+              [
+                57,
+                2
+              ],
+              [
+                45,
+                2
+              ]
+            ]
+          },
+          {
+            "added_candidate_seconds": 42,
+            "budget": 10,
+            "calls": 10,
+            "candidate_seconds": 101.99997732426303,
+            "counterfactual_avoided_component_seconds": 0,
+            "counterfactual_component_seconds": 9.1993164519954,
+            "coverage": 0.5099998866213151,
+            "eligible": 10,
+            "missed_gap_fill_seconds": 0,
+            "observed_supplemental_contradiction_seconds": 4,
+            "policy": "ALL_GAPS",
+            "selected": [
+              [
+                41,
+                1
+              ],
+              [
+                53,
+                1
+              ],
+              [
+                57,
+                1
+              ],
+              [
+                57,
+                2
+              ],
+              [
+                45,
+                2
+              ],
+              [
+                41,
+                2
+              ],
+              [
+                53,
+                2
+              ],
+              [
+                45,
+                1
+              ],
+              [
+                49,
+                1
+              ],
+              [
+                49,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "R82-EVAL-REFERENCE-SCORE-1",
+      "kind": "EVALUATOR",
+      "status": "IMPLEMENTED_SYNTHETIC_TESTED",
+      "implementation": {
+        "path": "tools/music-analysis/research/v02_reference_score.py",
+        "blob": "59d12f34420b2563356a821cd230bdc947386c82"
+      },
+      "evidence": {
+        "kind": "SYNTHETIC_KNOWN_ANSWER",
+        "tests": 7,
+        "test_blob": "727c2cd5c99a06b4840848a1af441e284ee2f5ce"
+      },
+      "appropriate": "paired native-clock duration arithmetic for authorized frozen independent reference",
+      "prohibited": "authority, independence, frozen-set sufficiency or musical correctness inferred from synthetic tests"
+    },
+    {
+      "id": "R82-EVAL-BEAT-REFERENCE-SCORE-1",
+      "kind": "EVALUATOR",
+      "status": "IMPLEMENTED_SYNTHETIC_TESTED",
+      "implementation": {
+        "path": "tools/music-analysis/research/v02_beat_reference_score.py",
+        "blob": "b42ee17305336670bc2d87a7fdd3493d8a92ca2d"
+      },
+      "evidence": {
+        "kind": "SYNTHETIC_KNOWN_ANSWER",
+        "tests": 8,
+        "exhaustive_dp_pairs": 1024,
+        "test_blob": "028f874b2979a869d003987805fce98faa16c913"
+      },
+      "appropriate": "native-clock one-to-one beat reference arithmetic within existing independent reference protocol",
+      "prohibited": "independent musical accuracy or tempo truth inferred from synthetic tests",
+      "pending": "actual authorized frozen reference and same-scope prediction event receipt binding"
+    }
+  ],
+  "consumer_contract": "Development R3 combination records mirrored in R82-TOOL-CAPABILITY-EVALUATIONS.json by stable ID; evaluator records linked, no production or SAP promotion."
+}

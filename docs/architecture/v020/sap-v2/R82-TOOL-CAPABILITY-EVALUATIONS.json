@@ -1,0 +1,3046 @@
+{
+  "format": "audio-kg-r82-tool-capability-evaluations/1",
+  "scope": "DEVELOPMENT_MATCHED_CANDIDATE_ONLY",
+  "technical_index": "R04-UNIFIED-TECHNICAL-INDEX.json",
+  "acceptedClaims": 0,
+  "independent_accuracy": "NOT_ASSESSED",
+  "common": {
+    "input": "source-bound retained mix mono PCM 22050 Hz",
+    "interval": "first20s; additional D21 middle/end separately",
+    "hop_frames": 512,
+    "classifier": "music_algorithms.harmony.predict_chords major/minor triad candidate",
+    "metric": "candidate labeled-frame fraction, not accuracy",
+    "reference": "MISSING",
+    "evaluation_sets": [
+      {
+        "id": "R1",
+        "sources": 3,
+        "intervals": 3,
+        "ordinal": [
+          5,
+          6,
+          8
+        ],
+        "exact_head": "d0790b8257d4af438a1cffac592feb0aefb0fd1e",
+        "job": "job_01M98G4WD600N9KFKDS8M544RP",
+        "receipt": "77b0d8cde65f36e46795ffc6b7147b54166e51a55eaf069afe0e67d4308257ad"
+      },
+      {
+        "id": "B2_CANARY",
+        "sources": 4,
+        "intervals": 6,
+        "first_intervals": 4,
+        "ordinal": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "exact_head": "4f2670be562f1a89b539684623f1e1e18e21ccb9",
+        "job": "job_01M98GTCT400Z2CKCXRXZS1PNW",
+        "receipt": "25e936454241d2053e850a42595fe2015d9f259600798f8e02743ff402f28319"
+      },
+      {
+        "id": "B2_FULL",
+        "sources": 20,
+        "intervals": 30,
+        "first_intervals": 20,
+        "ordinals": [
+          21,
+          40
+        ],
+        "input_heads": [
+          "4f2670be562f1a89b539684623f1e1e18e21ccb9",
+          "5d23861b3784fc2a77a0aa9e1d8a0eaf4ce7bcbb"
+        ],
+        "job": "job_01M98HTX0W00ZVV0JZTRZ8ZWZF",
+        "receipt": "be159953cf66260bf82691c69223290799700b752e758bb4efff845a4568b321"
+      },
+      {
+        "id": "B3_FULL",
+        "planned_sources": 20,
+        "sources": 18,
+        "failed_ordinals": [
+          46,
+          47
+        ],
+        "intervals": 28,
+        "first_intervals": 18,
+        "representative_intervals": 10,
+        "input_heads": [
+          "0ca321d4302e1e5b02b37862b14fe9e207029e54",
+          "d6fedc30a2434e5016208f27402ab8965f9a8db8"
+        ],
+        "receipt": "836f9a449359224458fa0b6a1d6e1384fd470ad4aa632a8bd2accb73505291b2",
+        "local_execution_comment": 7488553277
+      },
+      {
+        "id": "R3_WHOLE_STRUCTURE",
+        "sources": 5,
+        "ordinals": [
+          41,
+          45,
+          49,
+          53,
+          57
+        ],
+        "scope": "complete retained PCM, no stem, source-native time",
+        "exact_head": "c1b35df35822d47b383c4571235a38e931a1146a",
+        "job": "job_01M98NZQDF00S4TWGM9MNRSD5V",
+        "receipt": "95c7652351db2c621b8c4e7286f2cf4bc50208729dd4e06eb3d05f1be57e38ab"
+      },
+      {
+        "id": "R3_WHOLE_SEQUENCE",
+        "sources": 5,
+        "ordinals": [
+          41,
+          45,
+          49,
+          53,
+          57
+        ],
+        "exact_head": "f143cf8f67d6c6e29d52e2b92b351573693d8710",
+        "job": "job_01M98P7WWJ00MP95K0PXN777DM",
+        "receipt": "f1b07e47e06da67a6103f841120bda55da7a2e8f26a190855094a31504f9af2a",
+        "scope": "same whole retained PCM, exact legacy structures unchanged"
+      },
+      {
+        "id": "R3_TEMPORAL",
+        "sources": 5,
+        "ordinals": [
+          41,
+          45,
+          49,
+          53,
+          57
+        ],
+        "exact_head": "5f14f7e1949fc598699add7cb55e282d1cf7dc8e",
+        "job": "job_01M98PSXG900S1AW6413M385ZW",
+        "receipt": "3284dea47cdac41ed7d8b46aac7432cda87833d553c4962140e5ce28650e7ed3",
+        "scope": "same full retained PCM, matched eligible block pairs, exact old outputs"
+      },
+      {
+        "id": "B4_ENGINEERING",
+        "planned_sources": 20,
+        "sources": 20,
+        "intervals": 30,
+        "first_intervals": 20,
+        "representative_intervals": 10,
+        "ordinals": [
+          61,
+          80
+        ],
+        "scope": "ENGINEERING_FEEDBACK_ONLY",
+        "exact_head": "2a627f368d12bec1841b6e4d6c35b2d11a8c1666",
+        "receipt": "59a24fcce666b87084aa3c99532f2b799f5ac60e035ff0de1c8ae57d0ab09352",
+        "local_execution_comment": 7492098684
+      },
+      {
+        "id": "R4_GAP_ACTUAL",
+        "sources": 20,
+        "intervals": 30,
+        "ordinals": [
+          61,
+          80
+        ],
+        "exact_head": "91aa8acb45c7f535665b3bb13373c175ccf433d9",
+        "job": "job_01M98WYV6B00HDJQBQN071KBX3",
+        "receipt": "d784d8ead15fa1a58de627f10cf88765d5377260b641aa2a9c15f1a8641bc3fe",
+        "scope": "same B4 retained intervals, exact gap semantics, actual lazy HPSS and 2 matched controls"
+      },
+      {
+        "id": "E01_ENGINEERING",
+        "sources": 20,
+        "intervals": 30,
+        "scope": "extension engineering only",
+        "receipt": "1c59534d3f73e9a6d4bebbca6d91e759d956b0768a3606ac658d9536f555cd1c",
+        "exact_head": "55d079d7b635d987b76ccba2de07ce332d78accf"
+      },
+      {
+        "id": "E01_R5_PULSE",
+        "sources": 20,
+        "intervals": 30,
+        "receipt": "02175b287d125dc6f482c78173236189f7e729f42d516ff53140e6f77f133776",
+        "exact_head": "b1892b7aa2ba467f35dfd7a3921e9f7f9c635ed1",
+        "scope": "same retained 600 seconds, candidate agreement only"
+      },
+      {
+        "id": "E02_ENGINEERING",
+        "planned_sources": 20,
+        "sources": 19,
+        "intervals": 27,
+        "receipt": "438860d30a4169f4b7aa7698a9dcaa60c9e32a61f2704532ab8aee9d7fb4327d",
+        "exact_head": "8ac1ebe1e489fcf88c00c6cc3f34d22baeee3f92",
+        "scope": "extension engineering, one fixed decoder failure"
+      },
+      {
+        "id": "E02_R6_PITCH",
+        "sources": 19,
+        "intervals": 27,
+        "frames": 23166,
+        "receipt": "438860d30a4169f4b7aa7698a9dcaa60c9e32a61f2704532ab8aee9d7fb4327d",
+        "exact_head": "8ac1ebe1e489fcf88c00c6cc3f34d22baeee3f92",
+        "scope": "mixed-signal candidate-only, no vocal melody truth"
+      },
+      {
+        "id": "E03_ENGINEERING",
+        "planned_sources": 20,
+        "sources": 17,
+        "intervals": 27,
+        "receipt": "9088ccfac0b092704484fbe3a144eed7603e6d659b04820ca265d2dfb61a8e1e",
+        "exact_head": "dd55139ddc178400e438713b1edf350ea4411a1f",
+        "scope": "extension engineering, two decoder failures and one unsupported metadata geometry, fixed denominator, no replacement"
+      },
+      {
+        "id": "E03_R7_WHOLE",
+        "sources": 17,
+        "whole_seconds": 4329.47387755102,
+        "receipt": "0a32cf9c42c0b9009ae4a4eb332c7043aac8975ece90940d200783f1276ec67c",
+        "exact_head": "9e871e49c48c7b81535a3b7a2ee31a1cc4eac263",
+        "scope": "full-song candidate structure on retained PCM; boundaries and pair counts, not section truth"
+      },
+      {
+        "id": "E04_ENGINEERING",
+        "planned_sources": 20,
+        "sources": 19,
+        "intervals": 29,
+        "receipt": "4408c49635c0c52dc04bab79f00f09399cebabd3429e3dcd2ddf3857612bccc8",
+        "exact_head": "b48da54d424b738c55e653ba0b73ead068bb94f3",
+        "scope": "extension engineering, one decoder failure, fixed denominator, no replacement"
+      },
+      {
+        "id": "E04_R8_PRODUCTION",
+        "sources": 19,
+        "blocks": 3980,
+        "receipt": "313bf772c64a532b1daf854b5f641f807a43787be9b128f74b25bc1d4cc540c4",
+        "exact_head": "b48da54d424b738c55e653ba0b73ead068bb94f3",
+        "scope": "whole-mix relative digital level pair on retained PCM, 1s nonoverlap blocks; not LUFS, SPL or mastering quality"
+      },
+      {
+        "id": "E05_ENGINEERING",
+        "planned_sources": 20,
+        "sources": 19,
+        "intervals": 29,
+        "receipt": "321d21275fa9f62af9ab358cb36e4448d9992a0b29030da355aa1e644113dccd",
+        "exact_head": "fc829dadd1d54544c7c9196f9c0bd8f657b6bf78",
+        "scope": "extension engineering, one unsupported metadata geometry, fixed denominator"
+      },
+      {
+        "id": "E05_R9_TONAL",
+        "sources": 19,
+        "receipt": "e0d0da5095bf4f4d5985b7d97b0c7a158c3f030048cc576eeb9f4fdef238af98",
+        "exact_head": "fc829dadd1d54544c7c9196f9c0bd8f657b6bf78",
+        "scope": "whole-song tonal candidates, CQT/STFT shared chroma, no verified key"
+      },
+      {
+        "id": "E06_ENGINEERING",
+        "planned_sources": 20,
+        "sources": 19,
+        "intervals": 29,
+        "receipt": "5fd22977c1e5ab7f56f7dcf8e14c3cf77517aff88ff45c10fa4da4fee35d1bce",
+        "exact_head": "5047b31ec3fd44a4057accc3772709aa8d454afc",
+        "scope": "fixed20 extension, 12-source checkpoint reused, one strict native clock probe failure"
+      },
+      {
+        "id": "E06_R10_TIMBRE",
+        "sources": 19,
+        "receipt": "099830fc72ba73316270c0c1de5600e3957890b28c18c89dbd5c8195545df5fb",
+        "exact_head": "5047b31ec3fd44a4057accc3772709aa8d454afc",
+        "scope": "shared one-second R8 power spectrum; mix spectral change, not instruments"
+      },
+      {
+        "id": "E07_ENGINEERING",
+        "planned_sources": 20,
+        "sources": 20,
+        "intervals": 30,
+        "exact_head": "3a0de8495ec6be0571cd0e36ec7f96f8ecb18fbd",
+        "receipt": "33d53c6f701977b6e86af9dda0727edf4b7b90657f992fe82bd46c365b2a0367",
+        "scope": "fixed20, first12 preserved, suffix8 only, no failures"
+      },
+      {
+        "id": "E07_R11_ALIGNMENT",
+        "sources": 20,
+        "transitions": 4869,
+        "receipt": "f0df3ade405eb740968f3e0b62c517be27444b55587fe1fd05d3e7212877540f",
+        "exact_head": "3a0de8495ec6be0571cd0e36ec7f96f8ecb18fbd",
+        "scope": "whole native-grid paired structure vs >=2-of-3 correlated candidate marks; no section truth",
+        "readback": "0b9e2430d3e6c4d001b95048b3ca01ffcd9d3df8512a1da1ecfe645b482e6273"
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "R82-EVAL-CQT-FIXED-1",
+      "linked_capability": "CAP-R02AI-FEATURES@1",
+      "tool": "Librosa",
+      "version": "0.11.0",
+      "implementation": "pipelines/music-analysis/music_algorithms/features.py",
+      "role": "fixed-window chroma chord candidate baseline",
+      "status": "LIMITED",
+      "scope": "shared CQT, fixed 2s triads",
+      "observations": {
+        "R1_first": {
+          "coverage": [
+            0.4,
+            0,
+            0.3
+          ],
+          "mean": 0.23333333333333334
+        },
+        "B2_CANARY_first": {
+          "coverage": [
+            0,
+            0,
+            0.3,
+            0
+          ],
+          "mean": 0.075
+        },
+        "D21_middle_end": [
+          0,
+          0
+        ],
+        "B2_FULL": {
+          "first_coverage": 0.45,
+          "representative_coverage": 0.3900001041666667,
+          "eligible_first_coverage": 0.23333333333333334,
+          "first_seconds": 400,
+          "representative_seconds": 200,
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-B2-FULL-CAPABILITY-FEEDBACK.json"
+        },
+        "B3_FULL": {
+          "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
+          "first": 0.3333333333333333,
+          "representative": 0.18,
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "B4_ENGINEERING": {
+          "first": 0.455,
+          "representative": 0.2,
+          "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E01_ENGINEERING": {
+          "first": 0.38,
+          "representative": 0.3700001041666667,
+          "evidence": "V02-E01-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E02_ENGINEERING": {
+          "first": 0.39473684210526316,
+          "representative": 0.3125,
+          "first_seconds": 380,
+          "representative_seconds": 160,
+          "planned_first_seconds": 400,
+          "evidence": "V02-E02-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E03_ENGINEERING": {
+          "first": 0.3588235294117647,
+          "representative": 0.28,
+          "first_seconds": 340,
+          "representative_seconds": 200,
+          "planned_first_seconds": 400,
+          "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E04_ENGINEERING": {
+          "first": 0.2578947368421053,
+          "representative": 0.2600001041666667,
+          "first_seconds": 380,
+          "representative_seconds": 200,
+          "planned_first_seconds": 400,
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E05_ENGINEERING": {
+          "first": 0.43157894736842106,
+          "representative": 0.36,
+          "first_seconds": 380,
+          "representative_seconds": 200,
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E06_ENGINEERING": {
+          "first": 0.37894736842105264,
+          "representative": 0.26,
+          "first_seconds": 380,
+          "representative_seconds": 200,
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      },
+      "limitations": [
+        "abstention on multiple real mix excerpts",
+        "independent reference missing",
+        "no whole-song quality claim"
+      ],
+      "appropriate": "exact historical baseline and paired comparison",
+      "cost": "shared CQT/beat cost measured jointly, not feature-only comparable"
+    },
+    {
+      "id": "R82-EVAL-STFT-1",
+      "tool": "SciPy",
+      "version": "1.17.0",
+      "implementation": "tools/music-analysis/research/v02_tool_comparison.py:stft_chroma",
+      "role": "alternative pitch-class feature for fixed-window chord candidates",
+      "status": "LIMITED",
+      "scope": "4096-point STFT, hop512, pitch-class magnitude pooling 55–2000Hz, same classifier",
+      "observations": {
+        "R1_first": {
+          "coverage": [
+            0.9,
+            0,
+            0.5
+          ],
+          "mean": 0.4666666666666666,
+          "disagreement_frames": [
+            308700,
+            0,
+            176400
+          ],
+          "feature_seconds_sum": 0.12777870398713276
+        },
+        "B2_CANARY_first": {
+          "coverage": [
+            0,
+            0.5,
+            0.7,
+            0.1
+          ],
+          "mean": 0.325,
+          "disagreement_frames": [
+            0,
+            220500,
+            264600,
+            44100
+          ]
+        },
+        "D21_middle_end": [
+          0,
+          0.4
+        ],
+        "B2_FULL": {
+          "first_coverage": 0.505,
+          "representative_coverage": 0.42,
+          "eligible_first_coverage": 0.36666666666666664,
+          "first_seconds": 400,
+          "representative_seconds": 200,
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-B2-FULL-CAPABILITY-FEEDBACK.json"
+        },
+        "B3_FULL": {
+          "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
+          "first": 0.42777777777777776,
+          "representative": 0.24999988662131517,
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "B4_ENGINEERING": {
+          "first": 0.61,
+          "representative": 0.44,
+          "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E01_ENGINEERING": {
+          "first": 0.45,
+          "representative": 0.51,
+          "evidence": "V02-E01-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E02_ENGINEERING": {
+          "first": 0.4842105263157895,
+          "representative": 0.274999858276644,
+          "first_seconds": 380,
+          "representative_seconds": 160,
+          "planned_first_seconds": 400,
+          "evidence": "V02-E02-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E03_ENGINEERING": {
+          "first": 0.4411764705882353,
+          "representative": 0.41,
+          "first_seconds": 340,
+          "representative_seconds": 200,
+          "planned_first_seconds": 400,
+          "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E04_ENGINEERING": {
+          "first": 0.43157894736842106,
+          "representative": 0.3900001041666667,
+          "first_seconds": 380,
+          "representative_seconds": 200,
+          "planned_first_seconds": 400,
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E05_ENGINEERING": {
+          "first": 0.6,
+          "representative": 0.5,
+          "first_seconds": 380,
+          "representative_seconds": 200,
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E06_ENGINEERING": {
+          "first": 0.45789473684210524,
+          "representative": 0.48,
+          "first_seconds": 380,
+          "representative_seconds": 200,
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      },
+      "limitations": [
+        "zero candidate coverage for D06 and D21 first/middle",
+        "label disagreements",
+        "not measured independent correctness or full-song performance"
+      ],
+      "appropriate": "bounded complementary development candidate when comparing fixed-window harmony",
+      "not_appropriate": "unconditional CQT replacement",
+      "cost": "R1 STFT-only timing not comparable to CQT+beat timing"
+    },
+    {
+      "id": "R82-EVAL-ADAPTIVE-CQT-1",
+      "linked_capability": "CAP-R04-MATCHED@1",
+      "linked_combination": "COMBO-R04-MATCHED@1",
+      "tool": "Librosa plus project rhythm/periodicity modules",
+      "version": "Librosa 0.11.0; exact source commits in receipts",
+      "implementation": "tools/music-analysis/research/r04_matched_strategy.py",
+      "role": "pulse-gated beat-synchronous harmony candidate",
+      "status": "LIMITED",
+      "observations": {
+        "B2_CANARY_first": {
+          "coverage": [
+            0,
+            0,
+            0.28328344671201816,
+            0
+          ],
+          "mean": 0.07082086167800454,
+          "eligible": 2
+        },
+        "D21_middle_end": [
+          0.07778684807256236,
+          0.2438095238095238
+        ],
+        "B2_FULL": {
+          "first_coverage": 0.4752631310232427,
+          "representative_coverage": 0.4175239136904762,
+          "eligible_first_coverage": 0.2894736244960947,
+          "first_seconds": 400,
+          "representative_seconds": 200,
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-B2-FULL-CAPABILITY-FEEDBACK.json"
+        },
+        "B3_FULL": {
+          "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
+          "first": 0.3020554394211388,
+          "representative": 0.20469038194444444,
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "B4_ENGINEERING": {
+          "first": 0.44683901466836734,
+          "representative": 0.20743038548752835,
+          "first_eligible": 5,
+          "representative_eligible": 1,
+          "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E01_ENGINEERING": {
+          "first": 0.351342839781746,
+          "representative": 0.412004375,
+          "evidence": "V02-E01-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E02_ENGINEERING": {
+          "first": 0.3853796395751283,
+          "representative": 0.3148707482993197,
+          "first_seconds": 380,
+          "representative_seconds": 160,
+          "planned_first_seconds": 400,
+          "evidence": "V02-E02-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E03_ENGINEERING": {
+          "first": 0.3691818060557556,
+          "representative": 0.28,
+          "first_seconds": 340,
+          "representative_seconds": 200,
+          "planned_first_seconds": 400,
+          "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E04_ENGINEERING": {
+          "first": 0.2620140880474997,
+          "representative": 0.2851239236111111,
+          "first_seconds": 380,
+          "representative_seconds": 200,
+          "planned_first_seconds": 400,
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E05_ENGINEERING": {
+          "first": 0.43943668695548393,
+          "representative": 0.35036371882086165,
+          "first_seconds": 380,
+          "representative_seconds": 200,
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E06_ENGINEERING": {
+          "first": 0.37410429235290604,
+          "representative": 0.24645532879818594,
+          "first_seconds": 380,
+          "representative_seconds": 200,
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      },
+      "limitations": [
+        "half/double ambiguity, insufficient pulse, grid conflict; fallback preserved",
+        "D23 candidate coverage below fixed",
+        "no independent reference"
+      ],
+      "appropriate": "eligible pulse candidate and interval-sensitive supplementation",
+      "not_appropriate": "forced adaptive route or coverage-only promotion"
+    },
+    {
+      "id": "R82-EVAL-HPSS-1",
+      "tool": "Librosa",
+      "version": "0.11.0",
+      "implementation": "tools/music-analysis/research/v02_r2_hpss.py:split",
+      "role": "harmonic-percussive preprocessing for harmony candidates",
+      "status": "LIMITED",
+      "scope": "fixed 20s mono, FFT2048/hop512/kernel31/power2/margin1; not instrument or vocal separation",
+      "observations": {
+        "R2": {
+          "sources": 6,
+          "means": {
+            "hpss_cqt": 0.5,
+            "hpss_stft": 0.45,
+            "raw_cqt": 0.39999999999999997,
+            "raw_stft": 0.3666666666666667
+          },
+          "baseline_labeled_loss_seconds": 0,
+          "baseline_label_conflict_seconds": 0,
+          "hpss_seconds": 8.152148745022714,
+          "peak_individual_rss": 483180544,
+          "evidence": "V02-R2-HPSS-ACTUAL-RESULT.json"
+        },
+        "B3_FULL": {
+          "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
+          "first": {
+            "cqt": 0.5,
+            "stft": 0.5388888888888889
+          },
+          "representative": {
+            "cqt": 0.29,
+            "stft": 0.3699998866213152
+          },
+          "first_cqt_pair": {
+            "both_abstain": 178,
+            "both_agree": 118,
+            "both_conflict": 0,
+            "left_only": 2,
+            "right_only": 62
+          },
+          "first_stft_pair": {
+            "both_abstain": 160,
+            "both_agree": 148,
+            "both_conflict": 0,
+            "left_only": 6,
+            "right_only": 46
+          },
+          "representative_cqt_pair": {
+            "both_abstain": 136,
+            "both_agree": 30,
+            "both_conflict": 0,
+            "left_only": 6,
+            "right_only": 28
+          },
+          "representative_stft_pair": {
+            "both_abstain": 124.00002267573696,
+            "both_agree": 47.999977324263035,
+            "both_conflict": 0,
+            "left_only": 2,
+            "right_only": 26
+          },
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "B4_ENGINEERING": {
+          "first": {
+            "cqt": 0.55,
+            "stft": 0.655
+          },
+          "representative": {
+            "cqt": 0.38,
+            "stft": 0.63
+          },
+          "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E01_ENGINEERING": {
+          "first": {
+            "cqt": 0.475,
+            "stft": 0.53
+          },
+          "representative": {
+            "cqt": 0.5400001041666667,
+            "stft": 0.5900001041666667
+          },
+          "evidence": "V02-E01-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E02_ENGINEERING": {
+          "first": {
+            "cqt": 0.46842105263157896,
+            "stft": 0.5631578947368421
+          },
+          "representative": {
+            "cqt": 0.4125,
+            "stft": 0.462499858276644
+          },
+          "evidence": "V02-E02-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E03_ENGINEERING": {
+          "first": {
+            "cqt": 0.4294117647058823,
+            "stft": 0.5235294117647059
+          },
+          "representative": {
+            "cqt": 0.34,
+            "stft": 0.58
+          },
+          "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E04_ENGINEERING": {
+          "first": {
+            "cqt": 0.33157894736842103,
+            "stft": 0.5526315789473685
+          },
+          "representative": {
+            "cqt": 0.3700001041666667,
+            "stft": 0.57
+          },
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      },
+      "limitations": [
+        "risk-selected six, not random sample",
+        "D21 no candidates after HPSS",
+        "independent accuracy missing"
+      ],
+      "appropriate": "bounded complementary candidate on same source; B3 generalization check",
+      "not_appropriate": "singer/stem extraction or default production replacement"
+    },
+    {
+      "id": "R82-EVAL-WHOLE-RECURRENCE-1",
+      "linked_capability": "CAP-P04-RECURRENCE@1",
+      "tool": "project recurrence",
+      "version": "1",
+      "implementation": "pipelines/music-analysis/music_algorithms/recurrence.py",
+      "role": "whole-song chroma novelty and repeat-pair candidate",
+      "status": "LIMITED",
+      "scope": "five development complete songs, 4s block grid, 40 pair cap",
+      "appropriate": "whole-song similarity candidates; compare alternate features",
+      "not_appropriate": "section labels or repeat density from capped list",
+      "limitations": [
+        "all five songs hit repeat pair cap on both feature routes",
+        "CQT zero boundary in four songs; STFT zero in three",
+        "no independent section reference"
+      ],
+      "observations": {
+        "R3_WHOLE_STRUCTURE": {
+          "evidence": "V02-R3-WHOLE-STRUCTURE-ACTUAL-RESULT.json",
+          "counts": {
+            "raw_cqt": 7,
+            "raw_stft": 3,
+            "mix_energy": 16
+          },
+          "repeat_intersection": 91,
+          "repeat_cap_hits": {
+            "raw_cqt": 5,
+            "raw_stft": 5
+          },
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E03_R7_WHOLE": {
+          "boundaries": {
+            "raw_cqt": 74,
+            "raw_stft": 50
+          },
+          "repetition_pairs": 680,
+          "matched_within_3s": {
+            "raw_cqt": 71,
+            "raw_stft": 48
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E04_R7_WHOLE": {
+          "boundaries": {
+            "raw_cqt": 66,
+            "raw_stft": 49
+          },
+          "repetition_pairs": 760,
+          "matched_within_3s": {
+            "raw_cqt": 60,
+            "raw_stft": 40
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      }
+    },
+    {
+      "id": "R82-EVAL-MIX-ENERGY-1",
+      "tool": "project NumPy",
+      "version": "1",
+      "implementation": "pipelines/music-analysis/music_algorithms/mix_energy.py",
+      "role": "single-mix energy change boundary candidate",
+      "status": "LIMITED",
+      "scope": "same recurrence grid, 6dB adjacent change; not multitrack",
+      "appropriate": "complementary boundary evidence",
+      "not_appropriate": "section truth or stem-specific arrangement changes",
+      "limitations": [
+        "fixed threshold diagnostic; no independent reference",
+        "zero exact overlap with CQT boundaries in this cohort"
+      ],
+      "observations": {
+        "R3_WHOLE_STRUCTURE": {
+          "evidence": "V02-R3-WHOLE-STRUCTURE-ACTUAL-RESULT.json",
+          "boundaries": 16,
+          "component_seconds": 0.04590105000534095,
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      }
+    },
+    {
+      "id": "R82-EVAL-RECURRENCE-SEQUENCES-1",
+      "linked_capability": "CAP-P04-RECURRENCE@1",
+      "tool": "project recurrence sequences",
+      "version": "1",
+      "implementation": "pipelines/music-analysis/music_algorithms/recurrence_sequences.py",
+      "role": "uncapped pair diagnostics and contiguous repeat candidate",
+      "status": "LIMITED",
+      "scope": "same four-second profiles, cosine .95, >=3 blocks, nonoverlap",
+      "appropriate": "diagnose harmonic similarity saturation and candidate sequence lengths",
+      "not_appropriate": "independent section truth, repeated chorus identification",
+      "limitations": [
+        "large high-pair fractions on same five songs",
+        "sequence output cap hides candidate list length; uncapped counts retained",
+        "no independent reference"
+      ],
+      "observations": {
+        "R3_WHOLE_SEQUENCE": {
+          "evidence": "V02-R3-RECURRENCE-SEQUENCE-ACTUAL-RESULT.json",
+          "totals": {
+            "raw_cqt": {
+              "eligible_pairs": 7789,
+              "high_pairs": 4792,
+              "high_pair_fraction": 0.615226601617666,
+              "sequence_candidates": 555,
+              "max_sequence_blocks": 23,
+              "legacy_cap_truncated_sources": 5,
+              "sequence_cap_truncated_sources": 5
+            },
+            "raw_stft": {
+              "eligible_pairs": 7789,
+              "high_pairs": 5591,
+              "high_pair_fraction": 0.7178071639491591,
+              "sequence_candidates": 596,
+              "max_sequence_blocks": 24,
+              "legacy_cap_truncated_sources": 5,
+              "sequence_cap_truncated_sources": 4
+            }
+          },
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      }
+    },
+    {
+      "id": "R82-EVAL-RECURRENCE-TEMPORAL-1",
+      "linked_capability": "CAP-P04-RECURRENCE@1",
+      "tool": "project temporal recurrence",
+      "version": "1",
+      "implementation": "pipelines/music-analysis/music_algorithms/recurrence_temporal.py",
+      "role": "ordered-chroma supplementary repeated-passage diagnostic",
+      "status": "LIMITED",
+      "scope": "5 development whole songs, same .95 cosine threshold, four normalized ordered subparts",
+      "appropriate": "additional evidence for distinguishing harmonic block sequence patterns",
+      "not_appropriate": "replace mean recurrence, label musical sections, infer accuracy from fewer candidates",
+      "limitations": [
+        "no temporal-only high pair on actual cohort",
+        "possible loss of true variations",
+        "D53 STFT sequence count increases 60 to 90",
+        "193 STFT pairs excluded on matched scope",
+        "independent reference missing"
+      ],
+      "observations": {
+        "R3_TEMPORAL": {
+          "evidence": "V02-R3-TEMPORAL-RECURRENCE-ACTUAL-RESULT.json",
+          "aggregate": {
+            "raw_cqt": {
+              "eligible": 7789,
+              "legacy_eligible": 7789,
+              "baseline_high": 4792,
+              "temporal_high": 1018,
+              "both_high": 1018,
+              "baseline_only": 3774,
+              "temporal_only": 0,
+              "both_low": 2997,
+              "baseline_sequences": 555,
+              "temporal_sequences": 112,
+              "baseline_max_blocks": 23,
+              "temporal_max_blocks": 9,
+              "excluded_blocks": 0,
+              "baseline_sequence_cap_truncated_routes": 5,
+              "temporal_sequence_cap_truncated_routes": 2,
+              "baseline_fraction": 0.615226601617666,
+              "temporal_fraction": 0.1306971369880601,
+              "retention": 0.2124373956594324
+            },
+            "raw_stft": {
+              "eligible": 7596,
+              "legacy_eligible": 7789,
+              "baseline_high": 5443,
+              "temporal_high": 1475,
+              "both_high": 1475,
+              "baseline_only": 3968,
+              "temporal_only": 0,
+              "both_low": 2153,
+              "baseline_sequences": 581,
+              "temporal_sequences": 165,
+              "baseline_max_blocks": 24,
+              "temporal_max_blocks": 13,
+              "excluded_blocks": 3,
+              "baseline_sequence_cap_truncated_routes": 4,
+              "temporal_sequence_cap_truncated_routes": 2,
+              "baseline_fraction": 0.7165613480779357,
+              "temporal_fraction": 0.19418114797261718,
+              "retention": 0.27099026272276316
+            }
+          },
+          "component_seconds": 0.23192627498065121,
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E03_R7_WHOLE": {
+          "baseline_sequences": {
+            "raw_cqt": 1691,
+            "raw_stft": 1904
+          },
+          "temporal_sequences": {
+            "raw_cqt": 313,
+            "raw_stft": 190
+          },
+          "both_high": {
+            "raw_cqt": 2950,
+            "raw_stft": 1864
+          },
+          "temporal_only": {
+            "raw_cqt": 0,
+            "raw_stft": 0
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E04_R7_WHOLE": {
+          "baseline_sequences": {
+            "raw_cqt": 1357,
+            "raw_stft": 1405
+          },
+          "temporal_sequences": {
+            "raw_cqt": 313,
+            "raw_stft": 156
+          },
+          "both_high": {
+            "raw_cqt": 2888,
+            "raw_stft": 1723
+          },
+          "temporal_only": {
+            "raw_cqt": 0,
+            "raw_stft": 0
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      }
+    },
+    {
+      "id": "R82-EVAL-LIBROSA-PULSE-1",
+      "tool": "Librosa beat tracking + project spectral flux periodicity",
+      "implementation": "pipelines/music-analysis/music_algorithms/features.py",
+      "role": "retained pulse baseline",
+      "status": "LIMITED",
+      "scope": "E01 retained20s intervals",
+      "observations": {
+        "E01_R5_PULSE": {
+          "events": 956,
+          "consistent": 11,
+          "intervals": 30,
+          "evidence": "V02-E01-R5-BIDIRECTIONAL-ACTUAL-RESULT.json"
+        },
+        "E02_ENGINEERING": {
+          "beat_events": 1053,
+          "eligible": 8,
+          "intervals": 27,
+          "periodicity_candidates": 103,
+          "reasons": {
+            "CONSISTENT_PULSE": 8,
+            "GRID_PERIODICITY_CONFLICT": 1,
+            "HALF_DOUBLE_AMBIGUITY": 14,
+            "INSUFFICIENT_PULSE": 4
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E02-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E03_ENGINEERING": {
+          "beat_events": 943,
+          "eligible": 3,
+          "intervals": 27,
+          "periodicity_candidates": 98,
+          "reasons": {
+            "CONSISTENT_PULSE": 3,
+            "GRID_PERIODICITY_CONFLICT": 1,
+            "HALF_DOUBLE_AMBIGUITY": 13,
+            "INSUFFICIENT_PULSE": 10
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E04_ENGINEERING": {
+          "beat_events": 1046,
+          "eligible": 12,
+          "intervals": 29,
+          "periodicity_candidates": 105,
+          "reasons": {
+            "CONSISTENT_PULSE": 12,
+            "GRID_PERIODICITY_CONFLICT": 4,
+            "HALF_DOUBLE_AMBIGUITY": 9,
+            "INSUFFICIENT_PULSE": 4
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E05_ENGINEERING": {
+          "beat_events": 1030,
+          "eligible": 9,
+          "intervals": 29,
+          "periodicity_candidates": 113,
+          "reasons": {
+            "CONSISTENT_PULSE": 9,
+            "GRID_PERIODICITY_CONFLICT": 5,
+            "HALF_DOUBLE_AMBIGUITY": 10,
+            "INSUFFICIENT_PULSE": 5
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E06_ENGINEERING": {
+          "beat_events": 961,
+          "eligible": 11,
+          "intervals": 29,
+          "periodicity_candidates": 102,
+          "reasons": {
+            "CONSISTENT_PULSE": 11,
+            "GRID_PERIODICITY_CONFLICT": 4,
+            "HALF_DOUBLE_AMBIGUITY": 9,
+            "INSUFFICIENT_PULSE": 5
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "no independent beat truth",
+        "uncertain gate does not mean no events"
+      ],
+      "appropriate": "baseline candidate evidence",
+      "cost": "CQT+beat+periodicity composite only"
+    },
+    {
+      "id": "R82-EVAL-R5-MULTIBAND-PULSE-1",
+      "tool": "SciPy multiband time-domain energy envelope / ACF / phase",
+      "implementation": "tools/music-analysis/research/r5_pulse_grid.py",
+      "implementation_blob": "93ab574e4a247fce43832d1ce587f390b0b1af04",
+      "role": "supplementary pulse grid diagnostic",
+      "status": "LIMITED",
+      "scope": "retained finite 22050Hz mono/stereo 20s, 60–190 BPM candidates",
+      "observations": {
+        "E01_R5_PULSE": {
+          "intervals": 30,
+          "baseline_consistent": 11,
+          "candidate_grid": 12,
+          "baseline_events": 956,
+          "candidate_events": 386,
+          "matched_events": 149,
+          "baseline_only": 807,
+          "candidate_only": 237,
+          "candidate_reasons": {
+            "HALF_DOUBLE_AMBIGUITY": 13,
+            "PERIODIC_ENERGY_GRID": 12,
+            "WEAK_PERIODICITY": 5
+          },
+          "joint_gate": {
+            "BASE_NOT_CONSISTENT__ABSTAIN": 12,
+            "BASE_CONSISTENT__CANDIDATE_GRID": 5,
+            "BASE_NOT_CONSISTENT__CANDIDATE_GRID": 7,
+            "BASE_CONSISTENT__ABSTAIN": 6
+          },
+          "child_wall_seconds": 30.590304303885205,
+          "component_seconds": 1.0373680599441286,
+          "baseline_composite_seconds": 56.810931905085454,
+          "peak_individual_rss_bytes": 196386816,
+          "max_child_wall_seconds": 1.558242686005542,
+          "symmetric_agreement": 0.22205663189269748,
+          "evidence": "V02-E01-R5-BIDIRECTIONAL-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      },
+      "limitations": [
+        "18/30 abstain",
+        "phase divergence even on both-positive cases",
+        "no reference truth or meter",
+        "not a default replacement"
+      ],
+      "appropriate": "additional listening evidence",
+      "cost": "1.037368s isolated component; 30.590304s child wall sum"
+    },
+    {
+      "id": "R82-EVAL-R6-PYIN-1",
+      "tool": "Librosa pYIN",
+      "implementation": "tools/music-analysis/research/r6_pitch_pair.py",
+      "status": "LIMITED",
+      "role": "conservative mixed signal pitch comparison",
+      "scope": "matched 2048 sample/hop512 noncentered windows, 22050Hz mono, 80–1000Hz, voiced probability >=0.5",
+      "observations": {
+        "E02_R6_PITCH": {
+          "frames": 23166,
+          "candidates": 352,
+          "component_seconds": 39.36113824392669,
+          "evidence": "V02-E02-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E03_R6_PITCH": {
+          "frames": 23166,
+          "candidates": 697,
+          "component_seconds": 39.60882734198822,
+          "both_candidate": 630,
+          "within_50_cents": 479,
+          "agreement_on_intersection": 0.7603174603174603,
+          "octave_difference": 109,
+          "other_difference": 42,
+          "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E04_R6_PITCH": {
+          "frames": 24882,
+          "candidates": 665,
+          "component_seconds": 55.393421812999804,
+          "both_candidate": 647,
+          "within_50_cents": 437,
+          "agreement_on_intersection": 0.6754250386398764,
+          "octave_difference": 161,
+          "other_difference": 49,
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E05_ENGINEERING": {
+          "both_abstain": 5527,
+          "both_candidate": 785,
+          "both_candidate_agreement": 0.5630573248407643,
+          "component_seconds": {
+            "pyin": 57.518542964004155,
+            "spectral": 5.746138577996135
+          },
+          "frames": 24882,
+          "intervals": 29,
+          "octave_difference": 198,
+          "other_difference": 145,
+          "pyin_candidates": 848,
+          "pyin_only": 63,
+          "sources": 19,
+          "spectral_candidates": 19292,
+          "spectral_only": 18507,
+          "truth": "NOT_ASSESSED",
+          "within_50_cents": 442,
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E06_ENGINEERING": {
+          "both_abstain": 6438,
+          "both_candidate": 639,
+          "both_candidate_agreement": 0.48982785602503914,
+          "component_seconds": {
+            "pyin": 41.94713039400631,
+            "spectral": 3.7788949720015808
+          },
+          "frames": 24882,
+          "intervals": 29,
+          "octave_difference": 93,
+          "other_difference": 233,
+          "pyin_candidates": 717,
+          "pyin_only": 78,
+          "sources": 19,
+          "spectral_candidates": 18366,
+          "spectral_only": 17727,
+          "truth": "NOT_ASSESSED",
+          "within_50_cents": 313,
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "low coverage on actual mix",
+        "no independent reference",
+        "not vocal pitch or melody"
+      ],
+      "appropriate": "supplemental candidate diagnostic; monophonic suitability not evaluated on this cohort"
+    },
+    {
+      "id": "R82-EVAL-R6-SPECTRAL-PITCH-1",
+      "tool": "SciPy/NumPy FFT harmonic salience",
+      "implementation": "tools/music-analysis/research/r6_pitch_pair.py",
+      "status": "LIMITED",
+      "role": "low-cost mixed-signal pitch candidate",
+      "scope": "same windows, frequency band, explicit fundamental strength and ambiguity abstention",
+      "observations": {
+        "E02_R6_PITCH": {
+          "frames": 23166,
+          "candidates": 17492,
+          "component_seconds": 3.566263815155253,
+          "evidence": "V02-E02-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E03_R6_PITCH": {
+          "frames": 23166,
+          "candidates": 17606,
+          "component_seconds": 3.513768420991255,
+          "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E04_R6_PITCH": {
+          "frames": 24882,
+          "candidates": 19516,
+          "component_seconds": 4.9939345780012445,
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E05_ENGINEERING": {
+          "both_abstain": 5527,
+          "both_candidate": 785,
+          "both_candidate_agreement": 0.5630573248407643,
+          "component_seconds": {
+            "pyin": 57.518542964004155,
+            "spectral": 5.746138577996135
+          },
+          "frames": 24882,
+          "intervals": 29,
+          "octave_difference": 198,
+          "other_difference": 145,
+          "pyin_candidates": 848,
+          "pyin_only": 63,
+          "sources": 19,
+          "spectral_candidates": 19292,
+          "spectral_only": 18507,
+          "truth": "NOT_ASSESSED",
+          "within_50_cents": 442,
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E06_ENGINEERING": {
+          "both_abstain": 6438,
+          "both_candidate": 639,
+          "both_candidate_agreement": 0.48982785602503914,
+          "component_seconds": {
+            "pyin": 41.94713039400631,
+            "spectral": 3.7788949720015808
+          },
+          "frames": 24882,
+          "intervals": 29,
+          "octave_difference": 93,
+          "other_difference": 233,
+          "pyin_candidates": 717,
+          "pyin_only": 78,
+          "sources": 19,
+          "spectral_candidates": 18366,
+          "spectral_only": 17727,
+          "truth": "NOT_ASSESSED",
+          "within_50_cents": 313,
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "no separation of lead voice/accompaniment",
+        "no true accuracy/notes or singer range",
+        "coverage not correctness"
+      ],
+      "appropriate": "supplemental mix-pitch contour and range evidence"
+    },
+    {
+      "id": "R82-EVAL-R7-NOVELTY-1",
+      "tool": "SciPy/NumPy multiscale checkerboard novelty",
+      "implementation": "tools/music-analysis/research/r7_novelty.py",
+      "role": "high-recall whole-song boundary candidate",
+      "status": "LIMITED",
+      "scope": "17 retained full songs, 1s chroma blocks, 4/8-block context, 0.10 absolute floor, 85th percentile, 4-block minimum separation",
+      "observations": {
+        "E03_R7_WHOLE": {
+          "boundaries": {
+            "raw_cqt": 204,
+            "raw_stft": 200
+          },
+          "evaluated_centers": {
+            "raw_cqt": 4217,
+            "raw_stft": 4191
+          },
+          "novelty_cqt_stft": {
+            "left": 204,
+            "left_only": 64,
+            "matched": 140,
+            "right": 200,
+            "right_only": 60
+          },
+          "component_seconds": 0.21191510892822407,
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E04_R7_WHOLE": {
+          "boundaries": {
+            "raw_cqt": 173,
+            "raw_stft": 164
+          },
+          "evaluated_centers": {
+            "raw_cqt": 3845,
+            "raw_stft": 3814
+          },
+          "novelty_cqt_stft": {
+            "left": 173,
+            "left_only": 50,
+            "matched": 123,
+            "right": 164,
+            "right_only": 41
+          },
+          "component_seconds": 0.31942601799983095,
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E05_ENGINEERING": {
+          "comparisons": {
+            "novelty_cqt_stft": {
+              "left": 252,
+              "left_only": 55,
+              "matched": 197,
+              "right": 296,
+              "right_only": 99
+            },
+            "raw_cqt": {
+              "left": 111,
+              "left_only": 14,
+              "matched": 97,
+              "right": 252,
+              "right_only": 155
+            },
+            "raw_stft": {
+              "left": 88,
+              "left_only": 8,
+              "matched": 80,
+              "right": 296,
+              "right_only": 216
+            }
+          },
+          "component_seconds": {
+            "cqt": 30.126315673000136,
+            "novelty_both": 0.39500942199993005,
+            "recurrence_both": 0.5522671000007904,
+            "stft": 17.380911353997362,
+            "temporal_both": 2.063562972000909
+          },
+          "duration_seconds": 5138.122698412699,
+          "novelty": {
+            "raw_cqt": {
+              "boundaries": 252,
+              "evaluated_centers": 5013
+            },
+            "raw_stft": {
+              "boundaries": 296,
+              "evaluated_centers": 4985
+            }
+          },
+          "recurrence": {
+            "raw_cqt": {
+              "boundaries": 111,
+              "repetition_pairs": 760
+            },
+            "raw_stft": {
+              "boundaries": 88,
+              "repetition_pairs": 760
+            }
+          },
+          "scope": "FULL_SONG_CANDIDATE_STRUCTURE",
+          "sources": 19,
+          "temporal": {
+            "raw_cqt": {
+              "baseline_sequences": 1883,
+              "paired_counts": {
+                "baseline_only": 16221,
+                "both_high": 2210,
+                "both_low": 23209,
+                "temporal_only": 0
+              },
+              "temporal_sequences": 191
+            },
+            "raw_stft": {
+              "baseline_sequences": 1941,
+              "paired_counts": {
+                "baseline_only": 16205,
+                "both_high": 1093,
+                "both_low": 23322,
+                "temporal_only": 0
+              },
+              "temporal_sequences": 76
+            }
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E06_ENGINEERING": {
+          "comparisons": {
+            "novelty_cqt_stft": {
+              "left": 182,
+              "left_only": 67,
+              "matched": 115,
+              "right": 185,
+              "right_only": 70
+            },
+            "raw_cqt": {
+              "left": 70,
+              "left_only": 7,
+              "matched": 63,
+              "right": 182,
+              "right_only": 119
+            },
+            "raw_stft": {
+              "left": 48,
+              "left_only": 3,
+              "matched": 45,
+              "right": 185,
+              "right_only": 140
+            }
+          },
+          "component_seconds": {
+            "cqt": 23.17847673700271,
+            "novelty_both": 0.23139118399922154,
+            "recurrence_both": 0.29628687899457873,
+            "stft": 13.238306870001907,
+            "temporal_both": 1.0912007600018114
+          },
+          "duration_seconds": 4815.626057964852,
+          "novelty": {
+            "raw_cqt": {
+              "boundaries": 182,
+              "evaluated_centers": 4690
+            },
+            "raw_stft": {
+              "boundaries": 185,
+              "evaluated_centers": 4655
+            }
+          },
+          "recurrence": {
+            "raw_cqt": {
+              "boundaries": 70,
+              "repetition_pairs": 760
+            },
+            "raw_stft": {
+              "boundaries": 48,
+              "repetition_pairs": 760
+            }
+          },
+          "scope": "FULL_SONG_CANDIDATE_STRUCTURE",
+          "sources": 19,
+          "temporal": {
+            "raw_cqt": {
+              "baseline_sequences": 1993,
+              "paired_counts": {
+                "baseline_only": 13657,
+                "both_high": 6907,
+                "both_low": 15504,
+                "temporal_only": 0
+              },
+              "temporal_sequences": 873
+            },
+            "raw_stft": {
+              "baseline_sequences": 2183,
+              "paired_counts": {
+                "baseline_only": 16226,
+                "both_high": 3386,
+                "both_low": 15546,
+                "temporal_only": 1
+              },
+              "temporal_sequences": 283
+            }
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "boundary count far exceeds recurrence candidates; 133/204 CQT and 152/200 STFT novelty boundaries have no recurrence match within 3s",
+        "no independent section reference; candidate generation is not segmentation accuracy",
+        "0.10 floor, 85th percentile and 4-block separation are engineering constants, not musical priors"
+      ],
+      "appropriate": "cheap distinct candidate generation feeding source-linked listening checks",
+      "not_appropriate": "section labels, default replacement of recurrence, boundary accuracy claims"
+    },
+    {
+      "id": "R82-EVAL-R8-RMS-1",
+      "tool": "NumPy broadband unweighted RMS",
+      "implementation": "tools/music-analysis/research/r8_production_pair.py",
+      "role": "default whole-mix relative level descriptor",
+      "status": "LIMITED",
+      "scope": "19 retained full songs, 1s nonoverlap blocks at 22050Hz, digital relative dB, floor 1e-12",
+      "observations": {
+        "E04_R8_PRODUCTION": {
+          "blocks": 3980,
+          "valid_blocks": 3942,
+          "component_seconds": 0.29837000200132024,
+          "changes": {
+            "rms_only_6db": 18
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E05_ENGINEERING": {
+          "blocks": 5147,
+          "changes": {
+            "both_change": 102,
+            "direction_conflict": 0,
+            "neither": 4795,
+            "rms_only": 26,
+            "weighted_only": 170
+          },
+          "component_seconds": {
+            "diagnostics": 2.333110528998077,
+            "rms": 0.38488378599959105,
+            "weighted": 5.134313232001659
+          },
+          "paired_transitions": 5093,
+          "scope": "RELATIVE_DIGITAL_LEVEL_NOT_LUFS_OR_SPL",
+          "sources": 19,
+          "truth": "NOT_ASSESSED",
+          "valid_blocks": {
+            "rms": 5112,
+            "weighted": 5112
+          },
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E06_ENGINEERING": {
+          "blocks": 4823,
+          "changes": {
+            "both_change": 132,
+            "direction_conflict": 0,
+            "neither": 4448,
+            "rms_only": 22,
+            "weighted_only": 153
+          },
+          "component_seconds": {
+            "diagnostics": 2.030520656999215,
+            "rms": 0.29987966200133087,
+            "weighted": 4.181066830036798
+          },
+          "paired_transitions": 4755,
+          "scope": "RELATIVE_DIGITAL_LEVEL_NOT_LUFS_OR_SPL",
+          "sources": 19,
+          "truth": "NOT_ASSESSED",
+          "valid_blocks": {
+            "rms": 4778,
+            "weighted": 4776
+          },
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "flat response ignores frequency-dependent perception",
+        "relative digital level only; no LUFS, SPL, true peak or mastering quality"
+      ],
+      "appropriate": "cheap default production dynamics descriptor on retained mix",
+      "not_appropriate": "loudness compliance, perceived loudness, mastering judgments"
+    },
+    {
+      "id": "R82-EVAL-R8-FREQWEIGHT-1",
+      "tool": "SciPy/NumPy FFT frequency-weighted (A-response shape, 1kHz normalized) energy",
+      "implementation": "tools/music-analysis/research/r8_production_pair.py",
+      "role": "distinct frequency-weighted production dynamics challenger",
+      "status": "LIMITED",
+      "scope": "same 1s blocks and retained PCM; weighting normalized at 1kHz per PMC4331191 response shape",
+      "observations": {
+        "E04_R8_PRODUCTION": {
+          "blocks": 3980,
+          "valid_blocks": 3941,
+          "component_seconds": 3.899702153999897,
+          "changes": {
+            "weighted_only_6db": 163,
+            "both_change_6db": 97,
+            "direction_conflict": 0
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E05_ENGINEERING": {
+          "blocks": 5147,
+          "changes": {
+            "both_change": 102,
+            "direction_conflict": 0,
+            "neither": 4795,
+            "rms_only": 26,
+            "weighted_only": 170
+          },
+          "component_seconds": {
+            "diagnostics": 2.333110528998077,
+            "rms": 0.38488378599959105,
+            "weighted": 5.134313232001659
+          },
+          "paired_transitions": 5093,
+          "scope": "RELATIVE_DIGITAL_LEVEL_NOT_LUFS_OR_SPL",
+          "sources": 19,
+          "truth": "NOT_ASSESSED",
+          "valid_blocks": {
+            "rms": 5112,
+            "weighted": 5112
+          },
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E06_ENGINEERING": {
+          "blocks": 4823,
+          "changes": {
+            "both_change": 132,
+            "direction_conflict": 0,
+            "neither": 4448,
+            "rms_only": 22,
+            "weighted_only": 153
+          },
+          "component_seconds": {
+            "diagnostics": 2.030520656999215,
+            "rms": 0.29987966200133087,
+            "weighted": 4.181066830036798
+          },
+          "paired_transitions": 4755,
+          "scope": "RELATIVE_DIGITAL_LEVEL_NOT_LUFS_OR_SPL",
+          "sources": 19,
+          "truth": "NOT_ASSESSED",
+          "valid_blocks": {
+            "rms": 4778,
+            "weighted": 4776
+          },
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "A-response shape is a weighting proxy, not loudness (no LUFS/BS.1770)",
+        "13x RMS component cost on this cohort",
+        "relative digital level only; no SPL calibration or quality claim"
+      ],
+      "appropriate": "supplemental candidate surfacing bass-weighted dynamic transitions for listening checks",
+      "not_appropriate": "loudness compliance, mastering quality, default replacement of RMS"
+    },
+    {
+      "id": "R82-EVAL-R9-HISTOGRAM-1",
+      "tool": "Project normalized pitch-class profile cosine",
+      "implementation": "tools/music-analysis/research/r9_tonal_pair.py",
+      "status": "LIMITED",
+      "role": "primary descriptive tonal candidate within supplemental R9 pair",
+      "scope": "19 whole songs, same CQT/STFT chroma, project-defined major/minor profiles and fixed margin",
+      "observations": {
+        "E05_R9_TONAL": {
+          "raw_cqt": {
+            "candidates": 12,
+            "seconds": 0.02913782999803516
+          },
+          "raw_stft": {
+            "candidates": 10,
+            "seconds": 0.022945289000745106
+          },
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E06_ENGINEERING": {
+          "routes": {
+            "raw_cqt": {
+              "comparisons": {
+                "BOTH_ABSTAIN": 11,
+                "HISTOGRAM_ONLY": 8
+              },
+              "component_seconds": {
+                "histogram": 0.020892116996037657,
+                "transition": 0.030594271998779732
+              },
+              "histogram_candidates": 8,
+              "transition_candidates": 0
+            },
+            "raw_stft": {
+              "comparisons": {
+                "BOTH_ABSTAIN": 6,
+                "HISTOGRAM_ONLY": 13
+              },
+              "component_seconds": {
+                "histogram": 0.015932329999486683,
+                "transition": 0.02916012499917997
+              },
+              "histogram_candidates": 13,
+              "transition_candidates": 0
+            }
+          },
+          "scope": "WHOLE_SONG_TONAL_CANDIDATES",
+          "sources": 19,
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "no independent reference",
+        "global summary can obscure changes and modal ambiguity"
+      ],
+      "appropriate": "source-bound tonal hypothesis for listening checks",
+      "not_appropriate": "canonical key, verified mode or modulation"
+    },
+    {
+      "id": "R82-EVAL-R9-TRANSITION-1",
+      "tool": "Project two-second triad V-major-to-I/i transition count",
+      "implementation": "tools/music-analysis/research/r9_tonal_pair.py",
+      "status": "LIMITED",
+      "role": "supplemental time-ordered tonal candidate",
+      "scope": "same whole chroma, fixed triad confidence/transition count, no bridge across abstention",
+      "observations": {
+        "E05_R9_TONAL": {
+          "raw_cqt": {
+            "candidates": 0,
+            "seconds": 0.05001196099965455
+          },
+          "raw_stft": {
+            "candidates": 2,
+            "seconds": 0.046772805999353295
+          },
+          "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        },
+        "E06_ENGINEERING": {
+          "routes": {
+            "raw_cqt": {
+              "comparisons": {
+                "BOTH_ABSTAIN": 11,
+                "HISTOGRAM_ONLY": 8
+              },
+              "component_seconds": {
+                "histogram": 0.020892116996037657,
+                "transition": 0.030594271998779732
+              },
+              "histogram_candidates": 8,
+              "transition_candidates": 0
+            },
+            "raw_stft": {
+              "comparisons": {
+                "BOTH_ABSTAIN": 6,
+                "HISTOGRAM_ONLY": 13
+              },
+              "component_seconds": {
+                "histogram": 0.015932329999486683,
+                "transition": 0.02916012499917997
+              },
+              "histogram_candidates": 13,
+              "transition_candidates": 0
+            }
+          },
+          "scope": "WHOLE_SONG_TONAL_CANDIDATES",
+          "sources": 19,
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "very sparse candidates on actual mixes",
+        "no verified functional harmony or cadence semantics"
+      ],
+      "appropriate": "conditional corroboration or supplemental evidence",
+      "not_appropriate": "required intersection or automatic canonical key"
+    },
+    {
+      "id": "R82-EVAL-R10-BAND-JS-1",
+      "tool": "Eight-band normalized energy Jensen-Shannon distance",
+      "implementation": "tools/music-analysis/research/r10_timbre_pair.py",
+      "status": "LIMITED",
+      "role": "low-cost supplemental mixed spectral-change indicator",
+      "scope": "19 whole mixes, 4804 adjacent blocks, shared power spectrum, threshold .25",
+      "observations": {
+        "E06_R10_TIMBRE": {
+          "candidates": 1616,
+          "exclusive": 504,
+          "component_seconds": 0.5306258560121933,
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "not independent timbre or instrument identity",
+        "pitch, EQ and dynamics may confound"
+      ],
+      "appropriate": "source-bound listening candidates",
+      "not_appropriate": "automatic instrument labels or professional arrangement"
+    },
+    {
+      "id": "R82-EVAL-R10-CEPSTRAL-1",
+      "tool": "Log-mel-band DCT coefficient RMS distance",
+      "implementation": "tools/music-analysis/research/r10_timbre_pair.py",
+      "status": "LIMITED",
+      "role": "complementary spectral change indicator",
+      "scope": "same spectrum and grid; 25 disjoint mel bands, 12 non-DC DCT coefficients, threshold 1; not conventional MFCC",
+      "observations": {
+        "E06_R10_TIMBRE": {
+          "candidates": 1767,
+          "exclusive": 655,
+          "component_seconds": 0.8805008029685268,
+          "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json"
+        }
+      },
+      "limitations": [
+        "no independent reference or isolated stems",
+        "feature change not attributable to instrumentation"
+      ],
+      "appropriate": "supplementary change candidate",
+      "not_appropriate": "verified timbre or instrumentation"
+    },
+    {
+      "id": "R82-EVAL-R11-ALIGNMENT-1",
+      "tool": "Native-grid structure/dynamics/spectral coincidence",
+      "implementation": "tools/music-analysis/research/r11_alignment.py",
+      "status": "LIMITED",
+      "role": "supplementary same-grid change candidates",
+      "scope": "whole native-grid paired structure vs >=2-of-3 correlated candidate marks; no section truth",
+      "observations": {
+        "E07_R11_ALIGNMENT": {
+          "component_seconds": 0.031018835008580936,
+          "scope": "CANDIDATE_COINCIDENCE_NOT_SECTION_TRUTH",
+          "sources": 20,
+          "summary": {
+            "all_three": 29,
+            "both": 192,
+            "dynamics_unavailable": 26,
+            "fusion": 450,
+            "fusion_only": 258,
+            "neither": 4275,
+            "shared_spectrum_only": 258,
+            "spectral_unavailable": 26,
+            "structure": 336,
+            "structure_only": 144,
+            "transitions": 4869
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E07-R11-ACTUAL-TERMINAL.json",
+          "corrected_readback": "0b9e2430d3e6c4d001b95048b3ca01ffcd9d3df8512a1da1ecfe645b482e6273",
+          "worker_cost_scope": "all 30 candidate workers composite, not fusion-only",
+          "candidate_child_seconds": 220.55456,
+          "native_process_seconds": 156.5161015269914,
+          "source_seconds": 4879.446162840135
+        }
+      },
+      "limitations": [
+        "dynamics and spectrum share inputs; 258 fusion-only positions are correlated, not independent votes",
+        "26 unavailable dynamics and 26 unavailable spectral positions; preserve missing flags",
+        "independent accuracy NOT_ASSESSED"
+      ],
+      "appropriate": "source-bound listening and candidate cross-check",
+      "not_appropriate": "verified section boundaries, automatic default replacement"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "R82-COMBO-B2-PAIR-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1",
+        "R82-EVAL-ADAPTIVE-CQT-1"
+      ],
+      "shared": "native prepare and resampled PCM, common CQT for fixed/adaptive within candidate child",
+      "output": "baseline SAP and separate source-native candidate rows",
+      "evidence": "V02-B2-CANARY-ACTUAL-RESULT.json",
+      "candidate_calls": 6,
+      "independent_accuracy": "NOT_ASSESSED",
+      "paired_feedback": {
+        "first": {
+          "cost": {
+            "candidate_child_seconds": 12.05259386097896,
+            "cqt_feature_beat_periodicity_seconds": 7.559359475999372,
+            "peak_individual_rss": 428609536,
+            "stft_feature_only_seconds": 0.1663507430057507
+          },
+          "coverage": {
+            "adaptive": 0.07082109375,
+            "fixed": 0.075,
+            "stft": 0.325
+          },
+          "eligible": 2,
+          "gate_reasons": {
+            "CONSISTENT_PULSE": 2,
+            "HALF_DOUBLE_AMBIGUITY": 1,
+            "INSUFFICIENT_PULSE": 1
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "intervals": 4,
+          "pairs": {
+            "fixed__adaptive": {
+              "both_abstain": 71.13470833333334,
+              "both_agree": 2.0727708333333332,
+              "both_conflict": 0.727625,
+              "left_only": 3.1996041666666666,
+              "right_only": 2.865291666666667
+            },
+            "fixed__stft": {
+              "both_abstain": 52,
+              "both_agree": 4,
+              "both_conflict": 0,
+              "left_only": 2,
+              "right_only": 22
+            },
+            "stft__adaptive": {
+              "both_abstain": 51.904020833333334,
+              "both_agree": 1.0619583333333333,
+              "both_conflict": 2.50775,
+              "left_only": 22.430291666666665,
+              "right_only": 2.0959791666666665
+            }
+          },
+          "seconds": 80,
+          "source_count": 4
+        },
+        "representative": {
+          "cost": {
+            "candidate_child_seconds": 6.05341955498443,
+            "cqt_feature_beat_periodicity_seconds": 3.786661333986558,
+            "peak_individual_rss": 426569728,
+            "stft_feature_only_seconds": 0.08387411301373504
+          },
+          "coverage": {
+            "adaptive": 0.1607981859410431,
+            "fixed": 0,
+            "stft": 0.2
+          },
+          "eligible": 2,
+          "gate_reasons": {
+            "CONSISTENT_PULSE": 2
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "intervals": 2,
+          "pairs": {
+            "fixed__adaptive": {
+              "both_abstain": 33.568072562358275,
+              "both_agree": 0,
+              "both_conflict": 0,
+              "left_only": 0,
+              "right_only": 6.431927437641724
+            },
+            "fixed__stft": {
+              "both_abstain": 32,
+              "both_agree": 0,
+              "both_conflict": 0,
+              "left_only": 0,
+              "right_only": 8
+            },
+            "stft__adaptive": {
+              "both_abstain": 28.456598639455784,
+              "both_agree": 0,
+              "both_conflict": 2.888526077097506,
+              "left_only": 5.111473922902494,
+              "right_only": 3.543401360544218
+            }
+          },
+          "seconds": 40,
+          "source_count": 1
+        },
+        "eligible_first": {
+          "cost": {
+            "candidate_child_seconds": 6.036092202994041,
+            "cqt_feature_beat_periodicity_seconds": 3.791847438988043,
+            "peak_individual_rss": 422957056,
+            "stft_feature_only_seconds": 0.08414556799107231
+          },
+          "coverage": {
+            "adaptive": 0.1416421875,
+            "fixed": 0.15,
+            "stft": 0.4
+          },
+          "eligible": 2,
+          "gate_reasons": {
+            "CONSISTENT_PULSE": 2
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "intervals": 2,
+          "pairs": {
+            "fixed__adaptive": {
+              "both_abstain": 31.134708333333332,
+              "both_agree": 2.0727708333333332,
+              "both_conflict": 0.727625,
+              "left_only": 3.1996041666666666,
+              "right_only": 2.865291666666667
+            },
+            "fixed__stft": {
+              "both_abstain": 22,
+              "both_agree": 4,
+              "both_conflict": 0,
+              "left_only": 2,
+              "right_only": 12
+            },
+            "stft__adaptive": {
+              "both_abstain": 21.904020833333334,
+              "both_agree": 1.0619583333333333,
+              "both_conflict": 2.50775,
+              "left_only": 12.430291666666667,
+              "right_only": 2.0959791666666665
+            }
+          },
+          "seconds": 40,
+          "source_count": 2
+        },
+        "evidence": "V02-B2-CAPABILITY-FEEDBACK-CANARY-RESULT.json"
+      },
+      "full_feedback": {
+        "first": {
+          "cost": {
+            "candidate_child_seconds": 60.26884806304588,
+            "cqt_feature_beat_periodicity_seconds": 37.73836718694656,
+            "peak_individual_rss": 503668736,
+            "stft_feature_only_seconds": 0.8249237260315567
+          },
+          "coverage": {
+            "adaptive": 0.4752631310232427,
+            "fixed": 0.45,
+            "stft": 0.505
+          },
+          "eligible": 9,
+          "gate_reasons": {
+            "CONSISTENT_PULSE": 9,
+            "HALF_DOUBLE_AMBIGUITY": 4,
+            "INSUFFICIENT_PULSE": 7
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "intervals": 20,
+          "pairs": {
+            "fixed__adaptive": {
+              "both_abstain": 195.7881359126984,
+              "both_agree": 161.5109574829932,
+              "both_conflict": 4.382430839002268,
+              "left_only": 14.106611678004535,
+              "right_only": 24.21186408730159
+            },
+            "fixed__stft": {
+              "both_abstain": 156,
+              "both_agree": 128,
+              "both_conflict": 10,
+              "left_only": 42,
+              "right_only": 64
+            },
+            "stft__adaptive": {
+              "both_abstain": 151.02184056122448,
+              "both_agree": 122.11631009070295,
+              "both_conflict": 21.010782879818596,
+              "left_only": 58.872907029478455,
+              "right_only": 46.97815943877551
+            }
+          },
+          "seconds": 400,
+          "source_count": 20
+        },
+        "representative": {
+          "cost": {
+            "candidate_child_seconds": 30.09691370296059,
+            "cqt_feature_beat_periodicity_seconds": 18.83151720702881,
+            "peak_individual_rss": 503668736,
+            "stft_feature_only_seconds": 0.412308537052013
+          },
+          "coverage": {
+            "adaptive": 0.4175239136904762,
+            "fixed": 0.3900001041666667,
+            "stft": 0.42
+          },
+          "eligible": 5,
+          "gate_reasons": {
+            "CONSISTENT_PULSE": 5,
+            "GRID_PERIODICITY_CONFLICT": 1,
+            "HALF_DOUBLE_AMBIGUITY": 3,
+            "INSUFFICIENT_PULSE": 1
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "intervals": 10,
+          "pairs": {
+            "fixed__adaptive": {
+              "both_abstain": 113.42564810090703,
+              "both_agree": 74.27249248866214,
+              "both_conflict": 0.6579591836734694,
+              "left_only": 3.0695691609977325,
+              "right_only": 8.574331065759637
+            },
+            "fixed__stft": {
+              "both_abstain": 97.99997916666666,
+              "both_agree": 58,
+              "both_conflict": 2,
+              "left_only": 18.000020833333334,
+              "right_only": 24
+            },
+            "stft__adaptive": {
+              "both_abstain": 94.42555739795918,
+              "both_agree": 55.73369614512472,
+              "both_conflict": 6.196643990929705,
+              "left_only": 22.069659863945578,
+              "right_only": 21.574442602040815
+            }
+          },
+          "seconds": 200,
+          "source_count": 5
+        },
+        "eligible_first": {
+          "cost": {
+            "candidate_child_seconds": 27.14700504002394,
+            "cqt_feature_beat_periodicity_seconds": 16.994542014959734,
+            "peak_individual_rss": 503668736,
+            "stft_feature_only_seconds": 0.3711041729839053
+          },
+          "coverage": {
+            "adaptive": 0.2894736244960947,
+            "fixed": 0.23333333333333334,
+            "stft": 0.36666666666666664
+          },
+          "eligible": 9,
+          "gate_reasons": {
+            "CONSISTENT_PULSE": 9
+          },
+          "independent_accuracy": "NOT_ASSESSED",
+          "intervals": 9,
+          "pairs": {
+            "fixed__adaptive": {
+              "both_abstain": 113.78813591269841,
+              "both_agree": 23.5109574829932,
+              "both_conflict": 4.382430839002268,
+              "left_only": 14.106611678004535,
+              "right_only": 24.21186408730159
+            },
+            "fixed__stft": {
+              "both_abstain": 98,
+              "both_agree": 24,
+              "both_conflict": 2,
+              "left_only": 16,
+              "right_only": 40
+            },
+            "stft__adaptive": {
+              "both_abstain": 93.0218405612245,
+              "both_agree": 18.11631009070295,
+              "both_conflict": 13.010782879818594,
+              "left_only": 34.872907029478455,
+              "right_only": 20.97815943877551
+            }
+          },
+          "seconds": 180,
+          "source_count": 9
+        },
+        "evidence": "V02-B2-FULL-CAPABILITY-FEEDBACK.json"
+      }
+    },
+    {
+      "id": "R82-COMBO-R2-HPSS-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-HPSS-1",
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1"
+      ],
+      "evidence": "V02-R2-HPSS-ACTUAL-RESULT.json",
+      "scope": "six matched selected development intervals",
+      "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "R82-COMBO-R3-RAW-FUSION-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1"
+      ],
+      "implementation": "tools/music-analysis/research/v02_candidate_fusion.py",
+      "evidence": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json",
+      "scope": "development retained row counterfactual",
+      "independent_accuracy": "NOT_ASSESSED",
+      "actual_B3_replay": {
+        "evidence": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json",
+        "receipt": "1f6bf8f6b9f96e6660c6965d0141e280b0dfa3de320139e85f2f9a0d2e68299e",
+        "scope": "development retained row counterfactual",
+        "first": {
+          "coverage": 0.5277777777777778,
+          "candidate_seconds": 190
+        },
+        "representative": {
+          "coverage": 0.29999988662131516,
+          "candidate_seconds": 59.999977324263035
+        }
+      }
+    },
+    {
+      "id": "R82-COMBO-R3-GAP-HPSS-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1",
+        "R82-EVAL-HPSS-1"
+      ],
+      "implementation": "tools/music-analysis/research/v02_cost_policy.py",
+      "evidence": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json",
+      "scope": "development retained row counterfactual",
+      "independent_accuracy": "NOT_ASSESSED",
+      "actual_B3_replay": {
+        "evidence": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json",
+        "receipt": "1f6bf8f6b9f96e6660c6965d0141e280b0dfa3de320139e85f2f9a0d2e68299e",
+        "scope": "development retained row counterfactual",
+        "first": [
+          {
+            "added_candidate_seconds": 0,
+            "budget": 0,
+            "calls": 0,
+            "candidate_seconds": 190,
+            "counterfactual_avoided_component_seconds": 16.66789702413371,
+            "counterfactual_component_seconds": 0,
+            "coverage": 0.5277777777777778,
+            "eligible": 17,
+            "missed_gap_fill_seconds": 52,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "NONE",
+            "selected": []
+          },
+          {
+            "added_candidate_seconds": 40,
+            "budget": 9,
+            "calls": 9,
+            "candidate_seconds": 230,
+            "counterfactual_avoided_component_seconds": 8.298411998111987,
+            "counterfactual_component_seconds": 8.36948502602172,
+            "coverage": 0.6388888888888888,
+            "eligible": 17,
+            "missed_gap_fill_seconds": 12,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "HALF_INTERVAL_BUDGET",
+            "selected": [
+              [
+                55,
+                0
+              ],
+              [
+                41,
+                0
+              ],
+              [
+                53,
+                0
+              ],
+              [
+                56,
+                0
+              ],
+              [
+                44,
+                0
+              ],
+              [
+                50,
+                0
+              ],
+              [
+                57,
+                0
+              ],
+              [
+                42,
+                0
+              ],
+              [
+                52,
+                0
+              ]
+            ]
+          },
+          {
+            "added_candidate_seconds": 52,
+            "budget": 18,
+            "calls": 17,
+            "candidate_seconds": 242,
+            "counterfactual_avoided_component_seconds": 0.9043662100157235,
+            "counterfactual_component_seconds": 15.763530814117985,
+            "coverage": 0.6722222222222223,
+            "eligible": 17,
+            "missed_gap_fill_seconds": 0,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "ALL_GAPS",
+            "selected": [
+              [
+                55,
+                0
+              ],
+              [
+                41,
+                0
+              ],
+              [
+                53,
+                0
+              ],
+              [
+                56,
+                0
+              ],
+              [
+                44,
+                0
+              ],
+              [
+                50,
+                0
+              ],
+              [
+                57,
+                0
+              ],
+              [
+                42,
+                0
+              ],
+              [
+                52,
+                0
+              ],
+              [
+                49,
+                0
+              ],
+              [
+                54,
+                0
+              ],
+              [
+                59,
+                0
+              ],
+              [
+                51,
+                0
+              ],
+              [
+                45,
+                0
+              ],
+              [
+                48,
+                0
+              ],
+              [
+                58,
+                0
+              ],
+              [
+                60,
+                0
+              ]
+            ]
+          }
+        ],
+        "representative": [
+          {
+            "added_candidate_seconds": 0,
+            "budget": 0,
+            "calls": 0,
+            "candidate_seconds": 59.999977324263035,
+            "counterfactual_avoided_component_seconds": 9.1993164519954,
+            "counterfactual_component_seconds": 0,
+            "coverage": 0.29999988662131516,
+            "eligible": 10,
+            "missed_gap_fill_seconds": 42,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "NONE",
+            "selected": []
+          },
+          {
+            "added_candidate_seconds": 24,
+            "budget": 5,
+            "calls": 5,
+            "candidate_seconds": 83.99997732426303,
+            "counterfactual_avoided_component_seconds": 4.568207233998692,
+            "counterfactual_component_seconds": 4.631109217996709,
+            "coverage": 0.41999988662131515,
+            "eligible": 10,
+            "missed_gap_fill_seconds": 18,
+            "observed_supplemental_contradiction_seconds": 0,
+            "policy": "HALF_INTERVAL_BUDGET",
+            "selected": [
+              [
+                41,
+                1
+              ],
+              [
+                53,
+                1
+              ],
+              [
+                57,
+                1
+              ],
+              [
+                57,
+                2
+              ],
+              [
+                45,
+                2
+              ]
+            ]
+          },
+          {
+            "added_candidate_seconds": 42,
+            "budget": 10,
+            "calls": 10,
+            "candidate_seconds": 101.99997732426303,
+            "counterfactual_avoided_component_seconds": 0,
+            "counterfactual_component_seconds": 9.1993164519954,
+            "coverage": 0.5099998866213151,
+            "eligible": 10,
+            "missed_gap_fill_seconds": 0,
+            "observed_supplemental_contradiction_seconds": 4,
+            "policy": "ALL_GAPS",
+            "selected": [
+              [
+                41,
+                1
+              ],
+              [
+                53,
+                1
+              ],
+              [
+                57,
+                1
+              ],
+              [
+                57,
+                2
+              ],
+              [
+                45,
+                2
+              ],
+              [
+                41,
+                2
+              ],
+              [
+                53,
+                2
+              ],
+              [
+                45,
+                1
+              ],
+              [
+                49,
+                1
+              ],
+              [
+                49,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "actual_B4_replay": {
+        "evidence": "V02-B4-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.md",
+        "receipt": "59a24fcce666b87084aa3c99532f2b799f5ac60e035ff0de1c8ae57d0ab09352",
+        "scope": "retained actual candidate rows, counterfactual scheduling",
+        "first": {
+          "seconds": 400,
+          "raw": 0.63,
+          "full": 0.7,
+          "half": 0.7,
+          "all_gaps": 0.71,
+          "all_gaps_calls": 18,
+          "full_conflict_seconds": 18,
+          "all_gaps_conflict_seconds": 14
+        },
+        "representative": {
+          "seconds": 200,
+          "raw": 0.47,
+          "full": 0.62,
+          "half": 0.58,
+          "all_gaps": 0.65,
+          "all_gaps_calls": 10,
+          "full_conflict_seconds": 8,
+          "all_gaps_conflict_seconds": 2
+        },
+        "runtime_saving": "NOT_MEASURED",
+        "independent_accuracy": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "R82-COMBO-R3-WHOLE-STRUCTURE-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1",
+        "R82-EVAL-WHOLE-RECURRENCE-1",
+        "R82-EVAL-MIX-ENERGY-1"
+      ],
+      "evidence": "V02-R3-WHOLE-STRUCTURE-ACTUAL-RESULT.json",
+      "scope": "paired whole-song candidate observations, no validated fusion or section label",
+      "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "R82-COMBO-R4-LAZY-GAP-HPSS-1",
+      "status": "LIMITED",
+      "members": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1",
+        "R82-EVAL-HPSS-1"
+      ],
+      "implementation": "tools/music-analysis/research/v02_r4_gap_policy.py",
+      "evidence": "V02-R4-GAP-EXECUTION-ACTUAL-RESULT.json",
+      "scope": "20 B4 development sources, retained 20s excerpts, actual conditional execution and technical consumer",
+      "appropriate": "engineering harmony candidate path, preserve raw candidates and conflicts, call HPSS only for common abstention",
+      "not_appropriate": "independent accuracy, full-song understanding, skipping HPSS for independent diagnostic path, production qualification",
+      "observations": {
+        "R4_GAP_ACTUAL": {
+          "tests_passed": 83,
+          "intervals": 30,
+          "exact_raw_and_gap_semantics": 30,
+          "conditional_calls": 28,
+          "skipped": [
+            [
+              67,
+              0
+            ],
+            [
+              72,
+              0
+            ]
+          ],
+          "extra_control_calls": 2,
+          "actual_hpss_seconds": 25.827131362922955,
+          "extra_control_seconds": 1.871766416967148,
+          "matched_component_total_seconds": 27.698897779890103,
+          "hpss_component_avoided_fraction": 0.06757548375538915,
+          "raw_seconds": 56.89506076302496,
+          "conditional_seconds": 25.83686103200307,
+          "child_wall_seconds": 123.16521754706628,
+          "peak_rss_bytes": 472289280,
+          "technical_findings": 30,
+          "technical_dimensions": 20,
+          "conditional_actions": 53,
+          "markdown": 20,
+          "professional_review": "MISSING",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E01_ENGINEERING": {
+          "first": {
+            "coverage": 0.64,
+            "labeled_seconds": 256,
+            "seconds": 400
+          },
+          "representative": {
+            "coverage": 0.73,
+            "labeled_seconds": 146,
+            "seconds": 200
+          },
+          "conditional_calls": 28,
+          "audit_only_calls": 2,
+          "audit_only_seconds": 1.8328822830226272,
+          "evidence": "V02-E01-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        },
+        "E02_ENGINEERING": {
+          "first": {
+            "coverage": 0.6631578947368421,
+            "labeled_seconds": 252,
+            "seconds": 380
+          },
+          "representative": {
+            "coverage": 0.599999858276644,
+            "labeled_seconds": 95.99997732426304,
+            "seconds": 160
+          },
+          "conditional_calls": 26,
+          "audit_only_calls": 1,
+          "audit_only_seconds": 0.9161131040018518,
+          "evidence": "V02-E02-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      },
+      "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "R82-COMBO-R5-PULSE-DIAGNOSTIC-1",
+      "members": [
+        "R82-EVAL-LIBROSA-PULSE-1",
+        "R82-EVAL-R5-MULTIBAND-PULSE-1"
+      ],
+      "implementation": "tools/music-analysis/research/v02_r5_pulse_comparison.py",
+      "status": "LIMITED",
+      "scope": "20 E01 songs/30 retained intervals with readback",
+      "evidence": "V02-E01-R5-BIDIRECTIONAL-ACTUAL-RESULT.json",
+      "adoption": "NO_CHANGE_DEFAULT",
+      "observations": {
+        "E01_R5_PULSE": {
+          "intervals": 30,
+          "baseline_consistent": 11,
+          "candidate_grid": 12,
+          "baseline_events": 956,
+          "candidate_events": 386,
+          "matched_events": 149,
+          "baseline_only": 807,
+          "candidate_only": 237,
+          "candidate_reasons": {
+            "HALF_DOUBLE_AMBIGUITY": 13,
+            "PERIODIC_ENERGY_GRID": 12,
+            "WEAK_PERIODICITY": 5
+          },
+          "joint_gate": {
+            "BASE_NOT_CONSISTENT__ABSTAIN": 12,
+            "BASE_CONSISTENT__CANDIDATE_GRID": 5,
+            "BASE_NOT_CONSISTENT__CANDIDATE_GRID": 7,
+            "BASE_CONSISTENT__ABSTAIN": 6
+          },
+          "child_wall_seconds": 30.590304303885205,
+          "component_seconds": 1.0373680599441286,
+          "baseline_composite_seconds": 56.810931905085454,
+          "peak_individual_rss_bytes": 196386816,
+          "max_child_wall_seconds": 1.558242686005542,
+          "symmetric_agreement": 0.22205663189269748,
+          "technical_findings_added": 30,
+          "conditional_checks_added": 30,
+          "successor_songs": 20
+        }
+      },
+      "appropriate": "paired diagnostic and conditional listening checks",
+      "not_appropriate": "automatic tempo grid selection or accuracy claim"
+    },
+    {
+      "id": "R82-COMBO-R6-MIX-PITCH-PAIR-1",
+      "members": [
+        "R82-EVAL-R6-PYIN-1",
+        "R82-EVAL-R6-SPECTRAL-PITCH-1"
+      ],
+      "status": "LIMITED",
+      "implementation": "tools/music-analysis/research/v02_pitch_evidence.py",
+      "scope": "19 sources,27 intervals,23166 frames",
+      "evidence": "V02-E02-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+      "adoption": "NO_CHANGE_DEFAULT; SUPPLEMENTAL_MIX_PITCH",
+      "observations": {
+        "E02_R6_PITCH": {
+          "both_abstain": 5647,
+          "both_candidate": 325,
+          "both_candidate_agreement": 0.84,
+          "component_seconds": {
+            "pyin": 39.36113824392669,
+            "spectral": 3.566263815155253
+          },
+          "frames": 23166,
+          "intervals": 27,
+          "octave_difference": 20,
+          "other_difference": 32,
+          "pyin_candidates": 352,
+          "pyin_only": 27,
+          "sources": 19,
+          "spectral_candidates": 17492,
+          "spectral_only": 17167,
+          "truth": "NOT_ASSESSED",
+          "within_50_cents": 273,
+          "findings": 27,
+          "successor_songs": 19
+        }
+      },
+      "appropriate": "paired candidate contour and conflict diagnosis; retain both tracks",
+      "not_appropriate": "intersection-only selection, canonical vocal melody, independent accuracy"
+    },
+    {
+      "id": "R82-COMBO-R7-WHOLE-NOVELTY-1",
+      "members": [
+        "R82-EVAL-WHOLE-RECURRENCE-1",
+        "R82-EVAL-R7-NOVELTY-1"
+      ],
+      "status": "LIMITED",
+      "implementation": "tools/music-analysis/research/v02_whole_evidence.py",
+      "scope": "17 sources, 4329.47s retained whole audio, shared CQT/STFT features, 3s one-to-one boundary agreement",
+      "evidence": "V02-E03-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+      "adoption": "NO_CHANGE_DEFAULT; SUPPLEMENTAL_WHOLE_NOVELTY",
+      "observations": {
+        "E03_R7_WHOLE": {
+          "comparisons": {
+            "novelty_cqt_stft": {
+              "left": 204,
+              "left_only": 64,
+              "matched": 140,
+              "right": 200,
+              "right_only": 60
+            },
+            "raw_cqt": {
+              "left": 74,
+              "left_only": 3,
+              "matched": 71,
+              "right": 204,
+              "right_only": 133
+            },
+            "raw_stft": {
+              "left": 50,
+              "left_only": 2,
+              "matched": 48,
+              "right": 200,
+              "right_only": 152
+            }
+          },
+          "component_seconds": {
+            "cqt": 21.083648004976567,
+            "novelty_both": 0.21191510892822407,
+            "recurrence_both": 0.27323284198064357,
+            "stft": 13.118044846021803,
+            "temporal_both": 0.9988164580136072
+          },
+          "whole_findings": 68,
+          "successor_songs": 17,
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      },
+      "appropriate": "paired sparse recurrence and high-recall novelty candidate diagnostics on identical features; temporal pair counts as supplementary sequence evidence",
+      "not_appropriate": "default route replacement, verified section labels, accuracy from candidate agreement"
+    },
+    {
+      "id": "R82-COMBO-R8-PRODUCTION-PAIR-1",
+      "members": [
+        "R82-EVAL-R8-RMS-1",
+        "R82-EVAL-R8-FREQWEIGHT-1"
+      ],
+      "status": "LIMITED",
+      "implementation": "tools/music-analysis/research/r8_production_pair.py",
+      "scope": "19 sources, 3970.22s retained whole audio, 3980 1s blocks, 3921 paired transitions, 6dB transition indicators",
+      "evidence": "V02-E04-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+      "adoption": "NO_CHANGE_DEFAULT; SUPPLEMENTAL_PRODUCTION_PAIR",
+      "observations": {
+        "E04_R8_PRODUCTION": {
+          "paired_transitions": 3921,
+          "changes": {
+            "both_change": 97,
+            "direction_conflict": 0,
+            "neither": 3643,
+            "rms_only": 18,
+            "weighted_only": 163
+          },
+          "component_seconds": {
+            "diagnostics": 1.757795384001838,
+            "rms": 0.29837000200132024,
+            "weighted": 3.899702153999897
+          },
+          "production_findings": 19,
+          "successor_songs": 19,
+          "independent_accuracy": "NOT_ASSESSED"
+        }
+      },
+      "appropriate": "paired relative-level descriptors with transition agreement and zero direction conflicts on identical blocks",
+      "not_appropriate": "loudness compliance, mastering quality claims, default route replacement from candidate agreement"
+    },
+    {
+      "id": "R82-COMBO-R9-TONAL-PAIR-1",
+      "members": [
+        "R82-EVAL-R9-HISTOGRAM-1",
+        "R82-EVAL-R9-TRANSITION-1"
+      ],
+      "status": "LIMITED",
+      "implementation": "tools/music-analysis/research/v02_tonal_evidence.py",
+      "scope": "19 retained full songs, two feature representations and two candidate methods",
+      "evidence": "V02-E05-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+      "adoption": "NO_CHANGE_DEFAULT; SUPPLEMENTAL_TONAL_PAIR",
+      "observations": {
+        "E05_R9_TONAL": {
+          "routes": {
+            "raw_cqt": {
+              "comparisons": {
+                "BOTH_ABSTAIN": 7,
+                "HISTOGRAM_ONLY": 12
+              },
+              "component_seconds": {
+                "histogram": 0.02913782999803516,
+                "transition": 0.05001196099965455
+              },
+              "histogram_candidates": 12,
+              "transition_candidates": 0
+            },
+            "raw_stft": {
+              "comparisons": {
+                "AGREE": 1,
+                "BOTH_ABSTAIN": 8,
+                "HISTOGRAM_ONLY": 9,
+                "TRANSITION_ONLY": 1
+              },
+              "component_seconds": {
+                "histogram": 0.022945289000745106,
+                "transition": 0.046772805999353295
+              },
+              "histogram_candidates": 10,
+              "transition_candidates": 2
+            }
+          },
+          "scope": "WHOLE_SONG_TONAL_CANDIDATES",
+          "sources": 19,
+          "truth": "NOT_ASSESSED",
+          "successor_songs": 19,
+          "tonal_findings": 19
+        }
+      },
+      "appropriate": "keep both tracks and abstention, listening before transpose",
+      "not_appropriate": "intersection-only or verified tonal truth"
+    },
+    {
+      "id": "R82-COMBO-R10-SPECTRAL-CHANGE-PAIR-1",
+      "members": [
+        "R82-EVAL-R10-BAND-JS-1",
+        "R82-EVAL-R10-CEPSTRAL-1"
+      ],
+      "status": "LIMITED",
+      "implementation": "tools/music-analysis/research/v02_timbre_evidence.py",
+      "scope": "same R8 FFT intermediate, full native clock, no additional FFT",
+      "evidence": "V02-E06-FEEDBACK-CONSUMPTION-ACTUAL-RESULT.json",
+      "adoption": "NO_CHANGE_DEFAULT; SUPPLEMENTAL_MIX_SPECTRAL_CHANGE_PAIR",
+      "observations": {
+        "E06_R10_TIMBRE": {
+          "blocks": 4823,
+          "component_seconds": {
+            "band": 0.5306258560121933,
+            "cepstral": 0.8805008029685268
+          },
+          "counts": {
+            "abstain": 47,
+            "band_only": 504,
+            "both": 1112,
+            "cepstral_only": 655,
+            "neither": 2486
+          },
+          "scope": "MIX_SPECTRAL_CHANGE_NOT_INSTRUMENT_IDENTITY",
+          "sources": 19,
+          "transitions": 4804,
+          "truth": "NOT_ASSESSED",
+          "successor_songs": 19,
+          "timbre_findings": 19
+        }
+      },
+      "appropriate": "preserve complementary candidates and abstention; listen before arrangement reuse",
+      "not_appropriate": "verified arrangement or instrument identity"
+    },
+    {
+      "id": "R82-COMBO-R11-ALIGNED-CANDIDATES-1",
+      "members": [
+        "R82-EVAL-R11-ALIGNMENT-1",
+        "R82-EVAL-R7-NOVELTY-1",
+        "R82-EVAL-R8-RMS-1",
+        "R82-EVAL-R8-FREQWEIGHT-1",
+        "R82-EVAL-R10-BAND-JS-1",
+        "R82-EVAL-R10-CEPSTRAL-1"
+      ],
+      "status": "LIMITED",
+      "implementation": "tools/music-analysis/research/v02_alignment_evidence.py",
+      "scope": "whole native-grid paired structure vs >=2-of-3 correlated candidate marks; no section truth",
+      "evidence": "V02-E07-R11-ACTUAL-TERMINAL.json",
+      "adoption": "NO_CHANGE_DEFAULT; SUPPLEMENTAL_ALIGNED_CANDIDATES",
+      "observations": {
+        "E07_R11_ALIGNMENT": {
+          "component_seconds": 0.031018835008580936,
+          "scope": "CANDIDATE_COINCIDENCE_NOT_SECTION_TRUTH",
+          "sources": 20,
+          "summary": {
+            "all_three": 29,
+            "both": 192,
+            "dynamics_unavailable": 26,
+            "fusion": 450,
+            "fusion_only": 258,
+            "neither": 4275,
+            "shared_spectrum_only": 258,
+            "spectral_unavailable": 26,
+            "structure": 336,
+            "structure_only": 144,
+            "transitions": 4869
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E07-R11-ACTUAL-TERMINAL.json",
+          "corrected_readback": "0b9e2430d3e6c4d001b95048b3ca01ffcd9d3df8512a1da1ecfe645b482e6273",
+          "worker_cost_scope": "all 30 candidate workers composite, not fusion-only",
+          "candidate_child_seconds": 220.55456,
+          "native_process_seconds": 156.5161015269914,
+          "source_seconds": 4879.446162840135
+        }
+      },
+      "appropriate": "retain separate observations, coincidence and missing flags",
+      "not_appropriate": "independent corroboration or professional section truth"
+    }
+  ],
+  "operational_failures": [
+    {
+      "job": "job_01M98H3EX700EF0PFPG0S2P17H",
+      "status": "NOT_RUN_RESOURCE_LOCK_BUSY",
+      "tests_passed": 48,
+      "new_sources_processed": 0,
+      "reason": "BlockingIOError EAGAIN on akg_manual before new batch destination creation",
+      "reprobe": "job_01M98HAC5H00AVE022QBZSF7TJ",
+      "classification": "scheduler contention, not tool failure"
+    },
+    {
+      "job": "job_01M98JETHC00HD4CRFA8W2WTSG",
+      "status": "FAILED_STRICT_DECODE",
+      "ordinals": [
+        46,
+        47
+      ],
+      "classification": "input decode failure, not algorithm failure",
+      "recovery_comment": 7488553277,
+      "source_replacement": false
+    },
+    {
+      "job": "job_01M98V290X00E9V1JH5PYF8VW2",
+      "status": "FAILED_EXACT_IMPLEMENTATION_BINDING",
+      "tests_passed": 74,
+      "new_native_stage_calls": 0,
+      "clock_preflight_success": 4,
+      "reason": "research refactor changed frozen recurrence blob",
+      "recovery_job": "job_01M98V8EFS00PEGHDPNHQGAC1H",
+      "recovery_status": "PASS_SCOPED_20_SOURCES",
+      "classification": "integration version drift, not musical algorithm failure"
+    },
+    {
+      "job": "job_01M990812P00X0RJVAMW2MM0SR",
+      "status": "FAILED_COMMAND_INVOCATION",
+      "reason": "incorrect unittest invocation; no output or audio worker started",
+      "recovery_job": "job_01M990AST400BCAAGC5RVXXRW8",
+      "recovery_status": "PASS_SCOPED",
+      "classification": "orchestration, not algorithm"
+    },
+    {
+      "job": "job_01M991SKXS006A684JSJ61A68K",
+      "status": "SCOPED_SOURCE_DECODER_FAILED",
+      "batch": "E02",
+      "ordinal": 17,
+      "classification": "source decoder failure, not pitch algorithm failure",
+      "fixed_denominator": 20,
+      "valid": 19,
+      "replacement": false
+    },
+    {
+      "job": "job_01M9A5J5JB006YJ9MF7XHQQCCD",
+      "status": "SCOPED_UNSUPPORTED_METADATA_GEOMETRY",
+      "batch": "E05",
+      "ordinal": 4,
+      "fixed_denominator": 20,
+      "valid": 19,
+      "replacement": false
+    },
+    {
+      "job": "job_01M9A9N5ZC00DSHG91T7WZ7AT1",
+      "status": "SSH_DISCONNECT_RECOVERED",
+      "batch": "E06",
+      "reused_sources": 12,
+      "reused_intervals": 18,
+      "recovery_job": "job_01M9AAQKK200FHFMTC81M1KAQQ"
+    },
+    {
+      "job": "job_01M9AADM7100447MDT4K9X93F7",
+      "status": "SCOPED_NATIVE_CLOCK_PROBE_ERRORS",
+      "batch": "E06",
+      "ordinal": 14,
+      "fixed_denominator": 20,
+      "valid": 19,
+      "replacement": false,
+      "extra_unretained_clock_attempts": 1
+    },
+    {
+      "job": "job_01M9ACEYMJ00S63QPKDGE92TQB",
+      "status": "SSH_DISCONNECT_RECOVERED",
+      "batch": "E07",
+      "reused_sources": 12,
+      "reused_intervals": 18,
+      "recovery_job": "job_01M9AEXBBP00JB0T0GJJMVNWG1"
+    },
+    {
+      "job": "job_01M9AEXBBP00JB0T0GJJMVNWG1",
+      "status": "READBACK_PIN_SHADOWING_CORRECTED",
+      "batch": "E07",
+      "original": "b0811f666231965bab3d8b7cbafd338f36f581dbf38ceda4e17bb1e114f2777c",
+      "successor": "0b9e2430d3e6c4d001b95048b3ca01ffcd9d3df8512a1da1ecfe645b482e6273",
+      "fix": "be8107c1b8e247c1b8eca3bd1f6ba24274a457ad",
+      "new_audio_calls": 0
+    }
+  ],
+  "feedback_projection": {
+    "implementation": "tools/music-analysis/research/v02_capability_feedback.py",
+    "status": "PASS_SCOPED_ACTUAL_CANARY",
+    "receipt": "V02-B2-CAPABILITY-FEEDBACK-CANARY-RESULT.json",
+    "metrics": [
+      "time_weighted_native_coverage",
+      "both_abstain",
+      "left_only",
+      "right_only",
+      "both_agree",
+      "both_conflict",
+      "adaptive_eligible_separate",
+      "cost_separate"
+    ],
+    "sqlite_rows": [
+      6,
+      18,
+      90
+    ],
+    "scope": "development only; no canonical SAP promotion",
+    "independent_accuracy": "NOT_ASSESSED",
+    "full": {
+      "sqlite_rows": [
+        30,
+        90,
+        450
+      ],
+      "receipt": "be159953cf66260bf82691c69223290799700b752e758bb4efff845a4568b321",
+      "sqlite_sha256": "66979857d828c2f2f41b968030b9aead4d0f4af9df35d858dfe670b6d4e6bb61",
+      "job": "job_01M98HTX0W00ZVV0JZTRZ8ZWZF",
+      "status": "PASS_SCOPED"
+    },
+    "B3": {
+      "status": "PASS_SCOPED_ACTUAL",
+      "receipt": "836f9a449359224458fa0b6a1d6e1384fd470ad4aa632a8bd2accb73505291b2",
+      "sqlite_sha256": "c5698ec6816a8b3c8917e2e4626c8e406660ec0ebefa4ffb5a0cc1235b098006",
+      "sqlite_rows": [
+        28,
+        140,
+        700,
+        112
+      ],
+      "evidence": "V02-B3-FULL-CAPABILITY-ACTUAL-RESULT.json",
+      "replay": "V02-R3-B3-ACTUAL-REPLAY-RESULT.json"
+    }
+  },
+  "r3_evaluators": [
+    {
+      "id": "R82-EVAL-REFERENCE-SCORE-1",
+      "status": "IMPLEMENTED_SYNTHETIC_TESTED",
+      "implementation": {
+        "path": "tools/music-analysis/research/v02_reference_score.py",
+        "blob": "59d12f34420b2563356a821cd230bdc947386c82"
+      },
+      "evidence": {
+        "kind": "SYNTHETIC_KNOWN_ANSWER",
+        "tests": 7,
+        "test_blob": "727c2cd5c99a06b4840848a1af441e284ee2f5ce"
+      },
+      "pending": "actual independent reference"
+    },
+    {
+      "id": "R82-EVAL-BEAT-REFERENCE-SCORE-1",
+      "status": "IMPLEMENTED_SYNTHETIC_TESTED",
+      "implementation": {
+        "path": "tools/music-analysis/research/v02_beat_reference_score.py",
+        "blob": "b42ee17305336670bc2d87a7fdd3493d8a92ca2d"
+      },
+      "evidence": {
+        "kind": "SYNTHETIC_KNOWN_ANSWER",
+        "tests": 8,
+        "exhaustive_dp_pairs": 1024,
+        "test_blob": "028f874b2979a869d003987805fce98faa16c913"
+      },
+      "pending": "actual authorized frozen reference and same-scope prediction event receipt binding"
+    }
+  ]
+}
