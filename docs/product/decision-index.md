@@ -2,6 +2,10 @@
 
 状态 DRAFT planning authority index，2026-11-26，Issue #1/#3。为跨对话 Agent/LLM 恢复工作提供入口，不是第二事实源；具体约束以链接文档为准，历史方案以 Git history 为准。本索引按用户确认与研究建议分别记录，未完成 L1/L2 freeze。
 
+## V02-R2 双向协同进化（冻结候选，未激活）
+
+Owner要求固化R2；[DAG](../architecture/v020/v02/r2/TASK_DAG.md)、[Product/L2](../architecture/v020/v02/r2/PRODUCT-L2-DELTA.md)、[双向合同](../architecture/v020/v02/r2/BIDIRECTIONAL-CONTRACT.md)、[迁移证据](../architecture/v020/v02/r2/MIGRATION-AND-EVIDENCE.md)。设计#319，单曲实证#244/7533858247。R1仍为执行权威，待独立exact审核及控制器激活。
+
 ## 当前恢复入口：SAP v2 R8.1 / R8.2 候选
 [R8.1 限定交付与累计经验索引](../architecture/v020/sap-v2/R81-CLOSEOUT-INDEX.md)；31/32 DONE，V02 条件暂缓，保留 #236。实际独立裁决、合并、原生 DAG 和后继边界以 #237/#242/#244 为准。不是新 Owner scope 或生产资格。
 
