@@ -8,6 +8,18 @@ from music_algorithms import resampling,separation,alignment,local_voicing,vocal
 from song_assets import p05_feature_payload as p05,p05_sap_projection as projection
 P=pathlib.Path
 COHORT="57606f1933f8a38384adce5c5f199547f0e1ad483c5944c57f52c39607546a2a"
+def paired_pitch(m,v):
+    """Same frame order, candidate agreement only; JSON-native metrics."""
+    c.need(len(m)==len(v)>0,"D03 paired frame count")
+    both=[]
+    for a,b in zip(m,v):
+        if a["valid"] and b["valid"]:
+            c.need(all(np.isfinite(q["f0_hz"]) and q["f0_hz"]>0 for q in (a,b)),"D03 valid pitch value")
+            both.append(1200*np.log2(a["f0_hz"]/b["f0_hz"]))
+    return dict(paired_frames=len(m),mix_valid=int(sum(a["valid"] for a in m)),
+                estimated_vocal_valid=int(sum(a["valid"] for a in v)),both_valid=len(both),
+                within_50_cents=int(sum(abs(x)<=50 for x in both)),
+                octave_disagreement=int(sum(abs(abs(x)-1200)<=100 for x in both)))
 def main(action,request,pin,folder):
     z=witness.pin(request,pin);w=P(z["runtime"]);n=z["ordinal"]
     c.need(z["format"]=="audio-kg-d03-cpu-compare/1" and z["admission_comment"] in (7519202885,7519310823) and n in (1,2,3),"D03 scope")
@@ -52,10 +64,10 @@ def main(action,request,pin,folder):
     y,_=resampling.resample_pcm(mix,r,16000,max_bytes=2*1024**2)
     rows,_,_,_=vocal_frames.observe(y,16000,minimum_rms=1/32768,voicing_policy=local_voicing.POLICY)
     m=[f for a in rows for f in a["frames"]];v=json.loads(raw)["frames"];c.need(len(m)==len(v)==224,"D03 paired frames")
-    both=[1200*np.log2(a["f0_hz"]/b["f0_hz"]) for a,b in zip(m,v) if a["valid"] and b["valid"]]
+    paired=paired_pitch(m,v)
     diag=separation.evaluate(mix,tracks);recon=sum(tracks.values())
     lag=alignment.correlate_channels(mix[:r],recon[:r],min(r//20,2400),start)
-    out=dict(format="audio-kg-d03-cpu-comparison-result/1",ordinal=n,source_sha256=source["content_sha256"],clock=clock,interval=[start,end],native_pcm_sha256=native["decoded_pcm_sha256"],p02_receipt_sha256=mm["input"]["p02_receipt_sha256"],model_sha256="8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",model_device="CPU",model_calls=1,new_model_calls=0 if recover else 1,mode="RETAINED_FAILED_ATTEMPT_CANDIDATE" if recover else "ACTUAL_FIRST_ATTEMPT",forward=forward,back=back,channel_mapping="DUPLICATE_MONO_THEN_MEAN" if ch==1 else "PRESERVE_STEREO",reconstruction=diag,lag=lag,paired_frames=len(m),mix_valid=sum(a["valid"] for a in m),estimated_vocal_valid=sum(a["valid"] for a in v),both_valid=len(both),within_50_cents=int(sum(abs(x)<=50 for x in both)),octave_disagreement=int(sum(abs(abs(x)-1200)<=100 for x in both)),note_candidates=len(events.get("note",[])),activity_events=len(events["activity"]),estimated_stem_energy={k:float(np.mean(v.astype("float64")**2)) for k,v in tracks.items()},feature_sha256=sap.digest(raw),reference_quality="NOT_ASSESSED",individual_stem_alignment="NOT_ASSESSED",rights="UNKNOWN",acceptedClaims=0,final_access=0,new_decode_calls=0,gpu_calls=0,provider_calls=0)
+    out=dict(format="audio-kg-d03-cpu-comparison-result/1",ordinal=n,source_sha256=source["content_sha256"],clock=clock,interval=[start,end],native_pcm_sha256=native["decoded_pcm_sha256"],p02_receipt_sha256=mm["input"]["p02_receipt_sha256"],model_sha256="8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",model_device="CPU",model_calls=1,new_model_calls=0 if recover else 1,mode="RETAINED_FAILED_ATTEMPT_CANDIDATE" if recover else "ACTUAL_FIRST_ATTEMPT",forward=forward,back=back,channel_mapping="DUPLICATE_MONO_THEN_MEAN" if ch==1 else "PRESERVE_STEREO",reconstruction=diag,lag=lag,**paired,note_candidates=len(events.get("note",[])),activity_events=len(events["activity"]),estimated_stem_energy={k:float(np.mean(v.astype("float64")**2)) for k,v in tracks.items()},feature_sha256=sap.digest(raw),reference_quality="NOT_ASSESSED",individual_stem_alignment="NOT_ASSESSED",rights="UNKNOWN",acceptedClaims=0,final_access=0,new_decode_calls=0,gpu_calls=0,provider_calls=0)
     for k,b in assets.items():
         f=folder/k
         if recover:c.need((modelroot/k).read_bytes()==b,"D03 original retained feature drift")
