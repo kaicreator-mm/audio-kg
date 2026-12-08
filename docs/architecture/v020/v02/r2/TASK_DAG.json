@@ -1,0 +1,584 @@
+{
+  "format": "audio-kg-v02-r2-task-dag/1",
+  "status": "FROZEN_CANDIDATE_PENDING_INDEPENDENT_REVIEW_AND_ACTIVATION",
+  "parent_issue": 237,
+  "aggregate_issue": 244,
+  "design_issue": 319,
+  "base_sha": "b7d6a793ac73658df84eb11b7c84c9eb16974e82",
+  "ads_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "r1_activation": "ec2dba81129159d1de0f74ec3cc249ea6559a447",
+  "parent_dag": {
+    "nodes": 32,
+    "edges": 67,
+    "historical_closed": 31,
+    "unchanged": true
+  },
+  "counts": {
+    "nodes": 31,
+    "edges": 52,
+    "layers": 21
+  },
+  "baseline": {
+    "engineering_terminal": 260,
+    "valid": 247,
+    "failed": 13,
+    "E08": {
+      "fixed": 20,
+      "valid": 18,
+      "technical_successors": 18,
+      "full_exit": false
+    },
+    "E09": {
+      "fixed": 20,
+      "valid": 18,
+      "technical_successors": 18,
+      "matched_pitch": 6,
+      "full_exit": false
+    },
+    "pilot": {
+      "evidence": "#244/7533858247",
+      "staging_only": true,
+      "independent_accuracy": "NOT_ASSESSED"
+    },
+    "pending_prs": [
+      316,
+      318
+    ]
+  },
+  "cohorts": {
+    "original": {
+      "dev": 60,
+      "iteration": 20,
+      "locked_final": 20
+    },
+    "canary": {
+      "count": 5,
+      "within": "E08 valid existing 18",
+      "new_sources": 0
+    },
+    "cycles": [
+      "E08",
+      "E09",
+      "E10"
+    ],
+    "fixed_per_cycle": 20,
+    "E10_new_max": 20,
+    "B5": "LOCKED"
+  },
+  "r1_migration": {
+    "A00": [
+      "A00"
+    ],
+    "A01": [
+      "A01"
+    ],
+    "A02": [
+      "A02",
+      "E03",
+      "E04",
+      "E05"
+    ],
+    "A03": [
+      "A02"
+    ],
+    "B01": [
+      "A00",
+      "A03"
+    ],
+    "B02": [
+      "A03"
+    ],
+    "C01": [
+      "B02",
+      "C01",
+      "C02",
+      "F03"
+    ],
+    "D01": [
+      "B01"
+    ],
+    "D02": [
+      "C04",
+      "E01",
+      "E03"
+    ],
+    "D03": [
+      "B03",
+      "D02",
+      "E04"
+    ],
+    "D04": [
+      "C01",
+      "E05"
+    ],
+    "E01": [
+      "D01",
+      "C04",
+      "D04"
+    ],
+    "F01": [
+      "F01"
+    ],
+    "F02": [
+      "F02"
+    ],
+    "B03": [
+      "E03"
+    ],
+    "B04": [
+      "E04"
+    ],
+    "B05": [
+      "E05"
+    ],
+    "E02": [
+      "E06"
+    ],
+    "C02": [
+      "F03"
+    ],
+    "F03": [
+      "F04"
+    ],
+    "F04": [
+      "F05"
+    ],
+    "F05": [
+      "F06"
+    ],
+    "G01": [
+      "G01"
+    ],
+    "G02": [
+      "G02"
+    ],
+    "G03": [
+      "G03"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "A00",
+      "priority": "P0",
+      "deps": [],
+      "title": "继承历史与单曲证据",
+      "deliverable": "核验260/247/13工程分母、E08/E09各18后继、Pilot、R1及PR316/318",
+      "acceptance": "精确回读来源与收据、保存失败及B5隔离，候选不算正式SAP",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "A01",
+      "priority": "P0",
+      "deps": [
+        "A00"
+      ],
+      "title": "R2激活与迁移",
+      "deliverable": "Product/L2/Task批准、R1逐项迁移、原生任务及依赖",
+      "acceptance": "独立exact PASS、Owner授权、集成及原生双向回读；父32/67/31与#236不变",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "deps": [
+        "A01"
+      ],
+      "title": "Drive准入及来源预算",
+      "deliverable": "固定源ID/hash、用途、保留、费用、尝试预算、用户Gemini Web通道",
+      "acceptance": "实际来源匹配及错源/未授权拒绝；每批准入；费用不可得UNKNOWN",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "A03",
+      "priority": "P0",
+      "deps": [
+        "A01"
+      ],
+      "title": "持久执行及恢复",
+      "deliverable": "复用B02锁、稳定ID、原子收据及幂等导入",
+      "acceptance": "实际断连/半写/重复/资源不足及恢复，只跑缺失步骤；GPU确需且结束释放",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "B01",
+      "priority": "P0",
+      "deps": [
+        "A01"
+      ],
+      "title": "工具与算法能力目录",
+      "deliverable": "继承20限定评价/13组合历史快照；工具、论文、实现、I/O、成本、失败、适用域、消费关系",
+      "acceptance": "真实模块与测试，不以论文题名或Gemini建议认定能力",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "B02",
+      "priority": "P0",
+      "deps": [
+        "A01"
+      ],
+      "title": "领域知识检索",
+      "deliverable": "11维KG条件、反例、来源及适用性",
+      "acceptance": "实际正反例与无结果拒绝；不把知识条件当歌曲事实",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "B03",
+      "priority": "P0",
+      "deps": [
+        "B01",
+        "B02",
+        "A03"
+      ],
+      "title": "高价值确定性证据",
+      "deliverable": "复用PCM、紧凑可逆时间轴、声学测量、节奏/和声/音符/分轨/结构候选",
+      "acceptance": "回放Pilot压缩与测量、跨歌实测、尾窗及反例；覆盖、状态和来源完整",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "B04",
+      "priority": "P0",
+      "deps": [
+        "B03"
+      ],
+      "title": "动态提示词构建",
+      "deliverable": "固定核心+11维+适用分支+KG证据+历史防错，版本化编译",
+      "acceptance": "同源复现；无音频、纯器乐、弃权、半倍拍、峰值异常反例",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "C01",
+      "priority": "P0",
+      "deps": [
+        "A01"
+      ],
+      "title": "语义交换合同",
+      "deliverable": "11维、歌词、结构、创作、语义关系及双向反馈模块",
+      "acceptance": "实际Pilot迁移、schema与语义负例；区分测量/观察/推断/审美/未评估",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "C02",
+      "priority": "P0",
+      "deps": [
+        "C01",
+        "A03"
+      ],
+      "title": "正式SAP后继及语义校验",
+      "deliverable": "复用P06/S04/K01/K02，保留原返回，绑定原生clock/seal、隔离错源",
+      "acceptance": "Pilot实际SAP→K02、SQLite/Markdown/播放回读；拒绝错源/引用/区间/权限；侧表非正式交付",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "C03",
+      "priority": "P0",
+      "deps": [
+        "C01",
+        "B01"
+      ],
+      "title": "双向反馈及优化卡",
+      "deliverable": "发现、证据需求、工具/提示词候选、假设/反证、预算及预注册验证",
+      "acceptance": "实际6反馈5冲突分流，识别4432边误读、拒绝强制75%和弦覆盖",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "C04",
+      "priority": "P0",
+      "deps": [
+        "A02",
+        "B04",
+        "C01",
+        "A03"
+      ],
+      "title": "Drive批量编排",
+      "deliverable": "一次主请求/首、用户Web接力、manifest及回传hash、迟到/重复隔离",
+      "acceptance": "实际Drive往返与负例；不依赖API，未授权不派发",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "D01",
+      "priority": "P0",
+      "deps": [
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "title": "统一双向进化控制器",
+      "deliverable": "反馈→筛选→预注册→实施→配对→限定采用/回退，有限1–3方向",
+      "acceptance": "真实Pilot链路、预算、版本、停止规则，有据NO_CHANGE；不自动改生产",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "F01",
+      "priority": "P0",
+      "deps": [
+        "A01",
+        "C01"
+      ],
+      "title": "独立评价协议",
+      "deliverable": "原100、12dev/8iteration/8final参考目标，预冻结指标/容差/分母",
+      "acceptance": "继承和声6组240秒、节拍6组120事件70ms等，不以模型共识作真值",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "F02",
+      "priority": "P0",
+      "deps": [
+        "F01",
+        "A02"
+      ],
+      "title": "开发及迭代独立参考",
+      "deliverable": "真实合法独立参考、分歧及不足",
+      "acceptance": "实际分母、来源与隔离；B4暴露仅开发；不读取B5",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "E01",
+      "priority": "P0",
+      "deps": [
+        "D01",
+        "F01"
+      ],
+      "title": "E08内5首协同验证",
+      "deliverable": "E08既有18有效中先验选5首技术/时长/组多样性，固定源及基线/挑战者",
+      "acceptance": "5首实际终态、正式SAP消费、配对/成本/反馈，无替换不增曲库",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "D02",
+      "priority": "P1",
+      "deps": [
+        "E01"
+      ],
+      "title": "定向工具算法优化",
+      "deliverable": "按反馈选人声门控、结构、节拍/和弦、尾窗或声学；复用模块",
+      "acceptance": "单测和真实同源对照，缺独立参考仅限定，无合格需求NO_CHANGE",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "D03",
+      "priority": "P0",
+      "deps": [
+        "E01"
+      ],
+      "title": "证据及提示词优化",
+      "deliverable": "输入精简、覆盖声明、动态提示、高置信度防护",
+      "acceptance": "同音频隔离变量/明确复合增量、质量/成本/非回归；无收益保留基线",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "D04",
+      "priority": "P1",
+      "deps": [
+        "E01"
+      ],
+      "title": "自适应工具组合",
+      "deliverable": "按特征/缺口/成本路由已有模块、适用边界及回退",
+      "acceptance": "实际配对和拒绝路径；无合格需求NO_CHANGE，不自动采用LLM建议",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "E02",
+      "priority": "P0",
+      "deps": [
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "title": "首轮复验与策略冻结",
+      "deliverable": "汇总5首及优化，采用/限定/拒绝/NO_CHANGE，冻结下一批",
+      "acceptance": "预注册指标、实际同输入受影响复验，覆盖不当准确",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "E03",
+      "priority": "P0",
+      "deps": [
+        "E02"
+      ],
+      "title": "E08固定20完整闭环",
+      "deliverable": "复用5首及18技术后继，补语义，保留2源失败，继承R1 B03合同",
+      "acceptance": "20终态、实际专业候选SAP消费、配对/优化、完整退出才下轮",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "E04",
+      "priority": "P0",
+      "deps": [
+        "E03"
+      ],
+      "title": "E09固定20完整闭环",
+      "deliverable": "复用18后继、6音高对照、Pilot01，必要局部补足，保留3/10源失败",
+      "acceptance": "20终态，实际语义/技术配对、演唱及消费、反馈复验，原B04合同保留",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "E05",
+      "priority": "P0",
+      "deps": [
+        "E04"
+      ],
+      "title": "E10固定20专业综合闭环",
+      "deliverable": "前轮完整退出后另准20；作曲/风格/演唱/创作建议",
+      "acceptance": "20终态、真实比较及消费、适用2–4建议或不足，禁止扩大曲库",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "E06",
+      "priority": "P0",
+      "deps": [
+        "E05",
+        "F02"
+      ],
+      "title": "累计采用与历史缺口",
+      "deliverable": "R1/R2组合与适用边界，历史247有效语义缺口及原100必要补足",
+      "acceptance": "必要缺口实补或阻塞；其它全量补全另准预算，参考门槛不降",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "F03",
+      "priority": "P0",
+      "deps": [
+        "E06",
+        "C02"
+      ],
+      "title": "版本化跨歌知识消费",
+      "deliverable": "统一SAP/K02与合格后继，单歌/跨歌/创作查询及播放",
+      "acceptance": "实际SQLite/Markdown/query/clock/seal/权利回读，侧表非交付",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "F04",
+      "priority": "P0",
+      "deps": [
+        "F03",
+        "F02"
+      ],
+      "title": "最终候选与指标冻结",
+      "deliverable": "exact实现、prompt/工具/通道/策略、预算、原B5固定20、失败规则",
+      "acceptance": "独立资格及组隔离，不授权B5内容暴露",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "F05",
+      "priority": "P0",
+      "deps": [
+        "F04",
+        "F01",
+        "A02"
+      ],
+      "title": "B5独立盲参考冻结",
+      "deliverable": "原锁定20中8首目标参考，由授权独立参考者隔离建设",
+      "acceptance": "实际标签/窗口/hash/分母；不足阻塞，不用Gemini替代",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "F06",
+      "priority": "P0",
+      "deps": [
+        "F05",
+        "F04"
+      ],
+      "title": "B5一次最终评价",
+      "deliverable": "另准后原固定20一次真实运行与独立评分",
+      "acceptance": "20分母、失败不换、一次封存、不回流",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "G01",
+      "priority": "P0",
+      "deps": [
+        "F06",
+        "F03",
+        "E06"
+      ],
+      "title": "累计产品交付",
+      "deliverable": "原100及扩展单列；音乐知识、能力/组合、经验、用户入口",
+      "acceptance": "正式SAP/K02真实消费、11维/独立正确性及限制，原门槛不降",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "G02",
+      "priority": "P0",
+      "deps": [
+        "G01"
+      ],
+      "title": "累计独立验收",
+      "deliverable": "非实施者对exact integrated candidate累计裁决",
+      "acceptance": "required独立PASS及真实验证；P0/P1限定整改，不重复历史审核",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    },
+    {
+      "id": "G03",
+      "priority": "P0",
+      "deps": [
+        "G02"
+      ],
+      "title": "收尾及后继",
+      "deliverable": "同步#244/#237、版本与长期生产后继",
+      "acceptance": "仅原合同满足或Owner批准变更才关闭；训练/发布另授权",
+      "state": "PLANNED",
+      "owner_issue": 244,
+      "release_required": true
+    }
+  ]
+}
