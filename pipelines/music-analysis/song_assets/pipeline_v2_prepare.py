@@ -15,6 +15,29 @@ def prepare(path, source, *, duration="standard-120", authorize):
     c.need(actual==source and callable(authorize) and authorize(actual) is True,
            "prepare source authority")
     native=NativeClock(path,source["content_sha256"],duration=duration,keep_pcm=True,measure_quality=True)
+    return _finish(actual,native)
+
+def prepare_retained(path,source,receipt,pcm,expected_native_sha,*,duration="standard-120",authorize,authorize_receipt):
+    """Use previously admitted exact native PCM; same P02 wire contract.
+
+    The owner must resolve current source and receipt authority. No fallback
+    decode on failure; the selected duration and decoder are pinned.
+    """
+    actual=p.source_identity(path,source["content_sha256"],source["source_ref"],source["group"])
+    c.need(actual==source and callable(authorize) and authorize(actual) is True,
+           "prepare source authority")
+    c.need(c.pin(expected_native_sha) and hashlib.sha256(c.canonical(receipt)).hexdigest()==expected_native_sha
+           and receipt["source_sha256"]==actual["content_sha256"] and receipt["source_bytes"]==actual["bytes"]
+           and receipt["recipe"]["duration_profile"]==duration
+           and callable(authorize_receipt) and authorize_receipt(receipt,expected_native_sha,actual) is True,
+           "prepare retained authority")
+    native=NativeClock.restore(path,receipt,pcm,authorize=lambda r:r==receipt)
+    from acoustic_quality import measure
+    native.acoustic_quality=measure(native.pcm,native.timeline["sample_rate_hz"],native.executables["ffmpeg"])
+    native.check_source(path)
+    return _finish(actual,native)
+
+def _finish(actual,native):
     clock={k:native.timeline[k] for k in ("sample_rate_hz","frame_count","source_channels")}
     c.clock_check(clock)
     quality=native.acoustic_quality

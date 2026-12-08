@@ -28,14 +28,16 @@ def route_choice(clock,beats,peaks,allowed_route=None):
     return choice
 
 def analyze(root,path,prepared,prepared_sha,resampled,resampled_sha,source,start,end,binding,binding_sha,*,
-            authorize_source,authorize_adaptation,allowed_route=None):
+            authorize_source,authorize_adaptation,allowed_route=None,whole_song=False):
     c.need(allowed_route in (None,"FIXED_CQT_CANDIDATE"),"mix route admission")
     c.need(c.pin(binding_sha) and pcm.digest(binding)==binding_sha,"mix binding pin")
     b=json.loads(binding);c.need(b["format"]=="audio-kg-scoped-module-binding/1" and b["scope"]=="ADAPTATION_EVALUATION_ONLY"
            and {m["capability"]:m["implementation"] for m in b["modules"]}==REQUIRED,"mix module selection")
     c.need(callable(authorize_adaptation) and authorize_adaptation(binding,source,start,end) is True,"mix adaptation authority")
     obj=json.loads(prepared);clock=obj["clock"];R=clock["sample_rate_hz"];N=clock["frame_count"]
-    c.need(type(start) is int and type(end) is int and 0<=start<end<=N and 4*R<=end-start<=30*R,"mix bounded native interval")
+    c.need(type(whole_song) is bool and type(start) is int and type(end) is int and 0<=start<end<=N and
+           4*R<=end-start and ((start==0 and end==N and end<=360*R) if whole_song else end-start<=30*R),
+           "mix bounded native interval")
     x,m=pcm.region(root,resampled,resampled_sha,prepared,prepared_sha,source,path,start,end,authorize=authorize_source)
     S=m["target_rate_hz"];c.need(S==22050,"mix feature recipe rate")
     mono,projection=channel.mean_mono(x)

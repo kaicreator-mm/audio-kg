@@ -19,7 +19,8 @@ from p09_native_mix import restore,sha
 P=pathlib.Path
 NAMES=("C","C#","D","D#","E","F","F#","G","G#","A","A#","B")
 
-def plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,*,verify_attempt,extra=None):
+def plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,*,verify_attempt,extra=None,method_prefix="P09-"):
+    c.need(method_prefix in ("P09-","E08-RETAINED-","E09-RETAINED-","E10-RETAINED-") and (method_prefix=="P09-" or extra is None),"delivery method scope")
     c.need(callable(verify_attempt) and verify_attempt("prepare",prepared,prepare_terminal) is True and verify_attempt("mix_cpu",mix,mix_terminal) is True,"P09 actual stage receipt authority")
     clock=prepared["prepared"]["clock"];s=source["content_sha256"];o=mix["observation"]
     c.need(prepared["prepared"]["source"]==source and o["source_sha256"]==s and o["clock"]==clock,"P09 delivery scope")
@@ -34,19 +35,21 @@ def plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,*,verify_attem
         rec=receipts[stage]
         row=dict(id=oid,role=role,source_sha256=s,clock=clock,interval=scope,status="PARTIAL",
             reason="Actual local limited candidate; not independent music truth",receipt_sha256=put(rec),payload_sha256=put(raw),
-            method="P09-"+stage,correlation_group="P09-"+stage)
+            method=method_prefix+stage,correlation_group=method_prefix+stage)
         p["observations"].append(row);approved[oid]=(c.canonical(row),stage,rec,raw)
     add("source-clock","metadata","prepare",c.canonical(prepared["prepared"]["native"]))
     add("decoded-quality","production","prepare",c.canonical(prepared["prepared"]["quality"]))
     lo,hi=o["interval"];scope=[lo,hi]
     add("native-acoustic","acoustic","mix_cpu",base64.b64decode(mix["acoustic_base64"],validate=True),scope);p["numeric"]=["native-acoustic"]
+    # The full mix payload (including recurrence) remains in the original
+    # receipt archive. Do not promote recurrence marks to section events.
     def event(role,rows):
         if not rows:return
         oid="native-"+role;raw=b"".join(c.canonical(x)+b"\n" for x in rows)
         add(oid,role,"mix_cpu",raw,scope);p["selected"][role]=[oid]
     def row(i,kind,a,b,state,v):
         return dict(record_type="event",id="p09-"+kind+"-"+str(i),track="mix",kind=kind,start_frame=a,end_frame=b,state=state,
-            provenance_id="p09-native-mix",value=v,quality_flags=["NO_INDEPENDENT_REFERENCE"] if state=="CANDIDATE" else ["ABSTAINED"])
+            provenance_id="p09-native-mix" if method_prefix=="P09-" else method_prefix.lower()+"native-mix",value=v,quality_flags=["NO_INDEPENDENT_REFERENCE"] if state=="CANDIDATE" else ["ABSTAINED"])
     event("beats",[row(i,"beat",a,None,"CANDIDATE",dict(index=i,downbeat=None,bar_index=None,bpm=None)) for i,a in enumerate(o["beats"])])
     event("chords",[row(i,"chord",x["start_frame"],x["end_frame"],"CANDIDATE" if x["label"] else "AMBIGUOUS",
         dict(label=NAMES[x["label"][0]]+":"+x["label"][1] if x["label"] else None,vocabulary="major-minor-triads",score=None,
@@ -86,8 +89,27 @@ def deliver(root,pcm_root,source_path,source,prepared,mix,prepare_terminal,mix_t
     raw,x=restore(pcm_root,source_path,source,prepared,prepared["prepared"]["clock"],authorize_source)
     receipt=prepared["prepared"]["native"]
     native=NativeClock.restore(source_path,receipt,x,authorize=lambda r:r==receipt and verify_attempt("prepare",prepared,prepare_terminal) is True)
+    return _deliver(root,source_path,source,native,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,
+                    authorize_source=authorize_source,verify_attempt=verify_attempt,extra=extra,method_prefix="P09-")
+
+def deliver_retained(root,source_path,source,native_receipt,pcm,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,*,authorize_source,verify_attempt,batch="E08"):
+    """Actual retained-input candidate delivery, not a fabricated P09 arm."""
+    c.need(batch in ("E08","E09","E10"),"retained delivery batch")
+    root,contract=map(P,(root,contract))
+    c.need(root.is_dir() and not root.is_symlink() and not list(root.iterdir()),"retained fresh delivery")
+    c.need(callable(authorize_source) and authorize_source(source) is True and callable(verify_attempt)
+           and verify_attempt("prepare",prepared,prepare_terminal) is True
+           and verify_attempt("mix_cpu",mix,mix_terminal) is True,"retained delivery receipt authority")
+    c.need(prepared["prepared"]["source"]==source and prepared["prepared"]["native"]==native_receipt
+           and prepared["decode_calls"]==0 and mix["input"]["p02_receipt_sha256"]==json.loads(prepare_terminal)["stage_receipt"]["receipt_sha256"]
+           and mix["input"]["pcm_sha256"]==native_receipt["decoded_pcm_sha256"],"retained prepare/mix binding")
+    native=NativeClock.restore(source_path,native_receipt,pcm,authorize=lambda r:r==native_receipt and verify_attempt("prepare",prepared,prepare_terminal) is True)
+    return _deliver(root,source_path,source,native,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,
+                    authorize_source=authorize_source,verify_attempt=verify_attempt,extra=None,method_prefix=batch+"-RETAINED-")
+
+def _deliver(root,source_path,source,native,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,*,authorize_source,verify_attempt,extra,method_prefix):
     schema=(contract/"records.schema.json").read_bytes()
-    plan_raw,kw=plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,verify_attempt=verify_attempt,extra=extra)
+    plan_raw,kw=plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,verify_attempt=verify_attempt,extra=extra,method_prefix=method_prefix)
     ph=sha(plan_raw);report,files=n.normalize(plan_raw,ph,schema,**kw);rh=sha(report)
     def pm(fmt):return c.canonical(dict(format=fmt,head=head,assets=producer_assets,acceptedClaims=0))
     a=root/"p08";a.mkdir();b=root/"s03";b.mkdir();d=root/"k01";d.mkdir();out=root/"published";out.mkdir(mode=0o700)
@@ -109,8 +131,15 @@ def deliver(root,pcm_root,source_path,source,prepared,mix,prepare_terminal,mix_t
     import sqlite3,catalog
     db=sqlite3.connect(root/"catalog.sqlite")
     try:
-        catalog.create(db);catalog.reconcile(db,out)
-        hits=catalog.lookup(db,"song_knowledge",limit=200)
-        c.need(len(hits)==k["knowledge_parts"] and all(catalog.resolve(db,seal["source_sha256"],seal["build_id"],x["part_id"])==sealed for x in hits),"P09 actual knowledge catalog")
+        catalog.create(db)
+        if method_prefix in ("E08-RETAINED-","E09-RETAINED-","E10-RETAINED-"):
+            catalog.register(db,sealed,max_parts=4096,require_complete=True)
+            knowledge_count=catalog.verify_complete_kind(db,sealed,"song_knowledge",max_parts=4096)
+        else:
+            catalog.reconcile(db,out)
+            hits=catalog.lookup(db,"song_knowledge",limit=200)
+            c.need(all(catalog.resolve(db,seal["source_sha256"],seal["build_id"],x["part_id"])==sealed for x in hits),"P09 actual knowledge catalog")
+            knowledge_count=len(hits)
+        c.need(knowledge_count==k["knowledge_parts"],"P09 actual knowledge catalog")
     finally:db.close()
-    return dict(p08=p,s03=s,k01=k,seal=seal,roles={a:b["status"] for a,b in v["roles"].items()},knowledge_queries=len(hits),render=render,acceptedClaims=0)
+    return dict(p08=p,s03=s,k01=k,seal=seal,roles={a:b["status"] for a,b in v["roles"].items()},knowledge_queries=knowledge_count,render=render,acceptedClaims=0)
