@@ -1,0 +1,166 @@
+{
+  "format": "audio-kg-v02-r1-e09-candidate-recipe/1",
+  "status": "PREPARED_NOT_ADMITTED_NOT_EXECUTED",
+  "source_head": "4b060bc7d954d5b3f56068e269fe2f411b1605ef",
+  "dag_revision": "V02-R1",
+  "dag_blob": "d1c004ccde7da2b323585e29e728848e68c9bbb2",
+  "parent_node": "B04",
+  "required_dependencies": [
+    "B03",
+    "D03"
+  ],
+  "dependency_state": {
+    "B03": "OPEN_D02_ACTUAL_SEMANTIC_COMPARISON_BLOCKED",
+    "D03": "TECHNICAL_SCOPED_EVIDENCE_NOT_FULL_PRODUCT_ACCEPTANCE"
+  },
+  "execution_authorized": false,
+  "membership": null,
+  "selected_count": 0,
+  "scope": {
+    "fixed_batch": 20,
+    "no_substitution": true,
+    "exclude_original_locked_final": "B5",
+    "no_historical_replay": true,
+    "local_only_until_explicit_permission": true,
+    "training": false,
+    "publication": false,
+    "gpu": false,
+    "provider": false
+  },
+  "stages": [
+    {
+      "id": "prepare",
+      "route": "P02_SHARED_NATIVE_PREPARE",
+      "condition": "ADMITTED_EXACT_SOURCE_AND_RESOURCE_CARD",
+      "on_failure": "TERMINAL_SOURCE_FAILURE"
+    },
+    {
+      "id": "mix",
+      "route": "EXISTING_FIXED_CQT_AND_NOVELTY",
+      "condition": "PREPARE_VALID",
+      "on_failure": "PRESERVE_FAILED_STAGE_NO_FORCED_LABEL"
+    },
+    {
+      "id": "stems",
+      "route": "STREAMED_OFFLINE_CPU_DEMUCS",
+      "condition": "PREPARE_VALID_AND_CPU_ADMISSION",
+      "on_failure": "KEEP_MIX_CANDIDATE"
+    },
+    {
+      "id": "pitch_control",
+      "route": "R6_PYIN_AND_HARMONIC_SALIENCE_MATCHED",
+      "condition": "PREDECLARED_SUBSET_AND_EXACT_MIX_ESTIMATED_VOCAL_SUPPORT",
+      "on_failure": "ABSTAIN_RETAIN_SCOPE"
+    },
+    {
+      "id": "structure_control",
+      "route": "RETAINED_NOVELTY_PLUS_MULTITRACK_ENERGY_AND_DIVERSE_RECURRENCE",
+      "condition": "EXACT_RETAINED_BLOCKS_AND_ACTIVITY_AVAILABLE",
+      "on_failure": "KEEP_AVAILABLE_ROUTE_OR_ABSTAIN"
+    },
+    {
+      "id": "successor",
+      "route": "P08_S03_K01_S04_K02_PRIVATE_CANDIDATE",
+      "condition": "EXACT_RECEIPTS_AND_CAPACITY_CENSUS",
+      "on_failure": "CAPACITY_REFUSAL_NO_TRUNCATION"
+    },
+    {
+      "id": "supplement",
+      "route": "K02_STRUCTURE_SUPPLEMENT",
+      "condition": "CURRENT_SEAL_AND_VERIFIED_PROFILE_PLUS_INDEPENDENT_PINNED_ROUTE_RECEIPTS",
+      "on_failure": "NO_PROMOTION_KEEP_PRIOR_SEAL"
+    },
+    {
+      "id": "semantic",
+      "route": "D02_COMBINED_REQUEST",
+      "condition": "EXPLICIT_SOURCE_PROVIDER_MODEL_FEE_RETENTION_PURPOSE_AUTHORIZATION_AND_ACTUAL_INPUT_BINDING",
+      "on_failure": "BLOCKED_NO_EXTERNAL_CALL"
+    },
+    {
+      "id": "feedback",
+      "route": "BIDIRECTIONAL_PER_BATCH_TOOL_AND_KNOWLEDGE_EVALUATION",
+      "condition": "ACTUAL_MEMBER_TERMINALS_AND_CONSUMPTION",
+      "on_failure": "REPORT_INCOMPLETE_NOT_EXIT"
+    }
+  ],
+  "candidate_code": {
+    "producer_head": "fb084d9febac1f375463c066599d89fb5fb25a17",
+    "consumer_head": "402c91a5cca63e9153831e1533b9d5cd1ee7ecf6",
+    "controller_head": "72f2c8586e3fe385e0ed47d070804fec7f722aee",
+    "composer_head": "3b4d363ef7df0f7209e9e9f9d8c481e493be40e0",
+    "qualification": "EXACT_E08_SCOPED_UNMERGED; generic E09 input adapter not yet implemented; do not reuse E08-specific hardcoded roots/pins"
+  },
+  "proposed_budget": {
+    "internal_wave_max": 4,
+    "stem_cpu_slots": 2,
+    "stem_threads_per_member": 4,
+    "stem_seconds_per_member": 600,
+    "stem_output_mib_per_member": 640,
+    "successor_cpu_slots": 3,
+    "successor_threads_per_member": 1,
+    "successor_seconds_per_member": 300,
+    "successor_output_mib_per_member": 256,
+    "output_budget_enforcement": "POSTCHECK_NOT_HARD_QUOTA",
+    "legacy_interval_limit": 256,
+    "exact_scoped_d03_limits": [
+      512,
+      1024
+    ],
+    "relation_limit": 24000,
+    "feature_ref_limit": 30000,
+    "feature_pair_limit": 1000000,
+    "knowledge_limit": 1024,
+    "catalog_limit": 20000,
+    "requires_new_exact_admission": true
+  },
+  "matched_protocol_candidate": {
+    "freeze_before_execution": true,
+    "subset_selection": "After lawful fixed20 admission, deterministically predeclare up to6 valid members by native rate and duration strata; freeze exact source IDs/intervals before candidate outputs; do not substitute failures.",
+    "pitch": {
+      "window_seconds": 20,
+      "offset": "floor one third native duration, align start to native second and require full window",
+      "grid": "22050Hz mono noncentered FFT2048 hop512",
+      "f0_hz": [
+        80,
+        1000
+      ],
+      "pyin_prob_min": 0.5,
+      "agreement_cents": 50,
+      "report": [
+        "valid masks",
+        "common candidate",
+        "octave differences",
+        "silence/bleed limitations",
+        "resource cost",
+        "independent reference availability"
+      ],
+      "not_truth": true
+    },
+    "structure": {
+      "energy_change_db": 6,
+      "min_tracks": 2,
+      "boundary_tolerance_seconds": 2,
+      "max_energy_boundaries": 8,
+      "energy_distance_db_max": 6,
+      "min_block_index_gap": 2,
+      "pairs_per_route": 40,
+      "degree_cap": 2,
+      "report": [
+        "candidate coverage",
+        "one-to-one agreement",
+        "same-pool diversity",
+        "shared/unique pairs",
+        "unusable support",
+        "time/storage cost"
+      ],
+      "not_truth": true
+    },
+    "reference": "F01/F02 independent label protocol required for accuracy; NOT_ASSESSED if unavailable; no B5 content"
+  },
+  "exit_conditions": [
+    "B03 actual semantic route or explicit owner-approved scoped DAG change; D03 acceptance prerequisites checked.",
+    "Exact E09 member manifest, resource/authorization card, source/clock, newly bound receipts, code/test qualification and matched subset predeclaration.",
+    "Actual 20 terminal members, comparison, actual K02 consumption, feedback and adoption decisions; no empty-result closure."
+  ],
+  "acceptedClaims": 0
+}
