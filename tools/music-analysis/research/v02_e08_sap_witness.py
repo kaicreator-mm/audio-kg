@@ -29,16 +29,16 @@ def check_artifacts(root,terminal):
         c.need(f.stat().st_size==a["bytes"] and sap.file_sha(f)==a["sha256"],"witness artifact bytes")
 def inputs(req):
     w=P(req["runtime"]);n=req["ordinal"]
-    c.need(req["format"]=="audio-kg-e08-sap-witness-request/1" and req["admission_comment"]==7518569544 and n==1 and req["membership_sha256"]==MEM,"witness scope")
+    c.need(req["format"]=="audio-kg-e08-sap-witness-request/1" and ((req["admission_comment"]==7518569544 and n==1) or (req["admission_comment"]==7518781100 and type(n) is int and 2<=n<=19 and n!=6)) and req["membership_sha256"]==MEM,"witness scope")
     a=w/"v02-r1-e08-a02-native-clock-244";p=w/"v02-r1-e08-p02-315-289f71d7";m=w/"v02-r1-e08-full-mix-315-75a37560"
     az=pin(a/"result.private.json",A02);pz=pin(p/"result.private.json",P02);mz=pin(m/"result.private.json",FULL)
     c.need(all(z["membership_sha256"]==MEM and z["final_access"]==0 for z in (az,pz,mz)) and az["valid"]==pz["actual_prepare"]==mz["actual_mix"]==18,"witness membership")
-    ar=az["rows"][0];pr=pz["rows"][0];mr=mz["rows"][0]
-    c.need(ar["ordinal"]==pr["ordinal"]==mr["ordinal"]==1 and ar["status"]=="DONE" and pr["quality_status"]=="MEASURED" and mr["status"]=="OBSERVED","witness first fixed valid member")
-    d=a/"job/clock-01/1";q=p/"job/prepare-01/1";t=m/"job/full-mix-01/1"
+    ar=az["rows"][n-1];pr=next(x for x in pz["rows"] if x["ordinal"]==n);mr=next(x for x in mz["rows"] if x["ordinal"]==n)
+    c.need(ar["ordinal"]==pr["ordinal"]==mr["ordinal"]==n and ar["status"]=="DONE" and pr["quality_status"]=="MEASURED" and mr["status"]=="OBSERVED","witness fixed valid member")
+    d=a/"job"/("clock-%02d"%n)/"1";q=p/"job"/("prepare-%02d"%n)/"1";t=m/"job"/("full-mix-%02d"%n)/"1"
     at=pin(d/"terminal.json",ar["terminal_sha256"]);pt=pin(q/"terminal.json",pr["terminal_sha256"]);mt=pin(t/"terminal.json",mr["terminal_sha256"])
     for folder,term in ((d,at),(q,pt),(t,mt)):check_artifacts(folder/"outputs",term)
-    cr=pin(d/"outputs/clock.json",ar["clock_sha256"]);rr=pin(a/"requests/01.json",cr["request_sha256"])
+    cr=pin(d/"outputs/clock.json",ar["clock_sha256"]);rr=pin(a/"requests"/("%02d.json"%n),cr["request_sha256"])
     src=P("/mnt/e/Music/MM")/rr["row"]["path"]
     c.need(src.resolve().is_relative_to(P("/mnt/e/Music/MM").resolve()) and not src.is_symlink(),"witness source")
     native=cr["receipt"];clock={k:native["timeline"][k] for k in ("sample_rate_hz","frame_count","source_channels")}
