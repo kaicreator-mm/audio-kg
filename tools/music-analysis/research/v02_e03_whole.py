@@ -18,7 +18,7 @@ def match(a,b,rate):
         elif b[j]<a[i]-3*rate:j+=1
         else:m+=1;i+=1;j+=1
     return dict(left=len(a),right=len(b),matched=m,left_only=len(a)-m,right_only=len(b)-m,tolerance_seconds=3,truth="NOT_ASSESSED")
-def observe(w,d,b,h,*,loaded=None):
+def observe(w,d,b,h,*,loaded=None,feature_observer=None):
     r,_,x,mp=retained.load_member(w,0,d,b,h,whole=True) if loaded is None else loaded
     c.need(r["source_sha256"]==h,"loaded whole source")
     N=r["clock"]["frame_count"];R=r["clock"]["sample_rate_hz"];M=len(x)
@@ -38,6 +38,7 @@ def observe(w,d,b,h,*,loaded=None):
     t=time.monotonic();na=novelty.observe(a,RATE,512,M);nb=novelty.observe(z,RATE,512,M);s5=time.monotonic()-t
     for v in (na,nb):
         for q in v["boundaries"]:q["frame"]=sap.mapped(q["frame"],RATE,R)
+    if feature_observer is not None:feature_observer(a,z,M)
     structs={k:old.map_structure(v,N,R,M) for k,v in (("raw_cqt",ra),("raw_stft",rb))}
     novel={"raw_cqt":na,"raw_stft":nb}
     def frames(v):return sorted(q["frame"] for q in v["boundaries"])
