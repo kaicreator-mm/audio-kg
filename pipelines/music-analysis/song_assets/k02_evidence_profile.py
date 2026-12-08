@@ -29,6 +29,10 @@ def technical_dimension(record):
         return "harmony" if typ=="CHORD_LABEL_TRANSITION" else "overall"
     return TECHNICAL.get(kind)
 
+def original_links(ids, mapping):
+    sap.need(isinstance(ids,list) and bool(ids) and len(ids)==len(set(ids)) and all(x in mapping for x in ids),"C01 original finding IDs")
+    return [mapping[x] for x in ids]
+
 def build_member(member):
     original=member.professional()
     sap.need(set(original["dimensions"])==set(DIMENSIONS) and original["acceptedClaims"]==0,
@@ -40,6 +44,7 @@ def build_member(member):
     records={}
     missing=[]
     playback=[]
+    unclassified=[]
     for key,(row,ref) in sorted(member.records.items()):
         actual,values=member.resolve(ref)
         sap.need(actual==row and key==row["id"] and row["acceptedClaims"]==0 and
@@ -70,7 +75,10 @@ def build_member(member):
                                  for e in row["evidence"]),"C01 native listening locator")
                     playback.append(dict(record=ref,state="REFERENCE_ONLY_NOT_RENDERED",
                                          native_interval=row["interval"],limits=row["limits"]))
+            elif row["kind"] not in ("historical_finding","historical_plan"):
+                unclassified.append(entry)
     finding_ids=set()
+    original_finding_ids={}
     for d in DIMENSIONS:
         v=original["dimensions"][d]["value"]
         sap.need(v["state"]==("CANDIDATE_ONLY" if v["findings"] else "NO_RETAINED_FINDING"),
@@ -85,10 +93,13 @@ def build_member(member):
                      o["kind"]==f["kind"] and o["epistemic"]==f["epistemic"] and
                      o["limitations"]==f["limitations"] and row["value"]["original_cards"]==f["original_evidence"] and
                      o in values,"C01 original finding evidence")
+            sap.need(o["id"] not in original_finding_ids,"C01 duplicate original finding ID")
+            original_finding_ids[o["id"]]=key
             finding_ids.add(key)
             dimensions[d]["professional_findings"].append(dict(f,record=ref,
                 original_record_evidence=row["evidence"],scope="RETAINED_TEXT_CANDIDATE",
                 independent_accuracy="NOT_ASSESSED"))
+    sap.need(finding_ids=={k for k,(r,_,_) in records.items() if r["kind"]=="historical_finding"}, "C01 incomplete finding projection")
     plans=[];plan_ids=set()
     for p in original["plans"]:
         v=p["value"];key=v["record_id"]
@@ -101,13 +112,15 @@ def build_member(member):
                  v["original_readiness"]==o["readiness"] and
                  v["original_required_inputs"]==o["required_inputs"] and
                  v["original_controls"]==o["controls"] and v["original_changes"]==o["changes"] and
-                 v["original_evidence"]==row["value"]["original_cards"],"C01 original adaptation evidence")
+                 v["original_evidence"]==row["value"]["original_cards"] and
+                 v["finding_record_ids"]==original_links(o["review_finding_ids"],original_finding_ids),"C01 original adaptation evidence")
         plan_ids.add(key)
         plans.append(dict(v,record=ref,original_record_evidence=row["evidence"]))
+    sap.need(plan_ids=={k for k,(r,_,_) in records.items() if r["kind"]=="historical_plan"},"C01 incomplete adaptation projection")
     # Never infer professional completeness or runnable adaptation from
     # the presence of technical data or historical proposals.
     out=dict(format="audio-kg-k02-evidence-profile/1",anchor=original["anchor"],
-             clock=member.member["clock"],dimensions=dimensions,missing_records=missing,
+             clock=member.member["clock"],dimensions=dimensions,missing_records=missing,unclassified_records=unclassified,
              listening_references=playback,plans=plans,plan_status="RETAINED_BLOCKED_CANDIDATES" if plans else "INSUFFICIENT_EVIDENCE",
              rights="UNKNOWN",independent_accuracy="NOT_ASSESSED",acceptedClaims=0)
     return dict(out,profile_sha256=sap.digest(sap.canonical(out)))

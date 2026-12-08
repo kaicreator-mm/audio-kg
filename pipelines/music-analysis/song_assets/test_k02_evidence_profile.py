@@ -15,5 +15,9 @@ class Tests(unittest.TestCase):
         self.assertIsNone(p.technical_dimension({"kind":"unknown"}))
         self.assertEqual(len(p.DIMENSIONS),11)
         self.assertEqual(set(p.MISSING["review"]),set(p.DIMENSIONS))
+    def test_original_finding_links(self):
+        self.assertEqual(p.original_links(["b","a"],{"a":"r1","b":"r2"}),["r2","r1"])
+        for ids in ([],["a","a"],["unknown"]):
+            with self.assertRaises(ValueError):p.original_links(ids,{"a":"r1"})
 if __name__=="__main__":unittest.main(verbosity=2)
 
