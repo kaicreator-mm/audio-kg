@@ -44,13 +44,16 @@ def run(w,ev,dest,head,raw,pin):
 
 def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,worker_path):
     """Common stage-major engineering execution; wrappers authenticate exact membership."""
-    c.need(profile in ("R82_B4_ENGINEERING","R82_E01_ENGINEERING","R82_E02_ENGINEERING","R82_E03_ENGINEERING","R82_E04_ENGINEERING","R82_E05_ENGINEERING","R82_E06_ENGINEERING") and len(selected_all)==len(set(selected_all))==20,"explicit engineering scope")
+    c.need(profile in ("R82_B4_ENGINEERING","R82_E01_ENGINEERING","R82_E02_ENGINEERING","R82_E03_ENGINEERING","R82_E04_ENGINEERING","R82_E05_ENGINEERING","R82_E06_ENGINEERING","R82_E07_ENGINEERING") and len(selected_all)==len(set(selected_all))==20,"explicit engineering scope")
     extension=profile!="R82_B4_ENGINEERING"
     starts=(1,5,9,13,17) if extension else STARTS
-    first=starts[0];batch_id={"R82_B4_ENGINEERING":"b4","R82_E01_ENGINEERING":"e01","R82_E02_ENGINEERING":"e02","R82_E03_ENGINEERING":"e03","R82_E04_ENGINEERING":"e04","R82_E05_ENGINEERING":"e05","R82_E06_ENGINEERING":"e06"}[profile]
+    first=starts[0];batch_id={"R82_B4_ENGINEERING":"b4","R82_E01_ENGINEERING":"e01","R82_E02_ENGINEERING":"e02","R82_E03_ENGINEERING":"e03","R82_E04_ENGINEERING":"e04","R82_E05_ENGINEERING":"e05","R82_E06_ENGINEERING":"e06","R82_E07_ENGINEERING":"e07"}[profile]
     scope="R82_"+batch_id.upper()+"_ENGINEERING_BASELINE_ACTUAL"
     c.need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh engineering output")
     z=e.load_pinned(w/"v02-b0-intake-244-b09fc6d2/intake.private.json",e.PIN)
+    if batch_id=="e07":
+        import v02_e07_proposal as fresh
+        z=fresh.inputs(w)[-1]["intake_view"]
     by={r["source_sha256"]:r for r in e.source_rows(z)}
     root=P(z["root"]);c.need(root==P("/mnt/e/Music/MM"),"B4 local root")
     cfg=sap.read_json(w/"config-7f8ca05.json");lock=P(cfg["locks"]["akg_manual"])
@@ -75,6 +78,9 @@ def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,w
                 except Reject as ex:
                     if ex.code not in ("DECODER_FAILED","DECODE_OUTPUT_EXCEEDS_BOUND"):raise
                     failures.append(dict(ordinal=n,status=ex.code));continue
+                except ValueError as ex:
+                    if batch_id!="e07" or str(ex)!="native clock probe errors":raise
+                    failures.append(dict(ordinal=n,status="NATIVE_CLOCK_PROBE_ERRORS"));continue
                 clock={k:native.timeline[k] for k in ("sample_rate_hz","frame_count","source_channels")}
                 c.need((clock["sample_rate_hz"],clock["source_channels"])==(rate,ch),"B4 native metadata drift")
                 if not 20*rate<=clock["frame_count"]<=360*rate or clock["frame_count"]*ch*4>128*MIB:
@@ -87,6 +93,7 @@ def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,w
                 if extension:authority.update(membership_sha256=membership_pin,batch=batch_id.upper())
                 rows.append(dict(path=path,source=source,clock=clock,costs=costs,authority=authority));valid.append(n)
                 clock_receipts.append(dict(ordinal=n,receipt=native.receipt))
+                if batch_id=="e07":i.write_private(wave/("clock-%02d.private.json"%n),clock_receipts[-1])
             cp=i.write_private(wave/"native-clocks.private.json",clock_receipts)
             if not rows:
                 results.append(dict(start=start,valid=[],clock_sha256=cp,actual_calls=0,candidate_calls=0));continue
@@ -96,16 +103,18 @@ def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,w
             assets={"tools/music-analysis/research/v02_b4_engineering.py":c.file_sha(P(__file__))}
             if extension:
                 for p in (worker_path,P(__file__).with_name("v02_batch3_tools.py"),P(__file__).with_name("v02_r4_gap_policy.py")):assets["tools/music-analysis/research/"+p.name]=c.file_sha(p)
-            if batch_id in ("e02","e03","e04","e05","e06"):
+            if batch_id in ("e02","e03","e04","e05","e06","e07"):
                 for p in (P(__file__).with_name("r6_pitch_pair.py"),P(__file__).with_name("v02_e02_proposal.py")):assets["tools/music-analysis/research/"+p.name]=c.file_sha(p)
-            if batch_id in ("e03","e04","e05","e06"):
+            if batch_id in ("e03","e04","e05","e06","e07"):
                 for p in (P(__file__).with_name("r7_novelty.py"),P(__file__).with_name("v02_e03_proposal.py"),P(__file__).with_name("v02_e03_whole.py")):assets["tools/music-analysis/research/"+p.name]=c.file_sha(p)
-            if batch_id in ("e04","e05","e06"):
+            if batch_id in ("e04","e05","e06","e07"):
                 for p in (P(__file__).with_name("r8_production_pair.py"),P(__file__).with_name("v02_e04_proposal.py")):assets["tools/music-analysis/research/"+p.name]=c.file_sha(p)
-            if batch_id in ("e05","e06"):
+            if batch_id in ("e05","e06","e07"):
                 for p in (P(__file__).with_name("r9_tonal_pair.py"),P(__file__).with_name("v02_e05_proposal.py")):assets["tools/music-analysis/research/"+p.name]=c.file_sha(p)
-            if batch_id=="e06":
+            if batch_id in ("e06","e07"):
                 for p in (P(__file__).with_name("r10_timbre_pair.py"),P(__file__).with_name("v02_e06_proposal.py")):assets["tools/music-analysis/research/"+p.name]=c.file_sha(p)
+            if batch_id=="e07":
+                for p in (P(__file__).with_name("v02_e07_proposal.py"),P(__file__).with_name("v02_r1_retained.py")):assets["tools/music-analysis/research/"+p.name]=c.file_sha(p)
             kw=dict(geometry_profile=profile,authorize=auth,arm_ref="R82-"+batch_id+"-engineering-"+str(start),result_scope=scope,slots=1,output_capacity=max(v["output_bytes"] for r in rows for v in r["costs"].values()),extra_assets=assets)
             with tempfile.TemporaryDirectory(dir=w) as t:plan=batch.run_batch(w,head,ev,P(t),rows,freeze_only=True,**kw)
             fp=i.write_private(wave/"plan.private.json",plan)
@@ -119,7 +128,7 @@ def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,w
             cand=[];stats=[]
             for n,k in tasks:
                 candidate_calls+=1;c.need(candidate_calls<=a["candidate_calls"],"B4 candidate budget")
-                o=run_json([sys.executable,str(worker_path.resolve()),"worker",str(w),str(wave),bp,str(n),str(k),str(start),pin,head],cwd=P(__file__).resolve().parents[3],env=dict(os.environ,CUDA_VISIBLE_DEVICES="",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1"),limits=Limits(120 if batch_id in ("e03","e04","e05","e06") else 80,4*1024**3,262144,262144))
+                o=run_json([sys.executable,str(worker_path.resolve()),"worker",str(w),str(wave),bp,str(n),str(k),str(start),pin,head],cwd=P(__file__).resolve().parents[3],env=dict(os.environ,CUDA_VISIBLE_DEVICES="",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1"),limits=Limits(120 if batch_id in ("e03","e04","e05","e06","e07") else 80,4*1024**3,262144,262144))
                 i.write_private(target/("attempt-%02d-%d.json"%(n,k)),o);c.need(o["status"]=="DONE","B4 candidate worker")
                 q=o["payload"];c.need(q["ordinal"]==n and q["section"]==k and q["source_sha256"]==selected[n-start] and q["baseline_exact"]==(k==0) and q["native_decodes"]==q["resample_calls"]==q["acceptedClaims"]==0,"B4 candidate lineage")
                 if extension:
@@ -130,22 +139,22 @@ def run_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pin,w
             if extension:
                 for zrow,item in zip(stats,cand):
                     q=item["result"];zrow["conditional_gap"]={k:v for k,v in q["conditional_gap"].items() if k!="rows"};zrow["rhythm_observations"]=dict(beat_events=len(q["rhythm"]["beats"]),periodicity_candidates=len(q["rhythm"]["periodicity"]))
-            if batch_id in ("e02","e03","e04","e05","e06"):
+            if batch_id in ("e02","e03","e04","e05","e06","e07"):
                 for zr,item in zip(stats,cand):
                     v=item["result"]["pitch"];zr["pitch_summary"]=v["summary"];zr["pitch_seconds"]=v["seconds"]
-            if batch_id in ("e03","e04","e05","e06"):
+            if batch_id in ("e03","e04","e05","e06","e07"):
                 for zr,item in zip(stats,cand):
                     q=item["result"];c.need(("whole" in q)==(q["section"]==0),"whole per valid source")
                     if "whole" in q:zr["whole_summary"]=q["whole"]["summary"];zr["whole_seconds"]=q["whole"]["seconds"]
-            if batch_id in ("e04","e05","e06"):
+            if batch_id in ("e04","e05","e06","e07"):
                 for zr,item in zip(stats,cand):
                     q=item["result"];c.need(("production" in q)==(q["section"]==0),"production per valid source")
                     if "production" in q:zr["production_summary"]=q["production"]["summary"];zr["production_seconds"]=q["production"]["seconds"]
-            if batch_id in ("e05","e06"):
+            if batch_id in ("e05","e06","e07"):
                 for zr,item in zip(stats,cand):
                     q=item["result"];c.need(("tonal" in q)==(q["section"]==0),"tonal per source")
                     if "tonal" in q:zr["tonal_summary"]=q["tonal"]["routes"]
-            if batch_id=="e06":
+            if batch_id in ("e06","e07"):
                 for zr,item in zip(stats,cand):
                     q=item["result"];c.need(("timbre" in q)==(q["section"]==0),"timbre per source")
                     if "timbre" in q:zr["timbre_summary"]=q["timbre"]["summary"];zr["timbre_seconds"]=q["timbre"]["seconds"]

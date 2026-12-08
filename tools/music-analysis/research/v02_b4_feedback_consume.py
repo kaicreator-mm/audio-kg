@@ -50,25 +50,25 @@ def load_members(root,z,selected,ns,*,head,cohort,first,batch_id,prior_clocks):
         rows=fb.verify_rows(b,cand,ords,head,cp,cohort=cohort);observed+=rows
         for v,item in zip(rows,cand["rows"]):
             r=item["result"];items.append(dict(key=[v["ordinal"],v["section"]],source=v["source_sha256"],rate=v["rate"],lo=r["interval"][0],hi=r["interval"][1],routes={key:r["candidate_rows"][key] for key in bridge.BASE}))
-            if batch_id in ("e01","e02","e03","e04","e05","e06"):
+            if batch_id in ("e01","e02","e03","e04","e05","e06","e07"):
                 from v02_rhythm_evidence import verify_interval
                 rr,gg=verify_interval(r,v,cp);rhythm.append(rr);gap.append(gg)
-            if batch_id in ("e02","e03","e04","e05","e06"):
+            if batch_id in ("e02","e03","e04","e05","e06","e07"):
                 from v02_pitch_evidence import verify_interval as verify_pitch
                 pitch.append(verify_pitch(r,v,cp))
-            if batch_id in ("e03","e04","e05","e06"):
+            if batch_id in ("e03","e04","e05","e06","e07"):
                 from v02_whole_evidence import verify_whole
                 need(("whole" in r)==(v["section"]==0),"whole per valid source")
                 if v["section"]==0:whole.append(verify_whole(r,v,cp))
-            if batch_id in ("e04","e05","e06"):
+            if batch_id in ("e04","e05","e06","e07"):
                 from v02_production_evidence import verify
                 need(("production" in r)==(v["section"]==0),"production per source")
                 if v["section"]==0:production.append(verify(r,v,cp))
-            if batch_id in ("e05","e06"):
+            if batch_id in ("e05","e06","e07"):
                 from v02_tonal_evidence import verify
                 need(("tonal" in r)==(v["section"]==0),"tonal per source")
                 if v["section"]==0:tonal.append(verify(r,v,cp))
-            if batch_id=="e06":
+            if batch_id in ("e06","e07"):
                 from v02_timbre_evidence import verify
                 need(("timbre" in r)==(v["section"]==0),"timbre per source")
                 if v["section"]==0:timbre.append(verify(r,v,cp))
@@ -110,30 +110,34 @@ def consume(w,root,dest,pin,head,loaded,*,batch_id,cohort,source_head):
     try:
         counts=view.create(db,members,obs,preds,[])
         rhythm_summary=None
-        if batch_id in ("e01","e02","e03","e04","e05","e06"):
+        if batch_id in ("e01","e02","e03","e04","e05","e06","e07"):
             from v02_rhythm_evidence import persist,check_gap
             check_gap(gap,preds);rhythm_summary=persist(db,rhythm)
             counts["rhythm"]=len(rhythm)
         pitch_summary=None
-        if batch_id in ("e02","e03","e04","e05","e06"):
+        if batch_id in ("e02","e03","e04","e05","e06","e07"):
             from v02_pitch_evidence import persist as persist_pitch
             pitch_summary=persist_pitch(db,pitch);counts["pitch"]=len(pitch)
         whole_summary=None
-        if batch_id in ("e03","e04","e05","e06"):
+        if batch_id in ("e03","e04","e05","e06","e07"):
             from v02_whole_evidence import persist as persist_whole
             whole_summary=persist_whole(db,whole);counts["whole"]=len(whole)
         production_summary=None
-        if batch_id in ("e04","e05","e06"):
+        if batch_id in ("e04","e05","e06","e07"):
             from v02_production_evidence import persist
             production_summary=persist(db,production);counts["production"]=len(production)
         tonal_summary=None
-        if batch_id in ("e05","e06"):
+        if batch_id in ("e05","e06","e07"):
             from v02_tonal_evidence import persist
             tonal_summary=persist(db,tonal);counts["tonal"]=len(tonal)
         timbre_summary=None
-        if batch_id=="e06":
+        if batch_id in ("e06","e07"):
             from v02_timbre_evidence import persist
             timbre_summary=persist(db,timbre);counts["timbre"]=len(timbre)
+        alignment_summary=None
+        if batch_id=="e07":
+            from v02_alignment_evidence import persist
+            alignment_summary=persist(db);counts["alignment"]=len(members)
         policy={}
         for kind,cond in (("first","h.section=0"),("representative","h.section!=0")):
             d={}
@@ -146,50 +150,54 @@ def consume(w,root,dest,pin,head,loaded,*,batch_id,cohort,source_head):
             stats=[]
             with out:
                 for n in sorted(members):
-                    v=analysis.project(db,n,route="gap_all" if batch_id in ("e01","e02","e03","e04","e05","e06") else "raw_fusion")
-                    if batch_id in ("e01","e02","e03","e04","e05","e06"):
+                    v=analysis.project(db,n,route="gap_all" if batch_id in ("e01","e02","e03","e04","e05","e06","e07") else "raw_fusion")
+                    if batch_id in ("e01","e02","e03","e04","e05","e06","e07"):
                         from v02_rhythm_evidence import add_findings
                         add_findings(db,v,n)
-                    if batch_id in ("e02","e03","e04","e05","e06"):
+                    if batch_id in ("e02","e03","e04","e05","e06","e07"):
                         from v02_pitch_evidence import add_findings as add_pitch_findings
                         add_pitch_findings(db,v,n)
-                    if batch_id in ("e03","e04","e05","e06"):
+                    if batch_id in ("e03","e04","e05","e06","e07"):
                         from v02_whole_evidence import add_findings as add_whole_findings
                         add_whole_findings(db,v,n)
-                    if batch_id in ("e04","e05","e06"):
+                    if batch_id in ("e04","e05","e06","e07"):
                         from v02_production_evidence import add_findings
                         add_findings(db,v,n)
-                    if batch_id in ("e05","e06"):
+                    if batch_id in ("e05","e06","e07"):
                         from v02_tonal_evidence import add_findings
                         add_findings(db,v,n)
-                    if batch_id=="e06":
+                    if batch_id in ("e06","e07"):
                         from v02_timbre_evidence import add_findings
                         add_findings(db,v,n)
+                    if batch_id=="e07":
+                        from v02_alignment_evidence import add_findings
+                        add_findings(db,v,n)
                     out.execute("INSERT INTO analysis VALUES(?,?,?)",(n,v["anchor"]["source_sha256"],analysis.encode(v).decode()))
-                    lines=[f"# Song {n} — engineering technical candidates","", ("Independent accuracy NOT_ASSESSED; professional review MISSING; whole-song candidate structure, not verified section labels." if batch_id in ("e03","e04","e05","e06") else "Independent accuracy NOT_ASSESSED; professional review MISSING; whole-song diagnosis not performed in this batch."),""]
+                    lines=[f"# Song {n} — engineering technical candidates","", ("Independent accuracy NOT_ASSESSED; professional review MISSING; whole-song candidate structure, not verified section labels." if batch_id in ("e03","e04","e05","e06","e07") else "Independent accuracy NOT_ASSESSED; professional review MISSING; whole-song diagnosis not performed in this batch."),""]
                     for key,d in v["dimensions"].items():
                         lines.extend([f"## {key}: {d['state']}",""])
                         for finding in d["findings"]:lines.extend([json.dumps(finding,sort_keys=True,ensure_ascii=False),""])
-                    if batch_id in ("e02","e03","e04","e05","e06"):
+                    if batch_id in ("e02","e03","e04","e05","e06","e07"):
                         lines.extend(["## Mixed-signal pitch candidates (not vocal melody)","",json.dumps(v["mix_pitch"],sort_keys=True,ensure_ascii=False),""])
                     lines.extend(["## Conditional arrangement preparation",""])
                     for action in v["conditional_actions"]:lines.extend([json.dumps(action,sort_keys=True,ensure_ascii=False),""])
-                    md=dest/(f"{batch_id.upper()}-{n:02d}.md" if batch_id in ("e01","e02","e03","e04","e05","e06") else f"D{n}.md");md.write_text("\n".join(lines)+"\n",encoding="utf-8");md.chmod(0o600)
+                    md=dest/(f"{batch_id.upper()}-{n:02d}.md" if batch_id in ("e01","e02","e03","e04","e05","e06","e07") else f"D{n}.md");md.write_text("\n".join(lines)+"\n",encoding="utf-8");md.chmod(0o600)
                     need(json.loads(out.execute("SELECT body FROM analysis WHERE ordinal=?",(n,)).fetchone()[0])==v,"technical readback")
                     stats.append(dict(ordinal=n,findings=sum(len(d["findings"]) for d in v["dimensions"].values()),dimensions=sum(d["state"]!="MISSING" for d in v["dimensions"].values()),conditional_actions=len(v["conditional_actions"]),markdown_sha256=sap.file_sha(md)))
-                    if batch_id in ("e02","e03","e04","e05","e06"):stats[-1]["mix_pitch_findings"]=len(v["mix_pitch"]["findings"])
+                    if batch_id in ("e02","e03","e04","e05","e06","e07"):stats[-1]["mix_pitch_findings"]=len(v["mix_pitch"]["findings"])
             need(out.execute("PRAGMA integrity_check").fetchone()==("ok",),"analysis integrity")
         finally:out.close()
     finally:db.close()
     for f in (dbpath,dest/"analysis.sqlite",dest/"capability"/"capability-evidence.sqlite",dest/"capability"/"feedback.json"):f.chmod(0o600)
     need(sap.file_sha(root/"result.private.json")==pin,"unchanged terminal")
     result=dict(format="audio-kg-r82-"+batch_id+"-feedback-consumption/1",head=head,source_head=source_head,source_receipt=pin,scope="ENGINEERING_FEEDBACK_ONLY",planned=20,valid=len(members),failed=[r["ordinal"] for r in z["failures"]],capability=cap,policy=policy,budgets=budgets,consumer=summary,query_file_sha256=qp,library_file_sha256=lp,counts=counts,technical=stats,sqlite_sha256=sap.file_sha(dbpath),analysis_sqlite_sha256=sap.file_sha(dest/"analysis.sqlite"),resources=resources,elapsed_seconds=time.monotonic()-tick,independent_accuracy="NOT_ASSESSED",professional_review="MISSING",whole_song="NOT_RUN",final_access=0,new_audio_calls=0,acceptedClaims=0)
-    if batch_id in ("e01","e02","e03","e04","e05","e06"):result.update(batch=batch_id.upper(),rhythm=rhythm_summary,conditional_hpss_calls=sum(x["conditional_hpss_calls"] for x in gap),audit_only_hpss_calls=sum(x["audit_only_hpss_calls"] for x in gap),audit_only_seconds=sum(x["audit_only_seconds"] for x in gap))
-    if batch_id in ("e02","e03","e04","e05","e06"):result.update(pitch=pitch_summary,adoption="PENDING_EVIDENCE_DECISION")
-    if batch_id in ("e03","e04","e05","e06"):result.update(whole_song="CANDIDATE_DIAGNOSTICS",whole_structure=whole_summary)
-    if batch_id in ("e04","e05","e06"):result.update(production=production_summary)
-    if batch_id in ("e05","e06"):result.update(tonal=tonal_summary)
-    if batch_id=="e06":result.update(timbre=timbre_summary)
+    if batch_id in ("e01","e02","e03","e04","e05","e06","e07"):result.update(batch=batch_id.upper(),rhythm=rhythm_summary,conditional_hpss_calls=sum(x["conditional_hpss_calls"] for x in gap),audit_only_hpss_calls=sum(x["audit_only_hpss_calls"] for x in gap),audit_only_seconds=sum(x["audit_only_seconds"] for x in gap))
+    if batch_id in ("e02","e03","e04","e05","e06","e07"):result.update(pitch=pitch_summary,adoption="PENDING_EVIDENCE_DECISION")
+    if batch_id in ("e03","e04","e05","e06","e07"):result.update(whole_song="CANDIDATE_DIAGNOSTICS",whole_structure=whole_summary)
+    if batch_id in ("e04","e05","e06","e07"):result.update(production=production_summary)
+    if batch_id in ("e05","e06","e07"):result.update(tonal=tonal_summary)
+    if batch_id in ("e06","e07"):result.update(timbre=timbre_summary)
+    if batch_id=="e07":result.update(alignment=alignment_summary)
     h=i.write_private(dest/"result.private.json",result);print(batch_id.upper()+"_FEEDBACK "+json.dumps(dict(result_sha256=h,**result),sort_keys=True,allow_nan=False),flush=True)
 class Tests(unittest.TestCase):
     def test_terminal(self):
