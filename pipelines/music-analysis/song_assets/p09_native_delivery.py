@@ -20,7 +20,7 @@ P=pathlib.Path
 NAMES=("C","C#","D","D#","E","F","F#","G","G#","A","A#","B")
 
 def plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,*,verify_attempt,extra=None,method_prefix="P09-"):
-    c.need(method_prefix in ("P09-","E08-RETAINED-") and (method_prefix=="P09-" or extra is None),"delivery method scope")
+    c.need(method_prefix in ("P09-","E08-RETAINED-","E09-RETAINED-","E10-RETAINED-") and (method_prefix=="P09-" or extra is None),"delivery method scope")
     c.need(callable(verify_attempt) and verify_attempt("prepare",prepared,prepare_terminal) is True and verify_attempt("mix_cpu",mix,mix_terminal) is True,"P09 actual stage receipt authority")
     clock=prepared["prepared"]["clock"];s=source["content_sha256"];o=mix["observation"]
     c.need(prepared["prepared"]["source"]==source and o["source_sha256"]==s and o["clock"]==clock,"P09 delivery scope")
@@ -49,7 +49,7 @@ def plan(source,prepared,mix,prepare_terminal,mix_terminal,schema,*,verify_attem
         add(oid,role,"mix_cpu",raw,scope);p["selected"][role]=[oid]
     def row(i,kind,a,b,state,v):
         return dict(record_type="event",id="p09-"+kind+"-"+str(i),track="mix",kind=kind,start_frame=a,end_frame=b,state=state,
-            provenance_id="p09-native-mix" if method_prefix=="P09-" else "e08-retained-native-mix",value=v,quality_flags=["NO_INDEPENDENT_REFERENCE"] if state=="CANDIDATE" else ["ABSTAINED"])
+            provenance_id="p09-native-mix" if method_prefix=="P09-" else method_prefix.lower()+"native-mix",value=v,quality_flags=["NO_INDEPENDENT_REFERENCE"] if state=="CANDIDATE" else ["ABSTAINED"])
     event("beats",[row(i,"beat",a,None,"CANDIDATE",dict(index=i,downbeat=None,bar_index=None,bpm=None)) for i,a in enumerate(o["beats"])])
     event("chords",[row(i,"chord",x["start_frame"],x["end_frame"],"CANDIDATE" if x["label"] else "AMBIGUOUS",
         dict(label=NAMES[x["label"][0]]+":"+x["label"][1] if x["label"] else None,vocabulary="major-minor-triads",score=None,
@@ -92,8 +92,9 @@ def deliver(root,pcm_root,source_path,source,prepared,mix,prepare_terminal,mix_t
     return _deliver(root,source_path,source,native,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,
                     authorize_source=authorize_source,verify_attempt=verify_attempt,extra=extra,method_prefix="P09-")
 
-def deliver_retained(root,source_path,source,native_receipt,pcm,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,*,authorize_source,verify_attempt):
+def deliver_retained(root,source_path,source,native_receipt,pcm,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,*,authorize_source,verify_attempt,batch="E08"):
     """Actual retained-input candidate delivery, not a fabricated P09 arm."""
+    c.need(batch in ("E08","E09","E10"),"retained delivery batch")
     root,contract=map(P,(root,contract))
     c.need(root.is_dir() and not root.is_symlink() and not list(root.iterdir()),"retained fresh delivery")
     c.need(callable(authorize_source) and authorize_source(source) is True and callable(verify_attempt)
@@ -104,7 +105,7 @@ def deliver_retained(root,source_path,source,native_receipt,pcm,prepared,mix,pre
            and mix["input"]["pcm_sha256"]==native_receipt["decoded_pcm_sha256"],"retained prepare/mix binding")
     native=NativeClock.restore(source_path,native_receipt,pcm,authorize=lambda r:r==native_receipt and verify_attempt("prepare",prepared,prepare_terminal) is True)
     return _deliver(root,source_path,source,native,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,
-                    authorize_source=authorize_source,verify_attempt=verify_attempt,extra=None,method_prefix="E08-RETAINED-")
+                    authorize_source=authorize_source,verify_attempt=verify_attempt,extra=None,method_prefix=batch+"-RETAINED-")
 
 def _deliver(root,source_path,source,native,prepared,mix,prepare_terminal,mix_terminal,contract,head,producer_assets,*,authorize_source,verify_attempt,extra,method_prefix):
     schema=(contract/"records.schema.json").read_bytes()
@@ -131,7 +132,7 @@ def _deliver(root,source_path,source,native,prepared,mix,prepare_terminal,mix_te
     db=sqlite3.connect(root/"catalog.sqlite")
     try:
         catalog.create(db)
-        if method_prefix=="E08-RETAINED-":
+        if method_prefix in ("E08-RETAINED-","E09-RETAINED-","E10-RETAINED-"):
             catalog.register(db,sealed,max_parts=4096,require_complete=True)
             knowledge_count=catalog.verify_complete_kind(db,sealed,"song_knowledge",max_parts=4096)
         else:
