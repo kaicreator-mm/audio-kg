@@ -35,8 +35,8 @@ def aggregate(root,descriptor,expected):
             need(x["ordinal"]==n and x["native_interval"]==fr["native_interval"] and x["clock"]["sample_rate_hz"]==fr["rate"]==ar[n]["rate"] and x["analysis_rate"]==22050 and x["model_excerpt_rate"]==44100 and x["source_terminal_sha256"]==ar[n]["terminal_sha256"] and ar[n]["clock_sha256"]==fr["clock_sha256"] and x["stem_result_sha256"]==st[n]["result_sha256"] and x["stem_terminal_sha256"]==st[n]["terminal_sha256"] and x["truth"]=="NOT_ASSESSED" and x["acceptedClaims"]==0,"source receipt binding")
             result=dict(ordinal=n,rate=fr["rate"],receipt_sha256=row["receipt_sha256"])
             for k in tot:
-                need(x[k]==row[k],"aggregate member drift")
-                result[k]=counts(x[k])
+                need(x[k]["summary"]==row[k] and x[k]["truth"]=="NOT_ASSESSED" and x[k]["seconds"]==row["seconds"][k] and len(x[k]["frames"])==row[k]["frames"],"aggregate member drift")
+                result[k]=counts(x[k]["summary"])
                 for key,num in result[k].items():tot[k][key]+=num
                 for method in total_time[k]:
                     val=row["seconds"][k][method];need(type(val) in (int,float) and 0<=val<120,"timing");total_time[k][method]+=val
