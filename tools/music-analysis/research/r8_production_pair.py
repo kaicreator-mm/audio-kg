@@ -21,18 +21,20 @@ def summarize(rows):
         counts["both_change" if l and r else "rms_only" if l else "weighted_only" if r else "neither"]+=1
         counts["direction_conflict"]+=int(l and r and x*y<0)
     return dict(blocks=len(rows),paired_transitions=len(pair),changes=counts,**out)
-def observe(x):
+def observe(x,*,spectrum_observer=None):
     x=np.asarray(x)
     if x.ndim!=2 or x.shape[1] not in (1,2) or not RATE<=len(x)<=360*RATE or not np.isfinite(x).all():raise ValueError("whole PCM geometry")
     spans=[(a,min(a+RATE,len(x))) for a in range(0,len(x),RATE)]
     t=time.monotonic();base=[db(float(np.mean(np.square(x[a:b],dtype=np.float64)))) for a,b in spans];s1=time.monotonic()-t
-    t=time.monotonic();alt=[]
+    t=time.monotonic();alt=[];callback_seconds=0.
     for a,b in spans:
         n=b-a;f=np.fft.rfftfreq(n,1/RATE);w=(weight(f)/weight(1000.))**2
         v=np.abs(np.fft.rfft(x[a:b],axis=0))**2;factor=np.full(len(f),2.);factor[0]=1
         if n%2==0:factor[-1]=1
         p=float(np.mean(np.sum(v*(factor*w)[:,None],axis=0)/(n*n)));alt.append(db(p))
-    s2=time.monotonic()-t
+        if spectrum_observer is not None:
+            tick=time.monotonic();spectrum_observer(a,b,f,np.mean(v*factor[:,None],axis=1)/(n*n));callback_seconds+=time.monotonic()-tick
+    s2=max(0.,time.monotonic()-t-callback_seconds)
     rows=[[a,b,l,r] for (a,b),l,r in zip(spans,base,alt)]
     t=time.monotonic();peak=float(np.max(np.abs(x)));power=float(np.mean(np.square(x,dtype=np.float64)));crest=None if power<=FLOOR else 20*math.log10(peak/math.sqrt(power))
     stereo=None
