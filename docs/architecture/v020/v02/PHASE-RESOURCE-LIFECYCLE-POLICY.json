@@ -1,0 +1,26 @@
+{
+  "format": "audio-kg-v02-r1-phase-resource-lifecycle-policy/1",
+  "status": "ACTIVE_OPERATOR_REQUIREMENT_CPU_ROUTE_VERIFIED_GPU_ROUTE_REQUIRES_SEPARATE_QUALIFICATION",
+  "scope": "V02-R1 local processing; no additional authority for GPU execution",
+  "owner_instruction": "如果不使用GPU就不要占用，使用完成后要立马释放",
+  "effective_from": "#244/7528449133",
+  "cpu": {
+    "cuda_visible_devices": "",
+    "gpu_lease": "DO_NOT_ACQUIRE",
+    "gpu_context": "FORBIDDEN",
+    "resource_lock": "Audio project CPU/manual lock only for active dispatched CPU work; prepare outside lock; release on exit; no idle wait or retention",
+    "verification": "Inspect launched model environment and GPU compute PIDs; distinguish project-owned PIDs from unrelated work."
+  },
+  "gpu": {
+    "admission": "Separate actual GPU stage authority, resource availability and project ownership check required.",
+    "acquire": "Immediately before GPU computation; do not acquire for download, preparation, CPU validation, human review or queued work.",
+    "release": "Exit owned GPU workers and free owned GPU allocations, then promptly release the owned lease on success, failure, timeout or cancellation. Do not hold across CPU postprocessing or other tasks.",
+    "verification": "Check owned process exit, lease release and GPU compute process attribution; record evidence or explicit cleanup failure. Never terminate another project's process or delete another project's lease. Global nonzero GPU use alone is not evidence of this task retaining resources.",
+    "recovery": "If cleanup fails, report failure and stop new dispatch until owned resources reconciled; do not falsely mark released."
+  },
+  "limitations": [
+    "CPU route enforces CUDA_VISIBLE_DEVICES empty and no GPU lease; current manual lock is external flock. Policy does not implement or qualify a new GPU executor or authorize GPU usage.",
+    "GPU snapshots are sampled, not continuous telemetry; verify own process attribution and avoid claims about all workloads."
+  ],
+  "acceptedClaims": 0
+}
