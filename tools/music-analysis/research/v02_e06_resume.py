@@ -11,7 +11,10 @@ import v02_extension_feedback_readback as readback
 SOURCE_HEAD="5047b31ec3fd44a4057accc3772709aa8d454afc"
 SNAP=json.loads("{\"admission\":\"10f9e695554e973744b9ee4b99a635182620fd5068ae48981c059f6e99e9d0f8\",\"waves\":[{\"attempts\":6,\"clock_ordinals\":[1,2,3,4],\"files\":{\"batch-result.json\":\"ae62bdaeafe28c25e872eb0b307cfbce641ac0b9dfab1d146b4916bdc6efea85\",\"candidate-tools/result.private.json\":\"a8f17717f83238aa256a18bcfa11d493e8285edfa8a7dd21dedcae5f5430dd28\",\"native-clocks.private.json\":\"9cfe429b2b4dd1e3c987ec4d4987e494d4c19546ed06de806d2f6d3aaead1236\",\"plan.private.json\":\"1f598c490e3d9a9238218e54c3f0183547ccf1468ecf264061205f5ebfe6c90a\",\"summary.private.json\":\"80082a76d48b7469831e87d82bf436ec687a18a610192872e642f438fa3aa1ab\"},\"name\":\"wave-1\",\"plan_keys\":[\"acceptedClaims\",\"arm_ref\",\"arms\",\"assets\",\"binding_sha256\",\"format\",\"head\",\"implementation_sha256\",\"matched_receipt_sha256\",\"r04_index_sha256\",\"scope\"],\"valid\":[1,2,3,4]},{\"attempts\":6,\"clock_ordinals\":[5,6,7,8],\"files\":{\"batch-result.json\":\"9cdde892cb19027dc8a09064ee2a91c8626ab54fd1b86c55f1b7e9fa6ad13e90\",\"candidate-tools/result.private.json\":\"463bf02ca2ddeb0ab3a3ec9f6fac4cc0979806b618560cd3440747ba3cae2a77\",\"native-clocks.private.json\":\"d66cc46782988e6d594b3ceaf3bffa7150cf09c6c25e352b008d39a247179392\",\"plan.private.json\":\"fb3cfcb171d249960fa63a905b84ae573786f6a84ad188bb0734d796e2c2140f\",\"summary.private.json\":\"8d6f9fcb8d02e66db25ae36eb96c98da1340b1b1f0c5ffffef159829333507e9\"},\"name\":\"wave-5\",\"plan_keys\":[\"acceptedClaims\",\"arm_ref\",\"arms\",\"assets\",\"binding_sha256\",\"format\",\"head\",\"implementation_sha256\",\"matched_receipt_sha256\",\"r04_index_sha256\",\"scope\"],\"valid\":[5,6,7,8]},{\"attempts\":6,\"clock_ordinals\":[9,10,11,12],\"files\":{\"batch-result.json\":\"a2a3bc2b8972335e678df3e659608db272e1f418ac758499e18b615a8a4e4787\",\"candidate-tools/result.private.json\":\"0020990faf09084b49bbf26c0087d2edf9fee8d143f487707a37502eeb8f8e22\",\"native-clocks.private.json\":\"bc4017eb0312cc819a79f84b1d7e4381ea4614f0ed9b6994f2e4ae5342d9ddc7\",\"plan.private.json\":\"f2baab5a36d33a0bad65f61f2f30a6d7588129ee21454967974d198d8bb6ab68\",\"summary.private.json\":\"09899812412c28872a5229da0f3f8925599da515226221ca7fb68f1638268156\"},\"name\":\"wave-9\",\"plan_keys\":[\"acceptedClaims\",\"arm_ref\",\"arms\",\"assets\",\"binding_sha256\",\"format\",\"head\",\"implementation_sha256\",\"matched_receipt_sha256\",\"r04_index_sha256\",\"scope\"],\"valid\":[9,10,11,12]}]}")
 def prefix_readback(dest,head,selected,a):
-    c.need(sorted(d.name for d in dest.glob("wave-*"))==["wave-1","wave-5","wave-9"],"exact completed prefix; refuse partial/extra waves")
+    pending=dest/"wave-13"
+    c.need(pending.is_dir() and not pending.is_symlink() and not list(pending.iterdir()) and sorted(d.name for d in dest.glob("wave-*"))==["wave-1","wave-13","wave-5","wave-9"],"exact completed prefix plus empty interrupted wave")
+    c.need(not (dest/"interrupted-wave-13-empty").exists(),"preserve empty interruption")
+    pending.rename(dest/"interrupted-wave-13-empty")
     results=[];native_output=0;native_wall=0
     for item in SNAP["waves"]:
         d=dest/item["name"];s=int(d.name.split("-")[1])
@@ -54,13 +57,17 @@ def resume_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pi
         c.need(mem>=6*1024**3 and shutil.disk_usage(w).free>=12*1024**3,"B4 resources")
         c.need((dest/"controller-admission.json").read_bytes()==raw,"unchanged admission")
         results,native_output,native_wall,candidate_calls,clocks=prefix_readback(dest,head,selected_all,a)
-        failures=[]
+        # Prior bounded attempt reached 13 and 14; 13 had no durable clock receipt,
+        # 14 reproducibly failed strict ffprobe stderr gate. One recovery replay only.
+        failures=[dict(ordinal=14,status="NATIVE_CLOCK_PROBE_ERRORS")];clocks+=1
         for start in starts[3:]:
             ords=list(range(start,start+4));selected=selected_all[start-first:start-first+4]
             wave=dest/("wave-"+str(start));wave.mkdir(mode=0o700);rows=[];valid=[];clock_receipts=[]
             for n,h in zip(ords,selected):
                 r=by[h];m=r["metadata"];path=root/r["path"]
                 c.need(path.resolve().is_relative_to(root.resolve()) and not path.is_symlink() and list(i.stamp(path))==r["stamp"],"B4 source drift")
+                if n==14:
+                    c.need(h=="4f127aff8c5f27c9ce22c44c42f6ed8075bef08e68d20bde24ce3154a4820154","exact rejected source identity");continue
                 rate,ch=m["rate"],m["channels"]
                 if rate not in (22050,44100,48000) or ch not in (1,2) or not 20<=m["duration_metadata_seconds"]<=360:
                     failures.append(dict(ordinal=n,status="UNSUPPORTED_METADATA_GEOMETRY"));continue
@@ -149,7 +156,7 @@ def resume_members(w,ev,dest,head,raw,pin,a,selected_all,*,profile,membership_pi
         c.need(sum(len(x["valid"]) for x in results)+len(failures)==20,"B4 terminal denominator")
         obj=dict(format="audio-kg-r82-"+batch_id+"-engineering/1",head=head,partition_sha256=PART,admission_sha256=pin,scope="ENGINEERING_FEEDBACK_ONLY",planned=20,waves=results,failures=failures,clock_calls=clocks,native_calls=sum(x["actual_calls"] for x in results),candidate_calls=candidate_calls,native_output_reserved=native_output,native_wall_reserved=native_wall,independent_accuracy="NOT_ASSESSED",final_access=0,acceptedClaims=0)
         if extension:obj.update(batch=batch_id.upper(),membership_sha256=membership_pin,original100_unchanged=True)
-        obj.update(recovery=dict(controller_head=recovery_head,interrupted_job="job_01M9A9N5ZC00DSHG91T7WZ7AT1",prefix_readback_job="job_01M9AA7F5M00NZVB0STC83CZ8S",reused_ordinals=list(range(1,13)),new_ordinals=list(range(13,21)),reused_candidate_calls=18,source_head=head))
+        obj.update(recovery=dict(controller_head=recovery_head,interrupted_job="job_01M9A9N5ZC00DSHG91T7WZ7AT1",prefix_readback_job="job_01M9AA7F5M00NZVB0STC83CZ8S",reused_ordinals=list(range(1,13)),new_ordinals=list(range(13,21)),reused_candidate_calls=18,source_head=head,prior_recovery_failed_job="job_01M9AADM7100447MDT4K9X93F7",probe_diagnostic_job="job_01M9AAJTZP000X26CHJMFATKCC",probe_stderr_sha256="793370cc791d50727d67c7f8daf8bff4405397fef41312712e30aa14776884e7",prior_unretained_clock_attempts=1,clock_attempts_total=clocks+1,extra_replay_clock_cap=1,failed_native_probe_ordinal=14))
         h=i.write_private(dest/"result.private.json",obj);print(batch_id.upper()+"_RESULT "+json.dumps(dict(result_sha256=h,**obj),sort_keys=True),flush=True)
 if __name__=="__main__":
     w,ev,dest,feedback_dest=map(P,sys.argv[1:5]);rh=sys.argv[5]
@@ -157,5 +164,8 @@ if __name__=="__main__":
     raw=(ev/"controller-admission.json").read_bytes();pin=i.digest(raw);a=engine.admission(raw,SOURCE_HEAD,pin)
     resume_members(w,ev,dest,SOURCE_HEAD,raw,pin,a,engine.membership(w),profile="R82_E06_ENGINEERING",membership_pin=engine.PIN,worker_path=P(engine.__file__),recovery_head=rh)
     source_pin=i.digest((dest/"result.private.json").read_bytes())
-    consumer.run(w,dest,feedback_dest,source_pin,SOURCE_HEAD)
+    z=e.load_pinned(dest/"result.private.json",source_pin)
+    ns,_=consumer_common.terminal_members(z,engine.STARTS)
+    loaded=consumer_common.load_members(dest,z,engine.membership(w),ns,head=SOURCE_HEAD,cohort="E06_ENGINEERING",first=1,batch_id="e06",prior_clocks=1)
+    consumer_common.consume(w,dest,feedback_dest,source_pin,SOURCE_HEAD,loaded,batch_id="e06",cohort="E06_ENGINEERING",source_head=SOURCE_HEAD)
     readback.readback(dest,feedback_dest,source_pin,SOURCE_HEAD,"E06")
