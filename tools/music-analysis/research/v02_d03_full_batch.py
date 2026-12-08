@@ -16,14 +16,14 @@ def intervals(n,r):
     return [(a,min(a+8*r,whole)) for a in range(0,whole,8*r)],whole
 def main(action,request,h,folder):
     z=witness.pin(request,h);w=P(z["runtime"])
-    c.need(z["format"]=="audio-kg-d03-full-cpu/1" and z["admission_comment"]==7520039848 and z["ordinal"] in (4,12),"D03 whole scope")
+    c.need(z["format"]=="audio-kg-d03-full-cpu/1" and ((z["admission_comment"]==7520039848 and z["ordinal"] in (4,12)) or (z["admission_comment"]==7520403311 and z["ordinal"] in (10,17,13))),"D03 whole scope")
     cohort=witness.pin(w/"v02-r1-e08-sap-cumulative-244-a9ab9245.json",COHORT)
     c.need(cohort["valid_sap"]==18 and cohort["final_access"]==0,"D03 fixed cohort")
     n=z["ordinal"]
     original=witness.pin(w/"v02-r1-e08-sap-suffix-315-ae0d7bed"/"requests"/("%02d.json"%n),z["original_request_sha256"])
     src,source,native,x,pp,mm,pt,mt=witness.inputs(original)
     clock=pp["prepared"]["clock"];r=clock["sample_rate_hz"];N=clock["frame_count"];ch=clock["source_channels"]
-    c.need(8*r<=N<=360*r and ch==2 and r=={4:44100,12:48000}[n],"D03 whole bounds")
+    c.need(8*r<=N<=360*r and ch==2 and r=={4:44100,12:48000,10:44100,17:44100,13:44100}[n],"D03 whole bounds")
     cfg=w/"config-7f8ca05.json";c.need(sap.file_sha(cfg)==z["config_sha256"],"D03 config")
     modelcfg=json.loads(cfg.read_bytes())["gpu"]["demucs_whisper"]
     model,forward=resampling.resample_pcm(x,r,44100)
