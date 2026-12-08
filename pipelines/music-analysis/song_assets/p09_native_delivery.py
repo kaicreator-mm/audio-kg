@@ -130,8 +130,15 @@ def _deliver(root,source_path,source,native,prepared,mix,prepare_terminal,mix_te
     import sqlite3,catalog
     db=sqlite3.connect(root/"catalog.sqlite")
     try:
-        catalog.create(db);catalog.reconcile(db,out)
-        hits=catalog.lookup(db,"song_knowledge",limit=200)
-        c.need(len(hits)==k["knowledge_parts"] and all(catalog.resolve(db,seal["source_sha256"],seal["build_id"],x["part_id"])==sealed for x in hits),"P09 actual knowledge catalog")
+        catalog.create(db)
+        if method_prefix=="E08-RETAINED-":
+            catalog.register(db,sealed,max_parts=4096,require_complete=True)
+            knowledge_count=catalog.verify_complete_kind(db,sealed,"song_knowledge",max_parts=4096)
+        else:
+            catalog.reconcile(db,out)
+            hits=catalog.lookup(db,"song_knowledge",limit=200)
+            c.need(all(catalog.resolve(db,seal["source_sha256"],seal["build_id"],x["part_id"])==sealed for x in hits),"P09 actual knowledge catalog")
+            knowledge_count=len(hits)
+        c.need(knowledge_count==k["knowledge_parts"],"P09 actual knowledge catalog")
     finally:db.close()
-    return dict(p08=p,s03=s,k01=k,seal=seal,roles={a:b["status"] for a,b in v["roles"].items()},knowledge_queries=len(hits),render=render,acceptedClaims=0)
+    return dict(p08=p,s03=s,k01=k,seal=seal,roles={a:b["status"] for a,b in v["roles"].items()},knowledge_queries=knowledge_count,render=render,acceptedClaims=0)
