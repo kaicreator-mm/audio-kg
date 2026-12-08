@@ -45,7 +45,13 @@ def main(action,request,h,folder):
     raw=memoryview(model).cast("B");input_sha=hashlib.sha256(raw).hexdigest()
     if action=="run":
         env=dict(os.environ,CUDA_VISIBLE_DEVICES="",OMP_NUM_THREADS="4",MKL_NUM_THREADS="4",OPENBLAS_NUM_THREADS="4",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
-        subprocess.run([modelcfg["python"],str(P(__file__).with_name("v02_d03_stream_model.py")),str(cfg),str(len(model)),input_sha,str(folder)],input=raw,env=env,check=True,timeout=450)
+        if "recovery_budget" in z:
+            from v02_e09_d03_wave_scope import model_seconds
+            timeout=model_seconds(z,pin(P(z["admission_path"]),z["admission_sha256"]))
+        else:
+            c.need("recovery_budget" not in pin(P(z["admission_path"]),z["admission_sha256"]),"missing recovery budget")
+            timeout=450
+        subprocess.run([modelcfg["python"],str(P(__file__).with_name("v02_d03_stream_model.py")),str(cfg),str(len(model)),input_sha,str(folder)],input=raw,env=env,check=True,timeout=timeout)
     else:c.need(action=="verify","D03 action")
     c.need(not (folder/"model-input.npy").exists(),"no persistent model input duplicate")
     tracks={};stems={};back=None
