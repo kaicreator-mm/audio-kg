@@ -1,0 +1,787 @@
+{
+  "format": "audio-kg-v02-r1-d01-gap-selection/1",
+  "status": "SCOPED_SELECTION_REGISTER_NOT_NEW_QUALIFICATION",
+  "baseline": "68953674724c43afb319e197f0ed2476eb05b1f2",
+  "evidence": {
+    "R82": {
+      "path": "docs/architecture/v020/sap-v2/R82-TOOL-CAPABILITY-EVALUATIONS.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "16f33117097683f592e19dbe3b5b47bc196a10e3"
+    },
+    "R04": {
+      "path": "docs/architecture/v020/sap-v2/R04-UNIFIED-TECHNICAL-INDEX.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "b101a2783695efd35c38826816e33e8f9b0a095f"
+    },
+    "P05": {
+      "path": "docs/architecture/v020/sap-v2/P05-CANDIDATE-MODULE-REGISTRY.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "e7d78b9abbede1fe9361cb804a8953bbfb4fdbb8"
+    },
+    "P06": {
+      "path": "docs/architecture/v020/sap-v2/P06-MODULE-REGISTRY.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "d761d6a6383c87081c8093e9fbca9470c78f8af3"
+    },
+    "R03Q": {
+      "path": "docs/architecture/v020/sap-v2/R03Q-CANDIDATE-MODULE-REGISTRY.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "6c738153c49403c927bdd3e2116e05871e5d45aa"
+    },
+    "P07": {
+      "path": "docs/architecture/v020/sap-v2/P07-RETAINED-OBSERVATION-RESULT.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "28f79cef932d6bdc463f4755c32808a446a72d08"
+    },
+    "P09": {
+      "path": "docs/architecture/v020/sap-v2/P09-COMPOSED-STEM-SAP-FIRST-RESULT.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "7a45c94e44d4a8ec8983920467c53f4fb0461215"
+    },
+    "MIX": {
+      "path": "docs/architecture/v020/v02/E08-RETAINED-FULL-MIX-ACTUAL-RESULT.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "6fb029247d730054a4dc9f22f5c69aec1b2f214d"
+    },
+    "D03": {
+      "path": "docs/architecture/v020/v02/E08-D03-CPU-STEM-COMPARISON-ACTUAL-RESULT.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "57133075cf2b32c014267314a60748bbc2be668e"
+    },
+    "WAVE": {
+      "path": "docs/architecture/v020/v02/E08-D03-SCALE01-ACTUAL-RESULT.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "5af7b9925a0b56afd363a05e0e20442975a81e6c"
+    },
+    "D02": {
+      "path": "docs/architecture/v020/v02/E08-D03-GEOMETRY-D02-LOCAL-INPUT-ACTUAL-RESULT.json",
+      "commit": "68953674724c43afb319e197f0ed2476eb05b1f2",
+      "blob": "549b38cd3e74ab8787da668d9b80ef0503d4f1aa"
+    },
+    "GAIN": {
+      "path": "docs/architecture/v020/v02/E08-D02-LOCAL-GAIN-COMPARISON-ACTUAL-RESULT.json",
+      "commit": "da6999f3987bb2a5a333f07f6260baf659a26660",
+      "blob": "d3ed005069caf7b7427f948a3d00427bc60726e6"
+    }
+  },
+  "inherited": {
+    "evaluations": [
+      {
+        "id": "R82-EVAL-CQT-FIXED-1",
+        "status": "LIMITED",
+        "implementation": "pipelines/music-analysis/music_algorithms/features.py",
+        "version": "0.11.0",
+        "scope": "shared CQT, fixed 2s triads",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-STFT-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/v02_tool_comparison.py:stft_chroma",
+        "version": "1.17.0",
+        "scope": "4096-point STFT, hop512, pitch-class magnitude pooling 55–2000Hz, same classifier",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-ADAPTIVE-CQT-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r04_matched_strategy.py",
+        "version": "Librosa 0.11.0; exact source commits in receipts",
+        "scope": "SEE_ORIGINAL",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-HPSS-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/v02_r2_hpss.py:split",
+        "version": "0.11.0",
+        "scope": "fixed 20s mono, FFT2048/hop512/kernel31/power2/margin1; not instrument or vocal separation",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-WHOLE-RECURRENCE-1",
+        "status": "LIMITED",
+        "implementation": "pipelines/music-analysis/music_algorithms/recurrence.py",
+        "version": "1",
+        "scope": "five development complete songs, 4s block grid, 40 pair cap",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-MIX-ENERGY-1",
+        "status": "LIMITED",
+        "implementation": "pipelines/music-analysis/music_algorithms/mix_energy.py",
+        "version": "1",
+        "scope": "same recurrence grid, 6dB adjacent change; not multitrack",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-RECURRENCE-SEQUENCES-1",
+        "status": "LIMITED",
+        "implementation": "pipelines/music-analysis/music_algorithms/recurrence_sequences.py",
+        "version": "1",
+        "scope": "same four-second profiles, cosine .95, >=3 blocks, nonoverlap",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-RECURRENCE-TEMPORAL-1",
+        "status": "LIMITED",
+        "implementation": "pipelines/music-analysis/music_algorithms/recurrence_temporal.py",
+        "version": "1",
+        "scope": "5 development whole songs, same .95 cosine threshold, four normalized ordered subparts",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-LIBROSA-PULSE-1",
+        "status": "LIMITED",
+        "implementation": "pipelines/music-analysis/music_algorithms/features.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "E01 retained20s intervals",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R5-MULTIBAND-PULSE-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r5_pulse_grid.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "retained finite 22050Hz mono/stereo 20s, 60–190 BPM candidates",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R6-PYIN-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r6_pitch_pair.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "matched 2048 sample/hop512 noncentered windows, 22050Hz mono, 80–1000Hz, voiced probability >=0.5",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R6-SPECTRAL-PITCH-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r6_pitch_pair.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "same windows, frequency band, explicit fundamental strength and ambiguity abstention",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R7-NOVELTY-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r7_novelty.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "17 retained full songs, 1s chroma blocks, 4/8-block context, 0.10 absolute floor, 85th percentile, 4-block minimum separation",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R8-RMS-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r8_production_pair.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "19 retained full songs, 1s nonoverlap blocks at 22050Hz, digital relative dB, floor 1e-12",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R8-FREQWEIGHT-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r8_production_pair.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "same 1s blocks and retained PCM; weighting normalized at 1kHz per PMC4331191 response shape",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R9-HISTOGRAM-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r9_tonal_pair.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "19 whole songs, same CQT/STFT chroma, project-defined major/minor profiles and fixed margin",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R9-TRANSITION-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r9_tonal_pair.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "same whole chroma, fixed triad confidence/transition count, no bridge across abstention",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R10-BAND-JS-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r10_timbre_pair.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "19 whole mixes, 4804 adjacent blocks, shared power spectrum, threshold .25",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R10-CEPSTRAL-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r10_timbre_pair.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "same spectrum and grid; 25 disjoint mel bands, 12 non-DC DCT coefficients, threshold 1; not conventional MFCC",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      },
+      {
+        "id": "R82-EVAL-R11-ALIGNMENT-1",
+        "status": "LIMITED",
+        "implementation": "tools/music-analysis/research/r11_alignment.py",
+        "version": "EXACT_HISTORICAL_RECEIPT",
+        "scope": "whole native-grid paired structure vs >=2-of-3 correlated candidate marks; no section truth",
+        "license_state": "INHERIT_ORIGINAL_UNRESOLVED_UNLESS_EXPLICIT"
+      }
+    ],
+    "combinations": [
+      {
+        "id": "R82-COMBO-B2-PAIR-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-CQT-FIXED-1",
+          "R82-EVAL-STFT-1",
+          "R82-EVAL-ADAPTIVE-CQT-1"
+        ],
+        "implementation": null
+      },
+      {
+        "id": "R82-COMBO-R2-HPSS-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-HPSS-1",
+          "R82-EVAL-CQT-FIXED-1",
+          "R82-EVAL-STFT-1"
+        ],
+        "implementation": null
+      },
+      {
+        "id": "R82-COMBO-R3-RAW-FUSION-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-CQT-FIXED-1",
+          "R82-EVAL-STFT-1"
+        ],
+        "implementation": "tools/music-analysis/research/v02_candidate_fusion.py"
+      },
+      {
+        "id": "R82-COMBO-R3-GAP-HPSS-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-CQT-FIXED-1",
+          "R82-EVAL-STFT-1",
+          "R82-EVAL-HPSS-1"
+        ],
+        "implementation": "tools/music-analysis/research/v02_cost_policy.py"
+      },
+      {
+        "id": "R82-COMBO-R3-WHOLE-STRUCTURE-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-CQT-FIXED-1",
+          "R82-EVAL-STFT-1",
+          "R82-EVAL-WHOLE-RECURRENCE-1",
+          "R82-EVAL-MIX-ENERGY-1"
+        ],
+        "implementation": null
+      },
+      {
+        "id": "R82-COMBO-R4-LAZY-GAP-HPSS-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-CQT-FIXED-1",
+          "R82-EVAL-STFT-1",
+          "R82-EVAL-HPSS-1"
+        ],
+        "implementation": "tools/music-analysis/research/v02_r4_gap_policy.py"
+      },
+      {
+        "id": "R82-COMBO-R5-PULSE-DIAGNOSTIC-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-LIBROSA-PULSE-1",
+          "R82-EVAL-R5-MULTIBAND-PULSE-1"
+        ],
+        "implementation": "tools/music-analysis/research/v02_r5_pulse_comparison.py"
+      },
+      {
+        "id": "R82-COMBO-R6-MIX-PITCH-PAIR-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-R6-PYIN-1",
+          "R82-EVAL-R6-SPECTRAL-PITCH-1"
+        ],
+        "implementation": "tools/music-analysis/research/v02_pitch_evidence.py"
+      },
+      {
+        "id": "R82-COMBO-R7-WHOLE-NOVELTY-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-WHOLE-RECURRENCE-1",
+          "R82-EVAL-R7-NOVELTY-1"
+        ],
+        "implementation": "tools/music-analysis/research/v02_whole_evidence.py"
+      },
+      {
+        "id": "R82-COMBO-R8-PRODUCTION-PAIR-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-R8-RMS-1",
+          "R82-EVAL-R8-FREQWEIGHT-1"
+        ],
+        "implementation": "tools/music-analysis/research/r8_production_pair.py"
+      },
+      {
+        "id": "R82-COMBO-R9-TONAL-PAIR-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-R9-HISTOGRAM-1",
+          "R82-EVAL-R9-TRANSITION-1"
+        ],
+        "implementation": "tools/music-analysis/research/v02_tonal_evidence.py"
+      },
+      {
+        "id": "R82-COMBO-R10-SPECTRAL-CHANGE-PAIR-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-R10-BAND-JS-1",
+          "R82-EVAL-R10-CEPSTRAL-1"
+        ],
+        "implementation": "tools/music-analysis/research/v02_timbre_evidence.py"
+      },
+      {
+        "id": "R82-COMBO-R11-ALIGNED-CANDIDATES-1",
+        "status": "LIMITED",
+        "members": [
+          "R82-EVAL-R11-ALIGNMENT-1",
+          "R82-EVAL-R7-NOVELTY-1",
+          "R82-EVAL-R8-RMS-1",
+          "R82-EVAL-R8-FREQWEIGHT-1",
+          "R82-EVAL-R10-BAND-JS-1",
+          "R82-EVAL-R10-CEPSTRAL-1"
+        ],
+        "implementation": "tools/music-analysis/research/v02_alignment_evidence.py"
+      }
+    ],
+    "technical_records": 131
+  },
+  "groups": [
+    {
+      "id": "TECH-HARMONY",
+      "dimensions": [
+        "composition",
+        "harmony",
+        "rhythm"
+      ],
+      "records": [
+        "TOOL-LIBROSA@1",
+        "ALG-HARMONY@1",
+        "ALG-BEATS@1",
+        "COMBO-R04-MATCHED@1"
+      ],
+      "evals": [
+        "R82-EVAL-CQT-FIXED-1",
+        "R82-EVAL-STFT-1",
+        "R82-EVAL-ADAPTIVE-CQT-1",
+        "R82-EVAL-HPSS-1",
+        "R82-EVAL-R9-HISTOGRAM-1",
+        "R82-EVAL-R9-TRANSITION-1"
+      ],
+      "evidence": [
+        "R82",
+        "R04",
+        "MIX"
+      ],
+      "inputs": "same retained 22050Hz PCM, identical native support",
+      "outputs": "chord/tonal and pulse candidates, explicit abstention",
+      "decision": "LIMITED_KEEP_BASELINE",
+      "negative": "E08 540/2181 labeled only; no independent key/chord truth",
+      "next": "Compare fixed CQT versus STFT or adaptive CQT on same bounded E08 intervals only where missing coverage matters; require independent interval references for accuracy",
+      "cost": "reuse PCM; no GPU/provider",
+      "registry_pins": [
+        {
+          "id": "TOOL-LIBROSA@1",
+          "state": "DISCOVERED",
+          "scope": "CQT, STFT, YIN, pYIN and beat candidates",
+          "refs": {},
+          "source": null
+        },
+        {
+          "id": "ALG-HARMONY@1",
+          "state": "DISCOVERED",
+          "scope": "existing R00 method family; exact recipe and version qualification pending",
+          "refs": {
+            "papers": []
+          },
+          "source": null
+        },
+        {
+          "id": "ALG-BEATS@1",
+          "state": "DISCOVERED",
+          "scope": "existing R00 method family; exact recipe and version qualification pending",
+          "refs": {
+            "papers": []
+          },
+          "source": null
+        },
+        {
+          "id": "COMBO-R04-MATCHED@1",
+          "state": "LIMITED",
+          "scope": "RETAINED_LOCAL",
+          "refs": {
+            "capabilities": [
+              "CAP-P04-CHANNEL@1",
+              "CAP-R02AI-FEATURES@1",
+              "CAP-R02AI-HARMONY@1",
+              "CAP-R02AI-PERIODICITY@1",
+              "CAP-R02AI-RHYTHM@1",
+              "CAP-R04-MATCHED@1"
+            ]
+          },
+          "source": null
+        }
+      ],
+      "license": "Inherit exact original registry; no new license clearance or commercial/derivative grant",
+      "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "TECH-STRUCTURE",
+      "dimensions": [
+        "structure",
+        "composition",
+        "arrangement"
+      ],
+      "records": [
+        "ALG-STRUCTURE@1",
+        "ALG-HARMONY@1"
+      ],
+      "evals": [
+        "R82-EVAL-WHOLE-RECURRENCE-1",
+        "R82-EVAL-RECURRENCE-SEQUENCES-1",
+        "R82-EVAL-RECURRENCE-TEMPORAL-1",
+        "R82-EVAL-R7-NOVELTY-1",
+        "R82-EVAL-R11-ALIGNMENT-1"
+      ],
+      "evidence": [
+        "R82",
+        "MIX"
+      ],
+      "inputs": "whole retained mix chroma and native-grid support",
+      "outputs": "repeat/novelty candidate intervals, not semantic sections",
+      "decision": "LIMITED_TARGETED_CHALLENGER",
+      "negative": "18/18 cap 40 pairs, six no boundaries",
+      "next": "Use sequence/temporal or novelty existing implementations on matched whole-song support; explicitly evaluate saturation, duration coverage and boundary agreement, retain misses",
+      "cost": "share existing features; avoid new decoding",
+      "registry_pins": [
+        {
+          "id": "ALG-STRUCTURE@1",
+          "state": "DISCOVERED",
+          "scope": "existing R00 method family; exact recipe and version qualification pending",
+          "refs": {
+            "papers": []
+          },
+          "source": null
+        },
+        {
+          "id": "ALG-HARMONY@1",
+          "state": "DISCOVERED",
+          "scope": "existing R00 method family; exact recipe and version qualification pending",
+          "refs": {
+            "papers": []
+          },
+          "source": null
+        }
+      ],
+      "license": "Inherit exact original registry; no new license clearance or commercial/derivative grant",
+      "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "SEMANTIC-COMBINED",
+      "dimensions": [
+        "composition",
+        "harmony",
+        "rhythm",
+        "lyrics",
+        "lyric_melody",
+        "vocal",
+        "arrangement",
+        "structure",
+        "production",
+        "style",
+        "overall"
+      ],
+      "records": [
+        "TOOL-GEMINI@1",
+        "ALG-SEMANTIC@1"
+      ],
+      "evals": [],
+      "evidence": [
+        "P06",
+        "R03Q",
+        "D02",
+        "GAIN"
+      ],
+      "inputs": "exact authorized full native audio plus prompt/schema and source-bound snapshot",
+      "outputs": "lyrics/coarse regions/critique/adaptation candidates or explicit abstention",
+      "decision": "BLOCKED_EXTERNAL_AUTHORITY",
+      "negative": "local 3-source encoding only, no provider result; legacy saturation 17442, gain candidate zero",
+      "next": "First3 per-song combined requests only with explicit current provider scope, route/model, fee/retention and actual external admission; compare independent local candidates without treating provider as truth",
+      "cost": "3 calls proposed; <=64MiB audio, <=64KiB response, <=600s each; actual fee unresolved",
+      "registry_pins": [
+        {
+          "id": "TOOL-GEMINI@1",
+          "state": "DISCOVERED",
+          "scope": "authorized semantic input/return only",
+          "refs": {},
+          "source": null
+        },
+        {
+          "id": "ALG-SEMANTIC@1",
+          "state": "DISCOVERED",
+          "scope": "existing R00 method family; exact recipe and version qualification pending",
+          "refs": {
+            "papers": []
+          },
+          "source": null
+        }
+      ],
+      "license": "Inherit exact original registry; no new license clearance or commercial/derivative grant",
+      "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "LOCAL-LYRICS-CONTROL",
+      "dimensions": [
+        "lyrics",
+        "lyric_melody"
+      ],
+      "records": [
+        "ALG-ASR@1",
+        "TOOL-OMNI@1",
+        "TOOL-WHISPER@1"
+      ],
+      "evals": [],
+      "evidence": [
+        "P07"
+      ],
+      "inputs": "same authorized audio support with independent model inputs",
+      "outputs": "candidate text, chunk/segment granularity only",
+      "decision": "DEFER_NEW_INFERENCE_RETAIN_NEGATIVE",
+      "negative": "prior 32 development clips agree1/disagree31, 44 unannotated; no truth; no E08 new inference",
+      "next": "Only after authorized runtime and independent lyric reference, test matched excerpts; preserve no-text and granularity",
+      "cost": "no new model calls, training or GPU approved",
+      "registry_pins": [
+        {
+          "id": "ALG-ASR@1",
+          "state": "DISCOVERED",
+          "scope": "existing R00 method family; exact recipe and version qualification pending",
+          "refs": {
+            "papers": []
+          },
+          "source": null
+        },
+        {
+          "id": "TOOL-OMNI@1",
+          "state": "DISCOVERED",
+          "scope": "independent local candidate",
+          "refs": {},
+          "source": null
+        },
+        {
+          "id": "TOOL-WHISPER@1",
+          "state": "DISCOVERED",
+          "scope": "independent local candidate",
+          "refs": {},
+          "source": null
+        }
+      ],
+      "license": "Inherit exact original registry; no new license clearance or commercial/derivative grant",
+      "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "STEM-PITCH",
+      "dimensions": [
+        "vocal",
+        "lyric_melody",
+        "arrangement"
+      ],
+      "records": [
+        "TOOL-DEMUCS@1",
+        "ALG-STEMS@1",
+        "ALG-PITCH@1",
+        "COMBO-VOCAL-ASSETS@1",
+        "PAPER-PYIN@1"
+      ],
+      "evals": [
+        "R82-EVAL-R6-PYIN-1",
+        "R82-EVAL-R6-SPECTRAL-PITCH-1"
+      ],
+      "evidence": [
+        "P05",
+        "P09",
+        "D03",
+        "WAVE"
+      ],
+      "inputs": "same native source, retained estimated stems, original interval, exact model hash",
+      "outputs": "estimated four stems, F0/note/activity candidate views",
+      "decision": "LIMITED_ACTUAL_CPU_EXPAND",
+      "negative": "110 common valid frames only 12 within50 cents,25 near octave; no clean stem truth, no canonical role",
+      "next": "complete remaining fixed valid sources; compare existing pYIN versus spectral candidate on same native support, silence/leakage/octave and listening reference; no independent accuracy absent labels",
+      "cost": "prior 6 whole CPU sources; 4 model threads/member; streamed input; bounded 600s/640MiB per attempt",
+      "registry_pins": [
+        {
+          "id": "TOOL-DEMUCS@1",
+          "state": "DISCOVERED",
+          "scope": "four-stem baseline; weight and current runtime authorization separate",
+          "refs": {},
+          "source": null
+        },
+        {
+          "id": "ALG-STEMS@1",
+          "state": "DISCOVERED",
+          "scope": "existing R00 method family; exact recipe and version qualification pending",
+          "refs": {
+            "papers": []
+          },
+          "source": null
+        },
+        {
+          "id": "ALG-PITCH@1",
+          "state": "DISCOVERED",
+          "scope": "existing R00 method family; exact recipe and version qualification pending",
+          "refs": {
+            "papers": [
+              "PAPER-PYIN@1"
+            ]
+          },
+          "source": null
+        },
+        {
+          "id": "COMBO-VOCAL-ASSETS@1",
+          "state": "DISCOVERED",
+          "scope": "candidate only, requires separation and pitch/timbre conditions",
+          "refs": {
+            "capabilities": [
+              "CAP-STEMS@1",
+              "CAP-PITCH@1"
+            ]
+          },
+          "source": null
+        },
+        {
+          "id": "PAPER-PYIN@1",
+          "state": "DISCOVERED",
+          "scope": "candidate method, prior controls do not establish singing truth",
+          "refs": {},
+          "source": "https://doi.org/10.1109/ICASSP.2014.6853678"
+        }
+      ],
+      "license": "Inherit exact original registry; no new license clearance or commercial/derivative grant",
+      "independent_accuracy": "NOT_ASSESSED"
+    },
+    {
+      "id": "NEW_RESEARCH_ONLY",
+      "dimensions": [
+        "structure",
+        "rhythm",
+        "vocal",
+        "arrangement"
+      ],
+      "records": [
+        "TOOL-ALLINONE@1",
+        "PAPER-ALLINONE@1",
+        "TOOL-BEATTHIS@1",
+        "PAPER-BEATTHIS@1",
+        "TOOL-BSROFORMER@1",
+        "PAPER-BSROFORMER@1",
+        "TOOL-RMVPE@1",
+        "PAPER-RMVPE@1",
+        "TOOL-WORLD@1",
+        "PAPER-WORLD@1"
+      ],
+      "evals": [],
+      "evidence": [
+        "R04"
+      ],
+      "inputs": "not yet qualified",
+      "outputs": "no actual new capability claim",
+      "decision": "DEFER",
+      "negative": "checkpoint/runtime/license or reference gaps",
+      "next": "If existing route remains insufficient after matched evidence, pin exact weight/license/runtime, implement independent module, unit+actual same-source controls before candidate adoption",
+      "cost": "not measured, no new calls",
+      "registry_pins": [
+        {
+          "id": "TOOL-ALLINONE@1",
+          "state": "DISCOVERED",
+          "scope": "candidate; weight/runtime unresolved",
+          "refs": {},
+          "source": null
+        },
+        {
+          "id": "PAPER-ALLINONE@1",
+          "state": "DISCOVERED",
+          "scope": "weight and useful boundary reference unresolved",
+          "refs": {},
+          "source": "https://arxiv.org/abs/2307.16425"
+        },
+        {
+          "id": "TOOL-BEATTHIS@1",
+          "state": "DISCOVERED",
+          "scope": "candidate; code and published weight license evidence in #269; no runtime qualification",
+          "refs": {},
+          "source": null
+        },
+        {
+          "id": "PAPER-BEATTHIS@1",
+          "state": "DISCOVERED",
+          "scope": "official repository links paper; no local trial",
+          "refs": {},
+          "source": "https://github.com/CPJKU/beat_this"
+        },
+        {
+          "id": "TOOL-BSROFORMER@1",
+          "state": "DISCOVERED",
+          "scope": "candidate; checkpoint role and license unresolved",
+          "refs": {},
+          "source": null
+        },
+        {
+          "id": "PAPER-BSROFORMER@1",
+          "state": "DISCOVERED",
+          "scope": "checkpoint-specific four-stem capability unresolved",
+          "refs": {},
+          "source": "https://ieeexplore.ieee.org/abstract/document/10446843"
+        },
+        {
+          "id": "TOOL-RMVPE@1",
+          "state": "DISCOVERED",
+          "scope": "candidate; weight/runtime unresolved",
+          "refs": {},
+          "source": null
+        },
+        {
+          "id": "PAPER-RMVPE@1",
+          "state": "DISCOVERED",
+          "scope": "exact checkpoint/license/runtime unresolved",
+          "refs": {},
+          "source": "https://arxiv.org/abs/2306.15412"
+        },
+        {
+          "id": "TOOL-WORLD@1",
+          "state": "DISCOVERED",
+          "scope": "candidate F0-conditioned envelope method; code/runtime unqualified",
+          "refs": {},
+          "source": null
+        },
+        {
+          "id": "PAPER-WORLD@1",
+          "state": "DISCOVERED",
+          "scope": "research references, not a reproduced implementation",
+          "refs": {},
+          "source": "https://www.isc.meiji.ac.jp/~mmorise/world/english/publications.html"
+        }
+      ],
+      "license": "Inherit exact original registry; no new license clearance or commercial/derivative grant",
+      "independent_accuracy": "NOT_ASSESSED"
+    }
+  ],
+  "constraints": [
+    "No implementation claimed from paper title",
+    "Existing tests and actual results keep their original scope; no repeat of historical experiments",
+    "No default adoption, external or GPU permission, training, publication, B5 access or product eligibility",
+    "No new independent review; D01 formal node not closed by inventory alone"
+  ],
+  "acceptedClaims": 0
+}
