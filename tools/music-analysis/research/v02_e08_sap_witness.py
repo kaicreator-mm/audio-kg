@@ -1,0 +1,90 @@
+"""E08 private SAP/K02 witness over actual retained A02/P02/full-mix receipts.
+
+No new decode/feature/provider, no P09 reservation fabrication. The controller
+pins the code, input assets and scope in a B02 plan before invoking this worker.
+"""
+import pathlib,os,sys,json,sqlite3,hashlib
+import numpy as np
+import sap
+import sap_v2_contract as c
+import pipeline_v2_prepare as prep
+import pipeline_v2_ledger as ledger
+import p09_native_delivery as delivery
+import k02_evidence_profile as profile
+import unified
+from knowledge_consumption import integrity
+from unittest.mock import patch
+from source_clock import NativeClock
+P=pathlib.Path
+A02="2965ba62431ce962f256015790a6b63e2ac05a260e81a46982778cb9373722c2"
+P02="fba5329907fcd91ad4136b016da913e0fddd7a7d5da954929673556eec2cb9f8"
+FULL="1b9925c0bba15810b16ef7ca9ea01783023eb6305f5c519d57da37d93fe6f3d4"
+MEM="43398fbf2bc1603a9450356de443cda61522a6959d47910432224d82cf664398"
+def pin(p,h):
+    b=p.read_bytes();c.need(sap.digest(b)==h,"witness input pin");return json.loads(b)
+def check_artifacts(root,terminal):
+    c.need(terminal["state"]=="DONE" and terminal["worker_exit"]==terminal["validator_exit"]==0,"witness terminal")
+    for name,a in terminal["artifacts"].items():
+        f=sap.safe(root,name)
+        c.need(f.stat().st_size==a["bytes"] and sap.file_sha(f)==a["sha256"],"witness artifact bytes")
+def inputs(req):
+    w=P(req["runtime"]);n=req["ordinal"]
+    c.need(req["format"]=="audio-kg-e08-sap-witness-request/1" and req["admission_comment"]==7518569544 and n==1 and req["membership_sha256"]==MEM,"witness scope")
+    a=w/"v02-r1-e08-a02-native-clock-244";p=w/"v02-r1-e08-p02-315-289f71d7";m=w/"v02-r1-e08-full-mix-315-75a37560"
+    az=pin(a/"result.private.json",A02);pz=pin(p/"result.private.json",P02);mz=pin(m/"result.private.json",FULL)
+    c.need(all(z["membership_sha256"]==MEM and z["final_access"]==0 for z in (az,pz,mz)) and az["valid"]==pz["actual_prepare"]==mz["actual_mix"]==18,"witness membership")
+    ar=az["rows"][0];pr=pz["rows"][0];mr=mz["rows"][0]
+    c.need(ar["ordinal"]==pr["ordinal"]==mr["ordinal"]==1 and ar["status"]=="DONE" and pr["quality_status"]=="MEASURED" and mr["status"]=="OBSERVED","witness first fixed valid member")
+    d=a/"job/clock-01/1";q=p/"job/prepare-01/1";t=m/"job/full-mix-01/1"
+    at=pin(d/"terminal.json",ar["terminal_sha256"]);pt=pin(q/"terminal.json",pr["terminal_sha256"]);mt=pin(t/"terminal.json",mr["terminal_sha256"])
+    for folder,term in ((d,at),(q,pt),(t,mt)):check_artifacts(folder/"outputs",term)
+    cr=pin(d/"outputs/clock.json",ar["clock_sha256"]);rr=pin(a/"requests/01.json",cr["request_sha256"])
+    src=P("/mnt/e/Music/MM")/rr["row"]["path"]
+    c.need(src.resolve().is_relative_to(P("/mnt/e/Music/MM").resolve()) and not src.is_symlink(),"witness source")
+    native=cr["receipt"];clock={k:native["timeline"][k] for k in ("sample_rate_hz","frame_count","source_channels")}
+    x=np.memmap(d/"outputs/native.f32",dtype="<f4",mode="r",shape=(clock["frame_count"],clock["source_channels"]))
+    prepare_raw=(q/"outputs/result.json").read_bytes();prepare=pin(q/"outputs/result.json",pr["result_sha256"])
+    mix_raw=(t/"outputs/result.json").read_bytes();mix=pin(t/"outputs/result.json",mr["result_sha256"])
+    raw=(q/"outputs/intent.json").read_bytes();ih=prepare["intent_sha256"];source=json.loads(raw)["source"]
+    c.need(sap.digest(raw)==ih and sap.file_sha(src)==source["content_sha256"]==cr["source_sha256"]==mix["source_sha256"],"witness source identity")
+    def validate(v):
+        b=c.canonical(v["prepared"]);return prep.verify_pcm(b,x,sap.digest(b),source)["native"]==native and v["decode_calls"]==0 and v["a02_terminal_sha256"]==ar["terminal_sha256"] and v["a02_clock_sha256"]==ar["clock_sha256"]
+    db=sqlite3.connect((q/"outputs/unified.sqlite").as_uri()+"?mode=ro&immutable=1",uri=True)
+    try:receipt,pp=ledger.read_receipt(db,raw,"prepare",{},ih,validate=validate)
+    finally:db.close()
+    c.need(receipt==prepare["stage_receipt"] and receipt["receipt_sha256"]==pr["stage_receipt_sha256"] and sap.digest(c.canonical(pp))==prepare["payload_sha256"],"witness P02 original")
+    db=sqlite3.connect((t/"outputs/unified.sqlite").as_uri()+"?mode=ro&immutable=1",uri=True)
+    try:
+        mm,mi=integrity.read(db,source["content_sha256"],"v02-r1:retained-full-mix-candidate",mix["stage_identity"],unified.identity)
+        integrity.check_history(db,source["content_sha256"],"v02-r1:retained-full-mix-candidate",mix["stage_identity"],mm,unified.identity)
+    finally:db.close()
+    c.need(mm["input"]==mi and mi["p02_receipt_sha256"]==receipt["receipt_sha256"] and mi["a02_terminal_sha256"]==ar["terminal_sha256"] and mi["pcm_sha256"]==native["decoded_pcm_sha256"] and sap.digest(c.canonical(mm))==mix["payload_sha256"] and mm["observation"]["interval"]==[0,clock["frame_count"]] and mix["new_decode_calls"]==mix["new_prepare_calls"]==mix["new_resample_calls"]==0,"witness full mix origin")
+    return src,source,native,x,pp,mm,prepare_raw,mix_raw
+def main(action,request,pin_sha,folder):
+    req=pin(request,pin_sha);src,source,native,x,pp,mm,pt,mt=inputs(req)
+    root=folder/"delivery";contract=P(req["contract"])
+    def authorize(s):return s==source
+    def verify(stage,payload,terminal):return (stage=="prepare" and payload==pp and terminal==pt) or (stage=="mix_cpu" and payload==mm and terminal==mt)
+    def view(seal):
+        anchor={k:seal[k] for k in ("source_sha256","build_id","seal_sha256")}
+        auth=lambda a,b,h:(a,b,h)==(anchor["source_sha256"],anchor["build_id"],anchor["seal_sha256"])
+        v=profile.profile(root/"published",anchor,authorize=auth)
+        c.need(v["rights"]=="UNKNOWN" and v["acceptedClaims"]==0 and all(y["professional_state"]=="NO_RETAINED_FINDING" for y in v["dimensions"].values()) and not v["plans"],"witness missing professional boundary")
+        return v,anchor,auth
+    if action=="verify":
+        result=json.loads((folder/"result.json").read_bytes());v,anchor,auth=view(result["seal"])
+        c.need(json.loads((folder/"profile.json").read_bytes())==v and profile.readback(root/"published",anchor,v,authorize=auth)==v,"witness K02 profile readback")
+        c.need(result["profile_sha256"]==v["profile_sha256"] and result["acceptedClaims"]==result["new_decode_calls"]==0,"witness result")
+        return
+    c.need(action=="run" and not root.exists(),"fresh witness")
+    root.mkdir(mode=0o700)
+    with patch.object(NativeClock,"__init__",side_effect=AssertionError("unexpected new source decode")):
+        z=delivery.deliver_retained(root,src,source,native,x,pp,mm,pt,mt,contract,req["head"],req["producer_assets"],authorize_source=authorize,verify_attempt=verify)
+    v,anchor,auth=view(z["seal"])
+    c.need(profile.readback(root/"published",anchor,v,authorize=auth)==v,"witness K02 exact reopen")
+    (folder/"profile.json").write_bytes(c.canonical(v))
+    result=dict(format="audio-kg-e08-sap-witness-result/1",seal=z["seal"],roles=z["roles"],knowledge_queries=z["knowledge_queries"],rendered=z["render"] is not None,profile_sha256=v["profile_sha256"],technical_evidence=sum(len(d["technical_evidence"]) for d in v["dimensions"].values()),professional_findings=0,plans=0,missing_records=len(v["missing_records"]),listening_references=len(v["listening_references"]),new_decode_calls=0,acceptedClaims=0,final_access=0)
+    (folder/"result.json").write_bytes(c.canonical(result))
+if __name__=="__main__":
+    main(sys.argv[1],P(sys.argv[2]),sys.argv[3],P(os.environ["AUDIO_KG_ATTEMPT_DIR"]))
+
