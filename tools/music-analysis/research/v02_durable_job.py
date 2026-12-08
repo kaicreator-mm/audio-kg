@@ -17,6 +17,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 PIN = re.compile(r"[0-9a-f]{64}")
@@ -157,6 +158,37 @@ def invoke(argv, folder, fd, seconds, file_bytes, label):
             rc = 124
     return rc, time.monotonic()-tick
 
+def reserve_attempt(root, s, n, reserve):
+    """Publish the entire reservation directory before any worker starts.
+
+    If killed before rename, no worker could have run. Only the supervisor
+    holding the lease may remove orphan staging directories. After rename,
+    even an attempt with no terminal consumes its reservation.
+    """
+    stage=root/s["id"]
+    stage.mkdir(mode=0o700,exist_ok=True)
+    syncdir(root)
+    p=stage/str(n)
+    need(not p.exists(),"attempt already exists")
+    staging=Path(tempfile.mkdtemp(prefix=".reservation-",dir=root))
+    try:
+        atomic(staging/"reservation.json",reserve)
+        (staging/"outputs").mkdir(mode=0o700)
+        syncdir(staging)
+        os.rename(staging,p)
+        syncdir(stage)
+        syncdir(root)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
+    return p
+
+def cleanup_unpublished(root):
+    for p in root.glob(".reservation-*"):
+        need(p.is_dir() and not p.is_symlink(),"reservation staging drift")
+        shutil.rmtree(p)
+    syncdir(root)
+
 def history(root,pin,z):
     used = dict(attempts=0,wall_seconds=0,output_bytes=0)
     rows = {}
@@ -197,6 +229,7 @@ def run(root,pin):
     z=load(root,pin)
     with lease(root) as fd:
         # All stages share the private source-local plan. No source substitution.
+        cleanup_unpublished(root)
         used,rows=history(root,pin,z)
         for s in z["steps"]:
             inputs(s)
@@ -216,13 +249,10 @@ def run(root,pin):
             for k,v in (("attempts",1),("wall_seconds",s["wall_seconds"]),("output_bytes",s["output_bytes"])):
                 need(used[k]+v<=z["limits"][k],"aggregate reservation exhausted")
                 used[k]+=v
-            p=root/s["id"]/str(n)
-            p.mkdir(parents=True,mode=0o700)
-            syncdir(p.parent)
             reserve=dict(plan_sha256=pin,step=s["id"],attempt=n,attempt_id=sha(canonical([pin,s["id"],n])),
                          wall_seconds=s["wall_seconds"],output_bytes=s["output_bytes"])
-            atomic(p/"reservation.json",reserve)
-            folder=p/"outputs";folder.mkdir(mode=0o700)
+            p=reserve_attempt(root,s,n,reserve)
+            folder=p/"outputs"
             # Worker and verifier share the reserved time, not two full budgets.
             rc,elapsed=invoke(s["argv"],folder,fd,s["wall_seconds"],z["limits"]["file_bytes"],"worker")
             vr=None
@@ -250,12 +280,27 @@ def run(root,pin):
 
 def status(root,pin):
     z=load(root,pin)
-    with lease(root):
+    def snapshot(leased):
         used,rows=history(root,pin,z)
         states={}
         for k,v in rows.items():
-            states[k]="PENDING" if not v else (v[-1][1]["state"] if v[-1][1] else "INTERRUPTED")
-        return dict(job_id=pin,states=states,reserved=used)
+            states[k]="PENDING" if not v else (v[-1][1]["state"] if v[-1][1] else
+                     ("RUNNING_OR_FINALIZING" if leased else "INTERRUPTED"))
+        return dict(job_id=pin,states=states,reserved=used,
+                    lease="BUSY" if leased else "FREE",
+                    consistency="LIVE_SNAPSHOT_NOT_EXECUTION_AUTHORITY" if leased else "EXCLUSIVE")
+    # While running, read immutable reservation directories and atomic
+    # terminal files only. The snapshot is observational, never permission
+    # to start work; a concurrent transition may make it immediately stale.
+    fd=os.open(root/"lease",os.O_WRONLY|os.O_CREAT|os.O_NOFOLLOW,0o600)
+    try:
+        try:
+            fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            return snapshot(True)
+        return snapshot(False)
+    finally:
+        os.close(fd)
 
 def launch(root,pin):
     load(root,pin)

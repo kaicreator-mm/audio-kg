@@ -53,8 +53,7 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"leased"):m.run(self.root,self.pin)
         self.wait(lambda:(self.root/"s0/1/outputs/asset").is_file())
         def unlocked():
-            try:m.status(self.root,self.pin);return True
-            except ValueError:return False
+            return m.status(self.root,self.pin)["lease"]=="FREE"
         self.wait(unlocked)
         self.assertFalse((self.root/"s0/1/terminal.json").exists())
         self.assertEqual(m.run(self.root,self.pin),"DONE")
@@ -93,8 +92,7 @@ class Tests(unittest.TestCase):
         p.kill();p.wait()
         with self.assertRaisesRegex(ValueError,"leased"):m.run(self.root,self.pin)
         def released():
-            try:m.status(self.root,self.pin);return True
-            except ValueError:return False
+            return m.status(self.root,self.pin)["lease"]=="FREE"
         self.wait(released,seconds=5)
         self.assertFalse((self.root/"s0/1/outputs/asset").exists())
         self.assertEqual(m.run(self.root,self.pin),"INTERRUPTED")
@@ -107,6 +105,29 @@ class Tests(unittest.TestCase):
         self.assertEqual(m.run(self.root,self.pin),"FAILED")
         self.assertEqual(m.run(self.root,self.pin),"FAILED")
         self.assertEqual(m.read(self.root/"s0/1/terminal.json")["reason"],"output budget")
+        self.assertEqual(m.status(self.root,self.pin)["reserved"]["attempts"],1)
+
+    def test_live_status_no_duplicate(self):
+        self.plan(delay="1")
+        p=subprocess.Popen(self.cmd("run"),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        self.wait(lambda:(self.root/"s0/1/outputs/half").is_file())
+        z=m.status(self.root,self.pin)
+        self.assertEqual(z["lease"],"BUSY")
+        self.assertEqual(z["states"],{"s0":"RUNNING_OR_FINALIZING"})
+        self.assertEqual(z["reserved"]["attempts"],1)
+        with self.assertRaisesRegex(ValueError,"leased"):m.run(self.root,self.pin)
+        self.assertEqual(p.wait(timeout=10),0)
+        self.assertEqual(m.status(self.root,self.pin)["states"],{"s0":"DONE"})
+    def test_kill_before_reservation_publish(self):
+        self.plan(attempts=1,cap=1)
+        # Real process death in the reservation transaction before rename.
+        code="import os,pathlib,sys; import v02_durable_job as m; root=pathlib.Path(sys.argv[1]); old=m.os.rename; m.os.rename=lambda *a:os._exit(93); m.run(root,sys.argv[2])"
+        p=subprocess.run([sys.executable,"-c",code,str(self.root),self.pin],cwd=pathlib.Path(m.__file__).parent)
+        self.assertEqual(p.returncode,93)
+        self.assertEqual(len(list(self.root.glob(".reservation-*"))),1)
+        self.assertEqual(m.status(self.root,self.pin)["reserved"]["attempts"],0)
+        self.assertEqual(m.run(self.root,self.pin),"DONE")
+        self.assertEqual(len(list(self.root.glob(".reservation-*"))),0)
         self.assertEqual(m.status(self.root,self.pin)["reserved"]["attempts"],1)
 
 if __name__=="__main__":unittest.main(verbosity=2)
