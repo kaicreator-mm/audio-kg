@@ -25,11 +25,15 @@ GAPS={"composition":"No verified compositional merit or influence.",
  "overall":"No universal aesthetics or objective quality ranking."}
 def need(ok,msg):
     if not ok:raise ValueError(msg)
-def retrieve(dimension,language=None,*,max_claims=12):
+def retrieve(dimension,language=None,*,max_claims=12,focus_roots=None):
     need(dimension in ROOTS and language in [None]+LANGS,"unsupported dimension/language")
     need(type(max_claims) is int and 1<=max_claims<=12,"claim budget")
     bundle=runtime.load()
     roots=list(ROOTS[dimension])+list(MY_EXTRA.get(dimension,())) if language=="my" else list(ROOTS[dimension])
+    if focus_roots is not None:
+        allowed=set(ROOTS[dimension])|set(MY_EXTRA.get(dimension,()))
+        need(isinstance(focus_roots,(tuple,list)) and bool(focus_roots) and all(isinstance(k,str) for k in focus_roots) and len(set(focus_roots))==len(focus_roots) and set(focus_roots)<=allowed,"focus roots outside dimension")
+        roots=list(focus_roots)
     claims=bundle["claims"];visible=None
     for lang in ([language] if language is not None else LANGS):
         x=discovery.resolve_roots(bundle,roots,lang)

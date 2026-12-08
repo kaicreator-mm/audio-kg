@@ -54,7 +54,7 @@ def project(root):
         # A current code blob is a locator only. No inheritance of runtime qualification by path.
         records[k]={"historical_evaluation":x,"current_implementation":{"path":path,"entry":symbol or None,"blob":current,"recorded_evaluation_blob":recorded,"exact_evaluation_blob_match":None if recorded is None else recorded==current},
           "technical_index_links":links,"paper_refs":sorted(papers),"paper_records":{p:idx[p] for p in sorted(papers)},
-          "consumer_dimensions":list(DIMENSIONS[tag]),"inputs_outputs":"SEE_HISTORICAL_SCOPE_AND_ROLE",
+          "consumer_dimensions":list(DIMENSIONS[tag]),"input_scope":x.get("scope","UNKNOWN_SEE_HISTORICAL_OBSERVATIONS"),"output_role":x["role"],"io_contract_state":"HISTORICAL_SCOPE_NOT_RUNTIME_SCHEMA",
           "cost":x.get("cost","SEE_OBSERVATIONS_OR_UNKNOWN"),"license_state":"UNRESOLVED",
           "qualification":"HISTORICAL_LIMITED_NOT_CURRENT_PRODUCTION","independent_accuracy":"NOT_ASSESSED","dispatch_authorized":False}
     need(len(records)==20,"evaluation count")

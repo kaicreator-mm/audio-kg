@@ -16,7 +16,13 @@ class Guidance(unittest.TestCase):
  def test_whole_closure_budget(self):
     v=retrieve("vocal",max_claims=1);self.assertTrue(v["skipped"]);self.assertLessEqual(len(v["claims"]),1)
     self.assertEqual(retrieve("production",max_claims=1)["claims"][0]["claim_ref"],"K09-CL-MP16@1")
- def test_no_match(self):self.assertEqual(retrieve("harmony",max_claims=1)["status"],"ADVISORY_CANDIDATE")
+ def test_no_match(self):
+    x=retrieve("lyric_melody","en",focus_roots=["K13-CL-LA03@1"])
+    self.assertEqual(x["status"],"NO_APPLICABLE_GUIDANCE")
+    self.assertFalse(x["claims"]);self.assertEqual(x["skipped"][0]["reason"],"LANGUAGE_OR_DEPENDENCY_NOT_APPLICABLE")
+    y=retrieve("vocal",max_claims=1,focus_roots=["K05-CL-VS20@1"])
+    self.assertEqual(y["status"],"NO_APPLICABLE_GUIDANCE");self.assertEqual(y["skipped"][0]["reason"],"BUDGET_WHOLE_CLOSURE")
+    with self.assertRaises(ValueError):retrieve("production",focus_roots=["K13-CL-LA03@1"])
  def test_negative(self):
     for kwargs in ({"dimension":"made_up"},{"dimension":"lyrics","language":"xx"},{"dimension":"lyrics","max_claims":0},{"dimension":"lyrics","max_claims":True}):
         with self.assertRaises(ValueError):retrieve(**kwargs)
