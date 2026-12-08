@@ -87,7 +87,13 @@ def derive(root,plan_sha,report_sha,schema,*,authorize,verify_receipt):
                and all(v["role"]==i.removeprefix("d03-retained-") and v["status"]=="PARTIAL" for i,v in d03.items())
                and len({v["receipt_sha256"] for v in d03.values()})==1
                and all(v["interval"]==[0,N//R*R] for v in d03.values()),"S03 D03 aggregate scope")
-    limit=interval_capacity(whole,source,plan_sha,{v["receipt_sha256"] for v in d03.values()})
+    receipts={v["receipt_sha256"] for v in d03.values()}
+    limit=interval_capacity(whole,source,plan_sha,receipts)
+    policy=None
+    if whole and callable(getattr(authorize,"capacity_scope",None)):
+        policy=authorize.capacity_scope(source,plan_sha,receipts)
+        c.need(type(policy) is dict and set(policy)=={"limit","admission_sha256","binding_sha256"} and policy["limit"] in (512,1024) and c.pin(policy["admission_sha256"]) and c.pin(policy["binding_sha256"]),"S03 capacity policy")
+        limit=policy["limit"]
     c.need(len(rows)<=limit and len({x["id"] for x in rows})==len(rows),"S03 interval budget")
     # Reuse S01 relation algebra for stage-local endpoints. No invented seal.
     build=checked["build_id"];anchor=dict(build_id=build)
@@ -120,6 +126,7 @@ def derive(root,plan_sha,report_sha,schema,*,authorize,verify_receipt):
             musical_repeat="CANDIDATE_UPSTREAM_GROUP_ONLY" if structure else "NOT_ASSESSED",lyric_alignment="NOT_ASSESSED"),
         status="PARTIAL",acceptedClaims=0)
     if whole:result["capacity"]=dict(scope="D03_RETAINED_FULL_FEATURE_CANDIDATE",interval_limit=limit,join_check_limit=5_000_000,join_checks=checks,relation_limit=sap_v2.MAX_RELATIONS)
+    if policy is not None:result["capacity"]["policy"]=policy
     return c.canonical(result)
 
 def render(raw,anchor,record_id,source,native,*,authorize):
