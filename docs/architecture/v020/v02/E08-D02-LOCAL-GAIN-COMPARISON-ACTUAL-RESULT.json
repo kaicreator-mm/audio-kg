@@ -1,0 +1,106 @@
+{
+  "format": "audio-kg-v02-r1-e08-d02-gain-actual-result/1",
+  "status": "PASS_SCOPED_THREE_REAL_SOURCE_LOCAL_ENCODING_CANDIDATE",
+  "scope": "D02_LOCAL_ONLY_NO_PROVIDER_OR_DEFAULT_CHANGE",
+  "prior_preview_sha256": "aa68f2b0243f75ae26a428d28484e585e9cdd81ddb2e538da1ae70e17ced19e9",
+  "implementation": {
+    "head": "e39c9f77663eadea16903bb0841639a42e3d81da",
+    "tree": "5738deabc017e0ff4eb5e95f92927ee838d6a515",
+    "job": "job_01M9B1MNMG0075G71R2K2RA23J",
+    "exit_code": 0,
+    "source_local_root": "v02-r1-e08-d02-gain-244-ec3f588f",
+    "tests": {
+      "passed": 3,
+      "total": 3
+    },
+    "result": {
+      "acceptedClaims": 0,
+      "actual": 3,
+      "checkpoint_sha256": "805af2e87541985c2eecae7db81f71a44d655792967430fb82e2283f551b52a4",
+      "code_sha256": "61c3c2bfa7fcae96181bb80cc9bbdf16bff93f97daac82fae211951cbebd2f44",
+      "default_change": false,
+      "external_transfer_bytes": 0,
+      "format": "audio-kg-e08-d02-local-gain-comparison/1",
+      "persisted_audio_bytes": 0,
+      "preview_sha256": "aa68f2b0243f75ae26a428d28484e585e9cdd81ddb2e538da1ae70e17ced19e9",
+      "provider_calls": 0,
+      "rows": [
+        {
+          "bytes": 42126380,
+          "candidate_audio_sha256": "083f895affb3eb40fc666cfdd7e1b923dce6d6481964c79e067ab96798d9008b",
+          "candidate_clipped_samples": 0,
+          "candidate_error": {
+            "max_abs_error": 0.000016717962283530063,
+            "rmse": 0.000009590946367942783,
+            "sample_count": 21063168
+          },
+          "gain": 0.9144982288068442,
+          "gain_db": -0.7763426264994302,
+          "legacy_clipped_samples": 249,
+          "legacy_error": {
+            "max_abs_error": 0.0934596061706543,
+            "rmse": 0.00008671341260067152,
+            "sample_count": 21063168
+          },
+          "ordinal": 1,
+          "peak_linear": 1.0934290885925293
+        },
+        {
+          "bytes": 45052648,
+          "candidate_audio_sha256": "c8d43467f2dc1776040c0473b8f11d12733f926ed7eda5378345a88f0162e8e8",
+          "candidate_clipped_samples": 0,
+          "candidate_error": {
+            "max_abs_error": 0.000016975023003906742,
+            "rmse": 0.000009743171540019797,
+            "sample_count": 22526302
+          },
+          "gain": 0.9006490654852851,
+          "gain_db": -0.9088879453948913,
+          "legacy_clipped_samples": 12517,
+          "legacy_error": {
+            "max_abs_error": 0.11024260520935059,
+            "rmse": 0.0003490840722243638,
+            "sample_count": 22526302
+          },
+          "ordinal": 2,
+          "peak_linear": 1.1102426052093506
+        },
+        {
+          "bytes": 46419116,
+          "candidate_audio_sha256": "074ae87231257a7ce953e277ca939a3e203e8f31b33b167ccf2464c0775c9de0",
+          "candidate_clipped_samples": 0,
+          "candidate_error": {
+            "max_abs_error": 0.000016123090974651255,
+            "rmse": 0.000009254357051459555,
+            "sample_count": 23209536
+          },
+          "gain": 0.9482416129961424,
+          "gain_db": -0.4616197970877403,
+          "legacy_clipped_samples": 4676,
+          "legacy_error": {
+            "max_abs_error": 0.0545496940612793,
+            "rmse": 0.00011623914553359064,
+            "sample_count": 23209536
+          },
+          "ordinal": 3,
+          "peak_linear": 1.0545191764831543
+        }
+      ]
+    }
+  },
+  "feedback": {
+    "legacy_clipped_samples": 17442,
+    "candidate_clipped_samples": 0,
+    "gain_db_range": [
+      -0.9088879453948913,
+      -0.4616197970877403
+    ],
+    "decision": "LIMITED_CANDIDATE; exact native source PCM, no amplification, explicit uniform gain, compare inverse-gain decoded error. Preserve original audio/quality evidence and previous default. Candidate recipe needs exact new external permission/request binding if later selected."
+  },
+  "limitations": [
+    "Local deterministic signal fidelity only, not perceptual or provider effectiveness; reported RMSE after inverse gain, no clean audio reference, no new default qualification.",
+    "Provider route/model/fees/retention/external scope remain unresolved. No actual request, transfer, or returned semantics.",
+    "PR316 unmerged, no CI or independent acceptance. Not B03 exit."
+  ],
+  "acceptedClaims": 0
+}
