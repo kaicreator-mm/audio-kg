@@ -1,0 +1,50 @@
+import pathlib,json,sys,subprocess,concurrent.futures as cf
+import v02_durable_job as j
+from v02_d03_retained_full_batch import MODEL
+P=pathlib.Path
+w,r=map(P,sys.argv[1:]);head="2b9f32a69dbb69afa880f9d981bbec2963c74f61";a=w/"v02-r1-e09-a02-native-clock-244-63ef2e13";stage=w/"v02-r1-e09-retained-stages-315-0fd469dd";p=stage/"prepare";m=stage/"mix"
+ah="34f89610d91756a89c3220c4f2ef25cfa4747a9c0ae069f92c11a170fbb5707f";ph="a31e65dd08c22dcf200d2292ccce383bc8f07fc2213d2f2b5b2af32d090709f5";mh="78e4b010eb6774c6c30ff34b03da7e52370867ca13316e178d3a672bb28c8b6b";mem="5732dc849edf932c96d6a354c1f677c431bec7eed80db28ed055b607e5b5e5c5"
+def pin(q,h):
+ assert j.digest(q)==h;return json.loads(q.read_bytes())
+ac,pc,mc=[pin(d/"result.private.json",h) for d,h in ((a,ah),(p,ph),(m,mh))]
+assert ac["membership_sha256"]==pc["membership_sha256"]==mc["membership_sha256"]==mem and ac["valid"]==pc["actual_prepare"]==mc["actual_mix"]==18
+prev=w/"v02-r1-e08-d03-scale06-315-13558a2d";old=pin(prev/"result.private.json","346c47c8b6203c634ecb58f27f28e0409ad0526f71e035f08d9e6b6fcab7bb36");op=j.load(prev/"job-11",old["rows"][0]["plan_sha256"]);C=prev/"code"
+pins={k:h for k,h in op["steps"][0]["input_pins"].items() if k.startswith(str(C)+"/")}
+assert len(pins)==192 and all(j.digest(P(k))==h for k,h in pins.items())
+cfg=w/"config-7f8ca05.json";ch=j.digest(cfg);g=json.loads(cfg.read_bytes())["gpu"]["demucs_whisper"];weight=P(g["root"])/"models/955717e8-8726e21a.th";assert j.digest(weight)==MODEL and j.digest(P(g["python"]).resolve())==g["python_sha256"]
+comment=json.loads((r/"code/comment.json").read_bytes());assert comment["id"]==7527759955 and mem in comment["body"] and mh in comment["body"]
+members=[19,20];control=[19,1,2,9,5,8];frozen=[]
+for n in control:
+ row=ac["rows"][n-1];v=pin(a/"job"/("clock-%02d"%n)/"1/outputs/clock.json",row["clock_sha256"]);clock=v["receipt"]["timeline"];R=clock["sample_rate_hz"];N=clock["frame_count"];start=N//(3*R)*R;assert start+20*R<=N
+ frozen.append(dict(ordinal=n,source_sha256=v["source_sha256"],clock_sha256=row["clock_sha256"],native_interval=[start,start+20*R],rate=R))
+ref=dict(format="audio-kg-e09-matched-pitch-control-freeze/1",membership_sha256=mem,a02_sha256=ah,members=frozen,analysis_rate=22050,frame=2048,hop=512,f0_range=[80,1000],pyin_probability_min=.5,agreement_cents=50,truth="NOT_ASSESSED",acceptedClaims=0)
+j.atomic(r/"matched-pitch-freeze.private.json",ref);fh=j.digest(r/"matched-pitch-freeze.private.json");print("PITCH_FREEZE",fh,flush=True)
+ad=dict(format="audio-kg-d03-local-admission/1",scope="CPU_FULL_CANDIDATE",execution_authorized=True,batch="E09",membership_sha256=mem,comment_id=comment["id"],members=members,a02_sha256=ah,p02_sha256=ph,mix_sha256=mh,config_sha256=ch,pitch_freeze_sha256=fh,acceptedClaims=0)
+j.atomic(r/"admission.json",ad);adh=j.digest(r/"admission.json")
+pins.update({str(q):j.digest(q) for q in (r/"code").iterdir() if q.is_file()})
+pins.update({str(cfg):ch,str(weight):MODEL,str(P(g["python"]).resolve()):g["python_sha256"],str(r/"admission.json"):adh,str(r/"matched-pitch-freeze.private.json"):fh,str(a/"result.private.json"):ah,str(p/"result.private.json"):ph,str(m/"result.private.json"):mh})
+worker=r/"code/v02_d03_retained_full_batch.py";recipe=j.sha(j.canonical(pins));jobs=[]
+j.resources(r,dict(min_memory_bytes=16*1024**3,min_disk_bytes=16*1024**3))
+for n in members:
+ row=ac["rows"][n-1];pr=next(x for x in pc["rows"] if x["ordinal"]==n);mr=next(x for x in mc["rows"] if x["ordinal"]==n)
+ d=a/"job"/("clock-%02d"%n)/"1";q=p/"job"/("prepare-%02d"%n)/"1";u=m/"job"/("full-mix-%02d"%n)/"1";v=pin(d/"outputs/clock.json",row["clock_sha256"])
+ pp=dict(pins);pp.update({str(d/"outputs/clock.json"):row["clock_sha256"],str(d/"terminal.json"):row["terminal_sha256"],str(d/"outputs/native.f32"):v["receipt"]["decoded_pcm_sha256"],str(q/"terminal.json"):pr["terminal_sha256"],str(q/"outputs/result.json"):pr["result_sha256"],str(u/"terminal.json"):mr["terminal_sha256"],str(u/"outputs/result.json"):mr["result_sha256"]})
+ req=dict(format="audio-kg-d03-retained-full-batch/2",batch="E09",ordinal=n,runtime=str(w),admission_comment=comment["id"],admission_path=str(r/"admission.json"),admission_sha256=adh,a02_root=str(a),p02_root=str(p),mix_root=str(m),a02_sha256=ah,p02_sha256=ph,mix_sha256=mh,membership_sha256=mem,config_sha256=ch,contract=str(C/"docs/architecture/v020/song-assets"))
+ f=r/("request-%02d.json"%n);j.atomic(f,req);rh=j.digest(f);pp[str(f)]=rh
+ job=r/("job-%02d"%n);job.mkdir(mode=0o700);argv=[sys.executable,str(worker)];key="d03-full-%02d"%n
+ plan=dict(format="audio-kg-v02-durable-job/1",admission_sha256=adh,head=head,membership_sha256=mem,steps=[dict(id=key,source_sha256=v["source_sha256"],recipe_sha256=recipe,argv=argv+["run",str(f),rh],verify_argv=argv+["verify",str(f),rh],input_pins=pp,attempts=1,wall_seconds=600,output_bytes=640*1024**2)],limits=dict(attempts=1,wall_seconds=600,output_bytes=640*1024**2,min_memory_bytes=8*1024**3,min_disk_bytes=12*1024**3,file_bytes=128*1024**2))
+ j.atomic(job/"plan.json",plan);jobs.append((n,job,j.digest(job/"plan.json"),key))
+ print("D03_PLAN",n,jobs[-1][2],flush=True)
+def run(args):
+ n,job,h,key=args;rc=subprocess.run([sys.executable,"-B",str(C/"v02_durable_job.py"),"run",str(job),h]).returncode
+ state=j.status(job,h)["states"][key];q=job/key/"1";row=dict(ordinal=n,plan_sha256=h,state=state,exit_code=rc)
+ if (q/"terminal.json").is_file():
+  t=json.loads((q/"terminal.json").read_bytes());row.update(terminal_sha256=j.digest(q/"terminal.json"),wall_seconds=t.get("wall_seconds"),worker_exit=t.get("worker_exit"),validator_exit=t.get("validator_exit"))
+ if state=="DONE":
+  v=json.loads((q/"outputs/result.json").read_bytes());assert v["ordinal"]==n and v["model_calls"]==1 and v["new_decode_calls"]==v["gpu_calls"]==v["provider_calls"]==v["acceptedClaims"]==v["final_access"]==v["model_input_persisted_bytes"]==0
+  row.update(result_sha256=j.digest(q/"outputs/result.json"),output_bytes=sum(x["bytes"] for x in t["artifacts"].values()),clock=v["clock"],summary={k:v[k] for k in ("feature_interval","unobserved_tail_frames","paired_frames","valid_frames","note_candidates","activity_events","relative_residual","lag","model_calls","reference_quality","individual_stem_alignment")},blocks=len(v["blocks"]))
+ print("D03_MEMBER",json.dumps(row,sort_keys=True),flush=True);return row
+with cf.ThreadPoolExecutor(max_workers=2) as pool:rows=list(pool.map(run,jobs))
+out=dict(format="audio-kg-e09-d03-local-wave-result/1",head=head,membership_sha256=mem,pitch_freeze_sha256=fh,admission_sha256=adh,rows=rows,actual=sum(x["state"]=="DONE" for x in rows),acceptedClaims=0)
+j.atomic(r/"result.private.json",out);print("D03_E09_RESULT "+json.dumps(dict(checkpoint_sha256=j.digest(r/"result.private.json"),**out),sort_keys=True),flush=True)
+sys.exit(0 if out["actual"]==2 else 1)
