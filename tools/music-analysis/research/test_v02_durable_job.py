@@ -83,5 +83,31 @@ class Tests(unittest.TestCase):
         self.assertEqual(m.run(self.root,self.pin),"FAILED")
         self.assertEqual(m.status(self.root,self.pin)["reserved"]["attempts"],1)
 
+    def test_orphan_watchdog_releases_lease(self):
+        self.plan(delay="30",attempts=1,cap=1)
+        z=json.loads((self.root/"plan.json").read_bytes())
+        z["steps"][0]["wall_seconds"]=2
+        raw=m.canonical(z);(self.root/"plan.json").write_bytes(raw);self.pin=m.sha(raw)
+        p=subprocess.Popen(self.cmd("run"),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        self.wait(lambda:(self.root/"s0/1/outputs/half").is_file())
+        p.kill();p.wait()
+        with self.assertRaisesRegex(ValueError,"leased"):m.run(self.root,self.pin)
+        def released():
+            try:m.status(self.root,self.pin);return True
+            except ValueError:return False
+        self.wait(released,seconds=5)
+        self.assertFalse((self.root/"s0/1/outputs/asset").exists())
+        self.assertEqual(m.run(self.root,self.pin),"INTERRUPTED")
+        self.assertEqual(m.status(self.root,self.pin)["reserved"]["attempts"],1)
+    def test_output_over_budget_terminal(self):
+        self.plan()
+        z=json.loads((self.root/"plan.json").read_bytes())
+        z["steps"][0]["output_bytes"]=1
+        raw=m.canonical(z);(self.root/"plan.json").write_bytes(raw);self.pin=m.sha(raw)
+        self.assertEqual(m.run(self.root,self.pin),"FAILED")
+        self.assertEqual(m.run(self.root,self.pin),"FAILED")
+        self.assertEqual(m.read(self.root/"s0/1/terminal.json")["reason"],"output budget")
+        self.assertEqual(m.status(self.root,self.pin)["reserved"]["attempts"],1)
+
 if __name__=="__main__":unittest.main(verbosity=2)
 

@@ -97,7 +97,8 @@ def load(root, pin):
 
 @contextlib.contextmanager
 def lease(root):
-    with (root / "lease").open("ab") as f:
+    fd = os.open(root / "lease", os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "ab") as f:
         try:
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as ex:
@@ -137,13 +138,21 @@ def invoke(argv, folder, fd, seconds, file_bytes, label):
         resource.setrlimit(resource.RLIMIT_FSIZE, (file_bytes,file_bytes))
     tick = time.monotonic()
     with (folder.parent / (label + ".log")).open("ab", buffering=0) as log:
-        p = subprocess.Popen(argv,cwd=folder,env=env,stdin=subprocess.DEVNULL,
+        # A separate GNU timeout process enforces the reserved deadline even
+        # if the controller/supervisor dies; it also retains the lease FD.
+        watchdog = Path("/usr/bin/timeout")
+        need(watchdog.is_file(), "source-local timeout unavailable")
+        guarded = [str(watchdog), "--signal=KILL", str(seconds)+"s", *argv]
+        p = subprocess.Popen(guarded,cwd=folder,env=env,stdin=subprocess.DEVNULL,
                              stdout=log,stderr=log,start_new_session=True,
                              pass_fds=(fd,),preexec_fn=limits)
         try:
-            rc = p.wait(timeout=seconds)
+            rc = p.wait(timeout=seconds+2)
         except subprocess.TimeoutExpired:
-            os.killpg(p.pid,signal.SIGKILL)
+            try:
+                os.killpg(p.pid,signal.SIGKILL)
+            except ProcessLookupError:
+                pass
             p.wait()
             rc = 124
     return rc, time.monotonic()-tick
@@ -153,6 +162,11 @@ def history(root,pin,z):
     rows = {}
     for s in z["steps"]:
         seq = []
+        stage_dir=root/s["id"]
+        if stage_dir.exists():
+            need(stage_dir.is_dir() and not stage_dir.is_symlink() and
+                 all(x.name in {str(n) for n in range(1,s["attempts"]+1)}
+                     for x in stage_dir.iterdir()), "unexpected attempt directory")
         for n in range(1,s["attempts"]+1):
             p = root / s["id"] / str(n)
             if not p.exists():
@@ -213,19 +227,23 @@ def run(root,pin):
             rc,elapsed=invoke(s["argv"],folder,fd,s["wall_seconds"],z["limits"]["file_bytes"],"worker")
             vr=None
             remaining=s["wall_seconds"]-elapsed
+            reason=None
+            after={}
             if rc==0 and remaining>0:
-                before=artifacts(folder,s["output_bytes"])
-                vr,vtime=invoke(s["verify_argv"],folder,fd,remaining,z["limits"]["file_bytes"],"verify")
-                elapsed+=vtime
-                after=artifacts(folder,s["output_bytes"])
-                need(before==after,"validator mutated output")
-                inputs(s)
-            else:
-                after={}
-            done=rc==0 and vr==0
+                try:
+                    before=artifacts(folder,s["output_bytes"])
+                    need(bool(before),"missing worker output")
+                    vr,vtime=invoke(s["verify_argv"],folder,fd,remaining,z["limits"]["file_bytes"],"verify")
+                    elapsed+=vtime
+                    after=artifacts(folder,s["output_bytes"])
+                    need(before==after,"validator mutated output")
+                    inputs(s)
+                except (ValueError,OSError) as ex:
+                    reason=str(ex)
+            done=rc==0 and vr==0 and reason is None
             atomic(p/"terminal.json",dict(state="DONE" if done else "FAILED",
                    reservation_sha256=sha(canonical(reserve)),worker_exit=rc,validator_exit=vr,
-                   wall_seconds=elapsed,artifacts=after if done else {}))
+                   wall_seconds=elapsed,reason=reason,artifacts=after if done else {}))
             if not done:
                 return "FAILED"
         return "DONE"
@@ -257,7 +275,7 @@ def main():
     a=parser.parse_args()
     os.umask(0o077)
     try:
-        result={"run":run,"status":status,"launch":launch}[a.action](a.root.resolve(),a.pin)
+        result={"run":run,"status":status,"launch":launch}[a.action](a.root.absolute(),a.pin)
         print(json.dumps(result),flush=True)
         return 0 if a.action!="run" or result=="DONE" else 2
     except (ValueError,OSError) as ex:
