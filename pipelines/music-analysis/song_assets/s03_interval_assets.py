@@ -80,8 +80,12 @@ def derive(root,plan_sha,report_sha,schema,*,authorize,verify_receipt):
     omissions["rhythm_irregular_groups"]=rejected
     rows.sort(key=lambda x:(x["start_frame"],x["end_frame"],x["id"]))
     # Only exact authenticated D03 aggregate plans enter the larger bounded path.
-    d03={i:v for i,v in report["observations"].items() if v["method"]=="E08-D03-RETAINED-AGGREGATE"}
+    d03={i:v for i,v in report["observations"].items() if v["method"] in ("E08-D03-RETAINED-AGGREGATE","E09-D03-RETAINED-AGGREGATE")}
     whole=bool(d03)
+    methods={v["method"] for v in d03.values()}
+    c.need(len(methods)<=1,"mixed D03 batch methods")
+    if "E09-D03-RETAINED-AGGREGATE" in methods:
+        c.need(callable(getattr(authorize,"capacity_scope",None)),"E09 exact capacity authorization required")
     if whole:
         c.need(set(d03)=={"d03-retained-"+k for k in ("pitch","timbre","notes","activity")}
                and all(v["role"]==i.removeprefix("d03-retained-") and v["status"]=="PARTIAL" for i,v in d03.items())
