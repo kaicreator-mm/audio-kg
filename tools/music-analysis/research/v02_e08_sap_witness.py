@@ -29,7 +29,7 @@ def check_artifacts(root,terminal):
         c.need(f.stat().st_size==a["bytes"] and sap.file_sha(f)==a["sha256"],"witness artifact bytes")
 def inputs(req):
     w=P(req["runtime"]);n=req["ordinal"]
-    c.need(req["format"]=="audio-kg-e08-sap-witness-request/1" and ((req["admission_comment"]==7518569544 and n==1) or (req["admission_comment"]==7518781100 and type(n) is int and 2<=n<=19 and n!=6)) and req["membership_sha256"]==MEM,"witness scope")
+    c.need(req["format"]=="audio-kg-e08-sap-witness-request/1" and ((req["admission_comment"]==7518569544 and n==1) or (req["admission_comment"]==7518781100 and type(n) is int and 2<=n<=19 and n!=6) or (req["admission_comment"]==7518890505 and type(n) is int and 4<=n<=19 and n!=6)) and req["membership_sha256"]==MEM,"witness scope")
     a=w/"v02-r1-e08-a02-native-clock-244";p=w/"v02-r1-e08-p02-315-289f71d7";m=w/"v02-r1-e08-full-mix-315-75a37560"
     az=pin(a/"result.private.json",A02);pz=pin(p/"result.private.json",P02);mz=pin(m/"result.private.json",FULL)
     c.need(all(z["membership_sha256"]==MEM and z["final_access"]==0 for z in (az,pz,mz)) and az["valid"]==pz["actual_prepare"]==mz["actual_mix"]==18,"witness membership")
