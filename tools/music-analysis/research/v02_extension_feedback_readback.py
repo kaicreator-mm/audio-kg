@@ -29,10 +29,10 @@ def readback(src,root,source_pin,head,batch):
     try:
         for conn in (db,ad):i.need(conn.execute("PRAGMA integrity_check").fetchone()==("ok",) and not conn.execute("PRAGMA foreign_key_check").fetchall(),"database integrity")
         for k,n in b["counts"].items():
-            i.need(k in ("song","interval","harmony","structure","whole","rhythm","pitch"),"known table")
+            i.need(k in ("song","interval","harmony","structure","whole","rhythm","pitch","production"),"known table")
             i.need(db.execute("SELECT count(*) FROM "+k).fetchone()==(n,),"table count")
         i.need(ad.execute("SELECT count(*) FROM analysis").fetchone()==(len(valid),),"analysis count")
-        whole_refs=0;pitch_refs=0;rhythm_refs=0
+        whole_refs=0;pitch_refs=0;rhythm_refs=0;production_refs=0
         for t in b["technical"]:
             n=t["ordinal"];md=(root/f"{batch}-{n:02d}.md").read_bytes();i.need(i.digest(md)==t["markdown_sha256"],"Markdown pin")
             source,body=ad.execute("SELECT source_sha256,body FROM analysis WHERE ordinal=?",(n,)).fetchone();v=json.loads(body)
@@ -46,7 +46,7 @@ def readback(src,root,source_pin,head,batch):
             for finding in v["dimensions"]["rhythm"]["findings"]:
                 ref=finding["evidence"];p=db.execute("SELECT evidence_sha256,body FROM rhythm WHERE ordinal=? AND section=?",(n,ref["section"])).fetchone()
                 i.need(p is not None and p[0]==ref["receipt_sha256"] and len(json.loads(p[1])["beats"])==finding["observation"]["beat_events"],"rhythm reference");rhythm_refs+=1
-            if batch=="E03":
+            if batch in ("E03","E04"):
                 p=db.execute("SELECT evidence_sha256,result_json FROM whole WHERE ordinal=?",(n,)).fetchone();i.need(p is not None,"whole row");z=json.loads(p[1])
                 fs=v["dimensions"]["structure"]["findings"];i.need(len(fs)==4 and z["interval"]==[0,v["clock"]["frame_count"]],"whole delivery")
                 for finding in fs:
@@ -54,9 +54,12 @@ def readback(src,root,source_pin,head,batch):
                     if ref.get("method")=="checkerboard_novelty":i.need(finding["observation"]["boundaries"]==z["novelty"][ref["route"]]["boundaries"],"novelty readback")
                     else:i.need(finding["observation"]["examples"]==z["temporal_diagnostics"][ref["route"]]["temporal"]["sequence_candidates"][:3],"repeat readback")
                     whole_refs+=1
-        i.need(pitch_refs==b["counts"].get("pitch",0) and rhythm_refs==b["counts"].get("rhythm",0) and whole_refs==4*b["counts"].get("whole",0),"consumed reference counts")
+            if batch=="E04":
+                q=db.execute("SELECT evidence_sha256,body FROM production WHERE ordinal=?",(n,)).fetchone();fs=v["dimensions"]["production"]["findings"]
+                i.need(q is not None and len(fs)==1 and fs[0]["evidence"]["receipt_sha256"]==q[0] and fs[0]["observation"]["summary"]==json.loads(q[1])["summary"],"production reference");production_refs+=1
+        i.need(pitch_refs==b["counts"].get("pitch",0) and rhythm_refs==b["counts"].get("rhythm",0) and whole_refs==4*b["counts"].get("whole",0) and production_refs==b["counts"].get("production",0),"consumed reference counts")
     finally:db.close();ad.close()
-    out=dict(format="audio-kg-r82-extension-feedback-readback/1",batch=batch,head=head,source_receipt=source_pin,feedback_sha256=pin,source_receipts=receipt_count,markdown=len(valid),analysis_rows=len(valid),whole_findings=whole_refs,pitch_findings=pitch_refs,rhythm_findings=rhythm_refs,valid=len(valid),failed=b["failed"],final_access=0,new_audio_calls=0,acceptedClaims=0)
+    out=dict(format="audio-kg-r82-extension-feedback-readback/1",batch=batch,head=head,source_receipt=source_pin,feedback_sha256=pin,source_receipts=receipt_count,markdown=len(valid),analysis_rows=len(valid),whole_findings=whole_refs,production_findings=production_refs,pitch_findings=pitch_refs,rhythm_findings=rhythm_refs,valid=len(valid),failed=b["failed"],final_access=0,new_audio_calls=0,acceptedClaims=0)
     h=i.write_private(root/"readback.private.json",out);print("EXTENSION_READBACK "+json.dumps(dict(result_sha256=h,**out),sort_keys=True),flush=True)
 class Tests(unittest.TestCase):
     def test_markdown(self):

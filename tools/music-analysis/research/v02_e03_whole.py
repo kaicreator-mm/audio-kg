@@ -18,8 +18,9 @@ def match(a,b,rate):
         elif b[j]<a[i]-3*rate:j+=1
         else:m+=1;i+=1;j+=1
     return dict(left=len(a),right=len(b),matched=m,left_only=len(a)-m,right_only=len(b)-m,tolerance_seconds=3,truth="NOT_ASSESSED")
-def observe(w,d,b,h):
-    r,_,x,mp=retained.load_member(w,0,d,b,h,whole=True)
+def observe(w,d,b,h,*,loaded=None):
+    r,_,x,mp=retained.load_member(w,0,d,b,h,whole=True) if loaded is None else loaded
+    c.need(r["source_sha256"]==h,"loaded whole source")
     N=r["clock"]["frame_count"];R=r["clock"]["sample_rate_hz"];M=len(x)
     c.need(mp["source_start_frame"]==0 and mp["source_end_frame"]==N and mp["target_start_frame"]==0 and mp["target_end_frame"]==M and mp["target_rate_hz"]==RATE and M==sap.mapped(N,R,RATE),"whole PCM")
     mono,proj=channel.mean_mono(x);c.need(proj["retained_energy_ratio"] is None or proj["retained_energy_ratio"]>=.1,"whole mono cancellation")
