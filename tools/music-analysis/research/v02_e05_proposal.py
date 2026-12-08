@@ -19,7 +19,7 @@ def choose(z,g,part,a,b,c,d):
     return p.choose(z,g,part,prior_members=[x["source_sha256"] for r in (a,b,c,d) for x in r["members"]],seed=SEED)
 def run(w,dest,head):
     i.need(dest.parent.resolve()==w.resolve() and not dest.exists(),"fresh output")
-    root=w/"v02-e04-feedback-244-b48da54d"
+    root=w/"v02-e04-feedback-244-b48da54"
     f=e.load_pinned(root/"result.private.json",FEEDBACK);r=e.load_pinned(root/"readback.private.json",READBACK)
     i.need(f["source_receipt"]==r["source_receipt"]==SOURCE and r["feedback_sha256"]==FEEDBACK and f["valid"]==r["valid"]==19 and f["failed"]==r["failed"]==[20] and r["production_findings"]==19 and r["markdown"]==19 and f["final_access"]==r["final_access"]==f["acceptedClaims"]==r["acceptedClaims"]==0,"actual R8")
     v=choose(*inputs(w));dest.mkdir(mode=0o700)
