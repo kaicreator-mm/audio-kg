@@ -2,6 +2,17 @@
 import os,sys,json,pathlib,hashlib
 import demucs_resident as resident
 P=pathlib.Path
+def read_input(stream,frames,expected):
+    import numpy as np
+    if type(frames) is not int or not 352800<=frames<=360*44100:
+        raise ValueError("D03 model frame bound")
+    raw=stream.read(frames*8+1)
+    if len(raw)!=frames*8 or hashlib.sha256(raw).hexdigest()!=expected:
+        raise ValueError("D03 model input bytes/hash")
+    x=np.frombuffer(raw,dtype="<f4").reshape(frames,2)
+    if not np.isfinite(x).all():
+        raise ValueError("D03 model input nonfinite")
+    return x
 def main():
     config=P(sys.argv[1]);frames=int(sys.argv[2]);expected=sys.argv[3];out=P(sys.argv[4])
     cfg=json.loads(config.read_bytes())["gpu"]["demucs_whisper"];root=P(cfg["root"])
@@ -13,9 +24,7 @@ def main():
     from demucs.apply import apply_model
     assert not torch.cuda.is_available()
     torch.set_num_threads(4);torch.set_num_interop_threads(1)
-    assert 352800<=frames<=360*44100
-    raw=sys.stdin.buffer.read(frames*8+1);assert len(raw)==frames*8 and hashlib.sha256(raw).hexdigest()==expected
-    x=np.frombuffer(raw,dtype="<f4").reshape(frames,2);assert x.ndim==2 and x.shape[1]==2 and 352800<=len(x)<=360*44100 and x.dtype==np.float32 and np.isfinite(x).all()
+    x=read_input(sys.stdin.buffer,frames,expected)
     os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"]="1"
     model=get_model("955717e8",repo=root/"models").to("cpu").eval()
     assert model.samplerate==44100 and model.audio_channels==2 and set(model.sources)==set(resident.STEMS)
