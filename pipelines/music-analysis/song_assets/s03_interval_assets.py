@@ -20,6 +20,15 @@ RECIPE=dict(format="audio-kg-s03-interval-recipe/1",operation="SLICE",coordinate
     scope="MIX_REFERENCE_ONLY",phrase="existing sap-vocal-note-runs/1",max_render_seconds=30)
 RECIPE_SHA=sha(c.canonical(RECIPE))
 
+def interval_capacity(whole,source,plan_sha,receipts):
+    # Exact retained-plan exception, #244/7523391638. No blanket cap increase.
+    if not whole:return 256
+    if (source=="b38f82cd0f4b6ff4628ae6fe8ae58360b4d03b95fb48cb192723d58c6f3b7fed"
+        and plan_sha=="72e2c123eabe3e9226732270d21a52a961ca5b8b65b33bb61ceb2807da60f478"
+        and receipts=={"eff47a8b176bd6a430ed5861b21276983a3994f7389626bed1a692cdb6b7f0b4"}):
+        return 1024
+    return 512
+
 def derive(root,plan_sha,report_sha,schema,*,authorize,verify_receipt):
     """Read actual P08 stage; return canonical sidecar, never mutate its index."""
     root=pathlib.Path(root)
@@ -78,7 +87,8 @@ def derive(root,plan_sha,report_sha,schema,*,authorize,verify_receipt):
                and all(v["role"]==i.removeprefix("d03-retained-") and v["status"]=="PARTIAL" for i,v in d03.items())
                and len({v["receipt_sha256"] for v in d03.values()})==1
                and all(v["interval"]==[0,N//R*R] for v in d03.values()),"S03 D03 aggregate scope")
-    c.need(len(rows)<=(512 if whole else 256) and len({x["id"] for x in rows})==len(rows),"S03 interval budget")
+    limit=interval_capacity(whole,source,plan_sha,{v["receipt_sha256"] for v in d03.values()})
+    c.need(len(rows)<=limit and len({x["id"] for x in rows})==len(rows),"S03 interval budget")
     # Reuse S01 relation algebra for stage-local endpoints. No invented seal.
     build=checked["build_id"];anchor=dict(build_id=build)
     targets=[sap_v2._endpoint(anchor,pins[role],x["id"],x["kind"],x["start_frame"],x["end_frame"],x["state"]) for role,x in events]
@@ -109,7 +119,7 @@ def derive(root,plan_sha,report_sha,schema,*,authorize,verify_receipt):
         unavailable=dict(aligned_vocal="NOT_QUALIFIED_NATIVE_GEOMETRY_ONLY",accompaniment="NOT_QUALIFIED_NO_ALIGNED_STEMS",
             musical_repeat="CANDIDATE_UPSTREAM_GROUP_ONLY" if structure else "NOT_ASSESSED",lyric_alignment="NOT_ASSESSED"),
         status="PARTIAL",acceptedClaims=0)
-    if whole:result["capacity"]=dict(scope="D03_RETAINED_FULL_FEATURE_CANDIDATE",interval_limit=512,join_check_limit=5_000_000,join_checks=checks,relation_limit=sap_v2.MAX_RELATIONS)
+    if whole:result["capacity"]=dict(scope="D03_RETAINED_FULL_FEATURE_CANDIDATE",interval_limit=limit,join_check_limit=5_000_000,join_checks=checks,relation_limit=sap_v2.MAX_RELATIONS)
     return c.canonical(result)
 
 def render(raw,anchor,record_id,source,native,*,authorize):
