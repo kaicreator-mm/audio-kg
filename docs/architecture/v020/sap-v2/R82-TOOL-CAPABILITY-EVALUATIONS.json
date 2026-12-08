@@ -247,6 +247,24 @@
         "receipt": "099830fc72ba73316270c0c1de5600e3957890b28c18c89dbd5c8195545df5fb",
         "exact_head": "5047b31ec3fd44a4057accc3772709aa8d454afc",
         "scope": "shared one-second R8 power spectrum; mix spectral change, not instruments"
+      },
+      {
+        "id": "E07_ENGINEERING",
+        "planned_sources": 20,
+        "sources": 20,
+        "intervals": 30,
+        "exact_head": "3a0de8495ec6be0571cd0e36ec7f96f8ecb18fbd",
+        "receipt": "33d53c6f701977b6e86af9dda0727edf4b7b90657f992fe82bd46c365b2a0367",
+        "scope": "fixed20, first12 preserved, suffix8 only, no failures"
+      },
+      {
+        "id": "E07_R11_ALIGNMENT",
+        "sources": 20,
+        "transitions": 4869,
+        "receipt": "f0df3ade405eb740968f3e0b62c517be27444b55587fe1fd05d3e7212877540f",
+        "exact_head": "3a0de8495ec6be0571cd0e36ec7f96f8ecb18fbd",
+        "scope": "whole native-grid paired structure vs >=2-of-3 correlated candidate marks; no section truth",
+        "readback": "0b9e2430d3e6c4d001b95048b3ca01ffcd9d3df8512a1da1ecfe645b482e6273"
       }
     ]
   },
@@ -1782,6 +1800,48 @@
       ],
       "appropriate": "supplementary change candidate",
       "not_appropriate": "verified timbre or instrumentation"
+    },
+    {
+      "id": "R82-EVAL-R11-ALIGNMENT-1",
+      "tool": "Native-grid structure/dynamics/spectral coincidence",
+      "implementation": "tools/music-analysis/research/r11_alignment.py",
+      "status": "LIMITED",
+      "role": "supplementary same-grid change candidates",
+      "scope": "whole native-grid paired structure vs >=2-of-3 correlated candidate marks; no section truth",
+      "observations": {
+        "E07_R11_ALIGNMENT": {
+          "component_seconds": 0.031018835008580936,
+          "scope": "CANDIDATE_COINCIDENCE_NOT_SECTION_TRUTH",
+          "sources": 20,
+          "summary": {
+            "all_three": 29,
+            "both": 192,
+            "dynamics_unavailable": 26,
+            "fusion": 450,
+            "fusion_only": 258,
+            "neither": 4275,
+            "shared_spectrum_only": 258,
+            "spectral_unavailable": 26,
+            "structure": 336,
+            "structure_only": 144,
+            "transitions": 4869
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E07-R11-ACTUAL-TERMINAL.json",
+          "corrected_readback": "0b9e2430d3e6c4d001b95048b3ca01ffcd9d3df8512a1da1ecfe645b482e6273",
+          "worker_cost_scope": "all 30 candidate workers composite, not fusion-only",
+          "candidate_child_seconds": 220.55456,
+          "native_process_seconds": 156.5161015269914,
+          "source_seconds": 4879.446162840135
+        }
+      },
+      "limitations": [
+        "dynamics and spectrum share inputs; 258 fusion-only positions are correlated, not independent votes",
+        "26 unavailable dynamics and 26 unavailable spectral positions; preserve missing flags",
+        "independent accuracy NOT_ASSESSED"
+      ],
+      "appropriate": "source-bound listening and candidate cross-check",
+      "not_appropriate": "verified section boundaries, automatic default replacement"
     }
   ],
   "combinations": [
@@ -2764,6 +2824,51 @@
       },
       "appropriate": "preserve complementary candidates and abstention; listen before arrangement reuse",
       "not_appropriate": "verified arrangement or instrument identity"
+    },
+    {
+      "id": "R82-COMBO-R11-ALIGNED-CANDIDATES-1",
+      "members": [
+        "R82-EVAL-R11-ALIGNMENT-1",
+        "R82-EVAL-R7-NOVELTY-1",
+        "R82-EVAL-R8-RMS-1",
+        "R82-EVAL-R8-FREQWEIGHT-1",
+        "R82-EVAL-R10-BAND-JS-1",
+        "R82-EVAL-R10-CEPSTRAL-1"
+      ],
+      "status": "LIMITED",
+      "implementation": "tools/music-analysis/research/v02_alignment_evidence.py",
+      "scope": "whole native-grid paired structure vs >=2-of-3 correlated candidate marks; no section truth",
+      "evidence": "V02-E07-R11-ACTUAL-TERMINAL.json",
+      "adoption": "NO_CHANGE_DEFAULT; SUPPLEMENTAL_ALIGNED_CANDIDATES",
+      "observations": {
+        "E07_R11_ALIGNMENT": {
+          "component_seconds": 0.031018835008580936,
+          "scope": "CANDIDATE_COINCIDENCE_NOT_SECTION_TRUTH",
+          "sources": 20,
+          "summary": {
+            "all_three": 29,
+            "both": 192,
+            "dynamics_unavailable": 26,
+            "fusion": 450,
+            "fusion_only": 258,
+            "neither": 4275,
+            "shared_spectrum_only": 258,
+            "spectral_unavailable": 26,
+            "structure": 336,
+            "structure_only": 144,
+            "transitions": 4869
+          },
+          "truth": "NOT_ASSESSED",
+          "evidence": "V02-E07-R11-ACTUAL-TERMINAL.json",
+          "corrected_readback": "0b9e2430d3e6c4d001b95048b3ca01ffcd9d3df8512a1da1ecfe645b482e6273",
+          "worker_cost_scope": "all 30 candidate workers composite, not fusion-only",
+          "candidate_child_seconds": 220.55456,
+          "native_process_seconds": 156.5161015269914,
+          "source_seconds": 4879.446162840135
+        }
+      },
+      "appropriate": "retain separate observations, coincidence and missing flags",
+      "not_appropriate": "independent corroboration or professional section truth"
     }
   ],
   "operational_failures": [
@@ -2842,6 +2947,23 @@
       "valid": 19,
       "replacement": false,
       "extra_unretained_clock_attempts": 1
+    },
+    {
+      "job": "job_01M9ACEYMJ00S63QPKDGE92TQB",
+      "status": "SSH_DISCONNECT_RECOVERED",
+      "batch": "E07",
+      "reused_sources": 12,
+      "reused_intervals": 18,
+      "recovery_job": "job_01M9AEXBBP00JB0T0GJJMVNWG1"
+    },
+    {
+      "job": "job_01M9AEXBBP00JB0T0GJJMVNWG1",
+      "status": "READBACK_PIN_SHADOWING_CORRECTED",
+      "batch": "E07",
+      "original": "b0811f666231965bab3d8b7cbafd338f36f581dbf38ceda4e17bb1e114f2777c",
+      "successor": "0b9e2430d3e6c4d001b95048b3ca01ffcd9d3df8512a1da1ecfe645b482e6273",
+      "fix": "be8107c1b8e247c1b8eca3bd1f6ba24274a457ad",
+      "new_audio_calls": 0
     }
   ],
   "feedback_projection": {
