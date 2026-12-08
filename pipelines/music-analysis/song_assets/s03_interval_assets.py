@@ -13,6 +13,7 @@ import sap_v2_contract as c
 import p08_staged_output as p08
 import vocal_runs
 import s03_feature_references as fr
+import s03_geometry_join as join
 from pipeline_v2_normalize import sha
 
 RECIPE=dict(format="audio-kg-s03-interval-recipe/1",operation="SLICE",coordinates="native-half-open",
@@ -69,19 +70,33 @@ def derive(root,plan_sha,report_sha,schema,*,authorize,verify_receipt):
         add("MOTIF",g["start_frame"],g["end_frame"],g["record_ids"],"FOUR_BEAT_GAP_REFERENCE_NOT_METER_OR_LOOP")
     omissions["rhythm_irregular_groups"]=rejected
     rows.sort(key=lambda x:(x["start_frame"],x["end_frame"],x["id"]))
-    c.need(len(rows)<=256 and len({x["id"] for x in rows})==len(rows),"S03 interval budget")
+    # Only exact authenticated D03 aggregate plans enter the larger bounded path.
+    d03={i:v for i,v in report["observations"].items() if v["method"]=="E08-D03-RETAINED-AGGREGATE"}
+    whole=bool(d03)
+    if whole:
+        c.need(set(d03)=={"d03-retained-"+k for k in ("pitch","timbre","notes","activity")}
+               and all(v["role"]==i.removeprefix("d03-retained-") and v["status"]=="PARTIAL" for i,v in d03.items())
+               and len({v["receipt_sha256"] for v in d03.values()})==1
+               and all(v["interval"]==[0,N//R*R] for v in d03.values()),"S03 D03 aggregate scope")
+    c.need(len(rows)<=(512 if whole else 256) and len({x["id"] for x in rows})==len(rows),"S03 interval budget")
     # Reuse S01 relation algebra for stage-local endpoints. No invented seal.
     build=checked["build_id"];anchor=dict(build_id=build)
     targets=[sap_v2._endpoint(anchor,pins[role],x["id"],x["kind"],x["start_frame"],x["end_frame"],x["state"]) for role,x in events]
-    c.need(len(rows)*len(targets)<=1000000,"S03 pair budget")
-    relations=[]
-    for z in rows:
-        ep=sap_v2._endpoint(anchor,report_sha,z["id"],z["kind"],z["start_frame"],z["end_frame"],z["state"])
-        for target in targets:
-            rel=sap_v2._relation(ep,target)
-            if rel is not None:
-                c.need(len(relations)<sap_v2.MAX_RELATIONS,"S03 relation budget")
-                relations.append(rel)
+    origins=[sap_v2._endpoint(anchor,report_sha,z["id"],z["kind"],z["start_frame"],z["end_frame"],z["state"]) for z in rows]
+    if whole:
+        matches,checks=join.pairs([(x["start_frame"],x["end_frame"]) for x in origins],[(x["start_frame"],x["end_frame"]) for x in targets],max_checks=5_000_000)
+        c.need(len(matches)<=sap_v2.MAX_RELATIONS,"S03 relation budget")
+        relations=[sap_v2._relation(origins[i],targets[k]) for i,k in matches]
+        c.need(all(v is not None for v in relations),"S03 join relation drift")
+    else:
+        c.need(len(rows)*len(targets)<=1000000,"S03 pair budget")
+        relations=[]
+        for ep in origins:
+            for target in targets:
+                rel=sap_v2._relation(ep,target)
+                if rel is not None:
+                    c.need(len(relations)<sap_v2.MAX_RELATIONS,"S03 relation budget")
+                    relations.append(rel)
     features=fr.feature_windows(root,report,rows)
     structure=fr.structure_candidates([x for role,x in events if role=="sections" and x["state"]=="CANDIDATE"])
     for v in structure:
@@ -94,6 +109,7 @@ def derive(root,plan_sha,report_sha,schema,*,authorize,verify_receipt):
         unavailable=dict(aligned_vocal="NOT_QUALIFIED_NATIVE_GEOMETRY_ONLY",accompaniment="NOT_QUALIFIED_NO_ALIGNED_STEMS",
             musical_repeat="CANDIDATE_UPSTREAM_GROUP_ONLY" if structure else "NOT_ASSESSED",lyric_alignment="NOT_ASSESSED"),
         status="PARTIAL",acceptedClaims=0)
+    if whole:result["capacity"]=dict(scope="D03_RETAINED_FULL_FEATURE_CANDIDATE",interval_limit=512,join_check_limit=5_000_000,join_checks=checks,relation_limit=sap_v2.MAX_RELATIONS)
     return c.canonical(result)
 
 def render(raw,anchor,record_id,source,native,*,authorize):
