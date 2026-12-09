@@ -1,0 +1,153 @@
+{
+  "format": "audio-kg-r3-adaptive-harmonic-receipt/1",
+  "scope": "R01_FEASIBILITY_DEV_ENGINEERING_ONLY",
+  "prereg": 7547654101,
+  "tested": {
+    "head": "45da69c70a3808376c79f471c434443ba6816b2f",
+    "tree": "7389c697a883b49e746fd7d3ef1d0d767090e94e",
+    "job": "job_01M9D4RVWT003WVNYBBPDNB291",
+    "exit": 0,
+    "tests": 5,
+    "sha256": "de24f2e8294f2227a0fe649434545b83d8e87839716f2225226a43836bef8d77",
+    "file": "v02-r3-cpu-models-376-7546381358/adaptive-harmonic-45da69c7.json",
+    "seconds": 4.419
+  },
+  "synthetic": {
+    "seed": 3769,
+    "cases": 24,
+    "frames": 1416,
+    "reference_pitch_cells": 2360,
+    "comparison": "same fixed semitone frequency grid, 80 multiplicative updates, same framewise cardinality decision; three envelope atoms per pitch vs one",
+    "routes": [
+      {
+        "name": "fixed",
+        "error": 0.47683836310061894,
+        "seconds": 0.16984291598782875,
+        "tp": 1534,
+        "pred": 2494,
+        "f1": 0.6320560362587556
+      },
+      {
+        "name": "adaptive",
+        "error": 0.3743539588792678,
+        "seconds": 0.5627386749110883,
+        "tp": 1534,
+        "pred": 2479,
+        "f1": 0.6340152924157884
+      }
+    ],
+    "by_shape": [
+      [
+        "ordinary",
+        0.29673097290661576,
+        0.2853235030688717,
+        0.7375,
+        0.8805970149253731
+      ],
+      [
+        "steep",
+        0.3230763091450982,
+        0.20525702678073543,
+        0.5454545454545454,
+        0.6
+      ],
+      [
+        "resonant",
+        0.8345275173476587,
+        0.6658205989861106,
+        0.7272727272727273,
+        0.5454545454545454
+      ],
+      [
+        "odd_only",
+        0.453018653003103,
+        0.34101470668135364,
+        0.5454545454545454,
+        0.5492629945694336
+      ]
+    ],
+    "by_mixture": [
+      [
+        "single",
+        0.7261538461538461,
+        0.7712418300653595
+      ],
+      [
+        "weak",
+        0.62619449128724,
+        0.543778801843318
+      ],
+      [
+        "octave",
+        0.5690140845070423,
+        0.6279936136242682
+      ]
+    ]
+  },
+  "real": {
+    "clips": 20,
+    "role_seconds": 155.051625,
+    "unique_audio_seconds": 123.051625,
+    "groups": [
+      {
+        "name": "solo_dev",
+        "clips": 12,
+        "frames": 5649,
+        "fixed_error": 0.7107959478581486,
+        "adaptive_error": 0.6072785082350303,
+        "fixed_cardinality": [
+          391,
+          280,
+          4978
+        ],
+        "adaptive_cardinality": [
+          357,
+          153,
+          5139
+        ]
+      },
+      {
+        "name": "estimated_vocals",
+        "clips": 4,
+        "frames": 1988,
+        "fixed_error": 0.6806122737284822,
+        "adaptive_error": 0.5947671693783495,
+        "fixed_cardinality": [
+          311,
+          88,
+          1589
+        ],
+        "adaptive_cardinality": [
+          300,
+          126,
+          1562
+        ]
+      },
+      {
+        "name": "estimated_residual",
+        "clips": 4,
+        "frames": 1988,
+        "fixed_error": 0.4665652930111367,
+        "adaptive_error": 0.37291876808584334,
+        "fixed_cardinality": [
+          0,
+          52,
+          1936
+        ],
+        "adaptive_cardinality": [
+          0,
+          45,
+          1943
+        ]
+      }
+    ],
+    "scope": "DESCRIPTIVE_ONLY_NO_INDEPENDENT_PITCH_OR_SOURCE_LABELS"
+  },
+  "limitations": [
+    "Envelope bank includes baseline plus steep and resonant templates; more degrees of freedom, not learned physical source-filter separation. Summed atom amplitudes not calibrated against fixed activations.",
+    "Synthetic periodic controls not actual instrument recordings. Reconstruction improvement is not source identity or pitch correctness. Resonant and weak mixtures regress; retain both branches, no adoption.",
+    "Solo DEV recordings are known monophonic singing recording context; 5139/5649 double candidates indicate overprediction risk, not per-frame independent pitch truth. Estimated vocals/residual not source labels.",
+    "No new acquisition, GPU, Gemini, B5, independent reference or production adoption. R01/R02 remain open; FCPE hold unchanged."
+  ],
+  "next": "Avoid more unconstrained dictionary expansion. Prioritize explicit source attribution evidence, monophonic cardinality constraints with independent human or physical reference; candidate generation and selection should be evaluated separately."
+}
