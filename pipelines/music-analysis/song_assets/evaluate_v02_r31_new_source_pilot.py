@@ -19,7 +19,7 @@ def digest(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def exact(p,h):
     b=p.read_bytes();need(sha(b)==h,"exact receipt");return parse(b,4194304)
-def windows(timeline,clock):
+def window_candidates(timeline,clock):
     need(timeline["clock"]==clock and timeline["columns"]["activity"]==["ref","start_frame","end_frame","state","track","flags","label","rms"],"activity geometry")
     r=clock["sample_rate_hz"];n=clock["frame_count"];names=timeline["dictionaries"]["activity"]["4"]
     need(set(names)=={"vocals","bass","drums","other"},"activity roles")
@@ -37,6 +37,10 @@ def windows(timeline,clock):
         v=sum(table[t,"vocals"] for t in range(a,b,r));other=sum(table[t,k] for t in range(a,b,r) for k in names if k!="vocals")
         candidates.append((v/max(other,1e-8),a,b))
     need(len(candidates)>=2,"insufficient activity windows")
+    return candidates
+
+def windows(timeline,clock):
+    candidates=window_candidates(timeline,clock)
     low=min(candidates,key=lambda x:(x[0],x[1]));high=min((x for x in candidates if x!=low),key=lambda x:(-x[0],x[1]))
     return [{"native_frames":[a,b],"activity_ratio":v,"selection":name} for name,(v,a,b) in (("LOW_ESTIMATED_ACTIVITY",low),("HIGH_ESTIMATED_ACTIVITY",high))]
 def scan(w):
@@ -58,7 +62,7 @@ def scan(w):
         results.append({"ordinal":i,"state":"PARENT_VERIFIED","demand":z,"parent_files":len(base),"provider_state":m["state"]})
         inputs[i]=(parent,base,z,cr[i])
     return results,inputs
-def run(w,out,ordinals=(2,3)):
+def run(w,out,ordinals=(2,3),selection_plan=None):
     need(isinstance(ordinals,tuple) and 1<=len(ordinals)<=4 and len(set(ordinals))==len(ordinals) and set(ordinals)<=set(range(1,21))-{6,20},"bounded ordinal group")
     started=time.monotonic();scan_rows,inputs=scan(w);print("COHORT",len(scan_rows),len(inputs),"DEMANDS",sum(v[2]["requested"] for v in inputs.values()),flush=True)
     root=w.parent.parent
@@ -77,7 +81,7 @@ def run(w,out,ordinals=(2,3)):
             req=w/"v02-r1-e08-a02-native-clock-244/requests"/f"{i:02}.json";rq=exact(req,receipt["request_sha256"]);need(rq["row"]["source_sha256"]==src and rq["membership_sha256"]==MEMBERSHIP,"source request")
             t=time.monotonic();a=subprocess.run([x["ffmpeg"]]+[x["source"] if v=="<source>" else v for v in x["options"]],capture_output=True,check=True,timeout=45)
             need(not a.stderr and len(a.stdout)==x["bytes"]==n*8 and sha(a.stdout)==x["pcm_sha256"],"decoded PCM exact replay")
-            pcm=np.frombuffer(a.stdout,dtype="<f4").reshape(n,2);ws=windows(parse(base["02_TIMELINE_COMPACT.json"],4194304),clock)
+            pcm=np.frombuffer(a.stdout,dtype="<f4").reshape(n,2);ws=windows(parse(base["02_TIMELINE_COMPACT.json"],4194304),clock) if selection_plan is None else selection_plan[i]["selected"]
             for j,v in enumerate(sorted(ws,key=lambda a:a["native_frames"][0])):
                 lo,hi=v["native_frames"];y,recipe=resample_pcm(pcm[lo:hi],r,44100);need(y.shape==(352800,2) and np.isfinite(y).all(),"clip geometry")
                 raw=y.astype("<f4").tobytes();cid=f"e08-{i:02}-{j}"
