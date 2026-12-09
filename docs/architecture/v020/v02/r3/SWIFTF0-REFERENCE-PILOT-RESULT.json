@@ -1,0 +1,143 @@
+{
+  "scope": "R01_FEASIBILITY_R02_DEV_ONLY",
+  "authority": [
+    7546381358,
+    7546382289
+  ],
+  "model": {
+    "version": "0.3.0",
+    "upstream": "d1ba77fe5331310b778ebe126b6cb3656d41d24f",
+    "license": "MIT",
+    "onnx_sha256": "6385e8c2ebc3872e82c9ff5946228de44cd3be77a750ea53698b7dbfe94b0a22",
+    "git_blob": "3619f9ab7ad7c852b995550c74d971be236225d7",
+    "bytes": 135090,
+    "wheel_sha256": "d7240c7c94b1d3e8f0e0cd2701b79be89a0f23a19cd5f944895a6518ecad72f3",
+    "paper_version": "0.1.x distinct"
+  },
+  "runtime": {
+    "directory": "v02-r3-cpu-models-376-7546381358",
+    "venv": "venv",
+    "system_site_packages": true,
+    "shared_environment_mutated": false,
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "onnxruntime": "1.32.0",
+    "scipy": "1.17.0",
+    "scipy_wheel_sha256": "6680f2dfd4f6182e7d6db161344537da644d1cf85cf293f015c60a17ecf08752",
+    "install_job": "job_01M9D1TJS800PFDXFDBEVR66G1",
+    "exit": 0,
+    "pip_check": "PASS",
+    "wheel_manifest": "wheel-manifest.json"
+  },
+  "adapter": {
+    "head": "6e37dae5bf2cfd8ce97f10b1ea7616c1bb478ce6",
+    "tree": "dc3949ee3afee113267221f0f31bfffc4510afaa",
+    "failed_job": "job_01M9D246V600KCCRYEGVMXB95R",
+    "failure": "missing scipy after 3/3 unit tests",
+    "job": "job_01M9D25AYZ00S832M8KCPZBS9F",
+    "exit": 0,
+    "tests": 3,
+    "frames": 4000,
+    "seconds": 1.336,
+    "sha256": "f732f596a70bef694bd4eb745bbb3fc691e4a8322ac119e6d355311119f1d26b",
+    "voiced_by_clip": [
+      [
+        "08-024",
+        0,
+        208
+      ],
+      [
+        "08-040",
+        308,
+        105
+      ],
+      [
+        "05-170",
+        215,
+        183
+      ],
+      [
+        "05-155",
+        397,
+        39
+      ]
+    ],
+    "scope": "ENGINEERING_ONLY_NO_LABELS"
+  },
+  "reference": {
+    "records": [
+      1442513,
+      7061507
+    ],
+    "license": "CC BY 4.0",
+    "index_job": "job_01M9D1X3VA004FABGY0J30DM61",
+    "file_entries": [
+      15642,
+      43013
+    ],
+    "failed_jobs": [
+      "job_01M9D1ZE3G00DZNZN1R7G1QRVA",
+      "job_01M9D20N860048VCKVWDVYNWF7",
+      "job_01M9D223DC00HJFCF57WF08DAE"
+    ],
+    "failure": "v1.2 ZIP member offset outside archive; guessed offset did not verify local header",
+    "job": "job_01M9D261F600CBAZKZQM7Y5B88",
+    "exit": 0,
+    "audio_archive": "VocalSet11.zip",
+    "match": "basename, size, CRC32 match v1.2 index; extracted member SHA256; whole archive MD5 not verified",
+    "manifest": "reference-pilot-v11/manifest.json",
+    "sha256": "2074a4133ac7e3909bbb736fcacaedbb35a4900e88605431b832f6e0e3ec53ad",
+    "singers": [
+      "f1",
+      "f2",
+      "m1",
+      "m2"
+    ],
+    "clips": 4,
+    "members": 12,
+    "split": "DEV",
+    "new_independently_qualified": 0
+  },
+  "dev": {
+    "job": "job_01M9D28X0D006KGBS97YSNHHQ1",
+    "exit": 0,
+    "sha256": "62eb5af14d2f7d35f36525186d5b65090d85fe20077a6f3abe07ed147ced3525",
+    "audio_seconds": 34.8374375,
+    "positions": 1074,
+    "voiced": 940,
+    "unvoiced": 134,
+    "pyin": {
+      "detected": 874,
+      "false_voiced": 69,
+      "rpa": 825,
+      "rca": 825,
+      "correct_unvoiced": 65,
+      "seconds": 13.515042501996504
+    },
+    "swift": {
+      "detected": 936,
+      "false_voiced": 14,
+      "rpa": 866,
+      "rca": 866,
+      "correct_unvoiced": 120,
+      "seconds": 0.602802317996975
+    },
+    "clock": "pYIN unpadded 2048/512; nearest raw1 <=192 samples; Swift <=128 samples; no reuse",
+    "scope": "DEVELOPMENT_ONLY_NO_INDEPENDENT_ACCURACY",
+    "runner": "source job uses upstream SwiftF0 directly; adapter separately tested on retained audio"
+  },
+  "fcpe": {
+    "revision": "aeec888cd3eecd9a350945205a86340ef9293548",
+    "weight": "DDSP_200k.pt",
+    "sha256": "8544427eebbf2baef6213cc9a05057e46961617a8e5bd96975a0d42da6a09059",
+    "bytes": 43362881,
+    "license": "CC-BY-NC-SA-4.0",
+    "disposition": "HOLD_COMMERCIAL_SCOPE_UNRESOLVED; not downloaded or executed; previous bundled weights separate"
+  },
+  "limitations": [
+    "Four belt scales only; annotation provenance/variants and training exposure unresolved; no independent acceptance.",
+    "Pitch model detects instruments too; suspected guitar 05-170 has 215/500 voiced on estimated vocal stem.",
+    "Different runtime and first-call warmup affect wall-time comparison.",
+    "No GPU, Gemini, B5 or production adoption. R01/R02 remain open."
+  ]
+}
