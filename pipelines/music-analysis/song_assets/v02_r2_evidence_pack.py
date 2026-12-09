@@ -1,0 +1,164 @@
+"""R2 B03: lossless native-frame candidate evidence pack.
+
+Inputs are already retained and source-bound. No audio decode, provider call,
+claim promotion, or tool execution. Caller supplies trusted exact catalog and
+manifest/receipt pins; this module does not issue permission.
+"""
+import math
+import json
+from v02_r2_knowledge_context import canonical,sha,pilot_context,require
+from r03q_combined import DIMENSIONS
+from v02_r2_capability_catalog import evidence_route
+
+VALUE_FIELDS={
+ "activity":("label","rms"),
+ "beats":("bar_index","bpm","downbeat","index"),
+ "chords":("label","label_state","score","vocabulary"),
+ "notes":("f0_hz","midi","pitch_curve_asset_id","velocity"),
+}
+COMMON=("ref","start_frame","end_frame","state","track","flags")
+COLUMNS={k:COMMON+v for k,v in VALUE_FIELDS.items()}
+COLUMNS["intervals"]=("ref","start_frame","end_frame","kind","state","flags")
+PREFIX={"activity":"A","beats":"B","chords":"H","notes":"N","intervals":"I"}
+EVENT_KEYS={"id","start_frame","end_frame","start_s","end_s","state","track","flags","value"}
+INTERVAL_KEYS={"id","start_frame","end_frame","start_s","end_s","kind","state","flags"}
+
+def clock_check(clock):
+    require(clock.get("kind")=="DECODED_SOURCE_FRAME" and clock.get("interval_semantics")=="HALF_OPEN"
+        and type(clock.get("frame_count")) is int and clock["frame_count"]>0
+        and type(clock.get("sample_rate_hz")) is int and clock["sample_rate_hz"]>0
+        and type(clock.get("source_channels")) is int and clock["source_channels"]>0,"native clock")
+def span(clock,k,s,e):
+    require(type(s) is int and 0<=s<clock["frame_count"],"start frame")
+    require((k=="beats" and e is None) or (k!="beats" and type(e) is int and s<e<=clock["frame_count"]),"end frame")
+def seconds(clock,f):return None if f is None else round(f/clock["sample_rate_hz"],3)
+
+def encode(t):
+    require(set(t)=={"clock","event_streams","interval_candidates","notes","pilot_id"},"timeline shape")
+    clock=t["clock"];clock_check(clock)
+    require(set(t["event_streams"])==set(VALUE_FIELDS),"stream inventory")
+    require(isinstance(t["notes"],str) and isinstance(t["pilot_id"],str) and t["pilot_id"],"timeline metadata")
+    out={"format":"audio-kg-r2-compact-timeline/1","clock":clock,"pilot_id":t["pilot_id"],"notes":t["notes"],
+         "columns":{k:list(v) for k,v in COLUMNS.items()},"dictionaries":{},"events":{},"intervals":[]}
+    aliases={};ids=set()
+    for k in COLUMNS:
+        rows=t["interval_candidates"] if k=="intervals" else t["event_streams"][k]
+        require(isinstance(rows,list),"stream rows")
+        dictionaries={str(i):[] for i in (3,4,5)}
+        lookup={i:{} for i in dictionaries}
+        packed=[]
+        for n,r in enumerate(rows,1):
+            require(set(r)==(INTERVAL_KEYS if k=="intervals" else EVENT_KEYS),"row shape")
+            oid=r["id"];ref=PREFIX[k]+str(n)
+            require(isinstance(oid,str) and oid and oid not in ids,"duplicate timeline id")
+            ids.add(oid);aliases[ref]=oid
+            s,e=r["start_frame"],r["end_frame"];span(clock,k,s,e)
+            require(r["start_s"]==seconds(clock,s) and r["end_s"]==seconds(clock,e),"seconds/native frame drift")
+            require(isinstance(r["state"],str) and isinstance(r["flags"],list),"state/flags")
+            if k=="intervals":
+                row=[ref,s,e,r["kind"],r["state"],r["flags"]]
+            else:
+                require(set(r["value"])==set(VALUE_FIELDS[k]),"event value shape")
+                row=[ref,s,e,r["state"],r["track"],r["flags"]]+[r["value"][x] for x in VALUE_FIELDS[k]]
+            require(isinstance(row[3],str) and isinstance(row[4],str),"categorical value")
+            for i in dictionaries:
+                j=int(i);v=row[j];key=canonical(v)
+                if key not in lookup[i]:
+                    lookup[i][key]=len(dictionaries[i]);dictionaries[i].append(v)
+                row[j]=lookup[i][key]
+            packed.append(row)
+        out["dictionaries"][k]=dictionaries
+        if k=="intervals":out["intervals"]=packed
+        else:out["events"][k]=packed
+    require(not ids.intersection(aliases),"alias collision")
+    alias={"format":"audio-kg-r2-timeline-alias-map/1","aliases":aliases,"compact_sha256":sha(canonical(out)),
+           "original_canonical_sha256":sha(canonical(t))}
+    require(decode(out,alias)==t and canonical(decode(out,alias))==canonical(t),"timeline roundtrip")
+    return out,alias
+
+def decode(c,a):
+    require(c.get("format")=="audio-kg-r2-compact-timeline/1" and a.get("format")=="audio-kg-r2-timeline-alias-map/1"
+        and a.get("compact_sha256")==sha(canonical(c)),"compact binding")
+    require(c["columns"]=={k:list(v) for k,v in COLUMNS.items()} and set(c["events"])==set(VALUE_FIELDS)
+        and set(c["dictionaries"])==set(COLUMNS),"compact schema")
+    clock=c["clock"];clock_check(clock);aliases=a["aliases"]
+    require(isinstance(aliases,dict) and all(isinstance(v,str) and v for v in aliases.values())
+            and len(set(aliases.values()))==len(aliases),"alias map")
+    seen=set();t={"clock":clock,"pilot_id":c["pilot_id"],"notes":c["notes"],"event_streams":{},"interval_candidates":[]}
+    for k,cols in COLUMNS.items():
+        rows=c["intervals"] if k=="intervals" else c["events"][k]
+        d=c["dictionaries"][k];require(set(d)=={"3","4","5"} and all(isinstance(x,list) for x in d.values()),"dictionary schema")
+        target=[]
+        for n,packed in enumerate(rows,1):
+            require(isinstance(packed,list) and len(packed)==len(cols),"compact row width")
+            row=list(packed);ref,s,e=row[:3]
+            require(ref==PREFIX[k]+str(n) and ref in aliases and ref not in seen,"alias reference")
+            seen.add(ref);span(clock,k,s,e)
+            for i,values in d.items():
+                j=int(i);v=row[j];require(type(v) is int and 0<=v<len(values),"dictionary index");row[j]=values[v]
+            require(isinstance(row[3],str) and isinstance(row[4],str) and isinstance(row[5],list),"decoded categories")
+            r={"id":aliases[ref],"start_frame":s,"end_frame":e,"start_s":seconds(clock,s),"end_s":seconds(clock,e)}
+            if k=="intervals":r.update(kind=row[3],state=row[4],flags=row[5])
+            else:r.update(state=row[3],track=row[4],flags=row[5],value=dict(zip(VALUE_FIELDS[k],row[6:])))
+            target.append(r)
+        if k=="intervals":t["interval_candidates"]=target
+        else:t["event_streams"][k]=target
+    require(seen==set(aliases) and a.get("original_canonical_sha256")==sha(canonical(t)),"roundtrip digest")
+    return t
+
+def remap(x,mapping):
+    # Only exact IDs, never substring replacements or invented references.
+    if isinstance(x,str):return mapping.get(x,x)
+    if isinstance(x,list):return [remap(v,mapping) for v in x]
+    if isinstance(x,dict):
+        y={mapping.get(k,k):remap(v,mapping) for k,v in x.items()}
+        require(len(y)==len(x),"reference key collision");return y
+    return x
+
+def acoustic_geometry(a,clock):
+    require(a["clock"]==clock,"acoustic clock")
+    rate=clock["sample_rate_hz"];frames=clock["frame_count"]
+    rows=a["one_second_windows"]
+    require(len(rows)==(frames+rate-1)//rate,"acoustic window count")
+    for i,r in enumerate(rows):
+        require(type(r["start_frame"]) is int and type(r["end_frame"]) is int
+                and r["start_frame"]==i*rate and r["end_frame"]==min((i+1)*rate,frames),"acoustic window geometry")
+        require(all(type(r.get(k)) in (float,int) and math.isfinite(r[k]) for k in ("rms_dbfs","sample_peak_dbfs")),"acoustic finite")
+    tail=frames%rate
+    require(a["last_partial_window"]==(rows[-1] if tail else None),"acoustic tail window")
+    return {"windows":len(rows),"tail_frames":tail}
+
+def build_pack(*,evidence_raw,timeline_raw,manifest_raw,manifest_sha256,acoustics_raw,receipt_raw,receipt_sha256,catalog):
+    require(sha(manifest_raw)==manifest_sha256,"manifest pin")
+    m=json.loads(manifest_raw);e=json.loads(evidence_raw);t=json.loads(timeline_raw);a=json.loads(acoustics_raw)
+    for name,raw in (("01_EVIDENCE.json",evidence_raw),("02_TIMELINE.json",timeline_raw)):
+        matches=[x for x in m["files"] if x["name"]==name]
+        require(len(matches)==1 and matches[0]["bytes"]==len(raw) and matches[0]["sha256"]==sha(raw),"input file pin")
+    i=e["identity"];require(i==m["pilot"] and t["pilot_id"]==i["pilot_id"] and t["clock"]==i["native_clock"],"evidence identity")
+    context=pilot_context(evidence_raw,manifest_raw,expected_manifest_sha256=manifest_sha256,
+        acoustics_raw=acoustics_raw,acoustics_receipt_raw=receipt_raw,expected_acoustics_receipt_sha256=receipt_sha256)
+    geometry=acoustic_geometry(a,t["clock"])
+    compact,alias=encode(t);mapping={v:k for k,v in alias["aliases"].items()}
+    mapped=remap(e,mapping);require(remap(mapped,alias["aliases"])==e,"evidence reference roundtrip")
+    require(catalog.get("format")=="audio-kg-v02-r2-capability-projection/1" and catalog.get("acceptedClaims")==0
+            and catalog.get("dispatch_authorized") is False,"catalog scope")
+    routes={}
+    for dim in DIMENSIONS:
+        r=evidence_route(catalog,dim)
+        routes[dim]={"state":r["status"],"qualification":"CANDIDATE_ROUTE_NOT_EXECUTED",
+            "capability_ids":[x["id"] for x in r["capabilities"]],
+            "context_state":context["dimensions"][dim]["state"]}
+    # Existing algorithm/source provenance remains in evidence, not inferred from B01 routes.
+    bundle={"01_EVIDENCE.json":canonical(mapped),"02_TIMELINE_COMPACT.json":canonical(compact),
+            "06_MEASURED_ACOUSTICS.json":acoustics_raw,"07_KNOWLEDGE_CONTEXT.json":canonical(context),
+            "08_CAPABILITY_ROUTES.json":canonical(routes)}
+    index={"format":"audio-kg-r2-evidence-pack/1","source_sha256":i["source_sha256"],"pilot_id":i["pilot_id"],
+           "clock":t["clock"],"original_manifest_sha256":manifest_sha256,"original_timeline_sha256":sha(timeline_raw),
+           "original_evidence_sha256":sha(evidence_raw),"acoustics_receipt_sha256":receipt_sha256,
+           "private_alias_sha256":sha(canonical(alias)),"catalog_sha256":sha(canonical(catalog)),
+           "files":[{"name":k,"bytes":len(v),"sha256":sha(v)} for k,v in sorted(bundle.items())],
+           "event_counts":{k:len(v) for k,v in t["event_streams"].items()},
+           "interval_candidates":len(t["interval_candidates"]),"acoustic_geometry":geometry,
+           "permission_scope":m["permission_scope"],"independent_accuracy":"NOT_ASSESSED",
+           "acceptedClaims":0,"canonical_import":False,"dispatch_authorized":False}
+    return {"files":bundle,"private_alias":alias,"index":index}
