@@ -1,0 +1,67 @@
+{
+  "format": "audio-kg-r31-mixture-consistency-dev-receipt/1",
+  "scope": "LOCAL_EXACT_BLOB_UNIT_AND_SYNTHETIC_CONTROLS_ONLY",
+  "prereg": 7556266457,
+  "implementation": {
+    "head": "cd121715646be0a9830ae676f319a2e2825dbcf6",
+    "tree": "66d6f97dc45c65ef87f14892ffb48097fe74db1f",
+    "module_blob": "07977ca03009778328e7234b45aa4528d94c2650",
+    "test_blob": "30bc9fd555c63c5e96051c9bf8dca6fadf390276",
+    "reference": "Wisdom et al. ICASSP 2019, Differentiable Consistency Constraints for Improved Deep Speech Enhancement, arXiv:1811.08521",
+    "scope": "two-role 44.1kHz stereo <=30s, baseline residual RMS, one-second native 44.1k support, whole-clip six frequency bands, original/preserve vocal/equal/TF power projection. Power proxy not learned variance. Candidate only."
+  },
+  "tested": {
+    "environment": "ChatGPT isolated container; NumPy 2.3.5, SciPy 1.17.0; git hash-object equals both exact GitHub blobs",
+    "unit_tests": 7,
+    "passed": 7,
+    "unit_seconds": 0.021,
+    "control_cpu_seconds": 0.208078043,
+    "control_recipe": "2s 44100Hz stereo AM350Hz vocal-like sinusoid and 1750Hz other sinusoid; injected 0.04 amplitude frequency-specific error. Known synthetic source truth only; no real voice identity.",
+    "cases": [
+      {
+        "case": "vocal_error",
+        "original": 0.02,
+        "preserve_vocal": 0.0282842712474619,
+        "equal": 0.01414213562373095,
+        "tf_power": 0.000060054390741980145,
+        "baseline_mix_relative_rms": 0.13969755912145299
+      },
+      {
+        "case": "other_error",
+        "original": 0.019999999999999993,
+        "preserve_vocal": 8.012506871166855e-18,
+        "equal": 0.014142135623730945,
+        "tf_power": 0.0000932714306388125,
+        "baseline_mix_relative_rms": 0.13969755912145293
+      },
+      {
+        "case": "equal_error",
+        "original": 0.01414213562373095,
+        "preserve_vocal": 0.01414213562373095,
+        "equal": 9.424975677784073e-18,
+        "tf_power": 0.01380264171629403,
+        "baseline_mix_relative_rms": 0.13969755912145299
+      },
+      {
+        "case": "cancelling_error",
+        "original": 0.0282842712474619,
+        "preserve_vocal": 0.0282842712474619,
+        "equal": 0.0282842712474619,
+        "tf_power": 0.0282842712474619,
+        "baseline_mix_relative_rms": 8.011681804624681e-17
+      }
+    ],
+    "metric": "joint role waveform RMS error against known synthetic reference; not SI-SDR or music-source accuracy",
+    "projected_mix_relative_rms_all_controls": 0
+  },
+  "source_actual": {
+    "state": "BLOCKED_BEFORE_START",
+    "reason": "Source Gateway execute request was blocked by safety check; no source job ID or execution result. Real E08-04/13 same-source observer prepared but not executed. Do not claim real audio, per-band actual diagnostics, timbre improvement or source tests."
+  },
+  "disposition": "NO_CHANGE_DEFAULT; all correction routes DEV candidates, diagnostic module local unit-qualified only. Mixture closure cannot establish separation accuracy; cancelling errors remain undetectable, preserve-vocal may worsen other stem, equal can be best for equal error, TF proxy useful only in disjoint-band controls. No universal winner.",
+  "limits": [
+    "No actual real song/independent reference result this turn. 165 prior source test records unchanged; 7 additional distinct tests passed isolated container only (172 total distinct with environment separation). No automatic retry of blocked request, no external transfer, GPU or Gemini use. Original fixed E08 18 valid and 06/20 retained failures unchanged.",
+    "Band diagnostic is baseline residual versus mixture; compare records whole-role change RMS, not measured formant/voice spectral descriptor changes. Source observer exact-hash verification and scratch release still require actual execution; no normal scheduler or production adoption."
+  ],
+  "next": "Actual E08-04/13 replay of prepared evaluator on authorized source worker, then compare existing professional resonance/envelope descriptors before/after corrections only if relevant. Preserve original baseline. Prioritize source quality and acoustic reliability, natural phoneme alignment and vowel-conditioned timbre with appropriate references; semantic explanation by Gemini only."
+}
