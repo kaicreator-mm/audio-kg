@@ -29,7 +29,35 @@ SPECS={
 "R10-CEPSTRAL":("Pair","r10_timbre_pair","shared spectrum/grid","cepstral change"),
 "R11-ALIGNMENT":("observe","r11_alignment","whole/production/timbre","candidate alignment"),
 }
+# Routes are candidate evidence applicability, not a claim of semantic accuracy.
+DIMENSION_ROUTES={
+"composition":("CQT-FIXED","R6-PYIN","R6-SPECTRAL-PITCH","R9-HISTOGRAM","RECURRENCE-SEQUENCES"),
+"harmony":("CQT-FIXED","STFT","ADAPTIVE-CQT","R9-HISTOGRAM","R9-TRANSITION"),
+"rhythm":("LIBROSA-PULSE","R5-MULTIBAND-PULSE","HPSS"),
+"lyrics":(),
+"lyric_melody":("R6-PYIN","R6-SPECTRAL-PITCH"),
+"vocal":("R6-PYIN","R6-SPECTRAL-PITCH"),
+"arrangement":("HPSS","MIX-ENERGY","R10-BAND-JS","R10-CEPSTRAL"),
+"structure":("WHOLE-RECURRENCE","MIX-ENERGY","RECURRENCE-SEQUENCES","RECURRENCE-TEMPORAL","R7-NOVELTY","R11-ALIGNMENT"),
+"production":("R8-RMS","R8-FREQWEIGHT","R10-BAND-JS","R10-CEPSTRAL"),
+"style":("R9-HISTOGRAM","R9-TRANSITION","R10-BAND-JS","R10-CEPSTRAL","R11-ALIGNMENT"),
+"overall":(),
+}
 PREFIX="R82-EVAL-"
+
+def static_imports(tree):
+    names=set()
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Import):
+            names.update(x.name for x in n.names)
+        elif isinstance(n,ast.ImportFrom):
+            names.add("."*n.level+(n.module or ""))
+    return sorted(names)
+
+def test_methods(tree):
+    return sorted(n.name+"."+m.name for n in tree.body if isinstance(n,ast.ClassDef)
+                  for m in n.body if isinstance(m,ast.FunctionDef) and m.name.startswith("test_"))
+
 def blob(raw):
     return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
 
@@ -74,8 +102,12 @@ def build(root,exact_blobs):
             actual=blob(read(root,p))
             if exact_blobs.get(p)!=actual: raise ValueError("asset drift: "+p)
             bindings[p]=actual
-        if entry not in {n.name for n in ast.parse(read(root,path)).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}:
-            raise ValueError("missing entry")
+        source_ast=ast.parse(read(root,path))
+        nodes=[n for n in source_ast.body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name==entry]
+        if len(nodes)!=1: raise ValueError("missing or ambiguous entry")
+        node=nodes[0]
+        tests=test_methods(ast.parse(read(root,suite_path(suite))))
+        if not tests: raise ValueError("missing test methods")
         refs=[{"set_id":k,"receipt_sha256":sets[k]["receipt"],
                "historical_heads":[sets[k]["exact_head"]] if sets[k].get("exact_head") else sets[k].get("input_heads",[])}
               for k in row["observations"] if k in sets]
@@ -83,15 +115,21 @@ def build(root,exact_blobs):
             raise ValueError("unbound evidence")
         if row["status"]!="LIMITED": raise ValueError("qualification drift")
         out[key]={"id":key,"qualification":"LIMITED","registry_blob":REGISTRY_BLOB,
-                  "source_locator":path,"entry":entry,"asset_blobs":bindings,"test_suite":suite,
+                  "source_locator":path,"entry":entry,"source_lines":[node.lineno,node.end_lineno],
+                  "asset_blobs":bindings,"test_suite":suite,"test_methods":tests,
+                  "test_scope":"SUITE_LOCATOR_NOT_FULL_COVERAGE",
                   "inputs":inputs,"outputs":outputs,"tool":row.get("tool","UNKNOWN"),
                   "version":row.get("version","UNKNOWN"),"linked_capability":row.get("linked_capability"),
                   "scope":row.get("scope") or "SEE_HISTORICAL_RECORD","appropriate":row.get("appropriate","UNKNOWN"),
                   "limitations":row["limitations"],"cost":row.get("cost","UNKNOWN"),
-                  "rights":"UNKNOWN_NO_NEW_USE","dependencies":"SEE_EXACT_IMPLEMENTATION",
+                  "rights":"UNKNOWN_NO_NEW_USE","dependencies":{"static_imports":static_imports(source_ast),
+                  "runtime_transitive_and_versions":"UNKNOWN_UNLESS_HISTORICALLY_PINNED"},
+                  "dimensions":[d for d,keys in DIMENSION_ROUTES.items() if key[len(PREFIX):-2] in keys],
                   "historical_evidence":refs,"unmapped_observation_keys":sorted(set(row["observations"])-set(sets)),
                   "consumers":["B03","C03"],"independent_accuracy":"NOT_ASSESSED",
                   "dispatch_authorized":False,"acceptedClaims":0}
+    if set().union(*(set(v) for v in DIMENSION_ROUTES.values()))!=set(SPECS):
+        raise ValueError("route inventory drift")
     combined={}
     for key,row in combos.items():
         if row["status"]!="LIMITED" or not row["members"] or not set(row["members"])<=set(out):
@@ -104,3 +142,22 @@ def build(root,exact_blobs):
 def for_consumer(catalog,consumer):
     if consumer not in ("B03","C03"): raise ValueError("unsupported consumer")
     return [x for x in catalog["capabilities"].values() if consumer in x["consumers"]]
+
+def evidence_route(catalog,dimension):
+    """Narrow B03 evidence candidates; an empty route is explicit abstention.
+    No call authorization, no lyrics/style truth from signal proxies.
+    """
+    if dimension not in DIMENSION_ROUTES: raise ValueError("unknown dimension")
+    rows=[catalog["capabilities"][PREFIX+k+"-1"] for k in DIMENSION_ROUTES[dimension]]
+    if any(dimension not in x["dimensions"] or x["dispatch_authorized"] for x in rows):
+        raise ValueError("route drift")
+    return {"dimension":dimension,"status":"LIMITED_CANDIDATES" if rows else "NO_DETERMINISTIC_ROUTE",
+            "capabilities":rows,"dispatch_authorized":False,"independent_accuracy":"NOT_ASSESSED"}
+
+def feedback_target(catalog,capability_id):
+    """C03 exact target only; no fuzzy match, execution or automatic adoption."""
+    if capability_id not in catalog["capabilities"]: raise ValueError("unknown capability")
+    x=catalog["capabilities"][capability_id]
+    if x["dispatch_authorized"] or x["qualification"]!="LIMITED":
+        raise ValueError("qualification drift")
+    return x

@@ -1,6 +1,6 @@
 import copy,json,os,tempfile,unittest
 from pathlib import Path
-from v02_r2_capability_catalog import REGISTRY,build,for_consumer
+from v02_r2_capability_catalog import REGISTRY,build,for_consumer,evidence_route,feedback_target,DIMENSION_ROUTES
 
 class Catalog(unittest.TestCase):
     @classmethod
@@ -42,3 +42,25 @@ class Catalog(unittest.TestCase):
         for c in self.c["combinations"].values():
             self.assertTrue(set(c["members"])<=set(self.c["capabilities"]))
             self.assertFalse(c["dispatch_authorized"])
+
+    def test_exact_source_and_suite_locators(self):
+        for x in self.c["capabilities"].values():
+            start,end=x["source_lines"]
+            self.assertTrue(0<start<=end)
+            self.assertTrue(x["test_methods"])
+            self.assertTrue(x["dependencies"]["static_imports"])
+            self.assertEqual(x["test_scope"],"SUITE_LOCATOR_NOT_FULL_COVERAGE")
+    def test_narrow_routes(self):
+        self.assertEqual(len(DIMENSION_ROUTES),11)
+        for d in DIMENSION_ROUTES:
+            r=evidence_route(self.c,d)
+            self.assertFalse(r["dispatch_authorized"])
+            self.assertTrue(all(d in x["dimensions"] for x in r["capabilities"]))
+        self.assertEqual(evidence_route(self.c,"lyrics")["status"],"NO_DETERMINISTIC_ROUTE")
+        self.assertEqual(evidence_route(self.c,"overall")["capabilities"],[])
+        self.assertEqual(len(evidence_route(self.c,"harmony")["capabilities"]),5)
+        with self.assertRaises(ValueError):evidence_route(self.c,"invalid")
+    def test_exact_feedback_target(self):
+        for key in self.c["capabilities"]:
+            self.assertEqual(feedback_target(self.c,key)["id"],key)
+        with self.assertRaises(ValueError):feedback_target(self.c,"pitch")
