@@ -12,6 +12,20 @@ from v02_r2_semantic_exchange import schema
 from v02_r2_evidence_pack import acoustic_geometry
 
 VERSION="audio-kg-r2-integrated-policy/1"
+def pre_dispatch_route(pack,*,expected_index_sha256):
+    """For a newly prepared song, explicitly no prior provider feedback.
+    This is not an execution receipt or provider permission. The ordinary
+    feedback route is evaluated only once a valid return exists.
+    """
+    i=pack["index"];require(sha(canonical(i))==expected_index_sha256 and i["files"]==pins(pack["files"]),"pre-dispatch pack pin")
+    require(i["dispatch_authorized"] is False and i["acceptedClaims"]==0,"pre-dispatch scope")
+    raw=pack["files"]["06_MEASURED_ACOUSTICS.json"];a=json.loads(raw)
+    require(a["source_sha256"]==i["source_sha256"] and a["clock"]==i["clock"],"pre-dispatch source clock")
+    p={"format":"audio-kg-r2-pre-dispatch-route/1","source_sha256":i["source_sha256"],"clock":i["clock"],"pcm_sha256":a["pcm_sha256"],
+        "baseline_sha256":sha(raw),"state":"NO_CHANGE","reason":"NO_PRIOR_RETURN","route":None,"dispatch_authorized":False,"acceptedClaims":0}
+    result={"plan_sha256":sha(canonical(p)),"state":"NO_CHANGE","reason":"NO_PRIOR_RETURN","acceptedClaims":0,"execution":"NOT_RUN"}
+    return p,result
+
 def compose(pack,catalog,diagnostic,route,route_result,*,expected_index_sha256,expected_diagnostic_sha256,expected_route_sha256,expected_route_result_sha256,task_id):
     require(sha(canonical(pack["index"]))==expected_index_sha256 and sha(canonical(diagnostic))==expected_diagnostic_sha256
         and sha(canonical(route))==expected_route_sha256 and sha(canonical(route_result))==expected_route_result_sha256,"exact composition pins")
@@ -47,7 +61,10 @@ def compose(pack,catalog,diagnostic,route,route_result,*,expected_index_sha256,e
         adaptive="NO_CHANGE_NO_DISTINCT_BOUNDARY"
     else:
         require(route["state"]=="NO_CHANGE","unknown route")
-        adaptive="NO_CHANGE_NO_QUALIFIED_REQUEST"
+        if route["reason"]=="NO_PRIOR_RETURN":
+            require(route["format"]=="audio-kg-r2-pre-dispatch-route/1" and route_result["execution"]=="NOT_RUN","pre-dispatch route scope")
+            adaptive="NO_CHANGE_NO_PRIOR_RETURN"
+        else:adaptive="NO_CHANGE_NO_QUALIFIED_REQUEST"
     receipt={"format":"audio-kg-r2-composed-acoustics-receipt/1","source_sha256":i["source_sha256"],"original_acoustics_sha256":sha(old["06_MEASURED_ACOUSTICS.json"]),
         "original_receipt_sha256":i["acoustics_receipt_sha256"],"diagnostic_sha256":expected_diagnostic_sha256,"composed_acoustics_sha256":sha(ac),"acceptedClaims":0}
     kg=json.loads(old["07_KNOWLEDGE_CONTEXT.json"]);kg["supplement_pins"]={"acoustics_sha256":sha(ac),"acoustics_receipt_sha256":sha(canonical(receipt))}
@@ -65,7 +82,7 @@ def compose(pack,catalog,diagnostic,route,route_result,*,expected_index_sha256,e
     anchor=copy.deepcopy(c["request"]["anchor"]);anchor.update(compiler=VERSION,inventory_sha256=sha(canonical(inv)),adaptive_default=adaptive)
     req=sha(canonical(anchor));prompt=f["12_PROMPT.txt"].decode();require(prompt.count(c["request"]["request_sha256"])==1,"request echo")
     prompt=prompt.replace(c["request"]["request_sha256"],req)
-    prompt+="\nE02诊断证据：ACOUSTICS:full_scale_run_diagnostics 是解码后逐声道绝对幅值>=1的连续段统计；逐秒窗含各声道计数。不可用任意连续帧阈值证明硬削波、母带意图或乐器失真原因。结构补充候选在已评估范围没有新增边界，不自动重复运行。\n"
+    prompt+="\nE02诊断证据：ACOUSTICS:full_scale_run_diagnostics 是解码后逐声道绝对幅值>=1的连续段统计；逐秒窗含各声道计数。不可用任意连续帧阈值证明硬削波、母带意图或乐器失真原因。结构补充候选不作为默认重复计算；如后续存在有效反馈，按适用范围与独立验证决定。\n"
     f.update({"10_RESPONSE_SCHEMA.json":canonical(schema(task_id,idx["source_sha256"],req,clock)),"11_EVIDENCE_INVENTORY.json":canonical(inv),"12_PROMPT.txt":prompt.encode()})
     require(len(f["12_PROMPT.txt"])<=anchor["max_prompt_bytes"],"prompt budget")
     request={"format":"audio-kg-r2-compiled-request/1","anchor":anchor,"request_sha256":req,"files":pins(f),
