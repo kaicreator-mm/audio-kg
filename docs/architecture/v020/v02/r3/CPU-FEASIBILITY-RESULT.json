@@ -1,0 +1,88 @@
+{
+  "format": "audio-kg-r3-cpu-feasibility/1",
+  "scope": "R01_FEASIBILITY_ONLY",
+  "task": 376,
+  "base": "0aa6367fca096afca4f7c848c664c5aee305749b",
+  "first": {
+    "head": "78efd28f4199ab9b0e9763e07fa8c4b514982d4a",
+    "tree": "e744b541cc279bd386b255766544653a0633f951",
+    "job": "job_01M9CZXJB400R4QGYYAJ0DTGDT",
+    "exit": 0,
+    "tests": 17,
+    "synthetic": "611d1e79ceba76a38a31f60c9ce7a47ed28dc71ee9b6996d86f46d6fbf5f6a24",
+    "smoke": "4bc983de16725ed07559c98dcbbb33fac72e31d7da6936c8296611693c8949a2",
+    "synthetic_seconds": 0.379,
+    "smoke_seconds": 1.227
+  },
+  "fixed": {
+    "head": "01ae282b51bd072b79fa5768699077082bc430cb",
+    "tree": "a74ab49dcaecbfaa3089b1cb1edf9584f2daa950",
+    "job": "job_01M9D00F09009YXVG8PDWHHHS1",
+    "exit": 0,
+    "tests": 18,
+    "synthetic": "c9f2174c1df24e229ebf188f372a4678372145691c804aa73599ba511d62b2da",
+    "smoke": "c1513e5e5802e39f71d12c972070de419d83c5cdbdf177712926e5d783ff53f7",
+    "synthetic_seconds": 0.403,
+    "smoke_seconds": 0.848
+  },
+  "runtime": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "cpu_threads": 1,
+    "gpu": false
+  },
+  "benchmark": {
+    "seed": 376,
+    "tf_cases": 27,
+    "tf_frames": 1593,
+    "tf_valid": 1593,
+    "nmf_cases": 9,
+    "nmf_both_top2": 9,
+    "phase_cases": 36,
+    "cepstrum_cases": 4,
+    "mae_hz": [
+      {
+        "snr": null,
+        "raw": 3.489792843691148,
+        "reassigned": 0.00925389045899511,
+        "uncentered_squeezed": 4.672909604519774,
+        "centered_squeezed": 3.489792843691148
+      },
+      {
+        "snr": 20,
+        "raw": 3.4899246704331444,
+        "reassigned": 0.03661527894244799,
+        "uncentered_squeezed": 1489.8479472693034,
+        "centered_squeezed": 3.4903013182674196
+      },
+      {
+        "snr": 0,
+        "raw": 3.498549905838041,
+        "reassigned": 0.32044325576198046,
+        "uncentered_squeezed": 2921.165668549906,
+        "centered_squeezed": 3.5003954802259885
+      }
+    ],
+    "max_power_delta": 1.607326809896216e-16
+  },
+  "smoke": {
+    "unique_seconds": 32,
+    "roles": 8,
+    "role_seconds": 64,
+    "frames": 3976,
+    "changed_ridge_bins": 3108,
+    "nmf_relative_error_range": [
+      0.35753059230946516,
+      0.8309385695395236
+    ],
+    "scope": "ENGINEERING_ONLY_NO_LABELS"
+  },
+  "limitations": [
+    "Frequency reassignment estimates dominant spectral component, not vocal F0; selected power is not physical energy conservation; time coordinates returned but no full 2D reassignment accumulation.",
+    "Frequency-only complex squeezing not invertible; frame-center correction fixes synthetic cancellation, does not beat raw bin MAE on this matrix; uncentered comparator rejected.",
+    "Fixed harmonic dictionary evaluated with known candidates and idealized mixture; real residual range is descriptive, not separation or classification accuracy.",
+    "Real retained estimated stems are not independent reference; no qualification under R02, no production adoption.",
+    "External model packages absent from existing CPU runtime; no installation/download or external provider/GPU/B5."
+  ],
+  "production_adoption": false
+}
