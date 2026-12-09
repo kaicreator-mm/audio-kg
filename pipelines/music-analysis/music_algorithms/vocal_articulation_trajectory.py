@@ -17,7 +17,8 @@ def describe(samples):
     log=np.zeros_like(b)
     log[valid]=10*np.log10(np.maximum(b[valid]/total[valid,None],1e-6))
     support=valid[8:]&valid[:-8]
-    delta=np.median(abs(log[8:]-log[:-8]),axis=1)[support]
+    # Sparse changes in one or two bands must not vanish in a band median.
+    delta=np.mean(abs(log[8:]-log[:-8]),axis=1)[support]
     return {"frames":len(frames),"eligible":int(valid.sum()),"pairs":int(support.sum()),
             "median_change_db":float(np.median(delta)) if len(delta) else None,
             "median_band_db":np.median(log[valid],axis=0).tolist() if valid.any() else None,
