@@ -31,10 +31,15 @@ def analyze(samples, relative_floor=1e-5):
     power=np.abs(z)**2
     reassigned=np.zeros_like(power)
     squeezed=np.zeros_like(z)
+    uncentered=np.zeros_like(z)
     i,j=np.nonzero(valid)
     np.add.at(reassigned,(i,bins[i,j]),power[i,j])
-    np.add.at(squeezed,(i,bins[i,j]),z[i,j])
-    return {"stft":z,"power_reassigned":reassigned,"frequency_squeezed":squeezed,
+    np.add.at(uncentered,(i,bins[i,j]),z[i,j])
+    # Align each contribution to the common frame-center phase coordinate.
+    # Uncentered complex summation is retained only as a rejected comparator.
+    phase=np.exp(2j*np.pi*(j-bins[i,j])*(SIZE-1)/(2*SIZE))
+    np.add.at(squeezed,(i,bins[i,j]),z[i,j]*phase)
+    return {"stft":z,"power_reassigned":reassigned,"frequency_squeezed":squeezed,"frequency_squeezed_uncentered":uncentered,
             "frequency_hz":np.where(valid,freq,np.nan),"time_seconds":np.where(valid,time,np.nan),
             "valid":valid,"selected_power":float(power[valid].sum()),
             "total_power":float(power.sum()),"centers_samples":np.arange(len(frames))*HOP+(SIZE-1)/2}

@@ -9,6 +9,14 @@ class TFTests(unittest.TestCase):
         z=analyze(np.sin(2*np.pi*443.2*t))
         k=np.argmax(abs(z["stft"]),axis=1)
         np.testing.assert_allclose(z["frequency_hz"][np.arange(len(k)),k],443.2,atol=.2)
+    def test_centered_squeeze_noise(self):
+        t=np.arange(16000)/16000
+        x=np.sin(2*np.pi*443.2*t)
+        n=np.random.default_rng(379).normal(size=len(t))
+        x+=n*np.linalg.norm(x)/np.linalg.norm(n)*.1
+        z=analyze(x)
+        f=np.argmax(abs(z["frequency_squeezed"]),axis=1)*16000/1024
+        self.assertLess(np.mean(abs(f-443.2)),8)
     def test_power(self):
         z=analyze(np.random.default_rng(13).normal(size=4096))
         self.assertAlmostEqual(z["power_reassigned"].sum()/z["selected_power"],1,places=12)

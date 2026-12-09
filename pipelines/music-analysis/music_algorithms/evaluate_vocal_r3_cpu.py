@@ -24,9 +24,10 @@ def run():
                 est=z["frequency_hz"][idx,k]
                 valid=np.isfinite(est)
                 sq=np.argmax(abs(z["frequency_squeezed"]),axis=1)*16000/1024
+                oldsq=np.argmax(abs(z["frequency_squeezed_uncentered"]),axis=1)*16000/1024
                 rows.append({"hz":hz,"slope":slope,"snr_db":snr,"frames":len(k),"valid":int(valid.sum()),
                     "bin_mae_hz":float(np.mean(abs(raw-ref))),"reassigned_mae_hz":float(np.mean(abs(est[valid]-ref[valid]))) if valid.any() else None,
-                    "squeezed_bin_mae_hz":float(np.mean(abs(sq-ref))),
+                    "squeezed_bin_mae_hz":float(np.mean(abs(sq-ref))),"uncentered_squeezed_bin_mae_hz":float(np.mean(abs(oldsq-ref))),
                     "selected_power_fraction":z["selected_power"]/z["total_power"],
                     "power_relative_delta":abs(z["power_reassigned"].sum()-z["selected_power"])/z["selected_power"]})
     mixtures=[]
