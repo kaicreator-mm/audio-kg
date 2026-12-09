@@ -1,0 +1,48 @@
+{
+  "format": "audio-kg-r31-real-reference-integration-receipt/1",
+  "scope": "LOCAL_ADAPTER_REGRESSION_ONLY_SOURCE_NOT_RUN",
+  "baseline_head": "8fe67c2a465fa4f9f582e05e9f926ff8eda09052",
+  "consumed_experience": [
+    "EXP19",
+    "EXP24",
+    "EXP36",
+    "EXP42",
+    "EXP44",
+    "X25",
+    "X27",
+    "X29",
+    "X33",
+    "X35",
+    "X36"
+  ],
+  "tested": {
+    "environment": "isolated container NumPy 2.3.5 SciPy 1.17.0; one BLAS thread",
+    "new_tests": 7,
+    "regression_tests": 14,
+    "passed": 21,
+    "new_seconds": 0.101,
+    "regression_seconds": 0.299,
+    "exact_local_tested_blobs": {
+      "observer": "1408ecdd7c2e7dd25fcb100e301a143a4537a3a3",
+      "test": "f4c19fc998ec344f5f9374d20c9fbfed15ac42cb",
+      "quality": "7e3bc9ee6808b08e7d49dd5fe6482d012e87c702",
+      "harmonic": "76c38d2ad117bc4315893abb8500edd78f6d89a5"
+    }
+  },
+  "actual": {
+    "real_songs": 0,
+    "source_execution": "PREVIOUS_BLOCK_UNRESOLVED",
+    "provider_calls": 0,
+    "gpu": false,
+    "new_pcm_cache_bytes": 0,
+    "full_source_runner": "NOT_RUN"
+  },
+  "method": "Reuse existing exact E08-04/13 original source replay and same-role byte pins. Add optional observer inside existing scratch lifetime. Separate mixture residual/projection diagnostics from baseline role envelope diagnostics. Existing SwiftPitch 16k mono with original resample and normalization; no new F0 route. Fixed disjoint six 2048-sample frames per group (0.768s), nearest tick <=128 samples, only six valid pitch values trigger assess; keep all groups, missing states and tail. Relative nominal time mapping explicit, not resampling dependency support. For 8s: 10 groups, 5120 tail samples. Package import fix preserves direct standalone historical tests.",
+  "limitations": [
+    "Seven new tests check local adapter and one actual synthetic algorithm call; fourteen existing tests rerun. Source integration code prepared but not executed on original data, not end-to-end tested. No reference-quality or source correctness conclusions.",
+    "Only baseline estimated vocals and residual envelope diagnostics; projections report waveform changes and reconstruction via existing tool, not envelope changes. Fixed frames and model F0 approximate timing, no natural phoneme boundary or stationarity truth. DESCRIPTIVE_CANDIDATE means diagnostics returned, not supported/accepted envelope; inspect internal support fields.",
+    "Source execution block persists; Gateway only lists relay. No alternate route around denial, no new audio transfer or permission. Retain earlier negative results, no new synthetic threshold search, no default change."
+  ],
+  "acceptedClaims": 0,
+  "production_adoption": false
+}

@@ -2,7 +2,10 @@
 Caller supplies same-role time-bound frames; no calibrated accept threshold.
 """
 import numpy as np
-from vocal_harmonic_envelope import describe, GRID, SIZE, RATE
+if __package__:
+    from .vocal_harmonic_envelope import describe, GRID, SIZE, RATE
+else:
+    from vocal_harmonic_envelope import describe, GRID, SIZE, RATE
 
 
 def centered_rms(a, b):
