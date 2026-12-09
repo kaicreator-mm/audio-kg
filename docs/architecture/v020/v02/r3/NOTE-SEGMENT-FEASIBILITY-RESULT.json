@@ -1,0 +1,200 @@
+{
+  "format": "audio-kg-r3-note-segmentation-receipt/1",
+  "scope": "R01_FEASIBILITY_DEV_ENGINEERING_ONLY",
+  "prereg": 7548489563,
+  "failed": {
+    "head": "fb7a0be494da79c0c9a73a7dce1fccdf4444793f",
+    "tree": "ec845879d988b5236b643c75a03e15af58db75aa",
+    "job": "job_01M9D6P2XD00HAN5YD1XR15R95",
+    "exit": 1,
+    "tests_passed": 6,
+    "error": "90-cent 5.5-Hz vibrato split into 17 segments instead of one; stopped before benchmark"
+  },
+  "tested": {
+    "head": "6fc9ec962394421193511ba94f8c78144edf0ee3",
+    "tree": "9470f06a736491fc502df76d34fbb3dedea9a192",
+    "job": "job_01M9D6QDC600ZSTGACANA76AP7",
+    "exit": 0,
+    "tests": 7,
+    "sha256": "f018928f4bd3467906d57dd1f7450796793c9d5f58c374103a5ae81e428623dd",
+    "file": "v02-r3-cpu-models-376-7546381358/note-segments-6fc9ec96.json",
+    "seconds": 10.411
+  },
+  "method": {
+    "hop": 256,
+    "sample_rate": 16000,
+    "minimum_side_frames": 5,
+    "median_delta_cents": 80,
+    "max_side_mad_cents": 35,
+    "minimum_adjacent_jump_cents": 45,
+    "repair": "adjacent step strictly exceeds twice max adjacent motion within either five-frame side",
+    "support": "sample centers, no gaps bridged; modulation windows only within segment",
+    "repair_basis": "failed synthetic unit test, no real label fitting"
+  },
+  "synthetic": {
+    "seed": 37611,
+    "cases": 42,
+    "nominal_frames": 4200,
+    "match_tolerance_samples": 512,
+    "match_tolerance_ms": 32,
+    "reference_boundaries": 24,
+    "rounded": {
+      "tp": 18,
+      "predicted": 287,
+      "fp": 269,
+      "fn": 6
+    },
+    "robust": {
+      "tp": 18,
+      "predicted": 19,
+      "fp": 1,
+      "fn": 6
+    },
+    "by_kind": [
+      {
+        "kind": "gap",
+        "ref": 0,
+        "rounded_tp": 0,
+        "rounded_pred": 0,
+        "robust_tp": 0,
+        "robust_pred": 0
+      },
+      {
+        "kind": "glide",
+        "ref": 0,
+        "rounded_tp": 0,
+        "rounded_pred": 58,
+        "robust_tp": 0,
+        "robust_pred": 0
+      },
+      {
+        "kind": "same_pitch_rearticulation",
+        "ref": 6,
+        "rounded_tp": 0,
+        "rounded_pred": 0,
+        "robust_tp": 0,
+        "robust_pred": 0
+      },
+      {
+        "kind": "short_step",
+        "ref": 12,
+        "rounded_tp": 12,
+        "rounded_pred": 14,
+        "robust_tp": 12,
+        "robust_pred": 12
+      },
+      {
+        "kind": "steady",
+        "ref": 0,
+        "rounded_tp": 0,
+        "rounded_pred": 0,
+        "robust_tp": 0,
+        "robust_pred": 0
+      },
+      {
+        "kind": "step",
+        "ref": 6,
+        "rounded_tp": 6,
+        "rounded_pred": 6,
+        "robust_tp": 6,
+        "robust_pred": 6
+      },
+      {
+        "kind": "vibrato",
+        "ref": 0,
+        "rounded_tp": 0,
+        "rounded_pred": 209,
+        "robust_tp": 0,
+        "robust_pred": 1
+      }
+    ],
+    "scope": "KNOWN_ANSWER_F0_CONTOURS_ONLY"
+  },
+  "real": {
+    "audio_arrays": 20,
+    "role_seconds": 155.051625,
+    "unique_audio_seconds": 123.051625,
+    "model_frames": 9685,
+    "voiced_frames": 6378,
+    "rounded": {
+      "segments": 1305,
+      "short": 938,
+      "internal_boundaries": 1211,
+      "modulation_windows": 6,
+      "modulation_candidates": 0
+    },
+    "robust": {
+      "segments": 103,
+      "short": 24,
+      "internal_boundaries": 9,
+      "modulation_windows": 152,
+      "modulation_candidates": 9
+    },
+    "by_group": [
+      {
+        "group": "belt",
+        "rounded_segments": 307,
+        "robust_segments": 4,
+        "rounded_internal": 303,
+        "robust_internal": 0
+      },
+      {
+        "group": "fast_piano",
+        "rounded_segments": 96,
+        "robust_segments": 2,
+        "rounded_internal": 94,
+        "robust_internal": 0
+      },
+      {
+        "group": "slow_forte",
+        "rounded_segments": 278,
+        "robust_segments": 4,
+        "rounded_internal": 274,
+        "robust_internal": 0
+      },
+      {
+        "group": "straight",
+        "rounded_segments": 94,
+        "robust_segments": 2,
+        "rounded_internal": 92,
+        "robust_internal": 0
+      },
+      {
+        "group": "vibrato",
+        "rounded_segments": 287,
+        "robust_segments": 3,
+        "rounded_internal": 284,
+        "robust_internal": 0
+      },
+      {
+        "group": "vocals",
+        "rounded_segments": 149,
+        "robust_segments": 31,
+        "rounded_internal": 123,
+        "robust_internal": 5
+      },
+      {
+        "group": "residual",
+        "rounded_segments": 94,
+        "robust_segments": 57,
+        "rounded_internal": 41,
+        "robust_internal": 4
+      }
+    ],
+    "scope": "DESCRIPTIVE_ONLY_NO_INDEPENDENT_NOTE_BOUNDARY_TRUTH"
+  },
+  "annotations": {
+    "files": 4,
+    "rows_each": 35,
+    "rows_total": 140,
+    "disposition": "DERIVED_ANNOTATION_SCHEMA_INSPECTION_ONLY; source hashes checked, not note labels or independent reference; no scored alignment"
+  },
+  "limitations": [
+    "Rounded baseline oversegments vibrato and glides; repaired abrupt-step method preserves continuous motion but cannot infer same-pitch rearticulation, gradual note transitions or lyrics.",
+    "Only 13 segments across 12 solo recordings, zero internal boundaries; obvious undersegmentation risk for scale/arpeggio context, not evidence of note accuracy. Real outputs are continuous pitch regions, not transcribed notes.",
+    "Synthetic step boundaries generated directly in F0, not waveform/model evaluation; one noisy vibrato false split remains. Gap boundaries excluded from internal-boundary scoring.",
+    "Modulation windows overlap and are not independent events. Center timestamps are not acoustically adjudicated onset/offset. No identity/physiological claims.",
+    "No new downloads, GPU, Gemini, B5, independent reference or production adoption; R01/R02 open; FCPE hold unchanged."
+  ],
+  "next": "Add independent acoustic onset evidence with same-pitch rearticulation and gradual-note-transition controls; combine explicit pitch-region and onset hypotheses before calling output note events. Preserve segmentation failures, no threshold fitting on exposed clips."
+}
