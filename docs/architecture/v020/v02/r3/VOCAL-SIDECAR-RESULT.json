@@ -1,0 +1,68 @@
+{
+  "format": "audio-kg-r3-vocal-sidecar-receipt/1",
+  "scope": "R01_FEASIBILITY_LOCAL_COMPILE_ONLY",
+  "prereg": 7550742723,
+  "tested": {
+    "head": "9f7e15898c3d3ac99b4b29554bd485b5206b467b",
+    "tree": "072dd72741c09dd0b4da04e5035f7c17ff52fbc3",
+    "job": "job_01M9DBZSR300REKWMX3JNJ75ZA",
+    "exit": 0,
+    "tests": 9,
+    "source_batch_sha256": "88346c0b63d58b0d7d31e4a2c3b47a7f808a02ceda15f09ba7698f58888bafc3",
+    "output_sha256": "3975c5176613cea594f2eaf2bb1d3fa94acce665ff89a48264ce788334e94a8e",
+    "bytes": 342686,
+    "private_file": "v02-r3-cpu-models-376-7546381358/vocal-sidecar-9f7e1589.json"
+  },
+  "actual": {
+    "items": 20,
+    "requests": 16,
+    "paired_clips": 4,
+    "solo_dev": 12,
+    "native_bound_requests": 16,
+    "scalar_cards": 1386,
+    "by_kind": {
+      "PITCH_CANDIDATE": 144,
+      "SPECTRAL_DESCRIPTOR": 186,
+      "MODULATION_CANDIDATE": 696,
+      "ONSET_CANDIDATE": 310,
+      "BOUNDARY_CANDIDATE": 50
+    },
+    "deterministic_compile_repeated": 16,
+    "local_fixture_scalar_checks": 1386,
+    "local_fixture_rejections": 64,
+    "local_fixture_feedback": 16,
+    "abstention_routes": 16
+  },
+  "clock": {
+    "method": "Verified original E08 file SHA256, A02 retained clock and request digests, original source declared rate, geometry and retained role hashes. No whole original PCM regenerated; new sidecar binds original clock, preserves existing evidence batch bytes and relative IDs.",
+    "witnesses": [
+      {
+        "source_sha256": "06657769ab9527eafa556d274fb008ac872ea0f1f525fef4d447ae396c4f585e",
+        "native_rate": 48000,
+        "source_frames": 16349184,
+        "clock_receipt_sha256": "9c38a0a1ce178e0decc736e540139de9e859c633c47078f5ed930687e4250c11",
+        "request_sha256": "63877af701afe9cd57ba86fda0e75ee0471d80b212aaeca6a562554924b59ef2"
+      },
+      {
+        "source_sha256": "0bd1c47c709d8321752bbb3bc057496e1ae5b582bbc20deb6082bc79dc400fce",
+        "native_rate": 48000,
+        "source_frames": 13760640,
+        "clock_receipt_sha256": "31a2eff2089e5a9599da68f23edddb4be9cf10738f97f0b60cef00e04bf479ae",
+        "request_sha256": "696206d9fc2960feb4bc5ff55f94ac73235f44c011f97ebe35429238c6f2fdb6"
+      }
+    ],
+    "mapping": "native_start + relative_sample*3 for E08; sample centers not note boundaries"
+  },
+  "limitations": [
+    "R3 local sidecar distinct from R2 whole-song C01; no claim of integration into actual provider transport, no actual Gemini return. Fixtures constructed locally, not LLM outputs.",
+    "Strict scalar echoes and exact reference/role/support checks; does not verify free-text feedback meaning, professional inferences, physiology or truth. Feedback proposals remain unverified. Strict numeric serialization may reject equivalent representations; intentional conservative fixture feasibility, not a deployed provider tolerance policy.",
+    "Envelope scalar descriptors only; detailed grid stays in original private evidence. No phoneme alignment or note truth; no independent qualification or adoption.",
+    "No GPU, provider calls, new downloads, raw PCM regeneration, upload, B5 or production import. R01/R02 remain open; FCPE hold unchanged. 94 distinct unit tests cumulative, not full-suite rerun."
+  ],
+  "storage": {
+    "source_cleanup_comment": 7550531231,
+    "retained_new_bytes": 342686,
+    "temporary_code_workspace": "source and relay temporary directories cleaned by trap/context manager",
+    "policy": "retain source pins, compact evidence, requests/returns and evaluation; avoid persistent raw PCM/stems when not consumed; on-demand replay explicitly verified; no automatic historical cache GC implemented"
+  }
+}
