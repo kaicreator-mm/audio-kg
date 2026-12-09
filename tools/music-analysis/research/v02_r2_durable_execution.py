@@ -60,8 +60,11 @@ def import_context(root,pin,step):
         raw=(folder/"outputs/context.json").read_bytes()
         durable.need(len(raw)==item["bytes"] and durable.sha(raw)==item["sha256"] and len(raw)<=24576,"context artifact drift")
         payload=json.loads(raw)
+        spec=next(s for s in z["steps"] if s["id"]==step)
+        durable.need(isinstance(payload,dict) and payload.get("source_sha256")==spec["source_sha256"],"context source binding")
         durable.need(context_bytes(payload)==raw and payload.get("format")=="audio-kg-v02-r2-advisory-context/1"
-                     and payload.get("acceptedClaims")==0 and payload.get("dispatch_authorized") is False,
+                     and payload.get("scope")=="REVIEW_GUIDANCE_ONLY_NOT_SONG_TRUTH"
+                     and type(payload.get("acceptedClaims")) is int and payload["acceptedClaims"]==0 and payload.get("dispatch_authorized") is False,
                      "context advisory scope")
         rid=durable.sha(durable.canonical([pin,step,item["sha256"]]))
         record={"format":"audio-kg-v02-r2-private-context-import/1","receipt_id":rid,
