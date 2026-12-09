@@ -1,0 +1,115 @@
+{
+  "format": "audio-kg-r3-evidence-gated-pitch/1",
+  "scope": "R01_FEASIBILITY_R02_DEV_ONLY",
+  "prereg": 7547485235,
+  "tested": {
+    "head": "5b03e1d793988cfa4c25509e0e2b1aac83157c97",
+    "tree": "d95e5b61d5f4e2cf67f184aef629d900a4a6f824",
+    "tests": 4,
+    "dev_job": "job_01M9D4C4YV00F72J7G7BFEBN6B",
+    "exit": 0,
+    "sha256": "3e4c3c0b375473b7c1ee0d13edcfd5868faf90e6465a553070a08469a2a745e2",
+    "file": "gated-result-5b03e1d7.json",
+    "manifest_sha256": "becb90a5401329beda296d9083fedbc0f295d4f441b6edd97e2d3a10644dd60b",
+    "positions": 1729,
+    "voiced": 1517,
+    "unvoiced": 212,
+    "seconds_audio": 56.2141875,
+    "policy_fitted": false,
+    "counts": [
+      {
+        "route": "pyin",
+        "correct": 1116,
+        "false_voiced": 120,
+        "correct_unvoiced": 92,
+        "detected": 1392
+      },
+      {
+        "route": "swift",
+        "correct": 1281,
+        "false_voiced": 18,
+        "correct_unvoiced": 194,
+        "detected": 1494
+      },
+      {
+        "route": "swift_fallback",
+        "correct": 1293,
+        "false_voiced": 125,
+        "correct_unvoiced": 87,
+        "detected": 1515
+      },
+      {
+        "route": "confidence_gate",
+        "correct": 1281,
+        "false_voiced": 18,
+        "correct_unvoiced": 194,
+        "detected": 1494
+      },
+      {
+        "route": "phase_gate",
+        "correct": 1281,
+        "false_voiced": 18,
+        "correct_unvoiced": 194,
+        "detected": 1494
+      }
+    ],
+    "interpretation": "Both gates preserve Swift output; no added candidates demonstrated on DEV. Reject claim of gain."
+  },
+  "retained": {
+    "job": "job_01M9D4E5Q400FNKRMC7PNKEVTW",
+    "exit": 0,
+    "sha256": "a93b5b180b2a8204ab37d3ed5ea9e4817e43303206c95aadd0ce40dcd2bd7a68",
+    "file": "gated-retained-5b03e1d7.json",
+    "seconds": 17.089,
+    "roles": 8,
+    "unique_audio_seconds": 32,
+    "role_seconds": 64,
+    "clock": "full 8s pYIN 2048/512 unpadded; nearest Swift <=128 samples, not historical reset-per-second",
+    "counts": {
+      "common": 1976,
+      "swift_voiced": 720,
+      "pyin_voiced": 1425,
+      "fallback_added": 816,
+      "swift_confidence_band": 239,
+      "pyin_probability_pass": 4,
+      "raw_agreement_pass": 3,
+      "phase_pass": 3,
+      "confidence_added": 3,
+      "phase_added": 3
+    },
+    "scope": "ENGINEERING_ONLY_NO_LABELS",
+    "added_location": "08-040 estimated vocal, 3; no identity or correctness inferred"
+  },
+  "independent_reference_candidates": [
+    {
+      "name": "Dagstuhl ChoirSet v1.2.3",
+      "record": "https://zenodo.org/records/4618287",
+      "paper": "https://doi.org/10.5334/tismir.48",
+      "license": "CC BY-NC-SA 4.0 per official record",
+      "archive_md5": "82b95faa634d0c9fc05c81e0868f0217",
+      "capability": "larynx/headset/dynamic multitrack; check corrected F0 subset, not physical truth by default",
+      "status": "METADATA_ONLY_NC_SCOPE_AND_AUTHORIZATION_PENDING"
+    },
+    {
+      "name": "SingBAP",
+      "record": "https://zenodo.org/records/20744738",
+      "license": "CC BY 4.0 per record; member-specific LICENSE.md pending",
+      "capability": "14 participants; synchronized audio EMG EEG PZT respiration, NOT EGG; possible vocal technique evaluation but not independent F0 truth by itself",
+      "status": "METADATA_ONLY_NOT_F0_GROUND_TRUTH"
+    },
+    {
+      "name": "vocadito",
+      "record": "https://zenodo.org/records/5578807",
+      "license": "CC BY 4.0",
+      "capability": "human annotated pitch",
+      "status": "HISTORICALLY_EXPOSED_AND_SWIFT_BENCHMARK; no new independent qualification"
+    }
+  ],
+  "limitations": [
+    "pYIN-derived DEV reference, no accuracy claim.",
+    "Gate pYIN voiced probability >=.8 filters most retained candidates; no threshold retuning to exposed samples. Phase corroboration adds no differential effect in this batch.",
+    "Phase corroborates local periodicity, not human identity.",
+    "No new source/model downloads, GPU, Gemini, B5, qualified independent references or production adoption; FCPE hold unchanged."
+  ],
+  "next": "Prioritize independent manual/physical pitch and source-label reference, and source-conditioned candidate generation; no repeated heuristic tuning on the same DEV."
+}
