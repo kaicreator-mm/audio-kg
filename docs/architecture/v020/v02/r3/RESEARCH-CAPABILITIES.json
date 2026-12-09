@@ -1,0 +1,232 @@
+{
+  "format": "audio-kg-v02-r3-research-candidates/1",
+  "status": "DRAFT_NOT_QUALIFIED",
+  "candidates": [
+    {
+      "id": "C01",
+      "name": "Demucs",
+      "route": "reuse",
+      "task": "R03",
+      "source": "existing separation.py/P09; exact runtime baseline",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C02",
+      "name": "Mel-Band/BS-RoFormer",
+      "route": "upstream adapter",
+      "task": "R03",
+      "source": "pin repo, weights, runtime/license; compare demucs",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C03",
+      "name": "SAM Audio",
+      "route": "upstream adapter",
+      "task": "R03",
+      "source": "https://proceedings.mlr.press/v306/shi26u.html ; https://github.com/facebookresearch/sam-audio ; prompt/span ablation and V100 feasibility",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C04",
+      "name": "SSL phase comparators",
+      "route": "upstream or faithful reproduction",
+      "task": "R04",
+      "source": "https://ismir2026program.ismir.net/poster_28.html ; source/weights availability pending; classical phase estimator is NOT this paper",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C05",
+      "name": "FCPE",
+      "route": "upstream adapter",
+      "task": "R04",
+      "source": "https://github.com/CNChTu/FCPE ; verify paper/version/weights",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C06",
+      "name": "SwiftF0",
+      "route": "upstream adapter",
+      "task": "R04",
+      "source": "https://arxiv.org/abs/2508.18440 ; https://github.com/lars76/swift-f0",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C07",
+      "name": "pYIN",
+      "route": "reuse",
+      "task": "R04",
+      "source": "pitch.py/vocal_frames.py; preserve existing baseline",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C08",
+      "name": "Source-Filter",
+      "route": "independent implementation",
+      "task": "R05",
+      "source": "source/filter evidence, no unique factorization or voice identity",
+      "state": "PROTOTYPE_PENDING_EVALUATION",
+      "adopted": false
+    },
+    {
+      "id": "C09",
+      "name": "Cepstrum",
+      "route": "independent implementation",
+      "task": "R05",
+      "source": "real cepstral liftering; compare existing timbre and voiced_descriptor",
+      "state": "PROTOTYPE_PENDING_EVALUATION",
+      "adopted": false
+    },
+    {
+      "id": "C10",
+      "name": "Instantaneous frequency",
+      "route": "independent implementation",
+      "task": "R04",
+      "source": "phase-advance candidate refinement; compare known-tone and pYIN",
+      "state": "PROTOTYPE_PENDING_EVALUATION",
+      "adopted": false
+    },
+    {
+      "id": "C11",
+      "name": "Reassigned spectrogram",
+      "route": "independent implementation or verified library",
+      "task": "R04",
+      "source": "time/frequency reassignment; test chirp and energy accounting",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C12",
+      "name": "Synchrosqueezing",
+      "route": "independent implementation or verified library",
+      "task": "R04",
+      "source": "ridge extraction under crossings and noise",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C13",
+      "name": "Harmonic NMF",
+      "route": "independent implementation",
+      "task": "R07",
+      "source": "fixed dictionary vs adaptive; source ambiguity controls",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C14",
+      "name": "HSMM",
+      "route": "independent implementation",
+      "task": "R06",
+      "source": "duration-aware alignment; missing/uncertain phonemes",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C15",
+      "name": "Conformal prediction",
+      "route": "independent implementation",
+      "task": "R09",
+      "source": "group-separated calibration; exchangeability limitations",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C16",
+      "name": "Bayesian multi-hypothesis tracking",
+      "route": "independent implementation",
+      "task": "R07",
+      "source": "multiple pitch tracks; crossing/abstain",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C17",
+      "name": "Phoneme-conditional analysis",
+      "route": "upstream adapter + matched controls",
+      "task": "R06",
+      "source": "https://github.com/gillosae/phoneme-conditional-singing-analysis ; same-song matched syllable effects, not automatic Burmese alignment",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C18",
+      "name": "Phoneme-conditioned lead separation",
+      "route": "upstream/reproduction",
+      "task": "R03",
+      "source": "https://arxiv.org/abs/2609.06488 ; code/weights availability pending",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C19",
+      "name": "M0TET",
+      "route": "upstream/reproduction",
+      "task": "R07",
+      "source": "https://arxiv.org/abs/2612.08680 ; role-agnostic multi-F0; code/weights availability pending",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C20",
+      "name": "STFT vs HCQT MPE",
+      "route": "upstream/reproduction",
+      "task": "R07",
+      "source": "https://arxiv.org/abs/2610.03656 ; https://github.com/Junst/stft-vocal-mpe",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C21",
+      "name": "STARS",
+      "route": "upstream adapter",
+      "task": "R08",
+      "source": "https://github.com/gwx314/STARS ; transcription and technique outputs; verify rights/weights",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C22",
+      "name": "GTSinger",
+      "route": "reference/evaluator",
+      "task": "R02",
+      "source": "https://github.com/AaronZ345/GTSinger ; not a model; per-use rights and label version",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C23",
+      "name": "MSST",
+      "route": "reuse framework assessment",
+      "task": "R01",
+      "source": "https://arxiv.org/abs/2607.23395 ; not an algorithm; compare integration with existing runner",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C24",
+      "name": "R2 harmonic/temporal/octave diagnostics",
+      "route": "reuse after scoped acceptance",
+      "task": "R05",
+      "source": "PR372 exact da81ed002f8490844d4f05d156d97d2f9879c5fe; do not import unaccepted branch",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    },
+    {
+      "id": "C25",
+      "name": "VocalSet / Annotated-VocalSet / Electrobyte",
+      "route": "reference/evaluator",
+      "task": "R02",
+      "source": "source rights, label independence, group exposure; historical SiSEC18 educational only",
+      "state": "REQUIRES_VERIFICATION",
+      "adopted": false
+    }
+  ],
+  "rule": "Every candidate needs a runnable versioned tool plus tests and actual scoped evaluation or an explicit unavailable/rejected reason; a wrapper without execution is not a tool. References/frameworks get runnable acquisition/evaluation or integration tools, not fake models."
+}
