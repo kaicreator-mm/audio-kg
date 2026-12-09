@@ -15,9 +15,9 @@ class Protocol(unittest.TestCase):
                 abstain=[{"start_frame":lo,"end_frame":hi,"label":None}] if metric=="chord" else []
                 pred[k]={}
                 for name,v in (("base",abstain),("challenger",values)):
-                    pred[k][name]={"source":h,"lo":lo,"hi":hi,"rate":1000,"route":name,"state":"TERMINAL_CANDIDATE","values":v,"artifact_sha256":sha(canonical(v))}
+                    pred[k][name]={"source":h,"lo":lo,"hi":hi,"rate":1000,"route":name,"recipe_sha256":sha(name.encode()),"state":"TERMINAL_CANDIDATE","values":v,"artifact_sha256":sha(canonical(v))}
         p={"format":"audio-kg-r2-paired-score-plan/1","split":"dev","metric":metric,"protocol_sha256":sha(canonical(protocol())),
-            "routes":["base","challenger"],"scopes":scopes}
+            "routes":["base","challenger"],"route_pins":{k:sha(k.encode()) for k in ("base","challenger")},"scopes":scopes}
         return p,refs,pred
     def args(self,p,refs,pred,changes=None):
         raw=canonical(p);ph=sha(raw)
@@ -67,3 +67,17 @@ class Protocol(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"exposure"):evaluate(**self.args(p,r,z))
         p,r,z=self.fixture();p["scopes"][0]["group"]="UNKNOWN"
         with self.assertRaisesRegex(ValueError,"native reference"):evaluate(**self.args(p,r,z))
+    def test_unassessable_group_not_counted(self):
+        p,r,z=self.fixture("beat",groups=6)
+        for s in p["scopes"]:
+            if s["group"]!="g0":continue
+            k=s["id"];x=json.loads(r[k]);x["excluded"]=[[s["lo"],s["hi"]]]
+            r[k]=canonical(x);s["reference_sha256"]=sha(r[k])
+        a=evaluate(**self.args(p,r,z))
+        self.assertEqual(a["arithmetic"]["groups"],6)
+        self.assertEqual(a["assessed_groups"],5)
+        self.assertGreaterEqual(a["arithmetic"]["routes"]["base"]["reference_events"],120)
+        self.assertEqual(a["sufficiency"],"NOT_ASSESSED")
+    def test_route_recipe_pin(self):
+        p,r,z=self.fixture();z["0-0"]["base"]["recipe_sha256"]="f"*64
+        with self.assertRaisesRegex(ValueError,"prediction scope"):evaluate(**self.args(p,r,z))

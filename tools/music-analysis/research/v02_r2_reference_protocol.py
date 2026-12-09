@@ -60,6 +60,8 @@ def check_plan(plan_raw,plan_sha,permission_sha,resolve_permission):
     routes=p.get("routes")
     require(isinstance(routes,list) and len(routes)>=2 and all(isinstance(x,str) and x for x in routes)
         and len(set(routes))==len(routes),"paired route IDs")
+    require(isinstance(p.get("route_pins"),dict) and set(p["route_pins"])==set(routes)
+        and all(pin(v) for v in p["route_pins"].values()),"frozen route recipes")
     scopes=p.get("scopes");require(isinstance(scopes,list) and scopes,"predeclared support")
     seen={};sources={};groups=set();window_ids=set()
     for s in scopes:
@@ -83,7 +85,7 @@ def evaluate(*,plan_raw,plan_sha,permission_sha,resolve_permission,references,pr
     p,r=check_plan(plan_raw,plan_sha,permission_sha,resolve_permission)
     ids={s["id"] for s in p["scopes"]}
     require(set(references)==set(predictions)==ids,"fixed paired denominator")
-    items=[]
+    items=[]; assessed_groups=set()
     for s in p["scopes"]:
         ref=pinned(references[s["id"]],s["reference_sha256"])
         require(ref.get("format")=="audio-kg-r2-native-reference/1" and ref.get("window_id")==s["id"]
@@ -95,20 +97,27 @@ def evaluate(*,plan_raw,plan_sha,permission_sha,resolve_permission,references,pr
         for name,x in prs.items():
             require(x.get("source")==s["source"] and x.get("lo")==s["lo"] and x.get("hi")==s["hi"]
                 and x.get("rate")==s["rate"] and x.get("route")==name and x.get("state")=="TERMINAL_CANDIDATE"
+                and x.get("recipe_sha256")==p["route_pins"][name]
                 and pin(x.get("artifact_sha256")) and sha(canonical(x["values"]))==x["artifact_sha256"],
                 "prediction scope/digest")
             vals[name]=x["values"]
         row={k:s[k] for k in ("source","group","rate","lo","hi")}
         row.update(reference=ref["values"],predictions=vals)
         if p["metric"]=="beat":row["excluded"]=ref.get("excluded",[])
+        # Count only independently assessable reference support, not merely listed groups.
+        if p["metric"]=="chord":
+            support=any(x["label"]!="UNASSESSABLE" for x in ref["values"])
+        else:
+            support=any(not any(a<=v<b for a,b in row["excluded"]) for v in ref["values"])
+        if support:assessed_groups.add(s["group"])
         items.append(row)
     result=(chord if p["metric"]=="chord" else beat).paired(items)
     first=next(iter(result["routes"].values()))
-    status=inherited.evidence_status(p["metric"],split=p["split"],groups=result["groups"],
+    status=inherited.evidence_status(p["metric"],split=p["split"],groups=len(assessed_groups),
         evaluated_seconds=first["evaluated_seconds"] if p["metric"]=="chord" else result["evaluated_seconds"],
         reference_events=first["reference_events"] if p["metric"]=="beat" else 0,
         independent=True,frozen=True,paired=True)
     return {"format":"audio-kg-r2-paired-evaluation/1","plan_sha256":plan_sha,"permission_sha256":permission_sha,
-        "scope":p["split"],"metric":p["metric"],"arithmetic":result,"sufficiency":status,
+        "scope":p["split"],"metric":p["metric"],"arithmetic":result,"assessed_groups":len(assessed_groups),"sufficiency":status,
         "independent_accuracy":"NOT_ASSESSED" if status=="NOT_ASSESSED" else "SCOPED_COMPARISON_NOT_PRODUCT_PASS",
         "adoption":"NOT_AUTHORIZED","acceptedClaims":0,"dispatch_authorized":False}
