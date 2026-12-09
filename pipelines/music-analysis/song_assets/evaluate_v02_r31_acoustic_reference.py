@@ -8,7 +8,7 @@ from music_algorithms.resampling import resample_pcm
 from music_algorithms.vocal_swift_f0 import SwiftPitch, MODEL_SHA256
 from v02_r31_reference_observer import measure
 
-def role_observer(model):
+def role_observer(model, *, augment=None):
     def observe(c,s,v,o):
         a,b=c["native_frames"];rate,rem=divmod(b-a,8)
         if rem or not 8000<=rate<=192000:raise ValueError("native clip clock")
@@ -20,6 +20,7 @@ def role_observer(model):
             pitch=model.infer(y)
             if pitch["sample_rate"]!=16000 or pitch["model_sha256"]!=MODEL_SHA256:raise ValueError("pitch model binding")
             q=measure(y,pitch["rows"])
+            if augment is not None: q=augment(c,name,y,q)
             result.append(dict(role="estimated_"+name,source_sha256=c["source_sha256"],role_sha256=s[name+"_sha256"],pcm_sha256=hashlib.sha256(y.tobytes()).hexdigest(),scale_divisor=scale,native_clip_frames=[a,b],native_rate=rate,relative_mapping="native_start + relative_sample * native_rate / 16000; exact rational nominal time; not filter dependency support",resample=recipe,pitch_model_sha256=MODEL_SHA256,pitch_threshold=0.5,pitch_rows=len(pitch["rows"]),analysis=q))
         return result
     return observe
