@@ -162,3 +162,63 @@ def build_pack(*,evidence_raw,timeline_raw,manifest_raw,manifest_sha256,acoustic
            "permission_scope":m["permission_scope"],"independent_accuracy":"NOT_ASSESSED",
            "acceptedClaims":0,"canonical_import":False,"dispatch_authorized":False}
     return {"files":bundle,"private_alias":alias,"index":index}
+
+SAP_FILES=("events/beats.jsonl","events/chords.jsonl","assets/intervals.jsonl",
+           "quality.json","evidence/build-plan.json")
+def retained_sap_timeline(*,files,terminal_raw,terminal_sha256,expected_source_sha256):
+    """Cross-song adapter for already retained base SAP artifacts only.
+
+    Terminal pin comes from the old exact actual result, not from this adapter.
+    Preserve all native records through the compact representation plus explicit
+    retained metadata, and expose NOT_RUN rather than fabricating absent stems.
+    """
+    require(sha(terminal_raw)==terminal_sha256,"SAP terminal pin")
+    term=json.loads(terminal_raw)
+    require(term["state"]=="DONE" and term["worker_exit"]==term["validator_exit"]==0,"SAP terminal state")
+    require(set(files)==set(SAP_FILES),"SAP input inventory")
+    for name,raw in files.items():
+        row=term["artifacts"]["delivery/k01/"+name]
+        require(row["bytes"]==len(raw) and row["sha256"]==sha(raw),"SAP artifact pin")
+    plan=json.loads(files["evidence/build-plan.json"]);quality=json.loads(files["quality.json"])
+    clock=plan["timeline"];clock_check(clock)
+    require(plan["source"]["content_sha256"]==quality["source_sha256"]==expected_source_sha256
+        and all(quality["clock"].get(k)==clock[k] for k in ("frame_count","sample_rate_hz","source_channels"))
+        and quality["acceptedClaims"]==0,"SAP source clock")
+    t={"clock":clock,"pilot_id":"retained-"+expected_source_sha256,"notes":"Retained base SAP technical candidates; no professional truth or provider authority.",
+       "event_streams":{k:[] for k in VALUE_FIELDS},"interval_candidates":[]}
+    metadata={};originals={}
+    for kind,name in (("beats","events/beats.jsonl"),("chords","events/chords.jsonl"),("intervals","assets/intervals.jsonl")):
+        rows=[json.loads(line) for line in files[name].splitlines()]
+        originals[kind]=rows
+        for r in rows:
+            s,e=r["start_frame"],r["end_frame"];span(clock,kind,s,e)
+            oid=r["id"];require(oid not in metadata,"duplicate SAP id")
+            projected={"id":oid,"start_frame":s,"end_frame":e,"start_s":seconds(clock,s),"end_s":seconds(clock,e),"state":r["state"]}
+            if kind=="intervals":
+                projected.update(kind=r["kind"],flags=[])
+                t["interval_candidates"].append(projected)
+                used={"id","start_frame","end_frame","state","kind"}
+            else:
+                projected.update(track=r["track"],flags=r["quality_flags"],value=r["value"])
+                t["event_streams"][kind].append(projected)
+                used={"id","start_frame","end_frame","state","track","quality_flags","value"}
+            metadata[oid]={k:v for k,v in r.items() if k not in used}
+    c,a=encode(t)
+    decoded=decode(c,a)
+    for kind,rows in originals.items():
+        out=decoded["interval_candidates"] if kind=="intervals" else decoded["event_streams"][kind]
+        rebuilt=[]
+        for r in out:
+            x={k:v for k,v in r.items() if k not in ("start_s","end_s","flags")}
+            if kind!="intervals":x["quality_flags"]=r["flags"]
+            rebuilt.append(x|metadata[r["id"]])
+        require(canonical(rebuilt)==canonical(rows),"SAP native record roundtrip")
+    aliases={v:k for k,v in a["aliases"].items()}
+    meta=remap(metadata,aliases)
+    require(remap(meta,a["aliases"])==metadata,"SAP metadata roundtrip")
+    roles={k:v["status"] for k,v in quality["roles"].items()}
+    return {"format":"audio-kg-r2-retained-sap-projection/1","source_sha256":expected_source_sha256,
+            "terminal_sha256":terminal_sha256,"input_pins":{k:sha(v) for k,v in sorted(files.items())},
+            "compact":c,"private_alias":a,"native_record_metadata":meta,
+            "quality":quality,"roles":roles,"acceptedClaims":0,"dispatch_authorized":False,
+            "scope":"RETAINED_LOCAL_CANDIDATES_ONLY_NOT_PROVIDER_PACK"}

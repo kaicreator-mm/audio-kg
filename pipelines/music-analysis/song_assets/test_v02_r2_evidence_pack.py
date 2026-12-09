@@ -44,3 +44,8 @@ class Codec(unittest.TestCase):
         c=self.timeline()["clock"];c["frame_count"]=1000
         a={"clock":c,"one_second_windows":[dict(start_frame=0,end_frame=1000,rms_dbfs=-10,sample_peak_dbfs=-2)],"last_partial_window":None}
         self.assertEqual(acoustic_geometry(a,c)["tail_frames"],0)
+
+    def test_sap_wrong_terminal(self):
+        from v02_r2_evidence_pack import retained_sap_timeline
+        with self.assertRaisesRegex(ValueError,"terminal pin"):
+            retained_sap_timeline(files={},terminal_raw=b"{}",terminal_sha256="0"*64,expected_source_sha256="a"*64)
