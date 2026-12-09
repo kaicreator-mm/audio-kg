@@ -1,0 +1,167 @@
+{
+  "format": "audio-kg-v02-r3-overlay-dag/1",
+  "status": "DRAFT_PENDING_INDEPENDENT_REVIEW_AND_ACTIVATION",
+  "parent_issue": 244,
+  "design_issue": 373,
+  "accepted_base": "3f046aa5249e7811b279cf9f24aa4df4ecb7d173",
+  "ads_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "parent_contract": "488ac57aa63d65bb574cc50cb592994835250978:docs/architecture/v020/v02/r2/TASK_DAG.json",
+  "inheritance": "all 31 R2 nodes and 52 edges unchanged; 19 scoped closed, remaining obligations retained; R3 overlay not activation; separate PR372 remains unaccepted; no B5 access",
+  "counts": {
+    "nodes": 12,
+    "edges": 20
+  },
+  "nodes": [
+    {
+      "id": "R00",
+      "deps": [],
+      "priority": "P0",
+      "title": "Design review and activation",
+      "acceptance": "exact independent delta acceptance and owner activation; inherited R2 unchanged",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R01",
+      "deps": [
+        "R00"
+      ],
+      "priority": "P0",
+      "title": "Capability and provenance inventory",
+      "acceptance": "each candidate pinned source/license/runtime and historical reuse or explicit blocked; executable contract and receipt",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R02",
+      "deps": [
+        "R00"
+      ],
+      "priority": "P0",
+      "title": "Reference qualification",
+      "acceptance": "legal independent source/labels, source/singer-disjoint dev/cal/iteration; preserve F02 and B5 boundaries",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R03",
+      "deps": [
+        "R01"
+      ],
+      "priority": "P0",
+      "title": "Separation tools",
+      "acceptance": "Demucs baseline and C02/C03/C18 runnable adapter or faithful reproduction; actual same-source SI-SDR/bleed/weak voice/resource; Gemini prompt ablation only within approved budget",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R04",
+      "deps": [
+        "R01"
+      ],
+      "priority": "P0",
+      "title": "F0 tools",
+      "acceptance": "C04-C07/C10-C12 runnable and unit/known answer; pitch accuracy/voicing/octave/coverage runtime on independent reference",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R05",
+      "deps": [
+        "R01"
+      ],
+      "priority": "P0",
+      "title": "Source attribution tools",
+      "acceptance": "C08/C09/C24 and existing diagnostics; same-source voice/instrument/mixed labels, weak voice recall; no forced identity",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R06",
+      "deps": [
+        "R01",
+        "R04"
+      ],
+      "priority": "P0",
+      "title": "Phoneme conditional tools",
+      "acceptance": "C14/C17 alignment/phoneme provenance/matched effects, language-specific unknown handling; Gemini no dispatch without authority",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R07",
+      "deps": [
+        "R01",
+        "R04"
+      ],
+      "priority": "P1",
+      "title": "Multi-F0 tools",
+      "acceptance": "C13/C16/C19/C20; permutation invariant matching, crossing, missed/extra notes and track switches",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R08",
+      "deps": [
+        "R01",
+        "R06"
+      ],
+      "priority": "P1",
+      "title": "Technique tools",
+      "acceptance": "C21 and qualified C22, calibrated technique metrics and listener disagreement; no inference of health",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R09",
+      "deps": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "priority": "P0",
+      "title": "Independent evaluation and adaptive selection",
+      "acceptance": "C15, paired baseline vs candidate vs combination, fixed metrics and budgets; group bootstrap; per-task adoption or reject/abstain; no winner mandate",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R10",
+      "deps": [
+        "R09"
+      ],
+      "priority": "P0",
+      "title": "Bidirectional real-song validation",
+      "acceptance": "fixed original R2 cohorts/20 per batch; baseline/candidate paired runs, Gemini evidence ablation within authorized budget; preserve E03/E04/E05 gates",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    },
+    {
+      "id": "R11",
+      "deps": [
+        "R10"
+      ],
+      "priority": "P0",
+      "title": "Scoped delivery and independent acceptance",
+      "acceptance": "versioned tools/evidence/methods, regression, rollback; all inherited R2 release gates stay required",
+      "state": "PLANNED",
+      "release_required": true,
+      "owner_issue": 373
+    }
+  ]
+}

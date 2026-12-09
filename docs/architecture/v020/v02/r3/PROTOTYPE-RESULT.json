@@ -1,0 +1,84 @@
+{
+  "format": "audio-kg-v02-r3-prototype-receipt/1",
+  "status": "SYNTHETIC_KNOWN_ANSWER_ONLY",
+  "tested_head": "07b9ae6f44ea6d8b457a5ce5949e0c33ab3dbeb1",
+  "tested_tree": "282d0b683ad19ee6ca1dda6644cfb848a24b2b56",
+  "job": "job_01M9CYGSXW004AMSD84M6HQYP7",
+  "exit": 0,
+  "source_local": "v02-r3-prototype-373-07b9ae6f/result.json",
+  "sha256": "e4d4bd48a85cb303d3a08a4f1ac5bd961deb4f612ed1022c476f95410efafe07",
+  "dag": {
+    "nodes": 12,
+    "edges": 20,
+    "acyclic": true,
+    "candidates": 25
+  },
+  "tests": {
+    "pass": 7,
+    "total": 7,
+    "seconds": 0.033
+  },
+  "phase": {
+    "cases": 36,
+    "frequencies_hz": [
+      110.3,
+      220.7,
+      442.1,
+      875.5
+    ],
+    "offsets_hz": [
+      -3,
+      0,
+      3
+    ],
+    "seed": 373,
+    "summary": [
+      {
+        "snr_db": null,
+        "n": 12,
+        "initial_mae_hz": 2,
+        "refined_mae_hz": 0.00001990715105411785,
+        "max_error_hz": 0.00010000355140959982
+      },
+      {
+        "snr_db": 20,
+        "n": 12,
+        "initial_mae_hz": 2,
+        "refined_mae_hz": 0.011009647386354496,
+        "max_error_hz": 0.04148712020742096
+      },
+      {
+        "snr_db": 0,
+        "n": 12,
+        "initial_mae_hz": 2,
+        "refined_mae_hz": 0.14297596048359415,
+        "max_error_hz": 0.30937570888852406
+      }
+    ]
+  },
+  "cepstrum": {
+    "cases": 4,
+    "filter_coefficients": [
+      0,
+      0.3,
+      0.6,
+      0.9
+    ],
+    "envelope_rms": [
+      0.09628627446826743,
+      0.23507811755897232,
+      0.4579014142277515,
+      0.7474864101287423
+    ],
+    "max_scale_difference": 8.881784197001252e-16
+  },
+  "eval_seconds": 0.01,
+  "limitations": [
+    "Near-correct supplied candidate, not general pitch search",
+    "Single stationary sinusoid plus white noise; no competing harmonic sources, moving pitch, singing or independent real labels",
+    "Cepstral envelope descriptive, not identifiable source-filter decomposition or formant truth",
+    "Classical phase advance not the SSL comparator paper",
+    "No GPU, model download, provider calls, real audio, production adoption, F02 qualification or B5 access"
+  ],
+  "production_adoption": false
+}
