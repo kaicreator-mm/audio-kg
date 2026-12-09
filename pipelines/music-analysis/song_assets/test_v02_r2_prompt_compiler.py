@@ -1,5 +1,5 @@
 import copy,json,unittest
-from v02_r2_prompt_compiler import compile_prompt,canonical,sha,FILES,DIMENSIONS
+from v02_r2_prompt_compiler import compile_prompt,canonical,sha,FILES,DIMENSIONS,inventory_ids
 from v02_r2_evidence_pack import encode
 from v02_r2_semantic_exchange import inspect,MODULES
 class Compiler(unittest.TestCase):
@@ -36,7 +36,7 @@ class Compiler(unittest.TestCase):
           "dimensions":{},"sections":[],"lyrics":[],"adaptation":[],"candidate_relations":[],"conflicts":[],
           "feedback":{k:{"status":"NOT_ASSESSED","items":[],"reason":"no audio"} for k in MODULES},"quality":{"independent_accuracy":"NOT_ASSESSED","rights":"UNKNOWN","acceptedClaims":0,"limitations":[]}}
         raw=canonical(z);inv=json.loads(x["files"]["11_EVIDENCE_INVENTORY.json"])
-        self.assertEqual(inspect(raw,task_id="test",source_sha=a["source_sha256"],request_sha=r["request_sha256"],clock=a["clock"],evidence_ids=inv["references"],expected_sha=sha(raw),max_bytes=a["max_response_bytes"])["findings"],0)
+        self.assertEqual(inspect(raw,task_id="test",source_sha=a["source_sha256"],request_sha=r["request_sha256"],clock=a["clock"],evidence_ids=inventory_ids(inv),expected_sha=sha(raw),max_bytes=a["max_response_bytes"])["findings"],0)
     def test_instrumental(self):
         x=self.compile(instrumental_receipt={"source_sha256":"a"*64,"state":"VERIFIED_INSTRUMENTAL","observation_sha256":"d"*64})
         self.assertIn("已绑定纯器乐观察",self.text(x))
@@ -61,3 +61,9 @@ class Compiler(unittest.TestCase):
         p=self.compile();s=self.text(p)
         for k in DIMENSIONS+MODULES:self.assertIn(k,s)
         self.assertNotIn("private/alias",s)
+    def test_grouped_inventory(self):
+        x=self.compile();inv=json.loads(x["files"]["11_EVIDENCE_INVENTORY.json"])
+        self.assertEqual(len(inventory_ids(inv)),8)
+        self.assertIn("ACOUSTICS:true_peak_dbtp",inventory_ids(inv))
+        inv["reference_groups"]["02_TIMELINE_COMPACT.json"].append("E_CLOCK")
+        with self.assertRaisesRegex(ValueError,"reference collision"):inventory_ids(inv)
