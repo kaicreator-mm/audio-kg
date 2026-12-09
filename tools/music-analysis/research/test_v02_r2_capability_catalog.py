@@ -1,12 +1,22 @@
-import copy,json,os,tempfile,unittest
+import copy,json,os,tempfile,unittest,subprocess
 from pathlib import Path
-from v02_r2_capability_catalog import REGISTRY,build,for_consumer,evidence_route,feedback_target,DIMENSION_ROUTES
+from v02_r2_capability_catalog import REGISTRY,TECH_INDEX,build,for_consumer,evidence_route,feedback_target,DIMENSION_ROUTES
 
 class Catalog(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.root=Path(os.environ["AKG_CATALOG_FIXTURE"])
-        cls.blobs=json.loads((cls.root/"exact-blobs.json").read_text())
+        fixture=os.environ.get("AKG_CATALOG_FIXTURE")
+        cls.root=Path(fixture) if fixture else Path(__file__).resolve().parents[3]
+        if fixture:
+            cls.blobs=json.loads((cls.root/"exact-blobs.json").read_text())
+        else:
+            raw=subprocess.check_output(["git","-C",str(cls.root),"ls-tree","-r","-z","HEAD"])
+            cls.blobs={}
+            for item in raw.split(b"\0"):
+                if not item:continue
+                meta,path=item.split(b"\t",1)
+                _,kind,sha=meta.decode().split()
+                if kind=="blob":cls.blobs[path.decode()]=sha
         cls.c=build(cls.root,cls.blobs)
     def test_inventory(self):
         self.assertEqual(len(self.c["capabilities"]),20)
@@ -64,3 +74,19 @@ class Catalog(unittest.TestCase):
         for key in self.c["capabilities"]:
             self.assertEqual(feedback_target(self.c,key)["id"],key)
         with self.assertRaises(ValueError):feedback_target(self.c,"pitch")
+
+    def test_technical_lineage(self):
+        rows=self.c["capabilities"]
+        self.assertEqual(rows["R82-EVAL-CQT-FIXED-1"]["technical_lineage"]["status"],"EXACT_IMPLEMENTATION_LINK")
+        self.assertEqual(rows["R82-EVAL-RECURRENCE-SEQUENCES-1"]["technical_lineage"]["status"],"RELATED_HISTORICAL_CAPABILITY_ONLY")
+        self.assertEqual(rows["R82-EVAL-STFT-1"]["technical_lineage"]["status"],"NO_EXPLICIT_LINK")
+        self.assertEqual(self.c["historical_operational_failures"]["count"],10)
+        self.assertEqual(self.c["research_candidates"]["record_count"],131)
+        self.assertTrue(all(x["training_rights"]=="NOT_AUTHORIZED" for x in rows.values()))
+    def test_index_tamper(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for rel in (REGISTRY,TECH_INDEX):
+                p=root/rel;p.parent.mkdir(parents=True,exist_ok=True)
+                p.write_bytes((self.root/rel).read_bytes()+(b" " if rel==TECH_INDEX else b""))
+            with self.assertRaisesRegex(ValueError,"technical index drift"):build(root,self.blobs)

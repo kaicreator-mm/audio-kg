@@ -6,6 +6,8 @@ from pathlib import Path
 
 REGISTRY="docs/architecture/v020/sap-v2/R82-TOOL-CAPABILITY-EVALUATIONS.json"
 REGISTRY_BLOB="16f33117097683f592e19dbe3b5b47bc196a10e3"
+TECH_INDEX="docs/architecture/v020/sap-v2/R04-UNIFIED-TECHNICAL-INDEX.json"
+TECH_INDEX_BLOB="b101a2783695efd35c38826816e33e8f9b0a095f"
 # entry point, relevant regression suite, input and output scope
 SPECS={
 "CQT-FIXED":("observe","music_algorithms.test_features_structure","PCM/rate/hop","chroma/beat candidates"),
@@ -78,6 +80,32 @@ def suite_path(suite):
     prefix="pipelines/music-analysis/" if suite.startswith("music_algorithms.") else "tools/music-analysis/research/"
     return prefix+suite.replace(".","/")+".py"
 
+def technical_lineage(index,linked,path,source_blob):
+    # Only follow authoritative explicit links; a related older capability is
+    # not evidence that a newer implementation inherits its qualification.
+    if linked is None:
+        return {"status":"NO_EXPLICIT_LINK","records":[],"exact_implementation_matches":[]}
+    records=index["records"]
+    if linked not in records or records[linked]["kind"]!="CAPABILITY":
+        raise ValueError("technical capability link drift")
+    seen=set(); pending=[linked]; locators=[]; matches=[]
+    while pending:
+        k=pending.pop(0)
+        if k in seen:continue
+        seen.add(k)
+        if k not in records:raise ValueError("dangling technical reference")
+        r=records[k]; refs=r.get("refs",{})
+        locators.append({"id":k,"kind":r["kind"],"state":r["state"],
+                         "refs":refs,"scope":r.get("scope","UNKNOWN"),
+                         "license_state":r.get("license_state","UNKNOWN"),
+                         "runtime_state":r.get("runtime_state","UNKNOWN")})
+        if r["kind"]=="IMPLEMENTATION" and any(a.get("path")==path and a.get("blob")==source_blob for a in r.get("assets",[])):
+            matches.append(k)
+        for field in ("implementations","algorithms","papers"):
+            pending.extend(refs.get(field,[]))
+    return {"status":"EXACT_IMPLEMENTATION_LINK" if matches else "RELATED_HISTORICAL_CAPABILITY_ONLY",
+            "records":sorted(locators,key=lambda x:x["id"]),"exact_implementation_matches":sorted(matches)}
+
 def build(root,exact_blobs):
     """Require exact source/test bytes and preserve historical LIMITED qualification.
     The caller supplies a trusted exact Git tree, not a self-attested provider response.
@@ -86,6 +114,9 @@ def build(root,exact_blobs):
     raw=read(root,REGISTRY)
     if blob(raw)!=REGISTRY_BLOB: raise ValueError("registry drift")
     reg=json.loads(raw)
+    tech_raw=read(root,TECH_INDEX)
+    if blob(tech_raw)!=TECH_INDEX_BLOB:raise ValueError("technical index drift")
+    tech=json.loads(tech_raw)
     if reg["acceptedClaims"]!=0 or reg["independent_accuracy"]!="NOT_ASSESSED":
         raise ValueError("qualification drift")
     rows,combos=unique(reg["records"]),unique(reg["combinations"])
@@ -121,7 +152,10 @@ def build(root,exact_blobs):
                   "inputs":inputs,"outputs":outputs,"tool":row.get("tool","UNKNOWN"),
                   "version":row.get("version","UNKNOWN"),"linked_capability":row.get("linked_capability"),
                   "scope":row.get("scope") or "SEE_HISTORICAL_RECORD","appropriate":row.get("appropriate","UNKNOWN"),
-                  "limitations":row["limitations"],"cost":row.get("cost","UNKNOWN"),
+                  "limitations":row["limitations"],"not_appropriate":row.get("not_appropriate","SEE_LIMITATIONS"),
+                  "role":row["role"],"cost":row.get("cost","UNKNOWN"),
+                  "technical_lineage":technical_lineage(tech,row.get("linked_capability"),path,bindings[path]),
+                  "technical_index_blob":TECH_INDEX_BLOB,"training_rights":"NOT_AUTHORIZED",
                   "rights":"UNKNOWN_NO_NEW_USE","dependencies":{"static_imports":static_imports(source_ast),
                   "runtime_transitive_and_versions":"UNKNOWN_UNLESS_HISTORICALLY_PINNED"},
                   "dimensions":[d for d,keys in DIMENSION_ROUTES.items() if key[len(PREFIX):-2] in keys],
@@ -137,7 +171,11 @@ def build(root,exact_blobs):
         combined[key]={"members":row["members"],"qualification":"LIMITED",
                        "registry_blob":REGISTRY_BLOB,"dispatch_authorized":False,"independent_accuracy":"NOT_ASSESSED"}
     return {"format":"audio-kg-v02-r2-capability-projection/1","capabilities":out,
-            "combinations":combined,"acceptedClaims":0,"dispatch_authorized":False}
+            "combinations":combined,"acceptedClaims":0,"dispatch_authorized":False,
+            "historical_operational_failures":{"registry_blob":REGISTRY_BLOB,"json_pointer":"/operational_failures","count":len(reg["operational_failures"])},
+            "research_candidates":{"technical_index_blob":TECH_INDEX_BLOB,"record_count":len(tech["records"]),
+                                   "paper_records":sorted(k for k,r in tech["records"].items() if r["kind"]=="PAPER"),
+                                   "status":"RESEARCH_LOCATORS_ONLY_NOT_EXECUTABLE"}}
 
 def for_consumer(catalog,consumer):
     if consumer not in ("B03","C03"): raise ValueError("unsupported consumer")
