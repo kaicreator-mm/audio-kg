@@ -58,7 +58,8 @@ def scan(w):
         results.append({"ordinal":i,"state":"PARENT_VERIFIED","demand":z,"parent_files":len(base),"provider_state":m["state"]})
         inputs[i]=(parent,base,z,cr[i])
     return results,inputs
-def run(w,out):
+def run(w,out,ordinals=(2,3)):
+    need(isinstance(ordinals,tuple) and 1<=len(ordinals)<=4 and len(set(ordinals))==len(ordinals) and set(ordinals)<=set(range(1,21))-{6,20},"bounded ordinal group")
     started=time.monotonic();scan_rows,inputs=scan(w);print("COHORT",len(scan_rows),len(inputs),"DEMANDS",sum(v[2]["requested"] for v in inputs.values()),flush=True)
     root=w.parent.parent
     restore=exact(root/"operator/storage-cleanup-20261209-192431/native-pcm-plan.json",RESTORE)["items"]
@@ -68,7 +69,7 @@ def run(w,out):
     clips=[];witness={};source_rows=[];packages={};separation_seconds=0
     with tempfile.TemporaryDirectory(prefix="r31-new-source-",dir=out.parent) as td:
         scratch=pathlib.Path(td)
-        for i in (2,3):
+        for i in ordinals:
             parent,base,z,cr=inputs[i];src=z["source_sha256"];clock=z["clock"];r=clock["sample_rate_hz"];n=clock["frame_count"]
             x=next(v for v in restore if v["source_sha256"]==src and "/v02-r1-e08-a02-native-clock-244/" in v["clock"])
             need(x["clock_sha256"]==cr["clock_sha256"] and digest(pathlib.Path(x["source"]))==src and digest(pathlib.Path(x["ffmpeg"]))==x["ffmpeg_sha256"],"source/decoder pin")
@@ -94,19 +95,19 @@ def run(w,out):
             need(c["id"]==s["id"],"separation clip binding");rows.append({"clip":c,"separation":s})
         rr={"format":"audio-kg-r2-vocal-paired-dev-result/1","plan_sha256":sha(canonical(plan)),"rows":rows,"model_load_count":1,"provider_calls":0,"gpu":False,"independent_accuracy":"NOT_ASSESSED","production_adoption":False,"acceptedClaims":0}
         raw=canonical(rr);rh=sha(raw);model=SwiftPitch();items=[];t=time.monotonic()
-        for i in (2,3):
+        for i in ordinals:
             parent,base,z,_=inputs[i];src=z["source_sha256"]
             def auth(d,p):return d["source_sha256"]==src and p["parent_sha256"]==z["parent_sha256"] and p["role_receipt_sha256"]==rh
             def read(row,role):return (scratch/(row["clip"]["id"]+"-"+role+".f32")).read_bytes()
             q=consume(parent,base,raw,witness[src],model,expected_parent_sha256=z["parent_sha256"],expected_receipt_sha256=rh,read_role=read,authorize=auth,budget=BUDGET)
             need(q["state"]=="LOCAL_CANDIDATE","actual consumer demand");sides=q["sidecars"];o=q["overlay"];need(len(sides)==2,"clips")
-            package={"format":"audio-kg-r31-new-source-candidate/1","source_sha256":src,"parent_sha256":z["parent_sha256"],"batch_sha256":q["batch_sha256"],"overlay":o,"sidecars":sides,"lyrics":"UNKNOWN_NO_PROVIDER_RETURN","phonemes":"UNKNOWN_NO_REFERENCE","dispatch_authorized":False,"acceptedClaims":0}
+            package={"format":"audio-kg-r31-new-source-candidate/1","source_sha256":src,"parent_sha256":z["parent_sha256"],"batch_sha256":q["batch_sha256"],"overlay":o,"sidecars":sides,"lyrics":"UNKNOWN_NO_ADMITTED_PROVIDER_RETURN","phonemes":"UNKNOWN_NO_REFERENCE","dispatch_authorized":False,"acceptedClaims":0}
             b=canonical(package);need(len(b)<=524288,"compact package cap")
             v=parse(b,524288);need(canonical(compile_overlay(parent,base,v["sidecars"],expected_parent_sha256=z["parent_sha256"],expected_sidecar_batch_sha256=v["batch_sha256"]))==canonical(v["overlay"]),"candidate readback")
             packages[i]=b;items.append({"ordinal":i,"base_cards":sum(len(s["cards"]) for s in q["base_sidecars"]),"new_cards":sum(len(s["cards"]) for s in sides),"resonance_windows":q["windows"],"candidate_sha256":sha(b),"candidate_bytes":len(b),"batch_sha256":q["batch_sha256"],"overlay_request_sha256":o["request_sha256"],"native_intervals":[s["anchor"]["native_support"] for s in sides]})
         analysis_seconds=time.monotonic()-t;tmp=sum(v.stat().st_size for v in scratch.rglob("*") if v.is_file())
     need(not scratch.exists(),"scratch release")
-    result={"format":"audio-kg-r31-new-source-pilot/1","scope":"FIXED20_DEMAND_SCAN_AND_TWO_NEW_SOURCE_CANDIDATES","scan":scan_rows,"source_rows":source_rows,"items":items,"plan":plan,"separation_receipt":rr,"separation_receipt_sha256":rh,"separation_wall_seconds":separation_seconds,"analysis_wall_seconds":analysis_seconds,"total_wall_seconds":time.monotonic()-started,"peak_parent_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"temporary_bytes":tmp,"scratch_released":True,"new_pcm_cache_bytes":0,"provider_calls":0,"gpu":False,"production_adoption":False}
+    result={"format":"audio-kg-r31-new-source-pilot/1","scope":"FIXED20_DEMAND_SCAN_AND_BOUNDED_NEW_SOURCE_CANDIDATES","scan":scan_rows,"source_rows":source_rows,"items":items,"plan":plan,"separation_receipt":rr,"separation_receipt_sha256":rh,"separation_wall_seconds":separation_seconds,"analysis_wall_seconds":analysis_seconds,"total_wall_seconds":time.monotonic()-started,"peak_parent_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"temporary_bytes":tmp,"scratch_released":True,"new_pcm_cache_bytes":0,"provider_calls":0,"gpu":False,"production_adoption":False}
     out.mkdir(mode=0o700,exist_ok=False)
     try:
         for i,b in packages.items():
@@ -115,4 +116,4 @@ def run(w,out):
     except BaseException:shutil.rmtree(out);raise
     print("RESULT",sha(b),len(b),json.dumps({k:v for k,v in result.items() if k not in ("scan","plan","separation_receipt")}),flush=True)
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("work",type=pathlib.Path);p.add_argument("out",type=pathlib.Path);a=p.parse_args();run(a.work,a.out)
+    p=argparse.ArgumentParser();p.add_argument("work",type=pathlib.Path);p.add_argument("out",type=pathlib.Path);p.add_argument("--ordinals",nargs="+",type=int,default=[2,3]);a=p.parse_args();run(a.work,a.out,tuple(a.ordinals))
