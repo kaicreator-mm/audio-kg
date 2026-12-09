@@ -54,7 +54,7 @@ def consume(parent,files,receipt_raw,witness,model,*,expected_parent_sha256,expe
     d=demand(parent,files,expected_parent_sha256);src=d["source_sha256"];clock=d["clock"]
     need(sha(receipt_raw)==expected_receipt_sha256 and witness["source_sha256"]==src and witness["native_rate"]==clock["sample_rate_hz"] and witness["source_frames"]==clock["frame_count"],"receipt/source clock")
     r=parse(receipt_raw,1048576)
-    need(r["format"]=="audio-kg-r2-vocal-paired-dev-result/1" and r["production_adoption"]=="NOT_AUTHORIZED","receipt candidate scope")
+    need(r["format"]=="audio-kg-r2-vocal-paired-dev-result/1" and r["production_adoption"] is False,"receipt candidate scope")
     need(r["acceptedClaims"]==0 and r["gpu"] is False and r["provider_calls"]==0,"receipt authority scope")
     rows=[x for x in r["rows"] if x["clip"]["source_sha256"]==src]
     rows=sorted(rows,key=lambda x:x["clip"]["native_frames"][0])
