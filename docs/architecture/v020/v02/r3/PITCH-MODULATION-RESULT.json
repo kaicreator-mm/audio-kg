@@ -1,0 +1,192 @@
+{
+  "format": "audio-kg-r3-pitch-modulation-receipt/1",
+  "scope": "R01_FEASIBILITY_DEV_ENGINEERING_ONLY",
+  "prereg": 7548093589,
+  "tested": {
+    "head": "ff99ddd7bc7c2ea39ac3a7e61f0d1aee1ffdfe5c",
+    "tree": "179b426903918d32f4c2d2fcad63c677cd2fdfa9",
+    "job": "job_01M9D5SDKD00QNBQW42W9QN492",
+    "exit": 0,
+    "tests": 7,
+    "result_sha256": "7510396f7650b652b86ebbdd4ab950c713c25578954911c9898c8c67f177bb45",
+    "file": "v02-r3-cpu-models-376-7546381358/modulation-ff99ddd7.json",
+    "seconds": 3.863
+  },
+  "method": {
+    "sample_rate": 16000,
+    "hop_samples": 256,
+    "window_frames": 60,
+    "window_nominal_seconds": 0.96,
+    "first_to_last_center_seconds": 0.944,
+    "stride_frames": 30,
+    "frequency_grid_hz": [
+      3,
+      9,
+      0.1
+    ],
+    "modulation_band_hz": [
+      4,
+      8
+    ],
+    "min_amplitude_cents": 15,
+    "min_explained_fraction": 0.65,
+    "max_adjacent_step_cents": 300,
+    "glide_min_abs_slope_cents_per_second": 100,
+    "glide_max_residual_rms_cents": 20,
+    "steady_max_abs_slope_cents_per_second": 30,
+    "steady_max_residual_rms_cents": 15,
+    "thresholds_fitted": false,
+    "identity": "NOT_ASSESSED"
+  },
+  "synthetic": {
+    "seed": 37610,
+    "cases": 30,
+    "contour_frames": 1800,
+    "noise_cents": [
+      0,
+      5,
+      15
+    ],
+    "counts": [
+      {
+        "kind": "steady",
+        "n": 6,
+        "modulation": 0,
+        "glide": 0,
+        "steady": 4
+      },
+      {
+        "kind": "glide",
+        "n": 6,
+        "modulation": 0,
+        "glide": 6,
+        "steady": 0
+      },
+      {
+        "kind": "vibrato",
+        "n": 6,
+        "modulation": 6,
+        "glide": 0,
+        "steady": 0
+      },
+      {
+        "kind": "combined",
+        "n": 6,
+        "modulation": 6,
+        "glide": 0,
+        "steady": 0
+      },
+      {
+        "kind": "octave",
+        "n": 6,
+        "modulation": 0,
+        "glide": 0,
+        "steady": 0
+      }
+    ],
+    "scope": "KNOWN_ANSWER_CONTOURS_NOT_WAVEFORM_OR_HUMAN_TECHNIQUE_LABELS"
+  },
+  "real": {
+    "clips": 20,
+    "role_seconds": 155.051625,
+    "unique_audio_seconds": 123.051625,
+    "model_frames": 9685,
+    "voiced_frames": 6378,
+    "windows": 153,
+    "groups": [
+      {
+        "group": "belt",
+        "clips": 4,
+        "model_frames": 2175,
+        "voiced_frames": 1898,
+        "windows": 58,
+        "modulation": 1,
+        "glide": 0,
+        "steady": 0,
+        "modulation_rate_median": 5.6,
+        "amplitude_median": 54.17436925658007
+      },
+      {
+        "group": "fast_piano",
+        "clips": 2,
+        "model_frames": 385,
+        "voiced_frames": 328,
+        "windows": 8,
+        "modulation": 0,
+        "glide": 0,
+        "steady": 0,
+        "modulation_rate_median": null,
+        "amplitude_median": null
+      },
+      {
+        "group": "slow_forte",
+        "clips": 2,
+        "model_frames": 995,
+        "voiced_frames": 850,
+        "windows": 24,
+        "modulation": 3,
+        "glide": 0,
+        "steady": 0,
+        "modulation_rate_median": 5.2,
+        "amplitude_median": 88.30486014378518
+      },
+      {
+        "group": "straight",
+        "clips": 2,
+        "model_frames": 1003,
+        "voiced_frames": 888,
+        "windows": 27,
+        "modulation": 0,
+        "glide": 0,
+        "steady": 3,
+        "modulation_rate_median": null,
+        "amplitude_median": null
+      },
+      {
+        "group": "vibrato",
+        "clips": 2,
+        "model_frames": 1127,
+        "voiced_frames": 959,
+        "windows": 28,
+        "modulation": 5,
+        "glide": 0,
+        "steady": 0,
+        "modulation_rate_median": 5.6,
+        "amplitude_median": 126.08139951758383
+      },
+      {
+        "group": "vocals",
+        "clips": 4,
+        "model_frames": 2000,
+        "voiced_frames": 920,
+        "windows": 7,
+        "modulation": 0,
+        "glide": 0,
+        "steady": 1,
+        "modulation_rate_median": null,
+        "amplitude_median": null
+      },
+      {
+        "group": "residual",
+        "clips": 4,
+        "model_frames": 2000,
+        "voiced_frames": 535,
+        "windows": 1,
+        "modulation": 0,
+        "glide": 0,
+        "steady": 0,
+        "modulation_rate_median": null,
+        "amplitude_median": null
+      }
+    ],
+    "scope": "RECORDING_CONTEXT_ONLY_NO_INDEPENDENT_WINDOW_TECHNIQUE_LABELS"
+  },
+  "limitations": [
+    "Known-answer synthetic F0 contours validate descriptor behavior, not model inference or acoustic technique recognition.",
+    "Two noisy steady controls fail strict steady criterion; combined modulation+slope controls detect modulation but do not pass pure glide constraint. No glide candidate on current real sample, not evidence that recordings contain no glides.",
+    "Window requires 60 consecutive voiced frames, skips shorter phrases and gaps; overlapping windows not independent events; technique tags at clip level, not window labels. Zero windows/candidates not absence of technique.",
+    "Pitch modulation is not specific to human singers or physiology; do not infer identity or convert descriptors to professional assertions without additional evidence.",
+    "R01 feasibility only; R02 independent references remain unqualified. No new downloads, GPU, Gemini, B5, product adoption. FCPE hold unchanged."
+  ],
+  "next": "Use measured descriptors as source-bound evidence for later Gemini exchange and phoneme-conditioned alignment; prioritize sustained-note boundary segmentation and independent event/source references, rather than fitting thresholds on these exposed clips."
+}
