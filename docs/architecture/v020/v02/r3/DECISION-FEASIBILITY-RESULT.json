@@ -1,0 +1,148 @@
+{
+  "format": "audio-kg-r3-decision-feasibility/1",
+  "task": 376,
+  "scope": "R01_FEASIBILITY_ONLY",
+  "pre_registration": 7545756652,
+  "first": {
+    "head": "531aba2b54e6eaa61240ec67c9eb3bb85ef9efa6",
+    "tree": "8f6f57a53a1b604165bf96f560fa47cc211d1716",
+    "job": "job_01M9D0D9V000SS66HM6WDA34BW",
+    "exit": 1,
+    "tests_passed": 11,
+    "error": "NumPy integer count JSON serialization; no completed synthetic receipt"
+  },
+  "tested": {
+    "head": "ae73382f098c05a962f227cfb439e3632775f2f3",
+    "tree": "fc2110a87035c5e8a1c8b33d09a8b0d7d77c3dae",
+    "job": "job_01M9D0EKYC00WSHXXA1QW6TH4Z",
+    "exit": 0,
+    "tests": 11,
+    "seconds": 0.068,
+    "synthetic_sha256": "3458e07d99f17099bb0d9f22163c7cc4fa03f5b685c05fab6326036ab7a32ce6",
+    "replay_sha256": "1e21638d4331cac2bf55ebbc6089992f4159c30476b420e9329b1efda1309e30",
+    "private_dir": "v02-r3-decision-376-ae73382f"
+  },
+  "synthetic": {
+    "seed": 382,
+    "pitch_cases": 72,
+    "pitch_frames": 3456,
+    "duration_cases": 36,
+    "duration_frames": 720,
+    "elapsed_seconds": 0.115,
+    "pitch_by_kind_rate": [
+      {
+        "kind": "steady",
+        "rate": 0,
+        "n": 384,
+        "raw": 384,
+        "top1": 384,
+        "top4_oracle": 384
+      },
+      {
+        "kind": "steady",
+        "rate": 0.15,
+        "n": 384,
+        "raw": 326,
+        "top1": 384,
+        "top4_oracle": 384
+      },
+      {
+        "kind": "steady",
+        "rate": 0.35,
+        "n": 384,
+        "raw": 234,
+        "top1": 365,
+        "top4_oracle": 366
+      },
+      {
+        "kind": "glide",
+        "rate": 0,
+        "n": 384,
+        "raw": 384,
+        "top1": 384,
+        "top4_oracle": 384
+      },
+      {
+        "kind": "glide",
+        "rate": 0.15,
+        "n": 384,
+        "raw": 328,
+        "top1": 384,
+        "top4_oracle": 384
+      },
+      {
+        "kind": "glide",
+        "rate": 0.35,
+        "n": 384,
+        "raw": 250,
+        "top1": 360,
+        "top4_oracle": 360
+      },
+      {
+        "kind": "jump",
+        "rate": 0,
+        "n": 384,
+        "raw": 384,
+        "top1": 380,
+        "top4_oracle": 384
+      },
+      {
+        "kind": "jump",
+        "rate": 0.15,
+        "n": 384,
+        "raw": 335,
+        "top1": 380,
+        "top4_oracle": 384
+      },
+      {
+        "kind": "jump",
+        "rate": 0.35,
+        "n": 384,
+        "raw": 253,
+        "top1": 343,
+        "top4_oracle": 370
+      }
+    ],
+    "duration": [
+      {
+        "noise": 0,
+        "n": 240,
+        "raw": 240,
+        "aligned": 240,
+        "boundary_mae_frames": 0
+      },
+      {
+        "noise": 0.15,
+        "n": 240,
+        "raw": 205,
+        "aligned": 231,
+        "boundary_mae_frames": 0.375
+      },
+      {
+        "noise": 0.35,
+        "n": 240,
+        "raw": 148,
+        "aligned": 185,
+        "boundary_mae_frames": 2.2916666666666665
+      }
+    ]
+  },
+  "replay": {
+    "windows": 32,
+    "frames": 896,
+    "ambiguous": 298,
+    "changed_from_stem": 347,
+    "null_selected": 122,
+    "both_missing": 117,
+    "zero_margin_windows": 3,
+    "elapsed_seconds": 0.018,
+    "scope": "ENGINEERING_ONLY_NO_LABELS"
+  },
+  "limitations": [
+    "K-best negative-log-potential single-contour decoder, not calibrated posterior or simultaneous multi-singer tracking.",
+    "Synthetic candidates supplied incl truth; transition prior can harm genuine jumps (clean jump 380/384 vs framewise384/384). Top4 oracle is diagnostic upper bound only.",
+    "HSMM assumes complete known ordered states, no insert/skip; synthetic emissions and known truth, no real phoneme alignment claimed.",
+    "Retained stem and mix equal cost, null cost2 when candidates exist; no new acoustic labels, no cross-second interpolation. Changes not improvements.",
+    "R01 feasibility only; R02 gate, R06/R07 formal dispatch dependencies, R2 gates preserved. No model/GPU/provider/B5/production."
+  ]
+}
