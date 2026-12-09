@@ -1,6 +1,7 @@
 """R2 B02: evidence-conditioned advisory KG retrieval, never song truth."""
 import hashlib
 import json
+import math
 from knowledge_consumption import runtime, discovery
 from kg_context import _claim, RULES
 from r03q_combined import DIMENSIONS
@@ -33,16 +34,19 @@ def hex64(x):
 def require(ok,message):
     if not ok: raise ValueError(message)
 
-def select(*,source_sha256,evidence_sha256,evidence_states,language=None,tradition=None,max_bytes=MAX_BYTES):
+def select(*,source_sha256,evidence_sha256,evidence_states,language=None,tradition=None,max_bytes=MAX_BYTES,supplement_pins=None):
     require(hex64(source_sha256) and hex64(evidence_sha256),"source/evidence identity")
     require(type(max_bytes) is int and 4096<=max_bytes<=MAX_BYTES,"context budget")
     require(language is None or language in LANGS,"unsupported language")
     require(tradition is None or tradition in ("MYANMAR_TRADITION_VERIFIED","OTHER_VERIFIED"),"unknown tradition")
     require(set(evidence_states)<=KNOWN_KEYS and all(v in ALLOWED|{"ABSTAIN","NOT_RUN","UNKNOWN"} for v in evidence_states.values()),"evidence states")
     require(set(POLICY)==set(DIMENSIONS),"dimension drift")
+    pins={} if supplement_pins is None else supplement_pins
+    require(isinstance(pins,dict) and (not pins or set(pins)=={"acoustics_sha256","acoustics_receipt_sha256"}) and all(hex64(v) for v in pins.values()),"supplement pins")
+    require(not pins or evidence_states.get("acoustics")=="MEASURED","supplement state")
     d=runtime.load()
     context={"format":"audio-kg-v02-r2-advisory-context/1","source_sha256":source_sha256,
-             "evidence_sha256":evidence_sha256,"overlay_sha256":d["sha256"],"language":language,
+             "evidence_sha256":evidence_sha256,"supplement_pins":pins,"overlay_sha256":d["sha256"],"language":language,
              "tradition":tradition,"scope":"REVIEW_GUIDANCE_ONLY_NOT_SONG_TRUTH","rules":RULES,
              "dimensions":{},"claims":{},"sources":{},"acceptedClaims":0,"dispatch_authorized":False}
     for dim in DIMENSIONS:
@@ -50,18 +54,16 @@ def select(*,source_sha256,evidence_sha256,evidence_states,language=None,traditi
         actual=[k for k in keys if evidence_states.get(k) in ALLOWED]
         context["dimensions"][dim]={"state":"NO_ELIGIBLE_EVIDENCE" if not actual else "NO_APPLICABLE_CONTEXT",
                                     "evidence":actual,"roots":[],"deferred":[]}
-    # Fairly visit one root per dimension before second/third roots.
-    for rank in range(max(len(r) for _,r in POLICY.values())):
-        for dim in DIMENSIONS:
-            row=context["dimensions"][dim];roots=POLICY[dim][1]
-            if not row["evidence"] or rank>=len(roots): continue
-            root=roots[rank]
-            # Unknown language: only roots and closure applicable in every supported language.
+    # Pre-register all root dispositions; reserve their actual bytes, not a guessed buffer.
+    candidates={}
+    for dim in DIMENSIONS:
+        row=context["dimensions"][dim]
+        if not row["evidence"]: continue
+        for rank,root in enumerate(POLICY[dim][1]):
             results=[discovery.resolve_roots(d,[root],lang,tradition) for lang in ([language] if language else LANGS)]
             refs=results[0]["review_refs"]
             if not refs or any(r["review_refs"]!=refs for r in results):
                 row["deferred"].append({"root":root,"reason":"LANGUAGE_OR_SCOPE"});continue
-            # Unknown tradition cannot justify tradition-specific conditions as song facts.
             if any(d["claims"][i]["scope"]["tradition"] is not None and tradition is None for i in refs):
                 row["deferred"].append({"root":root,"reason":"TRADITION_UNKNOWN"});continue
             claims={};sources={}
@@ -69,14 +71,36 @@ def select(*,source_sha256,evidence_sha256,evidence_states,language=None,traditi
                 sc,cl=_claim(d,i,results[0]["claim_states"][i]);claims[i]=cl
                 for k,v in sc.items():
                     require(k not in sources or sources[k]==v,"source drift")
-                    require(k not in context["sources"] or context["sources"][k]==v,"source drift")
                     sources[k]=v
-            newrow=dict(row,state="ADVISORY",roots=row["roots"]+[{"root":root,"refs":refs}])
-            trial=dict(context,dimensions=context["dimensions"]|{dim:newrow},
-                       claims=context["claims"]|claims,sources=context["sources"]|sources)
-            if len(canonical(trial))>max_bytes-2048:
-                row["deferred"].append({"root":root,"reason":"BUDGET"});continue
-            context=trial
+            row["deferred"].append({"root":root,"reason":"BUDGET"})
+            row["state"]="DEFERRED_BUDGET"
+            candidates[dim,root]=(rank,refs,claims,sources)
+    require(len(canonical(context))<=max_bytes,"context budget exhausted")
+    # Coverage first. Favor measured production evidence for one root, then choose
+    # the least additional bytes per currently uncovered dimension; reuse roots
+    # already included by other dimensions, before spending on redundant depth.
+    def proposed(dim,root,entry):
+        _,refs,claims,sources=entry
+        for k,v in sources.items():
+            require(k not in context["sources"] or context["sources"][k]==v,"source drift")
+        row=context["dimensions"][dim]
+        newrow=dict(row,state="ADVISORY",roots=row["roots"]+[{"root":root,"refs":refs}],
+                    deferred=[x for x in row["deferred"] if x["root"]!=root])
+        return dict(context,dimensions=context["dimensions"]|{dim:newrow},
+                    claims=context["claims"]|claims,sources=context["sources"]|sources)
+    while candidates:
+        choices=[]
+        size=len(canonical(context))
+        for (dim,root),entry in candidates.items():
+            trial=proposed(dim,root,entry)
+            n=len(canonical(trial))
+            if n>max_bytes:continue
+            covered=context["dimensions"][dim]["state"]=="ADVISORY"
+            priority=0 if dim=="production" and not covered and evidence_states.get("acoustics")=="MEASURED" else 1
+            choices.append(((covered,priority,n-size,entry[0],DIMENSIONS.index(dim),root),dim,root,trial))
+        if not choices:break
+        _,dim,root,context=min(choices,key=lambda x:x[0])
+        del candidates[dim,root]
     for row in context["dimensions"].values():
         if row["state"]=="NO_APPLICABLE_CONTEXT" and any(x["reason"]=="BUDGET" for x in row["deferred"]):
             row["state"]="DEFERRED_BUDGET"
@@ -84,7 +108,8 @@ def select(*,source_sha256,evidence_sha256,evidence_states,language=None,traditi
     require(all(set(x["requires"])<=set(context["claims"]) for x in context["claims"].values()),"closure")
     return context
 
-def pilot_context(evidence_raw,manifest_raw,*,expected_manifest_sha256,max_bytes=MAX_BYTES):
+def pilot_context(evidence_raw,manifest_raw,*,expected_manifest_sha256,max_bytes=MAX_BYTES,
+                  acoustics_raw=None,acoustics_receipt_raw=None,expected_acoustics_receipt_sha256=None):
     """Retained staging input only. No access to Gemini's return or new audio."""
     require(sha(manifest_raw)==expected_manifest_sha256,"manifest drift")
     e=json.loads(evidence_raw);m=json.loads(manifest_raw)
@@ -98,6 +123,23 @@ def pilot_context(evidence_raw,manifest_raw,*,expected_manifest_sha256,max_bytes
         state=s.get(field,{}).get("state")
         if state in ALLOWED:states[key]=state
     if s.get("E_REL",{}).get("intervals",0)>0:states["relations"]="CANDIDATE"
+    pins={}
+    supplied=(acoustics_raw,acoustics_receipt_raw,expected_acoustics_receipt_sha256)
+    if any(x is not None for x in supplied):
+        require(all(x is not None for x in supplied),"incomplete acoustics binding")
+        require(sha(acoustics_receipt_raw)==expected_acoustics_receipt_sha256,"acoustics receipt drift")
+        a=json.loads(acoustics_raw);r=json.loads(acoustics_receipt_raw)
+        require(r["format"]=="audio-kg-pilot01-local-evaluation/1" and r["pilot_id"]==identity["pilot_id"] and
+                r["acceptedClaims"]==0 and r["canonical_sap_modified"] is False and
+                r["independent_accuracy"]=="NOT_ASSESSED","acoustics receipt scope")
+        require(r["files"]["06_MEASURED_ACOUSTICS.json"]==sha(acoustics_raw),"acoustics bytes drift")
+        require(a["format"]=="audio-kg-pilot-measured-acoustics/1" and a["source_sha256"]==source and
+                a["clock"]==identity["native_clock"] and hex64(a["pcm_sha256"]),"acoustics source/clock")
+        metrics=("integrated_lufs","true_peak_dbtp","sample_peak_dbfs","lra_lu","crest_db","rms_dbfs")
+        require(all(type(a.get(k)) in (int,float) and math.isfinite(a[k]) and k in r["measurements"] for k in metrics)
+                and all(k in a and a[k]==v for k,v in r["measurements"].items()),"acoustics measurements")
+        pins={"acoustics_sha256":sha(acoustics_raw),"acoustics_receipt_sha256":sha(acoustics_receipt_raw)}
+        states["acoustics"]="MEASURED"
     # Source language is absent from this frozen manifest. Do not infer from path or return.
     return select(source_sha256=source,evidence_sha256=sha(evidence_raw),evidence_states=states,
-                  language=None,max_bytes=max_bytes)
+                  language=None,max_bytes=max_bytes,supplement_pins=pins)
