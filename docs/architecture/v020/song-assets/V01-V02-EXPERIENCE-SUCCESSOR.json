@@ -203,7 +203,8 @@
         "X33",
         "X34",
         "X35",
-        "X36"
+        "X36",
+        "X37"
       ],
       "legacy": [
         "EXP19",
@@ -1656,6 +1657,54 @@
       "issue_refs": [
         "#376/7557891399"
       ],
+      "acceptedClaims": 0,
+      "production_adoption": false
+    },
+    {
+      "id": "X37",
+      "origin": "V02-R3.1-C03-reference-integration",
+      "category": "execution",
+      "extends": [
+        "EXP19",
+        "EXP24",
+        "EXP36",
+        "EXP42",
+        "EXP44"
+      ],
+      "related_successors": [
+        "X25",
+        "X27",
+        "X29",
+        "X33",
+        "X35",
+        "X36"
+      ],
+      "observation": "原X36诊断使用裸导入，无法可靠通过正常包入口消费；改为包/独立入口兼容，原14项测试回归、新7项观察器测试通过。源端复验已具备复用原04/13同源分轨的诊断入口，但本轮源端NOT_RUN。",
+      "rule": "在现有源绑定的分轨任务scratch释放前消费混音及音色诊断，避免为同一证据重复分轨；固定完整非重叠帧组，记录全部时间支持、F0缺失、尾部未覆盖及不可评分分母；只在精确源/时钟/角色哈希一致时比较。独立模块须实际通过正常包导入和旧入口回归测试。",
+      "limitations": "仅本地适配器测试，真实源执行、源端完整集成和独立自然歌唱参考仍待验证。固定6帧、128样本匹配容差为实验配方而非通用最优。SwiftF0预测不是音高真值；相对时钟是标称时刻，非滤波器依赖区间。混音投影仅波形扰动，不等于音色质量收益。",
+      "status": "LOCAL_INTEGRATION_TESTED_SOURCE_NOT_RUN_NO_CHANGE_DEFAULT",
+      "apply_when": "同源分轨复验、专业声学诊断组合及质量覆盖统计",
+      "consumers": [
+        "B01",
+        "B02",
+        "B03",
+        "C03",
+        "D01",
+        "D02"
+      ],
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r3.1/ACOUSTIC-REFERENCE-LOCAL-RESULT.json",
+          "blob": "3b26e03dfe53d44427392d8ed8ae778d69708141",
+          "commit": "63e50e7d99084ae8c12315ffd4db1ebd32a1ecf4"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3.1/ACOUSTIC-REFERENCE-EXECUTION.md",
+          "blob": "89a5978272c05d26b12e402c56bcd6ea22aaab4a",
+          "commit": "63e50e7d99084ae8c12315ffd4db1ebd32a1ecf4"
+        }
+      ],
+      "issue_refs": [],
       "acceptedClaims": 0,
       "production_adoption": false
     }
