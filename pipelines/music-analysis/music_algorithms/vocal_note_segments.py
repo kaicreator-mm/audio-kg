@@ -28,6 +28,9 @@ def segment(rows,method="robust"):
             for i in range(5,n-4):
                 if i-boundaries[-1]<5 or abs(y[i]-y[i-1])<45:continue
                 a,b=y[i-5:i],y[i:i+5];ma,mb=np.median(a),np.median(b)
+                # A step must dominate neighboring motion, not just cross a pitch threshold.
+                local_motion=max(np.max(abs(np.diff(a))),np.max(abs(np.diff(b))))
+                if abs(y[i]-y[i-1])<=2*local_motion:continue
                 if abs(mb-ma)>=80 and max(np.median(abs(a-ma)),np.median(abs(b-mb)))<=35:
                     boundaries.append(i)
         boundaries.append(n)
