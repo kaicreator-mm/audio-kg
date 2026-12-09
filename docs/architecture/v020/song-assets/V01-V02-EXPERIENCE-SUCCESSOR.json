@@ -202,7 +202,8 @@
         "X32",
         "X33",
         "X34",
-        "X35"
+        "X35",
+        "X36"
       ],
       "legacy": [
         "EXP19",
@@ -1612,6 +1613,49 @@
         }
       ],
       "issue_refs": [],
+      "acceptedClaims": 0,
+      "production_adoption": false
+    },
+    {
+      "id": "X36",
+      "origin": "V02-R3.1-C03-envelope-reliability",
+      "category": "timbre",
+      "extends": [
+        "EXP19",
+        "EXP24",
+        "EXP38",
+        "EXP42"
+      ],
+      "related_successors": [
+        "X21",
+        "X35"
+      ],
+      "observation": "新3种合成滤波器×6场景。稳定→切换前后半段中位差0.06065→1.17367，留一预测0.14657→0.73059；高音仅3/18留一可评分，固定570Hz全部不可评分且拟合残差仅0.02408。±1% F0扰动：正确稳定输入敏感度中位1.94427，+3%错误F0反而0.33250。",
+      "rule": "使用共同频率支持、留一谐波幅度预测和时序半段差异作描述性质量证据；必须显式输出有效分母及不可评分状态。拒绝将拟合残差、F0扰动敏感度单调映射为正确性或直接接受门槛。保持原工具及默认，不在合成结果上反复调阈值。",
+      "limitations": "只有18组合成条件，无独立自然歌唱、真实同源分轨、F0真值或站稳性标签；同频干扰不能确定声源身份。跨半段差异亦受采样支持和F0影响，不证明真实元音切换。高音留一结果仅3/18可评分。源执行旧阻塞仍未解除，未接生产消费者。",
+      "status": "LOCAL_SYNTHETIC_DIAGNOSTICS_NO_CHANGE_DEFAULT",
+      "apply_when": "X35多帧包络的可靠性、有效支持与跨帧一致性判断",
+      "consumers": [
+        "B02",
+        "C03",
+        "D01",
+        "R08"
+      ],
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r3.1/ENVELOPE-QUALITY-DEV-RESULT.json",
+          "blob": "1c59a3672192db12f4c4b7ab7af66ed5888645f1",
+          "commit": "def08b437d1a0a52679ec23e02dc49e511a9cd77"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3.1/ENVELOPE-QUALITY-METHOD.md",
+          "blob": "1975b81269302dc05fceb1c15a7788d51e232520",
+          "commit": "def08b437d1a0a52679ec23e02dc49e511a9cd77"
+        }
+      ],
+      "issue_refs": [
+        "#376/7557891399"
+      ],
       "acceptedClaims": 0,
       "production_adoption": false
     }
