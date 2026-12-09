@@ -3,7 +3,7 @@ import hashlib,json,math
 import numpy as np
 from .vocal_acoustic_onset import detect,compose
 from .vocal_source_filter import describe
-from .vocal_swift_f0 import MODEL_SHA256
+from .vocal_swift_f0 import MODEL_SHA256,SwiftPitch
 
 RATE=16000
 HOP=256
@@ -23,7 +23,8 @@ def _clock(binding,n):
             "native_start":a,"native_end_exclusive":b,"native_rate":r,
             "mapping":"native_start + relative_sample * native_rate / 16000"}
 
-def build(pcm,binding,model):
+def build(pcm,binding,model,*,fixture=False):
+    if not fixture and type(model) is not SwiftPitch:raise ValueError("actual SwiftPitch required; fixture must be explicit")
     x=np.asarray(pcm,dtype="<f4")
     if x.ndim!=1 or not 1024<=len(x)<=480000 or not np.isfinite(x).all() or float(np.max(abs(x)))>1:raise ValueError("invalid normalized PCM")
     if not isinstance(binding.get("clip_id"),str) or not binding["clip_id"] or binding.get("role") not in ("solo_dev","estimated_vocals","estimated_residual"):
@@ -40,9 +41,9 @@ def build(pcm,binding,model):
         raise ValueError("invalid detector clock/pitch")
     if any(not math.isfinite(c) or not 0<=c<=1 or not math.isfinite(f) or f<=0 or h!=(f if c>=.5 else 0.) for (_,h),c,f in zip(rows,conf,raw)):
         raise ValueError("invalid detector confidence")
-    z=compose(rows,detect(x));regions=[];voiced=sum(h>0 for _,h in rows)
+    onsets=detect(x);z=compose(rows,onsets);regions=[];voiced=sum(h>0 for _,h in rows)
     if sum(q["frames"] for q in z["regions"])!=voiced:raise ValueError("partition mismatch")
-    prefix=digest(canonical({"binding":binding,"clock":clock,"model":MODEL_SHA256}))[:24]
+    prefix=digest(canonical({"binding":binding,"clock":clock,"model":MODEL_SHA256,"fixture":fixture}))[:24]
     for i,q in enumerate(z["regions"]):
         a,b=q["start_sample"],q["last_sample"]
         if b-a!=(q["frames"]-1)*HOP or not 0<=a<=b<len(x):raise ValueError("region support")
@@ -53,11 +54,14 @@ def build(pcm,binding,model):
             "frames":q["frames"],"median_pitch_hz":q["median_pitch_hz"],"modulation_windows":q["modulation_windows"],
             "envelope":{"state":"MEASURED" if env is not None else "UNAVAILABLE","center_sample":mid if env is not None else None,"measurement":env}})
     boundaries=[dict(q,id=f"{prefix}:boundary:{i}") for i,q in enumerate(z["boundary_evidence"])]
+    onset_evidence=[dict(q,id=f"{prefix}:onset:{i}") for i,q in enumerate(onsets)]
     out={"format":"audio-kg-professional-vocal-evidence/1","id":prefix,"source":dict(binding),"clock":clock,
-         "pitch":{"model_sha256":MODEL_SHA256,"frames":len(rows),"voiced_frames":voiced,"threshold":.5,"confidence_calibrated":False},
-         "regions":regions,"boundaries":boundaries,"rejected_onsets":z["rejected_onsets"],
+         "pitch":{"model_sha256":MODEL_SHA256,"inference":"FIXTURE_NOT_MODEL_INFERENCE" if fixture else "PINNED_SWIFTF0",
+                  "frames":len(rows),"voiced_frames":voiced,"threshold":.5,"confidence_calibrated":False},
+         "regions":regions,"boundaries":boundaries,"onset_evidence":onset_evidence,"rejected_onsets":z["rejected_onsets"],
          "unknown":{"identity":"NOT_ASSESSED","lyrics":"NOT_AVAILABLE","phonemes":"NOT_AVAILABLE","note_truth":"NOT_ASSESSED","hsmm":"NOT_RUN_NO_SEQUENCE_AND_EMISSIONS"},
-         "claim_scope":"DESCRIPTIVE_CANDIDATE_EVIDENCE_ONLY",
+         "claim_scope":"SYNTHETIC_FIXTURE_ONLY" if fixture else "DESCRIPTIVE_CANDIDATE_EVIDENCE_ONLY",
+         "binding_scope":"PCM_DIGEST_VERIFIED; ORIGINAL_SOURCE_AND_ROLE_DIGESTS_REQUIRE_CALLER_VERIFICATION",
          "consumer_rules":["Cite evidence IDs and sample support for measurable statements.",
             "Do not infer human source, lyrics, note count or physiology from pitch or spectral measurements alone.",
             "Treat region boundaries as hypotheses and modulation windows as overlapping.",
