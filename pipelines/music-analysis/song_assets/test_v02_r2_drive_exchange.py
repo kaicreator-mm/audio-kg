@@ -21,6 +21,8 @@ class Exchange(unittest.TestCase):
         obs_source=Admission().observed(1);obs_source["sha256"]=c["source_sha256"]
         args=dict(candidate=c,transport=tr,plan_raw=raw,plan_sha256=pin,permission_sha256=sha(rr),resolve_permission=lambda _:rr,observed_sources={1:obs_source},attempt_id="p1",phase="CANARY")
         return c,json.loads(b["files"]["11_EVIDENCE_INVENTORY.json"]),args,obs,f
+    def observed_return(self,raw,oid="returned"):
+        return {"id":oid,"name":"GEMINI_RESULT.json","parents":["folder"],"bytes":len(raw),"sha256":sha(raw),"md5":hashlib.md5(raw).hexdigest()}
     def blocked(self,c):
         a=c["anchor"];return {"format":"audio-kg-gemini-semantic-exchange/2","pilot_id":a["task_id"],"source_sha256":a["source_sha256"],"request_sha256":c["request_sha256"],"status":"BLOCKED_SOURCE_ACCESS",
         "access":{"audio":"NOT_ACCESSED","analyzed_intervals_s":[],"files_read":[],"limitations":["no audio"]},"model_reported":None,
@@ -32,11 +34,12 @@ class Exchange(unittest.TestCase):
             reserve(root,**args)
             with self.assertRaises(ValueError):reserve(root,**args)
             raw=canonical(self.blocked(c));kw=dict(candidate=c,inventory=inv,plan_sha256=args["plan_sha256"],attempt_id="p1")
-            r=record_return(root,**kw,raw=raw,response_sha256=sha(raw))
+            r=record_return(root,**kw,raw=raw,response_sha256=sha(raw),observed_return=self.observed_return(raw))
             self.assertEqual(r["disposition"],"CANDIDATE_ONLY")
-            self.assertEqual(record_return(root,**kw,raw=raw,response_sha256=sha(raw))["disposition"],"DUPLICATE_ISOLATED")
-            late=raw+b" ";self.assertEqual(record_return(root,**kw,raw=late,response_sha256=sha(late))["disposition"],"LATE_ISOLATED")
+            self.assertEqual(record_return(root,**kw,raw=raw,response_sha256=sha(raw),observed_return=self.observed_return(raw))["disposition"],"DUPLICATE_ISOLATED")
+            late=raw+b" ";self.assertEqual(record_return(root,**kw,raw=late,response_sha256=sha(late),observed_return=self.observed_return(late))["disposition"],"LATE_ISOLATED")
             self.assertEqual(len(ledger_state(root,args["plan_sha256"])["rows"]),1)
+            self.assertEqual(ledger_state(root,args["plan_sha256"])["rows"][0]["state"],"BLOCKED_AFTER_START")
     def test_drive_drift(self):
         with tempfile.TemporaryDirectory() as td:
             c,_,_,obs,f=self.setup_case(td)
@@ -63,6 +66,29 @@ class Exchange(unittest.TestCase):
     def test_invalid_return_charged(self):
         with tempfile.TemporaryDirectory() as td:
             c,inv,a,_,_=self.setup_case(td);reserve(td,**a)
-            raw=b"{}";q=record_return(td,candidate=c,inventory=inv,plan_sha256=a["plan_sha256"],attempt_id="p1",raw=raw,response_sha256=sha(raw))
+            raw=b"{}";q=record_return(td,candidate=c,inventory=inv,plan_sha256=a["plan_sha256"],attempt_id="p1",raw=raw,response_sha256=sha(raw),observed_return=self.observed_return(raw))
             self.assertEqual(q["disposition"],"QUARANTINE_INVALID_RETURN")
             self.assertEqual(ledger_state(pathlib.Path(td),a["plan_sha256"])["rows"][0]["state"],"FAILED")
+    def test_timeout_late(self):
+        with tempfile.TemporaryDirectory() as td:
+            c,inv,a,_,_=self.setup_case(td);reserve(td,**a)
+            close_attempt(td,plan_sha256=a["plan_sha256"],attempt_id="p1",state="TIMEOUT",reason="fixture deadline")
+            raw=canonical(self.blocked(c));kw=dict(candidate=c,inventory=inv,plan_sha256=a["plan_sha256"],attempt_id="p1",raw=raw,response_sha256=sha(raw),observed_return=self.observed_return(raw))
+            self.assertEqual(record_return(td,**kw)["disposition"],"LATE_ISOLATED")
+            self.assertEqual(ledger_state(pathlib.Path(td),a["plan_sha256"])["rows"][0]["state"],"TIMEOUT")
+    def test_first_marker_crash_recovery(self):
+        with tempfile.TemporaryDirectory() as td:
+            c,inv,a,_,_=self.setup_case(td);reserve(td,**a);root=pathlib.Path(td)
+            raw=canonical(self.blocked(c));kw=dict(candidate=c,inventory=inv,plan_sha256=a["plan_sha256"],attempt_id="p1")
+            folder=root/"returns";folder.mkdir(mode=0o700)
+            durable.atomic(folder/(sha(canonical([a["plan_sha256"],"p1"]))+".first"),{"response_sha256":sha(raw),"drive_id":"returned"})
+            other=raw+b" "
+            self.assertEqual(record_return(td,**kw,raw=other,response_sha256=sha(other),observed_return=self.observed_return(other))["disposition"],"LATE_ISOLATED")
+            self.assertEqual(ledger_state(root,a["plan_sha256"])["rows"][0]["state"],"IN_FLIGHT")
+            self.assertEqual(record_return(td,**kw,raw=raw,response_sha256=sha(raw),observed_return=self.observed_return(raw))["disposition"],"CANDIDATE_ONLY")
+    def test_return_metadata_drift(self):
+        with tempfile.TemporaryDirectory() as td:
+            c,inv,a,_,_=self.setup_case(td);reserve(td,**a)
+            raw=canonical(self.blocked(c));bad=self.observed_return(raw);bad["parents"]=["wrong"]
+            with self.assertRaisesRegex(ValueError,"response Drive folder/name"):
+                record_return(td,candidate=c,inventory=inv,plan_sha256=a["plan_sha256"],attempt_id="p1",raw=raw,response_sha256=sha(raw),observed_return=bad)

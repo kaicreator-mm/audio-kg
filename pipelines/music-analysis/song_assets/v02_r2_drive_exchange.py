@@ -95,14 +95,32 @@ def reserve(root,*,candidate,transport,plan_raw,plan_sha256,permission_sha256,re
             resolve_permission=resolve_permission,observed_sources=observed_sources,attempt_ledger=z["rows"],proposed_ids=[attempt_id],phase=phase)
         row={"id":attempt_id,"state":"IN_FLIGHT","plan_sha256":plan_sha256,
              "permission_sha256":permission_sha256,"candidate_sha256":a["candidate_sha256"],
-             "transport_sha256":a["transport_sha256"],"request_sha256":candidate["request_sha256"]}
+             "transport_sha256":a["transport_sha256"],"folder_id":transport["folder_id"],
+             "request_sha256":candidate["request_sha256"],
+             "reserved_cost_minor":a.get("reserved_cost_minor") if plan["cost_policy"]=="FIXED_APPROVED_LIMIT" else None}
         z["rows"].append(row);durable.atomic(root/"ledger.json",z)
         require(ledger_state(root,plan_sha256)==z,"reservation readback")
         return {"reservation":row,"budget":check,"handoff":"RESERVED_USER_WEB_ONLY",
                 "dispatch_authorized":False}
 
+def check_cost(row,cost):
+    limit=row["reserved_cost_minor"]
+    require((limit is None and cost is None) or (type(cost) is int and cost>=0 and (limit is None or cost<=limit)),"return cost unresolved/exceeds reservation")
+
+def close_attempt(root,*,plan_sha256,attempt_id,state,reason,actual_cost_minor=None):
+    """Controller records a known terminal failure/timeout, never retries."""
+    require(state in ("FAILED","TIMEOUT","BLOCKED_AFTER_START") and isinstance(reason,str) and reason.strip(),"terminal failure")
+    root=Path(root);durable.private(root)
+    with durable.lease(root):
+        z=ledger_state(root,plan_sha256);rows=[r for r in z["rows"] if r["id"]==attempt_id]
+        require(len(rows)==1 and rows[0]["state"]=="IN_FLIGHT","attempt not active")
+        row=rows[0];check_cost(row,actual_cost_minor)
+        row.update(state=state,reason=reason,actual_cost_minor=actual_cost_minor)
+        durable.atomic(root/"ledger.json",z);require(ledger_state(root,plan_sha256)==z,"terminal readback")
+        return dict(row)
+
 def record_return(root,*,candidate,inventory,plan_sha256,attempt_id,raw,response_sha256,
-                  actual_cost_minor=None):
+                  observed_return,actual_cost_minor=None):
     """Store immutable private return bytes, never overwrite first result.
     Duplicate and late returns stay isolated. Invalid first response consumes
     the attempt. No automatic retry or SAP import. Cost resolved by controller."""
@@ -112,10 +130,21 @@ def record_return(root,*,candidate,inventory,plan_sha256,attempt_id,raw,response
         z=ledger_state(root,plan_sha256);rows=[r for r in z["rows"] if r["id"]==attempt_id]
         require(len(rows)==1 and rows[0]["candidate_sha256"]==sha(canonical(candidate)),"return reservation binding")
         row=rows[0]
+        require(observed_return.get("name")=="GEMINI_RESULT.json" and observed_return.get("parents")==[row["folder_id"]],"response Drive folder/name")
+        association=drive_association(raw,observed_return)
+        if row["state"]=="IN_FLIGHT":check_cost(row,actual_cost_minor)
         rid=sha(canonical([plan_sha256,attempt_id,response_sha256]))
         folder=root/"returns"
         if not folder.exists():folder.mkdir(mode=0o700);durable.syncdir(root)
         durable.private(folder)
+        marker=folder/(sha(canonical([plan_sha256,attempt_id]))+".first")
+        # Freeze the first observed response digest *before* writing bytes.
+        # A crash before bytes publication requires exact same-byte replay.
+        if row["state"]=="IN_FLIGHT":
+            if marker.exists():first=durable.read(marker)
+            else:
+                first={"response_sha256":response_sha256,"drive_id":observed_return["id"]}
+                durable.atomic(marker,first)
         p=folder/(rid+".json")
         if p.exists():require(p.is_file() and not p.is_symlink() and p.read_bytes()==raw,"immutable response drift")
         else:
@@ -128,19 +157,15 @@ def record_return(root,*,candidate,inventory,plan_sha256,attempt_id,raw,response
             finally:os.unlink(tmp)
         if row["state"]!="IN_FLIGHT":
             return {"disposition":"DUPLICATE_ISOLATED" if row.get("response_sha256")==response_sha256 else "LATE_ISOLATED","response_sha256":response_sha256,"canonical_import":False}
-        # Fail closed if a previous crash left a different immutable return.
-        prefix=[x for x in folder.glob("*.json") if x.name!=p.name]
-        # Other attempts may coexist; only this attempt's deterministic first
-        # response marker governs adjudication, before any terminal transition.
-        marker=folder/(sha(canonical([plan_sha256,attempt_id]))+".first")
-        if marker.exists():
-            first=durable.read(marker)
-            if first["response_sha256"]!=response_sha256:return {"disposition":"LATE_ISOLATED","response_sha256":response_sha256,"canonical_import":False}
-        else:durable.atomic(marker,{"response_sha256":response_sha256})
+        if first!={"response_sha256":response_sha256,"drive_id":observed_return["id"]}:
+            return {"disposition":"LATE_ISOLATED","response_sha256":response_sha256,"canonical_import":False}
         try:report=inspect_return(candidate,inventory,raw,expected_response_sha256=response_sha256)
         except (ValueError,KeyError,TypeError):report={"disposition":"QUARANTINE_INVALID_RETURN","response_sha256":response_sha256,"canonical_import":False}
-        row.update(state="SUCCESS" if report["disposition"]=="CANDIDATE_ONLY" else "FAILED",
-                   response_sha256=response_sha256,disposition=report["disposition"],actual_cost_minor=actual_cost_minor)
+        terminal="FAILED"
+        if report["disposition"]=="CANDIDATE_ONLY":
+            terminal="BLOCKED_AFTER_START" if json.loads(raw)["status"]=="BLOCKED_SOURCE_ACCESS" else "SUCCESS"
+        row.update(state=terminal,response_sha256=response_sha256,disposition=report["disposition"],
+                   response_drive_id=observed_return["id"],response_association=association["association"],actual_cost_minor=actual_cost_minor)
         durable.atomic(root/"ledger.json",z);require(ledger_state(root,plan_sha256)==z,"return terminal readback")
         return report
 
