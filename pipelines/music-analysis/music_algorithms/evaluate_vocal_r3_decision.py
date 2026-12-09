@@ -21,7 +21,7 @@ def run():
                         frames.append([(hz,1. if bad else 0.),(false,0. if bad else 1.),(None,2.5)])
                     r=decode(frames)
                     raw=[min(f,key=lambda x:x[1])[0] for f in frames]
-                    def correct(seq):return sum(a==b for a,b in zip(seq,truth))
+                    def correct(seq):return int(sum(a==b for a,b in zip(seq,truth)))
                     pitch.append({"kind":kind,"distractor_rate":rate,"gap":gap,"rep":rep,"frames":len(truth),
                                   "raw_correct":correct(raw),"path_correct":correct(r["hypotheses"][0]["pitch_hz"]),
                                   "top4_best_correct":max(correct(q["pitch_hz"]) for q in r["hypotheses"]),
