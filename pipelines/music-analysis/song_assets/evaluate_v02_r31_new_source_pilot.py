@@ -62,7 +62,7 @@ def scan(w):
         results.append({"ordinal":i,"state":"PARENT_VERIFIED","demand":z,"parent_files":len(base),"provider_state":m["state"]})
         inputs[i]=(parent,base,z,cr[i])
     return results,inputs
-def run(w,out,ordinals=(2,3),selection_plan=None):
+def run(w,out,ordinals=(2,3),selection_plan=None,acoustic_observer=None):
     need(isinstance(ordinals,tuple) and 1<=len(ordinals)<=4 and len(set(ordinals))==len(ordinals) and set(ordinals)<=set(range(1,21))-{6,20},"bounded ordinal group")
     started=time.monotonic();scan_rows,inputs=scan(w);print("COHORT",len(scan_rows),len(inputs),"DEMANDS",sum(v[2]["requested"] for v in inputs.values()),flush=True)
     root=w.parent.parent
@@ -98,6 +98,7 @@ def run(w,out,ordinals=(2,3),selection_plan=None):
         for c,s in zip(clips,sep["rows"]):
             need(c["id"]==s["id"],"separation clip binding");rows.append({"clip":c,"separation":s})
         rr={"format":"audio-kg-r2-vocal-paired-dev-result/1","plan_sha256":sha(canonical(plan)),"rows":rows,"model_load_count":1,"provider_calls":0,"gpu":False,"independent_accuracy":"NOT_ASSESSED","production_adoption":False,"acceptedClaims":0}
+        if acoustic_observer is not None:return acoustic_observer(scratch,rr,source_rows,separation_seconds)
         raw=canonical(rr);rh=sha(raw);model=SwiftPitch();items=[];t=time.monotonic()
         for i in ordinals:
             parent,base,z,_=inputs[i];src=z["source_sha256"]
