@@ -222,3 +222,55 @@ def retained_sap_timeline(*,files,terminal_raw,terminal_sha256,expected_source_s
             "compact":c,"private_alias":a,"native_record_metadata":meta,
             "quality":quality,"roles":roles,"acceptedClaims":0,"dispatch_authorized":False,
             "scope":"RETAINED_LOCAL_CANDIDATES_ONLY_NOT_PROVIDER_PACK"}
+
+def materialize(pack,folder,*,verify=False):
+    """Trusted local A03 attempt output, with separate private alias map.
+    Never upload this directory or grant permission from its contents.
+    """
+    from pathlib import Path
+    import os
+    import v02_durable_job as d
+    folder=Path(folder);d.private(folder)
+    files=pack["files"]
+    require(set(files)=={"01_EVIDENCE.json","02_TIMELINE_COMPACT.json","06_MEASURED_ACOUSTICS.json","07_KNOWLEDGE_CONTEXT.json","08_CAPABILITY_ROUTES.json"},"pack inventory")
+    index=pack["index"]
+    require(index["dispatch_authorized"] is False and index["acceptedClaims"]==0 and index["canonical_import"] is False,"pack scope")
+    require(index["files"]==[{"name":k,"bytes":len(v),"sha256":sha(v)} for k,v in sorted(files.items())]
+            and index["private_alias_sha256"]==sha(canonical(pack["private_alias"])),"pack digest")
+    outputs={"candidate/"+k:v for k,v in files.items()}
+    outputs["candidate/09_EVIDENCE_PACK_INDEX.json"]=canonical(index)
+    outputs["private/alias-map.json"]=canonical(pack["private_alias"])
+    if verify:
+        require(all(not p.is_symlink() for p in folder.rglob("*")),"pack symlink")
+        actual={str(p.relative_to(folder)) for p in folder.rglob("*") if p.is_file()}
+        require(actual==set(outputs) and all((folder/k).read_bytes()==v for k,v in outputs.items()),"pack output drift")
+        return
+    require(not any(folder.iterdir()),"fresh attempt outputs required")
+    for sub in ("candidate","private"):
+        (folder/sub).mkdir(mode=0o700);d.syncdir(folder)
+    for k,v in outputs.items():
+        p=folder/k
+        with p.open("xb") as f:
+            f.write(v);f.flush();os.fsync(f.fileno())
+        d.syncdir(p.parent)
+
+def main():
+    import argparse,os
+    from pathlib import Path
+    from v02_r2_capability_catalog import build
+    p=argparse.ArgumentParser()
+    p.add_argument("action",choices=("build","verify"))
+    p.add_argument("pilot",type=Path)
+    p.add_argument("code_root",type=Path)
+    p.add_argument("manifest_sha256")
+    p.add_argument("receipt_sha256")
+    x=p.parse_args()
+    q=x.pilot/"result-review-01/local-evaluation-v1"
+    catalog=build(x.code_root,json.loads((x.code_root/"exact-blobs.json").read_bytes()))
+    pack=build_pack(evidence_raw=(x.pilot/"01_EVIDENCE.json").read_bytes(),
+        timeline_raw=(x.pilot/"02_TIMELINE.json").read_bytes(),
+        manifest_raw=(x.pilot/"05_INPUT_MANIFEST.json").read_bytes(),
+        manifest_sha256=x.manifest_sha256,acoustics_raw=(q/"06_MEASURED_ACOUSTICS.json").read_bytes(),
+        receipt_raw=(q/"evaluation-receipt.json").read_bytes(),receipt_sha256=x.receipt_sha256,catalog=catalog)
+    materialize(pack,Path(os.environ["AUDIO_KG_ATTEMPT_DIR"]),verify=x.action=="verify")
+if __name__=="__main__":main()

@@ -49,3 +49,18 @@ class Codec(unittest.TestCase):
         from v02_r2_evidence_pack import retained_sap_timeline
         with self.assertRaisesRegex(ValueError,"terminal pin"):
             retained_sap_timeline(files={},terminal_raw=b"{}",terminal_sha256="0"*64,expected_source_sha256="a"*64)
+
+    def test_materialize_private_map(self):
+        import pathlib,tempfile
+        from v02_r2_evidence_pack import materialize
+        files={k:b"{}" for k in ("01_EVIDENCE.json","02_TIMELINE_COMPACT.json","06_MEASURED_ACOUSTICS.json","07_KNOWLEDGE_CONTEXT.json","08_CAPABILITY_ROUTES.json")}
+        a={"aliases":{}}
+        index={"files":[{"name":k,"bytes":len(v),"sha256":sha(v)} for k,v in sorted(files.items())],
+               "private_alias_sha256":sha(canonical(a)),"dispatch_authorized":False,"acceptedClaims":0,"canonical_import":False}
+        pack={"files":files,"index":index,"private_alias":a}
+        with tempfile.TemporaryDirectory() as td:
+            p=pathlib.Path(td);materialize(pack,p);materialize(pack,p,verify=True)
+            self.assertTrue((p/"private/alias-map.json").is_file())
+            self.assertFalse((p/"candidate/alias-map.json").exists())
+            (p/"candidate/01_EVIDENCE.json").write_bytes(b"tamper")
+            with self.assertRaisesRegex(ValueError,"pack output drift"):materialize(pack,p,verify=True)
