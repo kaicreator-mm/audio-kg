@@ -1,0 +1,93 @@
+{
+  "format": "audio-kg-r3-reference-evaluation-feasibility/1",
+  "scope": "R01_FEASIBILITY_AND_R02_PREPARATION",
+  "pre_registration": 7546031346,
+  "upstream_metadata_job": "job_01M9D0WAX00042WQGX3VZJ9MQ1",
+  "runtime_preflight_job": "job_01M9D0X5DV00HGR5KC36SN5G30",
+  "upstream": [
+    {
+      "name": "SwiftF0",
+      "version": "0.3.0",
+      "commit": "d1ba77fe5331310b778ebe126b6cb3656d41d24f",
+      "license": "MIT repository declaration and LICENSE; explicit model provenance/training exposure pending",
+      "license_blob": "7a6d12554a3065d1e19b75fa677718b8579388ac",
+      "model_path": "swift_f0/model.onnx",
+      "model_git_blob": "3619f9ab7ad7c852b995550c74d971be236225d7",
+      "model_bytes": 135090,
+      "paper_version": "0.1.x",
+      "runtime": "numpy + onnxruntime>=1.19",
+      "downloaded": false,
+      "executed": false
+    },
+    {
+      "name": "FCPE",
+      "commit": "6a149c1afb1c7e7821b71869dfb31ad50c95b516",
+      "license": "MIT repository code; checkpoint and paper-model rights/exposure pending",
+      "license_blob": "0c368ac99b40088b6ae00027a957fe0cae0f6f1e",
+      "model_path": "torchfcpe/assets/fcpe_c_v001.pt",
+      "model_git_blob": "1741230325796805def4b15aebc12c56c70da974",
+      "model_bytes": 43363260,
+      "paper_model": "DDSP-200K separately hosted at https://huggingface.co/ChiTu/FCPE",
+      "downloaded": false,
+      "executed": false
+    }
+  ],
+  "runtime": {
+    "torch": false,
+    "onnxruntime": false,
+    "swift_f0": false,
+    "torchfcpe": false,
+    "librosa": true,
+    "soundfile": true,
+    "bounded_cache_hits": 0
+  },
+  "tested": {
+    "head": "d55d4cb695dc8dae4ccea08517aeeb04d9983b32",
+    "tree": "5c7d710ed180dda65d8947554d5ed2fa008569fe",
+    "job": "job_01M9D110MG0058VTED4HBNF4BY",
+    "exit": 0,
+    "tests": 6,
+    "receipt_sha256": "5ade4ebab4941d36dcfeaa9597c1d1a0c14946fcd1579ba482f68b490f192880",
+    "private_dir": "v02-r3-reference-eval-376-d55d4cb6",
+    "elapsed_seconds": 0.009
+  },
+  "historical": {
+    "source": "vocadito30 12s archived observations",
+    "scope": "HISTORICALLY_EXPOSED_DIAGNOSTIC_ONLY",
+    "source_result_blob": "286783cbddfc9b10f51825e8db04cae64be745bf",
+    "known": 336,
+    "voiced": 185,
+    "unvoiced": 151,
+    "detected": 184,
+    "false_voiced": 99,
+    "correct_unvoiced": 52,
+    "raw_pitch_correct": 142,
+    "raw_chroma_correct": 142,
+    "octave_error": 0,
+    "coverage": 1,
+    "median_abs_cents": 20.356189691677336
+  },
+  "route_agreement": {
+    "scope": "ENGINEERING_ONLY_NOT_GROUND_TRUTH",
+    "reference_role": "estimated stem, not independent truth",
+    "prediction_role": "mixture pYIN",
+    "windows": 32,
+    "known": 896,
+    "voiced": 571,
+    "unvoiced": 325,
+    "available": 896,
+    "voiced_detected": 306,
+    "false_voiced": 208,
+    "correct_unvoiced": 117,
+    "raw_pitch_correct": 25,
+    "raw_chroma_correct": 136,
+    "octave_error": 111
+  },
+  "limitations": [
+    "Historical observations replayed, not new inference or audio processing.",
+    "Nearest timestamp matching has explicit tolerance and rejects reuse; no interpolation. Missing versus explicit unvoiced are separately counted.",
+    "Group checker enforces supplied group IDs only; source identity and exposure grouping require independent provenance.",
+    "No new independent reference, no model execution, no new acquisition, no GPU/provider/B5, no adoption."
+  ],
+  "next_authority_needed": "Explicit bounded download/install of pinned lightweight model/runtime and lawful independent reference subsets; isolate CPU env, preserve licenses and checksums, no GPU, no external audio upload; qualify R02 before scoring."
+}
