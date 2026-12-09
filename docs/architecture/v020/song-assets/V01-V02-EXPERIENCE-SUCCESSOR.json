@@ -201,7 +201,8 @@
         "X31",
         "X32",
         "X33",
-        "X34"
+        "X34",
+        "X35"
       ],
       "legacy": [
         "EXP19",
@@ -1567,6 +1568,50 @@
         "#244/7549668586",
         "#244/7550531231"
       ],
+      "acceptedClaims": 0,
+      "production_adoption": false
+    },
+    {
+      "id": "X35",
+      "origin": "V02-R3.1-C03-timbre",
+      "category": "timbre",
+      "extends": [
+        "EXP19",
+        "EXP24",
+        "EXP38",
+        "EXP42"
+      ],
+      "related_successors": [
+        "X18",
+        "X21",
+        "X23",
+        "X30",
+        "X33"
+      ],
+      "observation": "18合成滤波器对照：稳定包络且F0变化时多帧误差.109624 vs 单帧.297189；610–810Hz .166734 vs .394880。固定570Hz 0/11 bracketed、低拟合残差.020393；+3% F0误差.972103；变包络没有共同真值，第一形状差.481740。7隔离单测通过。",
+      "rule": "仅在明确同声源、局部包络稳定且F0可靠时考虑多帧谐波包络候选；报告实际谐波支撑、稀疏和模型估计，不以低拟合残差证明可靠。保留单帧/LPC/倒谱路线，禁止仅按音高跨度启用生产。",
+      "limitations": "合成滤波器非独立自然声乐；单一离谐波泄漏控制，真实04/13未执行。复制倒谱基线blob不匹配，比较仅探索，不能宣称已优于原精确版本。无自然音素/共振真值或新生产资格。",
+      "status": "LOCAL_SYNTHETIC_ONLY_NO_CHANGE_DEFAULT",
+      "apply_when": "高F0及局部音色包络测量的真实消费缺口",
+      "consumers": [
+        "B02",
+        "C03",
+        "D01",
+        "R08"
+      ],
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r3.1/HARMONIC-ENVELOPE-DEV-RESULT.json",
+          "blob": "d42e3a6c2a5589685a0fb730568bcd1fb3e5f5e7",
+          "commit": "78f964b56836f40465950c301e44fdb82d859ebd"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3.1/HARMONIC-ENVELOPE-METHOD.md",
+          "blob": "96addf975910582c07e919f0096bcf788d5b4bec",
+          "commit": "78f964b56836f40465950c301e44fdb82d859ebd"
+        }
+      ],
+      "issue_refs": [],
       "acceptedClaims": 0,
       "production_adoption": false
     }
