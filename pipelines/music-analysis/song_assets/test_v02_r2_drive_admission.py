@@ -18,6 +18,7 @@ class Admission(unittest.TestCase):
            "purpose":PURPOSE,"channel":CHANNEL,"authority_ref":"synthetic-fixture-not-authority",
            "retention":p["retention"],"cost_policy":p["cost_policy"],"max_attempts":p["max_attempts"],
            "training":False,"publication":False,"canonical_import":False}
+        if p["cost_policy"]=="FIXED_APPROVED_LIMIT":r.update(cost_limit_minor=p["cost_limit_minor"],currency=p["currency"])
         r.update(changes or {});rr=canonical(r)
         return check_batch(raw,plan_sha256=h,approved_permission_sha256=sha(rr),resolve_permission=lambda _:rr,
                            observed_sources={n:self.observed(n) for n in range(1,19)} if obs is None else obs,
@@ -61,4 +62,20 @@ class Admission(unittest.TestCase):
         with self.assertRaises(ValueError):self.check(obs={})
     def test_wrong_cost(self):
         p=self.plan();p["cost_limit_minor"]=0
+        with self.assertRaises(ValueError):self.check(p)
+    def test_fixed_cost(self):
+        p=self.plan();p.update(cost_policy="FIXED_APPROVED_LIMIT",currency="USD",cost_limit_minor=19)
+        for a in p["attempts"]:a["reserved_cost_minor"]=1
+        self.assertEqual(self.check(p)["spent_or_reserved_cost_minor"],0)
+        h=sha(canonical(p));l=[{"id":"p1","state":"FAILED","plan_sha256":h,"actual_cost_minor":1}]
+        self.assertEqual(self.check(p,l,["p2"])["spent_or_reserved_cost_minor"],1)
+        l[0]["actual_cost_minor"]=2
+        with self.assertRaises(ValueError):self.check(p,l,["p2"])
+        p["cost_limit_minor"]=18
+        with self.assertRaises(ValueError):self.check(p)
+    def test_unfinished_canary_and_missing_primary(self):
+        p=self.plan();h=sha(canonical(p))
+        l=[{"id":"p"+str(n),"state":"IN_FLIGHT" if n==5 else "SUCCESS","plan_sha256":h} for n in range(1,6)]
+        with self.assertRaises(ValueError):self.check(p,l,["p6"],"REMAINDER")
+        p["attempts"].pop(4)
         with self.assertRaises(ValueError):self.check(p)

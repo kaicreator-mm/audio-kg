@@ -91,18 +91,30 @@ def check_batch(plan_raw,*,plan_sha256,approved_permission_sha256,resolve_permis
         if role=="supplement":
             require((ord,rnd) not in supplement,"supplement limit");supplement.add((ord,rnd))
         ids[key]=a
-    consumed=set()
+    require(primary==valid,"missing primary plan")
+    fixed=plan["cost_policy"]=="FIXED_APPROVED_LIMIT"
+    if fixed:
+        require(all(integer(a.get("reserved_cost_minor")) for a in attempts) and sum(a["reserved_cost_minor"] for a in attempts)<=plan["cost_limit_minor"],"reserved cost budget")
+    consumed=set(); finished=set(); spent=0
     for a in attempt_ledger:
         key=a.get("id")
         require(key in ids and key not in consumed and a.get("state") in TERMINALS and
                 a.get("plan_sha256")==plan_sha256,"ledger drift")
         consumed.add(key)
+        if a["state"]!="IN_FLIGHT":finished.add(key)
+        if fixed:
+            cost=a.get("actual_cost_minor")
+            if a["state"]=="IN_FLIGHT":cost=ids[key]["reserved_cost_minor"]
+            require(integer(cost) and cost<=ids[key]["reserved_cost_minor"],"actual cost unbounded or unknown")
+            spent+=cost
     require(isinstance(proposed_ids,list) and len(proposed_ids)==len(set(proposed_ids)) and
             not consumed.intersection(proposed_ids) and set(proposed_ids)<=set(ids),"duplicate or unauthorized attempt")
     require(len(consumed)+len(proposed_ids)<=maximum,"cumulative attempt limit")
     allowed=set(canary) if phase=="CANARY" else valid-set(canary) if phase=="REMAINDER" else valid
     if phase=="REMAINDER":
-        require(all(a["id"] in consumed for a in attempts if a["ordinal"] in canary and a["role"]=="primary"),"canary primary incomplete")
+        require(all(a["id"] in finished for a in attempts if a["ordinal"] in canary and a["role"]=="primary"),"canary primary incomplete")
+    if fixed:
+        require(spent+sum(ids[k]["reserved_cost_minor"] for k in proposed_ids)<=plan["cost_limit_minor"],"cumulative cost budget")
     checked={}
     for key in proposed_ids:
         ordinal=ids[key]["ordinal"]
@@ -113,4 +125,4 @@ def check_batch(plan_raw,*,plan_sha256,approved_permission_sha256,resolve_permis
     return {"format":"audio-kg-r2-admission-check/1","plan_sha256":plan_sha256,"batch":plan["batch"],
             "fixed_denominator":20,"phase":phase,"consumed":len(consumed),"proposed":len(proposed_ids),
             "remaining_after_proposal":maximum-len(consumed)-len(proposed_ids),"source_matches":checked,
-            "cost_policy":plan["cost_policy"],"dispatch_authorized":False,"acceptedClaims":0}
+            "cost_policy":plan["cost_policy"],"spent_or_reserved_cost_minor":spent if fixed else "UNKNOWN","dispatch_authorized":False,"acceptedClaims":0}
