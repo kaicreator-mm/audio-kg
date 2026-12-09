@@ -17,7 +17,10 @@ class Context(unittest.TestCase):
             self.assertTrue(set(x["requires"])<=set(c["claims"]))
             self.assertTrue(x["sources"])
     def test_language(self):
-        a=self.make({"lyric_alignment":"CANDIDATE"},"my")
+        a=self.make({"lyric_alignment":"CANDIDATE"},"my",tradition="MYANMAR_TRADITION_VERIFIED")
+        unknown=self.make({"lyric_alignment":"CANDIDATE"},"my")
+        self.assertNotIn("K13-CL-LA13@1",unknown["claims"])
+        self.assertIn({"root":"K13-CL-LA13@1","reason":"TRADITION_UNKNOWN"},unknown["dimensions"]["lyric_melody"]["deferred"])
         b=self.make({"lyric_alignment":"CANDIDATE"},"en")
         c=self.make({"lyric_alignment":"CANDIDATE"})
         self.assertIn("K13-CL-LA13@1",a["claims"])
