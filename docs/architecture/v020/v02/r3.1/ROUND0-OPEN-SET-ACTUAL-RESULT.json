@@ -1,0 +1,73 @@
+{
+  "format": "audio-kg-r3.1-round0-open-set-result/1",
+  "scope": "DEV_ONLY_EDUCATIONAL_STEM_CONTROL",
+  "source_job": "job_01M9DJPJS100A634JGZC79CJ2V",
+  "exit": 0,
+  "code_head": "a3fe7a1b545d7159f16ebe0ad220ac28606ba70c",
+  "code_tree": "d89d71475ab3e764bee10796a138d83e4c6d2ca1",
+  "actual_tests": 8,
+  "source_probe": "job_01M9DJNGGV00H831ZXFV8EE21Y",
+  "input_sha256": "9bc3af91684322f14ef127931fe2032b7d68873e0bd5c80a8d6e2c8b685fbaf1",
+  "result_sha256": "40b0ac70d89d58bb1d1a30329006e5aba1be1dfc0f2328708ea460ea139e1506",
+  "result_bytes": 427718,
+  "private_file": "v02-r3-cpu-models-376-7546381358/vowel-open-set-a3fe7a1b.json",
+  "seconds": 0.394,
+  "known_windows": 420,
+  "folds": 6,
+  "routes": [
+    {
+      "route": "forced",
+      "accepted": 420,
+      "correct": 336,
+      "control_accepts": {
+        "silence": 0,
+        "noise": 60,
+        "periodic": 60,
+        "drums": 630,
+        "bass": 630,
+        "other": 630,
+        "vocals": 630
+      }
+    },
+    {
+      "route": "distance_only",
+      "accepted": 380,
+      "correct": 303,
+      "control_accepts": {
+        "silence": 0,
+        "noise": 2,
+        "periodic": 0,
+        "drums": 12,
+        "bass": 18,
+        "other": 29,
+        "vocals": 168
+      }
+    },
+    {
+      "route": "selective",
+      "accepted": 297,
+      "correct": 260,
+      "control_accepts": {
+        "silence": 0,
+        "noise": 2,
+        "periodic": 0,
+        "drums": 12,
+        "bass": 18,
+        "other": 29,
+        "vocals": 150
+      }
+    }
+  ],
+  "denominators": {
+    "silence": 60,
+    "noise": 60,
+    "periodic": 60,
+    "drums": 630,
+    "bass": 630,
+    "other": 630,
+    "vocals": 630
+  },
+  "limitations": "One exposed educational AAC excerpt, 105 windows per role x6 correlated fold decisions; all nonvocal acceptances in m8 fold; no general source or phoneme accuracy, no independent reference, no train/calibration on SiSEC18. Selective margin does not reduce nonvocal acceptances relative to distance-only, reduces coverage. Descriptive DEV candidate only, NO_CHANGE production; no GPU/provider/upload/new PCM cache.",
+  "distinct_tests_source": 139,
+  "full_suite_rerun": false
+}
