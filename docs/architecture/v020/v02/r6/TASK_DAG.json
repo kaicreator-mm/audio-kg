@@ -1,0 +1,163 @@
+{
+  "format": "audio-kg-v02-successor-task-dag/1",
+  "revision": "R6",
+  "status": "FROZEN_CANDIDATE_PENDING_INDEPENDENT_REVIEW_AND_ACTIVATION",
+  "parent_issue": 244,
+  "base_head": "0aa6367fca096afca4f7c848c664c5aee305749b",
+  "external_entry_predicates": [
+    "R5 actual scoped baseline for C01–C03; R4 capability qualification",
+    "formal-tools exact execution qualification and LLM admission when used"
+  ],
+  "stats": {
+    "nodes": 14,
+    "edges": 17
+  },
+  "tasks": [
+    {
+      "id": "A00",
+      "priority": "P0",
+      "depends_on": [],
+      "title": "增量激活及依赖资格",
+      "acceptance": "R5 按场景有真实基线，R4能力已资格；formal-tools exact pin/操作 allowlist/本地实际验证，独立审定",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "A01",
+      "priority": "P0",
+      "depends_on": [
+        "A00"
+      ],
+      "title": "统一混合智能决策合同",
+      "acceptance": "LLM/KG/solver/optimizer/renderer/evaluator，类型化证据、约束、候选、receipt、预算、abstain",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "LLM provider及分层路由",
+      "acceptance": "复用 Gemini/既有交换与低成本模型；确定性优先，不强制额外 API，受控结构化输出",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "A03",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "formal-tools 消费适配",
+      "acceptance": "本地 CLI 优先；Z3+cvc5 限定 SMT，计划审核、source SHA/receipt，版本/许可/host pin；HiGHS LP 有条件",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "A04",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "经验/KG 与数值优化适配",
+      "acceptance": "复用既有 KG/经验、连续数值搜索/多目标；形式化约束不冒充听感",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "B01",
+      "priority": "P0",
+      "depends_on": [
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "title": "LLM 与求解器双向协作",
+      "acceptance": "LLM 建模/选工具/候选；校验输入语义，求解/反例/冲突反馈；有界再规划与失败回退",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "B02",
+      "priority": "P0",
+      "depends_on": [
+        "B01"
+      ],
+      "title": "混合模式路由与参数寻优",
+      "acceptance": "M0确定性/M1经验/M2形式化/M3LLM/M4混合/M5限定研究；预算、不可行和原音候选",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "C01",
+      "priority": "P0",
+      "depends_on": [
+        "B02"
+      ],
+      "title": "人声修音与时序实际决策",
+      "acceptance": "同源固定R5基线，真实音频渲染、语音及表现力保护",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "C02",
+      "priority": "P0",
+      "depends_on": [
+        "B02"
+      ],
+      "title": "修复与人声制作实际决策",
+      "acceptance": "同源固定R5基线，真实修复、音质及伪影盲听",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "C03",
+      "priority": "P0",
+      "depends_on": [
+        "B02"
+      ],
+      "title": "混音母带实际决策",
+      "acceptance": "同源固定R5基线，参考目标、响度匹配及质量/资源",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "D01",
+      "priority": "P0",
+      "depends_on": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "title": "混合智能贡献与错误归因",
+      "acceptance": "固定策略/KG/LLM/formal-tools/混合/完整有限消融，等预算配对独立测试、实际收益及成本",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "E01",
+      "priority": "P0",
+      "depends_on": [
+        "D01"
+      ],
+      "title": "经验驱动进化",
+      "acceptance": "E0-E6 证据→参数→边界→规则→组合→泛化→失效；候选规则验证、版本回滚，反馈到 R4/R5",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "E02",
+      "priority": "P1",
+      "depends_on": [
+        "E01"
+      ],
+      "title": "跨项目及模型进化",
+      "acceptance": "formal-tools 缺口按独立项目反馈、提示词与形式化模型反例修订；小模型训练仅另行授权",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "Z01",
+      "priority": "P0",
+      "depends_on": [
+        "E01"
+      ],
+      "title": "R6核心累计独立验收",
+      "acceptance": "验证混合决策收益及适用边界，不预设完整系统必胜；E02可后续独立裁决，不自动关闭",
+      "state": "PLANNED_NOT_DISPATCHED"
+    }
+  ],
+  "core_exit": "Z01",
+  "optional_policy": "P1 unresolved remain explicit; independent disposition required; core exit is not blanket release or closure",
+  "native_mapping": "DEFERRED_UNTIL_ACCEPTED_ACTIVATION",
+  "runtime_authority": "NONE"
+}
