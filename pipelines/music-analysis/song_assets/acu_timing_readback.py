@@ -75,7 +75,7 @@ def fragment_for(implementation_bytes, evidence_raw, historical_raw):
 
 class Readback:
     """Replays already accepted metadata decisions, never resolves fresh audio rights."""
-    def __init__(self, *, index_raw, inventory_raw, fragment_raw, implementation_bytes, evidence_raw, historical_raw):
+    def __init__(self, *, index_raw, inventory_raw, fragment_raw, implementation_bytes, evidence_raw, historical_raw, integrated_registry=False):
         base=_doc(index_raw,BASE_INDEX)
         require(base["format"]==registry.FORMAT and "production" in base["roles"],"existing index")
         inventory=_doc(inventory_raw,A01)
@@ -92,10 +92,15 @@ class Readback:
         require(not set(base["records"]) & {registry.key(r) for r in fragment["records"]},"registry collision")
         # Build a scoped discovery projection with existing registry implementation.
         # It is not a persisted alternative registry or a consumer production binding.
-        self._index=registry.build([fragment],{"production"},base["evaluations"],
-            verify_git=lambda a:a["commit"]==BASE and a["path"] in implementation_bytes
+        require(type(integrated_registry) is bool,"registry mode")
+        self.integrated_registry=integrated_registry
+        resolvers=dict(verify_git=lambda a:a["commit"]==BASE and a["path"] in implementation_bytes
                 and old.blob(implementation_bytes[a["path"]])==a["blob"],
             verify_evidence=lambda *args:False,verify_qualification=lambda *args:False)
+        if integrated_registry:
+            self._index=registry.extend_index(base,fragment,base_sha256=registry.sha(registry.canonical(base)),**resolvers)
+        else:
+            self._index=registry.build([fragment],{"production"},base["evaluations"],**resolvers)
         self._index_sha=registry.sha(registry.canonical(self._index))
         self._fragment_sha=sha(fragment_raw)
         self._historical_sha=sha(historical_raw)
@@ -110,6 +115,10 @@ class Readback:
             require(q["state"]==("EVALUATION_ONLY" if e["state"]=="CANDIDATE" else e["state"]),"X49 state")
             self._decisions[key]=q
         require(set(self._decisions)==set(self._entries),"X49 denominator")
+
+    def historical_sources(self):
+        return [dict(source_sha256=s,ordinal=r["ordinal"],scope=SCOPE)
+                for s,r in sorted(self._rows.items(),key=lambda x:x[1]["ordinal"])]
 
     def discover(self):
         closure=registry.query(self._index,CAP)
