@@ -1,0 +1,449 @@
+{
+  "format": "audio-kg-r4-dry-restore-dev-actual-receipt/1",
+  "scope": "EXPLICIT_KNOWN_DEGRADATION_PRIVATE_DEV_ONLY",
+  "prereg": "#376/7582253154",
+  "base": "ea6b28dcadaf43991f34aa3c0f4150abfa196de1",
+  "tested_head": "2c9224305605347103775aaba8b854d60efd81c5",
+  "tested_tree": "36c56dab023807d26c5c189efcb804877a869dfc",
+  "job": "job_01M9FPE21600KTM8W8K2M5HN7D",
+  "exit": 0,
+  "tests": {
+    "pass": 3,
+    "fail": 0,
+    "controls": {
+      "reflection": 148.73240849748217,
+      "leakage": 143.7657542142289,
+      "coefficient_error": 3.264776227140942e-10
+    },
+    "thresholds": {
+      "reflection_mse_improvement_db": 20,
+      "leakage_mse_improvement_db": 15,
+      "leakage_coefficient_error_max": 0.02
+    }
+  },
+  "raw_private_result_sha256": "3c056b2d19848863c5d29b5740c42050072c381dafc37601efce6efe24bc14d9",
+  "raw_private_result_bytes": 8989,
+  "raw_private_output_id": "r4-dry-restore-2c922430",
+  "actual": {
+    "acceptedClaims": 0,
+    "format": "audio-kg-r4-dry-restore-dev/1",
+    "gpu": false,
+    "production_adoption": false,
+    "provider_calls": 0,
+    "rows": [
+      {
+        "ordinal": 1,
+        "reference_pcm_sha256": "4834bd44159f1d09d9d9e6deab3536e38492596c8173b6ce886e2e1bf63ffdfe",
+        "routes": {
+          "leakage": {
+            "coefficient_error": 9.831641056834428e-11,
+            "damaged": {
+              "bytes": 3091258,
+              "pcm_sha256": "98ae29ff439fc4674b938196be55fce31afdc9d31c476d9e05893225bafc783a",
+              "sha256": "7ee8409c04f12a9d3cb1c0eca47d2a8588d315859dee7932625059e4e85be2eb"
+            },
+            "evaluation_support": [
+              4800,
+              772800
+            ],
+            "gate_pass": true,
+            "improvement_db": 146.73251755861182,
+            "mse_after": 1.6916873559803286e-18,
+            "mse_before": 0.0007972083872646135,
+            "receipt": {
+              "calibration": [
+                0,
+                4800
+              ],
+              "calibration_reference_mean_square": 0.009591415179656232,
+              "calibration_target_free": "EXTERNAL_ASSERTION_ONLY",
+              "coefficient": 0.34999999990168357,
+              "frames": 772800,
+              "input_sha256": "98ae29ff439fc4674b938196be55fce31afdc9d31c476d9e05893225bafc783a",
+              "latency_samples": 0,
+              "output_sha256": "5d775b2903385727f60a33d4fa4604cc14c89529c34e1193254af68e9bb0827a",
+              "reference_sha256": "5885bcec9817ab2d7e5697a4a0f79a41450cacb5bbfa58c80fee65fde7a3acae",
+              "route": "DEV_ALIGNED_LEAKAGE_REFERENCE_CANCELLATION"
+            },
+            "recipe": {
+              "calibration": [
+                0,
+                4800
+              ],
+              "coefficient": 0.35,
+              "leakage_reference_sha256": "5885bcec9817ab2d7e5697a4a0f79a41450cacb5bbfa58c80fee65fde7a3acae",
+              "reference_formula": "MULTITONE_MODULATED_V1",
+              "source_offset_samples": 4800
+            },
+            "restored": {
+              "bytes": 3091258,
+              "pcm_sha256": "5d775b2903385727f60a33d4fa4604cc14c89529c34e1193254af68e9bb0827a",
+              "sha256": "b741947583f178de891004c7b657bdd834e75e60b0f00834e023ffe2976e7de4"
+            },
+            "si_sdr_after": {
+              "db": 153.37067506303123,
+              "state": "MEASURED"
+            },
+            "si_sdr_before": {
+              "db": 6.646736318952254,
+              "state": "MEASURED"
+            },
+            "state": "RENDERED_DEV"
+          },
+          "reflection": {
+            "coefficient_error": null,
+            "damaged": {
+              "bytes": 3072058,
+              "pcm_sha256": "824407c774a07c21f133474a2bb0c691500b509aa8fe3aa8f42398f70d9131e0",
+              "sha256": "5094730762d484108b105f39e10c64b40e82cef6f08faec5e047066c3afd204c"
+            },
+            "evaluation_support": [
+              0,
+              768000
+            ],
+            "gate_pass": true,
+            "improvement_db": 141.324048644957,
+            "mse_after": 2.057220546881008e-18,
+            "mse_before": 0.00027905237155551526,
+            "receipt": {
+              "frames": 768000,
+              "history": "ZERO_INITIAL_HISTORY",
+              "input_sha256": "824407c774a07c21f133474a2bb0c691500b509aa8fe3aa8f42398f70d9131e0",
+              "inverse_linf_gain_bound": 1.5873015873015872,
+              "latency_samples": 0,
+              "output_sha256": "04b379dac6ffd03a613895d35dec6383714ab425550ec3f2a5b8fbab25ca7d4e",
+              "reflections": [
+                [
+                  960,
+                  0.25
+                ],
+                [
+                  2400,
+                  -0.12
+                ]
+              ],
+              "route": "DEV_EXPLICIT_SPARSE_REFLECTION_INVERSE",
+              "tail": "TRUNCATED_TO_INPUT"
+            },
+            "recipe": {
+              "history": "ZERO_INITIAL_HISTORY",
+              "reflections": [
+                [
+                  960,
+                  0.25
+                ],
+                [
+                  2400,
+                  -0.12
+                ]
+              ],
+              "tail": "TRUNCATED_TO_INPUT"
+            },
+            "restored": {
+              "bytes": 3072058,
+              "pcm_sha256": "04b379dac6ffd03a613895d35dec6383714ab425550ec3f2a5b8fbab25ca7d4e",
+              "sha256": "35edd73bf7bdd5f37464e0facb03036c8f3eb30312b8f03cb7993c3fad05db43"
+            },
+            "si_sdr_after": {
+              "db": 152.52031430471644,
+              "state": "MEASURED"
+            },
+            "si_sdr_before": {
+              "db": 11.405354701382812,
+              "state": "MEASURED"
+            },
+            "state": "RENDERED_DEV"
+          }
+        },
+        "source_frames": 768000,
+        "source_sha256": "cbd14289cea8c5cd2e7a859076a2448f852143f8e5868b7cb655270764cf4f3a"
+      },
+      {
+        "ordinal": 11,
+        "reference_pcm_sha256": "3635369fdcab9df4b8d60354bc1962bfe2b3b51ee13f571008e325f26a472d86",
+        "routes": {
+          "leakage": {
+            "coefficient_error": 9.831641056834428e-11,
+            "damaged": {
+              "bytes": 3347254,
+              "pcm_sha256": "05bc110ee5a27ea1d7f523b6ed035946072b4e7a1d7bd3a40d107fe2e7fc4216",
+              "sha256": "ce81203b4f3b2715958bea0f2d6c2d14a188fc71fd96d065af59c71e1c1f9b97"
+            },
+            "evaluation_support": [
+              4800,
+              836799
+            ],
+            "gate_pass": true,
+            "improvement_db": 148.207307134997,
+            "mse_after": 1.2053770144889247e-18,
+            "mse_before": 0.0007977257648814587,
+            "receipt": {
+              "calibration": [
+                0,
+                4800
+              ],
+              "calibration_reference_mean_square": 0.009591415179656232,
+              "calibration_target_free": "EXTERNAL_ASSERTION_ONLY",
+              "coefficient": 0.34999999990168357,
+              "frames": 836799,
+              "input_sha256": "05bc110ee5a27ea1d7f523b6ed035946072b4e7a1d7bd3a40d107fe2e7fc4216",
+              "latency_samples": 0,
+              "output_sha256": "7652b64250f0f80d59fe1b026b6efe9c35fb28ca0b59e7a42e1bedcd3a8b214a",
+              "reference_sha256": "4d0793022f8617ecf141b26d615602d330640d7c65a5ae38e8808b61f40aeb26",
+              "route": "DEV_ALIGNED_LEAKAGE_REFERENCE_CANCELLATION"
+            },
+            "recipe": {
+              "calibration": [
+                0,
+                4800
+              ],
+              "coefficient": 0.35,
+              "leakage_reference_sha256": "4d0793022f8617ecf141b26d615602d330640d7c65a5ae38e8808b61f40aeb26",
+              "reference_formula": "MULTITONE_MODULATED_V1",
+              "source_offset_samples": 4800
+            },
+            "restored": {
+              "bytes": 3347254,
+              "pcm_sha256": "7652b64250f0f80d59fe1b026b6efe9c35fb28ca0b59e7a42e1bedcd3a8b214a",
+              "sha256": "9a60de0d309ac2f02557a7adcbd26bb3c12bdb98800ade466fa5707a7cdcdd4d"
+            },
+            "si_sdr_after": {
+              "db": 151.4831166658696,
+              "state": "MEASURED"
+            },
+            "si_sdr_before": {
+              "db": 3.251612131317483,
+              "state": "MEASURED"
+            },
+            "state": "RENDERED_DEV"
+          },
+          "reflection": {
+            "coefficient_error": null,
+            "damaged": {
+              "bytes": 3328054,
+              "pcm_sha256": "b0a1f36d4458f665676474bd74383cb472a60dd8d90cce31e11134e3bdb3854e",
+              "sha256": "f8b98a4f66360a36e64a1576eac791bdcdd855d3cead1f9076b81ba5d7de3113"
+            },
+            "evaluation_support": [
+              0,
+              831999
+            ],
+            "gate_pass": true,
+            "improvement_db": 141.72888166320544,
+            "mse_after": 8.396831040468614e-19,
+            "mse_before": 0.0001250269338762367,
+            "receipt": {
+              "frames": 831999,
+              "history": "ZERO_INITIAL_HISTORY",
+              "input_sha256": "b0a1f36d4458f665676474bd74383cb472a60dd8d90cce31e11134e3bdb3854e",
+              "inverse_linf_gain_bound": 1.5873015873015872,
+              "latency_samples": 0,
+              "output_sha256": "313a17d5627554f98ccad45771ad3d8bf46cb13fa1cc714f0debf911c7a4cfcd",
+              "reflections": [
+                [
+                  960,
+                  0.25
+                ],
+                [
+                  2400,
+                  -0.12
+                ]
+              ],
+              "route": "DEV_EXPLICIT_SPARSE_REFLECTION_INVERSE",
+              "tail": "TRUNCATED_TO_INPUT"
+            },
+            "recipe": {
+              "history": "ZERO_INITIAL_HISTORY",
+              "reflections": [
+                [
+                  960,
+                  0.25
+                ],
+                [
+                  2400,
+                  -0.12
+                ]
+              ],
+              "tail": "TRUNCATED_TO_INPUT"
+            },
+            "restored": {
+              "bytes": 3328054,
+              "pcm_sha256": "313a17d5627554f98ccad45771ad3d8bf46cb13fa1cc714f0debf911c7a4cfcd",
+              "sha256": "479e5e0c2b6e00f0070229b95c84f4d04fa940bd45fc4f326b9ca23447d462ed"
+            },
+            "si_sdr_after": {
+              "db": 153.0520130388405,
+              "state": "MEASURED"
+            },
+            "si_sdr_before": {
+              "db": 11.478584658059543,
+              "state": "MEASURED"
+            },
+            "state": "RENDERED_DEV"
+          }
+        },
+        "source_frames": 831999,
+        "source_sha256": "24440011ea384b6714f5186584b9a3d0e90c9f37f9c256153bb6e069a3cd1206"
+      },
+      {
+        "ordinal": 21,
+        "reference_pcm_sha256": "3c2fb8b3308698b8c44a6ed50636ab88db463eb6f2e049692ae73fe83ef15127",
+        "routes": {
+          "leakage": {
+            "coefficient_error": 9.831641056834428e-11,
+            "damaged": {
+              "bytes": 3603258,
+              "pcm_sha256": "d6e08bf353ca6c203b2333c1ae938fb117ae130db37b630af8416a0b5192e6fd",
+              "sha256": "74976a217c3998c3421c4dfae0e21abf60d436d2207df036eb911c4af4a10f9e"
+            },
+            "evaluation_support": [
+              4800,
+              900800
+            ],
+            "gate_pass": true,
+            "improvement_db": 147.8924175367148,
+            "mse_after": 1.2973803024039596e-18,
+            "mse_before": 0.0007985627601148997,
+            "receipt": {
+              "calibration": [
+                0,
+                4800
+              ],
+              "calibration_reference_mean_square": 0.009591415179656232,
+              "calibration_target_free": "EXTERNAL_ASSERTION_ONLY",
+              "coefficient": 0.34999999990168357,
+              "frames": 900800,
+              "input_sha256": "d6e08bf353ca6c203b2333c1ae938fb117ae130db37b630af8416a0b5192e6fd",
+              "latency_samples": 0,
+              "output_sha256": "e87db949544c2c4200360318799667a37db3053b46be1adf3461f65a4a216f2a",
+              "reference_sha256": "3d2e4fc345dfb95ae5452d0a91181b6a38a0df47f7d05867c971217b840e8c8f",
+              "route": "DEV_ALIGNED_LEAKAGE_REFERENCE_CANCELLATION"
+            },
+            "recipe": {
+              "calibration": [
+                0,
+                4800
+              ],
+              "coefficient": 0.35,
+              "leakage_reference_sha256": "3d2e4fc345dfb95ae5452d0a91181b6a38a0df47f7d05867c971217b840e8c8f",
+              "reference_formula": "MULTITONE_MODULATED_V1",
+              "source_offset_samples": 4800
+            },
+            "restored": {
+              "bytes": 3603258,
+              "pcm_sha256": "e87db949544c2c4200360318799667a37db3053b46be1adf3461f65a4a216f2a",
+              "sha256": "dc8773a51a72925e804a56ae09b2595b4263de2cedaf6af1aaff1545121eb92f"
+            },
+            "si_sdr_after": {
+              "db": 151.5046782572024,
+              "state": "MEASURED"
+            },
+            "si_sdr_before": {
+              "db": 3.607610673001091,
+              "state": "MEASURED"
+            },
+            "state": "RENDERED_DEV"
+          },
+          "reflection": {
+            "coefficient_error": null,
+            "damaged": {
+              "bytes": 3584058,
+              "pcm_sha256": "cc277c519647dfaba44037927903377a4d59092175f14a3e2be136265b1054a6",
+              "sha256": "4de461946ea752686dd04df489337e7fc89352ae54a2a4b43966ea7f55a8a42d"
+            },
+            "evaluation_support": [
+              0,
+              896000
+            ],
+            "gate_pass": true,
+            "improvement_db": 141.87807566316388,
+            "mse_after": 8.942801509661396e-19,
+            "mse_before": 0.0001378101348782417,
+            "receipt": {
+              "frames": 896000,
+              "history": "ZERO_INITIAL_HISTORY",
+              "input_sha256": "cc277c519647dfaba44037927903377a4d59092175f14a3e2be136265b1054a6",
+              "inverse_linf_gain_bound": 1.5873015873015872,
+              "latency_samples": 0,
+              "output_sha256": "3255d896ba50c35c076a13643d8c18e3304080b7e94b351dc4ad68f312c92c5c",
+              "reflections": [
+                [
+                  960,
+                  0.25
+                ],
+                [
+                  2400,
+                  -0.12
+                ]
+              ],
+              "route": "DEV_EXPLICIT_SPARSE_REFLECTION_INVERSE",
+              "tail": "TRUNCATED_TO_INPUT"
+            },
+            "recipe": {
+              "history": "ZERO_INITIAL_HISTORY",
+              "reflections": [
+                [
+                  960,
+                  0.25
+                ],
+                [
+                  2400,
+                  -0.12
+                ]
+              ],
+              "tail": "TRUNCATED_TO_INPUT"
+            },
+            "restored": {
+              "bytes": 3584058,
+              "pcm_sha256": "3255d896ba50c35c076a13643d8c18e3304080b7e94b351dc4ad68f312c92c5c",
+              "sha256": "a37d18141edb5246605a78277f31d7244c05a4b8296d61ebe00dafde26012e16"
+            },
+            "si_sdr_after": {
+              "db": 153.11924459634636,
+              "state": "MEASURED"
+            },
+            "si_sdr_before": {
+              "db": 11.189598508968944,
+              "state": "MEASURED"
+            },
+            "state": "RENDERED_DEV"
+          }
+        },
+        "source_frames": 896000,
+        "source_sha256": "e8714921f5ae9dc84a7ef59ebe2ff63a42fb0e1d8d40fa8231becd7f0f95c0cb"
+      }
+    ],
+    "scope": "EXPLICIT_KNOWN_DEGRADATION_PRIVATE_DEV_ONLY",
+    "separation_only_comparison": "NOT_ASSESSED",
+    "wall_seconds": 0.6057704619888682
+  },
+  "summary": {
+    "cohort": 3,
+    "rendered": 6,
+    "gate_pass": 6,
+    "gate_fail": 0,
+    "exact_length": 6,
+    "damaged_and_restored_wavs": 12,
+    "wav_bytes": 40051880,
+    "reflection_improvement_db": [
+      141.324048644957,
+      141.72888166320544,
+      141.87807566316388
+    ],
+    "leakage_improvement_db": [
+      146.73251755861182,
+      148.207307134997,
+      147.8924175367148
+    ],
+    "max_leakage_coefficient_error": 9.831641056834428e-11,
+    "separation_only_comparison": "NOT_ASSESSED"
+  },
+  "limits": [
+    "Exact known sparse reflection model with supplied matching parameters, zero initial history and truncated tail; near float32 rounding floor is a favorable algebraic inversion witness, not realistic reverberation reduction or robustness to impulse-response mismatch.",
+    "Leakage is a deterministic synthetic aligned multitone reference with constant gain and externally known target-free calibration, not an estimated accompaniment stem; 4800 sample prefix is calibration only, scoring held original source clock.",
+    "Original source only evaluation reference, not pristine independently certified dry truth; no automatic detection, blind restoration, dense/late reverberation or variable gain qualification.",
+    "SI-SDR reused from existing separation.py. Actual separation-only baseline NOT_ASSESSED, no separator inference, no improvement claim on real separation outputs.",
+    "No combined route, perceptual quality or production qualification; no GPU/provider/new acquisition/training/B5/publication."
+  ],
+  "acceptedClaims": 0
+}
