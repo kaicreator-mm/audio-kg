@@ -6,13 +6,15 @@
   "base_head": "2d7583b285c6605736e69885f2bb5c0bedaf0fb7",
   "base_tree": "969b39c5fddc80c49abd0a5a8256494f5716a31a",
   "stats": {
-    "nodes": 22,
-    "edges": 42,
-    "p0": 19,
-    "p1": 3,
+    "nodes": 31,
+    "edges": 70,
+    "p0": 25,
+    "p1": 6,
     "capability_candidates": 27,
     "required_capability_candidates": 22,
-    "frontier_core_lanes": 2
+    "frontier_core_lanes": 4,
+    "frontier_optional_lanes": 2,
+    "frontier_tasks": 14
   },
   "tasks": [
     {
@@ -71,7 +73,7 @@
         "A01"
       ],
       "title": "前沿研究筛选与能力缺口映射",
-      "acceptance": "沿用 A01 统一候选记录，核定真实论文/算法/代码/权重/数据版本与许可、可复现性和实际专业需求；按收益、风险、成熟基线、硬件成本选择并冻结每族研究切片。至少自然修音 B01、音乐音源恢复 C03 两条核心研究线各选择一个可执行关键方法；无可行候选则显式 HOLD 或另行独立审定调整，不以论文数量或检索完成替代",
+      "acceptance": "沿用 A01 统一候选记录，核定真实论文/算法/代码/权重/数据版本与许可、可复现性和实际专业需求；按收益、风险、成熟基线、硬件成本选择并冻结每族研究切片。至少自然修音 B01、音乐音源恢复 C03 两条核心研究线各选择一个可执行关键方法；无可行候选则显式 HOLD 或另行独立审定调整，不以论文数量或检索完成替代；保留 B01/C03 原强制研究线，并新增 B02 共振峰/音色保真、C02 未知损伤诊断与修复为必需研究线；F06–F11 专业分线，按实际需求优先选取可执行方法，不要求所有候选实现",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -79,10 +81,14 @@
       "priority": "P0",
       "depends_on": [
         "F01",
-        "A03"
+        "A03",
+        "F06",
+        "F07",
+        "F09",
+        "F10"
       ],
       "title": "前沿算法解构、实现与特化适配",
-      "acceptance": "逐切片拆出可复用的核心方法，优先采用作者实现或可靠实现、合法权重；无可用实现且有实际收益才实现关键算法。明确复现/适配/重新实现的差异、接口、理论与实际测试、运行成本；产出可运行信号处理或目标推断实现及测试；未验证训练/下载/模型不得擅自执行",
+      "acceptance": "逐切片拆出可复用的核心方法，优先采用作者实现或可靠实现、合法权重；无可用实现且有实际收益才实现关键算法。明确复现/适配/重新实现的差异、接口、理论与实际测试、运行成本；产出可运行信号处理或目标推断实现及测试；未验证训练/下载/模型不得擅自执行；F06/F07/F09/F10 分别承担必需研究线 T3 实际实现；F02 为这些切片的累计实现收据门，不另起相同实现任务，F08/F11 选定时使用同一切片协议",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -90,20 +96,22 @@
       "priority": "P0",
       "depends_on": [
         "F02",
-        "A04"
+        "A04",
+        "F12"
       ],
       "title": "前沿方法与成熟基线实际配对评价",
-      "acceptance": "同源原样旁路、合格成熟实现、前沿实现的预注册配对实验；按能力族固定分母与独立参考、实际渲染、质量/听感/成本/适用边界；记录不劣约束、失败及退出，不强求前沿胜出；模型/目标推断必须经过实际渲染消费链评价，不以模型分数替代音频",
+      "acceptance": "同源原样旁路、合格成熟实现、前沿实现的预注册配对实验；按能力族固定分母与独立参考、实际渲染、质量/听感/成本/适用边界；记录不劣约束、失败及退出，不强求前沿胜出；模型/目标推断必须经过实际渲染消费链评价，不以模型分数替代音频；四条必需研究线各至少一个已实现关键方法实际配对评价并达到 T4（包括真实 FAIL）；F12 评价准入和相应成熟基线收据必须先具备。允许已完成 T3 的切片逐项开始 F03，不等待所有分线 T3 累计关门；总 F03 仅在所有必需切片收据满足后完成",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
       "id": "F04",
       "priority": "P0",
       "depends_on": [
-        "F03"
+        "F03",
+        "F13"
       ],
       "title": "有价值研究成果 ACU 化及资格登记",
-      "acceptance": "对独立合格且有实际价值的研究切片注册可消费 ACU/implementation、版本、许可、测试、参数、适用条件、限制与经验；其余记录明确拒绝/失败/阻塞及原因。两条必需核心研究线各有实际实现及对照证据，不能仅分析；无可执行或无证据则 HOLD；无提升允许保留成熟实现、负结果或非采用裁决，不放松原功能资格。F04 不授予产品运行权限",
+      "acceptance": "对独立合格且有实际价值的研究切片注册可消费 ACU/implementation、版本、许可、测试、参数、适用条件、限制与经验；其余记录明确拒绝/失败/阻塞及原因。原两条及新增两条（共四条）必需核心研究线各有实际实现及对照证据，不能仅分析；无可执行或无证据则 HOLD；无提升允许保留成熟实现、负结果或非采用裁决，不放松原功能资格。F04 不授予产品运行权限；F13 最终版本、成本与资源适用边界必须对应实际 F03/回归收据",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -114,7 +122,110 @@
         "A04"
       ],
       "title": "高潜力前沿探索",
-      "acceptance": "按需探索风格保持歌唱编辑、生成式恢复、可微 DSP/智能参数等，不复制已有 F02/F03 或 D01；明确限定实验预算、合法来源、保真与安全约束；有可验证核心收益时通过独立变更准入 F01–F04，不阻塞无关 P0",
+      "acceptance": "按需探索风格保持歌唱编辑、生成式恢复、可微 DSP/智能参数等，不复制已有 F02/F03 或 D01；明确限定实验预算、合法来源、保真与安全约束；有可验证核心收益时通过独立变更准入 F01–F04，不阻塞无关 P0；F08/F11 为时序及可微 DSP/参数研究的需求驱动专门分线；F14 负责版本/迁移后续，F05 不重复其实现或追踪",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "F06",
+      "priority": "P0",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "title": "自然修音与演唱表现前沿实现",
+      "acceptance": "按 FRONTIER-LANES.json B01_REFERENCE_FREE_TARGET_AND_EXPRESSION 独立切片执行 F02 实现阶段；自然音符目标、修正必要性、漂移与微观表现分离；目标推断与实际渲染分开但联合评价。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；至少一个可执行关键方法，实际 F03 配对评价不可省略；阻塞则 HOLD 或独立批准变更。独立自然音符参考、正确音不误修、颤音/滑音、辅音、真实声音及听感；不把离散音符分类精度当最终质量；不重复既有成熟实现或 F02/F03 运行。",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "F07",
+      "priority": "P0",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "title": "共振峰、音色身份与变调伪影前沿实现",
+      "acceptance": "按 FRONTIER-LANES.json B02_FORMANT_IDENTITY_AND_ARTIFACT_RESTORATION 独立切片执行 F02 实现阶段；基频与谱包络解耦、独立共振峰控制、变调伪影恢复及身份/语音保持。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；至少一个可执行关键方法，实际 F03 配对评价不可省略；阻塞则 HOLD 或独立批准变更。独立共振峰目标、声音身份和语音/语言保持、实际音频伪影；禁止将谱包络代理或说话人嵌入单独等同身份；不重复既有成熟实现或 F02/F03 运行。",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "F08",
+      "priority": "P1",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "title": "瞬态与音素感知时序研究",
+      "acceptance": "按 FRONTIER-LANES.json B03_TRANSIENT_AWARE_TIMING 独立切片执行 F02 实现阶段；多锚点时序、瞬态/辅音保护、表现保持、精确时钟映射；只有成熟实现不能解决且有明确收益才开展。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；需求驱动、无收益或资源不足明确延期，不阻塞核心退出；选择后同样遵守 F02/F03/F04 门禁。独立输出时序目标、音高轮廓、瞬态/辅音和接缝保护、实际听感；保留 X47 失败；不重复既有成熟实现或 F02/F03 运行。",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "F09",
+      "priority": "P0",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "title": "未知损伤诊断与约束音频修复前沿实现",
+      "acceptance": "按 FRONTIER-LANES.json C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR 独立切片执行 F02 实现阶段；未知及复合损伤定位、非平稳噪声、约束频谱修复，区分检测与修复，保留干净区域。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；至少一个可执行关键方法，实际 F03 配对评价不可省略；阻塞则 HOLD 或独立批准变更。独立真实损伤参考和无损伤负例、检测误报/漏报、修复收益、歌词/音色/音乐细节保护；生成内容不能当原始真值；不重复既有成熟实现或 F02/F03 运行。",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "F10",
+      "priority": "P0",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "title": "音乐音源恢复与分轨后修复前沿实现",
+      "acceptance": "按 FRONTIER-LANES.json C03_MUSIC_SOURCE_RESTORATION 独立切片执行 F02 实现阶段；分离前后恢复、分离伪影、残余串音及真实混响，优先复用现有 MSS。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；至少一个可执行关键方法，实际 F03 配对评价不可省略；阻塞则 HOLD 或独立批准变更。真实配对参考或明确缺失、实际分轨后收益、目标声保护、串音及伪影、盲听；不得将分离估计干声当原始干声；不重复既有成熟实现或 F02/F03 运行。",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "F11",
+      "priority": "P1",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "title": "可微 DSP 与专业参数推断研究",
+      "acceptance": "按 FRONTIER-LANES.json C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE 独立切片执行 F02 实现阶段；自动效果器参数推断、可微 DSP、目标约束下数值优化；仅当成熟规则/确定性优化不足且实际收益明确时启动。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；需求驱动、无收益或资源不足明确延期，不阻塞核心退出；选择后同样遵守 F02/F03/F04 门禁。相同效果器比较参数方案，响度匹配、音色/动态、真峰值/延迟/资源、听感；不将生成式模型替代安全确定性处理；不重复既有成熟实现或 F02/F03 运行。",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "F12",
+      "priority": "P0",
+      "depends_on": [
+        "F01",
+        "A04"
+      ],
+      "title": "研究评价方法与保真风险资格",
+      "acceptance": "复用 A04/D02 评价资产，对四条必需研究线锁定实际独立参考、成熟基线、保真/无损伤负例、盲听、适用性与成本指标；核定必要评价方法可实际运行（利用已授权材料或已知控制），标记代理与独立真值差异，预先固定分母/阈值/置信范围、失败与弃权；不建平行评价系统，不以通用质量分数替代专业任务，材料/监听权限不足则 HOLD。F03 消费此资格",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "F13",
+      "priority": "P0",
+      "depends_on": [
+        "F03"
+      ],
+      "title": "前沿实现资源特化与质量成本适用边界",
+      "acceptance": "复用 F03 实际性能/质量记录，核定 CPU/GPU/内存/显存/长音频分块/上下文与模型复用；仅对有实际价值且存在测量瓶颈的候选进行有限特化（算子、批次、精度、内存或推理优化），变更后按原门槛实际回归，保留失败。无正向候选则基于真实负结果记录不采用，无瓶颈则继承证据，不强制优化。CPU 优先，GPU 单独授权并及时释放；F04 消费最终版本和资源适用边界",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "F14",
+      "priority": "P1",
+      "depends_on": [
+        "F04"
+      ],
+      "title": "研究成果持续更新与跨能力迁移",
+      "acceptance": "利用现有技术注册表和经验库维护研究版本、过期/撤回/依赖许可变化与新研究触发条件；按实际能力缺口提出下一轮有界研究，复用可迁移方法并验证目标能力，不自动替换、无无限监控或论文数量 KPI。新增实验/训练/资源权限仍逐项准入，不重复 F05，不阻塞 R4.1 核心退出",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -125,7 +236,7 @@
         "A04"
       ],
       "title": "专业音高能力族",
-      "acceptance": "补自然音符目标、偏差/漂移、局部/整体变调、颤音/滑音/辅音保护；优先成熟适配与已有 TD-PSOLA，评价候选 Signalsmith/Rubber Band/phase vocoder；按原子能力逐项实际渲染、对照、限定资格及经验；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进",
+      "acceptance": "补自然音符目标、偏差/漂移、局部/整体变调、颤音/滑音/辅音保护；优先成熟适配与已有 TD-PSOLA，评价候选 Signalsmith/Rubber Band/phase vocoder；按原子能力逐项实际渲染、对照、限定资格及经验；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F06 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -137,7 +248,7 @@
         "B01"
       ],
       "title": "专业共振峰与音色族",
-      "acceptance": "补独立 formant 控制、source-filter 重建、变调伪影和身份/语音保持；核定 WORLD/LPC/倒谱等候选；消费限定 B01 输出，不把谱包络代理当共振峰真值；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进",
+      "acceptance": "补独立 formant 控制、source-filter 重建、变调伪影和身份/语音保持；核定 WORLD/LPC/倒谱等候选；消费限定 B01 输出，不把谱包络代理当共振峰真值；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F07 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -148,7 +259,7 @@
         "A04"
       ],
       "title": "专业时序能力族",
-      "acceptance": "补多音符局部时间拉伸、音素/瞬态保护、时钟组合；WSOLA/atempo 实证基础与成熟 stretch/phase vocoder 候选；保留 X47 FAIL 和 X48 基线风险；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进",
+      "acceptance": "补多音符局部时间拉伸、音素/瞬态保护、时钟组合；WSOLA/atempo 实证基础与成熟 stretch/phase vocoder 候选；保留 X47 FAIL 和 X48 基线风险；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F08 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -159,7 +270,7 @@
         "A04"
       ],
       "title": "专业人声 EQ/动态能力族",
-      "acceptance": "参数 EQ/动态 EQ、压缩/多频段、de-ess、前瞻/真峰值限制、爆破音和呼吸处理；FFmpeg/Pedalboard/LSP/Faust 等许可核定后适配；真实信号、增益/响度匹配、参数和回退；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进",
+      "acceptance": "参数 EQ/动态 EQ、压缩/多频段、de-ess、前瞻/真峰值限制、爆破音和呼吸处理；FFmpeg/Pedalboard/LSP/Faust 等许可核定后适配；真实信号、增益/响度匹配、参数和回退；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F11 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -170,7 +281,7 @@
         "A04"
       ],
       "title": "专业诊断与修复能力族",
-      "acceptance": "未知缺陷诊断、噪声/非平稳噪声、削波、爆音、局部频谱修补；Wiener/频谱抑制/插值/时频 inpainting 等、DeepFilterNet 限音乐资格；自动检测单独评价，保留干净旁路与失败；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进",
+      "acceptance": "未知缺陷诊断、噪声/非平稳噪声、削波、爆音、局部频谱修补；Wiener/频谱抑制/插值/时频 inpainting 等、DeepFilterNet 限音乐资格；自动检测单独评价，保留干净旁路与失败；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F09 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -182,7 +293,7 @@
         "C02"
       ],
       "title": "专业干声与分轨后恢复族",
-      "acceptance": "复用 MSS，补真实去混响、泄漏估计与抑制、MSR 处理；核定 WPE/Restore-Separate-Restore/BandSplit-RoFormer/HiFi++；独立干声参考或 NOT_ASSESSED、separation-only 对照及实际收益，不训练默认不调用 GPU；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进",
+      "acceptance": "复用 MSS，补真实去混响、泄漏估计与抑制、MSR 处理；核定 WPE/Restore-Separate-Restore/BandSplit-RoFormer/HiFi++；独立干声参考或 NOT_ASSESSED、separation-only 对照及实际收益，不训练默认不调用 GPU；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F10 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -220,7 +331,7 @@
         "F04"
       ],
       "title": "累计专业质量资格",
-      "acceptance": "分族独立实际参考、同源旁路/成熟基线/候选、盲听及自然音高/共振峰/辅音/真实修复、资源证据；只承认实际通过的 scope；保留所有失败、固定评价分母；未过的核心义务显式 HOLD 而非关闭；同时核对 F01–F04 核心两线实际成果、适用边界及独立处置，不能用论文清单或成熟路线替代前沿实证",
+      "acceptance": "分族独立实际参考、同源旁路/成熟基线/候选、盲听及自然音高/共振峰/辅音/真实修复、资源证据；只承认实际通过的 scope；保留所有失败、固定评价分母；未过的核心义务显式 HOLD 而非关闭；同时核对 F01–F04 核心四线实际成果、适用边界及独立处置，不能用论文清单或成熟路线替代前沿实证；核对 F12 实际评价方法准入及 F13 最终候选资源/质量证据",
       "state": "PLANNED_NOT_DISPATCHED"
     },
     {
@@ -251,7 +362,7 @@
         "E02"
       ],
       "title": "累计交付与 R5 逐项准入",
-      "acceptance": "核对每个 P0 必需功能及实际独立资格、R4 原义务和未结 P1 处置、ACU 注册/经验/消费映射；签发具体 scope 或 HOLD，禁止笼统工业级/全 R5 激活；R5 可在相应消费者独立满足资格及激活后分项消费，不等无关 P1；F01–F04 核心研发义务及实际研究转化账本闭环，未达门槛保留 HOLD，F05 独立处置",
+      "acceptance": "核对每个 P0 必需功能及实际独立资格、R4 原义务和未结 P1 处置、ACU 注册/经验/消费映射；签发具体 scope 或 HOLD，禁止笼统工业级/全 R5 激活；R5 可在相应消费者独立满足资格及激活后分项消费，不等无关 P1；F01–F04 核心研发义务及实际研究转化账本闭环，未达门槛保留 HOLD，F05 独立处置；保留 F06–F14 的核心/可选处置，不能以成熟功能资格豁免四条实际前沿研究义务",
       "state": "PLANNED_NOT_DISPATCHED"
     }
   ],
@@ -275,11 +386,24 @@
     "frontier_research_required": true,
     "frontier_core_lanes": [
       "B01_REFERENCE_FREE_TARGET_AND_EXPRESSION",
+      "B02_FORMANT_IDENTITY_AND_ARTIFACT_RESTORATION",
+      "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
       "C03_MUSIC_SOURCE_RESTORATION"
     ],
-    "frontier_slice_policy": "F01-F04 aggregate nodes; exact per-family sub-dispatch and receipts permit parallel mature and frontier work. F03 needs an available qualified baseline for that slice, not family aggregate completion. F04 is not prerequisite to starting B01-C03; relevant F04 receipt required before claiming frontier adoption. D02 consumes aggregate F04. No unmodeled cyclic dependency.",
+    "frontier_slice_policy": "F06-F11 own T3 implementation slices under F01/A03/A04; F02 aggregate implementation receipt gate depends required F06/F07/F09/F10. F03 aggregate uses F02 and F12; individual admitted F03 evaluations may run after matching T3 receipt + F12 slice + mature baseline, no wait on unrelated T3; aggregate F03 closes all required lanes. F13 final performance/quality evidence precedes F04; F04 before D02; B/C mature work independent of F aggregates. F05/F08/F11/F14 optional. No duplicate render or cyclic family dependency.",
     "frontier_no_paper_count_kpi": true,
-    "frontier_actual_implementation_and_paired_evidence_required": true
+    "frontier_actual_implementation_and_paired_evidence_required": true,
+    "frontier_optional_lanes": [
+      "B03_TRANSIENT_AWARE_TIMING",
+      "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE"
+    ],
+    "frontier_eval_and_deployment": "F12 reuses A04 evaluator and preregistration, F13 only measured useful-candidate gaps; original quality gates remain, no mandatory optimization without evidence.",
+    "frontier_prior_review": {
+      "head": "e39099ab5fe249b63f5d266618ce9df633b2dcb5",
+      "tree": "d48e6ac7fb81cc2374bafb0c7e7e03d0d4faf65a",
+      "receipt": "#376/7585852255",
+      "scope": "PRIOR_SEVEN_FILE_DELTA_DESIGN_ONLY_INHERIT_UNCHANGED_NO_ACTIVATION"
+    }
   },
   "core_exit": "Z01"
 }
