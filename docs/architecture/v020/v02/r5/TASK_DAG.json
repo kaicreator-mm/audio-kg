@@ -1,0 +1,132 @@
+{
+  "format": "audio-kg-v02-successor-task-dag/1",
+  "revision": "R5",
+  "status": "FROZEN_CANDIDATE_PENDING_INDEPENDENT_REVIEW_AND_ACTIVATION",
+  "parent_issue": 244,
+  "base_head": "0aa6367fca096afca4f7c848c664c5aee305749b",
+  "external_entry_predicates": [
+    "R4 individual capability scoped qualification for each B01–B04 consumer; no waiting on unrelated P1",
+    "R3.1 baseline reuse and inherited gates"
+  ],
+  "stats": {
+    "nodes": 11,
+    "edges": 13
+  },
+  "tasks": [
+    {
+      "id": "A00",
+      "priority": "P0",
+      "depends_on": [],
+      "title": "增量激活",
+      "acceptance": "R4核心资格按消费者逐项满足；R3.1 旧义务不豁免；独立 exact review",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "A01",
+      "priority": "P0",
+      "depends_on": [
+        "A00"
+      ],
+      "title": "专业处理合同与能力消费矩阵",
+      "acceptance": "复用既有 runner/registry/analysis，用户目标、素材权利、非破坏性版本和范围；不建平行基础设施",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "B01",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "Melodyne-like 人声编辑",
+      "acceptance": "消费 R4 B01/B02/B03 独立资格；音符级修音/时序/共振峰、保留原音",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "B02",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "RX-like 修复",
+      "acceptance": "消费 R4 C02/C03 资格；先诊断后最小修复，分轨后干声恢复，输出残余问题",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "B03",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "Nectar-like 人声制作",
+      "acceptance": "消费 R4 C01，C04 可选合格能力；EQ、动态、齿音、声场，参数可编辑",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "B04",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "Ozone-like 混音与母带",
+      "acceptance": "复用现有混音、响度及 R4 合格效果器；分轨平衡、参考匹配、响度/true peak；专用缺口另审，不扩张R4",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "C01",
+      "priority": "P0",
+      "depends_on": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "title": "按任务组合处理链及非破坏性渲染",
+      "acceptance": "不同场景可独立交付；可试听/可回退、输出音频+recipe+局部编辑映射，不盲目全链执行",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "C02",
+      "priority": "P1",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "Gemini 可选制作建议与反馈",
+      "acceptance": "复用 R2 交换；历史返回仅回放；新调用另准；结构化建议经本地校验，不阻断本地可用输出",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "D01",
+      "priority": "P0",
+      "depends_on": [
+        "C01"
+      ],
+      "title": "实际歌曲配对评价",
+      "acceptance": "小批真实人声/分轨/完整混音，后续按已获准每轮20首，响度匹配盲听、技术指标与回归，保留无处理候选",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "D02",
+      "priority": "P0",
+      "depends_on": [
+        "D01"
+      ],
+      "title": "专业处理能力与经验登记",
+      "acceptance": "实际输出、参数、成本、失败、用户可用性；现有 SAP/KG 仅作引用不污染 canonical",
+      "state": "PLANNED_NOT_DISPATCHED"
+    },
+    {
+      "id": "Z01",
+      "priority": "P0",
+      "depends_on": [
+        "D02"
+      ],
+      "title": "R5核心累计独立验收",
+      "acceptance": "四类引擎各自限定资格及集成；C02 未授权则明确 NOT_RUN，不冒充协同完成；旧 R2/R3 gate 保留",
+      "state": "PLANNED_NOT_DISPATCHED"
+    }
+  ],
+  "core_exit": "Z01",
+  "optional_policy": "P1 unresolved remain explicit; independent disposition required; core exit is not blanket release or closure",
+  "native_mapping": "DEFERRED_UNTIL_ACCEPTED_ACTIVATION",
+  "runtime_authority": "NONE"
+}
