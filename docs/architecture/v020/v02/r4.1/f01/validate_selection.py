@@ -4,6 +4,31 @@ from pathlib import Path
 def need(ok,msg):
     if not ok:raise ValueError(msg)
 def sha1(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+
+_METHOD_CAPS = {'F06': {'max_candidates_per_note': 7, 'max_notes_per_clip': 256}, 'F07': {'max_fft': 4096, 'max_gain_db': 3}, 'F09': {'max_fft': 2048, 'max_ar_order': 64, 'max_outer_iterations': 5, 'max_inner_iterations': 30}, 'F10': {'max_bands': 32, 'max_fft': 2048}}
+_F07_ROLE_CONTRACT = {'route': 'REFERENCE_CONDITIONED', 'blind_route': 'HOLD_NOT_SELECTED', 'inference_roles': ['shifted_source', 'explicit_aligned_reference', 'input_derived_conditioning'], 'scoring_only': ['independent_formant_labels', 'independent_phoneme_identity_labels', 'blinded_listening', 'distinct_clean_target_if_available'], 'used_reference_is_withheld_truth': False, 'blind_clean_access': False, 'neutral_warp_ratio': 1.0, 'warp_counts_as_restoration': False, 'controls': ['NO_CHANGE', 'EXACT_X41_SAME_INPUTS', 'FULL_BIN_SAME_SOLVER_ABLATION'], 'missing_independent_truth': 'NOT_ASSESSED'}
+_F10_CAUSAL_CONTRACT = {'frozen_separator_required': True, 'matched_inputs': ['mixture', 'estimated_target_stem', 'estimated_other_stems', 'input_derived_residual_descriptors', 'input_derived_target_protection'], 'residual_features': ['complex_mixture_closure_ratio', 'target_assignment_ratio', 'assignment_ratio_jump', 'cross_stem_complex_coherence'], 'generic_control': 'UNIFORM_WEIGHT_FIXED_REGULARIZATION', 'specialized_control': 'RESIDUAL_STRATIFIED_WEIGHTS_AND_REGULARIZATION', 'same_support_gain_budget': True, 'withheld_dry_inference_access': False, 'generic_only_counts_as_research': False, 'claim_scope': 'BLEED_SUPPRESSION_ONLY', 'detail_recovery': 'NOT_ASSESSED', 'dereverberation': 'NOT_ASSESSED'}
+
+def validate_focused_lane(r):
+    b = r['resource']
+    caps = _METHOD_CAPS[r['id']]
+    common = {'cpu_threads','gpu_bytes','memory_mib','seconds_per_clip_max','clip_seconds_max'}
+    need(set(b) == common | set(caps), 'method resource fields')
+    for k, cap in caps.items():
+        n = b[k]
+        need(type(n) is int and 1 <= n <= cap, 'method cap: ' + k)
+        if k == 'max_fft':
+            need(n >= 256 and n & (n-1) == 0, 'FFT power of two')
+    if r['id'] == 'F07':
+        c = r.get('role_contract')
+        need(type(c) is dict and c == _F07_ROLE_CONTRACT and
+             all(type(c[k]) is bool for k in ('used_reference_is_withheld_truth','blind_clean_access','warp_counts_as_restoration')) and
+             type(c['neutral_warp_ratio']) in (int,float), 'F07 role/causal boundary')
+    if r['id'] == 'F10':
+        c = r.get('causal_contract')
+        need(type(c) is dict and c == _F10_CAUSAL_CONTRACT and
+             all(type(c[k]) is bool for k in ('frozen_separator_required','same_support_gain_budget','withheld_dry_inference_access','generic_only_counts_as_research')), 'F10 causal/claim boundary')
+
 def validate(s,inventory_raw,frontier_raw):
     a=json.loads(inventory_raw);f=json.loads(frontier_raw)
     need(s["format"]=="audio-kg-r41-frontier-selection/1" and s["status"]=="CONDITIONAL_METHOD_SELECTION_ONLY","scope")
@@ -35,6 +60,7 @@ def validate(s,inventory_raw,frontier_raw):
             need(len(r["baseline"])>=3 and len(r["evaluation"])>=3,"paired evaluation")
             b=r["resource"];need(type(b["gpu_bytes"]) is int and b["gpu_bytes"]==0,"gpu")
             need(all(type(b[k]) is int and b[k]>0 for k in ("cpu_threads","memory_mib","seconds_per_clip_max","clip_seconds_max")) and b["cpu_threads"]<=2 and b["memory_mib"]<=1024 and b["seconds_per_clip_max"]<=120 and b["clip_seconds_max"]<=30,"budget")
+            validate_focused_lane(r)
             need(r["author_reproduction"]=="NOT_CLAIMED" and r["new_external_code"]=="NOT_ADMITTED" and r["weights"]=="NONE_REQUIRED_BY_PROPOSED_KEY_METHOD" and r["data_rights"]=="HOLD_ACTUAL_MATERIAL","scope distinction")
         else:
             need(r["mode"]=="DEFER" and r["selected_candidate"] is None and r["reason"] and r["reopen"],"optional scope")
@@ -63,6 +89,26 @@ def negatives(s,a,f):
         lambda x:x["counts"].update(T4_actual=4),
     ]
     ms[10]=lambda x:x.update(inventory_blob="0"*40)
+    # Single-field mutations; the timeout must remain valid for iteration tests.
+    ms.extend([
+        lambda x:x["lanes"][3]["resource"].update(max_inner_iterations=0),
+        lambda x:x["lanes"][3]["resource"].update(max_inner_iterations=31),
+        lambda x:x["lanes"][3]["resource"].update(seconds_per_clip_max=121),
+        lambda x:x["lanes"][3]["resource"].update(seconds_per_clip_max=0),
+        lambda x:x["lanes"][1]["role_contract"].update(used_reference_is_withheld_truth=True),
+        lambda x:x["lanes"][1]["role_contract"].update(blind_clean_access=True),
+        lambda x:x["lanes"][1]["role_contract"].update(warp_counts_as_restoration=True),
+        lambda x:x["lanes"][1]["role_contract"]["controls"].remove("EXACT_X41_SAME_INPUTS"),
+        lambda x:x["lanes"][4]["causal_contract"].update(generic_only_counts_as_research=True),
+        lambda x:x["lanes"][4]["causal_contract"].update(generic_control="RESIDUAL_STRATIFIED_WEIGHTS_AND_REGULARIZATION"),
+        lambda x:x["lanes"][4]["causal_contract"].update(withheld_dry_inference_access=True),
+        lambda x:x["lanes"][4]["causal_contract"].update(detail_recovery="PASS"),
+    ])
+    for i in (0,1,3,4):
+        for key,cap in _METHOD_CAPS[s['lanes'][i]['id']].items():
+            for bad in (0,cap+1,True):
+                ms.append(lambda x,i=i,key=key,bad=bad:x['lanes'][i]['resource'].update({key:bad}))
+    ms.append(lambda x:x['lanes'][1]['resource'].update(max_fft=1000))
     for i,mutate in enumerate(ms):
         v=copy.deepcopy(s);mutate(v)
         try:validate(v,a,f)
