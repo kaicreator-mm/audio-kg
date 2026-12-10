@@ -1,0 +1,130 @@
+{
+  "evaluations": [
+    {
+      "id": "A03:X48",
+      "receipt_sha256": "c5c690c8a9aae7281252793790e6ff6b073069a48bcaf705fdded71c6c641ef1",
+      "result": "LIMITED",
+      "scope": "PRIVATE_HISTORICAL_DEV_EVALUATION"
+    },
+    {
+      "id": "A03:X49",
+      "receipt_sha256": "bfcf3bb8a2c6946510b14fe043e2e336e536dced32c3cb15d6f94e825b8cdd8b",
+      "result": "LIMITED",
+      "scope": "PRIVATE_HISTORICAL_DEV_EVALUATION"
+    }
+  ],
+  "format": "audio-kg-technical-assets/1",
+  "owner": "A03",
+  "records": [
+    {
+      "id": "ALG-R41-TIMING-WSOLA",
+      "kind": "ALGORITHM",
+      "refs": {
+        "papers": []
+      },
+      "scope": "Explicit nominal local timing, historical DEV only",
+      "state": "DISCOVERED",
+      "title": "wsola",
+      "version": 1
+    },
+    {
+      "assets": [
+        {
+          "blob": "83b13dec3ce582b596270300cc42503ba91d521d",
+          "commit": "75700c67a77628ec0f0bef6b74438531eb01e343",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_local_timing.py"
+        }
+      ],
+      "entry": "edit_local_timing",
+      "evidence": [
+        "A03:X48",
+        "A03:X49"
+      ],
+      "historical_binary_sha256": null,
+      "id": "IMPL-R41-TIMING-WSOLA",
+      "kind": "IMPLEMENTATION",
+      "license_state": "UNRESOLVED_FOR_NEW_ADOPTION",
+      "reason": "Historical receipt only; no independent natural timing or new execution rights",
+      "refs": {
+        "algorithms": [
+          "ALG-R41-TIMING-WSOLA@1"
+        ]
+      },
+      "runtime_state": "HISTORICAL_ONLY",
+      "scope": "PRIVATE_HISTORICAL_DEV_EVALUATION",
+      "state": "LIMITED",
+      "title": "wsola",
+      "version": 1
+    },
+    {
+      "id": "ALG-R41-TIMING-ATEMPO",
+      "kind": "ALGORITHM",
+      "refs": {
+        "papers": []
+      },
+      "scope": "Explicit nominal local timing, historical DEV only",
+      "state": "DISCOVERED",
+      "title": "atempo",
+      "version": 1
+    },
+    {
+      "assets": [
+        {
+          "blob": "2422999b833b7c9ed3ae1f502e0f1703ec337f5f",
+          "commit": "75700c67a77628ec0f0bef6b74438531eb01e343",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_timing_baseline.py"
+        }
+      ],
+      "entry": "atempo_local",
+      "evidence": [
+        "A03:X48",
+        "A03:X49"
+      ],
+      "historical_binary_sha256": "bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6",
+      "id": "IMPL-R41-TIMING-ATEMPO",
+      "kind": "IMPLEMENTATION",
+      "license_state": "UNRESOLVED_FOR_NEW_ADOPTION",
+      "reason": "Historical receipt only; no independent natural timing or new execution rights",
+      "refs": {
+        "algorithms": [
+          "ALG-R41-TIMING-ATEMPO@1"
+        ]
+      },
+      "runtime_state": "HISTORICAL_ONLY",
+      "scope": "PRIVATE_HISTORICAL_DEV_EVALUATION",
+      "state": "LIMITED",
+      "title": "atempo",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "A03:X48",
+        "A03:X49"
+      ],
+      "id": "CAP-R41-TIMING-EDIT",
+      "kind": "CAPABILITY",
+      "reason": "Two retained comparators, no automatic winner or execution",
+      "refs": {
+        "implementations": [
+          "IMPL-R41-TIMING-WSOLA@1",
+          "IMPL-R41-TIMING-ATEMPO@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "PRIVATE_HISTORICAL_DEV_EVALUATION",
+      "state": "LIMITED",
+      "title": "vocal.timing.edit",
+      "version": 1
+    }
+  ],
+  "roles": {
+    "production": {
+      "capabilities": [
+        "CAP-R41-TIMING-EDIT@1"
+      ],
+      "gap": "Historical readback only, not SAP production fitness"
+    }
+  }
+}
