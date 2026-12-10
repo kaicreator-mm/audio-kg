@@ -1,0 +1,169 @@
+{
+  "evaluations": [
+    {
+      "id": "C02:L1",
+      "receipt_sha256": "f520f508624e40f05cd0f38a09ac97df5b5f160ba05251cabab63011dfc3a263",
+      "result": "LIMITED",
+      "scope": "R42_C02_L1_SYNTHETIC_ONLY"
+    }
+  ],
+  "format": "audio-kg-technical-assets/1",
+  "owner": "C02",
+  "records": [
+    {
+      "id": "ALG-R42-C02-REPAIR-L1",
+      "kind": "ALGORITHM",
+      "refs": {
+        "papers": []
+      },
+      "scope": "R42_C02_L1_SYNTHETIC_ONLY",
+      "state": "DISCOVERED",
+      "title": "Bounded diagnostic, profile Wiener, Hermite and temporal spectral interpolation",
+      "version": 1
+    },
+    {
+      "assets": [
+        {
+          "blob": "d3fc61ed0cd99f7e6442387d14cd5c925270139a",
+          "commit": "745e47f3628a915e7644c020504a57a95a8eb5e6",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_audio_repair_l1.py"
+        },
+        {
+          "blob": "8c3dba9b489c7201bbe1ca8f2f79f8057eb0b9d5",
+          "commit": "2db6bf618259170d556ed3def83a86f7ad95d192",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_audio_repair.py"
+        }
+      ],
+      "entry": "render",
+      "evidence": [
+        "C02:L1"
+      ],
+      "id": "IMPL-R42-C02-REPAIR-L1",
+      "kind": "IMPLEMENTATION",
+      "license_state": "PROJECT_PRIVATE_RND_ONLY",
+      "reason": "Synthetic only; real defects and professional quality unassessed",
+      "refs": {
+        "algorithms": [
+          "ALG-R42-C02-REPAIR-L1@1"
+        ]
+      },
+      "runtime_state": "L1_SYNTHETIC_ONLY",
+      "scope": "R42_C02_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "Explicit bounded audio repair engineering",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "C02:L1"
+      ],
+      "id": "CAP-R42-C02-DETECT",
+      "kind": "CAPABILITY",
+      "reason": "Limited actual engineering scope; no production adoption",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-C02-REPAIR-L1@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_C02_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "audio.defect.detect",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "C02:L1"
+      ],
+      "id": "CAP-R42-C02-DENOISE",
+      "kind": "CAPABILITY",
+      "reason": "Limited actual engineering scope; no production adoption",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-C02-REPAIR-L1@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_C02_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "audio.denoise",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "C02:L1"
+      ],
+      "id": "CAP-R42-C02-DECLIP",
+      "kind": "CAPABILITY",
+      "reason": "Limited actual engineering scope; no production adoption",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-C02-REPAIR-L1@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_C02_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "audio.declip",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "C02:L1"
+      ],
+      "id": "CAP-R42-C02-DECLICK",
+      "kind": "CAPABILITY",
+      "reason": "Limited actual engineering scope; no production adoption",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-C02-REPAIR-L1@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_C02_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "audio.declick",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "C02:L1"
+      ],
+      "id": "CAP-R42-C02-SPECTRAL",
+      "kind": "CAPABILITY",
+      "reason": "Limited actual engineering scope; no production adoption",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-C02-REPAIR-L1@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_C02_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "audio.spectral.repair",
+      "version": 1
+    }
+  ],
+  "roles": {
+    "production": {
+      "capabilities": [
+        "CAP-R42-C02-DETECT@1",
+        "CAP-R42-C02-DENOISE@1",
+        "CAP-R42-C02-DECLIP@1",
+        "CAP-R42-C02-DECLICK@1",
+        "CAP-R42-C02-SPECTRAL@1"
+      ],
+      "gap": "L1 only; natural quality and actual source authority unresolved"
+    }
+  }
+}
