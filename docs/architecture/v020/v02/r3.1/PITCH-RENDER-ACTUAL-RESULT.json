@@ -1,0 +1,341 @@
+{
+  "format": "audio-kg-r31-pitch-render-actual-receipt/1",
+  "scope": "PRIVATE_DEV_KNOWN_INJECTED_GLOBAL_DETUNE_ONLY",
+  "prereg": [
+    "#376/7575411514",
+    "#376/7575448834"
+  ],
+  "consumed_experience": [
+    "X18",
+    "X20",
+    "X21",
+    "X28",
+    "X37"
+  ],
+  "tested": {
+    "head": "8ae10c87cfc656da57b8dd980877282348c39e58",
+    "tree": "0213d1021551722cb1abf3fba417e47a0e6966e7",
+    "job": "job_01M9F4NSQ900YXVJR8Y6FPA9JQ",
+    "exit": 0,
+    "tests": 6,
+    "passes": 5,
+    "expected_failures": 1,
+    "failed_original_job": "job_01M9F4HZN700RCKRJ6Z742DNPY",
+    "failed_original_head": "34f06fa4eab8b51225689abb358a206e98b3937c",
+    "failed_original_exit": 1,
+    "failed_test": "Rubber Band +50 cents 440Hz sine FFT error 5.107Hz >3Hz",
+    "diagnostic_job": "job_01M9F4KMAP00N47MKF4DENN8AG",
+    "diagnostic_exit": 0,
+    "diagnostic_controls": [
+      {
+        "sec": 1,
+        "route": "preserved",
+        "frames": 48000,
+        "bin": 458,
+        "interpolated_hz": 457.5570133191507,
+        "error_cents": 17.737595269431573,
+        "peak": 0.2516728341579437
+      },
+      {
+        "sec": 1,
+        "route": "shifted",
+        "frames": 48000,
+        "bin": 458,
+        "interpolated_hz": 457.5569305334446,
+        "error_cents": 17.73728203754541,
+        "peak": 0.2565845549106598
+      },
+      {
+        "sec": 1,
+        "route": "resample_atempo",
+        "frames": 47906,
+        "bin": 453.77729440307866,
+        "interpolated_hz": 452.8784758657809,
+        "error_cents": -0.05546032357676696,
+        "peak": 0.19999922811985016
+      },
+      {
+        "sec": 3,
+        "route": "preserved",
+        "frames": 144000,
+        "bin": 457.20000000000005,
+        "interpolated_hz": 457.32206113667996,
+        "error_cents": 16.848390917741423,
+        "peak": 0.2471015751361847
+      },
+      {
+        "sec": 3,
+        "route": "shifted",
+        "frames": 144000,
+        "bin": 457.20000000000005,
+        "interpolated_hz": 457.32196488950063,
+        "error_cents": 16.848026565295513,
+        "peak": 0.2522309124469757
+      },
+      {
+        "sec": 3,
+        "route": "resample_atempo",
+        "frames": 143928,
+        "bin": 453.07184310586354,
+        "interpolated_hz": 452.89223034222596,
+        "error_cents": -0.002881414174146134,
+        "peak": 0.19999922811985016
+      }
+    ],
+    "result_sha256": "07c8a6190df848775ff9fc228cd7108c2840aa8515f6bdbfdcbf9c55625ef4d3",
+    "result_bytes": 8236,
+    "private_output": "v02-r3-cpu-models-376-7546381358/r31-pitch-render-8ae10c87"
+  },
+  "actual": {
+    "acceptedClaims": 0,
+    "format": "audio-kg-r31-pitch-render-pilot/1",
+    "gpu": false,
+    "manifest_sha256": "c9ce3ea81d82bef0f7cc81154b4f10d3c37877a0d39239f649a815478eee344f",
+    "pitch_model_sha256": "6385e8c2ebc3872e82c9ff5946228de44cd3be77a750ea53698b7dbfe94b0a22",
+    "production_adoption": false,
+    "provider_calls": 0,
+    "rows": [
+      {
+        "detune_target": {
+          "cepstral_frames": 16,
+          "cepstral_shape_difference_median": 0.18881790601153525,
+          "common_nominal_frames": 649,
+          "median_abs_target_error_cents": 5.1516175022725506,
+          "median_signed_target_error_cents": 0.4671345343238755,
+          "reference_voiced_frames_full_interior": 651,
+          "reference_voiced_frames_in_common_interior": 651,
+          "scope": "NOMINAL_CLOCK_PAIRED_MODEL_EVIDENCE_NOT_TRUE_PITCH_OR_LISTENING_QUALITY",
+          "within25": 583,
+          "within50": 639
+        },
+        "detuned_vs_original": {
+          "cepstral_frames": 16,
+          "cepstral_shape_difference_median": 0.18881790601153525,
+          "common_nominal_frames": 649,
+          "median_abs_target_error_cents": 50.467134534323876,
+          "median_signed_target_error_cents": 50.467134534323876,
+          "reference_voiced_frames_full_interior": 651,
+          "reference_voiced_frames_in_common_interior": 651,
+          "scope": "NOMINAL_CLOCK_PAIRED_MODEL_EVIDENCE_NOT_TRUE_PITCH_OR_LISTENING_QUALITY",
+          "within25": 38,
+          "within50": 312
+        },
+        "injection": {
+          "cents": 50,
+          "duration_delta_frames": -465,
+          "ffmpeg_sha256": "bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6",
+          "filter": "asetrate=49407,aresample=48000,atempo=0.9715222539316292",
+          "input_frames": 768000,
+          "input_sha256": "4834bd44159f1d09d9d9e6deab3536e38492596c8173b6ce886e2e1bf63ffdfe",
+          "output_frames": 767535,
+          "output_sha256": "65d608a353710bfa0cb51f715499b335f2ae4379c842b86833e7eeb7d1e82acc",
+          "over_unit_samples": 0,
+          "peak": 0.38117095828056335,
+          "route": "RESAMPLE_ATEMPO_GLOBAL_PITCH"
+        },
+        "native_frames": 768000,
+        "ordinal": 1,
+        "routes": {
+          "resample_atempo": {
+            "analysis_scale": 1,
+            "measure": {
+              "cepstral_frames": 16,
+              "cepstral_shape_difference_median": 0.06232694168293875,
+              "common_nominal_frames": 651,
+              "median_abs_target_error_cents": 1.7112996624773154,
+              "median_signed_target_error_cents": -0.13950516899599402,
+              "reference_voiced_frames_full_interior": 651,
+              "reference_voiced_frames_in_common_interior": 651,
+              "scope": "NOMINAL_CLOCK_PAIRED_MODEL_EVIDENCE_NOT_TRUE_PITCH_OR_LISTENING_QUALITY",
+              "within25": 633,
+              "within50": 651
+            },
+            "render": {
+              "cents": -50,
+              "duration_delta_frames": 46,
+              "ffmpeg_sha256": "bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6",
+              "filter": "asetrate=46634,aresample=48000,atempo=1.029291932924476",
+              "input_frames": 767535,
+              "input_sha256": "65d608a353710bfa0cb51f715499b335f2ae4379c842b86833e7eeb7d1e82acc",
+              "output_frames": 767581,
+              "output_sha256": "1ed046fa8cf7427608f05fc13521925a59e358fe241e3f6baa99bc6d4b620f9c",
+              "over_unit_samples": 0,
+              "peak": 0.3785287141799927,
+              "route": "RESAMPLE_ATEMPO_GLOBAL_PITCH"
+            },
+            "total_duration_delta_frames": -419,
+            "wav_bytes": 3070382,
+            "wav_sha256": "52f37ff654117dab0bada7bd6b0d5bc742e4340886e1da95ae9fde98b4d09621"
+          }
+        },
+        "source_sha256": "cbd14289cea8c5cd2e7a859076a2448f852143f8e5868b7cb655270764cf4f3a"
+      },
+      {
+        "detune_target": {
+          "cepstral_frames": 17,
+          "cepstral_shape_difference_median": 0.20604173951404878,
+          "common_nominal_frames": 615,
+          "median_abs_target_error_cents": 4.745175446532599,
+          "median_signed_target_error_cents": -0.28250565276181305,
+          "reference_voiced_frames_full_interior": 617,
+          "reference_voiced_frames_in_common_interior": 617,
+          "scope": "NOMINAL_CLOCK_PAIRED_MODEL_EVIDENCE_NOT_TRUE_PITCH_OR_LISTENING_QUALITY",
+          "within25": 546,
+          "within50": 599
+        },
+        "detuned_vs_original": {
+          "cepstral_frames": 17,
+          "cepstral_shape_difference_median": 0.20604173951404878,
+          "common_nominal_frames": 615,
+          "median_abs_target_error_cents": 49.717885860530416,
+          "median_signed_target_error_cents": 49.71749434723819,
+          "reference_voiced_frames_full_interior": 617,
+          "reference_voiced_frames_in_common_interior": 617,
+          "scope": "NOMINAL_CLOCK_PAIRED_MODEL_EVIDENCE_NOT_TRUE_PITCH_OR_LISTENING_QUALITY",
+          "within25": 43,
+          "within50": 315
+        },
+        "injection": {
+          "cents": 50,
+          "duration_delta_frames": -297,
+          "ffmpeg_sha256": "bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6",
+          "filter": "asetrate=49407,aresample=48000,atempo=0.9715222539316292",
+          "input_frames": 831999,
+          "input_sha256": "3635369fdcab9df4b8d60354bc1962bfe2b3b51ee13f571008e325f26a472d86",
+          "output_frames": 831702,
+          "output_sha256": "2b3b57be061f0db980ad5255c53466f78ff183bf6d8eb3bd94b4ee74bf24a20f",
+          "over_unit_samples": 0,
+          "peak": 0.49855750799179077,
+          "route": "RESAMPLE_ATEMPO_GLOBAL_PITCH"
+        },
+        "native_frames": 831999,
+        "ordinal": 11,
+        "routes": {
+          "resample_atempo": {
+            "analysis_scale": 1,
+            "measure": {
+              "cepstral_frames": 17,
+              "cepstral_shape_difference_median": 0.06218106912136953,
+              "common_nominal_frames": 616,
+              "median_abs_target_error_cents": 1.8648626468594791,
+              "median_signed_target_error_cents": -0.02327899931665329,
+              "reference_voiced_frames_full_interior": 617,
+              "reference_voiced_frames_in_common_interior": 617,
+              "scope": "NOMINAL_CLOCK_PAIRED_MODEL_EVIDENCE_NOT_TRUE_PITCH_OR_LISTENING_QUALITY",
+              "within25": 584,
+              "within50": 607
+            },
+            "render": {
+              "cents": -50,
+              "duration_delta_frames": -50,
+              "ffmpeg_sha256": "bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6",
+              "filter": "asetrate=46634,aresample=48000,atempo=1.029291932924476",
+              "input_frames": 831702,
+              "input_sha256": "2b3b57be061f0db980ad5255c53466f78ff183bf6d8eb3bd94b4ee74bf24a20f",
+              "output_frames": 831652,
+              "output_sha256": "f63544d2342f2274dc087bef09bf6f34fec8a35c09f3d35d886afdb5fc068104",
+              "over_unit_samples": 0,
+              "peak": 0.49883294105529785,
+              "route": "RESAMPLE_ATEMPO_GLOBAL_PITCH"
+            },
+            "total_duration_delta_frames": -347,
+            "wav_bytes": 3326666,
+            "wav_sha256": "555b15758511aa2682ef08b733a869d286df8d717dafd7a83a363ba3ee879c99"
+          }
+        },
+        "source_sha256": "24440011ea384b6714f5186584b9a3d0e90c9f37f9c256153bb6e069a3cd1206"
+      },
+      {
+        "detune_target": {
+          "cepstral_frames": 18,
+          "cepstral_shape_difference_median": 0.20640559620932067,
+          "common_nominal_frames": 764,
+          "median_abs_target_error_cents": 4.88025685721243,
+          "median_signed_target_error_cents": 0.7675263007209523,
+          "reference_voiced_frames_full_interior": 766,
+          "reference_voiced_frames_in_common_interior": 766,
+          "scope": "NOMINAL_CLOCK_PAIRED_MODEL_EVIDENCE_NOT_TRUE_PITCH_OR_LISTENING_QUALITY",
+          "within25": 722,
+          "within50": 758
+        },
+        "detuned_vs_original": {
+          "cepstral_frames": 18,
+          "cepstral_shape_difference_median": 0.20640559620932067,
+          "common_nominal_frames": 764,
+          "median_abs_target_error_cents": 50.76752630072095,
+          "median_signed_target_error_cents": 50.76752630072095,
+          "reference_voiced_frames_full_interior": 766,
+          "reference_voiced_frames_in_common_interior": 766,
+          "scope": "NOMINAL_CLOCK_PAIRED_MODEL_EVIDENCE_NOT_TRUE_PITCH_OR_LISTENING_QUALITY",
+          "within25": 30,
+          "within50": 351
+        },
+        "injection": {
+          "cents": 50,
+          "duration_delta_frames": -204,
+          "ffmpeg_sha256": "bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6",
+          "filter": "asetrate=49407,aresample=48000,atempo=0.9715222539316292",
+          "input_frames": 896000,
+          "input_sha256": "3c2fb8b3308698b8c44a6ed50636ab88db463eb6f2e049692ae73fe83ef15127",
+          "output_frames": 895796,
+          "output_sha256": "21b3a6ef21f45b3f8a1a9b253a1744a2c586f9b8f7a5e0fa07581e80b1d18bb9",
+          "over_unit_samples": 0,
+          "peak": 0.48737260699272156,
+          "route": "RESAMPLE_ATEMPO_GLOBAL_PITCH"
+        },
+        "native_frames": 896000,
+        "ordinal": 21,
+        "routes": {
+          "resample_atempo": {
+            "analysis_scale": 1,
+            "measure": {
+              "cepstral_frames": 18,
+              "cepstral_shape_difference_median": 0.0461557206820061,
+              "common_nominal_frames": 765,
+              "median_abs_target_error_cents": 1.4871702307063814,
+              "median_signed_target_error_cents": 0.20246810920072247,
+              "reference_voiced_frames_full_interior": 766,
+              "reference_voiced_frames_in_common_interior": 766,
+              "scope": "NOMINAL_CLOCK_PAIRED_MODEL_EVIDENCE_NOT_TRUE_PITCH_OR_LISTENING_QUALITY",
+              "within25": 751,
+              "within50": 764
+            },
+            "render": {
+              "cents": -50,
+              "duration_delta_frames": -77,
+              "ffmpeg_sha256": "bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6",
+              "filter": "asetrate=46634,aresample=48000,atempo=1.029291932924476",
+              "input_frames": 895796,
+              "input_sha256": "21b3a6ef21f45b3f8a1a9b253a1744a2c586f9b8f7a5e0fa07581e80b1d18bb9",
+              "output_frames": 895719,
+              "output_sha256": "8bbf3fcbab1baa037cdf929d779e3b9a1b1b6b9e8c6bdd4a4237fc61c715314a",
+              "over_unit_samples": 0,
+              "peak": 0.4801810383796692,
+              "route": "RESAMPLE_ATEMPO_GLOBAL_PITCH"
+            },
+            "total_duration_delta_frames": -281,
+            "wav_bytes": 3582934,
+            "wav_sha256": "7511a401fad2b5507b89e158973cbfc354b77b2e7663cdb00fe1c6713f6d23b9"
+          }
+        },
+        "source_sha256": "e8714921f5ae9dc84a7ef59ebe2ff63a42fb0e1d8d40fa8231becd7f0f95c0cb"
+      }
+    ],
+    "scope": "PRIVATE_DEV_KNOWN_INJECTED_GLOBAL_DETUNE_ONLY",
+    "training": false,
+    "wall_seconds": 2.0948997359955683
+  },
+  "findings": [
+    "Real processing, not only analysis: three fixed PJS DEV singing tracks, +50c known injected global detune then -50c correction via resample+atempo. Original source unchanged, three private float WAV outputs exact write/readback. No note-wise pitch target inferred.",
+    "Original Rubber Band preserved/shifted modes failed pinned sine control, 1s/3s measured target errors ~17.74/16.85 cents. Resample+atempo diagnostic ~-0.055/-0.003c; successor ±50c independent FFT gate passes. The original failing test is explicitly expected failure, not a success or adoption. FFmpeg exact binary pin, not claim about every Rubber Band version.",
+    "Original-to-detuned nominal paired model frames median abs errors50.467/49.718/50.768c; after correction1.711/1.865/1.487c. After correction 1968/2032 matched common voiced frames within25c; full original voiced interior denominator2034, 1968/2034 primary. No independent F0 truth for real song.",
+    "Duration loss419/347/281 samples at48kHz (8.729/7.229/5.854ms), not exact time preserving. No samples beyond unit peak in final render, cepstral shape differences reduced compared with detuned input, not listener quality or confirmed formant preservation.",
+    "2.095s actual pilot wall, 3 retained corrected files totaling 9979982B. CPU only; no new acquisition, heldout, training, distribution or provider. 5 new passing distinct tests (210 source verified +21 isolated-only=231 distinct passing test records), one separate known failing test; not full-suite rerun."
+  ],
+  "limitations": [
+    "Known injected global offset and inverse using same processing family; correlated test, no real intonation target or independent pitch accuracy. Same nominal time comparison, no alignment correction; time drift and local changes may affect model errors. No actual user song editing or automatic note snapping.",
+    "No listening assessment, no claim of high-fidelity formant preservation, vibrato preservation, no artifact-free or sample-exact timing guarantee. Current bounded candidate only. No production default or formal design activation; prior R3.1 gates remain."
+  ],
+  "acceptedClaims": 0,
+  "production_adoption": false
+}
