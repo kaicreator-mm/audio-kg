@@ -1,14 +1,13 @@
-# Self adversarial check — design only
+# Self adversarial check — design only (frontier increment)
 
-Verified candidate graph in controller: 17 unique node IDs, 33 edges, all dependencies resolve, acyclic topological traversal, 27 unique work item IDs, all assigned to task families, 22 required. This is structural self-check, not independent review or implementation test.
+Controller validated 22 unique nodes, 42 internal edges, all dependencies resolve, no duplicates, acyclic traversal. 27 unique ACU work items, 22 required, 5 optional, all assigned to valid original capability families. F01–F04 P0, F05 P1. D02 consumes F04, no family aggregate dependency back to F03/F04. Structural self-check, not independent acceptance, actual implementation or literature verification.
 
-Risks and controls:
-- Mere wrapper completion hiding algorithm gaps: required matrix and per-unit functional actual qualification, HOLD on unresolved core; no candidate name counts.
-- Scope blowup: common P0 first, bounded alternatives, per-family slices, optional explicit dispositions, no duplicate infrastructure.
-- Existing registry/runner fork: read existing technical_registry and v02_r2_capability_catalog and shared_pipeline/contracts plus SAP v2 intent; require extension/projection and exact reuse audit, preserve source files.
-- Positive proxy overruling negative: inherit X47 0/1 and prior X40–X48 negative; X49 historical evaluation not dispatch, no automatic winner.
-- Industrial claims from synthetic: A04/D02/E02 independent real/reference/listening/performance gates, separate result statuses, missing rights/evaluator HOLD.
-- New source rights or heldout leakage: inherited PJS authorization only, separate approval for new access; B5 and heldout closed.
-- Premature activation: base PR400 merged, PR387 open, R4 full exit/R5 activation not granted. All R4.1 tasks planned; independent exact design review and Owner activation before native mapping/dispatch; no historical task closures.
+- Mature reimplementation risk: mandatory existing/upstream search, explicit documented gap and independent approval before custom established-algorithm work.
+- Paper-only closure: mandatory B01 and C03 research lanes each actual key-method implementation + paired evidence; blocked retains HOLD, negative actual evidence preserved, failed implementation not adopted. No paper-count KPI. T4 actual result ≠ T5 qualified.
+- Global frontier blocking/cycle: mature slices proceed independently; F03 scoped baseline receipt, not whole family exit; F04 relevant evidence required only for frontier adoption, aggregate F04→D02; F05 optional; D01 does not duplicate F implementation.
+- Wrapper-only closure: 22 required functionality items still need actual independent qualification; no blanket candidate implementations or new framework.
+- Positive proxy overriding X47: prior X38–X49 scoped evidence, negative results and historical evaluation-only scope unchanged. PR387 residual, full R4 and R5 gates remain open.
+- Rights/resources and industrial claims: no new data/weights/provider/training/GPU rights, B5 closed, PJS private R&D only, A04 independent references/listening/preregistered thresholds, D02/E02 actual evaluation/performance, HOLD if unavailable. No universal best.
+- Existing registry reuse: one canonical technical registry and existing SAP/runner/experience; no parallel frontier database; shared evidence and source pins.
 
-Open: independent review, formal task activation, actual upstream license/source checks, reference/listener authority and concrete per-task pre-registered thresholds. Candidate names only from original research or explicitly proposed algorithm families; no external bibliography verification done. No algorithm implementation, new test, GPU or audio processing in design PR.
+Unresolved: independent review, activation, actual primary source/license checks, material/listener access, exact metrics/budgets. No new algorithm implementation, rendering, literature verification, acquisition or GPU in this change. Previous exact PR401 design head c5be70216fe771acf42de419a5e7623aab967181 superseded; review the final successor exact head only.
