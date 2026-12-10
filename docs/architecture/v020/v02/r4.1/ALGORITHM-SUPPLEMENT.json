@@ -1,0 +1,478 @@
+{
+  "format": "audio-kg-r41-algorithm-supplement/1",
+  "base": "2d7583b285c6605736e69885f2bb5c0bedaf0fb7",
+  "base_tree": "969b39c5fddc80c49abd0a5a8256494f5716a31a",
+  "scope": "CANDIDATE_WORKLIST_NOT_QUALIFICATION",
+  "counts": {
+    "total": 27,
+    "required": 22,
+    "optional": 5
+  },
+  "units": [
+    {
+      "id": "vocal.pitch.shift",
+      "task": "B01",
+      "required": true,
+      "current": "global/local explicit ±50c DEV; Rubber Band negative",
+      "candidates": [
+        "TD-PSOLA",
+        "Signalsmith Stretch",
+        "Rubber Band",
+        "phase vocoder",
+        "FFmpeg resample+atempo"
+      ],
+      "gate": "known/natural targets; pitch error and artifacts; compare bypass and mature baseline",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "B01_REFERENCE_FREE_TARGET_AND_EXPRESSION",
+      "frontier_task": "F06",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "vocal.pitch.correct",
+      "task": "B01",
+      "required": true,
+      "current": "explicit center DEV; no natural target qualification",
+      "candidates": [
+        "TD-PSOLA",
+        "reference-free singing pitch correction",
+        "Signalsmith Stretch"
+      ],
+      "gate": "independent note targets; target selection and drift; abstain ambiguous",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "B01_REFERENCE_FREE_TARGET_AND_EXPRESSION",
+      "frontier_task": "F06",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "vocal.pitch.expression",
+      "task": "B01",
+      "required": true,
+      "current": "vibrato/glide synthetic; real contour negatives",
+      "candidates": [
+        "pitch-synchronous local edit",
+        "phase-aware epoch tracking"
+      ],
+      "gate": "preserve vibrato/portamento, voiced/unvoiced and consonants; real paired and listening",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "B01_REFERENCE_FREE_TARGET_AND_EXPRESSION",
+      "frontier_task": "F06",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "vocal.formant.control",
+      "task": "B02",
+      "required": true,
+      "current": "reference envelope proxy only",
+      "candidates": [
+        "WORLD",
+        "LPC",
+        "cepstral envelope compensation"
+      ],
+      "gate": "independent formant targets, identity, artifacts, language",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "B02_FORMANT_IDENTITY_AND_ARTIFACT_RESTORATION",
+      "frontier_task": "F07",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "vocal.timbre.restore",
+      "task": "B02",
+      "required": true,
+      "current": "aligned envelope DEV",
+      "candidates": [
+        "source-filter resynthesis",
+        "pitch-shift restoration research",
+        "WORLD"
+      ],
+      "gate": "reference and perceptual identity, no arbitrary clean truth",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "B02_FORMANT_IDENTITY_AND_ARTIFACT_RESTORATION",
+      "frontier_task": "F07",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "vocal.timing.edit",
+      "task": "B03",
+      "required": true,
+      "current": "WSOLA and FFmpeg atempo expanded DEV; X47 FAIL",
+      "candidates": [
+        "WSOLA",
+        "SOLA",
+        "phase vocoder",
+        "Signalsmith Stretch",
+        "Rubber Band",
+        "FFmpeg atempo"
+      ],
+      "gate": "independent output event timing, multi-anchor maps, local geometry and full duration",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "B03_TRANSIENT_AWARE_TIMING",
+      "frontier_task": "F08",
+      "frontier_priority": "P1"
+    },
+    {
+      "id": "vocal.timing.transient",
+      "task": "B03",
+      "required": true,
+      "current": "not independently qualified",
+      "candidates": [
+        "transient-aware time stretch",
+        "WSOLA",
+        "phase vocoder"
+      ],
+      "gate": "consonant/transient integrity and junction artifacts, real listening",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "B03_TRANSIENT_AWARE_TIMING",
+      "frontier_task": "F08",
+      "frontier_priority": "P1"
+    },
+    {
+      "id": "vocal.eq.parametric",
+      "task": "C01",
+      "required": true,
+      "current": "fixed highpass DEV",
+      "candidates": [
+        "biquad",
+        "FFmpeg filters",
+        "Pedalboard",
+        "LSP",
+        "Faust"
+      ],
+      "gate": "multiband parametric response, gain/phase stability, editable units",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "frontier_task": "F11",
+      "frontier_priority": "P1"
+    },
+    {
+      "id": "vocal.eq.dynamic",
+      "task": "C01",
+      "required": true,
+      "current": "gap",
+      "candidates": [
+        "dynamic EQ",
+        "LSP",
+        "Faust",
+        "FFmpeg filters",
+        "Pedalboard"
+      ],
+      "gate": "frequency selective dynamic control, attack/release, listening",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "frontier_task": "F11",
+      "frontier_priority": "P1"
+    },
+    {
+      "id": "vocal.dynamics.compress",
+      "task": "C01",
+      "required": true,
+      "current": "fixed compressor DEV",
+      "candidates": [
+        "compressor",
+        "multiband compressor",
+        "Pedalboard",
+        "FFmpeg filters",
+        "LSP",
+        "Faust"
+      ],
+      "gate": "threshold/ratio/knee/attack/release, level matched, transient preservation",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "frontier_task": "F11",
+      "frontier_priority": "P1"
+    },
+    {
+      "id": "vocal.dynamics.deess",
+      "task": "C01",
+      "required": true,
+      "current": "fixed band attenuation DEV",
+      "candidates": [
+        "band-selective de-esser",
+        "FFmpeg filters",
+        "LSP",
+        "Faust"
+      ],
+      "gate": "phonetic sibilance discrimination and non-sibilant preservation",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "frontier_task": "F11",
+      "frontier_priority": "P1"
+    },
+    {
+      "id": "audio.limit.truepeak",
+      "task": "C01",
+      "required": true,
+      "current": "sample clamp only",
+      "candidates": [
+        "lookahead oversampled limiter",
+        "FFmpeg filters",
+        "LSP",
+        "Faust"
+      ],
+      "gate": "independent true-peak reference, latency, overshoot, distortion",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "frontier_task": "F11",
+      "frontier_priority": "P1"
+    },
+    {
+      "id": "vocal.deplosive",
+      "task": "C01",
+      "required": true,
+      "current": "gap",
+      "candidates": [
+        "local low-frequency transient suppression",
+        "dynamic EQ"
+      ],
+      "gate": "detection precision/recall, consonant/low-frequency preservation",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "frontier_task": "F11",
+      "frontier_priority": "P1"
+    },
+    {
+      "id": "vocal.breath.control",
+      "task": "C01",
+      "required": true,
+      "current": "gap",
+      "candidates": [
+        "breath event detection",
+        "local gain/envelope"
+      ],
+      "gate": "breath vs phoneme distinction, intentional expression retention",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "frontier_task": "F11",
+      "frontier_priority": "P1"
+    },
+    {
+      "id": "audio.defect.detect",
+      "task": "C02",
+      "required": true,
+      "current": "explicit masks/threshold/profile only",
+      "candidates": [
+        "spectral/temporal defect detectors",
+        "clipping plateau detection",
+        "robust transient detection"
+      ],
+      "gate": "independent damage reference, false-positive control and clean bypass",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "frontier_task": "F09",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "audio.denoise",
+      "task": "C02",
+      "required": true,
+      "current": "matched stationary profile DEV",
+      "candidates": [
+        "Wiener",
+        "spectral suppression",
+        "nonstationary noise estimation",
+        "DeepFilterNet"
+      ],
+      "gate": "real stationary/nonstationary noise, clean preservation, music suitability not speech proxy",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "frontier_task": "F09",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "audio.declip",
+      "task": "C02",
+      "required": true,
+      "current": "short mild interpolation DEV",
+      "candidates": [
+        "interpolation",
+        "constrained clipping reconstruction"
+      ],
+      "gate": "mild/severe common clipping, local error/quality, abstain unrepairable",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "frontier_task": "F09",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "audio.declick",
+      "task": "C02",
+      "required": true,
+      "current": "explicit short click mask DEV",
+      "candidates": [
+        "interpolation",
+        "automatic click detection"
+      ],
+      "gate": "real click detection and restoration, unaffected transients",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "frontier_task": "F09",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "audio.spectral.repair",
+      "task": "C02",
+      "required": true,
+      "current": "gap",
+      "candidates": [
+        "spectral inpainting",
+        "time-frequency masking"
+      ],
+      "gate": "local mask, unaffected outside and independent restoration reference",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "frontier_task": "F09",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "vocal.dereverb",
+      "task": "C03",
+      "required": true,
+      "current": "known sparse inverse only",
+      "candidates": [
+        "WPE",
+        "matched inverse",
+        "music dereverberation"
+      ],
+      "gate": "realistic mismatch and unknown room, paired dry/wet, preserve vocal",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C03_MUSIC_SOURCE_RESTORATION",
+      "frontier_task": "F10",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "vocal.bleed.remove",
+      "task": "C03",
+      "required": true,
+      "current": "synthetic aligned constant leakage reference",
+      "candidates": [
+        "reference cancellation",
+        "adaptive filter",
+        "music source restoration"
+      ],
+      "gate": "actual leakage reference or explicit unknown, separation-only comparison",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C03_MUSIC_SOURCE_RESTORATION",
+      "frontier_task": "F10",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "vocal.stem.restore",
+      "task": "C03",
+      "required": true,
+      "current": "existing MSS, post-separation benefit not assessed",
+      "candidates": [
+        "MSR",
+        "Restore-Separate-Restore",
+        "BandSplit-RoFormer",
+        "HiFi++",
+        "Demucs"
+      ],
+      "gate": "retained MSS reference lineage, actual independent reference vs separation-only, no inferred dry truth",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "C03_MUSIC_SOURCE_RESTORATION",
+      "frontier_task": "F10",
+      "frontier_priority": "P0"
+    },
+    {
+      "id": "vocal.eq.reference",
+      "task": "C04",
+      "required": false,
+      "current": "gap",
+      "candidates": [
+        "reference EQ",
+        "spectral envelope matching"
+      ],
+      "gate": "reference rights and level matched listening",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "OPTIONAL_F05"
+    },
+    {
+      "id": "vocal.space.reverb",
+      "task": "C04",
+      "required": false,
+      "current": "gap",
+      "candidates": [
+        "convolution",
+        "FDN"
+      ],
+      "gate": "room/decay/latency/phase, actual demand",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "OPTIONAL_F05"
+    },
+    {
+      "id": "vocal.harmonics.saturate",
+      "task": "C04",
+      "required": false,
+      "current": "gap",
+      "candidates": [
+        "harmonic saturation",
+        "oversampling"
+      ],
+      "gate": "alias/distortion/level-matched listening",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "OPTIONAL_F05"
+    },
+    {
+      "id": "audio.space.midside",
+      "task": "C04",
+      "required": false,
+      "current": "gap",
+      "candidates": [
+        "Mid-Side",
+        "phase-aware stereo"
+      ],
+      "gate": "mono compatibility and phase",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "OPTIONAL_F05"
+    },
+    {
+      "id": "vocal.singing.research_edit",
+      "task": "D01",
+      "required": false,
+      "current": "research shortlist, source/implementation not established",
+      "candidates": [
+        "ProSing",
+        "reference-free correction",
+        "SRF-SVB",
+        "MeloDISinger",
+        "pitch-shift restoration",
+        "SonicMaster",
+        "DDSP",
+        "dasp"
+      ],
+      "gate": "verify paper/tool identity and license; actual bounded benefit if selected; explicit disposition otherwise",
+      "disposition": "PENDING_EXACT_A01_AUDIT",
+      "mature_policy": "SEARCH_EXISTING_REUSE_OR_ADAPT_FIRST; NEW_ONLY_WITH_EVIDENCED_GAP",
+      "frontier_lane": "OPTIONAL_F05"
+    }
+  ],
+  "rule": "Every original research candidate must get exact source/license/reuse/consumer disposition in A01; required functionality must be qualified by at least one suitable implementation or remain HOLD. Candidate names are inherited proposals, not verified upstream availability or licenses. No mandatory implementation of every alternative; priority common use, no Cartesian experiments. Mature implementations first: reuse existing qualified implementation or pin and adapt established upstream code/library/CLI/plugin; custom mature algorithm implementation requires documented functional/license/platform/performance gap and bounded approval. Frontier selection/implementation/qualification belongs F01–F04; optional F05. A01 and F01 share exact records. The original 27 items and required flags stay unchanged. FRONTIER-LANES.json adds actual research work for the same items, not a new capability denominator. Four mandatory research lanes each >=1 executable T3 + actual T4; two optional domain lanes are demand-driven. Mature fallback does not satisfy research execution obligation; F12/F13 evidence consumed without repeat.",
+  "r5_boundary": "Full mix/master and reference mixing/mastering research MixAgent/MixJudge/TAPE/Diff2Mix/Matchering remain R5/R6; true-peak limiter as reusable atomic primitive is R4.1.",
+  "frontier_contract": "FRONTIER-TRANSFER.md",
+  "frontier_lane_manifest": "FRONTIER-LANES.json"
+}

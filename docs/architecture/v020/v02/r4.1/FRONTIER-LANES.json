@@ -1,0 +1,164 @@
+{
+  "format": "audio-kg-r41-frontier-lanes/1",
+  "base": "2d7583b285c6605736e69885f2bb5c0bedaf0fb7",
+  "prior_design_head": "e39099ab5fe249b63f5d266618ce9df633b2dcb5",
+  "scope": "DESIGN_UNVERIFIED_CANDIDATE_TOPICS_NO_RUNTIME_AUTHORITY",
+  "counts": {
+    "lanes": 6,
+    "mandatory": 4,
+    "optional": 2
+  },
+  "lanes": [
+    {
+      "id": "F06",
+      "consumer": "B01",
+      "priority": "P0",
+      "key": "B01_REFERENCE_FREE_TARGET_AND_EXPRESSION",
+      "units": [
+        "vocal.pitch.correct",
+        "vocal.pitch.expression",
+        "vocal.pitch.shift"
+      ],
+      "questions": "自然音符目标、修正必要性、漂移与微观表现分离；目标推断与实际渲染分开但联合评价",
+      "candidates": [
+        "reference-free singing pitch correction",
+        "BERT-APC",
+        "music-context target inference",
+        "expression-preserving correction",
+        "pitch-synchronous parameterization"
+      ],
+      "baseline": "合格明确目标音高编辑、音乐上下文规则与不处理；同一 renderer 比较目标方法，必要时单独比较 renderer",
+      "qualification": "独立自然音符参考、正确音不误修、颤音/滑音、辅音、真实声音及听感；不把离散音符分类精度当最终质量",
+      "min_selected_actual": 1,
+      "state": "UNVERIFIED_RESEARCH_LEADS_PENDING_F01"
+    },
+    {
+      "id": "F07",
+      "consumer": "B02",
+      "priority": "P0",
+      "key": "B02_FORMANT_IDENTITY_AND_ARTIFACT_RESTORATION",
+      "units": [
+        "vocal.formant.control",
+        "vocal.timbre.restore"
+      ],
+      "questions": "基频与谱包络解耦、独立共振峰控制、变调伪影恢复及身份/语音保持",
+      "candidates": [
+        "source-filter neural resynthesis",
+        "pitch-shift restoration research",
+        "neural harmonic/noise synthesis",
+        "formant-aware spectral transformation"
+      ],
+      "baseline": "已核定 WORLD/LPC/倒谱或成熟变调实现、同源原样旁路",
+      "qualification": "独立共振峰目标、声音身份和语音/语言保持、实际音频伪影；禁止将谱包络代理或说话人嵌入单独等同身份",
+      "min_selected_actual": 1,
+      "state": "UNVERIFIED_RESEARCH_LEADS_PENDING_F01"
+    },
+    {
+      "id": "F08",
+      "consumer": "B03",
+      "priority": "P1",
+      "key": "B03_TRANSIENT_AWARE_TIMING",
+      "units": [
+        "vocal.timing.edit",
+        "vocal.timing.transient"
+      ],
+      "questions": "多锚点时序、瞬态/辅音保护、表现保持、精确时钟映射；只有成熟实现不能解决且有明确收益才开展",
+      "candidates": [
+        "transient-aware phase vocoder",
+        "phase-coherent time stretching",
+        "phoneme-aware local timing",
+        "hybrid time-frequency alignment"
+      ],
+      "baseline": "合格 WSOLA/FFmpeg atempo/Signalsmith 等及旁路",
+      "qualification": "独立输出时序目标、音高轮廓、瞬态/辅音和接缝保护、实际听感；保留 X47 失败",
+      "min_selected_actual": 0,
+      "state": "UNVERIFIED_RESEARCH_LEADS_PENDING_F01"
+    },
+    {
+      "id": "F09",
+      "consumer": "C02",
+      "priority": "P0",
+      "key": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "units": [
+        "audio.defect.detect",
+        "audio.denoise",
+        "audio.declip",
+        "audio.declick",
+        "audio.spectral.repair"
+      ],
+      "questions": "未知及复合损伤定位、非平稳噪声、约束频谱修复，区分检测与修复，保留干净区域",
+      "candidates": [
+        "music-aware neural spectral suppression",
+        "blind or nonstationary noise estimation",
+        "mask-conditioned spectral inpainting",
+        "constrained declipping",
+        "generative restoration with fidelity guards"
+      ],
+      "baseline": "合格传统检测/频谱抑制/Wiener/插值及不处理；若选择神经候选，明确音乐而非语音资格",
+      "qualification": "独立真实损伤参考和无损伤负例、检测误报/漏报、修复收益、歌词/音色/音乐细节保护；生成内容不能当原始真值",
+      "min_selected_actual": 1,
+      "state": "UNVERIFIED_RESEARCH_LEADS_PENDING_F01"
+    },
+    {
+      "id": "F10",
+      "consumer": "C03",
+      "priority": "P0",
+      "key": "C03_MUSIC_SOURCE_RESTORATION",
+      "units": [
+        "vocal.dereverb",
+        "vocal.bleed.remove",
+        "vocal.stem.restore"
+      ],
+      "questions": "分离前后恢复、分离伪影、残余串音及真实混响，优先复用现有 MSS",
+      "candidates": [
+        "Music Source Restoration",
+        "Restore-Separate-Restore",
+        "restoration-specific model adapters",
+        "research-driven dereverberation and leakage suppression"
+      ],
+      "baseline": "现有合格 Demucs separation-only、适用成熟恢复方法及原样对照",
+      "qualification": "真实配对参考或明确缺失、实际分轨后收益、目标声保护、串音及伪影、盲听；不得将分离估计干声当原始干声",
+      "min_selected_actual": 1,
+      "state": "UNVERIFIED_RESEARCH_LEADS_PENDING_F01"
+    },
+    {
+      "id": "F11",
+      "consumer": "C01",
+      "priority": "P1",
+      "key": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "units": [
+        "vocal.eq.parametric",
+        "vocal.eq.dynamic",
+        "vocal.dynamics.compress",
+        "vocal.dynamics.deess",
+        "audio.limit.truepeak",
+        "vocal.deplosive",
+        "vocal.breath.control"
+      ],
+      "questions": "自动效果器参数推断、可微 DSP、目标约束下数值优化；仅当成熟规则/确定性优化不足且实际收益明确时启动",
+      "candidates": [
+        "DDSP",
+        "dasp",
+        "differentiable audio effects",
+        "reference-conditioned parameter estimation",
+        "constrained inverse audio processing"
+      ],
+      "baseline": "合格成熟效果器和固定/规则参数、确定性数值优化、旁路",
+      "qualification": "相同效果器比较参数方案，响度匹配、音色/动态、真峰值/延迟/资源、听感；不将生成式模型替代安全确定性处理",
+      "min_selected_actual": 0,
+      "state": "UNVERIFIED_RESEARCH_LEADS_PENDING_F01"
+    }
+  ],
+  "transfer": {
+    "stages": "F01 source/selection; F06-F11 own F02 T3 slice; F03 T4 actual paired evaluation; F12 evaluation-method admission; F13 performance/quality-bound final evidence; F04 T5 qualification or negative disposition; T6 only actual downstream",
+    "min_required_actual_methods_total": 4,
+    "no_duplicate_experiment": true,
+    "independent_scope_required": true,
+    "positive_adoption_not_forced": true,
+    "unavailable": "HOLD or independently reviewed owner-approved change",
+    "optional": "F08/F11 conditional; F05 exploratory, F14 lifecycle. If selected use same gates.",
+    "source_rights": "NONE_NEW",
+    "training": "NOT_AUTHORIZED",
+    "candidate_names": "Research directions and inherited leads only; F01 validates exact papers/version/code/weights/license and feasible runtime."
+  }
+}
