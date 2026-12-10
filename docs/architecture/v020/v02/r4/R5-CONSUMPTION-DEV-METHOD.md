@@ -1,0 +1,20 @@
+# R4→R5 preactivation historical consumption seam — X49
+
+Prereg #376/7584757536; PR399 integrated c4abbfdbbc987cde8f3bd575c6e75a41c4379e12 / 991a032c8f772d88fe546325d6233e0c278929cf. Reuse exact X46/X47/X48 Git result blobs and P0 inventory, SAP v2 canonical/pin functions unchanged; no alternate runner/ledger/registry. This is an evaluation-only decision adapter, not R5 activation, Z01 exit or production intent. Actual evidence row count14. Source identity, distinct input PCM, candidate PCM, explicit consumer/route/scope and rights receipt checked; actual positive artifact resolver mandatory; all decisions no execution/publication/production/activation. Default NO_CHANGE on valid pinned evidence, stale evidence rejects at admission; malformed/unknown route or mismatched hashes rejected, insufficient rights/artifact/resolver failure blocked. Caller must resolve real authority and evidence, not assert from hash alone. Catalog pinned from bytes each call; no mutable caller catalog.
+
+## Consumer readiness and residual gates
+
+| R5 consumer | Historical evaluation-only seam | Qualification still open |
+|---|---|---|
+| B01 Melodyne-like | X48 two standalone timing candidates ×4; X47 temporal nonadoption | independent natural note targets, formant/identity, true timing, transient, listening and combined route quality |
+| B02 RX-like | X46 exact fixed known click/reflection/production candidate ×3 | diagnosis, unknown damage, independent dry/separation-only and listening |
+| B03 Nectar-like | X46 same three composite candidates eligible for historical evaluation, not separate C01 qualification; actual run selects B02 first | independent listening, editable parameter selection, true-peak/dynamic EQ/plosive/breath, optional C04 |
+| B04 Ozone-like | BLOCKED | separately qualify mastering, reference mixing, loudness/true peak, rights and actual comparison |
+
+Actual source CPU job_01M9FW5P3A00K2R3YE8K36WNJY EXIT0, 4/4 tests over exact evidence rows and default/rights/artifact/mismatch/scope/drift cases (mock callbacks only for tests). Source-local read-only evaluator pinned original manifest c9ce3ea81d82bef0f7cc81154b4f10d3c37877a0d39239f649a815478eee344f, existing private receipts X46/X47/X48 3/3 exact SHA and decoded JSON equality; seven original source WAV/PCM pins and three X46 degraded input WAV/PCM pins, eleven positive final candidate WAV/PCM pins, native mono48k finite exact geometry. Existing authorization #376/7575165087 limited private R&D, no new rights. Actual decisions: 11 EVALUATION_ONLY (3 X46 composite, 8 X48 timing), X47 001 INHERITED_ABSTENTION, 011 QUALITY_FAIL, 021 BLOCKED_UPSTREAM_CONTOUR. No X47 negative WAV reread (inherited independent readback), no audio write/rerender/model inference. Result SHA256 4b9ba9007ea5a900d16fa7cb8000700dbce2e4ac7ce891e91eead656801057ab 11418B, canonical actual object retained in Git and job output, no source-local result file. No heldout audio or B5, GPU/provider/acquisition/training/publication.
+
+## X49 scoped experience
+
+- Historical evidence admission is distinct from candidate selection, execution permission and production adoption. Exact source and input/candidate identity prevent borrowing a successful result for a different waveform or chain. A negative result must be consumed as non-adoption, not converted to a positive quality claim by a passed engineering review.
+- Preserve multiple qualifying candidates; proxy advantage does not establish universal winner. The X48 originals cannot erase the X47 composite FAIL. NO_CHANGE and explicit refusal are valid outputs.
+- A consumer can use a historical candidate for scoped evaluation without activating the R5 DAG or satisfying unrelated P1 obligations. Next qualify actual independent references/quality/listening and scoped consumer dispatch only under applicable existing gates; do not inflate historical data into product authorization. R4 full A00/A01/A02/D02/Z01 and R5 entry remain open, R3.1 old obligations retained. No native task mapping or whole R4 closure.
