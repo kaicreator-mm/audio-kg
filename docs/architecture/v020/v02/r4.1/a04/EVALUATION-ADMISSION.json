@@ -1,0 +1,660 @@
+{
+  "format": "audio-kg-r41-a04-evaluation-admission/1",
+  "status": "L1_POLICY_NO_REAL_MATERIAL_VALIDATION_CONTRACT",
+  "base": "6f1ee0ba37854c50b20c6792152b3769b68ee7cc",
+  "base_tree": "7e03a9a3902f155b5f7a1c27f5db9d0813256b44",
+  "pinned_standard": {
+    "repository": "kaicreator-mm/ai-development-standard",
+    "version": "4.19.0",
+    "revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c"
+  },
+  "native": {
+    "task": "A04",
+    "issue": 407,
+    "parent_issue": 402,
+    "required_level": "L1_POLICY",
+    "blocked_by": [{"issue": 403, "state": "CLOSED"}],
+    "dag_blob": "1c37041596bde894117636f42a550ae98074995b"
+  },
+  "input_pins": {
+    "inventory_blob": "c3f7d72bd1a7a4ae0dd38f64338e59434e17b4d0",
+    "frontier_blob": "59fc2368760f2f2678ad9d9756e71d2e27d15265",
+    "f01_selection_blob": "315898105b5d7e2e6eb09281ddc1022e429d1bf8",
+    "dag_blob": "1c37041596bde894117636f42a550ae98074995b"
+  },
+  "authority": {
+    "execution_tier": "L1_POLICY",
+    "source_rights": "NONE_NEW",
+    "real_audio_access": false,
+    "pjs_dev_read": false,
+    "pjs_heldout": "CLOSED",
+    "B5": "CLOSED",
+    "runtime_authority": false,
+    "training": false,
+    "model_acquisition": false,
+    "data_acquisition": false,
+    "gpu": false,
+    "provider": false,
+    "publication": false,
+    "production": false,
+    "r5_activation": false,
+    "L2_admission": "NOT_CLAIMED",
+    "L3_admission": "NOT_CLAIMED",
+    "listening_executed": false,
+    "synthetic_fixtures": "DETERMINISTIC_PREDECLARED_DESCRIPTION_ONLY"
+  },
+  "admission_recovery": {
+    "blocked_attempt": {
+      "date": "2026-12-10",
+      "cause": "LOCAL_TOOL_SAFETY_CHECK_PRE_CLAIM",
+      "refs": ["#407@7588929577", "#402@7588934630"],
+      "accepted_claim_consumed": false,
+      "generation_consumed": 0,
+      "bypassed": false
+    },
+    "owner_direction": "AUDIO_KG_V02_R4_2_A04_ADMISSION_RECOVERY (owner dispatch, 2026-12-11 UTC+8, execution host CC-LAN200 192.168.100.200, CPU/synthetic scope only, supported formal process without bypassing safety checks)",
+    "task_pack_ref": "#407@7595645494",
+    "claim": {
+      "ref": "#407@7595658633",
+      "dispatch_id": "audio-kg-407-r42-a04-builder-1",
+      "generation": 1,
+      "profile": "LOCAL_BUILDER",
+      "claim_key": "kaicreator-mm/audio-kg#407:builder:__default__",
+      "operator": "zcode-desktop:audio-kg-r42-a04-admission-builder"
+    },
+    "precedent_chain": ["#408@7589985209", "#408@7590417027", "#408@7591055477"]
+  },
+  "material_ledger": {
+    "status": "HISTORICAL_RECEIPTS_ONLY_NO_AVAILABILITY_CLAIM",
+    "rights_authority": "#376@7575165087",
+    "acquisition_receipt": "#376@7575268672",
+    "pjs": {
+      "version": "v1.1",
+      "labels": "Manual Labels v2",
+      "fixed_sources": 12,
+      "acquisition_byte_ceiling": 350000000,
+      "bytes_acquired": 275217584,
+      "bytes_retained": 25900713,
+      "manifest_sha256": "c9ce3ea81d82bef0f7cc81154b4f10d3c37877a0d39239f649a815478eee344f",
+      "scope": "CPU private R&D only; no training, no Gemini, no public distribution"
+    },
+    "dev_set": {
+      "ids": ["001", "011", "021", "031", "041", "061", "071"],
+      "strict_reject": ["051"],
+      "substitution_allowed": false,
+      "boundary_evaluation_exposed": true,
+      "untouched_independent_test": false
+    },
+    "heldout": {
+      "ids": ["050", "081", "091", "100"],
+      "state": "CLOSED_TO_PROCESSING",
+      "prior_strict_reject": ["091"],
+      "same_corpus": true,
+      "untouched_independent": false
+    },
+    "b5": {"fixed20": "CLOSED"},
+    "physical_availability": "NOT_VERIFIED_NO_CLAIM",
+    "future_actual_use": "requires A05 task-specific authority and accepted dispatch; no inference from this policy"
+  },
+  "preregistration_minima": {
+    "natural_reference_units": {
+      "min_clips": 6,
+      "min_source_groups": 3,
+      "applies": "units with natural_reference_required true"
+    },
+    "event_classification": {
+      "min_positive_events": 20,
+      "min_negative_events": 20,
+      "same_group_minima": true
+    },
+    "continuous_processing": {
+      "min_paired_clips_per_claimed_stratum": 6,
+      "bypass": "SAME_INPUT_IMMUTABLE",
+      "comparator": "EXACT_MATURE"
+    },
+    "adverse_clean_controls": {
+      "min_distinct": 3,
+      "in_addition_to_positives": true
+    },
+    "synthetic_fixtures": {
+      "min_predeclared_deterministic": 6,
+      "min_clean_no_change": 2,
+      "min_boundary_adverse": 2,
+      "counts_as_independent_natural_evidence": false
+    },
+    "listening": {
+      "min_independent_qualified_listeners": 3,
+      "min_clips": 6,
+      "protocol": "RANDOMIZED_BLINDED_LEVEL_MATCHED_PAIRED",
+      "reporting": "CLIP_LEVEL_MEDIANS_AND_INDIVIDUAL_DISAGREEMENTS",
+      "reject_conditions": ["severe_introduced_artifact", "systematic_loss_vs_mature_comparator"],
+      "executed_by_A04": false
+    },
+    "failure_abstain_reporting": "ALL_FAILURES_AND_ABSTENTIONS_COUNTED_AND_REPORTED"
+  },
+  "budgets": {
+    "cpu_threads_max": 2,
+    "memory_mib_max": 1024,
+    "gpu_bytes": 0,
+    "clip_seconds_max": 30,
+    "seconds_per_clip_max": 120,
+    "lane_caps_precedence": {
+      "F06": {"seconds_per_clip_max": 30, "clip_seconds_max": 30},
+      "F07": {"seconds_per_clip_max": 60, "clip_seconds_max": 15},
+      "F09": {"seconds_per_clip_max": 120, "clip_seconds_max": 5},
+      "F10": {"seconds_per_clip_max": 60, "clip_seconds_max": 30}
+    },
+    "record_per_run": ["wall_seconds", "cpu_seconds", "peak_rss_bytes", "input_duration_seconds", "real_time_factor", "latency", "cleanup"],
+    "mature_route_target": "LTE_1X_REALTIME_ON_LTE_30S_CLIPS",
+    "research_method": "MAY_BE_SLOWER_WITHIN_FROZEN_CAP_NOT_PRODUCTION_QUALIFIED",
+    "a04_disk_writes": "NO_NEW_DISK_OR_AUDIO_WRITES_METADATA_ONLY"
+  },
+  "families": [
+    {
+      "id": "B01",
+      "lane": "F06",
+      "lane_key": "B01_REFERENCE_FREE_TARGET_AND_EXPRESSION",
+      "required": true,
+      "f01": {"decision": "CONDITIONAL_KEY_METHOD", "method_id": "F06-M01", "selected_candidate": "music-context target inference"},
+      "historical_pins": {
+        "method": {"path": "docs/architecture/v020/v02/r4/NOTE-CENTER-DEV-METHOD.md", "blob": "1f99e9d3521b557d714e81af164b7b165442d29e"},
+        "result": {"path": "docs/architecture/v020/v02/r4/NOTE-CENTER-DEV-ACTUAL-RESULT.json", "blob": "60dacd78b0ab7200c62e92db92a9d7f9a27c6e3b"},
+        "receipt": "#407@7588929577",
+        "scope_experience": "explicit supplied center known offset only; 001 abstain; 011/021 contour worsened; no independent natural target established"
+      },
+      "mature_baseline": {
+        "comparator": "qualified explicit-target pitch editor, music-context rules, and NO_CHANGE under identical renderer; F06 vs nearest/key rule compared with matched renderer; renderer compared separately when needed",
+        "source": "#407@7592656384 B01; FRONTIER-LANES F06 baseline"
+      },
+      "bypass": "SAME_INPUT_IMMUTABLE",
+      "synthetic_controls": [
+        "deterministic_pitch_shift_sweep_fixtures",
+        "vibrato_and_glide_parameterized_fixtures",
+        "note_event_grid_fixtures_with_known_targets",
+        "same_input_bypass_pair",
+        "matched_renderer_reference_pair"
+      ],
+      "independent_reference_isolation": "independent note-event labels and candidate-independent evaluator; blind route not claimed; X40/X41 negatives retained; discrete note classification precision never promoted to final quality",
+      "listening": {
+        "required": true,
+        "explicit_unit_gates": ["vocal.pitch.expression"],
+        "source": "F06 lane qualification (FRONTIER-LANES) includes real sound and listening; r2 names listening on vocal.pitch.expression"
+      },
+      "units": [
+        {
+          "id": "vocal.pitch.shift",
+          "inventory_gate": "known/natural targets; pitch error and artifacts; compare bypass and mature baseline",
+          "natural_reference_required": false,
+          "listening_required": false,
+          "gates": [
+            {"metric": "known_requested_shift_median_abs_error", "stat": "median", "op": "<=", "value": 15, "unit": "cents"},
+            {"metric": "known_requested_shift_p95_abs_error", "stat": "p95", "op": "<=", "value": 35, "unit": "cents"},
+            {"metric": "duration_and_outside_support", "op": "==", "value": "EXACT"}
+          ]
+        },
+        {
+          "id": "vocal.pitch.correct",
+          "inventory_gate": "independent note targets; target selection and drift; abstain ambiguous",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "explicit_target_median_abs_error", "stat": "median", "op": "<=", "value": 12, "unit": "cents"},
+            {"metric": "natural_target_selection_correct_match", "stat": "rate", "op": ">=", "value": 80, "unit": "percent", "scope": "independent_note_events_within_50c_note_tolerance"},
+            {"metric": "correct_note_negatives_unnecessary_intervention", "stat": "rate", "op": "<=", "value": 5, "unit": "percent"},
+            {"metric": "ambiguous_cases", "op": "==", "value": "ABSTAIN"}
+          ]
+        },
+        {
+          "id": "vocal.pitch.expression",
+          "inventory_gate": "preserve vibrato/portamento, voiced/unvoiced and consonants; real paired and listening",
+          "natural_reference_required": true,
+          "listening_required": true,
+          "gates": [
+            {"metric": "centered_contour_rmse_delta_vs_before", "stat": "rmse", "op": "<=", "value": 0.5, "unit": "cents", "scope": "fixed_control_and_real_paired_observations"},
+            {"metric": "protected_consonant_voicing_failures", "op": "==", "value": "REPORTED"},
+            {"metric": "vibrato_glide_synthetic_historical_rmse", "stat": "rmse", "op": "<=", "value": 15, "unit": "cents", "scope": "historical_retained"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "lane": "F07",
+      "lane_key": "B02_FORMANT_IDENTITY_AND_ARTIFACT_RESTORATION",
+      "required": true,
+      "f01": {"decision": "CONDITIONAL_KEY_METHOD", "method_id": "F07-M01", "selected_candidate": "pitch-shift restoration research"},
+      "historical_pins": {
+        "method": {"path": "docs/architecture/v020/v02/r4/PHASE-ENVELOPE-DEV-METHOD.md", "blob": "e7a05ee2c929b508226fa4fe780623d39d0ed4ce"},
+        "result": {"path": "docs/architecture/v020/v02/r4/PHASE-ENVELOPE-DEV-ACTUAL-RESULT.json", "blob": "b80a87f71c84564dfdac72229db03e36e96d48ac"},
+        "receipt": "#407@7588929577",
+        "scope_experience": "proxy discrepancy improvement not formant/identity qualification; phase1/2 joint gate"
+      },
+      "mature_baseline": {
+        "comparator": "qualified WORLD/LPC/inverse-filter or mature pitch-shift implementation plus same-source original bypass",
+        "source": "#407@7592656384 B02; FRONTIER-LANES F07 baseline"
+      },
+      "bypass": "SAME_INPUT_IMMUTABLE",
+      "synthetic_controls": [
+        "known_resonator_reference_fixtures",
+        "equal_information_X41_control",
+        "full_bin_same_solver_ablation",
+        "harmonic_driven_signal_change_assertion",
+        "same_input_bypass_pair"
+      ],
+      "independent_reference_isolation": "F01 role contract REFERENCE_CONDITIONED with blind route HELD_NOT_SELECTED; given reference never treated as withheld truth; blind clean access false; independent formant/phoneme/identity labels scored separately from spectral-envelope proxies; spectral-envelope proxy or speaker embedding never equated to identity alone",
+      "listening": {
+        "required": true,
+        "explicit_unit_gates": ["vocal.timbre.restore"],
+        "source": "#407@7592656384 B02 names listening for vocal.timbre.restore"
+      },
+      "units": [
+        {
+          "id": "vocal.formant.control",
+          "inventory_gate": "independent formant targets, identity, artifacts, language",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "relative_formant_displacement_error", "stat": "median", "op": "<=", "value": 10, "unit": "percent", "scope": "known_resonator_or_reference"},
+            {"metric": "unrequested_f0_median_shift", "stat": "median", "op": "<=", "value": 15, "unit": "cents", "semantics": "MUST_NOT_EXCEED"}
+          ]
+        },
+        {
+          "id": "vocal.timbre.restore",
+          "inventory_gate": "reference and perceptual identity, no arbitrary clean truth",
+          "natural_reference_required": true,
+          "listening_required": true,
+          "gates": [
+            {"metric": "neutral_warp_residual", "op": "<=", "value": 3, "unit": "dB", "scope": "bounded"},
+            {"metric": "paired_restoration_benefit_vs_bypass", "stat": "reduction", "op": ">=", "value": 10, "unit": "percent", "scope": "prespecified_envelope_or_formant_error_independently_measurable"},
+            {"metric": "material_loss_vs_X41", "op": "==", "value": "NONE"},
+            {"metric": "labels", "op": "==", "value": "INDEPENDENT_FORMANT_PHONEME_IDENTITY_AND_LISTENING"},
+            {"metric": "distinct_change", "op": "==", "value": "HARMONIC_DRIVEN_SIGNAL_CHANGE_REQUIRED"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "lane": "F08",
+      "lane_key": "B03_TRANSIENT_AWARE_TIMING",
+      "required": true,
+      "f01": {"decision": "DEFER", "selected_candidate": null, "reason": "deferred until measured unmet need vs mature WSOLA/atempo", "reopen": "measured deterministic optimization gap"},
+      "historical_pins": {
+        "method": {"path": "docs/architecture/v020/v02/r4/EXPANDED-TIMING-BASELINE-DEV-METHOD.md", "blob": "4024b3d3face7c85a4af6895c5cb0fded80df6c1"},
+        "result": {"path": "docs/architecture/v020/v02/r4/EXPANDED-TIMING-BASELINE-DEV-ACTUAL-RESULT.json", "blob": "2b2df3790b3caf8b20ef32b9ba9cb011175d001e"},
+        "receipt": "#407@7588929577",
+        "scope_experience": "4 fixed additional DEV; WSOLA/atempo 8/8 engineering; nominal source anchor not measured output event; padding/crop/junction risks; X47 negative retained"
+      },
+      "mature_baseline": {
+        "comparator": "qualified WSOLA / FFmpeg atempo / Signalsmith-class mature stretch plus same-source bypass; X47 failure preserved",
+        "source": "#407@7592656384 B03; FRONTIER-LANES F08 baseline"
+      },
+      "bypass": "SAME_INPUT_IMMUTABLE",
+      "synthetic_controls": [
+        "synthetic_anchor_map_fixtures_with_known_events",
+        "plus_minus_40ms_fixed_offset_placements_historical",
+        "wsola_and_atempo_comparator_pair",
+        "padding_crop_and_junction_cases",
+        "X47_failure_replay"
+      ],
+      "independent_reference_isolation": "actual independent output-event labels required; nominal source-anchor clock map never treated as measured output event; multi-anchor maps and local geometry scored on observed events",
+      "listening": {
+        "required": true,
+        "explicit_unit_gates": ["vocal.timing.transient"],
+        "source": "F08 lane qualification includes actual listening; r2 requires no severe audible junction"
+      },
+      "units": [
+        {
+          "id": "vocal.timing.edit",
+          "inventory_gate": "independent output event timing, multi-anchor maps, local geometry and full duration",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "requested_output_event_median_error", "stat": "median", "op": "<=", "value": 20, "unit": "ms"},
+            {"metric": "requested_output_event_p95_error", "stat": "p95", "op": "<=", "value": 50, "unit": "ms"},
+            {"metric": "duration_outside_and_clock_mapping", "op": "==", "value": "EXACT"},
+            {"metric": "mapped_f0_median_error", "stat": "median", "op": "<=", "value": 25, "unit": "cents"}
+          ]
+        },
+        {
+          "id": "vocal.timing.transient",
+          "inventory_gate": "consonant/transient integrity and junction artifacts, real listening",
+          "natural_reference_required": true,
+          "listening_required": true,
+          "gates": [
+            {"metric": "protected_onset_consonant_displacement", "stat": "median", "op": "<=", "value": 20, "unit": "ms", "scope": "relative_intended_map"},
+            {"metric": "audible_junction", "op": "==", "value": "NO_SEVERE"},
+            {"metric": "duration", "op": "==", "value": "EXACT"},
+            {"metric": "output_event_labels", "op": "==", "value": "ACTUAL_INDEPENDENT_REQUIRED"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "lane": "F11",
+      "lane_key": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "required": true,
+      "f01": {"decision": "DEFER", "selected_candidate": null, "reason": "deferred unless measured deterministic optimization gap", "reopen": "measured deterministic optimization gap"},
+      "historical_pins": {
+        "method": {"path": "docs/architecture/v020/v02/r4/VOCAL-PRODUCTION-DEV-METHOD.md", "blob": "fb959c4503ca5b12922b46b9300a950f6488061f"},
+        "result": {"path": "docs/architecture/v020/v02/r4/VOCAL-PRODUCTION-DEV-ACTUAL-RESULT.json", "blob": "5d99d9757ed7b3e77914bb2246583bbe4227f2ca"},
+        "receipt": "#407@7588929577",
+        "scope_experience": "fixed chain, 3 actual sources, limiter zero interventions, sample clamp not true peak, spectral attenuation not phonetic sibilance truth"
+      },
+      "mature_baseline": {
+        "comparator": "existing fixed chain (R4 C01) and qualified mature implementations per unit; independent oversampled true-peak meter as reference; sample clamp never counted as true peak",
+        "source": "#407@7592656384 C01; FRONTIER-LANES F11 baseline"
+      },
+      "bypass": "SAME_INPUT_IMMUTABLE",
+      "synthetic_controls": [
+        "predeclared_supported_sweep_fixtures",
+        "calibrated_gain_step_fixtures",
+        "known_sibilant_and_non_sibilant_event_fixtures",
+        "oversampled_truepeak_meter_reference_fixtures",
+        "over_and_sub_ceiling_fixtures",
+        "breath_and_phoneme_negative_fixtures"
+      ],
+      "independent_reference_isolation": "independent oversampled true-peak measurement and independent event labels for deess/deplosive/breath; limiter interventions counted as actual interventions; numeric step/response tolerances apply only to declared in-scope settled windows",
+      "listening": {
+        "required": true,
+        "explicit_unit_gates": ["vocal.eq.dynamic", "vocal.dynamics.compress"],
+        "source": "F11 lane qualification includes loudness-matched listening; frozen gates name listening and level matched"
+      },
+      "units": [
+        {
+          "id": "vocal.eq.parametric",
+          "inventory_gate": "multiband parametric response, gain/phase stability, editable units",
+          "natural_reference_required": false,
+          "listening_required": false,
+          "gates": [
+            {"metric": "target_response_max_error", "stat": "max", "op": "<=", "value": 1, "unit": "dB", "scope": "predeclared_supported_sweep"},
+            {"metric": "gain_stability", "op": "==", "value": "STABLE_BOUNDED"}
+          ]
+        },
+        {
+          "id": "vocal.eq.dynamic",
+          "inventory_gate": "frequency selective dynamic control, attack/release, listening",
+          "natural_reference_required": false,
+          "listening_required": true,
+          "gates": [
+            {"metric": "active_band_gain_target_error", "stat": "measured", "op": "<=", "value": 1, "unit": "dB"},
+            {"metric": "attack_release_time_error", "stat": "measured", "op": "<=", "value": 20, "unit": "percent", "scope": "specified_time_on_calibrated_steps"},
+            {"metric": "inactive_band_unintended_change", "op": "<=", "value": 0.5, "unit": "dB"}
+          ]
+        },
+        {
+          "id": "vocal.dynamics.compress",
+          "inventory_gate": "threshold/ratio/knee/attack/release, level matched, transient preservation",
+          "natural_reference_required": false,
+          "listening_required": true,
+          "gates": [
+            {"metric": "settled_gain_error", "op": "<=", "value": 1, "unit": "dB"},
+            {"metric": "envelope_time_error", "op": "<=", "value": 20, "unit": "percent", "scope": "target"},
+            {"metric": "transients", "op": "==", "value": "PROTECTED"}
+          ]
+        },
+        {
+          "id": "vocal.dynamics.deess",
+          "inventory_gate": "phonetic sibilance discrimination and non-sibilant preservation",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "event_precision", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
+            {"metric": "event_recall", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
+            {"metric": "non_sibilant_attenuation", "op": "<=", "value": 1, "unit": "dB"}
+          ]
+        },
+        {
+          "id": "audio.limit.truepeak",
+          "inventory_gate": "independent true-peak reference, latency, overshoot, distortion",
+          "natural_reference_required": false,
+          "listening_required": false,
+          "gates": [
+            {"metric": "truepeak_measurement_error", "stat": "independent_4x_oversampled", "op": "<=", "value": 0.1, "unit": "dB", "scope": "requested_dbtp_ceiling_plus"},
+            {"metric": "over_ceiling_intervention", "op": "==", "value": "POSITIVE_ACTUAL"},
+            {"metric": "sub_ceiling", "op": "==", "value": "IDENTITY"},
+            {"metric": "latency", "op": "==", "value": "DOCUMENTED"}
+          ]
+        },
+        {
+          "id": "vocal.deplosive",
+          "inventory_gate": "detection precision/recall, consonant/low-frequency preservation",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "event_precision", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
+            {"metric": "event_recall", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
+            {"metric": "unaffected_low_frequency_consonant_region_loss", "op": "<=", "value": 1, "unit": "dB"}
+          ]
+        },
+        {
+          "id": "vocal.breath.control",
+          "inventory_gate": "breath vs phoneme distinction, intentional expression retention",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "event_precision", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
+            {"metric": "event_recall", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
+            {"metric": "prescribed_breath_gain_error", "op": "<=", "value": 1, "unit": "dB"},
+            {"metric": "intentional_breath_phoneme_false_edit", "stat": "negatives", "op": "<=", "value": 5, "unit": "percent"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "lane": "F09",
+      "lane_key": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "required": true,
+      "f01": {"decision": "CONDITIONAL_KEY_METHOD", "method_id": "F09-M01", "selected_candidate": "mask-conditioned spectral inpainting"},
+      "historical_pins": {
+        "method": {"path": "docs/architecture/v020/v02/r4/AUDIO-REPAIR-DEV-METHOD.md", "blob": "022fe89afd1ea793c67745cbe78f4ba2e93bbf5a"},
+        "result": {"path": "docs/architecture/v020/v02/r4/AUDIO-REPAIR-DEV-ACTUAL-RESULT.json", "blob": "eaba9a1f2e782c771b663e4d06e71f192d3ebcc0"},
+        "receipt": "#407@7588929577",
+        "scope_experience": "9/9 known injected cases; explicit support/profile; no blind defect classification or independent real damage established"
+      },
+      "mature_baseline": {
+        "comparator": "mature fixed AR/spectral interpolation controls and degraded-input bypass; known-injection 9-case historical matrix; no blind defect classification claim",
+        "source": "#407@7592656384 C02; FRONTIER-LANES F09 baseline"
+      },
+      "bypass": "SAME_INPUT_IMMUTABLE",
+      "synthetic_controls": [
+        "known_injection_matrix_9_cases_historical",
+        "deterministic_noise_clipping_and_click_fixtures",
+        "clean_no_change_controls",
+        "oracle_vs_estimated_mask_ablation",
+        "fixed_AR_and_spectral_interpolation_comparator_pair",
+        "X44_replay"
+      ],
+      "independent_reference_isolation": "independent per-defect labels and clean masks; oracle vs estimated masks separated; no reference leakage into candidates; actual unknown defects separately labelled and never scored as known; generated content never counted as original truth; unrepairable cases abstain, not silently replaced",
+      "listening": {
+        "required": false,
+        "explicit_unit_gates": [],
+        "source": "F09 lane qualification and r2 C02 gates score independent references and clean negatives without listening at this level"
+      },
+      "units": [
+        {
+          "id": "audio.defect.detect",
+          "inventory_gate": "independent damage reference, false-positive control and clean bypass",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "per_defect_event_precision", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
+            {"metric": "per_defect_event_recall", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
+            {"metric": "clean_false_positive", "stat": "event_opportunities", "op": "<=", "value": 5, "unit": "percent"}
+          ]
+        },
+        {
+          "id": "audio.denoise",
+          "inventory_gate": "real stationary/nonstationary noise, clean preservation, music suitability not speech proxy",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "clean_paired_error_energy_improvement_over_degraded", "stat": "independent", "op": ">=", "value": 3, "unit": "dB"},
+            {"metric": "music_target_preservation", "op": "==", "value": "SCORED_SEPARATELY"},
+            {"metric": "strata", "op": "==", "value": "STATIONARY_AND_NONSTATIONARY_SEPARATE"}
+          ]
+        },
+        {
+          "id": "audio.declip",
+          "inventory_gate": "mild/severe common clipping, local error/quality, abstain unrepairable",
+          "natural_reference_required": false,
+          "listening_required": false,
+          "gates": [
+            {"metric": "affected_mse_reduction", "stat": "known_injection", "op": ">=", "value": 20, "unit": "percent"},
+            {"metric": "outside_local_mask", "op": "==", "value": "EXACT_UNTOUCHED_WHEN_LOCAL_MASK_SUPPLIED"}
+          ]
+        },
+        {
+          "id": "audio.declick",
+          "inventory_gate": "real click detection and restoration, unaffected transients",
+          "natural_reference_required": false,
+          "listening_required": false,
+          "gates": [
+            {"metric": "affected_mse_reduction", "stat": "known_short_clicks", "op": ">=", "value": 80, "unit": "percent"},
+            {"metric": "outside_local_support", "op": "==", "value": "EXACT"},
+            {"metric": "transient_negatives", "op": "==", "value": "PRESERVED"}
+          ]
+        },
+        {
+          "id": "audio.spectral.repair",
+          "inventory_gate": "local mask, unaffected outside and independent restoration reference",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "masked_region_error_energy_improvement_vs_degraded", "op": ">=", "value": 3, "unit": "dB", "scope": "declared_clean_scoring_truth"},
+            {"metric": "observed_bin_consistency", "op": "==", "value": "RESIDUAL_REPORTED"},
+            {"metric": "outside_authorized_support", "op": "==", "value": "EXACT_WITHIN_DECLARED_RECONSTRUCTION_TOLERANCE"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "lane": "F10",
+      "lane_key": "C03_MUSIC_SOURCE_RESTORATION",
+      "required": true,
+      "f01": {"decision": "CONDITIONAL_KEY_METHOD", "method_id": "F10-M01", "selected_candidate": "Restore-Separate-Restore"},
+      "historical_pins": {
+        "method": {"path": "docs/architecture/v020/v02/r4/DRY-RESTORE-DEV-METHOD.md", "blob": "b53b9ae79589af357c634c8265bdd94e7b62b68d"},
+        "result": {"path": "docs/architecture/v020/v02/r4/DRY-RESTORE-DEV-ACTUAL-RESULT.json", "blob": "15f2ef48cc6f0b52f2de47679520a9ecc272e26f"},
+        "receipt": "#407@7588929577",
+        "scope_experience": "6/6 matched inverse/leakage controls; near arithmetic floor not natural quality; actual separation-only aligned dry reference not established"
+      },
+      "mature_baseline": {
+        "comparator": "frozen separation-only output for stem.restore; unchanged wet for dereverb; matched arithmetic X45 control; estimated stem never substituted for withheld dry truth",
+        "source": "#407@7592656384 C03; FRONTIER-LANES F10 baseline"
+      },
+      "bypass": "SAME_INPUT_IMMUTABLE",
+      "synthetic_controls": [
+        "paired_dry_wet_synthetic_room_fixtures",
+        "leakage_mix_fixtures_with_known_target_and_non_target",
+        "frozen_separation_only_reference_output",
+        "X45_matched_arithmetic_control",
+        "aligned_fixed_support_scoring_fixtures"
+      ],
+      "independent_reference_isolation": "withheld independent dry truth never replaced by estimated stem; paired actual target/non-target truth required for bleed; all reference improvements scored on exact aligned fixed support; metric floors, zero-denominator and abstention documented; no oracle information fed into candidates; no inference of detail recovery or dereverberation from bleed results",
+      "listening": {
+        "required": true,
+        "explicit_unit_gates": [],
+        "source": "F10 lane qualification includes blind listening; r2 requires no material target harm vs comparator"
+      },
+      "units": [
+        {
+          "id": "vocal.dereverb",
+          "inventory_gate": "realistic mismatch and unknown room, paired dry/wet, preserve vocal",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "paired_dry_wet_si_sdr_improvement_over_unchanged_wet", "stat": "independent", "op": ">=", "value": 1, "unit": "dB", "scope": "mismatched_or_unknown_room"},
+            {"metric": "vocal_harm_vs_mature_comparator", "op": "==", "value": "NO_MATERIAL"}
+          ]
+        },
+        {
+          "id": "vocal.bleed.remove",
+          "inventory_gate": "actual leakage reference or explicit unknown, separation-only comparison",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "independent_bleed_attenuation", "op": ">=", "value": 3, "unit": "dB"},
+            {"metric": "target_energy_loss_in_protected_support", "op": "<=", "value": 1, "unit": "dB", "scope": "paired_actual_target_non_target_truth"}
+          ]
+        },
+        {
+          "id": "vocal.stem.restore",
+          "inventory_gate": "retained MSS reference lineage, actual independent reference vs separation-only, no inferred dry truth",
+          "natural_reference_required": true,
+          "listening_required": false,
+          "gates": [
+            {"metric": "paired_si_sdr_over_frozen_separation_only", "op": ">=", "value": 1, "unit": "dB"},
+            {"metric": "target_harm", "op": "==", "value": "NO_MATERIAL"},
+            {"metric": "dry_truth", "op": "==", "value": "INDEPENDENT_WITHHELD"}
+          ]
+        }
+      ]
+    }
+  ],
+  "result_grading": {
+    "gate_values": ["PASS", "FAIL", "BLOCKED", "NOT_RUN", "NOT_APPLICABLE"],
+    "hold_semantics": {
+      "missing_minima": "HOLD",
+      "missing_rights": "HOLD",
+      "missing_independent_reference_or_evaluator": "HOLD",
+      "forbidden_responses": ["denominator_reduction", "substitution", "silent_replacement", "fake_closure", "relaxed_threshold"]
+    },
+    "safety_co_primary": true,
+    "aggregate_score_compensation": false,
+    "outcome_separation": [
+      "engineering_correctness",
+      "independent_reference_quality",
+      "perceptual_safety",
+      "resource_evidence",
+      "authority"
+    ],
+    "qualification_non_promotion": "T3/T4 experimental results never automatically become T5 qualified or execution authority; DISCOVERED/LIMITED/QUALIFIED refer to exact implementation scope"
+  },
+  "forbidden_extrapolations": [
+    "no_statistical_population_generalization_claims",
+    "no_pooling_event_counts_as_independent_subjects",
+    "synthetic_correctness_is_not_natural_or_professional_truth",
+    "exposed_same_corpus_heldout_is_not_independent_evaluation",
+    "proxy_is_not_formant_identity_or_phonetic_truth",
+    "nominal_clock_map_is_not_observed_output_event",
+    "matched_injection_inverse_is_not_blind_restoration",
+    "zero_interventions_is_not_validated_safety_limiter",
+    "no_L2_or_L3_admission_claimed_from_A04",
+    "no_listening_or_data_rights_inferred_from_this_policy",
+    "no_repeated_same_cohort_tuning_or_proxy_qualification_of_missing_professional_references"
+  ],
+  "obligation_routing": {
+    "A05": {"issue": 440, "duty": "actual DEV material admission and task-specific rights; this policy grants no source access"},
+    "A06": {"issue": 441, "duty": "professional/independent evaluator admission; actual listening execution is separately admitted"},
+    "D03": {"issue": 442, "duty": "all 22 actual DEV outcomes and four actual research lines"},
+    "F12": {"duty": "consumes actual A04 admitted reference/evaluator evidence, not a future D02 result"},
+    "F03": {"duty": "independent paired T4 with negative outcomes retained"},
+    "D02": {"duty": "cumulative independent professional qualification (L3)"},
+    "E02": {"duty": "full song/industrial execution (L3)"},
+    "E01": {"duty": "full E01 requires this A04 policy"}
+  },
+  "validation_contract": {
+    "validator": "docs/architecture/v020/v02/r4.1/a04/validate_admission.py",
+    "fail_closed": true,
+    "stdlib_only": true,
+    "deterministic": true,
+    "offline": true,
+    "cpu_only": true,
+    "input_blob_pins": 4,
+    "family_pins": 12,
+    "negative_controls_min": 20,
+    "admission_effect": "VALIDATION_GATE_ONLY_NO_RUNTIME_AUTHORITY"
+  },
+  "experience": [
+    "explicit target is not true natural intent",
+    "nominal clock map is not the observed acoustic event",
+    "matched injection inverse is not blind restoration",
+    "zero interventions is not a validated safety limiter",
+    "exposed same-corpus heldout is not independent evaluation",
+    "do not repeat same-cohort tuning and never use proxies to qualify missing professional references"
+  ]
+}
