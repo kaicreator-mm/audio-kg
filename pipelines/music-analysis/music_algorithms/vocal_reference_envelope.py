@@ -21,7 +21,12 @@ def compensate_envelope(pcm, reference=None, start=None, stop=None, *, explicit_
     if floor<=1e-8:raise ValueError("insufficient signal")
     # Smooth magnitude in frequency and time; suppress unreliable low-energy ratios.
     l=np.log(np.maximum(np.abs(r),floor))-np.log(np.maximum(np.abs(z),floor))
-    gain=gaussian_filter1d(gaussian_filter1d(l,8,axis=0),1,axis=1)
+    # Energy-weighted smoothing: silence bins must not dilute supported harmonics.
+    reliability=np.minimum(np.abs(r),np.abs(z))
+    reliability=np.where(reliability>floor,reliability,0.)
+    smooth=lambda a:gaussian_filter1d(gaussian_filter1d(a,8,axis=0),1,axis=1)
+    w=smooth(reliability)
+    gain=np.divide(smooth(l*reliability),w,out=np.zeros_like(l),where=w>floor*1e-3)
     cap=3*np.log(10)/20
     gain=np.clip(gain,-cap,cap)
     _,v=istft(z*np.exp(gain),**opts)
