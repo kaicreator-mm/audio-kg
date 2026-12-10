@@ -1,0 +1,40 @@
+{
+  "format": "audio-kg-r31-natural-boundary-consumer-local/1",
+  "scope": "LOCAL_UNIT_TEST_ONLY_NATURAL_REFERENCE_NOT_RUN",
+  "baseline_head": "7f36c30fd8462b729f97b85f716b413793c9fb14",
+  "consumed_experience": [
+    "X20",
+    "X23",
+    "X24",
+    "X37"
+  ],
+  "tested": {
+    "environment": "isolated container numpy2.3.5 scipy1.17.0, one BLAS thread",
+    "new_tests": 7,
+    "passed": 7,
+    "seconds": 0.83,
+    "local_git_blobs": {
+      "module": "a3c2a8d024babc23ec9c433aa1ca58f37942f4fb",
+      "test": "dffd2f9024d2339d4da59ef2c50f37f1afbba4d7",
+      "boundary_reference": "78eb940b89a85478a24e31b02497352f5fa3c882",
+      "resampling": "d96eca083cd9f488d1d1aebdd499c725bfd4d4fd"
+    }
+  },
+  "source_connection": {
+    "job": "job_01M9F3DHDR007E4K89HY8EK572",
+    "exit": 255,
+    "error": "Connection timed out during banner exchange; Connection to 127.0.0.1 port 22022 timed out",
+    "interpretation": "specific connection failure on this check, not persistent outage or algorithm failure"
+  },
+  "method": "Reuse exact HTK parser, one-to-one scorer and whole PCM resampling. Integer common clock includes native 100ns ticks, 16k samples and rational count/span equal comparator. Fixed 25/50/100ms; primary denominator includes all annotated internal boundaries incl ones outside detector support, counts predictions outside annotation separately. Oracle equal baseline uses reference span/count; not blind. Per-reference supplied label pair matched counts only, not recognition or false positive attribution.",
+  "limitations": [
+    "New 7 local fixture tests including 48k to16k real resampling with injected event detector; default existing acoustic onset path and actual natural audio NOT_RUN, no end-to-end reference acquisition/pairing/runner or duration alignment test. No assertion of natural phone accuracy, source identity or improvement. Caller must verify actual audio/label source and provenance first.",
+    "Only bounded mono PCM up to30s, onset geometry tied to existing 512 sample support and256 grid. Longer members must be explicitly addressed, not clipped to fit. Label pairs retained as supplied. Label-dependent oracle comparator is not a fair blind competitor.",
+    "PJS 12 planned songs and archive cap350MB remain awaiting explicit acquisition authority; no acquisition or new external provider. Source preflight SSH timeout, no network changes. Existing 198 source-verified+28 isolated-only=226 distinct tests, not full rerun. No GPU, training, PCM retention, adoption or task closure."
+  ],
+  "actual_natural_songs": 0,
+  "acceptedClaims": 0,
+  "provider_calls": 0,
+  "gpu": false,
+  "production_adoption": false
+}
