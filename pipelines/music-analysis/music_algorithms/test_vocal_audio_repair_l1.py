@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from . import vocal_audio_repair_l1 as m
 from . import vocal_audio_repair as old
-A=m.ALIASES;CLAIM="C02:claim:7599967061"
+A=m.ALIASES;CLAIM="C02:claim:7600401111"
 def f32(x):return x.astype("<f4")
 def t(n):return np.arange(n)/48000
 def mse(x,y,mask=None):
@@ -111,6 +111,20 @@ def score(cap,x,y,clean,p,truth,explicit,r):
         ok=ok and z["outside_exact"]
     z["engineering_pass"]=bool(ok and z["frames_exact"] and z["finite"] and z["peak"]<=1)
     return z
+def focused_controls():
+    tt=t(9600)
+    clean=f32(.09*np.sin(2*np.pi*500*tt)+.04*np.sin(2*np.pi*1000*tt))
+    single=f32(np.clip(.6*np.sin(2*np.pi*500*tt),-.54,.54))
+    compound=single.copy();compound[4800:4803]=.85
+    out=[]
+    for name,x,expected in [("CLEAN",clean,"CLEAN_OR_UNRESOLVED"),("SINGLE_CLIPPING",single,"CLIPPING"),("COMPOUND_CLIPPING_CLICK",compound,"AMBIGUOUS")]:
+        p={"event_frames":9600};q=m.binding(x,A[0],p,None,CLAIM);before=m.sha(x)
+        y,r=m.render(x,A[0],p,authority_ref=CLAIM,authorize=lambda a:a==q)
+        actual=r["detail"]["diagnoses"]
+        assert actual==[dict(start=0,stop=9600,kind=expected)],(name,actual)
+        assert np.array_equal(x,y) and m.sha(x)==before and r["execution_authority"] is False and r["run_status"]=="DIAGNOSED"
+        out.append(dict(id=name,expected=expected,actual=actual[0]["kind"],input_sha256=before,output_sha256=m.sha(y),unchanged=True,execution_authority=False))
+    return out
 def panel():
     all_units=[];failed=[];gap=[]
     for cap in A:
@@ -153,11 +167,24 @@ def panel():
             # Default no-request row retained, but detector FP rate is on executed clean opportunities only.
             cleanrows=entries[1:];fp=sum(r["candidate"]["score"]["clean_fp"] for r in cleanrows);n=sum(r["candidate"]["score"]["clean_count"] for r in cleanrows)
             agg["clean_false_positive"]=dict(fp=fp,opportunities=n,rate=fp/n)
+            executed={}
+            for k in m.KINDS:
+                q={v:sum(r["candidate"]["score"]["counts"][k][v] for r in cleanrows) for v in ("tp","fp","tn","fn")}
+                assert q["tp"]+q["fn"]==20 and q["tn"]+q["fp"]==155
+                q.update(precision=q["tp"]/max(q["tp"]+q["fp"],1),recall=q["tp"]/max(q["tp"]+q["fn"],1))
+                executed[k]=q
+            agg["executed_only"]=dict(opportunities=175,default_not_run=35,per_class=executed)
+
             if fp/n>.05:failed.append([cap,"clean fp",fp,n])
         all_units.append(dict(capability=cap,rows=entries,aggregate=agg))
     print("C02_PANEL",json.dumps(dict(failed=failed,nonstationary_gap=gap,units=[[u["capability"],sum(r["candidate"]["score"]["engineering_pass"] for r in u["rows"]),u["aggregate"]] for u in all_units])),flush=True)
     return dict(format="audio-kg-r42-c02-l1/1",scope=m.SCOPE,task_pack="#426@7599954597",claim="#426@7599967061",
         required_units=A,fixture_rows=30,units=all_units,failed=failed,nonstationary_baseline_gap=gap,
+        focused_pack="#426@7600388154",focused_claim="#426@7600401111",
+        predecessor_head="a8708e69997b3e2f62a54d146ab30ddebe999704",predecessor_receipt_sha256="f520f508624e40f05cd0f38a09ac97df5b5f160ba05251cabab63011dfc3a263",
+        compound_controls=focused_controls(),
+        independent_replay="HOLD_PREDECESSOR_TOOL_SAFETY_BLOCK_NOT_RETRIED",
+
         prior_diagnostic_failure={"job":"job_01M9GVH7K300RQBGKGZKTV9363","exit":1,"clipping":{"tp":20,"fp":20,"precision":.5,"recall":1.0},"click":{"tp":0,"fp":1,"precision":0.0,"recall":0.0},"nonstationary":{"tp":19,"fn":1},"repair":"require repeated flat peaks or long plateau, isolated short innovation may be click; no fixture or threshold change"},
         baseline_pin="8c3dba9b489c7201bbe1ca8f2f79f8057eb0b9d5",repair="segment-adaptive noise profile with bounded overlap; same legacy Wiener",
         F09="SEPARATE_REQUIRED_RESEARCH_NOT_ADOPTED",X44="KNOWN_INJECTION_ONLY_RETAINED",professional_quality="NOT_ASSESSED",L2="NOT_CLAIMED",L3="NOT_CLAIMED",

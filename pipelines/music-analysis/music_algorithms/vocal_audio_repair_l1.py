@@ -76,20 +76,39 @@ def estimate_masks(x):
     return masks_validate(out,len(x))
 def diagnose_window(x):
     flags=[]
-    # Repeated flat peaks or a long plateau are clipping evidence; one
-    # isolated short plateau is insufficient (a click can also be flat).
+    # Repeated peaks at the same absolute level, or long plateaus, support clipping.
+    # A lone short flat impulse does not establish clipping.
     plateaus=clip_plateaus(x)
-    if len(plateaus)>=3 or any(b-a>8 for a,b in plateaus):flags.append("CLIPPING")
-    clicks=short_clicks(x)
-    if clicks and not flags and all(b-a<=8 for a,b in clicks):flags.append("CLICK")
-    if not flags:
-        z=np.fft.rfft(x.reshape(-1,NFFT).astype(float),axis=1)
-        f=np.fft.rfftfreq(NFFT,1/48000)
-        e=np.mean(abs(z[:,f>2000])**2,axis=1)
-        frac=float(np.sum(abs(z[:,f>2000])**2)/max(np.sum(abs(z)**2),1e-15))
+    levels={}
+    for a,b in plateaus:levels.setdefault(round(abs(float(x[a])),5),[]).append((a,b))
+    clipping=[r for group in levels.values() if len(group)>=3 for r in group]
+    clipping=sorted(set(clipping+[r for r in plateaus if r[1]-r[0]>8]))
+    if clipping:flags.append("CLIPPING")
+    # Plateau-associated innovations are not independent clicks.
+    clicks=[(a,b) for a,b in short_clicks(x) if b-a<=8 and
+            not any(a<d+9 and c-9<b for c,d in clipping)]
+    if clicks:flags.append("CLICK")
+    # Broadband noise evidence uses only whole intact blocks. If insufficient
+    # context, do not assert another class from corrupted samples.
+    safe=np.ones(len(x)//NFFT,dtype=bool)
+    for a,b in clipping+clicks:
+        safe[a//NFFT:(b-1)//NFFT+1]=False
+    z=np.fft.rfft(x.reshape(-1,NFFT).astype(float),axis=1)
+    f=np.fft.rfftfreq(NFFT,1/48000)
+    if np.count_nonzero(safe)>=3:
+        v=z[safe];e=np.mean(abs(v[:,f>2000])**2,axis=1)
+        frac=float(np.sum(abs(v[:,f>2000])**2)/max(np.sum(abs(v)**2),1e-15))
         if frac>.035:
             flags.append("NONSTATIONARY_NOISE" if float(max(e))/max(float(min(e)),1e-12)>5 else "STATIONARY_NOISE")
-        elif estimate_masks(x):flags.append("SPECTRAL_DROPOUT")
+        else:
+            # Only use fully intact neighborhoods for spectral loss evidence.
+            # A dropout accompanied by broadband noise is not independently
+            # resolved by this limited estimator.
+            try:
+                masks=estimate_masks(x)
+            except ValueError:
+                return "AMBIGUOUS"
+            if any(np.all(safe[a-1:b+1]) for a,b,k in masks):flags.append("SPECTRAL_DROPOUT")
     return flags[0] if len(flags)==1 else ("AMBIGUOUS" if flags else "CLEAN_OR_UNRESOLVED")
 def diagnose(x):
     return [dict(start=k,stop=k+9600,kind=diagnose_window(x[k:k+9600])) for k in range(0,len(x),9600)]

@@ -6,10 +6,42 @@
   "baseline_pin": "8c3dba9b489c7201bbe1ca8f2f79f8057eb0b9d5",
   "claim": "#426@7599967061",
   "cleanup": "temporary CPU sandbox removed by enclosing job",
+  "compound_controls": [
+    {
+      "actual": "CLEAN_OR_UNRESOLVED",
+      "execution_authority": false,
+      "expected": "CLEAN_OR_UNRESOLVED",
+      "id": "CLEAN",
+      "input_sha256": "018793f7ecb33c5857a33eb718796f32a84caf7ac8c15c212c51c7274905200c",
+      "output_sha256": "018793f7ecb33c5857a33eb718796f32a84caf7ac8c15c212c51c7274905200c",
+      "unchanged": true
+    },
+    {
+      "actual": "CLIPPING",
+      "execution_authority": false,
+      "expected": "CLIPPING",
+      "id": "SINGLE_CLIPPING",
+      "input_sha256": "347282cc66fc2691c0d28b5320930418f4ac5607e5ddffe20baea5cebfeea6a4",
+      "output_sha256": "347282cc66fc2691c0d28b5320930418f4ac5607e5ddffe20baea5cebfeea6a4",
+      "unchanged": true
+    },
+    {
+      "actual": "AMBIGUOUS",
+      "execution_authority": false,
+      "expected": "AMBIGUOUS",
+      "id": "COMPOUND_CLIPPING_CLICK",
+      "input_sha256": "4b7dd2089f30fd2f74d38611b7f26ce000f5f08efd00cb96016c1aa62ad23a7e",
+      "output_sha256": "4b7dd2089f30fd2f74d38611b7f26ce000f5f08efd00cb96016c1aa62ad23a7e",
+      "unchanged": true
+    }
+  ],
   "execution_authority": false,
   "failed": [],
   "fixture_rows": 30,
+  "focused_claim": "#426@7600401111",
+  "focused_pack": "#426@7600388154",
   "format": "audio-kg-r42-c02-l1/1",
+  "independent_replay": "HOLD_PREDECESSOR_TOOL_SAFETY_BLOCK_NOT_RETRIED",
   "nonstationary_baseline_gap": [
     {
       "id": 5,
@@ -29,6 +61,8 @@
     }
   ],
   "numpy": "2.5.5",
+  "predecessor_head": "a8708e69997b3e2f62a54d146ab30ddebe999704",
+  "predecessor_receipt_sha256": "f520f508624e40f05cd0f38a09ac97df5b5f160ba05251cabab63011dfc3a263",
   "prior_diagnostic_failure": {
     "click": {
       "fp": 1,
@@ -69,10 +103,10 @@
       "aggregate": {
         "CLICK": {
           "fn": 0,
-          "fp": 1,
-          "precision": 0.9523809523809523,
+          "fp": 0,
+          "precision": 1.0,
           "recall": 1.0,
-          "tn": 189,
+          "tn": 190,
           "tp": 20
         },
         "CLIPPING": {
@@ -111,13 +145,59 @@
           "fp": 0,
           "opportunities": 75,
           "rate": 0.0
+        },
+        "executed_only": {
+          "default_not_run": 35,
+          "opportunities": 175,
+          "per_class": {
+            "CLICK": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tn": 155,
+              "tp": 20
+            },
+            "CLIPPING": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tn": 155,
+              "tp": 20
+            },
+            "NONSTATIONARY_NOISE": {
+              "fn": 1,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.95,
+              "tn": 155,
+              "tp": 19
+            },
+            "SPECTRAL_DROPOUT": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tn": 155,
+              "tp": 20
+            },
+            "STATIONARY_NOISE": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tn": 155,
+              "tp": 20
+            }
+          }
         }
       },
       "capability": "audio.defect.detect",
       "rows": [
         {
           "baseline": {
-            "cpu_seconds": 0.008704418999999852,
+            "cpu_seconds": 0.006252689000000089,
             "output_sha256": "4c363f4d768eb43b123d9a15c86dc50e463db93e5f8596049b63688b42235033",
             "receipt": {
               "status": "LEGACY_NO_CLASSIFIER"
@@ -200,7 +280,7 @@
                 "NOT_RUN"
               ]
             },
-            "wall_seconds": 0.008827037177979946
+            "wall_seconds": 0.0062489816918969154
           },
           "bypass": {
             "clean_count": 35,
@@ -283,10 +363,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.027297721000000053,
+              "cpu_seconds": 0.027065946999999646,
               "input_duration_seconds": 7.0,
-              "peak_rss_bytes": 149155840,
-              "real_time_factor": 0.004686639245067324,
+              "peak_rss_bytes": 149819392,
+              "real_time_factor": 0.004392335723553385,
               "render": {
                 "frames": 336000,
                 "input_sha256": "4c363f4d768eb43b123d9a15c86dc50e463db93e5f8596049b63688b42235033",
@@ -296,7 +376,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.03280647471547127
+              "wall_seconds": 0.030746350064873695
             },
             "score": {
               "clean_count": 35,
@@ -429,7 +509,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.008544986999999615,
+            "cpu_seconds": 0.0062077640000000045,
             "output_sha256": "3a6b44ddfcc7c02c332589502f36ecc1e0dc1678029888319d2c1e9e521b84c1",
             "receipt": {
               "status": "LEGACY_NO_CLASSIFIER"
@@ -476,7 +556,7 @@
               "peak": 0.1299445629119873,
               "predictions": []
             },
-            "wall_seconds": 0.008664221502840519
+            "wall_seconds": 0.006208707578480244
           },
           "bypass": {
             "clean_count": 35,
@@ -523,10 +603,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.220032475,
+              "cpu_seconds": 0.14698686100000025,
               "input_duration_seconds": 7.0,
-              "peak_rss_bytes": 150859776,
-              "real_time_factor": 0.037225289935512204,
+              "peak_rss_bytes": 151523328,
+              "real_time_factor": 0.021757961649979864,
               "render": {
                 "capability": "audio.defect.detect",
                 "detail": {
@@ -722,7 +802,7 @@
                 "run_status": "DIAGNOSED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.2605770295485854
+              "wall_seconds": 0.15230573154985905
             },
             "score": {
               "clean_count": 35,
@@ -855,7 +935,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.008872146999999941,
+            "cpu_seconds": 0.006351561999999866,
             "output_sha256": "572f0a11f0e3e632560f87386d0b8ee2adf71de5575e84e8477a5472c6278ec2",
             "receipt": {
               "status": "LEGACY_NO_CLASSIFIER"
@@ -902,7 +982,7 @@
               "peak": 0.8500000238418579,
               "predictions": []
             },
-            "wall_seconds": 0.01622192468494177
+            "wall_seconds": 0.006351289339363575
           },
           "bypass": {
             "clean_count": 10,
@@ -949,10 +1029,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.15278996099999986,
+              "cpu_seconds": 0.11833701299999966,
               "input_duration_seconds": 7.0,
-              "peak_rss_bytes": 150859776,
-              "real_time_factor": 0.02473107765295676,
+              "peak_rss_bytes": 151523328,
+              "real_time_factor": 0.01690624308373247,
               "render": {
                 "capability": "audio.defect.detect",
                 "detail": {
@@ -1148,7 +1228,7 @@
                 "run_status": "DIAGNOSED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.1731175435706973
+              "wall_seconds": 0.11834370158612728
             },
             "score": {
               "clean_count": 10,
@@ -1281,7 +1361,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.009217109999999806,
+            "cpu_seconds": 0.006205821,
             "output_sha256": "016d88735fa406318edc6327a23ea028ce892cfc8d0764ce3a1bab7360d06dde",
             "receipt": {
               "status": "LEGACY_NO_CLASSIFIER"
@@ -1328,7 +1408,7 @@
               "peak": 0.8500000238418579,
               "predictions": []
             },
-            "wall_seconds": 0.009601114317774773
+            "wall_seconds": 0.006206541322171688
           },
           "bypass": {
             "clean_count": 10,
@@ -1375,10 +1455,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.1598279119999999,
+              "cpu_seconds": 0.12161649299999944,
               "input_duration_seconds": 7.0,
-              "peak_rss_bytes": 150859776,
-              "real_time_factor": 0.034731283118682246,
+              "peak_rss_bytes": 151523328,
+              "real_time_factor": 0.01744858468217509,
               "render": {
                 "capability": "audio.defect.detect",
                 "detail": {
@@ -1574,7 +1654,7 @@
                 "run_status": "DIAGNOSED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.24311898183077574
+              "wall_seconds": 0.12214009277522564
             },
             "score": {
               "clean_count": 10,
@@ -1707,7 +1787,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.008954822999999834,
+            "cpu_seconds": 0.009127902000000354,
             "output_sha256": "9cc294fcc8303b8b48a0eb55f6f7a772adac08fe1c10796267aa325d48394a88",
             "receipt": {
               "status": "LEGACY_NO_CLASSIFIER"
@@ -1754,7 +1834,7 @@
               "peak": 0.8500000238418579,
               "predictions": []
             },
-            "wall_seconds": 0.0124620720744133
+            "wall_seconds": 0.009162221103906631
           },
           "bypass": {
             "clean_count": 10,
@@ -1801,10 +1881,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.15692465700000024,
+              "cpu_seconds": 0.1078080529999994,
               "input_duration_seconds": 7.0,
-              "peak_rss_bytes": 150859776,
-              "real_time_factor": 0.026035348485623087,
+              "peak_rss_bytes": 151523328,
+              "real_time_factor": 0.015406946784683637,
               "render": {
                 "capability": "audio.defect.detect",
                 "detail": {
@@ -2000,7 +2080,7 @@
                 "run_status": "DIAGNOSED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.1822474393993616
+              "wall_seconds": 0.10784862749278545
             },
             "score": {
               "clean_count": 10,
@@ -2133,7 +2213,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.00910203200000037,
+            "cpu_seconds": 0.009947071999999224,
             "output_sha256": "9f62e62ceb26f2d27b02731fbf761b7ef7cc006e4f176be667b6b8c299d60199",
             "receipt": {
               "status": "LEGACY_NO_CLASSIFIER"
@@ -2180,7 +2260,7 @@
               "peak": 0.8500000238418579,
               "predictions": []
             },
-            "wall_seconds": 0.01682608388364315
+            "wall_seconds": 0.013517381623387337
           },
           "bypass": {
             "clean_count": 10,
@@ -2227,10 +2307,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.16086320000000054,
+              "cpu_seconds": 0.11195742299999978,
               "input_duration_seconds": 7.0,
-              "peak_rss_bytes": 150859776,
-              "real_time_factor": 0.027340961354119436,
+              "peak_rss_bytes": 151523328,
+              "real_time_factor": 0.015994375571608543,
               "render": {
                 "capability": "audio.defect.detect",
                 "detail": {
@@ -2271,7 +2351,7 @@
                       "stop": 67200
                     },
                     {
-                      "kind": "CLICK",
+                      "kind": "AMBIGUOUS",
                       "start": 67200,
                       "stop": 76800
                     },
@@ -2426,7 +2506,7 @@
                 "run_status": "DIAGNOSED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.19138672947883606
+              "wall_seconds": 0.1119606290012598
             },
             "score": {
               "clean_count": 10,
@@ -2434,8 +2514,8 @@
               "counts": {
                 "CLICK": {
                   "fn": 0,
-                  "fp": 1,
-                  "tn": 29,
+                  "fp": 0,
+                  "tn": 30,
                   "tp": 5
                 },
                 "CLIPPING": {
@@ -2476,7 +2556,7 @@
                 "CLICK",
                 "SPECTRAL_DROPOUT",
                 "CLIPPING",
-                "CLICK",
+                "AMBIGUOUS",
                 "CLEAN_OR_UNRESOLVED",
                 "CLICK",
                 "STATIONARY_NOISE",
@@ -2565,7 +2645,7 @@
       "rows": [
         {
           "baseline": {
-            "cpu_seconds": 0.003922677000000263,
+            "cpu_seconds": 0.002433848999999988,
             "output_sha256": "f2e1f40cd6e985e9f5b60973e6446849f2fc91f150d136aec924342dba194555",
             "receipt": {
               "status": "ZERO_PROFILE"
@@ -2580,7 +2660,7 @@
               "strata": [],
               "target_max_change_db": 0.0
             },
-            "wall_seconds": 0.005076050758361816
+            "wall_seconds": 0.002446051687002182
           },
           "bypass": {
             "engineering_pass": true,
@@ -2595,10 +2675,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.010636759000000495,
+              "cpu_seconds": 0.009525642999999917,
               "input_duration_seconds": 3.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.003750060684978962,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.00321235911299785,
               "render": {
                 "frames": 144000,
                 "input_sha256": "f2e1f40cd6e985e9f5b60973e6446849f2fc91f150d136aec924342dba194555",
@@ -2608,7 +2688,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.011250182054936886
+              "wall_seconds": 0.00963707733899355
             },
             "score": {
               "engineering_pass": true,
@@ -2641,7 +2721,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.0033459450000004054,
+            "cpu_seconds": 0.00215459799999973,
             "output_sha256": "f2e1f40cd6e985e9f5b60973e6446849f2fc91f150d136aec924342dba194555",
             "receipt": {
               "status": "ZERO_PROFILE"
@@ -2656,7 +2736,7 @@
               "strata": [],
               "target_max_change_db": 0.0
             },
-            "wall_seconds": 0.003916389308869839
+            "wall_seconds": 0.002151194028556347
           },
           "bypass": {
             "engineering_pass": true,
@@ -2671,10 +2751,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.024459243999999103,
+              "cpu_seconds": 0.023086074999999262,
               "input_duration_seconds": 3.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.008668142681320509,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.007924088276922703,
               "render": {
                 "capability": "audio.denoise",
                 "detail": {
@@ -2695,7 +2775,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.026004428043961525
+              "wall_seconds": 0.02377226483076811
             },
             "score": {
               "engineering_pass": true,
@@ -2728,7 +2808,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.24561137399999922,
+            "cpu_seconds": 0.1962919249999997,
             "output_sha256": "429c8b9568713b16bb61256a6a48dc95c00abe9e68260b26dc29d182ebe3fe14",
             "receipt": {
               "frames": 144000,
@@ -2753,7 +2833,7 @@
               ],
               "target_max_change_db": 0.3467407313620308
             },
-            "wall_seconds": 0.2859008526429534
+            "wall_seconds": 0.20308088511228561
           },
           "bypass": {
             "engineering_pass": false,
@@ -2772,10 +2852,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.19102942799999845,
+              "cpu_seconds": 0.1853509520000003,
               "input_duration_seconds": 3.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.07035019466032584,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.07231176861872275,
               "render": {
                 "capability": "audio.denoise",
                 "detail": {
@@ -2805,7 +2885,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.21105058398097754
+              "wall_seconds": 0.21693530585616827
             },
             "score": {
               "engineering_pass": true,
@@ -2842,7 +2922,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.24606280100000077,
+            "cpu_seconds": 0.2564946639999999,
             "output_sha256": "92b1742cdbfefe71f3eae5e5b6c254a465963ec36a14839abcddfeb079366ae9",
             "receipt": {
               "frames": 144000,
@@ -2867,7 +2947,7 @@
               ],
               "target_max_change_db": 0.5063350036557208
             },
-            "wall_seconds": 0.27229560259729624
+            "wall_seconds": 0.2791557954624295
           },
           "bypass": {
             "engineering_pass": false,
@@ -2886,10 +2966,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.19182056999999908,
+              "cpu_seconds": 0.20426299000000014,
               "input_duration_seconds": 3.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.07142380531877279,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.07391834041724603,
               "render": {
                 "capability": "audio.denoise",
                 "detail": {
@@ -2919,7 +2999,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.21427141595631838
+              "wall_seconds": 0.22175502125173807
             },
             "score": {
               "engineering_pass": true,
@@ -2956,7 +3036,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.25825624899999866,
+            "cpu_seconds": 0.27203825100000056,
             "output_sha256": "fba23c8b49aca5cf1ea057313b9a60f92cbdc2e8e48d5c28afb2b327b98cc976",
             "receipt": {
               "frames": 144000,
@@ -2981,7 +3061,7 @@
               ],
               "target_max_change_db": 0.4900330855173315
             },
-            "wall_seconds": 0.2846984649077058
+            "wall_seconds": 0.2993501415476203
           },
           "bypass": {
             "engineering_pass": false,
@@ -3000,10 +3080,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.2016422810000016,
+              "cpu_seconds": 0.20789502999999954,
               "input_duration_seconds": 3.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.0708936033770442,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.07385034610827763,
               "render": {
                 "capability": "audio.denoise",
                 "detail": {
@@ -3070,7 +3150,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.2126808101311326
+              "wall_seconds": 0.22155103832483292
             },
             "score": {
               "engineering_pass": true,
@@ -3107,7 +3187,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.24886988199999927,
+            "cpu_seconds": 0.2742628439999999,
             "output_sha256": "02f55d64830b4760e9cd507006b180ef0895b289204ef46a11bf29b4bb2c4ae0",
             "receipt": {
               "frames": 144000,
@@ -3132,7 +3212,7 @@
               ],
               "target_max_change_db": 0.566101892034203
             },
-            "wall_seconds": 0.2717783134430647
+            "wall_seconds": 0.3047668542712927
           },
           "bypass": {
             "engineering_pass": false,
@@ -3151,10 +3231,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.20531840199999962,
+              "cpu_seconds": 0.15885111600000013,
               "input_duration_seconds": 3.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.07571026279280584,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.05614921543747187,
               "render": {
                 "capability": "audio.denoise",
                 "detail": {
@@ -3221,7 +3301,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.2271307883784175
+              "wall_seconds": 0.1684476463124156
             },
             "score": {
               "engineering_pass": true,
@@ -3264,7 +3344,7 @@
       "rows": [
         {
           "baseline": {
-            "cpu_seconds": 0.011900625999999193,
+            "cpu_seconds": 0.0113762899999994,
             "output_sha256": "3196f72dc99472fe0c4c36f84cbf15aedeb6b25d7e0a96e63770e23324e0cecf",
             "receipt": {
               "frames": 96000,
@@ -3287,7 +3367,7 @@
               "peak": 0.20000000298023224,
               "unrepairable": false
             },
-            "wall_seconds": 0.015516848303377628
+            "wall_seconds": 0.01137011218816042
           },
           "bypass": {
             "engineering_pass": true,
@@ -3303,10 +3383,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.006425899999999984,
+              "cpu_seconds": 0.003619780999999378,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.003318898845463991,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.0018098396249115467,
               "render": {
                 "frames": 96000,
                 "input_sha256": "3196f72dc99472fe0c4c36f84cbf15aedeb6b25d7e0a96e63770e23324e0cecf",
@@ -3316,7 +3396,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.006637797690927982
+              "wall_seconds": 0.0036196792498230934
             },
             "score": {
               "engineering_pass": true,
@@ -3346,7 +3426,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.011640496000000056,
+            "cpu_seconds": 0.011188385999999717,
             "output_sha256": "79c0ece47b85e0f11f133a81861f588754bb1d2a9fa001b5b20a4c4a5b6253c5",
             "receipt": {
               "frames": 96000,
@@ -3369,7 +3449,7 @@
               "peak": 0.20000000298023224,
               "unrepairable": false
             },
-            "wall_seconds": 0.01176567655056715
+            "wall_seconds": 0.011181404814124107
           },
           "bypass": {
             "engineering_pass": true,
@@ -3385,10 +3465,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.019902056999999473,
+              "cpu_seconds": 0.010911298999999985,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.010189205408096313,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.005455436185002327,
               "render": {
                 "capability": "audio.declip",
                 "detail": {
@@ -3417,7 +3497,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.020378410816192627
+              "wall_seconds": 0.010910872370004654
             },
             "score": {
               "engineering_pass": true,
@@ -3447,7 +3527,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.14229511599999967,
+            "cpu_seconds": 0.13892951500000006,
             "output_sha256": "62337d1266bc695278aa467d6a4e3f1c11a0f95910780a523913c18503c03b3f",
             "receipt": {
               "frames": 96000,
@@ -3470,7 +3550,7 @@
               "peak": 0.6024197340011597,
               "unrepairable": false
             },
-            "wall_seconds": 0.14544604811817408
+            "wall_seconds": 0.14372832886874676
           },
           "bypass": {
             "engineering_pass": false,
@@ -3486,10 +3566,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.14749731900000107,
+              "cpu_seconds": 0.08510731900000046,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.07814597059041262,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.042556953616440296,
               "render": {
                 "capability": "audio.declip",
                 "detail": {
@@ -3518,7 +3598,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.15629194118082523
+              "wall_seconds": 0.08511390723288059
             },
             "score": {
               "engineering_pass": true,
@@ -3548,7 +3628,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.18772070099999993,
+            "cpu_seconds": 0.14526387099999916,
             "output_sha256": "7d9a3feadcc1651920333380411e3a54cbea7b6ead1d26545362456923bfae97",
             "receipt": {
               "frames": 96000,
@@ -3571,7 +3651,7 @@
               "peak": 0.6036632657051086,
               "unrepairable": false
             },
-            "wall_seconds": 0.1970547055825591
+            "wall_seconds": 0.14708244428038597
           },
           "bypass": {
             "engineering_pass": false,
@@ -3587,10 +3667,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.19160080099999988,
+              "cpu_seconds": 0.11511210599999977,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.10463650710880756,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.057557438500225544,
               "render": {
                 "capability": "audio.declip",
                 "detail": {
@@ -3619,7 +3699,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.20927301421761513
+              "wall_seconds": 0.11511487700045109
             },
             "score": {
               "engineering_pass": true,
@@ -3649,7 +3729,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.2700978110000012,
+            "cpu_seconds": 0.18612056200000104,
             "output_sha256": "db0a6c41dcc6add428f01efd4d41064ba91ca31ae9a2e26b3b1c19407358a762",
             "receipt": {
               "frames": 96000,
@@ -3672,7 +3752,7 @@
               "peak": 0.5991284847259521,
               "unrepairable": false
             },
-            "wall_seconds": 0.28709735814481974
+            "wall_seconds": 0.196614695712924
           },
           "bypass": {
             "engineering_pass": false,
@@ -3688,10 +3768,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.2713436859999998,
+              "cpu_seconds": 0.15910896900000004,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.14232193399220705,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.0795569852925837,
               "render": {
                 "capability": "audio.declip",
                 "detail": {
@@ -3720,7 +3800,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.2846438679844141
+              "wall_seconds": 0.1591139705851674
             },
             "score": {
               "engineering_pass": true,
@@ -3750,7 +3830,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.011338864999999032,
+            "cpu_seconds": 0.006583087000000987,
             "output_sha256": "31729b29052c399c67a22b59c24f7aafc5f8e198a2e96d6d4ada28fec4a7da3b",
             "receipt": {
               "frames": 96000,
@@ -3773,7 +3853,7 @@
               "peak": 0.3499999940395355,
               "unrepairable": true
             },
-            "wall_seconds": 0.011906426399946213
+            "wall_seconds": 0.00656596664339304
           },
           "bypass": {
             "engineering_pass": false,
@@ -3789,10 +3869,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.012698844999999181,
+              "cpu_seconds": 0.007150688999999488,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.006771987769752741,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.003575760405510664,
               "render": {
                 "capability": "audio.declip",
                 "detail": {
@@ -3813,7 +3893,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.013543975539505482
+              "wall_seconds": 0.007151520811021328
             },
             "score": {
               "engineering_pass": true,
@@ -3849,7 +3929,7 @@
       "rows": [
         {
           "baseline": {
-            "cpu_seconds": 0.00411136199999973,
+            "cpu_seconds": 0.0029300409999990507,
             "output_sha256": "267abcec502ad463444f3c166a63069080e6d66cb9bd4fbca764e5ae7a8d7b28",
             "receipt": {
               "status": "NO_ORACLE_CLICKS"
@@ -3865,7 +3945,7 @@
               "peak": 0.30000001192092896,
               "unrepairable": false
             },
-            "wall_seconds": 0.004157142713665962
+            "wall_seconds": 0.0029288502410054207
           },
           "bypass": {
             "engineering_pass": true,
@@ -3881,10 +3961,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.0063925349999998105,
+              "cpu_seconds": 0.006411641999999773,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.003267059102654457,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.003205547109246254,
               "render": {
                 "frames": 96000,
                 "input_sha256": "267abcec502ad463444f3c166a63069080e6d66cb9bd4fbca764e5ae7a8d7b28",
@@ -3894,7 +3974,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.006534118205308914
+              "wall_seconds": 0.006411094218492508
             },
             "score": {
               "engineering_pass": true,
@@ -3924,7 +4004,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.0036963149999991174,
+            "cpu_seconds": 0.002750938000000147,
             "output_sha256": "ac95a5072283a192e06a6ec69746bc670208d6f7e0f749d9030f84a259d3269e",
             "receipt": {
               "status": "NO_ORACLE_CLICKS"
@@ -3940,7 +4020,7 @@
               "peak": 0.30000001192092896,
               "unrepairable": false
             },
-            "wall_seconds": 0.0037493305280804634
+            "wall_seconds": 0.002751599997282028
           },
           "bypass": {
             "engineering_pass": false,
@@ -3956,10 +4036,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.020415619000001328,
+              "cpu_seconds": 0.013120670000001056,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.011009073350578547,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.0065590571612119675,
               "render": {
                 "capability": "audio.declick",
                 "detail": {
@@ -3979,7 +4059,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.022018146701157093
+              "wall_seconds": 0.013118114322423935
             },
             "score": {
               "engineering_pass": true,
@@ -4009,7 +4089,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.015050063000000335,
+            "cpu_seconds": 0.010264992999999834,
             "output_sha256": "dafbc7b5196f186a1ee44e4aaea086a3bf8882d410a357f0e75869600c3b1635",
             "receipt": {
               "frames": 96000,
@@ -4032,7 +4112,7 @@
               "peak": 0.30000001192092896,
               "unrepairable": false
             },
-            "wall_seconds": 0.015350721776485443
+            "wall_seconds": 0.0102632911875844
           },
           "bypass": {
             "engineering_pass": false,
@@ -4048,10 +4128,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.027129524000001126,
+              "cpu_seconds": 0.020463044999999624,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.013909748289734125,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.010679800529032946,
               "render": {
                 "capability": "audio.declick",
                 "detail": {
@@ -4090,7 +4170,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.02781949657946825
+              "wall_seconds": 0.02135960105806589
             },
             "score": {
               "engineering_pass": true,
@@ -4129,7 +4209,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.015492566999999013,
+            "cpu_seconds": 0.011927621999999971,
             "output_sha256": "54d635afe841b177a29fe9f2b0b4c61107ea651f5dd5b2eb232264bf252ce6bc",
             "receipt": {
               "frames": 96000,
@@ -4152,7 +4232,7 @@
               "peak": 0.30000001192092896,
               "unrepairable": false
             },
-            "wall_seconds": 0.016903375275433064
+            "wall_seconds": 0.011932503432035446
           },
           "bypass": {
             "engineering_pass": false,
@@ -4168,10 +4248,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.026971225000000487,
+              "cpu_seconds": 0.017582771999999025,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.014088694006204605,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.008790838066488504,
               "render": {
                 "capability": "audio.declick",
                 "detail": {
@@ -4210,7 +4290,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.02817738801240921
+              "wall_seconds": 0.01758167613297701
             },
             "score": {
               "engineering_pass": true,
@@ -4249,7 +4329,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.01581322899999904,
+            "cpu_seconds": 0.010105149999999341,
             "output_sha256": "2845c69e5a366438a6822c8fa9d32e04d6d2b641f79fc4b7170a565ca8a0cff1",
             "receipt": {
               "frames": 96000,
@@ -4272,7 +4352,7 @@
               "peak": 0.30000001192092896,
               "unrepairable": false
             },
-            "wall_seconds": 0.01952218171209097
+            "wall_seconds": 0.01011828612536192
           },
           "bypass": {
             "engineering_pass": false,
@@ -4288,10 +4368,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.027187376999998847,
+              "cpu_seconds": 0.016831756000000198,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.013920804020017385,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.008506988175213337,
               "render": {
                 "capability": "audio.declick",
                 "detail": {
@@ -4330,7 +4410,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.02784160804003477
+              "wall_seconds": 0.017013976350426674
             },
             "score": {
               "engineering_pass": true,
@@ -4369,7 +4449,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.015379440000000244,
+            "cpu_seconds": 0.016754308999999523,
             "output_sha256": "215503f03ae6540bd0a6c35b6f8ac3c5361612883bd9df848496b6eec32383cf",
             "receipt": {
               "frames": 96000,
@@ -4392,7 +4472,7 @@
               "peak": 0.30000001192092896,
               "unrepairable": false
             },
-            "wall_seconds": 0.015654101967811584
+            "wall_seconds": 0.016758589074015617
           },
           "bypass": {
             "engineering_pass": false,
@@ -4408,10 +4488,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.02671550300000014,
+              "cpu_seconds": 0.017190331000000114,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.013803771696984768,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.008594854734838009,
               "render": {
                 "capability": "audio.declick",
                 "detail": {
@@ -4450,7 +4530,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.027607543393969536
+              "wall_seconds": 0.017189709469676018
             },
             "score": {
               "engineering_pass": true,
@@ -4495,7 +4575,7 @@
       "rows": [
         {
           "baseline": {
-            "cpu_seconds": 0.0034045840000000993,
+            "cpu_seconds": 0.002170617000000874,
             "output_sha256": "4c3a38bad89e97ad2c459e15f1b07f5d7ce40c2963d2e95c1f0dc7c0aac08ee9",
             "receipt": {
               "masks": [],
@@ -4513,7 +4593,7 @@
               "outside_exact": true,
               "peak": 0.21020814776420593
             },
-            "wall_seconds": 0.0034794919192790985
+            "wall_seconds": 0.0021704863756895065
           },
           "bypass": {
             "engineering_pass": true,
@@ -4529,10 +4609,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.00644911500000056,
+              "cpu_seconds": 0.0033838890000001953,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.003326417412608862,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.0016913213767111301,
               "render": {
                 "frames": 96000,
                 "input_sha256": "4c3a38bad89e97ad2c459e15f1b07f5d7ce40c2963d2e95c1f0dc7c0aac08ee9",
@@ -4542,7 +4622,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.006652834825217724
+              "wall_seconds": 0.0033826427534222603
             },
             "score": {
               "engineering_pass": true,
@@ -4573,7 +4653,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.0034456330000001145,
+            "cpu_seconds": 0.0021692480000012893,
             "output_sha256": "8ad347f756c77846cc4910e96fc945c929a97863491deed9024251c4b8c63769",
             "receipt": {
               "masks": [],
@@ -4591,7 +4671,7 @@
               "outside_exact": true,
               "peak": 0.21775929629802704
             },
-            "wall_seconds": 0.003603321500122547
+            "wall_seconds": 0.002165628597140312
           },
           "bypass": {
             "engineering_pass": true,
@@ -4607,10 +4687,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.01693157899999953,
+              "cpu_seconds": 0.010695345000000245,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.008666672743856907,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.005347349215298891,
               "render": {
                 "capability": "audio.spectral.repair",
                 "detail": {
@@ -4634,7 +4714,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.017333345487713814
+              "wall_seconds": 0.010694698430597782
             },
             "score": {
               "engineering_pass": true,
@@ -4655,10 +4735,10 @@
           "oracle": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.010703261999999825,
+              "cpu_seconds": 0.006024501000000626,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.005623833741992712,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.0030089709907770157,
               "render": {
                 "capability": "audio.spectral.repair",
                 "detail": {
@@ -4682,7 +4762,7 @@
                 "run_status": "NOT_RUN",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.011247667483985424
+              "wall_seconds": 0.006017941981554031
             },
             "score": {
               "engineering_pass": true,
@@ -4708,7 +4788,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.03367726599999976,
+            "cpu_seconds": 0.024452695999999108,
             "output_sha256": "9b57910af1cef7f94c05e235bbc6d9f9955e052f46ce9443a429b10daa3bdfe5",
             "receipt": {
               "masks": [
@@ -4739,7 +4819,7 @@
               "outside_exact": true,
               "peak": 0.22477111220359802
             },
-            "wall_seconds": 0.03756355959922075
+            "wall_seconds": 0.024652371183037758
           },
           "bypass": {
             "engineering_pass": false,
@@ -4755,10 +4835,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.02932838599999954,
+              "cpu_seconds": 0.01966541200000016,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.01562431175261736,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.009891882538795471,
               "render": {
                 "capability": "audio.spectral.repair",
                 "detail": {
@@ -4789,7 +4869,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.03124862350523472
+              "wall_seconds": 0.019783765077590942
             },
             "score": {
               "engineering_pass": true,
@@ -4816,10 +4896,10 @@
           "oracle": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.023417864000000677,
+              "cpu_seconds": 0.014867863999999287,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.012557726819068193,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.00743456743657589,
               "render": {
                 "capability": "audio.spectral.repair",
                 "detail": {
@@ -4856,7 +4936,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.025115453638136387
+              "wall_seconds": 0.01486913487315178
             },
             "score": {
               "engineering_pass": true,
@@ -4894,7 +4974,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.03972093199999982,
+            "cpu_seconds": 0.025585391999999985,
             "output_sha256": "4b0936e2710c38b0a5d796fcdbcb7628cde40a76058558a2c77378b90c9eb2aa",
             "receipt": {
               "masks": [
@@ -4925,7 +5005,7 @@
               "outside_exact": true,
               "peak": 0.2312140315771103
             },
-            "wall_seconds": 0.042855613864958286
+            "wall_seconds": 0.025583481416106224
           },
           "bypass": {
             "engineering_pass": false,
@@ -4941,10 +5021,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.028625459000000575,
+              "cpu_seconds": 0.01798226000000014,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.016740464605391026,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.008990942034870386,
               "render": {
                 "capability": "audio.spectral.repair",
                 "detail": {
@@ -4975,7 +5055,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.03348092921078205
+              "wall_seconds": 0.017981884069740772
             },
             "score": {
               "engineering_pass": true,
@@ -5002,10 +5082,10 @@
           "oracle": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.023336119999999738,
+              "cpu_seconds": 0.014980330000000208,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.012002974282950163,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.007490132469683886,
               "render": {
                 "capability": "audio.spectral.repair",
                 "detail": {
@@ -5042,7 +5122,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.024005948565900326
+              "wall_seconds": 0.014980264939367771
             },
             "score": {
               "engineering_pass": true,
@@ -5080,7 +5160,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.011897306999999913,
+            "cpu_seconds": 0.009067812999999703,
             "output_sha256": "f06bc83beb9b89eb6390f693cbc020d728edccfef833b78995f728748e37376a",
             "receipt": {
               "abstain": "INSUFFICIENT_AR_CONTEXT",
@@ -5109,7 +5189,7 @@
               "outside_exact": true,
               "peak": 0.23706084489822388
             },
-            "wall_seconds": 0.012162982486188412
+            "wall_seconds": 0.009063269942998886
           },
           "bypass": {
             "engineering_pass": false,
@@ -5125,10 +5205,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.029833784999999224,
+              "cpu_seconds": 0.019302870000000638,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.016662229783833027,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.009712391532957554,
               "render": {
                 "capability": "audio.spectral.repair",
                 "detail": {
@@ -5159,7 +5239,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.033324459567666054
+              "wall_seconds": 0.019424783065915108
             },
             "score": {
               "engineering_pass": true,
@@ -5186,10 +5266,10 @@
           "oracle": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.022893682000001192,
+              "cpu_seconds": 0.014947857999999314,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.011649829801172018,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.007498467341065407,
               "render": {
                 "capability": "audio.spectral.repair",
                 "detail": {
@@ -5226,7 +5306,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.023299659602344036
+              "wall_seconds": 0.014996934682130814
             },
             "score": {
               "engineering_pass": true,
@@ -5264,7 +5344,7 @@
         },
         {
           "baseline": {
-            "cpu_seconds": 0.03991365999999985,
+            "cpu_seconds": 0.02554827500000023,
             "output_sha256": "fbad850d5c98b0d6cefbeb3263876210716c707ec1591e1621848a01597d8c90",
             "receipt": {
               "masks": [
@@ -5295,7 +5375,7 @@
               "outside_exact": true,
               "peak": 0.24228684604167938
             },
-            "wall_seconds": 0.04079124890267849
+            "wall_seconds": 0.025618419982492924
           },
           "bypass": {
             "engineering_pass": false,
@@ -5311,10 +5391,10 @@
           "candidate": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.029006345000000877,
+              "cpu_seconds": 0.01823348499999966,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.014763173181563616,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.00911687919870019,
               "render": {
                 "capability": "audio.spectral.repair",
                 "detail": {
@@ -5345,7 +5425,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.02952634636312723
+              "wall_seconds": 0.01823375839740038
             },
             "score": {
               "engineering_pass": true,
@@ -5372,10 +5452,10 @@
           "oracle": {
             "receipt": {
               "cleanup": "IN_MEMORY_NO_ARTIFACT_WRITES",
-              "cpu_seconds": 0.02325051699999925,
+              "cpu_seconds": 0.015722365000000238,
               "input_duration_seconds": 2.0,
-              "peak_rss_bytes": 162746368,
-              "real_time_factor": 0.0136054502800107,
+              "peak_rss_bytes": 164892672,
+              "real_time_factor": 0.007882182486355305,
               "render": {
                 "capability": "audio.spectral.repair",
                 "detail": {
@@ -5412,7 +5492,7 @@
                 "run_status": "RENDERED",
                 "scope": "R42_C02_L1_SYNTHETIC_ONLY"
               },
-              "wall_seconds": 0.0272109005600214
+              "wall_seconds": 0.01576436497271061
             },
             "score": {
               "engineering_pass": true,
