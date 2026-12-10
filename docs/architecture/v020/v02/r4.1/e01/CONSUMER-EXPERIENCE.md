@@ -32,3 +32,14 @@ canonical index so legacy fragment-only pins cannot accidentally authorize new
 consumer decisions; one service means transport parity tests can compare exact JSON;
 an explicit negative execute path is valuable but does not validate actual runner
 performance, cleanup or professional quality. Preserve historical negative evidence.
+
+## Focused independent HOLD response
+
+Review #431/7592207081: direct state and nested plan state must share one transport
+decision function. REJECTED means CLI exit 2 and MCP isError true, including
+check/evaluate; the SDK diagnostic body remains unchanged. Expected BLOCKED,
+NO_CHANGE and EVALUATION_ONLY are structured decisions, not transport errors.
+No change to current rights or historical quality. Reject nonfinite JSON numeric
+overflow during decoding, not only named NaN/Infinity tokens. Invalid JSON-RPC ID
+must be null in an error reply; subsequent valid requests must still work.
+Test actual subprocess transport, not just internal return dictionaries.

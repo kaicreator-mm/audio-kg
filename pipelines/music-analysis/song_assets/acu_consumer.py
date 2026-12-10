@@ -2,6 +2,7 @@
 import argparse
 import copy
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -35,7 +36,11 @@ def _pairs(items):
 def decode(raw):
     need(type(raw) is bytes and len(raw)<=MAX_MESSAGE,"request byte bound")
     def bad_constant(_):raise ValueError("non-finite JSON")
-    return json.loads(raw,object_pairs_hook=_pairs,parse_constant=bad_constant)
+    def finite_float(token):
+        value=float(token)
+        need(math.isfinite(value),"non-finite JSON number")
+        return value
+    return json.loads(raw,object_pairs_hook=_pairs,parse_constant=bad_constant,parse_float=finite_float)
 
 def read(root,relative):
     p=root/relative
@@ -65,6 +70,17 @@ def error(message):
 def _answer(operation,value):
     return dict(format=FORMAT,operation=operation,result=value,execution_authority=False,
                 production_adoption=False,publication=False)
+
+def decision_state(response):
+    """Shared transport decision; expected BLOCKED/NO_CHANGE are not errors."""
+    result=response["result"]
+    if "state" in result:
+        return result["state"]
+    plan=result.get("plan")
+    return plan.get("state") if type(plan) is dict else None
+
+def rejected(response):
+    return decision_state(response)=="REJECTED"
 
 class Consumer:
     """One explicit bounded operation seam for SDK, CLI, and local MCP."""
@@ -153,7 +169,8 @@ class Stdio:
 
     def handle(self,msg):
         def reply(result=None,code=None,reason=None):
-            out={"jsonrpc":"2.0","id":msg.get("id") if type(msg) is dict else None}
+            rid=msg.get("id") if type(msg) is dict else None
+            out={"jsonrpc":"2.0","id":rid if type(rid) in (str,int) else None}
             if code is None:out["result"]=result
             else:out["error"]={"code":code,"message":reason}
             return out
@@ -184,7 +201,7 @@ class Stdio:
             if set(params)-{"name","arguments","_meta"} or type(params.get("name")) is not str or params["name"] not in OPERATIONS:
                 return reply(code=-32602,reason="Invalid tool call")
             value=self.consumer.call(params["name"],params.get("arguments",{}))
-            err=value.get("result",{}).get("state")=="REJECTED"
+            err=rejected(value)
             return reply(dict(content=[dict(type="text",text=dumps(value))],isError=err))
         return reply(code=-32601,reason="Method not found")
 
@@ -217,6 +234,6 @@ def main(argv=None):
     try:args=decode(sys.stdin.buffer.read(MAX_MESSAGE+1))
     except (ValueError,UnicodeError,RecursionError):print(dumps(_answer(z.operation,error("invalid JSON or byte bound"))));return 2
     result=c.call(z.operation,args);print(dumps(result))
-    return 2 if result["result"].get("state")=="REJECTED" else 0
+    return 2 if rejected(result) else 0
 
 if __name__=="__main__":raise SystemExit(main())

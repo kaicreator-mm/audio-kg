@@ -136,4 +136,61 @@ class Tests(unittest.TestCase):
         bad=copy.deepcopy(base);bad["records"][t.CAP]=frag["records"][-1]
         with self.assertRaises(ValueError):fn(bad,frag,registry.sha(registry.canonical(bad)))
 
+    def mcp_calls(self,calls):
+        msgs=[dict(jsonrpc="2.0",id=1,method="initialize",params={"protocolVersion":c.PROTOCOL,"capabilities":{},"clientInfo":{"name":"focused-test","version":"1"}}),
+              dict(jsonrpc="2.0",method="notifications/initialized")]
+        for i,(n,args) in enumerate(calls,2):
+            msgs.append(dict(jsonrpc="2.0",id=i,method="tools/call",params={"name":n,"arguments":args}))
+        p=subprocess.run([sys.executable,str(SCRIPT),"--root",str(ROOT),"mcp"],
+                         input="\n".join(c.dumps(x) for x in msgs)+"\n",capture_output=True,text=True,timeout=12)
+        self.assertEqual(p.returncode,0,p.stderr)
+        res=[json.loads(line) for line in p.stdout.splitlines()]
+        self.assertEqual(len(res),len(calls)+1)
+        return [r["result"] for r in res[1:]]
+
+    def test_rejection_state_all_decision_transports(self):
+        stale=self.request();stale["request"]["registry_sha256"]=self.legacy._index_sha
+        wrong=self.request();wrong["route"]="atempo"
+        resource=self.request();resource["request"]["resources"]["cpu_threads"]=2
+        unknown=self.request();unknown["source_sha256"]="0"*64
+        calls=[(n,q) for q in (stale,wrong,resource,unknown) for n in ("check","plan","execute","evaluate")]
+        for (n,q),m in zip(calls,self.mcp_calls(calls)):
+            sdk=self.api.call(n,q);code,cli=self.cli(n,q)
+            self.assertEqual(c.decision_state(sdk),"REJECTED",(n,q))
+            self.assertEqual((code,m["isError"]),(2,True))
+            self.assertEqual(sdk,cli)
+            self.assertEqual(sdk,json.loads(m["content"][0]["text"]))
+
+    def test_expected_decision_states_not_transport_errors(self):
+        q=self.request();denied=self.request();denied["request"]["authority_ref"]="unknown"
+        calls=[(n,{}) for n in ("check","plan","execute","evaluate")]+[(n,q) for n in ("check","plan","execute","evaluate")]+[(n,denied) for n in ("check","plan","execute","evaluate")]
+        expected=["NO_CHANGE"]*4+["EVALUATION_ONLY","EVALUATION_ONLY","BLOCKED","EVALUATION_ONLY"]+["BLOCKED"]*4
+        for (n,args),state,m in zip(calls,expected,self.mcp_calls(calls)):
+            sdk=self.api.call(n,args);code,cli=self.cli(n,args)
+            self.assertEqual(c.decision_state(sdk),state,(n,args))
+            self.assertEqual((code,m["isError"]),(0,False))
+            self.assertEqual(sdk,cli)
+            self.assertEqual(sdk,json.loads(m["content"][0]["text"]))
+
+    def test_nonfinite_and_invalid_id_continuation(self):
+        for raw in (b'{"id":1e999}',b'{"nested":[-1e999]}',b'{"x":NaN}'):
+            with self.assertRaises(ValueError):c.decode(raw)
+        self.assertEqual(c.decode(b'{"x":1e2}')["x"],100.0)
+        lines=['{"jsonrpc":"2.0","id":1e999,"method":"ping"}',
+               '{"jsonrpc":"2.0","id":3,"method":"ping"}',
+               '{"jsonrpc":"2.0","id":1.5,"method":"ping"}',
+               '{"jsonrpc":"2.0","id":4,"method":"ping"}',
+               '{"jsonrpc":"2.0","id":true,"method":"ping"}',
+               '{"jsonrpc":"2.0","id":"ok","method":"ping"}']
+        p=subprocess.run([sys.executable,str(SCRIPT),"--root",str(ROOT),"mcp"],
+                         input="\n".join(lines)+"\n",capture_output=True,text=True,timeout=12)
+        self.assertEqual(p.returncode,0,p.stderr)
+        r=[json.loads(line) for line in p.stdout.splitlines()]
+        self.assertEqual(len(r),6)
+        self.assertEqual((r[0]["id"],r[0]["error"]["code"]),(None,-32700))
+        self.assertEqual((r[2]["id"],r[2]["error"]["code"]),(None,-32600))
+        self.assertEqual((r[4]["id"],r[4]["error"]["code"]),(None,-32600))
+        self.assertEqual([r[i]["id"] for i in (1,3,5)],[3,4,"ok"])
+        self.assertTrue(all(r[i]["result"]=={} for i in (1,3,5)))
+
 if __name__=="__main__":unittest.main()
