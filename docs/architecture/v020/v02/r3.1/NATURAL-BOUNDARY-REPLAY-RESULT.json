@@ -1,0 +1,108 @@
+{
+  "format": "audio-kg-r31-boundary-evaluation-receipt/1",
+  "scope": "CONSTRUCTED_FEATURE_CELL_SEQUENCE_DEV_REPLAY_ONLY",
+  "consumed_experience": [
+    "X23",
+    "X24",
+    "X20",
+    "X37"
+  ],
+  "prereg": "#376/7574818820",
+  "tested": {
+    "head": "5d59d5f0dd4c39e9cf8cd7c5c43357349eccdeee",
+    "tree": "8d86a7e4be035767d3d39ada4759350036fc9e3f",
+    "job": "job_01M9F2NWZN00T3ED9TW0T8R5M2",
+    "exit": 0,
+    "new_tests": 9,
+    "passed": 9,
+    "private_file": "v02-r3-cpu-models-376-7546381358/r31-boundary-replay-5d59d5f0.json",
+    "source_sha256": "655fa6c56a128fd9e254b030ca937f5195bb73c6b0d56c786d2a4310d1395509",
+    "result_sha256": "4a804aa7217b1fb09f121bc36c6b86aa2592bb0d462d760d068c0ed51a0525a1",
+    "result_bytes": 36389,
+    "source_readback": "same job sha256sum/stat match"
+  },
+  "actual": {
+    "cases": 24,
+    "reference_boundaries": 96,
+    "clock_cell_ms": 64,
+    "summary": {
+      "framewise": {
+        "1": {
+          "tp": 91,
+          "fp": 72,
+          "fn": 5,
+          "reference": 96,
+          "predicted": 163,
+          "f1": 0.7027027027027027,
+          "matched_mae_cells": 0.03296703296703297
+        },
+        "2": {
+          "tp": 91,
+          "fp": 72,
+          "fn": 5,
+          "reference": 96,
+          "predicted": 163,
+          "f1": 0.7027027027027027,
+          "matched_mae_cells": 0.03296703296703297
+        }
+      },
+      "equal": {
+        "1": {
+          "tp": 54,
+          "fp": 42,
+          "fn": 42,
+          "reference": 96,
+          "predicted": 96,
+          "f1": 0.5625,
+          "matched_mae_cells": 0.6666666666666666
+        },
+        "2": {
+          "tp": 84,
+          "fp": 12,
+          "fn": 12,
+          "reference": 96,
+          "predicted": 96,
+          "f1": 0.875,
+          "matched_mae_cells": 1.1428571428571428
+        }
+      },
+      "hsmm": {
+        "1": {
+          "tp": 83,
+          "fp": 13,
+          "fn": 13,
+          "reference": 96,
+          "predicted": 96,
+          "f1": 0.8645833333333334,
+          "matched_mae_cells": 0.024096385542168676
+        },
+        "2": {
+          "tp": 88,
+          "fp": 8,
+          "fn": 8,
+          "reference": 96,
+          "predicted": 96,
+          "f1": 0.9166666666666666,
+          "matched_mae_cells": 0.13636363636363635
+        }
+      }
+    },
+    "cpu_seconds": 0.0020662369999999985,
+    "natural_audio_runs": 0
+  },
+  "method": "Strict HTK mono parser retains integer 100ns times, rational audio support bound and full/partial coverage, rejects gap/overlap/out-of-range. Ordered one-to-one boundary matching maximizes match count then minimizes total absolute error; reports FP/FN and conditional matched errors. Replay prior exact constructed cell sequence, internal unlabeled boundaries only, tolerances1/2 cells. For future actual audio use exact common clock via rational conversion or integer LCM, only score verified covered interior; never silently round or treat missing coverage as silence. Parser does not establish label correctness.",
+  "findings": [
+    "At 64ms: framewise91TP/72FP/5FN F1=.7027; equal54/42/42 .5625; HSMM83/13/13 .8646. At128ms framewise91/72/5 unchanged; equal84/12/12 .875; HSMM88/8/8 .9167. The old ordinal-boundary scoring excluded most framewise cases; the new event comparison exposes extra boundaries without deleting them.",
+    "Framewise and HSMM use different information: HSMM and equal receive known sequence, framewise does not. Matched-only MAE ignores missed boundaries and cannot rank alone. Same-label boundaries are retained by parser; historical framewise replay derives label-change boundaries, not independent rearticulation evidence.",
+    "PJS metadata indicates feasible human-relabel candidate with CC BY-SA audio and labels; exact audio archive and actual label bytes not acquired or validated. No new natural phone reference or production qualification."
+  ],
+  "limitations": [
+    "The 24 sequences are reused constructed feature cells from earlier 30 sustained vowel recordings; not natural transitions, independent samples or new acoustic processing. No natural phone recognition, phonetic labels or timing accuracy, no Burmese claim.",
+    "Parser and scorer tests only; no actual PJS data, no qualification of annotation truth, no integration with production or new external model. Future audio/label clock mapping and covered-range evaluation still require actual verification.",
+    "Nine new distinct source tests, 198 source-verified +21 isolated-only=219 distinct; not full-suite rerun. No GPU, provider, new audio downloads, training, PCM, adoption or task closure."
+  ],
+  "acceptedClaims": 0,
+  "gpu": false,
+  "provider_calls": 0,
+  "production_adoption": false
+}
