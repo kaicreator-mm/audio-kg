@@ -64,6 +64,20 @@
     },
     "precedent_chain": ["#408@7589985209", "#408@7590417027", "#408@7591055477"]
   },
+  "focused_repair": {
+    "pack": "#407@7596673269",
+    "claim_generation": 2,
+    "claim_ref": "#407@7596915137",
+    "predecessor_terminal_release": "#407@7596893071",
+    "predecessor_head": "1c7cc28339d534cbeac8810aad453b82a7939042",
+    "predecessor_tree": "8fffdb7b88fd9622f09cce9f66452e9c6e4af5bd",
+    "p1_refs": ["#407@7596593588", "#402@7596594943"],
+    "p1_01_fix": "every gate bound to its full reviewed semantic field set (metric/op/value plus unit/stat/scope/semantics/measure where present) by exact frozen contract in the validator, not candidate-derived; unit/stat/scope changes are threshold changes and fail closed",
+    "p1_02_fix": "family reference roles, structured control identities with roles, and per-unit six-fixture applicability frozen exactly; truth leakage, empty/missing/duplicate controls, clean/adverse role changes and applicability corruption fail closed",
+    "truepeak_semantics": "independent >=4x oversampled OUTPUT dBTP <= requested ceiling + 0.1dB; not sample peak and not meter discrepancy",
+    "new_control_identities": ["identity_no_change_fixtures", "formant_boundary_shift_fixtures", "sweep_edge_cases_fixtures", "severe_degradation_boundary_fixtures", "room_mismatch_boundary_fixtures", "plosive_consonant_event_fixtures"],
+    "scope_note": "exact executable fixture recipes, actual runner, comparator version and signal results deferred to separately admitted owning producer task pack; lists describe controls, not executed audio"
+  },
   "material_ledger": {
     "status": "HISTORICAL_RECEIPTS_ONLY_NO_AVAILABILITY_CLAIM",
     "rights_authority": "#376@7575165087",
@@ -167,12 +181,22 @@
         "source": "#407@7592656384 B01; FRONTIER-LANES F06 baseline"
       },
       "bypass": "SAME_INPUT_IMMUTABLE",
-      "synthetic_controls": [
-        "deterministic_pitch_shift_sweep_fixtures",
-        "vibrato_and_glide_parameterized_fixtures",
-        "note_event_grid_fixtures_with_known_targets",
-        "same_input_bypass_pair",
-        "matched_renderer_reference_pair"
+      "reference_roles": {
+        "route": "TARGET_CONDITIONED_AND_REFERENCE_FREE",
+        "input": "eligible_vocal_clip",
+        "reference": "independent_note_event_labels",
+        "target": "explicit_or_inferred_note_target",
+        "withheld_scoring_truth": "NONE",
+        "evaluator": "CANDIDATE_INDEPENDENT",
+        "given_reference_is_withheld_truth": false
+      },
+      "controls": [
+        {"name": "deterministic_pitch_shift_sweep_fixtures", "role": "ADVERSE_BOUNDARY"},
+        {"name": "vibrato_and_glide_parameterized_fixtures", "role": "ADVERSE_BOUNDARY"},
+        {"name": "note_event_grid_fixtures_with_known_targets", "role": "KNOWN_TARGET_POSITIVE"},
+        {"name": "same_input_bypass_pair", "role": "CLEAN_NO_CHANGE"},
+        {"name": "identity_no_change_fixtures", "role": "CLEAN_NO_CHANGE"},
+        {"name": "matched_renderer_reference_pair", "role": "COMPARATOR_PAIR"}
       ],
       "independent_reference_isolation": "independent note-event labels and candidate-independent evaluator; blind route not claimed; X40/X41 negatives retained; discrete note classification precision never promoted to final quality",
       "listening": {
@@ -186,6 +210,8 @@
           "inventory_gate": "known/natural targets; pitch error and artifacts; compare bypass and mature baseline",
           "natural_reference_required": false,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["deterministic_pitch_shift_sweep_fixtures", "vibrato_and_glide_parameterized_fixtures", "note_event_grid_fixtures_with_known_targets", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "known_requested_shift_median_abs_error", "stat": "median", "op": "<=", "value": 15, "unit": "cents"},
             {"metric": "known_requested_shift_p95_abs_error", "stat": "p95", "op": "<=", "value": 35, "unit": "cents"},
@@ -197,6 +223,8 @@
           "inventory_gate": "independent note targets; target selection and drift; abstain ambiguous",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["note_event_grid_fixtures_with_known_targets", "deterministic_pitch_shift_sweep_fixtures", "vibrato_and_glide_parameterized_fixtures", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "explicit_target_median_abs_error", "stat": "median", "op": "<=", "value": 12, "unit": "cents"},
             {"metric": "natural_target_selection_correct_match", "stat": "rate", "op": ">=", "value": 80, "unit": "percent", "scope": "independent_note_events_within_50c_note_tolerance"},
@@ -209,6 +237,8 @@
           "inventory_gate": "preserve vibrato/portamento, voiced/unvoiced and consonants; real paired and listening",
           "natural_reference_required": true,
           "listening_required": true,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["vibrato_and_glide_parameterized_fixtures", "deterministic_pitch_shift_sweep_fixtures", "note_event_grid_fixtures_with_known_targets", "same_input_bypass_pair", "identity_no_change_fixtures", "matched_renderer_reference_pair"],
           "gates": [
             {"metric": "centered_contour_rmse_delta_vs_before", "stat": "rmse", "op": "<=", "value": 0.5, "unit": "cents", "scope": "fixed_control_and_real_paired_observations"},
             {"metric": "protected_consonant_voicing_failures", "op": "==", "value": "REPORTED"},
@@ -234,14 +264,25 @@
         "source": "#407@7592656384 B02; FRONTIER-LANES F07 baseline"
       },
       "bypass": "SAME_INPUT_IMMUTABLE",
-      "synthetic_controls": [
-        "known_resonator_reference_fixtures",
-        "equal_information_X41_control",
-        "full_bin_same_solver_ablation",
-        "harmonic_driven_signal_change_assertion",
-        "same_input_bypass_pair"
+      "reference_roles": {
+        "route": "REFERENCE_CONDITIONED",
+        "input": "shifted_or_degraded_vocal_source",
+        "given_reference": "aligned_reference_not_withheld_truth",
+        "withheld_scoring_truth": "independent_formant_phoneme_identity_labels",
+        "blind_route": "HOLD_NOT_SELECTED",
+        "blind_clean_access": false,
+        "withheld_truth_used_as_candidate_input": false
+      },
+      "controls": [
+        {"name": "known_resonator_reference_fixtures", "role": "KNOWN_TARGET_POSITIVE"},
+        {"name": "equal_information_X41_control", "role": "NEGATIVE_CONTROL"},
+        {"name": "full_bin_same_solver_ablation", "role": "COMPARATOR_PAIR"},
+        {"name": "harmonic_driven_signal_change_assertion", "role": "ADVERSE_BOUNDARY"},
+        {"name": "formant_boundary_shift_fixtures", "role": "ADVERSE_BOUNDARY"},
+        {"name": "same_input_bypass_pair", "role": "CLEAN_NO_CHANGE"},
+        {"name": "identity_no_change_fixtures", "role": "CLEAN_NO_CHANGE"}
       ],
-      "independent_reference_isolation": "F01 role contract REFERENCE_CONDITIONED with blind route HELD_NOT_SELECTED; given reference never treated as withheld truth; blind clean access false; independent formant/phoneme/identity labels scored separately from spectral-envelope proxies; spectral-envelope proxy or speaker embedding never equated to identity alone",
+      "independent_reference_isolation": "F01 role contract REFERENCE_CONDITIONED with blind route HELD_NOT_SELECTED; given reference never treated as withheld truth; blind clean access false; withheld scoring truth never used as candidate input; independent formant/phoneme/identity labels scored separately from spectral-envelope proxies; spectral-envelope proxy or speaker embedding never equated to identity alone",
       "listening": {
         "required": true,
         "explicit_unit_gates": ["vocal.timbre.restore"],
@@ -253,6 +294,8 @@
           "inventory_gate": "independent formant targets, identity, artifacts, language",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["known_resonator_reference_fixtures", "formant_boundary_shift_fixtures", "harmonic_driven_signal_change_assertion", "same_input_bypass_pair", "identity_no_change_fixtures", "full_bin_same_solver_ablation"],
           "gates": [
             {"metric": "relative_formant_displacement_error", "stat": "median", "op": "<=", "value": 10, "unit": "percent", "scope": "known_resonator_or_reference"},
             {"metric": "unrequested_f0_median_shift", "stat": "median", "op": "<=", "value": 15, "unit": "cents", "semantics": "MUST_NOT_EXCEED"}
@@ -263,6 +306,8 @@
           "inventory_gate": "reference and perceptual identity, no arbitrary clean truth",
           "natural_reference_required": true,
           "listening_required": true,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["known_resonator_reference_fixtures", "harmonic_driven_signal_change_assertion", "formant_boundary_shift_fixtures", "equal_information_X41_control", "full_bin_same_solver_ablation", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "neutral_warp_residual", "op": "<=", "value": 3, "unit": "dB", "scope": "bounded"},
             {"metric": "paired_restoration_benefit_vs_bypass", "stat": "reduction", "op": ">=", "value": 10, "unit": "percent", "scope": "prespecified_envelope_or_formant_error_independently_measurable"},
@@ -290,12 +335,21 @@
         "source": "#407@7592656384 B03; FRONTIER-LANES F08 baseline"
       },
       "bypass": "SAME_INPUT_IMMUTABLE",
-      "synthetic_controls": [
-        "synthetic_anchor_map_fixtures_with_known_events",
-        "plus_minus_40ms_fixed_offset_placements_historical",
-        "wsola_and_atempo_comparator_pair",
-        "padding_crop_and_junction_cases",
-        "X47_failure_replay"
+      "reference_roles": {
+        "route": "MAP_CONDITIONED",
+        "input": "vocal_clip_with_anchor_map",
+        "reference": "independent_output_event_labels",
+        "nominal_clock_map": "not_observed_acoustic_event",
+        "withheld_scoring_truth": "NONE"
+      },
+      "controls": [
+        {"name": "synthetic_anchor_map_fixtures_with_known_events", "role": "KNOWN_TARGET_POSITIVE"},
+        {"name": "plus_minus_40ms_fixed_offset_placements_historical", "role": "ADVERSE_BOUNDARY"},
+        {"name": "padding_crop_and_junction_cases", "role": "ADVERSE_BOUNDARY"},
+        {"name": "wsola_and_atempo_comparator_pair", "role": "COMPARATOR_PAIR"},
+        {"name": "X47_failure_replay", "role": "HISTORICAL_REPLAY"},
+        {"name": "same_input_bypass_pair", "role": "CLEAN_NO_CHANGE"},
+        {"name": "identity_no_change_fixtures", "role": "CLEAN_NO_CHANGE"}
       ],
       "independent_reference_isolation": "actual independent output-event labels required; nominal source-anchor clock map never treated as measured output event; multi-anchor maps and local geometry scored on observed events",
       "listening": {
@@ -309,6 +363,8 @@
           "inventory_gate": "independent output event timing, multi-anchor maps, local geometry and full duration",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["synthetic_anchor_map_fixtures_with_known_events", "plus_minus_40ms_fixed_offset_placements_historical", "padding_crop_and_junction_cases", "wsola_and_atempo_comparator_pair", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "requested_output_event_median_error", "stat": "median", "op": "<=", "value": 20, "unit": "ms"},
             {"metric": "requested_output_event_p95_error", "stat": "p95", "op": "<=", "value": 50, "unit": "ms"},
@@ -321,6 +377,8 @@
           "inventory_gate": "consonant/transient integrity and junction artifacts, real listening",
           "natural_reference_required": true,
           "listening_required": true,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["padding_crop_and_junction_cases", "plus_minus_40ms_fixed_offset_placements_historical", "synthetic_anchor_map_fixtures_with_known_events", "X47_failure_replay", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "protected_onset_consonant_displacement", "stat": "median", "op": "<=", "value": 20, "unit": "ms", "scope": "relative_intended_map"},
             {"metric": "audible_junction", "op": "==", "value": "NO_SEVERE"},
@@ -347,15 +405,26 @@
         "source": "#407@7592656384 C01; FRONTIER-LANES F11 baseline"
       },
       "bypass": "SAME_INPUT_IMMUTABLE",
-      "synthetic_controls": [
-        "predeclared_supported_sweep_fixtures",
-        "calibrated_gain_step_fixtures",
-        "known_sibilant_and_non_sibilant_event_fixtures",
-        "oversampled_truepeak_meter_reference_fixtures",
-        "over_and_sub_ceiling_fixtures",
-        "breath_and_phoneme_negative_fixtures"
+      "reference_roles": {
+        "route": "PARAMETER_CONDITIONED",
+        "input": "vocal_or_program_clip",
+        "reference": "independent_event_labels_or_oversampled_truepeak_meter",
+        "sample_clamp": "not_true_peak",
+        "withheld_scoring_truth": "NONE"
+      },
+      "controls": [
+        {"name": "predeclared_supported_sweep_fixtures", "role": "KNOWN_TARGET_POSITIVE"},
+        {"name": "sweep_edge_cases_fixtures", "role": "ADVERSE_BOUNDARY"},
+        {"name": "over_and_sub_ceiling_fixtures", "role": "ADVERSE_BOUNDARY"},
+        {"name": "calibrated_gain_step_fixtures", "role": "KNOWN_TARGET_POSITIVE"},
+        {"name": "known_sibilant_and_non_sibilant_event_fixtures", "role": "KNOWN_TARGET_POSITIVE"},
+        {"name": "plosive_consonant_event_fixtures", "role": "KNOWN_TARGET_POSITIVE"},
+        {"name": "breath_and_phoneme_negative_fixtures", "role": "NEGATIVE_CONTROL"},
+        {"name": "oversampled_truepeak_meter_reference_fixtures", "role": "COMPARATOR_PAIR"},
+        {"name": "same_input_bypass_pair", "role": "CLEAN_NO_CHANGE"},
+        {"name": "identity_no_change_fixtures", "role": "CLEAN_NO_CHANGE"}
       ],
-      "independent_reference_isolation": "independent oversampled true-peak measurement and independent event labels for deess/deplosive/breath; limiter interventions counted as actual interventions; numeric step/response tolerances apply only to declared in-scope settled windows",
+      "independent_reference_isolation": "independent oversampled true-peak measurement and independent event labels for deess/deplosive/breath; limiter interventions counted as actual interventions; numeric step/response tolerances apply only to declared in-scope settled windows; sample clamp never presented as true peak",
       "listening": {
         "required": true,
         "explicit_unit_gates": ["vocal.eq.dynamic", "vocal.dynamics.compress"],
@@ -367,6 +436,8 @@
           "inventory_gate": "multiband parametric response, gain/phase stability, editable units",
           "natural_reference_required": false,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["predeclared_supported_sweep_fixtures", "sweep_edge_cases_fixtures", "over_and_sub_ceiling_fixtures", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "target_response_max_error", "stat": "max", "op": "<=", "value": 1, "unit": "dB", "scope": "predeclared_supported_sweep"},
             {"metric": "gain_stability", "op": "==", "value": "STABLE_BOUNDED"}
@@ -377,6 +448,8 @@
           "inventory_gate": "frequency selective dynamic control, attack/release, listening",
           "natural_reference_required": false,
           "listening_required": true,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["calibrated_gain_step_fixtures", "sweep_edge_cases_fixtures", "over_and_sub_ceiling_fixtures", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "active_band_gain_target_error", "stat": "measured", "op": "<=", "value": 1, "unit": "dB"},
             {"metric": "attack_release_time_error", "stat": "measured", "op": "<=", "value": 20, "unit": "percent", "scope": "specified_time_on_calibrated_steps"},
@@ -388,6 +461,8 @@
           "inventory_gate": "threshold/ratio/knee/attack/release, level matched, transient preservation",
           "natural_reference_required": false,
           "listening_required": true,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["calibrated_gain_step_fixtures", "over_and_sub_ceiling_fixtures", "sweep_edge_cases_fixtures", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "settled_gain_error", "op": "<=", "value": 1, "unit": "dB"},
             {"metric": "envelope_time_error", "op": "<=", "value": 20, "unit": "percent", "scope": "target"},
@@ -399,6 +474,8 @@
           "inventory_gate": "phonetic sibilance discrimination and non-sibilant preservation",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["known_sibilant_and_non_sibilant_event_fixtures", "breath_and_phoneme_negative_fixtures", "sweep_edge_cases_fixtures", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "event_precision", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
             {"metric": "event_recall", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
@@ -410,8 +487,10 @@
           "inventory_gate": "independent true-peak reference, latency, overshoot, distortion",
           "natural_reference_required": false,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["over_and_sub_ceiling_fixtures", "sweep_edge_cases_fixtures", "oversampled_truepeak_meter_reference_fixtures", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
-            {"metric": "truepeak_measurement_error", "stat": "independent_4x_oversampled", "op": "<=", "value": 0.1, "unit": "dB", "scope": "requested_dbtp_ceiling_plus"},
+            {"metric": "truepeak_measurement_error", "stat": "independent_4x_oversampled", "measure": "OUTPUT_DBTP", "op": "<=", "value": 0.1, "unit": "dB", "scope": "requested_ceiling_plus_0.1db_not_sample_peak_not_meter_discrepancy"},
             {"metric": "over_ceiling_intervention", "op": "==", "value": "POSITIVE_ACTUAL"},
             {"metric": "sub_ceiling", "op": "==", "value": "IDENTITY"},
             {"metric": "latency", "op": "==", "value": "DOCUMENTED"}
@@ -422,6 +501,8 @@
           "inventory_gate": "detection precision/recall, consonant/low-frequency preservation",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["plosive_consonant_event_fixtures", "breath_and_phoneme_negative_fixtures", "sweep_edge_cases_fixtures", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "event_precision", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
             {"metric": "event_recall", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
@@ -433,6 +514,8 @@
           "inventory_gate": "breath vs phoneme distinction, intentional expression retention",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["breath_and_phoneme_negative_fixtures", "plosive_consonant_event_fixtures", "sweep_edge_cases_fixtures", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "event_precision", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
             {"metric": "event_recall", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
@@ -459,13 +542,23 @@
         "source": "#407@7592656384 C02; FRONTIER-LANES F09 baseline"
       },
       "bypass": "SAME_INPUT_IMMUTABLE",
-      "synthetic_controls": [
-        "known_injection_matrix_9_cases_historical",
-        "deterministic_noise_clipping_and_click_fixtures",
-        "clean_no_change_controls",
-        "oracle_vs_estimated_mask_ablation",
-        "fixed_AR_and_spectral_interpolation_comparator_pair",
-        "X44_replay"
+      "reference_roles": {
+        "route": "MASK_OR_DETECTION_CONDITIONED",
+        "input": "degraded_clip",
+        "reference": "independent_per_defect_labels_and_clean_truth",
+        "oracle_masks": "separate_from_estimated",
+        "generated_content_is_original_truth": false,
+        "withheld_scoring_truth": "NONE"
+      },
+      "controls": [
+        {"name": "known_injection_matrix_9_cases_historical", "role": "HISTORICAL_REPLAY"},
+        {"name": "deterministic_noise_clipping_and_click_fixtures", "role": "KNOWN_TARGET_POSITIVE"},
+        {"name": "severe_degradation_boundary_fixtures", "role": "ADVERSE_BOUNDARY"},
+        {"name": "clean_no_change_controls", "role": "CLEAN_NO_CHANGE"},
+        {"name": "identity_no_change_fixtures", "role": "CLEAN_NO_CHANGE"},
+        {"name": "oracle_vs_estimated_mask_ablation", "role": "COMPARATOR_PAIR"},
+        {"name": "fixed_AR_and_spectral_interpolation_comparator_pair", "role": "COMPARATOR_PAIR"},
+        {"name": "X44_replay", "role": "HISTORICAL_REPLAY"}
       ],
       "independent_reference_isolation": "independent per-defect labels and clean masks; oracle vs estimated masks separated; no reference leakage into candidates; actual unknown defects separately labelled and never scored as known; generated content never counted as original truth; unrepairable cases abstain, not silently replaced",
       "listening": {
@@ -479,6 +572,8 @@
           "inventory_gate": "independent damage reference, false-positive control and clean bypass",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["known_injection_matrix_9_cases_historical", "severe_degradation_boundary_fixtures", "clean_no_change_controls", "identity_no_change_fixtures", "X44_replay", "fixed_AR_and_spectral_interpolation_comparator_pair"],
           "gates": [
             {"metric": "per_defect_event_precision", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
             {"metric": "per_defect_event_recall", "stat": "independent", "op": ">=", "value": 0.8, "unit": "ratio"},
@@ -490,6 +585,8 @@
           "inventory_gate": "real stationary/nonstationary noise, clean preservation, music suitability not speech proxy",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["known_injection_matrix_9_cases_historical", "deterministic_noise_clipping_and_click_fixtures", "severe_degradation_boundary_fixtures", "clean_no_change_controls", "identity_no_change_fixtures", "fixed_AR_and_spectral_interpolation_comparator_pair"],
           "gates": [
             {"metric": "clean_paired_error_energy_improvement_over_degraded", "stat": "independent", "op": ">=", "value": 3, "unit": "dB"},
             {"metric": "music_target_preservation", "op": "==", "value": "SCORED_SEPARATELY"},
@@ -501,6 +598,8 @@
           "inventory_gate": "mild/severe common clipping, local error/quality, abstain unrepairable",
           "natural_reference_required": false,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["known_injection_matrix_9_cases_historical", "severe_degradation_boundary_fixtures", "clean_no_change_controls", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "affected_mse_reduction", "stat": "known_injection", "op": ">=", "value": 20, "unit": "percent"},
             {"metric": "outside_local_mask", "op": "==", "value": "EXACT_UNTOUCHED_WHEN_LOCAL_MASK_SUPPLIED"}
@@ -511,6 +610,8 @@
           "inventory_gate": "real click detection and restoration, unaffected transients",
           "natural_reference_required": false,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["known_injection_matrix_9_cases_historical", "severe_degradation_boundary_fixtures", "clean_no_change_controls", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "affected_mse_reduction", "stat": "known_short_clicks", "op": ">=", "value": 80, "unit": "percent"},
             {"metric": "outside_local_support", "op": "==", "value": "EXACT"},
@@ -522,6 +623,8 @@
           "inventory_gate": "local mask, unaffected outside and independent restoration reference",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["known_injection_matrix_9_cases_historical", "severe_degradation_boundary_fixtures", "clean_no_change_controls", "identity_no_change_fixtures", "oracle_vs_estimated_mask_ablation", "fixed_AR_and_spectral_interpolation_comparator_pair"],
           "gates": [
             {"metric": "masked_region_error_energy_improvement_vs_degraded", "op": ">=", "value": 3, "unit": "dB", "scope": "declared_clean_scoring_truth"},
             {"metric": "observed_bin_consistency", "op": "==", "value": "RESIDUAL_REPORTED"},
@@ -547,12 +650,21 @@
         "source": "#407@7592656384 C03; FRONTIER-LANES F10 baseline"
       },
       "bypass": "SAME_INPUT_IMMUTABLE",
-      "synthetic_controls": [
-        "paired_dry_wet_synthetic_room_fixtures",
-        "leakage_mix_fixtures_with_known_target_and_non_target",
-        "frozen_separation_only_reference_output",
-        "X45_matched_arithmetic_control",
-        "aligned_fixed_support_scoring_fixtures"
+      "reference_roles": {
+        "route": "SEPARATION_FROZEN_COMPARATOR",
+        "input": "mixture_or_bleed_clip",
+        "dry_truth": "independent_withheld",
+        "estimated_stem_is_dry_truth": false,
+        "separation_only_comparator": "frozen_same_output"
+      },
+      "controls": [
+        {"name": "paired_dry_wet_synthetic_room_fixtures", "role": "KNOWN_TARGET_POSITIVE"},
+        {"name": "leakage_mix_fixtures_with_known_target_and_non_target", "role": "ADVERSE_BOUNDARY"},
+        {"name": "room_mismatch_boundary_fixtures", "role": "ADVERSE_BOUNDARY"},
+        {"name": "frozen_separation_only_reference_output", "role": "COMPARATOR_PAIR"},
+        {"name": "X45_matched_arithmetic_control", "role": "NEGATIVE_CONTROL"},
+        {"name": "same_input_bypass_pair", "role": "CLEAN_NO_CHANGE"},
+        {"name": "identity_no_change_fixtures", "role": "CLEAN_NO_CHANGE"}
       ],
       "independent_reference_isolation": "withheld independent dry truth never replaced by estimated stem; paired actual target/non-target truth required for bleed; all reference improvements scored on exact aligned fixed support; metric floors, zero-denominator and abstention documented; no oracle information fed into candidates; no inference of detail recovery or dereverberation from bleed results",
       "listening": {
@@ -566,6 +678,8 @@
           "inventory_gate": "realistic mismatch and unknown room, paired dry/wet, preserve vocal",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["paired_dry_wet_synthetic_room_fixtures", "leakage_mix_fixtures_with_known_target_and_non_target", "room_mismatch_boundary_fixtures", "frozen_separation_only_reference_output", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "paired_dry_wet_si_sdr_improvement_over_unchanged_wet", "stat": "independent", "op": ">=", "value": 1, "unit": "dB", "scope": "mismatched_or_unknown_room"},
             {"metric": "vocal_harm_vs_mature_comparator", "op": "==", "value": "NO_MATERIAL"}
@@ -576,6 +690,8 @@
           "inventory_gate": "actual leakage reference or explicit unknown, separation-only comparison",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["leakage_mix_fixtures_with_known_target_and_non_target", "room_mismatch_boundary_fixtures", "frozen_separation_only_reference_output", "X45_matched_arithmetic_control", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "independent_bleed_attenuation", "op": ">=", "value": 3, "unit": "dB"},
             {"metric": "target_energy_loss_in_protected_support", "op": "<=", "value": 1, "unit": "dB", "scope": "paired_actual_target_non_target_truth"}
@@ -586,6 +702,8 @@
           "inventory_gate": "retained MSS reference lineage, actual independent reference vs separation-only, no inferred dry truth",
           "natural_reference_required": true,
           "listening_required": false,
+          "fixture_plan": {"total": 6, "clean_no_change": 2, "adverse_boundary": 2},
+          "applicable_controls": ["leakage_mix_fixtures_with_known_target_and_non_target", "room_mismatch_boundary_fixtures", "paired_dry_wet_synthetic_room_fixtures", "frozen_separation_only_reference_output", "X45_matched_arithmetic_control", "same_input_bypass_pair", "identity_no_change_fixtures"],
           "gates": [
             {"metric": "paired_si_sdr_over_frozen_separation_only", "op": ">=", "value": 1, "unit": "dB"},
             {"metric": "target_harm", "op": "==", "value": "NO_MATERIAL"},
@@ -647,6 +765,11 @@
     "input_blob_pins": 4,
     "family_pins": 12,
     "negative_controls_min": 20,
+    "gate_contract": "FULL_SEMANTIC_FIELD_EQUALITY_VS_FROZEN_REVIEWED_CONTRACT",
+    "per_unit_fixture_plan": true,
+    "family_controls_structured_with_roles": true,
+    "reference_roles_frozen": true,
+    "focused_repair_pack": "#407@7596673269",
     "admission_effect": "VALIDATION_GATE_ONLY_NO_RUNTIME_AUTHORITY"
   },
   "experience": [
@@ -655,6 +778,8 @@
     "matched injection inverse is not blind restoration",
     "zero interventions is not a validated safety limiter",
     "exposed same-corpus heldout is not independent evaluation",
-    "do not repeat same-cohort tuning and never use proxies to qualify missing professional references"
+    "do not repeat same-cohort tuning and never use proxies to qualify missing professional references",
+    "gate semantics are part of the threshold: unit/stat/scope/measure changes are threshold changes and must fail closed, not pass on numeric equality alone",
+    "control identity and truth-role boundaries are contract data, not prose: empty, duplicated, re-roled or non-applicable controls invalidate the plan and must be rejected"
   ]
 }
