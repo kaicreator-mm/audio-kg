@@ -1,0 +1,4535 @@
+{
+  "base": "6a406ea44a1ce66daadfc698ffbc9654077c274c",
+  "base_tree": "983d9dd1baf666152f6109ec0e7ce32ce7546397",
+  "candidates": {
+    "BERT-APC": {
+      "assessment": "Musical context paper and demo repo only; key method candidate, not runnable model proof.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "pitch_center",
+        "historical_pitch"
+      ],
+      "paper_refs": [
+        "bert_apc"
+      ],
+      "upstream_refs": [
+        "bert_apc"
+      ]
+    },
+    "BandSplit-RoFormer": {
+      "assessment": "Third-party implementation and RSR lead; original model identity/checkpoints and rights unresolved.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "separation"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "roformer",
+        "msr26"
+      ]
+    },
+    "DDSP": {
+      "assessment": "Concrete differentiable core/effects/synthesis source; training and parameter quality not authorized.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ddsp"
+      ]
+    },
+    "DeepFilterNet": {
+      "assessment": "Speech enhancement source candidate; model/weights/data and music suitability not established.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "deepfilter"
+      ]
+    },
+    "Demucs": {
+      "assessment": "Existing separation-only route; upstream source head not installed model version. Not dry ground truth or post-restoration qualification.",
+      "disposition": "REUSE",
+      "local_refs": [
+        "separation"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "demucs"
+      ]
+    },
+    "FDN": {
+      "assessment": "Related reverb/convolution code; optional room effect and FDN-specific source not fully resolved.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "faust",
+        "ffmpeg"
+      ]
+    },
+    "FFmpeg atempo": {
+      "assessment": "Existing atempo historical route; source revision is not installed binary, combined resampling route not qualified.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "FFmpeg filters": {
+      "assessment": "Exact filter source paths in audit; installed build flags, per-filter availability and quality still need qualification.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "production",
+        "repair",
+        "timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "FFmpeg resample+atempo": {
+      "assessment": "Existing atempo historical route; source revision is not installed binary, combined resampling route not qualified.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "Faust": {
+      "assessment": "Pinned library source for filters/compressors/reverbs; per-library terms and compilation/host evidence unresolved.",
+      "disposition": "ADAPT",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "faust"
+      ]
+    },
+    "HiFi++": {
+      "assessment": "Initial author-repo locator failed; subsequent search found third-party source and paper. Speech bandwidth extension/enhancement, not dry singing restoration proof; author weights/rights/platform unresolved.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [
+        "hifipp"
+      ],
+      "upstream_refs": [
+        "hifipp",
+        "hifipp_thirdparty"
+      ]
+    },
+    "LPC": {
+      "assessment": "Existing analysis/compensation plus related upstream numerical primitives; not independent identity proof.",
+      "disposition": "REUSE",
+      "local_refs": [
+        "envelope",
+        "historical_formant"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "scipy"
+      ]
+    },
+    "LSP": {
+      "assessment": "Plugin package repository and license metadata; actual plugin implementation/source dependencies and host compatibility not pinned.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "lsp"
+      ]
+    },
+    "MSR": {
+      "assessment": "Related music-source restoration source, not independent dereverberation proof; F10 selects bounded method.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "dry",
+        "separation",
+        "historical_stem"
+      ],
+      "paper_refs": [
+        "rsr"
+      ],
+      "upstream_refs": [
+        "msr25",
+        "msr26"
+      ]
+    },
+    "MeloDISinger": {
+      "assessment": "Paper-level lyric infilling, different goal from pitch correction; exact model rights unresolved.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [
+        "melo"
+      ],
+      "upstream_refs": []
+    },
+    "Mid-Side": {
+      "assessment": "Related pan/matrix filter; phase and mono tests needed if selected.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "Music Source Restoration": {
+      "assessment": "Related music-source restoration source, not independent dereverberation proof; F10 selects bounded method.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "dry",
+        "separation",
+        "historical_stem"
+      ],
+      "paper_refs": [
+        "rsr"
+      ],
+      "upstream_refs": [
+        "msr25",
+        "msr26"
+      ]
+    },
+    "Pedalboard": {
+      "assessment": "GPLv3 source, integration/distribution and plugin dependency terms unresolved; prefer existing FFmpeg route.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "pedalboard"
+      ]
+    },
+    "ProSing": {
+      "assessment": "Paper-level technique conversion, code/weights/data not established; optional D01.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [
+        "prosing"
+      ],
+      "upstream_refs": []
+    },
+    "Restore-Separate-Restore": {
+      "assessment": "Paper and exact source repo pinned; weights, data, platform and rights unresolved; no full neural stack by default.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "separation",
+        "dry"
+      ],
+      "paper_refs": [
+        "rsr"
+      ],
+      "upstream_refs": [
+        "msr26"
+      ]
+    },
+    "Rubber Band": {
+      "assessment": "Retain prior negative pitch witness; GPL/commercial terms and current binary compatibility must resolve before new adoption.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "pitch_shift",
+        "timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "rubberband"
+      ]
+    },
+    "SOLA": {
+      "assessment": "Related existing WSOLA, exact separate SOLA implementation not established; no duplicate implementation by default.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": []
+    },
+    "SRF-SVB": {
+      "assessment": "Paper-level pitch/rhythm beautification; exact runnable code and model rights not established.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [
+        "srf"
+      ],
+      "upstream_refs": []
+    },
+    "Signalsmith Stretch": {
+      "assessment": "Pinned C++ header/API; candidate for pitch and timing; local build/clock/latency/quality not run.",
+      "disposition": "ADAPT",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "signalsmith"
+      ]
+    },
+    "SonicMaster": {
+      "assessment": "Unified restoration/mastering research; source and paper identified, checkpoints/data/rights not qualified.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [
+        "sonicmaster"
+      ],
+      "upstream_refs": [
+        "sonicmaster"
+      ]
+    },
+    "TD-PSOLA": {
+      "assessment": "Retained pitch rendering route; explicit targets/limited DEV, not general APC.",
+      "disposition": "REUSE",
+      "local_refs": [
+        "pitch_shift",
+        "expression"
+      ],
+      "paper_refs": [],
+      "upstream_refs": []
+    },
+    "WORLD": {
+      "assessment": "Pinned speech source-filter code; singing and rights/dependencies still need validation.",
+      "disposition": "ADAPT",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "world"
+      ]
+    },
+    "WPE": {
+      "assessment": "Pinned WPE source, speech-oriented; dry/wet singing suitability not established.",
+      "disposition": "ADAPT",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "wpe"
+      ]
+    },
+    "WSOLA": {
+      "assessment": "Existing limited local WSOLA route and evidence; not natural event or full quality qualification.",
+      "disposition": "REUSE",
+      "local_refs": [
+        "timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": []
+    },
+    "Wiener": {
+      "assessment": "Stationary local route and related mature filter/noise primitives; specific nonstationary estimator still to select, no music qualification.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "scipy"
+      ]
+    },
+    "adaptive filter": {
+      "assessment": "Related cancellation and filter primitives; adaptive implementation choice remains open.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "dry"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "scipy"
+      ]
+    },
+    "automatic click detection": {
+      "assessment": "Related threshold/mask/onset and adeclick implementation; unknown damage and musical attack false alarms must be independently evaluated.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair",
+        "historical_timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "band-selective de-esser": {
+      "assessment": "Existing fixed band attenuation and upstream deesser candidate; phonetic discrimination required.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "biquad": {
+      "assessment": "Pinned biquad/filter design sources; current fixed highpass only.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "scipy"
+      ]
+    },
+    "blind or nonstationary noise estimation": {
+      "assessment": "Stationary local route and related mature filter/noise primitives; specific nonstationary estimator still to select, no music qualification.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "scipy"
+      ]
+    },
+    "breath event detection": {
+      "assessment": "Related onset and envelope only; exact breath classifier/reference not established.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "historical_timing",
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": []
+    },
+    "cepstral envelope compensation": {
+      "assessment": "Local envelope analysis/compensation and upstream source-filter synthesis; precise cepstral/resynthesis route requires evidence.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "envelope",
+        "historical_formant"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "world"
+      ]
+    },
+    "clipping plateau detection": {
+      "assessment": "Related threshold/mask/onset and adeclick implementation; unknown damage and musical attack false alarms must be independently evaluated.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair",
+        "historical_timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "compressor": {
+      "assessment": "Local fixed compression, candidate sidechain/crossover and library compressors; no full parameter or multiband claim.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "faust"
+      ]
+    },
+    "constrained clipping reconstruction": {
+      "assessment": "Related mature reconstruction sources; exact declipping filter location must be confirmed (missing requested af_adeclip.c); no severe quality claim.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "janssen_tf"
+      ]
+    },
+    "constrained declipping": {
+      "assessment": "Related mature reconstruction sources; exact declipping filter location must be confirmed (missing requested af_adeclip.c); no severe quality claim.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "janssen_tf"
+      ]
+    },
+    "constrained inverse audio processing": {
+      "assessment": "Related differentiable effects; exact parameter estimator not selected, optional F11.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "dasp",
+        "ddsp"
+      ]
+    },
+    "convolution": {
+      "assessment": "Related reverb/convolution code; optional room effect and FDN-specific source not fully resolved.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "faust",
+        "ffmpeg"
+      ]
+    },
+    "dasp": {
+      "assessment": "Concrete differentiable effect code; optional F11, runtime and parameter inference benefit not established.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "dasp",
+        "ddsp"
+      ]
+    },
+    "differentiable audio effects": {
+      "assessment": "Concrete differentiable effect code; optional F11, runtime and parameter inference benefit not established.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "dasp",
+        "ddsp"
+      ]
+    },
+    "dynamic EQ": {
+      "assessment": "FFmpeg adynamicequalizer source candidate; no local professional qualification.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "faust"
+      ]
+    },
+    "expression-preserving correction": {
+      "assessment": "Context inference/expressive correction ideas from pitch papers and local explicit target controls; F06 selection and real render needed.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "pitch_center",
+        "historical_pitch",
+        "expression"
+      ],
+      "paper_refs": [
+        "rfspc",
+        "bert_apc"
+      ],
+      "upstream_refs": [
+        "rfspc",
+        "bert_apc"
+      ]
+    },
+    "formant-aware spectral transformation": {
+      "assessment": "Related source-filter and spectral processing; true identity/formant reference needed.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "envelope",
+        "historical_formant"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "world",
+        "librosa"
+      ]
+    },
+    "generative restoration with fidelity guards": {
+      "assessment": "Related restoration source, not exact constrained music model; preserve clean regions, rights/weights unresolved.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "repair"
+      ],
+      "paper_refs": [
+        "sonicmaster"
+      ],
+      "upstream_refs": [
+        "nvidia_restore",
+        "sonicmaster"
+      ]
+    },
+    "harmonic saturation": {
+      "assessment": "Related softclip/resampling primitives; no actual harmonic saturation qualification.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "scipy"
+      ]
+    },
+    "hybrid time-frequency alignment": {
+      "assessment": "Related mature code and local event/clock evidence, no exact selected research method or phoneme-preservation proof; optional F08.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "timing",
+        "historical_timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "signalsmith",
+        "rubberband",
+        "librosa"
+      ]
+    },
+    "interpolation": {
+      "assessment": "Exact local short-mask reconstruction; not severe clipping or unknown click detector.",
+      "disposition": "REUSE",
+      "local_refs": [
+        "repair"
+      ],
+      "paper_refs": [],
+      "upstream_refs": []
+    },
+    "local gain/envelope": {
+      "assessment": "Existing envelope/gain primitives; breath-specific use requires authority and evaluation.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "local low-frequency transient suppression": {
+      "assessment": "Related filter/dynamics/onset building blocks; plosive-specific detection unverified.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "production",
+        "historical_timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "lookahead oversampled limiter": {
+      "assessment": "Lookahead/sample limiter and loudness processing sources are related, true-peak compliance requires actual oversampled comparator; no claim alimiter alone true peak.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "mask-conditioned spectral inpainting": {
+      "assessment": "Time-frequency MATLAB method and diffusion source lead; license/runtime/real damage rights unresolved; no automatic generative route.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair",
+        "historical_stem"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "janssen_tf",
+        "nvidia_restore"
+      ]
+    },
+    "matched inverse": {
+      "assessment": "Exact matched sparse reflection inverse in DEV; not unknown room.",
+      "disposition": "REUSE",
+      "local_refs": [
+        "dry"
+      ],
+      "paper_refs": [],
+      "upstream_refs": []
+    },
+    "multiband compressor": {
+      "assessment": "Local fixed compression, candidate sidechain/crossover and library compressors; no full parameter or multiband claim.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "faust"
+      ]
+    },
+    "music dereverberation": {
+      "assessment": "Related music-source restoration source, not independent dereverberation proof; F10 selects bounded method.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "dry",
+        "separation",
+        "historical_stem"
+      ],
+      "paper_refs": [
+        "rsr"
+      ],
+      "upstream_refs": [
+        "msr25",
+        "msr26"
+      ]
+    },
+    "music source restoration": {
+      "assessment": "Related music-source restoration source, not independent dereverberation proof; F10 selects bounded method.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "dry",
+        "separation",
+        "historical_stem"
+      ],
+      "paper_refs": [
+        "rsr"
+      ],
+      "upstream_refs": [
+        "msr25",
+        "msr26"
+      ]
+    },
+    "music-aware neural spectral suppression": {
+      "assessment": "Related restoration source, not exact constrained music model; preserve clean regions, rights/weights unresolved.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "repair"
+      ],
+      "paper_refs": [
+        "sonicmaster"
+      ],
+      "upstream_refs": [
+        "nvidia_restore",
+        "sonicmaster"
+      ]
+    },
+    "music-context target inference": {
+      "assessment": "Context inference/expressive correction ideas from pitch papers and local explicit target controls; F06 selection and real render needed.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "pitch_center",
+        "historical_pitch",
+        "expression"
+      ],
+      "paper_refs": [
+        "rfspc",
+        "bert_apc"
+      ],
+      "upstream_refs": [
+        "rfspc",
+        "bert_apc"
+      ]
+    },
+    "neural harmonic/noise synthesis": {
+      "assessment": "Related source-filter/neural synthesis directions, exact selected singing architecture unestablished.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "envelope",
+        "historical_formant"
+      ],
+      "paper_refs": [
+        "pitch_restore"
+      ],
+      "upstream_refs": [
+        "world",
+        "ddsp"
+      ]
+    },
+    "nonstationary noise estimation": {
+      "assessment": "Stationary local route and related mature filter/noise primitives; specific nonstationary estimator still to select, no music qualification.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "scipy"
+      ]
+    },
+    "oversampling": {
+      "assessment": "Related softclip/resampling primitives; no actual harmonic saturation qualification.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "scipy"
+      ]
+    },
+    "phase vocoder": {
+      "assessment": "Concrete mature STFT phase-vocoder implementation candidate; singing/transient performance unknown.",
+      "disposition": "ADAPT",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "librosa"
+      ]
+    },
+    "phase-aware epoch tracking": {
+      "assessment": "Exact local related edit/epoch implementation; expression and real contour limitations retained; parameterization candidate not separately qualified.",
+      "disposition": "REUSE",
+      "local_refs": [
+        "pitch_shift",
+        "expression"
+      ],
+      "paper_refs": [],
+      "upstream_refs": []
+    },
+    "phase-aware stereo": {
+      "assessment": "Related pan/matrix filter; phase and mono tests needed if selected.",
+      "disposition": "DEFER",
+      "local_refs": [],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "phase-coherent time stretching": {
+      "assessment": "Related mature code and local event/clock evidence, no exact selected research method or phoneme-preservation proof; optional F08.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "timing",
+        "historical_timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "signalsmith",
+        "rubberband",
+        "librosa"
+      ]
+    },
+    "phoneme-aware local timing": {
+      "assessment": "Related mature code and local event/clock evidence, no exact selected research method or phoneme-preservation proof; optional F08.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "timing",
+        "historical_timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "signalsmith",
+        "rubberband",
+        "librosa"
+      ]
+    },
+    "pitch-shift restoration": {
+      "assessment": "Paper describes shallow diffusion restoration; no runnable author implementation/weight rights established.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "envelope"
+      ],
+      "paper_refs": [
+        "pitch_restore"
+      ],
+      "upstream_refs": [
+        "world"
+      ]
+    },
+    "pitch-shift restoration research": {
+      "assessment": "Paper describes shallow diffusion restoration; no runnable author implementation/weight rights established.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "envelope"
+      ],
+      "paper_refs": [
+        "pitch_restore"
+      ],
+      "upstream_refs": [
+        "world"
+      ]
+    },
+    "pitch-synchronous local edit": {
+      "assessment": "Exact local related edit/epoch implementation; expression and real contour limitations retained; parameterization candidate not separately qualified.",
+      "disposition": "REUSE",
+      "local_refs": [
+        "pitch_shift",
+        "expression"
+      ],
+      "paper_refs": [],
+      "upstream_refs": []
+    },
+    "pitch-synchronous parameterization": {
+      "assessment": "Exact local related edit/epoch implementation; expression and real contour limitations retained; parameterization candidate not separately qualified.",
+      "disposition": "REUSE",
+      "local_refs": [
+        "pitch_shift",
+        "expression"
+      ],
+      "paper_refs": [],
+      "upstream_refs": []
+    },
+    "reference EQ": {
+      "assessment": "Related envelope compensation/EQ; optional reference demand and rights unresolved.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "envelope",
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "reference cancellation": {
+      "assessment": "Exact aligned leakage cancellation route; real bleed reference and target preservation unqualified.",
+      "disposition": "REUSE",
+      "local_refs": [
+        "dry"
+      ],
+      "paper_refs": [],
+      "upstream_refs": []
+    },
+    "reference-conditioned parameter estimation": {
+      "assessment": "Related differentiable effects; exact parameter estimator not selected, optional F11.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "dasp",
+        "ddsp"
+      ]
+    },
+    "reference-free correction": {
+      "assessment": "Paper/demo leads; no established runnable author implementation or weights; F06 selects bounded key method.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "pitch_center",
+        "historical_pitch"
+      ],
+      "paper_refs": [
+        "rfspc",
+        "bert_apc"
+      ],
+      "upstream_refs": [
+        "rfspc",
+        "bert_apc"
+      ]
+    },
+    "reference-free singing pitch correction": {
+      "assessment": "Paper/demo leads; no established runnable author implementation or weights; F06 selects bounded key method.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "pitch_center",
+        "historical_pitch"
+      ],
+      "paper_refs": [
+        "rfspc",
+        "bert_apc"
+      ],
+      "upstream_refs": [
+        "rfspc",
+        "bert_apc"
+      ]
+    },
+    "research-driven dereverberation and leakage suppression": {
+      "assessment": "Related music-source restoration source, not independent dereverberation proof; F10 selects bounded method.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "dry",
+        "separation",
+        "historical_stem"
+      ],
+      "paper_refs": [
+        "rsr"
+      ],
+      "upstream_refs": [
+        "msr25",
+        "msr26"
+      ]
+    },
+    "restoration-specific model adapters": {
+      "assessment": "Related source/paper candidates; specific adapter/checkpoints and rights not established.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "separation",
+        "dry"
+      ],
+      "paper_refs": [
+        "rsr",
+        "sonicmaster"
+      ],
+      "upstream_refs": [
+        "msr26",
+        "sonicmaster"
+      ]
+    },
+    "robust transient detection": {
+      "assessment": "Related threshold/mask/onset and adeclick implementation; unknown damage and musical attack false alarms must be independently evaluated.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair",
+        "historical_timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "source-filter neural resynthesis": {
+      "assessment": "Related source-filter/neural synthesis directions, exact selected singing architecture unestablished.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "envelope",
+        "historical_formant"
+      ],
+      "paper_refs": [
+        "pitch_restore"
+      ],
+      "upstream_refs": [
+        "world",
+        "ddsp"
+      ]
+    },
+    "source-filter resynthesis": {
+      "assessment": "Local envelope analysis/compensation and upstream source-filter synthesis; precise cepstral/resynthesis route requires evidence.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "envelope",
+        "historical_formant"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "world"
+      ]
+    },
+    "spectral envelope matching": {
+      "assessment": "Related envelope compensation/EQ; optional reference demand and rights unresolved.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "envelope",
+        "production"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "spectral inpainting": {
+      "assessment": "Time-frequency MATLAB method and diffusion source lead; license/runtime/real damage rights unresolved; no automatic generative route.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair",
+        "historical_stem"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "janssen_tf",
+        "nvidia_restore"
+      ]
+    },
+    "spectral suppression": {
+      "assessment": "Stationary local route and related mature filter/noise primitives; specific nonstationary estimator still to select, no music qualification.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg",
+        "scipy"
+      ]
+    },
+    "spectral/temporal defect detectors": {
+      "assessment": "Related threshold/mask/onset and adeclick implementation; unknown damage and musical attack false alarms must be independently evaluated.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "repair",
+        "historical_timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "ffmpeg"
+      ]
+    },
+    "time-frequency masking": {
+      "assessment": "Related historical TF analysis and mature STFT; actual constrained repair needed.",
+      "disposition": "ADAPT",
+      "local_refs": [
+        "historical_stem",
+        "repair"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "librosa"
+      ]
+    },
+    "transient-aware phase vocoder": {
+      "assessment": "Related mature code and local event/clock evidence, no exact selected research method or phoneme-preservation proof; optional F08.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "timing",
+        "historical_timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "signalsmith",
+        "rubberband",
+        "librosa"
+      ]
+    },
+    "transient-aware time stretch": {
+      "assessment": "Related mature code and local event/clock evidence, no exact selected research method or phoneme-preservation proof; optional F08.",
+      "disposition": "DEFER",
+      "local_refs": [
+        "timing",
+        "historical_timing"
+      ],
+      "paper_refs": [],
+      "upstream_refs": [
+        "signalsmith",
+        "rubberband",
+        "librosa"
+      ]
+    }
+  },
+  "counts": {
+    "candidate_occurrences": 120,
+    "lanes": 6,
+    "local_groups": 13,
+    "required": 22,
+    "unique_candidates": 91,
+    "units": 27,
+    "upstream_resolved": 23,
+    "upstream_unresolved": 1
+  },
+  "experience": [
+    "Prioritize exact integrated implementation and scoped negative evidence, then narrow mature adaptation; avoid rewriting a known primitive merely because a professional gate remains.",
+    "Source/head/license file read is distinct from installed binary identity, dependency terms, weights, dataset rights, performance and runtime fitness. A demo is not model code.",
+    "Generic method family names are not unique implementations; preserve unresolved identity and no NEW by default. F01 consumes same candidate records and independently selects methods, without a second catalog.",
+    "Preserve X47 negative temporal composition, X48 nominal/proxy limits, X49 evaluation-only, historical PR387 branch provenance and unresolved natural acoustic references. No industrial or production claim."
+  ],
+  "format": "audio-kg-r41-a01-inventory/1",
+  "frontier_blob": "59fc2368760f2f2678ad9d9756e71d2e27d15265",
+  "historical_head": "a2e4033c24b288a77a34da927de31aa3ff9d8f3b",
+  "history_policy": "PR387 exact historical read-only, not integrated; no whole-PR merge or automatic reuse",
+  "lanes": [
+    {
+      "candidate_refs": [
+        "reference-free singing pitch correction",
+        "BERT-APC",
+        "music-context target inference",
+        "expression-preserving correction",
+        "pitch-synchronous parameterization"
+      ],
+      "consumer": "B01",
+      "id": "F06",
+      "minimum_actual": 1,
+      "priority": "P0",
+      "qualification": "独立自然音符参考、正确音不误修、颤音/滑音、辅音、真实声音及听感；不把离散音符分类精度当最终质量",
+      "runtime_authority": false,
+      "selection": "F01_PENDING",
+      "unit_refs": [
+        "vocal.pitch.correct",
+        "vocal.pitch.expression",
+        "vocal.pitch.shift"
+      ]
+    },
+    {
+      "candidate_refs": [
+        "source-filter neural resynthesis",
+        "pitch-shift restoration research",
+        "neural harmonic/noise synthesis",
+        "formant-aware spectral transformation"
+      ],
+      "consumer": "B02",
+      "id": "F07",
+      "minimum_actual": 1,
+      "priority": "P0",
+      "qualification": "独立共振峰目标、声音身份和语音/语言保持、实际音频伪影；禁止将谱包络代理或说话人嵌入单独等同身份",
+      "runtime_authority": false,
+      "selection": "F01_PENDING",
+      "unit_refs": [
+        "vocal.formant.control",
+        "vocal.timbre.restore"
+      ]
+    },
+    {
+      "candidate_refs": [
+        "transient-aware phase vocoder",
+        "phase-coherent time stretching",
+        "phoneme-aware local timing",
+        "hybrid time-frequency alignment"
+      ],
+      "consumer": "B03",
+      "id": "F08",
+      "minimum_actual": 0,
+      "priority": "P1",
+      "qualification": "独立输出时序目标、音高轮廓、瞬态/辅音和接缝保护、实际听感；保留 X47 失败",
+      "runtime_authority": false,
+      "selection": "F01_PENDING",
+      "unit_refs": [
+        "vocal.timing.edit",
+        "vocal.timing.transient"
+      ]
+    },
+    {
+      "candidate_refs": [
+        "music-aware neural spectral suppression",
+        "blind or nonstationary noise estimation",
+        "mask-conditioned spectral inpainting",
+        "constrained declipping",
+        "generative restoration with fidelity guards"
+      ],
+      "consumer": "C02",
+      "id": "F09",
+      "minimum_actual": 1,
+      "priority": "P0",
+      "qualification": "独立真实损伤参考和无损伤负例、检测误报/漏报、修复收益、歌词/音色/音乐细节保护；生成内容不能当原始真值",
+      "runtime_authority": false,
+      "selection": "F01_PENDING",
+      "unit_refs": [
+        "audio.defect.detect",
+        "audio.denoise",
+        "audio.declip",
+        "audio.declick",
+        "audio.spectral.repair"
+      ]
+    },
+    {
+      "candidate_refs": [
+        "Music Source Restoration",
+        "Restore-Separate-Restore",
+        "restoration-specific model adapters",
+        "research-driven dereverberation and leakage suppression"
+      ],
+      "consumer": "C03",
+      "id": "F10",
+      "minimum_actual": 1,
+      "priority": "P0",
+      "qualification": "真实配对参考或明确缺失、实际分轨后收益、目标声保护、串音及伪影、盲听；不得将分离估计干声当原始干声",
+      "runtime_authority": false,
+      "selection": "F01_PENDING",
+      "unit_refs": [
+        "vocal.dereverb",
+        "vocal.bleed.remove",
+        "vocal.stem.restore"
+      ]
+    },
+    {
+      "candidate_refs": [
+        "DDSP",
+        "dasp",
+        "differentiable audio effects",
+        "reference-conditioned parameter estimation",
+        "constrained inverse audio processing"
+      ],
+      "consumer": "C01",
+      "id": "F11",
+      "minimum_actual": 0,
+      "priority": "P1",
+      "qualification": "相同效果器比较参数方案，响度匹配、音色/动态、真峰值/延迟/资源、听感；不将生成式模型替代安全确定性处理",
+      "runtime_authority": false,
+      "selection": "F01_PENDING",
+      "unit_refs": [
+        "vocal.eq.parametric",
+        "vocal.eq.dynamic",
+        "vocal.dynamics.compress",
+        "vocal.dynamics.deess",
+        "audio.limit.truepeak",
+        "vocal.deplosive",
+        "vocal.breath.control"
+      ]
+    }
+  ],
+  "local": {
+    "dry": {
+      "evidence": [
+        {
+          "blob_sha": "15f2ef48cc6f0b52f2de47679520a9ecc272e26f",
+          "path": "docs/architecture/v020/v02/r4/DRY-RESTORE-DEV-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "base",
+            "exit",
+            "format",
+            "job",
+            "limits",
+            "prereg",
+            "raw_private_output_id",
+            "raw_private_result_bytes",
+            "raw_private_result_sha256",
+            "scope",
+            "summary",
+            "tested_head",
+            "tested_tree",
+            "tests"
+          ]
+        }
+      ],
+      "head": "6a406ea44a1ce66daadfc698ffbc9654077c274c",
+      "implementation": [
+        {
+          "blob_sha": "669d11708546537848388b9d914d7008eee46ca7",
+          "functions": [
+            "_result",
+            "_reflection_kernel",
+            "cancel_reflections",
+            "cancel_leakage"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_dry_stem_restore.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "integrated",
+      "tests": [
+        {
+          "blob_sha": "41e3c03253f9255037341e5f2aae4e122fb57c22",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_dry_stem_restore.py"
+        }
+      ]
+    },
+    "envelope": {
+      "evidence": [
+        {
+          "blob_sha": "b80a87f71c84564dfdac72229db03e36e96d48ac",
+          "path": "docs/architecture/v020/v02/r4/PHASE-ENVELOPE-DEV-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "base",
+            "center_receipt_sha256",
+            "exit",
+            "first_failure",
+            "format",
+            "job",
+            "limitations",
+            "prereg",
+            "prior_receipt_sha256",
+            "raw_private_output_id",
+            "raw_private_result_bytes",
+            "raw_private_result_sha256",
+            "repair",
+            "repair_method",
+            "summary",
+            "tested_head",
+            "tested_tree",
+            "tests"
+          ]
+        }
+      ],
+      "head": "6a406ea44a1ce66daadfc698ffbc9654077c274c",
+      "implementation": [
+        {
+          "blob_sha": "329164bc01d4318d451a8eb860dd87c2b04cec5f",
+          "functions": [
+            "compensate_envelope"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_reference_envelope.py"
+        },
+        {
+          "blob_sha": "825160a691ccf6960c5ae43021e31d8f7d72cf87",
+          "functions": [
+            "describe"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_source_filter.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "integrated",
+      "tests": [
+        {
+          "blob_sha": "132c7eee44c227beb70c749d8bcb50bd6d1081ba",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_phase_envelope.py"
+        }
+      ]
+    },
+    "expression": {
+      "evidence": [
+        {
+          "blob_sha": "b80a87f71c84564dfdac72229db03e36e96d48ac",
+          "path": "docs/architecture/v020/v02/r4/PHASE-ENVELOPE-DEV-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "base",
+            "center_receipt_sha256",
+            "exit",
+            "first_failure",
+            "format",
+            "job",
+            "limitations",
+            "prereg",
+            "prior_receipt_sha256",
+            "raw_private_output_id",
+            "raw_private_result_bytes",
+            "raw_private_result_sha256",
+            "repair",
+            "repair_method",
+            "summary",
+            "tested_head",
+            "tested_tree",
+            "tests"
+          ]
+        }
+      ],
+      "head": "6a406ea44a1ce66daadfc698ffbc9654077c274c",
+      "implementation": [
+        {
+          "blob_sha": "b6282e9164aeecabf64059946ce174e0245fa0ae",
+          "functions": [
+            "track_correlated_epochs"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_phase_epoch_tracking.py"
+        },
+        {
+          "blob_sha": "080b59d50e17923282b398b0dd9b394df42f289e",
+          "functions": [
+            "refine"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_phase_advance.py"
+        },
+        {
+          "blob_sha": "b664eb38d45cd7e23b8ea78156070204b2c02b71",
+          "functions": [
+            "edit_local_pitch"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_local_pitch_edit.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "integrated",
+      "tests": [
+        {
+          "blob_sha": "132c7eee44c227beb70c749d8bcb50bd6d1081ba",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_phase_envelope.py"
+        },
+        {
+          "blob_sha": "2ed1bdbff5e0787287b126a0e36a83a2a249e987",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_local_pitch_edit.py"
+        }
+      ]
+    },
+    "historical_formant": {
+      "evidence": [
+        {
+          "blob_sha": "a3d5ebfa0221d3cd521068f61c35b55a5ce4ee0d",
+          "path": "docs/architecture/v020/v02/r3/VOCAL-RESONANCE-RESULT.json",
+          "top_level_keys": [
+            "format",
+            "limitations",
+            "method",
+            "next",
+            "prereg",
+            "real",
+            "scope",
+            "storage",
+            "synthetic",
+            "tested"
+          ]
+        },
+        {
+          "blob_sha": "cf3746ee2cc3ffd1a4e65f19dc435a2e7cfd6cd4",
+          "path": "docs/architecture/v020/v02/r3.1/TIMBRE-COMPLEMENT-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "consumed_experience",
+            "findings",
+            "format",
+            "limitations",
+            "prereg",
+            "production_adoption",
+            "scope",
+            "tested"
+          ]
+        },
+        {
+          "blob_sha": "1c59a3672192db12f4c4b7ab7af66ed5888645f1",
+          "path": "docs/architecture/v020/v02/r3.1/ENVELOPE-QUALITY-DEV-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "baseline_head",
+            "consumed_experience",
+            "disposition",
+            "findings",
+            "format",
+            "gpu",
+            "local_tested_blobs",
+            "method",
+            "prereg",
+            "production_adoption",
+            "provider_calls",
+            "scope",
+            "summary",
+            "tested"
+          ]
+        }
+      ],
+      "head": "a2e4033c24b288a77a34da927de31aa3ff9d8f3b",
+      "implementation": [
+        {
+          "blob_sha": "76c38d2ad117bc4315893abb8500edd78f6d89a5",
+          "functions": [
+            "describe"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_harmonic_envelope.py"
+        },
+        {
+          "blob_sha": "5a1c8058606fc48442348a9d6106aceb07ac4153",
+          "functions": [
+            "bank",
+            "fit"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_adaptive_harmonic.py"
+        },
+        {
+          "blob_sha": "65b3e9204c7691746bd5f441d59da3e2bdb8f366",
+          "functions": [
+            "poles",
+            "describe"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_resonance.py"
+        },
+        {
+          "blob_sha": "4fd4210b2a1c5a974854a44cfd80f9862a1f0c2a",
+          "functions": [
+            "describe",
+            "order"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_articulation_trajectory.py"
+        },
+        {
+          "blob_sha": "825160a691ccf6960c5ae43021e31d8f7d72cf87",
+          "functions": [
+            "describe"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_source_filter.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "historical",
+      "tests": [
+        {
+          "blob_sha": "8df94f212b3d5f9767503f7ffc9ef7fda34adc16",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_harmonic_envelope.py"
+        },
+        {
+          "blob_sha": "c0ba50e84c7d3eda1845689c3ab7b6d5f335671d",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_resonance.py"
+        },
+        {
+          "blob_sha": "4f614a4c795307514c6c86e35e9a88df39c7aca8",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_articulation_trajectory.py"
+        }
+      ]
+    },
+    "historical_pitch": {
+      "evidence": [
+        {
+          "blob_sha": "bb310fd2a8041147025f74f716b6c4cb3f60a1c0",
+          "path": "docs/architecture/v020/v02/r3/NOTE-SEGMENT-FEASIBILITY-RESULT.json",
+          "top_level_keys": [
+            "annotations",
+            "failed",
+            "format",
+            "limitations",
+            "method",
+            "next",
+            "prereg",
+            "real",
+            "scope",
+            "synthetic",
+            "tested"
+          ]
+        },
+        {
+          "blob_sha": "eb9d5464bbf1030bb1daa31f221c907b76b8640b",
+          "path": "docs/architecture/v020/v02/r3/PITCH-MODULATION-RESULT.json",
+          "top_level_keys": [
+            "format",
+            "limitations",
+            "method",
+            "next",
+            "prereg",
+            "real",
+            "scope",
+            "synthetic",
+            "tested"
+          ]
+        },
+        {
+          "blob_sha": "d3b246bf0abaacb636ddc88817cfb95911239e79",
+          "path": "docs/architecture/v020/v02/r3/SWIFTF0-REFERENCE-PILOT-RESULT.json",
+          "top_level_keys": [
+            "adapter",
+            "authority",
+            "dev",
+            "fcpe",
+            "limitations",
+            "model",
+            "reference",
+            "runtime",
+            "scope"
+          ]
+        }
+      ],
+      "head": "a2e4033c24b288a77a34da927de31aa3ff9d8f3b",
+      "implementation": [
+        {
+          "blob_sha": "604041aefadf4b343fcb53c22b727ebfc515b165",
+          "functions": [
+            "_runs",
+            "segment"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_note_segments.py"
+        },
+        {
+          "blob_sha": "aab5ea71708ddcf3b62998aadebf74f19bee5c9c",
+          "functions": [
+            "describe",
+            "windows"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_modulation.py"
+        },
+        {
+          "blob_sha": "449884865af73cebde4dcc34a750bb6a5cc6c791",
+          "functions": [
+            "combine"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_fusion.py"
+        },
+        {
+          "blob_sha": "ef59f89ba46c746687a2b0ec14f2d3279a765563",
+          "functions": [
+            "gated"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_gated.py"
+        },
+        {
+          "blob_sha": "da51191afd26d0999ca50bf854249bae9fedb9e9",
+          "functions": [
+            "SwiftPitch"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_swift_f0.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "historical",
+      "tests": [
+        {
+          "blob_sha": "816242c042f7a59973f0681068bf2777ff61de4d",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_note_segments.py"
+        },
+        {
+          "blob_sha": "e12d709d2ac07b65952f896bcb87802b15dd7c13",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_pitch_modulation.py"
+        },
+        {
+          "blob_sha": "cdb6f747c2468c4953b1c10328cc4b6067285a9a",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_pitch_fusion.py"
+        },
+        {
+          "blob_sha": "f2eea5aabfe62519b21ac7af85470dbf12ea6cb7",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_pitch_gated.py"
+        },
+        {
+          "blob_sha": "a7ebb140419f7b7edac1d9dbd11079d0d168f20d",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_swift_f0.py"
+        }
+      ]
+    },
+    "historical_stem": {
+      "evidence": [
+        {
+          "blob_sha": "c0336db49f2d13d69d045e3dfb2b7e7529857726",
+          "path": "docs/architecture/v020/v02/r3.1/MIXTURE-CONSISTENCY-DEV-RESULT.json",
+          "top_level_keys": [
+            "disposition",
+            "format",
+            "implementation",
+            "limits",
+            "next",
+            "prereg",
+            "scope",
+            "source_actual",
+            "tested"
+          ]
+        },
+        {
+          "blob_sha": "794f2ebc157adf315c65cd8f586b6996b8d26e19",
+          "path": "docs/architecture/v020/v02/r3.1/EDUCATIONAL-STEM-REFERENCE-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "comparison",
+            "consumed_experience",
+            "findings",
+            "format",
+            "limitations",
+            "prereg",
+            "production_adoption",
+            "reference",
+            "scope",
+            "tested"
+          ]
+        }
+      ],
+      "head": "a2e4033c24b288a77a34da927de31aa3ff9d8f3b",
+      "implementation": [
+        {
+          "blob_sha": "07977ca03009778328e7234b45aa4528d94c2650",
+          "functions": [
+            "inputs",
+            "rms",
+            "ratio",
+            "project",
+            "diagnostics",
+            "compare"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_mixture_consistency.py"
+        },
+        {
+          "blob_sha": "4e821d1e1f293093f57dfaea7e2f61ff727d91ba",
+          "functions": [
+            "band_errors",
+            "score"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_mixture_reference.py"
+        },
+        {
+          "blob_sha": "6415a8b9fe79de81b0b547ca77390fcf9c105d16",
+          "functions": [
+            "dictionary",
+            "fit"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_harmonic_nmf.py"
+        },
+        {
+          "blob_sha": "f4063ed2c68e1d182e737d70ac7ab124fd2abf95",
+          "functions": [
+            "analyze"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_tf.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "historical",
+      "tests": [
+        {
+          "blob_sha": "30bc9fd555c63c5e96051c9bf8dca6fadf390276",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_mixture_consistency.py"
+        },
+        {
+          "blob_sha": "12942ed7a51e11fca6aab67486a15fd11968ff8d",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_mixture_reference.py"
+        },
+        {
+          "blob_sha": "b8c407ff8ec97967837763fa9b4f3697020f7870",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_tf_nmf.py"
+        }
+      ]
+    },
+    "historical_timing": {
+      "evidence": [
+        {
+          "blob_sha": "af3e319f7340b83dfa9ac741e749de36beedaa6e",
+          "path": "docs/architecture/v020/v02/r3/ACOUSTIC-ONSET-FEASIBILITY-RESULT.json",
+          "top_level_keys": [
+            "annotations",
+            "format",
+            "limitations",
+            "method",
+            "next",
+            "prereg",
+            "real",
+            "scope",
+            "synthetic",
+            "tested"
+          ]
+        },
+        {
+          "blob_sha": "bb03f6067bcb198a8487bbba6820dd53dc499640",
+          "path": "docs/architecture/v020/v02/r3.1/PJS-NATURAL-BOUNDARY-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "acquisition",
+            "actual",
+            "authority",
+            "consumed_experience",
+            "findings",
+            "format",
+            "limitations",
+            "production_adoption",
+            "scope",
+            "tested"
+          ]
+        },
+        {
+          "blob_sha": "182d7409ea8687eb5e2b94477eb1f7d415fd973b",
+          "path": "docs/architecture/v020/v02/r3.1/NATURAL-BOUNDARY-REPLAY-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "consumed_experience",
+            "findings",
+            "format",
+            "gpu",
+            "limitations",
+            "method",
+            "prereg",
+            "production_adoption",
+            "provider_calls",
+            "scope",
+            "tested"
+          ]
+        }
+      ],
+      "head": "a2e4033c24b288a77a34da927de31aa3ff9d8f3b",
+      "implementation": [
+        {
+          "blob_sha": "0ee9237a56c957ec77b526f1c63ee7ba543d2642",
+          "functions": [
+            "detect",
+            "compose"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_acoustic_onset.py"
+        },
+        {
+          "blob_sha": "a3c2a8d024babc23ec9c433aa1ca58f37942f4fb",
+          "functions": [
+            "evaluate_events",
+            "evaluate_pcm"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_natural_boundary.py"
+        },
+        {
+          "blob_sha": "a8cebb2c2a0152071328a78eab84eb0c995c9078",
+          "functions": [
+            "align"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_duration_alignment.py"
+        },
+        {
+          "blob_sha": "78eb940b89a85478a24e31b02497352f5fa3c882",
+          "functions": [
+            "parse_htk",
+            "boundary_score"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_boundary_reference.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "historical",
+      "tests": [
+        {
+          "blob_sha": "85c183d891134fd50cda235d9cf0bdbb7c34664f",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_acoustic_onset.py"
+        },
+        {
+          "blob_sha": "dffd2f9024d2339d4da59ef2c50f37f1afbba4d7",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_natural_boundary.py"
+        },
+        {
+          "blob_sha": "2318406da97cbc531bf3f209295c1e00cb64dc16",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_boundary_reference.py"
+        }
+      ]
+    },
+    "pitch_center": {
+      "evidence": [
+        {
+          "blob_sha": "60dacd78b0ab7200c62e92db92a9d7f9a27c6e3b",
+          "path": "docs/architecture/v020/v02/r4/NOTE-CENTER-DEV-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "base",
+            "exit",
+            "format",
+            "gpu",
+            "job",
+            "limits",
+            "prereg",
+            "prior_private_raw_sha256",
+            "production_adoption",
+            "provider_calls",
+            "raw_private_output_id",
+            "raw_private_result_bytes",
+            "raw_private_result_sha256",
+            "rows",
+            "scope",
+            "summary",
+            "tested_head",
+            "tested_tree",
+            "tests",
+            "training",
+            "wall_seconds"
+          ]
+        }
+      ],
+      "head": "6a406ea44a1ce66daadfc698ffbc9654077c274c",
+      "implementation": [
+        {
+          "blob_sha": "38cfd88e7847e14dde95aa8b0369cd754ce3fe28",
+          "functions": [
+            "plan_center",
+            "track_epochs",
+            "correct_center"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_note_center_correction.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "integrated",
+      "tests": [
+        {
+          "blob_sha": "5a8372e584e07cb3ed2a9d9715bfd82174a9fc6e",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_note_center_correction.py"
+        }
+      ]
+    },
+    "pitch_shift": {
+      "evidence": [
+        {
+          "blob_sha": "5a027103118c454403fc86043feac4a0a42b1b45",
+          "path": "docs/architecture/v020/v02/r4/LOCAL-PITCH-DEV-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "exit",
+            "format",
+            "gpu",
+            "job",
+            "limits",
+            "new_tests",
+            "prereg",
+            "production_adoption",
+            "provider_calls",
+            "raw_private_output_id",
+            "raw_private_result_bytes",
+            "raw_private_result_sha256",
+            "rows",
+            "scope",
+            "summary",
+            "tested_head",
+            "tested_tree",
+            "training",
+            "wall_seconds"
+          ]
+        }
+      ],
+      "head": "6a406ea44a1ce66daadfc698ffbc9654077c274c",
+      "implementation": [
+        {
+          "blob_sha": "b664eb38d45cd7e23b8ea78156070204b2c02b71",
+          "functions": [
+            "edit_local_pitch"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_local_pitch_edit.py"
+        },
+        {
+          "blob_sha": "9f2b0c1189e9707926ad39eca030cb2c25476080",
+          "functions": [
+            "render"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_render.py"
+        },
+        {
+          "blob_sha": "487c0b43e615f31454aae6ba55b4b9177950ecf7",
+          "functions": [
+            "render_dev_fixture"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_dev_admission.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "integrated",
+      "tests": [
+        {
+          "blob_sha": "2ed1bdbff5e0787287b126a0e36a83a2a249e987",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_local_pitch_edit.py"
+        },
+        {
+          "blob_sha": "0a48bbfe0e954f2b562b99c60f12f58ac81568ce",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_pitch_render.py"
+        },
+        {
+          "blob_sha": "da04421e37b2fa7937f7ce1549da63fa668c57e7",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_pitch_dev_admission.py"
+        }
+      ]
+    },
+    "production": {
+      "evidence": [
+        {
+          "blob_sha": "5d99d9757ed7b3e77914bb2246583bbe4227f2ca",
+          "path": "docs/architecture/v020/v02/r4/VOCAL-PRODUCTION-DEV-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "base",
+            "exit",
+            "format",
+            "job",
+            "limits",
+            "prereg",
+            "raw_private_output_id",
+            "raw_private_result_bytes",
+            "raw_private_result_sha256",
+            "reductions",
+            "scope",
+            "summary",
+            "tested_head",
+            "tested_tree",
+            "tests"
+          ]
+        }
+      ],
+      "head": "6a406ea44a1ce66daadfc698ffbc9654077c274c",
+      "implementation": [
+        {
+          "blob_sha": "f58e88485acfb30880c2b5a2d4279ff881e91559",
+          "functions": [
+            "_pcm",
+            "_out",
+            "_db",
+            "_stats",
+            "highpass",
+            "compressor",
+            "_smooth_energy",
+            "deesser",
+            "limiter",
+            "render_vocal"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_production_dsp.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "integrated",
+      "tests": [
+        {
+          "blob_sha": "521011ac26e7424b0fc34b4fbd8653e11fd46b08",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_production_dsp.py"
+        }
+      ]
+    },
+    "repair": {
+      "evidence": [
+        {
+          "blob_sha": "eaba9a1f2e782c771b663e4d06e71f192d3ebcc0",
+          "path": "docs/architecture/v020/v02/r4/AUDIO-REPAIR-DEV-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "base",
+            "exit",
+            "format",
+            "job",
+            "limits",
+            "prereg",
+            "raw_private_output_id",
+            "raw_private_result_bytes",
+            "raw_private_result_sha256",
+            "scope",
+            "summary",
+            "tested_head",
+            "tested_tree",
+            "tests"
+          ]
+        }
+      ],
+      "head": "6a406ea44a1ce66daadfc698ffbc9654077c274c",
+      "implementation": [
+        {
+          "blob_sha": "8c3dba9b489c7201bbe1ca8f2f79f8057eb0b9d5",
+          "functions": [
+            "_receipt",
+            "reduce_stationary_noise",
+            "_runs",
+            "_interpolate",
+            "repair_clipping",
+            "repair_clicks"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_audio_repair.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "integrated",
+      "tests": [
+        {
+          "blob_sha": "4100a36a8d67cef67719527a688187cc841d2a9c",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_audio_repair.py"
+        }
+      ]
+    },
+    "separation": {
+      "evidence": [
+        {
+          "blob_sha": "25eb8a9ac39484baf129330649f15b139599db1c",
+          "path": "docs/architecture/v020/evidence/r23-e2e-r23-2/runs/e2e-r23-2-stage-major/phase-demucs/child-result.json",
+          "top_level_keys": [
+            "outputs",
+            "request_sha256",
+            "runtime"
+          ]
+        }
+      ],
+      "extra": [
+        {
+          "blob_sha": "aada990a86a658b56b375b4d18438266320cab93",
+          "path": "pipelines/music-analysis/song_assets/retained_separation.py"
+        },
+        {
+          "blob_sha": "00f9ac6d8740497e2048fdf3b8ca542410040113",
+          "path": "pipelines/music-analysis/song_assets/pipeline_v2_separation.py"
+        },
+        {
+          "blob_sha": "02b9211916ff0d61e63b7d929bfc35e9d5d18e06",
+          "path": "tools/music-analysis/research/test_separation_metrics.py"
+        }
+      ],
+      "head": "6a406ea44a1ce66daadfc698ffbc9654077c274c",
+      "implementation": [
+        {
+          "blob_sha": "7ba22ed8e289966bccf898d465f30d33f5e4b929",
+          "functions": [
+            "_array",
+            "_power",
+            "_ratio",
+            "si_sdr",
+            "evaluate"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/separation.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "integrated",
+      "tests": []
+    },
+    "timing": {
+      "binary_identity": {
+        "historical_ffmpeg_sha256": "bdf6aabffdba7411edff8d36c389d695257fcdf823d196020176e117612862f6",
+        "source": "#404/7586769155; X48 existing scoped binary, current build flags not verified"
+      },
+      "evidence": [
+        {
+          "blob_sha": "10d82fe075c03988a5fcc3e2a71114309ebaa957",
+          "path": "docs/architecture/v020/v02/r4/LOCAL-TIMING-DEV-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "base",
+            "exit",
+            "format",
+            "job",
+            "limits",
+            "prereg",
+            "raw_private_output_id",
+            "raw_private_result_bytes",
+            "raw_private_result_sha256",
+            "real_gates",
+            "reductions",
+            "scope",
+            "summary",
+            "tested_head",
+            "tested_tree",
+            "tests"
+          ]
+        },
+        {
+          "blob_sha": "2b2df3790b3caf8b20ef32b9ba9cb011175d001e",
+          "path": "docs/architecture/v020/v02/r4/EXPANDED-TIMING-BASELINE-DEV-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "base",
+            "exit",
+            "format",
+            "job",
+            "limits",
+            "prereg",
+            "raw_private_output_id",
+            "raw_private_result_bytes",
+            "raw_private_result_sha256",
+            "summary",
+            "tested_head",
+            "tested_tree",
+            "tests",
+            "thresholds"
+          ]
+        },
+        {
+          "blob_sha": "94c4798068a6504a566bcae450582b73d2974a87",
+          "path": "docs/architecture/v020/v02/r4/TEMPORAL-COMPOSITION-DEV-ACTUAL-RESULT.json",
+          "top_level_keys": [
+            "acceptedClaims",
+            "actual",
+            "base",
+            "exit",
+            "format",
+            "job",
+            "limits",
+            "prereg",
+            "raw_private_output_id",
+            "raw_private_result_bytes",
+            "raw_private_result_sha256",
+            "summary",
+            "tested_head",
+            "tested_tree",
+            "tests",
+            "thresholds"
+          ]
+        }
+      ],
+      "extra": [
+        {
+          "blob_sha": "622dc226d391b61484511ffee02316213b0aa15e",
+          "path": "pipelines/music-analysis/song_assets/r4_r5_consumption.py"
+        },
+        {
+          "blob_sha": "9de1867788d736adac0c71063b80be32b0f55234",
+          "path": "pipelines/music-analysis/song_assets/test_r4_r5_consumption.py"
+        },
+        {
+          "blob_sha": "5f94aabece300d8421d722eaccb12ef8620e32a6",
+          "path": "docs/architecture/v020/v02/r4/R5-CONSUMPTION-DEV-ACTUAL-RESULT.json"
+        }
+      ],
+      "head": "6a406ea44a1ce66daadfc698ffbc9654077c274c",
+      "implementation": [
+        {
+          "blob_sha": "83b13dec3ce582b596270300cc42503ba91d521d",
+          "functions": [
+            "edit_local_timing"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_local_timing.py"
+        },
+        {
+          "blob_sha": "2422999b833b7c9ed3ae1f502e0f1703ec337f5f",
+          "functions": [
+            "binary",
+            "atempo_local"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_timing_baseline.py"
+        },
+        {
+          "blob_sha": "62ed77c58adb6abf727fe45c749ea21d3b2cd03f",
+          "functions": [
+            "digest",
+            "map_digest",
+            "execute_timing",
+            "mapped_positions"
+          ],
+          "path": "pipelines/music-analysis/music_algorithms/vocal_temporal_composition.py"
+        }
+      ],
+      "qualification": "INHERITED_LIMITED_OR_HISTORICAL_NOT_NEW_QUALIFICATION",
+      "rights": "EXISTING_SCOPED_PRIVATE_RESEARCH_ONLY; repository distribution permission not established",
+      "scope": "integrated",
+      "tests": [
+        {
+          "blob_sha": "bf5e5a27df7941d1a6d9921c9645c8fcbec11907",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_local_timing.py"
+        },
+        {
+          "blob_sha": "e2f528292b37f422032ecea78da57aa4aae3b518",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_timing_baseline.py"
+        },
+        {
+          "blob_sha": "75376445f981711ae5adc5cb7f1df8aaa349c959",
+          "path": "pipelines/music-analysis/music_algorithms/test_vocal_temporal_composition.py"
+        }
+      ]
+    }
+  },
+  "papers": {
+    "bert_apc": {
+      "adoption_authority": false,
+      "code_license": "SEPARATE_FROM_PAPER",
+      "code_status": "DEMO_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "runtime": "NOT_RUN",
+      "source": "arXiv abstract, revised 2026-04-28",
+      "url": "https://arxiv.org/abs/2511.20006v3",
+      "version": "v3",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "hifipp": {
+      "adoption_authority": false,
+      "code_license": "SEPARATE_FROM_PAPER",
+      "code_status": "THIRD_PARTY_SOURCE_PINNED",
+      "data_license": "NOT_ESTABLISHED",
+      "runtime": "NOT_RUN",
+      "source": "arXiv abstract and ICASSP 2023 record",
+      "url": "https://arxiv.org/abs/2203.13086",
+      "version": "UNRESOLVED",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "melo": {
+      "adoption_authority": false,
+      "code_license": "SEPARATE_FROM_PAPER",
+      "code_status": "NOT_ESTABLISHED",
+      "data_license": "NOT_ESTABLISHED",
+      "runtime": "NOT_RUN",
+      "source": "arXiv and ISCA proceedings abstracts",
+      "url": "https://arxiv.org/abs/2606.30580",
+      "version": "UNRESOLVED",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "pitch_restore": {
+      "adoption_authority": false,
+      "code_license": "SEPARATE_FROM_PAPER",
+      "code_status": "NOT_ESTABLISHED",
+      "data_license": "NOT_ESTABLISHED",
+      "runtime": "NOT_RUN",
+      "source": "arXiv abstract",
+      "url": "https://arxiv.org/abs/2601.10345v1",
+      "version": "v1",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "prosing": {
+      "adoption_authority": false,
+      "code_license": "SEPARATE_FROM_PAPER",
+      "code_status": "NOT_ESTABLISHED",
+      "data_license": "NOT_ESTABLISHED",
+      "runtime": "NOT_RUN",
+      "source": "arXiv abstract search result",
+      "url": "https://arxiv.org/abs/2611.19223",
+      "version": "UNRESOLVED",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "rfspc": {
+      "adoption_authority": false,
+      "code_license": "SEPARATE_FROM_PAPER",
+      "code_status": "DEMO_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "runtime": "NOT_RUN",
+      "source": "prior #404/7586769155; pinned author demo repo and author project page https://dongb001.github.io/RF-SPC/; arXiv direct read failed, version unresolved",
+      "url": "https://arxiv.org/abs/2610.11524",
+      "version": "UNRESOLVED",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "rsr": {
+      "adoption_authority": false,
+      "code_license": "SEPARATE_FROM_PAPER",
+      "code_status": "SOURCE_REPO_PINNED",
+      "data_license": "NOT_ESTABLISHED",
+      "runtime": "NOT_RUN",
+      "source": "arXiv abstract links author's source",
+      "url": "https://arxiv.org/abs/2610.08284v1",
+      "version": "v1",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "sonicmaster": {
+      "adoption_authority": false,
+      "code_license": "SEPARATE_FROM_PAPER",
+      "code_status": "SOURCE_REPO_PINNED",
+      "data_license": "NOT_ESTABLISHED",
+      "runtime": "NOT_RUN",
+      "source": "primary proceedings abstract and source repository",
+      "url": "https://proceedings.mlr.press/v306/melechovsky26a.html",
+      "version": "PMLR v306 proceedings",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "srf": {
+      "adoption_authority": false,
+      "code_license": "SEPARATE_FROM_PAPER",
+      "code_status": "NOT_ESTABLISHED",
+      "data_license": "NOT_ESTABLISHED",
+      "runtime": "NOT_RUN",
+      "source": "arXiv abstract and ISCA proceedings abstract",
+      "url": "https://arxiv.org/abs/2609.25610",
+      "version": "UNRESOLVED",
+      "weights_license": "NOT_ESTABLISHED"
+    }
+  },
+  "status": "CANDIDATE_AUDIT_NOT_QUALIFICATION",
+  "units": [
+    {
+      "candidate_refs": [
+        "TD-PSOLA",
+        "Signalsmith Stretch",
+        "Rubber Band",
+        "phase vocoder",
+        "FFmpeg resample+atempo"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "B01_REFERENCE_FREE_TARGET_AND_EXPRESSION",
+      "gate": "known/natural targets; pitch error and artifacts; compare bypass and mature baseline",
+      "id": "vocal.pitch.shift",
+      "local_refs": [
+        "pitch_shift",
+        "expression"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Explicit offset renderer exists; independent natural pitch and artifact limits, large shift and mature comparator needed.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "global/local explicit ±50c DEV; Rubber Band negative",
+      "task": "B01"
+    },
+    {
+      "candidate_refs": [
+        "TD-PSOLA",
+        "reference-free singing pitch correction",
+        "Signalsmith Stretch"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "B01_REFERENCE_FREE_TARGET_AND_EXPRESSION",
+      "gate": "independent note targets; target selection and drift; abstain ambiguous",
+      "id": "vocal.pitch.correct",
+      "local_refs": [
+        "pitch_center",
+        "historical_pitch"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Explicit center renderer and historical note segmentation exist; natural target selection and intentional deviations unqualified.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "explicit center DEV; no natural target qualification",
+      "task": "B01"
+    },
+    {
+      "candidate_refs": [
+        "pitch-synchronous local edit",
+        "phase-aware epoch tracking"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "B01_REFERENCE_FREE_TARGET_AND_EXPRESSION",
+      "gate": "preserve vibrato/portamento, voiced/unvoiced and consonants; real paired and listening",
+      "id": "vocal.pitch.expression",
+      "local_refs": [
+        "expression",
+        "historical_pitch"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing epoch and modulation controls are limited; real contour negatives and consonant/portamento evaluation remain.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "vibrato/glide synthetic; real contour negatives",
+      "task": "B01"
+    },
+    {
+      "candidate_refs": [
+        "WORLD",
+        "LPC",
+        "cepstral envelope compensation"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "B02_FORMANT_IDENTITY_AND_ARTIFACT_RESTORATION",
+      "gate": "independent formant targets, identity, artifacts, language",
+      "id": "vocal.formant.control",
+      "local_refs": [
+        "envelope",
+        "historical_formant"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing source-filter analysis and envelope compensation are proxies, not independent formant control.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "reference envelope proxy only",
+      "task": "B02"
+    },
+    {
+      "candidate_refs": [
+        "source-filter resynthesis",
+        "pitch-shift restoration research",
+        "WORLD"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "B02_FORMANT_IDENTITY_AND_ARTIFACT_RESTORATION",
+      "gate": "reference and perceptual identity, no arbitrary clean truth",
+      "id": "vocal.timbre.restore",
+      "local_refs": [
+        "envelope",
+        "historical_formant"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Aligned envelope compensation exists; identity/phoneme/pitch-shift artifact reference unqualified.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "aligned envelope DEV",
+      "task": "B02"
+    },
+    {
+      "candidate_refs": [
+        "WSOLA",
+        "SOLA",
+        "phase vocoder",
+        "Signalsmith Stretch",
+        "Rubber Band",
+        "FFmpeg atempo"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "B03_TRANSIENT_AWARE_TIMING",
+      "gate": "independent output event timing, multi-anchor maps, local geometry and full duration",
+      "id": "vocal.timing.edit",
+      "local_refs": [
+        "timing",
+        "historical_timing"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Reuse WSOLA and atempo exact DEV routes; independent event map and full duration still unqualified.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "WSOLA and FFmpeg atempo expanded DEV; X47 FAIL",
+      "task": "B03"
+    },
+    {
+      "candidate_refs": [
+        "transient-aware time stretch",
+        "WSOLA",
+        "phase vocoder"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "B03_TRANSIENT_AWARE_TIMING",
+      "gate": "consonant/transient integrity and junction artifacts, real listening",
+      "id": "vocal.timing.transient",
+      "local_refs": [
+        "timing",
+        "historical_timing"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing event/onset analysis and local time edits are only starting points; X47 failure retained, not transient protection proof.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "not independently qualified",
+      "task": "B03"
+    },
+    {
+      "candidate_refs": [
+        "biquad",
+        "FFmpeg filters",
+        "Pedalboard",
+        "LSP",
+        "Faust"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "gate": "multiband parametric response, gain/phase stability, editable units",
+      "id": "vocal.eq.parametric",
+      "local_refs": [
+        "production"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing highpass is a limited fixed filter; adapt parameterized mature biquads, not fixed recipe qualification.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "fixed highpass DEV",
+      "task": "C01"
+    },
+    {
+      "candidate_refs": [
+        "dynamic EQ",
+        "LSP",
+        "Faust",
+        "FFmpeg filters",
+        "Pedalboard"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "gate": "frequency selective dynamic control, attack/release, listening",
+      "id": "vocal.eq.dynamic",
+      "local_refs": [
+        "production"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing envelope and compression primitives are partial; FFmpeg frequency selective dynamics candidate, no proved local absence.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "gap",
+      "task": "C01"
+    },
+    {
+      "candidate_refs": [
+        "compressor",
+        "multiband compressor",
+        "Pedalboard",
+        "FFmpeg filters",
+        "LSP",
+        "Faust"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "gate": "threshold/ratio/knee/attack/release, level matched, transient preservation",
+      "id": "vocal.dynamics.compress",
+      "local_refs": [
+        "production"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing explicit compressor; flexible knee/attack/release/multiband and matched listening still required.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "fixed compressor DEV",
+      "task": "C01"
+    },
+    {
+      "candidate_refs": [
+        "band-selective de-esser",
+        "FFmpeg filters",
+        "LSP",
+        "Faust"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "gate": "phonetic sibilance discrimination and non-sibilant preservation",
+      "id": "vocal.dynamics.deess",
+      "local_refs": [
+        "production"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing fixed deesser; discriminative sibilance control not qualified.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "fixed band attenuation DEV",
+      "task": "C01"
+    },
+    {
+      "candidate_refs": [
+        "lookahead oversampled limiter",
+        "FFmpeg filters",
+        "LSP",
+        "Faust"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "gate": "independent true-peak reference, latency, overshoot, distortion",
+      "id": "audio.limit.truepeak",
+      "local_refs": [
+        "production"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing sample limiter not independent oversampled true peak control; latency and overshoot need measured evidence.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "sample clamp only",
+      "task": "C01"
+    },
+    {
+      "candidate_refs": [
+        "local low-frequency transient suppression",
+        "dynamic EQ"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "gate": "detection precision/recall, consonant/low-frequency preservation",
+      "id": "vocal.deplosive",
+      "local_refs": [
+        "production",
+        "historical_timing"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Filter/onset primitives only; no verified plosive-specific detector or qualified repair.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "gap",
+      "task": "C01"
+    },
+    {
+      "candidate_refs": [
+        "breath event detection",
+        "local gain/envelope"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE",
+      "gate": "breath vs phoneme distinction, intentional expression retention",
+      "id": "vocal.breath.control",
+      "local_refs": [
+        "production",
+        "historical_timing"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Local gain and timing primitives only; breath versus phoneme/expression needs actual reference.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "gap",
+      "task": "C01"
+    },
+    {
+      "candidate_refs": [
+        "spectral/temporal defect detectors",
+        "clipping plateau detection",
+        "robust transient detection"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "gate": "independent damage reference, false-positive control and clean bypass",
+      "id": "audio.defect.detect",
+      "local_refs": [
+        "repair"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Known thresholds/masks and restoration routes; unknown/compound damage detection separately required.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "explicit masks/threshold/profile only",
+      "task": "C02"
+    },
+    {
+      "candidate_refs": [
+        "Wiener",
+        "spectral suppression",
+        "nonstationary noise estimation",
+        "DeepFilterNet"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "gate": "real stationary/nonstationary noise, clean preservation, music suitability not speech proxy",
+      "id": "audio.denoise",
+      "local_refs": [
+        "repair"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Stationary profile suppression existing; nonstationary music and clean negatives unqualified.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "matched stationary profile DEV",
+      "task": "C02"
+    },
+    {
+      "candidate_refs": [
+        "interpolation",
+        "constrained clipping reconstruction"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "gate": "mild/severe common clipping, local error/quality, abstain unrepairable",
+      "id": "audio.declip",
+      "local_refs": [
+        "repair"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing short interpolation/clipping repair; constrained severe clipping and clean integrity unqualified.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "short mild interpolation DEV",
+      "task": "C02"
+    },
+    {
+      "candidate_refs": [
+        "interpolation",
+        "automatic click detection"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "gate": "real click detection and restoration, unaffected transients",
+      "id": "audio.declick",
+      "local_refs": [
+        "repair"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Explicit short click mask repair; automatic click versus musical attack discrimination missing evidence.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "explicit short click mask DEV",
+      "task": "C02"
+    },
+    {
+      "candidate_refs": [
+        "spectral inpainting",
+        "time-frequency masking"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR",
+      "gate": "local mask, unaffected outside and independent restoration reference",
+      "id": "audio.spectral.repair",
+      "local_refs": [
+        "repair",
+        "historical_stem"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing repair and time-frequency analysis are partial; spectral mask repair method not established as integrated.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "gap",
+      "task": "C02"
+    },
+    {
+      "candidate_refs": [
+        "WPE",
+        "matched inverse",
+        "music dereverberation"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C03_MUSIC_SOURCE_RESTORATION",
+      "gate": "realistic mismatch and unknown room, paired dry/wet, preserve vocal",
+      "id": "vocal.dereverb",
+      "local_refs": [
+        "dry"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Matched sparse inverse existing; unknown room and independent wet/dry reference still unqualified.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "known sparse inverse only",
+      "task": "C03"
+    },
+    {
+      "candidate_refs": [
+        "reference cancellation",
+        "adaptive filter",
+        "music source restoration"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C03_MUSIC_SOURCE_RESTORATION",
+      "gate": "actual leakage reference or explicit unknown, separation-only comparison",
+      "id": "vocal.bleed.remove",
+      "local_refs": [
+        "dry",
+        "historical_stem"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Aligned constant reference cancellation existing; true leak reference and separation-only comparison needed.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "synthetic aligned constant leakage reference",
+      "task": "C03"
+    },
+    {
+      "candidate_refs": [
+        "MSR",
+        "Restore-Separate-Restore",
+        "BandSplit-RoFormer",
+        "HiFi++",
+        "Demucs"
+      ],
+      "disposition": "ADAPT",
+      "frontier_lane": "C03_MUSIC_SOURCE_RESTORATION",
+      "gate": "retained MSS reference lineage, actual independent reference vs separation-only, no inferred dry truth",
+      "id": "vocal.stem.restore",
+      "local_refs": [
+        "separation",
+        "dry",
+        "historical_stem"
+      ],
+      "qualification": "HOLD_UNTIL_FAMILY_ACTUAL_GATE",
+      "remaining": "Existing MSS and matched restoration should be reused; post-separation restoration not established on independent dry truth.",
+      "required": true,
+      "runtime_authority": false,
+      "scope": "existing MSS, post-separation benefit not assessed",
+      "task": "C03"
+    },
+    {
+      "candidate_refs": [
+        "reference EQ",
+        "spectral envelope matching"
+      ],
+      "disposition": "DEFER",
+      "frontier_lane": "OPTIONAL_F05",
+      "gate": "reference rights and level matched listening",
+      "id": "vocal.eq.reference",
+      "local_refs": [
+        "production",
+        "envelope"
+      ],
+      "qualification": "OPTIONAL_DEFERRED",
+      "remaining": "Optional reference EQ; no established demand or independent reference rights.",
+      "required": false,
+      "runtime_authority": false,
+      "scope": "gap",
+      "task": "C04"
+    },
+    {
+      "candidate_refs": [
+        "convolution",
+        "FDN"
+      ],
+      "disposition": "DEFER",
+      "frontier_lane": "OPTIONAL_F05",
+      "gate": "room/decay/latency/phase, actual demand",
+      "id": "vocal.space.reverb",
+      "local_refs": [
+        "dry"
+      ],
+      "qualification": "OPTIONAL_DEFERRED",
+      "remaining": "Optional room synthesis; inverse restoration is not a qualified reverb generator.",
+      "required": false,
+      "runtime_authority": false,
+      "scope": "gap",
+      "task": "C04"
+    },
+    {
+      "candidate_refs": [
+        "harmonic saturation",
+        "oversampling"
+      ],
+      "disposition": "DEFER",
+      "frontier_lane": "OPTIONAL_F05",
+      "gate": "alias/distortion/level-matched listening",
+      "id": "vocal.harmonics.saturate",
+      "local_refs": [
+        "production"
+      ],
+      "qualification": "OPTIONAL_DEFERRED",
+      "remaining": "Optional saturation; sample clamp is not controlled musical saturation.",
+      "required": false,
+      "runtime_authority": false,
+      "scope": "gap",
+      "task": "C04"
+    },
+    {
+      "candidate_refs": [
+        "Mid-Side",
+        "phase-aware stereo"
+      ],
+      "disposition": "DEFER",
+      "frontier_lane": "OPTIONAL_F05",
+      "gate": "mono compatibility and phase",
+      "id": "audio.space.midside",
+      "local_refs": [],
+      "qualification": "OPTIONAL_DEFERRED",
+      "remaining": "Optional stereo operation; mature pan route available for audit, existing dedicated implementation not established.",
+      "required": false,
+      "runtime_authority": false,
+      "scope": "gap",
+      "task": "C04"
+    },
+    {
+      "candidate_refs": [
+        "ProSing",
+        "reference-free correction",
+        "SRF-SVB",
+        "MeloDISinger",
+        "pitch-shift restoration",
+        "SonicMaster",
+        "DDSP",
+        "dasp"
+      ],
+      "disposition": "DEFER",
+      "frontier_lane": "OPTIONAL_F05",
+      "gate": "verify paper/tool identity and license; actual bounded benefit if selected; explicit disposition otherwise",
+      "id": "vocal.singing.research_edit",
+      "local_refs": [
+        "historical_pitch",
+        "historical_formant",
+        "historical_timing"
+      ],
+      "qualification": "OPTIONAL_DEFERRED",
+      "remaining": "Optional research editing, no training/model acquisition or full workflow requirement.",
+      "required": false,
+      "runtime_authority": false,
+      "scope": "research shortlist, source/implementation not established",
+      "task": "D01"
+    }
+  ],
+  "upstream": {
+    "bert_apc": {
+      "adapter_profile": "demo only",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "0b5a5d3f813c92eea08aad930c63403540bd074f",
+      "interface_sources": [],
+      "license_files": [
+        {
+          "blob_sha": "09b3fbf3a433672822859f55c49a691c43f4d0d5",
+          "first_line": "MIT License",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [],
+      "repository": "Joshua-1995/BERT-APC-Demo",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "MIT",
+      "updated_at": "2026-06-15T17:27:31Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "dasp": {
+      "adapter_profile": "PyTorch differentiable effects",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "d78d7328cb40a964834caa0af1f0ad847e2d158a",
+          "path": "dasp_pytorch/__init__.py"
+        },
+        {
+          "blob_sha": "11f6462e7f7abd91e98b55601e3771878faef812",
+          "path": "dasp_pytorch/functional.py"
+        },
+        {
+          "blob_sha": "6849e3c5b426062faec35d16535bd5696c7a9493",
+          "path": "dasp_pytorch/modules.py"
+        },
+        {
+          "blob_sha": "2701431e6124008451246101aa4f1da1e91cdb0d",
+          "path": "dasp_pytorch/signal.py"
+        },
+        {
+          "blob_sha": "f3475520e03cf35a3d8ff2a69b404600cca64e68",
+          "path": "setup.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "c9ae0126e1c441979b93995da061503a0abdceff",
+      "interface_sources": [],
+      "license_files": [
+        {
+          "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "first_line": "                                 Apache License",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "12de725dc997ee999ad04831c99bb062f1ec29e6",
+          "path": "README.md",
+          "title_line": "<div align=\"center\">"
+        }
+      ],
+      "repository": "csteinmetz1/dasp-pytorch",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "Apache-2.0",
+      "updated_at": "2026-11-22T11:03:11Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "ddsp": {
+      "adapter_profile": "TensorFlow differentiable DSP",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "edf10fa5ba83a2074c55bc92ca0998566da1719b",
+          "path": "ddsp/__init__.py"
+        },
+        {
+          "blob_sha": "f88b3b60d2095cd90947e18875e84882dabf4acc",
+          "path": "ddsp/colab/__init__.py"
+        },
+        {
+          "blob_sha": "b2e7ab9c486cf85f046550116217ec1df6a2ecd7",
+          "path": "ddsp/colab/colab_utils.py"
+        },
+        {
+          "blob_sha": "49b56583dc52885ba36ea8456cdcc4c5e6319838",
+          "path": "ddsp/core.py"
+        },
+        {
+          "blob_sha": "308f1ac8f8d04896691f1915a4b282fa1bb41419",
+          "path": "ddsp/core_test.py"
+        },
+        {
+          "blob_sha": "61d4e2cdbc03444db98de8593f1946f3e68776a1",
+          "path": "ddsp/dags.py"
+        },
+        {
+          "blob_sha": "5df46450647e5756cfa9c14b18d092b22c7e95dc",
+          "path": "ddsp/dags_test.py"
+        },
+        {
+          "blob_sha": "4d6f91bec39f532c4b77226d20c7303c8e6e5371",
+          "path": "ddsp/effects.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "676aa9d8016e9b0e962d02cb9133081439e4a435",
+      "interface_sources": [
+        {
+          "blob_sha": "49b56583dc52885ba36ea8456cdcc4c5e6319838",
+          "path": "ddsp/core.py"
+        },
+        {
+          "blob_sha": "4d6f91bec39f532c4b77226d20c7303c8e6e5371",
+          "path": "ddsp/effects.py"
+        },
+        {
+          "blob_sha": "195b7dcf5be31bb42079e835244698dc00d70f3c",
+          "path": "ddsp/synths.py"
+        }
+      ],
+      "license_files": [
+        {
+          "blob_sha": "85a98a45eb09114bae531bf26fce12303d9f91c7",
+          "first_line": "Copyright 2019 Google LLC.",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "4cb34c79877f7629ddd9e98fbd3fba4b5dfba632",
+          "path": "README.md",
+          "title_line": "<div align=\"center\">"
+        }
+      ],
+      "repository": "magenta/ddsp",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "Apache-2.0",
+      "updated_at": "2026-12-09T03:45:53Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "deepfilter": {
+      "adapter_profile": "Python/Rust speech model",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "6dcbd1b9d0a3373c00dd6fbf383158e544dfbc98",
+          "path": "DeepFilterNet/df/__init__.py"
+        },
+        {
+          "blob_sha": "858ef64301e1234dfa3a986433d5829ccdcca252",
+          "path": "DeepFilterNet/df/checkpoint.py"
+        },
+        {
+          "blob_sha": "cd426d1b4bd53e12cfdf68c9c2b028089416feb0",
+          "path": "DeepFilterNet/df/config.py"
+        },
+        {
+          "blob_sha": "36065f56b332b13628bd696fe372c57099a2dd20",
+          "path": "DeepFilterNet/df/deepfilternet.py"
+        },
+        {
+          "blob_sha": "76f17c63522d7b490ddde75cd30a0136a0e18728",
+          "path": "DeepFilterNet/df/deepfilternet2.py"
+        },
+        {
+          "blob_sha": "280fd3ec62eb83c93d38b75e213415e3e85d4a3e",
+          "path": "DeepFilterNet/df/deepfilternet3.py"
+        },
+        {
+          "blob_sha": "2811227079ab4ad900fb6adf0013bb4c1eb6d48e",
+          "path": "DeepFilterNet/df/deepfilternetmf.py"
+        },
+        {
+          "blob_sha": "43a7c6285d10c0b8e71bb4f76f30261aab0a63fd",
+          "path": "DeepFilterNet/df/enhance.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "7b14b895fe7fc42cab72b4a4c1e49c982bd6404b",
+      "interface_sources": [],
+      "license_files": [
+        {
+          "blob_sha": "09250ca89f273c2eae410e7e7756c9ff7589ca02",
+          "first_line": "## License",
+          "path": "LICENSE"
+        },
+        {
+          "blob_sha": "9bc871371b0ccae4563f0353dd6024db299b80e0",
+          "first_line": "                              Apache License",
+          "path": "LICENSE-APACHE"
+        },
+        {
+          "blob_sha": "16974dce46da311c7fd8d30f04362ca0ad03a8ca",
+          "first_line": "The MIT License (MIT)",
+          "path": "LICENSE-MIT"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "ebbeefba153ea0636b8484b1bd37e989514ca72f",
+          "path": "README.md",
+          "title_line": "# DeepFilterNet"
+        }
+      ],
+      "repository": "Rikorose/DeepFilterNet",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "NOASSERTION",
+      "updated_at": "2026-12-10T13:25:25Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "demucs": {
+      "adapter_profile": "Python separation inference",
+      "adoption_authority": false,
+      "archived": true,
+      "code_samples": [
+        {
+          "blob_sha": "e02c0ada9a1831da8c4130bc645b663772b2de80",
+          "path": "demucs/__init__.py"
+        },
+        {
+          "blob_sha": "da0a541084f9780be9896a4d0a27d57dd1574e79",
+          "path": "demucs/__main__.py"
+        },
+        {
+          "blob_sha": "20079a6b5faf2d4f101031b83028cb2378d7bc0a",
+          "path": "demucs/api.py"
+        },
+        {
+          "blob_sha": "1540f3d44fc8bbca1ce377cc80af3cd9212278be",
+          "path": "demucs/apply.py"
+        },
+        {
+          "blob_sha": "31b29b3c348b29cfa7120c31542bc9a16ac24405",
+          "path": "demucs/audio.py"
+        },
+        {
+          "blob_sha": "6dab7f1225f4c96092c85e91af2cf9c4a65c44a8",
+          "path": "demucs/augment.py"
+        },
+        {
+          "blob_sha": "f6a4305cb420aa83e2a54c8af7a7d73e96afe373",
+          "path": "demucs/demucs.py"
+        },
+        {
+          "blob_sha": "dc1576cb49693df491d58c8813d5ebac6c8ff749",
+          "path": "demucs/distrib.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "e976d93ecc3865e5757426930257e200846a520a",
+      "interface_sources": [
+        {
+          "blob_sha": "d5102edee23dbe00c14080f9b637a6a5ad7022a5",
+          "path": "demucs/separate.py"
+        },
+        {
+          "blob_sha": "5d2eaaa1eb2620a5d2147eb86361e9964fb94528",
+          "path": "demucs/htdemucs.py"
+        }
+      ],
+      "license_files": [
+        {
+          "blob_sha": "a45a376fb0fcd4a3de06b6c096e62028929a2dcb",
+          "first_line": "MIT License",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "fe7e77b992b7918eba9491119d313abf5bc3eff1",
+          "path": "README.md",
+          "title_line": "# Demucs Music Source Separation"
+        }
+      ],
+      "repository": "facebookresearch/demucs",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "MIT",
+      "updated_at": "2026-12-10T07:15:27Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "faust": {
+      "adapter_profile": "DSP library/compiled plugin",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "85e60a2c3193bbee2b27eb1d7c3aa8895f484a07",
+          "path": "aanl.lib"
+        },
+        {
+          "blob_sha": "aca958e86702bea7330b25a3ac914d7f3a9de3e1",
+          "path": "all.lib"
+        },
+        {
+          "blob_sha": "2b1cdd357c1725760ac35e098cab0397f8979c55",
+          "path": "analyzers.lib"
+        },
+        {
+          "blob_sha": "0cdbcd7ca6fe5fa748d3dd491b8b0d80a4d42c0c",
+          "path": "arch/cpu_arch.cpp"
+        },
+        {
+          "blob_sha": "0b4c69d9ccf634b5aef96291148d126b0623138f",
+          "path": "arch/long_arch.cpp"
+        },
+        {
+          "blob_sha": "aab0ae2bd02cf23763818b0050b75912f75c1e03",
+          "path": "arch/precision_arch.cpp"
+        },
+        {
+          "blob_sha": "16eed28095707306e396217719de9235e379647a",
+          "path": "arch/print_arch.cpp"
+        },
+        {
+          "blob_sha": "2aad5ecc25b2fcb789029155d4484bb2b71f71bb",
+          "path": "basics.lib"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "master",
+      "dependency_license": "UNRESOLVED",
+      "head": "c0af057525166fea01a83c8b86e2079a450edee2",
+      "interface_sources": [
+        {
+          "blob_sha": "f4d4c35c8725b6694075af08640464bd566cab7e",
+          "path": "filters.lib"
+        },
+        {
+          "blob_sha": "0510bc775d83db6cea10cc1e754088f7f6cec7ad",
+          "path": "compressors.lib"
+        },
+        {
+          "blob_sha": "9f69037a8b0f348baf6ae73a8d343bcd9d9fb9d6",
+          "path": "reverbs.lib"
+        }
+      ],
+      "license_files": [],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [
+        "effects.lib"
+      ],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "51920e254306deb36ab4a8d564ddba1f62038579",
+          "path": "README.md",
+          "title_line": "# Faust Libraries"
+        }
+      ],
+      "repository": "grame-cncm/faustlibraries",
+      "source_license_status": "UNRESOLVED",
+      "spdx_metadata": null,
+      "updated_at": "2026-12-08T10:19:29Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "ffmpeg": {
+      "adapter_profile": "native CLI/filter library",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "0c328279e00e3206431b381ed9875cf5e5cc3985",
+          "path": ".forgejo/inject-pr-samples.py"
+        },
+        {
+          "blob_sha": "dee13c8dd7c0c39b1d6aeaedc3707faff7bfa0bd",
+          "path": "compat/aix/math.h"
+        },
+        {
+          "blob_sha": "a214d977cc826c3600952ae0cde6d8c67029d5b8",
+          "path": "compat/android/binder.c"
+        },
+        {
+          "blob_sha": "2b1ca53fe85da2708a0f24ca7486a533317bb45c",
+          "path": "compat/android/binder.h"
+        },
+        {
+          "blob_sha": "6178f6be4aee2224c663a549f0d77027099b0a10",
+          "path": "compat/android/math.h"
+        },
+        {
+          "blob_sha": "2e3f9a57600a954e2ed51559b45aa2f3884a70f4",
+          "path": "compat/atomics/dummy/stdatomic_impl.h"
+        },
+        {
+          "blob_sha": "12481dcde4cc8cd459c24e2f59351c063cdb44ef",
+          "path": "compat/atomics/stdatomic.h"
+        },
+        {
+          "blob_sha": "4d84b74962700d3eafe376d4c5388a62a43d7860",
+          "path": "compat/atomics/win32/stdatomic_impl.h"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "master",
+      "dependency_license": "UNRESOLVED",
+      "head": "3166f4523bb7c31e18fdcc498d41fc5c284a21ab",
+      "interface_sources": [
+        {
+          "blob_sha": "768840d99c1fe9dc628999952e18d2677c44d652",
+          "path": "libavfilter/af_atempo.c"
+        },
+        {
+          "blob_sha": "ffd0bfbaa31df0cfed68e54500f89f69ad8dbb22",
+          "path": "libavfilter/af_adeclick.c"
+        },
+        {
+          "blob_sha": "6486517781e11a7e298b645ae25bfd8055215989",
+          "path": "libavfilter/af_afftdn.c"
+        },
+        {
+          "blob_sha": "11da25081a12e0e7d027006467b3fdf75e951b9d",
+          "path": "libavfilter/af_anlmdn.c"
+        },
+        {
+          "blob_sha": "44db821b15777a773dceb2a97db258361d766488",
+          "path": "libavfilter/af_adynamicequalizer.c"
+        },
+        {
+          "blob_sha": "06555cbd26560585a12d8b88d893b0861720f188",
+          "path": "libavfilter/af_sidechaincompress.c"
+        },
+        {
+          "blob_sha": "657604267c435065ae25095c5361c276c24bdd33",
+          "path": "libavfilter/af_deesser.c"
+        },
+        {
+          "blob_sha": "786f210bff2728d0fd8e0da3468a4da33745599f",
+          "path": "libavfilter/af_alimiter.c"
+        },
+        {
+          "blob_sha": "7ca3f2e6f27def9eaecc0ed4defa891820470ee3",
+          "path": "libavfilter/af_loudnorm.c"
+        },
+        {
+          "blob_sha": "c44c172d6b81f4bc7a22188062e90b94dc34cf7c",
+          "path": "libavfilter/af_biquads.c"
+        },
+        {
+          "blob_sha": "12a2c751c5cb1c1ff8cc3798e169c2efceefed16",
+          "path": "libavfilter/af_afwtdn.c"
+        },
+        {
+          "blob_sha": "ae021b7a6f4cbe6d5af30f4c52cca949457d2fa8",
+          "path": "libavfilter/af_afir.c"
+        },
+        {
+          "blob_sha": "3b183a7b1020b7af93802bf0da16aefcefb1237f",
+          "path": "libavfilter/af_asoftclip.c"
+        },
+        {
+          "blob_sha": "abb0e5804d6439257cd9608c8205e00ff02c0e31",
+          "path": "libavfilter/af_pan.c"
+        },
+        {
+          "blob_sha": "2f2cdde56bdf2d7ff604756915e5d3b28679cfbc",
+          "path": "libavfilter/af_acrossover.c"
+        },
+        {
+          "blob_sha": "e00405995c17bbcc5fd9b6f3cf3782a82a844fc4",
+          "path": "libavfilter/af_dynaudnorm.c"
+        }
+      ],
+      "license_files": [
+        {
+          "blob_sha": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+          "first_line": "                    GNU GENERAL PUBLIC LICENSE",
+          "path": "COPYING.GPLv2"
+        },
+        {
+          "blob_sha": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+          "first_line": "                    GNU GENERAL PUBLIC LICENSE",
+          "path": "COPYING.GPLv3"
+        },
+        {
+          "blob_sha": "40924c2a6da76a2b0c639f6fe7ef0b2d095a6adb",
+          "first_line": "                  GNU LESSER GENERAL PUBLIC LICENSE",
+          "path": "COPYING.LGPLv2.1"
+        },
+        {
+          "blob_sha": "65c5ca88a67c30becee01c5a8816d964b03862f9",
+          "first_line": "                   GNU LESSER GENERAL PUBLIC LICENSE",
+          "path": "COPYING.LGPLv3"
+        },
+        {
+          "blob_sha": "0e75dd3030844784ae339fb51300bd1a3b1e6207",
+          "first_line": "# License",
+          "path": "LICENSE.md"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [
+        "libavfilter/af_adeclip.c"
+      ],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "969e9ae2ae0a7bb31dfe22914989c8ec7c1de052",
+          "path": "README.md",
+          "title_line": "# FFmpeg README"
+        }
+      ],
+      "repository": "FFmpeg/FFmpeg",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "NOASSERTION",
+      "updated_at": "2026-12-10T13:43:39Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "hifipp": {
+      "adapter_profile": "UNRESOLVED",
+      "adoption_authority": false,
+      "error": "Command '['gh', 'api', 'repos/SamsungLabs/HiFiPlusPlus']' returned non-zero exit status 1.",
+      "head": null,
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "repository": "SamsungLabs/HiFiPlusPlus",
+      "source_license_status": "UNRESOLVED",
+      "status": "UNRESOLVED_SOURCE_READ"
+    },
+    "hifipp_thirdparty": {
+      "adapter_profile": "third-party Python implementation",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "2bdbc95d4f7a8bad8fd4f5eef657e2b51d946056",
+          "path": "env.py"
+        },
+        {
+          "blob_sha": "96ba10672fd808d9d5f5be673bd58f2db7878eda",
+          "path": "inference.py"
+        },
+        {
+          "blob_sha": "0a8b6b32306274fbe08f8023d1b21e59532e3b7d",
+          "path": "inference_e2e.py"
+        },
+        {
+          "blob_sha": "8c883cee856ef41f29993698b019cbc27685ff88",
+          "path": "meldataset.py"
+        },
+        {
+          "blob_sha": "5a2b6f2ef0858e89eb603e96ed95b01369a4b8c0",
+          "path": "models.py"
+        },
+        {
+          "blob_sha": "a8b0bbaccfa4b97a7b2f08653e88bd7f80366631",
+          "path": "modules.py"
+        },
+        {
+          "blob_sha": "70e8fced5bc36a85db12a3c7761440b02c7232fe",
+          "path": "stft.py"
+        },
+        {
+          "blob_sha": "e9dd508d0b4ca13d7e7c032315178f325af0bdbe",
+          "path": "train.py"
+        }
+      ],
+      "code_scope": "THIRD_PARTY_SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "master",
+      "dependency_license": "UNRESOLVED",
+      "head": "c657e1e0d9755f15ba5062c6bcd684d2e9399074",
+      "interface_sources": [],
+      "license_files": [
+        {
+          "blob_sha": "52e06f9f189c40c4083e01d61a20abf050a1d8e3",
+          "first_line": "MIT License",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "0cc5dc9835bb22f856f9e8df9d76160217ad19fe",
+          "path": "README.md",
+          "title_line": "# HiFi++ : a Unified Framework for Neural Vocoding, Bandwidth Extension and Speech Enhancement"
+        }
+      ],
+      "repository": "rishikksh20/HiFiplusplus-pytorch",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "MIT",
+      "updated_at": "2026-11-16T02:39:49Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "janssen_tf": {
+      "adapter_profile": "MATLAB method source",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "7d0b8170340b358685c4defbe6ffdc1b7c0e5bda",
+          "path": "Janssen-TF/ChambollePock.m"
+        },
+        {
+          "blob_sha": "5e135e4f07b74739e7edc78d8de0d0ba47ec7f5a",
+          "path": "Janssen-TF/DouglasRachford.m"
+        },
+        {
+          "blob_sha": "77f1c44c7ce8409c3513b307876d22e529773227",
+          "path": "Janssen-TF/DouglasRachfordA.m"
+        },
+        {
+          "blob_sha": "acdbe01c863f9cae6c8cef6584b0ca9f412ade67",
+          "path": "Janssen-TF/arinpaint.m"
+        },
+        {
+          "blob_sha": "9538a62b284293054c158fc81b5df3328f2ff773",
+          "path": "Janssen-TF/janssen.m"
+        },
+        {
+          "blob_sha": "0d603f8832214bb563e0f1f3c21538331042417b",
+          "path": "Janssen-TF/janssen_sg.m"
+        },
+        {
+          "blob_sha": "7a14b6f974c7c5a356065d64a67ab9fa4ac8aabe",
+          "path": "Janssen-TF/main.m"
+        },
+        {
+          "blob_sha": "198c7e221a2bc02ab126b33916352aa8c1ac0a8b",
+          "path": "Janssen-TF/proxgrad.m"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "46340f14666613bd53f1f5ca678da04b7c2f693a",
+      "interface_sources": [],
+      "license_files": [],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "2d7796fa827884ecca15a0f9ccb6e413e027d230",
+          "path": "README.md",
+          "title_line": "# spectrogram-inpainting"
+        }
+      ],
+      "repository": "rajmic/spectrogram-inpainting",
+      "source_license_status": "UNRESOLVED",
+      "spdx_metadata": null,
+      "updated_at": "2026-01-22T12:35:03Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "librosa": {
+      "adapter_profile": "Python numerical library",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "46258f1666fe4474f29b4d28a2840a9e98eb3c1f",
+          "path": "benchmarks/__init__.py"
+        },
+        {
+          "blob_sha": "434371896437488177270048a0b5917d5232bd16",
+          "path": "benchmarks/_common.py"
+        },
+        {
+          "blob_sha": "7cdcbab8c50215b1fef97c224959a8d447872437",
+          "path": "benchmarks/core.py"
+        },
+        {
+          "blob_sha": "5b7e79d9112381b8288b1c998dd75f53f5488708",
+          "path": "benchmarks/decompose.py"
+        },
+        {
+          "blob_sha": "323e177ae308e96c8141e59478dc7f6e5b0781d2",
+          "path": "benchmarks/effects.py"
+        },
+        {
+          "blob_sha": "c7ceea21507dacf5b70403404c2cd661bf9cffff",
+          "path": "benchmarks/feature.py"
+        },
+        {
+          "blob_sha": "b5a02a492d00e93ed9ca017cb0a6d2feb0005da1",
+          "path": "benchmarks/onset_beat.py"
+        },
+        {
+          "blob_sha": "92bcc63ccb3a4c2cb7d077b080ce7ed338b62cdf",
+          "path": "benchmarks/spectral.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "192fd4c8ae34f6de8369c6789bcdb0eac7badbe2",
+      "interface_sources": [
+        {
+          "blob_sha": "0d91c424306e1b9712bfde0b3bc76e4638aafe6a",
+          "path": "librosa/core/spectrum.py"
+        },
+        {
+          "blob_sha": "12a64191e1bf114769558d8c7d8950ff05b811c7",
+          "path": "librosa/effects.py"
+        }
+      ],
+      "license_files": [
+        {
+          "blob_sha": "22233a208b8776abdab2efcfb5ee34af616cb1ef",
+          "first_line": "## ISC License",
+          "path": "LICENSE.md"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "8bb350a2f89beb4ab3294c36e0aff6bb88d89182",
+          "path": "README.md",
+          "title_line": "[![librosa logo](docs/img/librosa_logo_text.svg)](https://librosa.org/)"
+        }
+      ],
+      "repository": "librosa/librosa",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "ISC",
+      "updated_at": "2026-12-10T13:51:57Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "lsp": {
+      "adapter_profile": "plugin distribution and build source",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "master",
+      "dependency_license": "UNRESOLVED",
+      "head": "5dc3474fa7ff74fa43ae3bb3df5e25f093787c87",
+      "interface_sources": [],
+      "license_files": [
+        {
+          "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "first_line": "                    GNU GENERAL PUBLIC LICENSE",
+          "path": "COPYING"
+        },
+        {
+          "blob_sha": "0a041280bd00a9d068f503b8ee7ce35214bd24a1",
+          "first_line": "                   GNU LESSER GENERAL PUBLIC LICENSE",
+          "path": "COPYING.LESSER"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "84506da960540acc484a7d28a48fb6ef34c36ec4",
+          "path": "README.md",
+          "title_line": "# ABOUT"
+        }
+      ],
+      "repository": "lsp-plugins/lsp-plugins",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "LGPL-3.0",
+      "updated_at": "2026-12-08T02:40:45Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "msr25": {
+      "adapter_profile": "Python challenge research code",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "430e66a144aa5c8a48623b31d6b54122b85f44b7",
+          "path": "msr_separation/add_other_is_present_column.py"
+        },
+        {
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "msr_separation/src/__init__.py"
+        },
+        {
+          "blob_sha": "adf88b5504c27ae2106d2b331de73d70fedfa12d",
+          "path": "msr_separation/src/config_updates.py"
+        },
+        {
+          "blob_sha": "eb9701ee63b8eef07124ec6ade05b9f6e99171a7",
+          "path": "msr_separation/src/data/dataset_4s.py"
+        },
+        {
+          "blob_sha": "603427cdd7ccabaca990d0ed3688e2ccd747c66d",
+          "path": "msr_separation/src/data/dataset_8s.py"
+        },
+        {
+          "blob_sha": "2db783208046730e45b4e67d6675321378adc2b1",
+          "path": "msr_separation/src/data/inference_dataset.py"
+        },
+        {
+          "blob_sha": "937b577936182dce29f4c6ada378831945fe41b2",
+          "path": "msr_separation/src/data/msr_bench.py"
+        },
+        {
+          "blob_sha": "ac2dd462b92bb5b4353b822f10c88c28fb2c257b",
+          "path": "msr_separation/src/data/msr_testset.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "3bae84c2b42235b42e740b0c9a4ee0249510999c",
+      "interface_sources": [],
+      "license_files": [
+        {
+          "blob_sha": "955ae3ff1d944ea3d62535468fae9baee7e6d995",
+          "first_line": "MIT License",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "f0997c5b268d40d5b400bf00fa792de302a437cf",
+          "path": "README.md",
+          "title_line": "# Music Source Separation"
+        }
+      ],
+      "repository": "CPJKU/music-source-restoration",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "NOASSERTION",
+      "updated_at": "2026-10-16T14:04:21Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "msr26": {
+      "adapter_profile": "Python research pipeline",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "5b50ca3d8f302fd3e66c9eec4023e1aa7d8af90e",
+          "path": "preprocessing/build_mss8s.py"
+        },
+        {
+          "blob_sha": "8e55883832832d32fee295134f1277a947119317",
+          "path": "preprocessing/compute_activity_masks.py"
+        },
+        {
+          "blob_sha": "d5c84467ceee78cbedae1858ab7cff0e5e4d213c",
+          "path": "preprocessing/convert_moisesdb.py"
+        },
+        {
+          "blob_sha": "1b74e697fbc6266aacbbd8dd9513b244ad12a270",
+          "path": "preprocessing/convert_msrbench.py"
+        },
+        {
+          "blob_sha": "6037f70a00bcf687b787029fb26e4f5f621d69a9",
+          "path": "preprocessing/convert_musdb25.py"
+        },
+        {
+          "blob_sha": "bb669a9aa7529db53a49a572fa523de26029d057",
+          "path": "preprocessing/convert_rawstems.py"
+        },
+        {
+          "blob_sha": "1ff27e09d91ffff618d8815cc5d2c6b869a1e8d0",
+          "path": "preprocessing/convert_slakh2100.py"
+        },
+        {
+          "blob_sha": "2fa48cd815b4d2c1656183794a16b753fadab238",
+          "path": "scripts/evaluation/check_stem_restoration_ckpts.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "165aaacef14e571d6704e1c776e6eddd05a65cda",
+      "interface_sources": [],
+      "license_files": [
+        {
+          "blob_sha": "202bee791b2f65de570e536ad0878bceeb4092cc",
+          "first_line": "MIT License",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "8464e7017958b25bdfe220f905bd46f7f506a264",
+          "path": "README.md",
+          "title_line": "# Music Source Restoration (MSR)"
+        }
+      ],
+      "repository": "theMoro/music_source_restoration",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "MIT",
+      "updated_at": "2026-11-30T10:01:26Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "nvidia_restore": {
+      "adapter_profile": "Python diffusion research",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "bc0f7a207a9c349ba409e2b3de33e33f35be846a",
+          "path": "A2SB_lightning_module.py"
+        },
+        {
+          "blob_sha": "6d78d28e3aef05e79b11f0f511de0a7092a6e802",
+          "path": "A2SB_lightning_module_api.py"
+        },
+        {
+          "blob_sha": "c9ab56286b4603d7a64cf481c3c3122bc9caba8c",
+          "path": "audio_transforms/__init__.py"
+        },
+        {
+          "blob_sha": "f76b96ab21a65e81453ed319fab0ea3cbc1bcc3b",
+          "path": "audio_transforms/transforms.py"
+        },
+        {
+          "blob_sha": "ea77fe28364ba44472d3501b6171c988d8ddaff6",
+          "path": "audio_utils.py"
+        },
+        {
+          "blob_sha": "c9ab56286b4603d7a64cf481c3c3122bc9caba8c",
+          "path": "corruption/__init__.py"
+        },
+        {
+          "blob_sha": "cec6e7bb97efeac85e54d99c1574b376aa0891f3",
+          "path": "corruption/corruptions.py"
+        },
+        {
+          "blob_sha": "1a016e1b5bb445067ca8c88c9cf0d64eefa17874",
+          "path": "datasets/datamodule.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "02ddff01c4dbbe20839e13e09da1988db7dd4be9",
+      "interface_sources": [],
+      "license_files": [
+        {
+          "blob_sha": "47047a6ae436421a736e3f85ed5e8a79df53f82a",
+          "first_line": "NVIDIA Source Code License for A2SB",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "4dec6b15209a3e9bd8739fcd81b001c6e737caac",
+          "path": "README.md",
+          "title_line": "# PyTorch Implementation of Audio-to-Audio Schrodinger Bridges"
+        }
+      ],
+      "repository": "NVIDIA/diffusion-audio-restoration",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "NOASSERTION",
+      "updated_at": "2026-12-02T15:53:45Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "pedalboard": {
+      "adapter_profile": "Python/C++ plugin host",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "0de4f4d89123a3f2e9c14f58ce256ad7615ac66f",
+          "path": "docs/source/conf.py"
+        },
+        {
+          "blob_sha": "51908148f41b8106d0e7e8ab398b50818dca54ec",
+          "path": "pedalboard/AudioUnitParser.h"
+        },
+        {
+          "blob_sha": "d504425bcad01e0df44578e444006ccdc1c4b462",
+          "path": "pedalboard/BufferUtils.h"
+        },
+        {
+          "blob_sha": "a6d989bb7b6fdc64972a980eeb44c8adc652a470",
+          "path": "pedalboard/ExternalPlugin.h"
+        },
+        {
+          "blob_sha": "6a23a03ba26667027cc186577c97d67180905136",
+          "path": "pedalboard/JuceHeader.h"
+        },
+        {
+          "blob_sha": "8c2526aabd3a883105cd85c4e7d72ee5653fe351",
+          "path": "pedalboard/JucePlugin.h"
+        },
+        {
+          "blob_sha": "10a80b7abdb1722ede6bf6f5af63606df5be1661",
+          "path": "pedalboard/Plugin.h"
+        },
+        {
+          "blob_sha": "d342fdf93dabc1b09bcc3297a979f1ee4418f937",
+          "path": "pedalboard/PluginContainer.h"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "master",
+      "dependency_license": "UNRESOLVED",
+      "head": "ef2aa99cfd1f3e8fa7b253756036fdbcf229eec6",
+      "interface_sources": [
+        {
+          "blob_sha": "9ddd5de4b66cbd097b23db81d6f88292249c874b",
+          "path": "pedalboard/__init__.py"
+        }
+      ],
+      "license_files": [
+        {
+          "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "first_line": "                    GNU GENERAL PUBLIC LICENSE",
+          "path": "LICENSE"
+        },
+        {
+          "blob_sha": "8df9f25fc4a2cf999c0273f06f90a6782f438bb6",
+          "first_line": "Pedalboard",
+          "path": "NOTICE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "60dc17366206163b2904f0aa0448891be3d49f29",
+          "path": "README.md",
+          "title_line": "![Pedalboard Logo](https://user-images.githubusercontent.com/213293/131147303-4805181a-c7d5-4afe-afb2-f591a4b8e586.png)"
+        }
+      ],
+      "repository": "spotify/pedalboard",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "GPL-3.0",
+      "updated_at": "2026-12-10T12:42:31Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "rfspc": {
+      "adapter_profile": "demo only",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "f39a057d14e020a6d6a057a1a39870184f21f61a",
+      "interface_sources": [],
+      "license_files": [],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "18f84454fb868323205d3f50a273aee0022b2630",
+          "path": "README.md",
+          "title_line": "# Reference-Free Singing Pitch Correction via Music-Constrained Sequence Editing"
+        }
+      ],
+      "repository": "Dongb001/RF-SPC",
+      "source_license_status": "UNRESOLVED",
+      "spdx_metadata": null,
+      "updated_at": "2026-10-26T04:01:37Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "roformer": {
+      "adapter_profile": "third-party Python model implementation",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "44fa844728aec334ab743429a0d986544e2e2ebe",
+          "path": "bs_roformer/__init__.py"
+        },
+        {
+          "blob_sha": "d0fb7200a079375aa48d7f58f039b3fdd4e1e978",
+          "path": "bs_roformer/attend.py"
+        },
+        {
+          "blob_sha": "c666fda5dbdc207afc51252a9fb64e397d2d4fe8",
+          "path": "bs_roformer/bs_roformer.py"
+        },
+        {
+          "blob_sha": "5840b34cef671c07b06cd2f5f00aae55e2e8ac8c",
+          "path": "bs_roformer/flow_bs_roformer.py"
+        },
+        {
+          "blob_sha": "2835c6b415c39fbe54b377a295565ff30b2a7c6f",
+          "path": "bs_roformer/mel_band_roformer.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "0f3717ff7b0528b6f866f16cc751985b0d926b08",
+      "interface_sources": [],
+      "license_files": [
+        {
+          "blob_sha": "2e201f6e81ea23df185549039b1386559815ce8f",
+          "first_line": "MIT License",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "bc4fb0e7b4266567ce0929765c4828f9918770b0",
+          "path": "README.md",
+          "title_line": "<img src=\"./bs-roformer.png\" width=\"450px\"></img>"
+        }
+      ],
+      "repository": "lucidrains/BS-RoFormer",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "MIT",
+      "updated_at": "2026-12-09T17:09:18Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "rubberband": {
+      "adapter_profile": "C++ library/CLI",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "38427a953f6b337a85d630b6bdb73cd1a5fe3c6e",
+          "path": "dotnet/rubberband-dll/dllmain.cpp"
+        },
+        {
+          "blob_sha": "d5055b4242737027050cb6333a659ca03d2a4b5f",
+          "path": "dotnet/rubberband-dll/rubberband-dll.cpp"
+        },
+        {
+          "blob_sha": "a27b824da782d355c894b3d323d33c5c72f3bd67",
+          "path": "dotnet/rubberband-dll/stdafx.cpp"
+        },
+        {
+          "blob_sha": "2f1d3936ecf7e4412c7e93e4ea4eef815986d5a5",
+          "path": "dotnet/rubberband-dll/stdafx.h"
+        },
+        {
+          "blob_sha": "90e767bfce745c059344fcd374185b064f09dcf7",
+          "path": "dotnet/rubberband-dll/targetver.h"
+        },
+        {
+          "blob_sha": "25ad13241228c149c854accdfd2456d5eff5c5cd",
+          "path": "ladspa-lv2/RubberBandLivePitchShifter.cpp"
+        },
+        {
+          "blob_sha": "5c9939b6ceec9d5d1127e9cf14e2debf186d0203",
+          "path": "ladspa-lv2/RubberBandLivePitchShifter.h"
+        },
+        {
+          "blob_sha": "5f311b07be94658b41fa9b2873dbb026e9ed8bf4",
+          "path": "ladspa-lv2/RubberBandPitchShifter.cpp"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "default",
+      "dependency_license": "UNRESOLVED",
+      "head": "da48b9ac0961c3ce31b85ee3f51473e1300a86fa",
+      "interface_sources": [
+        {
+          "blob_sha": "43ec257fc9d75de09b3b897c3746f7fd1df8044e",
+          "path": "rubberband/RubberBandStretcher.h"
+        },
+        {
+          "blob_sha": "b566cb954cde969b9470a40dddde7d19bdce0e23",
+          "path": "main/main.cpp"
+        }
+      ],
+      "license_files": [
+        {
+          "blob_sha": "9b4cfd7f63bfd118e0da1832d9279a9c6cf3e2c9",
+          "first_line": "\t\t    GNU GENERAL PUBLIC LICENSE",
+          "path": "COPYING"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "ce3a6d03429cfe178f0fded5452d6c2a4d3298a3",
+          "path": "README.md",
+          "title_line": "# Rubber Band Library"
+        }
+      ],
+      "repository": "breakfastquay/rubberband",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "GPL-2.0",
+      "updated_at": "2026-12-10T06:51:43Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "scipy": {
+      "adapter_profile": "Python numerical library",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "5a11acf90eea3e45749c096f7fa907d0a04881dd",
+          "path": ".spin/cmds.py"
+        },
+        {
+          "blob_sha": "493f73ba9f6eb5c961d5c737636e858f26997227",
+          "path": "benchmarks/benchmarks/__init__.py"
+        },
+        {
+          "blob_sha": "1900b1b4c6322d2c887b170f694043d682ba76c0",
+          "path": "benchmarks/benchmarks/array_api.py"
+        },
+        {
+          "blob_sha": "af1f495352364c19a12e1a1e62b3b4d028c803f2",
+          "path": "benchmarks/benchmarks/blas_lapack.py"
+        },
+        {
+          "blob_sha": "465285336af40031a6e4c52ea5a48740676b5dfd",
+          "path": "benchmarks/benchmarks/cluster.py"
+        },
+        {
+          "blob_sha": "a710955a140ae96cb018f76f67ec0dd290d1942a",
+          "path": "benchmarks/benchmarks/cluster_hierarchy_disjoint_set.py"
+        },
+        {
+          "blob_sha": "97c33a22a689a5c8e3a690fe923e0131042c3db1",
+          "path": "benchmarks/benchmarks/common.py"
+        },
+        {
+          "blob_sha": "3d8c0a986c482903097caed3c59efd0103b7f851",
+          "path": "benchmarks/benchmarks/cutest/calfun.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "4ac58e81326b492b7a41eba2205aba106a32b2e0",
+      "interface_sources": [
+        {
+          "blob_sha": "d60cabc7a7c00cb6b4284f16af4008c6d7989a7d",
+          "path": "scipy/signal/_signaltools.py"
+        },
+        {
+          "blob_sha": "2353b48dba20f3cbcb4e7a25f1b316f3231f3076",
+          "path": "scipy/signal/_filter_design.py"
+        }
+      ],
+      "license_files": [
+        {
+          "blob_sha": "1032aece8a8109d67f238de6865d8b08e750a8c0",
+          "first_line": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+          "path": "LICENSE.txt"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "dc9b6d920fd421aaaf89d6b2a4928fb79017cbb6",
+          "path": "README.rst",
+          "title_line": ".. image:: https://raw.githubusercontent.com/scipy/scipy/main/doc/source/_static/logo.svg"
+        }
+      ],
+      "repository": "scipy/scipy",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "BSD-3-Clause",
+      "updated_at": "2026-12-10T12:01:31Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "signalsmith": {
+      "adapter_profile": "C++ header/library/CLI",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "af3435bba84e983e7a5b7c6971cf86d8a5fcbed4",
+          "path": "cmd/main-dev.cpp"
+        },
+        {
+          "blob_sha": "86c79c3c01cb728095f0da4c135e83a17b92f5a8",
+          "path": "cmd/main.cpp"
+        },
+        {
+          "blob_sha": "d897b5e73b4e2e8f467dce7d99cfd9f25e3c6497",
+          "path": "include/signalsmith-stretch/signalsmith-stretch.h"
+        },
+        {
+          "blob_sha": "cd13f2e98b8967577c6da9bc848d4e42c5eeab2a",
+          "path": "signalsmith-stretch.h"
+        },
+        {
+          "blob_sha": "581b4062bb13858ce95f76190065d1996afa69f1",
+          "path": "web/emscripten/main.cpp"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "88061fd4eda56a2353c5d65c74aa3f4ccf76f9da",
+      "interface_sources": [
+        {
+          "blob_sha": "cd13f2e98b8967577c6da9bc848d4e42c5eeab2a",
+          "path": "signalsmith-stretch.h"
+        }
+      ],
+      "license_files": [
+        {
+          "blob_sha": "889031e63236bb72aa28ff2ec2362db1691723d1",
+          "first_line": "MIT License",
+          "path": "LICENSE.txt"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "c3c57e737003bb671abb95158ef3f1e4aa318ab3",
+          "path": "README.md",
+          "title_line": "# Signalsmith Stretch: C++ pitch/time library"
+        }
+      ],
+      "repository": "Signalsmith-Audio/signalsmith-stretch",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "MIT",
+      "updated_at": "2026-12-10T10:06:42Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "sonicmaster": {
+      "adapter_profile": "Python model research",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "configs/__init__.py"
+        },
+        {
+          "blob_sha": "4a5864f81dfbc780a3e809517ccf19dcad2331d7",
+          "path": "dataset_scripts/compressor.py"
+        },
+        {
+          "blob_sha": "6338d7275d7d6e6daac159f2ccac23c9759fc5fd",
+          "path": "dataset_scripts/deg_functions.py"
+        },
+        {
+          "blob_sha": "dab2f78edecdec61cbd756d3ed410544257be83a",
+          "path": "dataset_scripts/degrade_final.py"
+        },
+        {
+          "blob_sha": "a64e1d3fd5f1730e0f790e43fe9845df9b436d78",
+          "path": "dataset_scripts/degrade_final_chunks.py"
+        },
+        {
+          "blob_sha": "d110c54b8e597447be12a60e4acf05d9f6b62976",
+          "path": "dataset_scripts/prompt_functions.py"
+        },
+        {
+          "blob_sha": "b2df6fdc886ecc439c7d830d71d9c3ddfbd01642",
+          "path": "evaluation/evaluate_control_multiple_degs_mass.py"
+        },
+        {
+          "blob_sha": "91d25a32c7392cac6983d1bd70a19b6c4842dc51",
+          "path": "evaluation/extract_aesthetics_scores.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "main",
+      "dependency_license": "UNRESOLVED",
+      "head": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+      "interface_sources": [],
+      "license_files": [
+        {
+          "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "first_line": "                                 Apache License",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "f58b64bf7fb56a05c18e62b0e641a6170faa9c10",
+          "path": "README.md",
+          "title_line": "<div align=\"center\">"
+        }
+      ],
+      "repository": "AMAAI-Lab/SonicMaster",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "Apache-2.0",
+      "updated_at": "2026-12-10T07:12:10Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "world": {
+      "adapter_profile": "C++ source-filter library",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "cc5f82d34e425d2d27fe565c878357a184e37960",
+          "path": "src/cheaptrick.cpp"
+        },
+        {
+          "blob_sha": "7d56f5df37f556a9fecf1c4fbcf08eb9ccaee29b",
+          "path": "src/codec.cpp"
+        },
+        {
+          "blob_sha": "c44ecaeab0a284ef188492368ff75fe0e2367c4f",
+          "path": "src/common.cpp"
+        },
+        {
+          "blob_sha": "5b997e80020653d3d79fc21110e69024c27f1e05",
+          "path": "src/d4c.cpp"
+        },
+        {
+          "blob_sha": "ec623d9e1f6fda0670334c7096e7f9763b6bf86a",
+          "path": "src/dio.cpp"
+        },
+        {
+          "blob_sha": "403db5f682cd258ae68859c8a9a97af664f3f4fa",
+          "path": "src/fft.cpp"
+        },
+        {
+          "blob_sha": "762c24513f25e8f95a622bb7bc7762d037a54387",
+          "path": "src/harvest.cpp"
+        },
+        {
+          "blob_sha": "02b0a49c61fde7d7199b28029eba1fb8ed792ab8",
+          "path": "src/matlabfunctions.cpp"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "master",
+      "dependency_license": "UNRESOLVED",
+      "head": "c794856b537758a3d300757db2e5e31685a822c2",
+      "interface_sources": [
+        {
+          "blob_sha": "cc5f82d34e425d2d27fe565c878357a184e37960",
+          "path": "src/cheaptrick.cpp"
+        },
+        {
+          "blob_sha": "fbf2e8721ea8e233ac0a04f85b88b14d5a9587c8",
+          "path": "src/synthesis.cpp"
+        },
+        {
+          "blob_sha": "ec623d9e1f6fda0670334c7096e7f9763b6bf86a",
+          "path": "src/dio.cpp"
+        }
+      ],
+      "license_files": [
+        {
+          "blob_sha": "1c12e7699545c3f2a4340f339664c6925de4d634",
+          "first_line": "/* ----------------------------------------------------------------- */",
+          "path": "LICENSE.txt"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "19340f860a13e186a11cd13b450d04886991161c",
+          "path": "README.md",
+          "title_line": "# WORLD - a high-quality speech analysis, manipulation and synthesis system"
+        }
+      ],
+      "repository": "mmorise/World",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "NOASSERTION",
+      "updated_at": "2026-12-10T00:13:10Z",
+      "weights_license": "NOT_ESTABLISHED"
+    },
+    "wpe": {
+      "adapter_profile": "Python WPE library",
+      "adoption_authority": false,
+      "archived": false,
+      "code_samples": [
+        {
+          "blob_sha": "0f80641590491248781e032d8ed0e53f2dacf83c",
+          "path": "docs/conf.py"
+        },
+        {
+          "blob_sha": "25a8e18d58d1441fdcc3ce9ea8458d66e0e04343",
+          "path": "nara_wpe/__init__.py"
+        },
+        {
+          "blob_sha": "16a5077e6e5b0aed4c10e6d69f9cb62730282d45",
+          "path": "nara_wpe/benchmark_online_wpe.py"
+        },
+        {
+          "blob_sha": "e13cc0e78dbe71b6276f8f38ebdf62bf15454240",
+          "path": "nara_wpe/ntt_wpe.py"
+        },
+        {
+          "blob_sha": "3fe30a6578714c9a3e1b0461afd0276e6c64065a",
+          "path": "nara_wpe/test_utils.py"
+        },
+        {
+          "blob_sha": "9c87832d9dff6bc25de059e72fe41bd2e98f25ee",
+          "path": "nara_wpe/tf_wpe.py"
+        },
+        {
+          "blob_sha": "b113d52921815e6f68369daa8b4782b485cbc212",
+          "path": "nara_wpe/torch_wpe.py"
+        },
+        {
+          "blob_sha": "ba1777fb95baa31ed3dae2a086064411ba5ae2ff",
+          "path": "nara_wpe/utils.py"
+        }
+      ],
+      "code_scope": "SOURCE_METADATA_AND_TREE_ONLY",
+      "data_license": "NOT_ESTABLISHED",
+      "default_branch": "master",
+      "dependency_license": "UNRESOLVED",
+      "head": "5fbfc3639274e5a70dffcf08e20615a38c372ebb",
+      "interface_sources": [
+        {
+          "blob_sha": "1069e79d8c21097e246a6451f941f88d67be4775",
+          "path": "nara_wpe/wpe.py"
+        }
+      ],
+      "license_files": [
+        {
+          "blob_sha": "bee267761def410b69877b6729cd9bb60d8c517b",
+          "first_line": "MIT License",
+          "path": "LICENSE"
+        }
+      ],
+      "maintenance_evidence": "Metadata updated_at/archive state only; release/maintenance support not qualified.",
+      "missing_requested_paths": [],
+      "performance": "NOT_RUN",
+      "platform_build": "NOT_RUN",
+      "readme": [
+        {
+          "blob_sha": "dcb0af053ec10e595565eaf750eb35e33e198ddc",
+          "path": "README.rst",
+          "title_line": "========"
+        }
+      ],
+      "repository": "fgnt/nara_wpe",
+      "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+      "spdx_metadata": "MIT",
+      "updated_at": "2026-12-08T09:44:31Z",
+      "weights_license": "NOT_ESTABLISHED"
+    }
+  },
+  "worklist_blob": "54749126a2fd66d933c396038ade340608a29904"
+}
