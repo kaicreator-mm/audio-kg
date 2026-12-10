@@ -204,7 +204,8 @@
         "X34",
         "X35",
         "X36",
-        "X37"
+        "X37",
+        "X38"
       ],
       "legacy": [
         "EXP19",
@@ -2287,6 +2288,53 @@
           "production_adoption": false
         }
       ]
+    },
+    {
+      "id": "X38",
+      "origin": "V02-R3.1-C03-acoustic-processing-pilot",
+      "category": "acoustic_processing",
+      "extends": [
+        "EXP19",
+        "EXP24",
+        "EXP42"
+      ],
+      "related_successors": [
+        "X18",
+        "X20",
+        "X21",
+        "X28",
+        "X37"
+      ],
+      "observation": "真实渲染转向：当前FFmpeg Rubber Band +50c纯音控制失败，两formant模式约+17c目标偏差；重采样+atempo控制近0c偏差，±50c FFT门槛通过。PJS三DEV已知+50c注入后逆向校正，配对模型中位绝对误差50.47/49.72/50.77→1.71/1.86/1.49c，三个私有WAV实际生成；仍损失419/347/281样本，非精确时长。5通过、1预期失败。",
+      "rule": "分析须服务目标明确的处理：先指定编辑目标及约束，再利用已有测量、渲染和客观/听感评价，保留原音频、精确配方、失败路线和可回滚输出。独立控制门槛不能被真实信号自参照结果替代；不以低F0误差证明音色、音质或自然性。无明确目标不自动吸附十二平均律。",
+      "limitations": "同处理族注入/逆向全局偏差，单语料歌手DEV三首，真实原唱F0来自同一模型，非独立真值；未完成局部修音、时长锚点、共振峰保留、听感或生产资格。PJS仅授权私有研发，不分发、不训练、不Gemini。方向提案非正式DAG激活。",
+      "status": "ACTUAL_PRIVATE_DEV_RENDER_NO_CHANGE_DEFAULT",
+      "apply_when": "声学分析向目标驱动音频处理、渲染及评价转化",
+      "consumers": [
+        "B01",
+        "B02",
+        "C03",
+        "D01",
+        "D02"
+      ],
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r3.1/PITCH-RENDER-ACTUAL-RESULT.json",
+          "blob": "f5ff1fd6c668770df4f919dacecd7fe90622ad15",
+          "commit": "5747cd1e081686f3c6e0a87117fa768ec071bbe5"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3.1/ACOUSTIC-PROCESSING-DIRECTION-PROPOSAL.md",
+          "blob": "4feafbab3f1f23e76bd58a69722801ab4213c298",
+          "commit": "5747cd1e081686f3c6e0a87117fa768ec071bbe5"
+        }
+      ],
+      "issue_refs": [
+        "#376/7575411514",
+        "#376/7575448834"
+      ],
+      "acceptedClaims": 0,
+      "production_adoption": false
     }
   ],
   "prior_successors": [
