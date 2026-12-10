@@ -1,0 +1,157 @@
+{
+  "format": "audio-kg-scoped-experience-handoff/1",
+  "scope": "DEV_REUSE_ONLY",
+  "source_commit": "a2e4033c24b288a77a34da927de31aa3ff9d8f3b",
+  "source_blob": "30a8b65ec40471fd5e6e2b93dfbaf59bd5b265f7",
+  "review": "#376/7577502417; #244/7577503220",
+  "entry": {
+    "id": "X38",
+    "origin": "V02-R3.1-C03-acoustic-processing-pilot",
+    "category": "acoustic_processing",
+    "extends": [
+      "EXP19",
+      "EXP24",
+      "EXP42"
+    ],
+    "related_successors": [
+      "X18",
+      "X20",
+      "X21",
+      "X28",
+      "X37"
+    ],
+    "observation": "真实渲染转向：当前FFmpeg Rubber Band +50c纯音控制失败，两formant模式约+17c目标偏差；重采样+atempo控制近0c偏差，±50c FFT门槛通过。PJS三DEV已知+50c注入后逆向校正，配对模型中位绝对误差50.47/49.72/50.77→1.71/1.86/1.49c，三个私有WAV实际生成；仍损失419/347/281样本，非精确时长。5通过、1预期失败。",
+    "rule": "分析须服务目标明确的处理：先指定编辑目标及约束，再利用已有测量、渲染和客观/听感评价，保留原音频、精确配方、失败路线和可回滚输出。独立控制门槛不能被真实信号自参照结果替代；不以低F0误差证明音色、音质或自然性。无明确目标不自动吸附十二平均律。",
+    "limitations": "同处理族注入/逆向全局偏差，单语料歌手DEV三首，真实原唱F0来自同一模型，非独立真值；未完成局部修音、时长锚点、共振峰保留、听感或生产资格。PJS仅授权私有研发，不分发、不训练、不Gemini。方向提案非正式DAG激活。",
+    "status": "ACTUAL_PRIVATE_DEV_RENDER_NO_CHANGE_DEFAULT",
+    "apply_when": "声学分析向目标驱动音频处理、渲染及评价转化",
+    "consumers": [
+      "B01",
+      "B02",
+      "C03",
+      "D01",
+      "D02"
+    ],
+    "evidence": [
+      {
+        "path": "docs/architecture/v020/v02/r3.1/PITCH-RENDER-ACTUAL-RESULT.json",
+        "blob": "f5ff1fd6c668770df4f919dacecd7fe90622ad15",
+        "commit": "5747cd1e081686f3c6e0a87117fa768ec071bbe5"
+      },
+      {
+        "path": "docs/architecture/v020/v02/r3.1/ACOUSTIC-PROCESSING-DIRECTION-PROPOSAL.md",
+        "blob": "4feafbab3f1f23e76bd58a69722801ab4213c298",
+        "commit": "5747cd1e081686f3c6e0a87117fa768ec071bbe5"
+      }
+    ],
+    "issue_refs": [
+      "#376/7575411514",
+      "#376/7575448834"
+    ],
+    "acceptedClaims": 0,
+    "production_adoption": false
+  },
+  "existing_exp_ids": [
+    "EXP19",
+    "EXP24",
+    "EXP42"
+  ],
+  "related_successor_references": [
+    {
+      "id": "X18",
+      "status": "DEV_CANDIDATE",
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r3/SWIFTF0-REFERENCE-PILOT-RESULT.json",
+          "blob": "d3b246bf0abaacb636ddc88817cfb95911239e79",
+          "commit": "0cd472e0df9d82786101011ae2bdb8e76aa2e7a9"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3/DIVERSE-DEV-FUSION-RESULT.json",
+          "blob": "6a2459fc51062d4031b54fa04c3219e21fe3a1b6",
+          "commit": "0cd472e0df9d82786101011ae2bdb8e76aa2e7a9"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3/GATED-PITCH-FEASIBILITY-RESULT.json",
+          "blob": "bb666987c392716499761a618ad292abb154d140",
+          "commit": "0cd472e0df9d82786101011ae2bdb8e76aa2e7a9"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3/CPU-FEASIBILITY-RESULT.json",
+          "blob": "567fdf2e9ca0c1307360f864f7046681d9757a7a",
+          "commit": "0cd472e0df9d82786101011ae2bdb8e76aa2e7a9"
+        }
+      ],
+      "integration": "REFERENCE_ONLY_UNINTEGRATED_NOT_ADOPTED"
+    },
+    {
+      "id": "X20",
+      "status": "DEV_CANDIDATE",
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r3/NOTE-SEGMENT-FEASIBILITY-RESULT.json",
+          "blob": "bb310fd2a8041147025f74f716b6c4cb3f60a1c0",
+          "commit": "0cd472e0df9d82786101011ae2bdb8e76aa2e7a9"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3/ACOUSTIC-ONSET-FEASIBILITY-RESULT.json",
+          "blob": "af3e319f7340b83dfa9ac741e749de36beedaa6e",
+          "commit": "0cd472e0df9d82786101011ae2bdb8e76aa2e7a9"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3/PITCH-MODULATION-RESULT.json",
+          "blob": "eb9d5464bbf1030bb1daa31f221c907b76b8640b",
+          "commit": "0cd472e0df9d82786101011ae2bdb8e76aa2e7a9"
+        }
+      ],
+      "integration": "REFERENCE_ONLY_UNINTEGRATED_NOT_ADOPTED"
+    },
+    {
+      "id": "X21",
+      "status": "DEV_CANDIDATE",
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r3/VOCAL-RESONANCE-RESULT.json",
+          "blob": "a3d5ebfa0221d3cd521068f61c35b55a5ce4ee0d",
+          "commit": "0cd472e0df9d82786101011ae2bdb8e76aa2e7a9"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3/PROFESSIONAL-EVIDENCE-RESULT.json",
+          "blob": "bf53d270fbd18536ca1942392ec2f2dbdb5f9bed",
+          "commit": "0cd472e0df9d82786101011ae2bdb8e76aa2e7a9"
+        }
+      ],
+      "integration": "REFERENCE_ONLY_UNINTEGRATED_NOT_ADOPTED"
+    },
+    {
+      "id": "X28",
+      "status": "IMPLEMENTED_SCOPED_CANDIDATE",
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r3.1/PROFESSIONAL-CONSUMER-RESULT.json",
+          "blob": "eb67a75b2c091d9d693b6274ab58351a49b9a679",
+          "commit": "0cd472e0df9d82786101011ae2bdb8e76aa2e7a9"
+        }
+      ],
+      "integration": "REFERENCE_ONLY_UNINTEGRATED_NOT_ADOPTED"
+    },
+    {
+      "id": "X37",
+      "status": "LOCAL_INTEGRATION_TESTED_SOURCE_NOT_RUN_NO_CHANGE_DEFAULT",
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r3.1/ACOUSTIC-REFERENCE-LOCAL-RESULT.json",
+          "blob": "3b26e03dfe53d44427392d8ed8ae778d69708141",
+          "commit": "63e50e7d99084ae8c12315ffd4db1ebd32a1ecf4"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r3.1/ACOUSTIC-REFERENCE-EXECUTION.md",
+          "blob": "89a5978272c05d26b12e402c56bcd6ea22aaab4a",
+          "commit": "63e50e7d99084ae8c12315ffd4db1ebd32a1ecf4"
+        }
+      ],
+      "integration": "REFERENCE_ONLY_UNINTEGRATED_NOT_ADOPTED"
+    }
+  ],
+  "policy": "Do not replace 44-entry legacy registry or import X01–X37 as accepted. Related successor IDs are provenance references only at immutable source commit; their qualification remains independent. No accepted claims or production adoption."
+}
