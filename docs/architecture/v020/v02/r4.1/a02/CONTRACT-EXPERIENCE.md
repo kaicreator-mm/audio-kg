@@ -1,0 +1,7 @@
+# A02 ACU contract seam — scoped builder experience
+
+Authority: #405 Task Pack r1 (7587316359), frozen R4.1 ACU-CONTRACT, admitted exact base a7ff32b01696fb18bf560de11cab93c93dcf2f0e. This is a candidate until independent exact review.
+
+Reuse: SAP v2 canonical identity, source-clock geometry, frame bounds and hash checks are reused directly. Existing technical registry remains the source of implementation/qualification identity; its consumer resolver belongs to the caller, not this seam. X49 historical consumption remains a distinct evaluation-only route. A03 must bind real registry, evidence, applicability, artifact and authority resolvers; fixture truth does not prove their real integration.
+
+Experience to consume in A03/E01: contract identity, artifact identity, source-clock binding, authority, execution and quality are separate; require an exact parameter set with units and explicit resource bounds before planning; reject stale target geometry rather than repairing it implicitly. Resolver exceptions and truthy non-boolean values are not positive evidence. The default is NO_CHANGE. A valid bounded READY decision is only a plan, not dispatch or a quality claim. No PCM, provider, model, rendering, production or publication capability added. Tests exercise positive and adversarial shape/authority paths; no natural acoustic quality or runtime claim. Keep prior X47/X48/X49 evidence and limitations unchanged.
