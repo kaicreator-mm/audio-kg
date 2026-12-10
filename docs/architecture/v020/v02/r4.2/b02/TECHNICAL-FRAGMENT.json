@@ -1,0 +1,116 @@
+{
+  "evaluations": [
+    {
+      "id": "B02:L1",
+      "receipt_sha256": "ef6c12e1a46bbfb2bb000052071ce400f07d0da4bd652c9823bc8e52ea2e7f47",
+      "result": "LIMITED",
+      "scope": "R42_B02_L1_SYNTHETIC_ONLY"
+    }
+  ],
+  "format": "audio-kg-technical-assets/1",
+  "owner": "B02",
+  "records": [
+    {
+      "id": "ALG-R42-B02-LPC",
+      "kind": "ALGORITHM",
+      "refs": {
+        "papers": []
+      },
+      "scope": "R42_B02_L1_SYNTHETIC_ONLY",
+      "state": "DISCOVERED",
+      "title": "Classical bounded LPC inverse-filter and all-pole resynthesis",
+      "version": 1
+    },
+    {
+      "assets": [
+        {
+          "blob": "2b26cb9107414474029eeed9a4caf2673e039645",
+          "commit": "6c38eb658f59ac8cde10cbec199999652a2ec3c2",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_formant_l1.py"
+        },
+        {
+          "blob": "329164bc01d4318d451a8eb860dd87c2b04cec5f",
+          "commit": "60b9d0ece97d65dc6dd71ca32bb08d2df577c7b3",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_reference_envelope.py"
+        },
+        {
+          "blob": "6e131f51f15357a7e629fe2dc8a2d033bac532b1",
+          "commit": "60b9d0ece97d65dc6dd71ca32bb08d2df577c7b3",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_l1.py"
+        },
+        {
+          "blob": "bdc9239a1e740149e51e0f1143303933589ee7b4",
+          "commit": "60b9d0ece97d65dc6dd71ca32bb08d2df577c7b3",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_l1_delta.py"
+        }
+      ],
+      "entry": "render",
+      "evidence": [
+        "B02:L1"
+      ],
+      "id": "IMPL-R42-B02-LPC",
+      "kind": "IMPLEMENTATION",
+      "license_state": "PROJECT_PRIVATE_RND_ONLY",
+      "reason": "Actual narrow synthetic engineering; natural identity and listening remain held",
+      "refs": {
+        "algorithms": [
+          "ALG-R42-B02-LPC@1"
+        ]
+      },
+      "runtime_state": "L1_SYNTHETIC_ONLY",
+      "scope": "R42_B02_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "B02 limited explicit formant and reference-conditioned restoration",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "B02:L1"
+      ],
+      "id": "CAP-R42-B02-FORMANT",
+      "kind": "CAPABILITY",
+      "reason": "Explicit limited engineering candidate; no implicit latest, natural or production qualification",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-B02-LPC@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_B02_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "vocal.formant.control",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "B02:L1"
+      ],
+      "id": "CAP-R42-B02-TIMBRE",
+      "kind": "CAPABILITY",
+      "reason": "Explicit limited engineering candidate; no implicit latest, natural or production qualification",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-B02-LPC@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_B02_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "vocal.timbre.restore",
+      "version": 1
+    }
+  ],
+  "roles": {
+    "production": {
+      "capabilities": [
+        "CAP-R42-B02-FORMANT@1",
+        "CAP-R42-B02-TIMBRE@1"
+      ],
+      "gap": "L1 synthetic only; no production qualification"
+    }
+  }
+}
