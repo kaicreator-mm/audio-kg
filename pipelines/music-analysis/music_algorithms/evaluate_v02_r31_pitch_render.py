@@ -34,13 +34,13 @@ def run(root,out):
             rate,x=wavfile.read(p)
             if rate!=48000 or x.ndim!=1 or x.dtype.kind!="i":raise ValueError("PCM")
             x=(x.astype(np.float64)/2**(x.dtype.itemsize*8-1)).astype("<f4")
-            original,ref,scale=prep(x,model);detuned,dreceipt=render(x,50)
+            original,ref,scale=prep(x,model);detuned,dreceipt=render(x,50,method='resample_atempo',preserve_formants=False)
             if np.max(abs(detuned))>1:raise ValueError("injected signal over unit peak")
             y,pitch,sc=prep(detuned,model)
             before=compare(original,y,ref,pitch,0);injection=compare(original,y,ref,pitch,50)
             routes={}
-            for mode in (True,False):
-                name="preserved" if mode else "shifted";z,rr=render(detuned,-50,preserve_formants=mode)
+            for name in ("resample_atempo",):
+                z,rr=render(detuned,-50,method=name,preserve_formants=False)
                 yy,pp,s=prep(z,model);q=compare(original,yy,ref,pp,0)
                 dest=out/f"{i:03d}-{name}.wav";wavfile.write(dest,48000,z)
                 check_rate,check=wavfile.read(dest)
