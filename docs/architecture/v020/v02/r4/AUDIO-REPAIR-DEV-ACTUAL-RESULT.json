@@ -1,0 +1,550 @@
+{
+  "format": "audio-kg-r4-audio-repair-dev-actual-receipt/1",
+  "scope": "FIXED_KNOWN_INJECTION_PRIVATE_DEV_ONLY",
+  "prereg": "#376/7580595524",
+  "base": "c65ebca5a2a3450e99e582547e44fb0cddcd6201",
+  "tested_head": "a8026d18e87ca4eea95b5118673b83fc7e9d5b05",
+  "tested_tree": "86665096d27ff230f3710b7b78d135a02fb142c1",
+  "job": "job_01M9FJMQ8M00PJ632S34XVMXZ7",
+  "exit": 0,
+  "tests": {
+    "pass": 4,
+    "fail": 0,
+    "controls": {
+      "CLICK": 0.9999998041208928,
+      "CLIP": 0.9981094687393702,
+      "NOISE": 6.647959561552491
+    },
+    "thresholds": {
+      "noise_mse_improvement_db": 3,
+      "clip_relative_mse_reduction": 0.2,
+      "click_relative_mse_reduction": 0.8
+    }
+  },
+  "raw_private_result_sha256": "d616569d73d7ee2904e44070e0971657231e74665dec557699d412fd0b955088",
+  "raw_private_result_bytes": 10681,
+  "raw_private_output_id": "r4-audio-repair-a8026d18",
+  "actual": {
+    "acceptedClaims": 0,
+    "format": "audio-kg-r4-audio-repair-dev/1",
+    "gpu": false,
+    "production_adoption": false,
+    "provider_calls": 0,
+    "rows": [
+      {
+        "input_frames": 768000,
+        "ordinal": 1,
+        "reference_pcm_sha256": "4834bd44159f1d09d9d9e6deab3536e38492596c8173b6ce886e2e1bf63ffdfe",
+        "routes": {
+          "click": {
+            "damaged": {
+              "bytes": 3072058,
+              "pcm_sha256": "ac9c6909d968e1df7c93a99ca802e0f0f7b15660f4b9f6e073425315cb78e1d5",
+              "sha256": "0d47251910f0a76741dffc0f0a60a3c7a8828648494140032300244736772283"
+            },
+            "gate_pass": true,
+            "improvement_db": 45.134886155463924,
+            "mse_after": 0.000016011241380985603,
+            "mse_before": 0.5222922966458713,
+            "receipt": {
+              "frames": 768000,
+              "input_sha256": "ac9c6909d968e1df7c93a99ca802e0f0f7b15660f4b9f6e073425315cb78e1d5",
+              "output_sha256": "8c9dca9d6d46e278aed6d617f8932952e49337a659c2e91bf6db89bf5976e2d6",
+              "repaired_runs": 12,
+              "repaired_samples": 36,
+              "route": "DEV_EXPLICIT_CLICK_INTERPOLATION",
+              "skipped_runs": 0,
+              "skipped_samples": 0
+            },
+            "recipe": {
+              "affected_samples": 36,
+              "replacement_magnitude": 0.7,
+              "runs": [
+                [
+                  48000,
+                  48003
+                ],
+                [
+                  109090,
+                  109093
+                ],
+                [
+                  170181,
+                  170184
+                ],
+                [
+                  231272,
+                  231275
+                ],
+                [
+                  292363,
+                  292366
+                ],
+                [
+                  353454,
+                  353457
+                ],
+                [
+                  414545,
+                  414548
+                ],
+                [
+                  475636,
+                  475639
+                ],
+                [
+                  536727,
+                  536730
+                ],
+                [
+                  597818,
+                  597821
+                ],
+                [
+                  658909,
+                  658912
+                ],
+                [
+                  720000,
+                  720003
+                ]
+              ]
+            },
+            "relative_mse_reduction": 0.9999693442896175,
+            "repaired": {
+              "bytes": 3072058,
+              "pcm_sha256": "8c9dca9d6d46e278aed6d617f8932952e49337a659c2e91bf6db89bf5976e2d6",
+              "sha256": "886ec22b50cd5d29a0f203ee8b2294b2860059a570522ec10cfb4d6b89476b4b"
+            },
+            "state": "RENDERED_DEV",
+            "untouched_exact": true
+          },
+          "clip": {
+            "damaged": {
+              "bytes": 3072058,
+              "pcm_sha256": "63e04443aaf623267de51c591aeeb13c8b4160c3837b67ebba916ad4553b8b4c",
+              "sha256": "a7eead83aa7475a88d8eb2e40092e4362b6da1d0b6d2b2ac20db344c7a8acaca"
+            },
+            "gate_pass": true,
+            "improvement_db": 6.169055309517,
+            "mse_after": 0.0004337022513889791,
+            "mse_before": 0.0017951353846891607,
+            "receipt": {
+              "frames": 768000,
+              "input_sha256": "63e04443aaf623267de51c591aeeb13c8b4160c3837b67ebba916ad4553b8b4c",
+              "output_sha256": "942b11d1b053a76fa239be18da1342d8dcc3d0e46d88cec8e565997b9ff5e529",
+              "repaired_runs": 2042,
+              "repaired_samples": 7681,
+              "route": "DEV_SHORT_CLIP_INTERPOLATION",
+              "skipped_runs": 0,
+              "skipped_samples": 0
+            },
+            "recipe": {
+              "affected_samples": 7681,
+              "quantile": 0.99,
+              "threshold": 0.2154456377029419
+            },
+            "relative_mse_reduction": 0.758401369006451,
+            "repaired": {
+              "bytes": 3072058,
+              "pcm_sha256": "942b11d1b053a76fa239be18da1342d8dcc3d0e46d88cec8e565997b9ff5e529",
+              "sha256": "503fe5533a60b0fab31a8593933f3602d29b29c3cf550abe588d554c392c42cd"
+            },
+            "state": "RENDERED_DEV",
+            "untouched_exact": true
+          },
+          "noise": {
+            "damaged": {
+              "bytes": 3072058,
+              "pcm_sha256": "11b27e1b0eca8208bc2de813dcca8d1f8bde0eac620eaa32578b9ce3b40ba2cf",
+              "sha256": "d1fb62cbe56850a16993f973609c13d7955d13c843298e47fa1390b565901b7a"
+            },
+            "gate_pass": true,
+            "improvement_db": 5.159000693307294,
+            "mse_after": 0.00011204953125102819,
+            "mse_before": 0.0003675446566493273,
+            "receipt": {
+              "frames": 768000,
+              "input_sha256": "11b27e1b0eca8208bc2de813dcca8d1f8bde0eac620eaa32578b9ce3b40ba2cf",
+              "mean_gain": 0.3982517450497033,
+              "min_gain": 0.20000000000000004,
+              "output_sha256": "a142ccd735acd6db12214e98fbb43a690f6a13d5aad94fe9a922ce6661f99e3f",
+              "profile_sha256": "30d9f4565bd847b686c19c7cf2b699b339f02f850da91743fe0c82a74167ab49",
+              "route": "DEV_STATIONARY_NOISE_PROFILE"
+            },
+            "recipe": {
+              "profile_frames": 48000,
+              "profile_pcm_sha256": "30d9f4565bd847b686c19c7cf2b699b339f02f850da91743fe0c82a74167ab49",
+              "seed": 44001,
+              "target_snr_db": 10
+            },
+            "relative_mse_reduction": 0.6951403612488531,
+            "repaired": {
+              "bytes": 3072058,
+              "pcm_sha256": "a142ccd735acd6db12214e98fbb43a690f6a13d5aad94fe9a922ce6661f99e3f",
+              "sha256": "93c23fd16a40d982e9b3cc1c52eddd95c0827291fc4f21fcf53f4e4ce2bd846b"
+            },
+            "state": "RENDERED_DEV",
+            "untouched_exact": false
+          }
+        },
+        "source_sha256": "cbd14289cea8c5cd2e7a859076a2448f852143f8e5868b7cb655270764cf4f3a"
+      },
+      {
+        "input_frames": 831999,
+        "ordinal": 11,
+        "reference_pcm_sha256": "3635369fdcab9df4b8d60354bc1962bfe2b3b51ee13f571008e325f26a472d86",
+        "routes": {
+          "click": {
+            "damaged": {
+              "bytes": 3328054,
+              "pcm_sha256": "9459a1c77be637778ad84b053413ba808a1327e0e6e64f79d0b67584e20cca66",
+              "sha256": "f26000c6aa4f33af305c69ef506624a630e075e38f7c2f861b9022177889268f"
+            },
+            "gate_pass": true,
+            "improvement_db": 41.33645711590147,
+            "mse_after": 0.00003775347120120261,
+            "mse_before": 0.5135734925994662,
+            "receipt": {
+              "frames": 831999,
+              "input_sha256": "9459a1c77be637778ad84b053413ba808a1327e0e6e64f79d0b67584e20cca66",
+              "output_sha256": "5745a71f3c30c00f197aa13a1130ad4ca29c68cc674222a159bc3df140a79c92",
+              "repaired_runs": 12,
+              "repaired_samples": 36,
+              "route": "DEV_EXPLICIT_CLICK_INTERPOLATION",
+              "skipped_runs": 0,
+              "skipped_samples": 0
+            },
+            "recipe": {
+              "affected_samples": 36,
+              "replacement_magnitude": 0.7,
+              "runs": [
+                [
+                  48000,
+                  48003
+                ],
+                [
+                  114909,
+                  114912
+                ],
+                [
+                  181818,
+                  181821
+                ],
+                [
+                  248727,
+                  248730
+                ],
+                [
+                  315636,
+                  315639
+                ],
+                [
+                  382545,
+                  382548
+                ],
+                [
+                  449454,
+                  449457
+                ],
+                [
+                  516363,
+                  516366
+                ],
+                [
+                  583272,
+                  583275
+                ],
+                [
+                  650181,
+                  650184
+                ],
+                [
+                  717090,
+                  717093
+                ],
+                [
+                  783999,
+                  784002
+                ]
+              ]
+            },
+            "relative_mse_reduction": 0.9999264886686224,
+            "repaired": {
+              "bytes": 3328054,
+              "pcm_sha256": "5745a71f3c30c00f197aa13a1130ad4ca29c68cc674222a159bc3df140a79c92",
+              "sha256": "6a0622d4b3a770340971ab3461065a41a3f5fea4914f78b6093cf5bc9a433c95"
+            },
+            "state": "RENDERED_DEV",
+            "untouched_exact": true
+          },
+          "clip": {
+            "damaged": {
+              "bytes": 3328054,
+              "pcm_sha256": "3ed91436212be41990ae68fe85426df5b96765227c349f90a803220960082c0e",
+              "sha256": "d363ab7adc288e3e5cace768b3df7d2675252b968ff99b89553d35af572c8285"
+            },
+            "gate_pass": true,
+            "improvement_db": 6.651333195372628,
+            "mse_after": 0.000747499176970028,
+            "mse_before": 0.003457355504074734,
+            "receipt": {
+              "frames": 831999,
+              "input_sha256": "3ed91436212be41990ae68fe85426df5b96765227c349f90a803220960082c0e",
+              "output_sha256": "b0f9eee9a304f4a1bc1dcb46a1d505cb666f5ac5c08bae4882b04a718de2ea24",
+              "repaired_runs": 2047,
+              "repaired_samples": 8321,
+              "route": "DEV_SHORT_CLIP_INTERPOLATION",
+              "skipped_runs": 0,
+              "skipped_samples": 0
+            },
+            "recipe": {
+              "affected_samples": 8321,
+              "quantile": 0.99,
+              "threshold": 0.1548546552658081
+            },
+            "relative_mse_reduction": 0.7837945284802075,
+            "repaired": {
+              "bytes": 3328054,
+              "pcm_sha256": "b0f9eee9a304f4a1bc1dcb46a1d505cb666f5ac5c08bae4882b04a718de2ea24",
+              "sha256": "376a45fa454c1f9fcf64a7d1e9b199638ab2df5283aad371e5f7575e53a97bd6"
+            },
+            "state": "RENDERED_DEV",
+            "untouched_exact": true
+          },
+          "noise": {
+            "damaged": {
+              "bytes": 3328054,
+              "pcm_sha256": "0f1455e9ff3ba2b23fdfe16e48be474facc83d8e4e947b1b846d316b1548c4e6",
+              "sha256": "b94405fe0a0549d32a8574b79b8f7594b4cb8efbdd4d692d979e3e5057172cc5"
+            },
+            "gate_pass": true,
+            "improvement_db": 5.246527089713757,
+            "mse_after": 0.00005065958658130898,
+            "mse_before": 0.00016955646370691668,
+            "receipt": {
+              "frames": 831999,
+              "input_sha256": "0f1455e9ff3ba2b23fdfe16e48be474facc83d8e4e947b1b846d316b1548c4e6",
+              "mean_gain": 0.39973135767091733,
+              "min_gain": 0.20000000000000004,
+              "output_sha256": "0b00d4749af4f184154cbf61293092e54e2fba7ebe9291f7032bb08a329f44ce",
+              "profile_sha256": "812bb1c350cc5be579c59d1c28605888e608ce17850c3385137a772c7fbf1320",
+              "route": "DEV_STATIONARY_NOISE_PROFILE"
+            },
+            "recipe": {
+              "profile_frames": 48000,
+              "profile_pcm_sha256": "812bb1c350cc5be579c59d1c28605888e608ce17850c3385137a772c7fbf1320",
+              "seed": 44011,
+              "target_snr_db": 10
+            },
+            "relative_mse_reduction": 0.701222911390299,
+            "repaired": {
+              "bytes": 3328054,
+              "pcm_sha256": "0b00d4749af4f184154cbf61293092e54e2fba7ebe9291f7032bb08a329f44ce",
+              "sha256": "2cf480544ef5d0117fb6b0419f0e04755586a9e907f87cdc42aac5afe0da6299"
+            },
+            "state": "RENDERED_DEV",
+            "untouched_exact": false
+          }
+        },
+        "source_sha256": "24440011ea384b6714f5186584b9a3d0e90c9f37f9c256153bb6e069a3cd1206"
+      },
+      {
+        "input_frames": 896000,
+        "ordinal": 21,
+        "reference_pcm_sha256": "3c2fb8b3308698b8c44a6ed50636ab88db463eb6f2e049692ae73fe83ef15127",
+        "routes": {
+          "click": {
+            "damaged": {
+              "bytes": 3584058,
+              "pcm_sha256": "4a37b47861fbafc58dc9d8a40254d5f87f063dbb3bc1224d1162499dd917bffb",
+              "sha256": "70e3716f357e72a5deed337ae95fdf42a67efc849eea918c30afbeec23603453"
+            },
+            "gate_pass": true,
+            "improvement_db": 43.25461038905577,
+            "mse_after": 0.000024526408029201113,
+            "mse_before": 0.518913522167457,
+            "receipt": {
+              "frames": 896000,
+              "input_sha256": "4a37b47861fbafc58dc9d8a40254d5f87f063dbb3bc1224d1162499dd917bffb",
+              "output_sha256": "7f956eaa26177a79cb865d77655b83928685508bb7a52bcaf2f8d767ba32f906",
+              "repaired_runs": 12,
+              "repaired_samples": 36,
+              "route": "DEV_EXPLICIT_CLICK_INTERPOLATION",
+              "skipped_runs": 0,
+              "skipped_samples": 0
+            },
+            "recipe": {
+              "affected_samples": 36,
+              "replacement_magnitude": 0.7,
+              "runs": [
+                [
+                  48000,
+                  48003
+                ],
+                [
+                  120727,
+                  120730
+                ],
+                [
+                  193454,
+                  193457
+                ],
+                [
+                  266181,
+                  266184
+                ],
+                [
+                  338909,
+                  338912
+                ],
+                [
+                  411636,
+                  411639
+                ],
+                [
+                  484363,
+                  484366
+                ],
+                [
+                  557090,
+                  557093
+                ],
+                [
+                  629818,
+                  629821
+                ],
+                [
+                  702545,
+                  702548
+                ],
+                [
+                  775272,
+                  775275
+                ],
+                [
+                  848000,
+                  848003
+                ]
+              ]
+            },
+            "relative_mse_reduction": 0.9999527350763057,
+            "repaired": {
+              "bytes": 3584058,
+              "pcm_sha256": "7f956eaa26177a79cb865d77655b83928685508bb7a52bcaf2f8d767ba32f906",
+              "sha256": "2bfca90a07b9ae86086ddea0d1b9e895c803a6094ed3d58d9d750d604699ebe2"
+            },
+            "state": "RENDERED_DEV",
+            "untouched_exact": true
+          },
+          "clip": {
+            "damaged": {
+              "bytes": 3584058,
+              "pcm_sha256": "eb6ff9242eff27be516fbcc3b5824824c6c012f1a77ba47a00bd736707bb4cc2",
+              "sha256": "0576d288864e6e3cbe6cab8be28ffc91266b92fdff7b4c611c085eb4d91ec20b"
+            },
+            "gate_pass": true,
+            "improvement_db": 4.261744667073364,
+            "mse_after": 0.0011148414499328359,
+            "mse_before": 0.0029743191970640795,
+            "receipt": {
+              "frames": 896000,
+              "input_sha256": "eb6ff9242eff27be516fbcc3b5824824c6c012f1a77ba47a00bd736707bb4cc2",
+              "output_sha256": "e213792d4b46b84874f56002fb39ef5526d278e330dbf83f5b656af1ca9d6a86",
+              "repaired_runs": 1933,
+              "repaired_samples": 8961,
+              "route": "DEV_SHORT_CLIP_INTERPOLATION",
+              "skipped_runs": 0,
+              "skipped_samples": 0
+            },
+            "recipe": {
+              "affected_samples": 8961,
+              "quantile": 0.99,
+              "threshold": 0.14712822437286377
+            },
+            "relative_mse_reduction": 0.625177603320691,
+            "repaired": {
+              "bytes": 3584058,
+              "pcm_sha256": "e213792d4b46b84874f56002fb39ef5526d278e330dbf83f5b656af1ca9d6a86",
+              "sha256": "ca5e5bf92a1e37862cc67e8bb352327bb4628d21cd7ec0e5bb330c1f982c432f"
+            },
+            "state": "RENDERED_DEV",
+            "untouched_exact": true
+          },
+          "noise": {
+            "damaged": {
+              "bytes": 3584058,
+              "pcm_sha256": "08da541be329f76ab855d9cb03ee6b5d281eedad33397831a2d7fadb64b3e58d",
+              "sha256": "3bd433c7ca4ce38fa764948940f5bf6040456fe9aa3c44a81a2188dc32817645"
+            },
+            "gate_pass": true,
+            "improvement_db": 5.360760907397949,
+            "mse_after": 0.000053373042607053857,
+            "mse_before": 0.0001833994596740566,
+            "receipt": {
+              "frames": 896000,
+              "input_sha256": "08da541be329f76ab855d9cb03ee6b5d281eedad33397831a2d7fadb64b3e58d",
+              "mean_gain": 0.3898272200433558,
+              "min_gain": 0.20000000000000004,
+              "output_sha256": "0cbec3d33df95905fa1d94002a0bb38f383c822a42bb40f2952d2368807cc913",
+              "profile_sha256": "bf45fc7a439948571f664c24757bce2773833ff031660c44bed8d7903c7bad63",
+              "route": "DEV_STATIONARY_NOISE_PROFILE"
+            },
+            "recipe": {
+              "profile_frames": 48000,
+              "profile_pcm_sha256": "bf45fc7a439948571f664c24757bce2773833ff031660c44bed8d7903c7bad63",
+              "seed": 44021,
+              "target_snr_db": 10
+            },
+            "relative_mse_reduction": 0.7089792810627134,
+            "repaired": {
+              "bytes": 3584058,
+              "pcm_sha256": "0cbec3d33df95905fa1d94002a0bb38f383c822a42bb40f2952d2368807cc913",
+              "sha256": "299d3b508ed853a4187603b91c983560c9f51d09eb69c7855497e25b874bb6fe"
+            },
+            "state": "RENDERED_DEV",
+            "untouched_exact": false
+          }
+        },
+        "source_sha256": "e8714921f5ae9dc84a7ef59ebe2ff63a42fb0e1d8d40fa8231becd7f0f95c0cb"
+      }
+    ],
+    "scope": "FIXED_KNOWN_INJECTION_PRIVATE_DEV_ONLY",
+    "wall_seconds": 0.8875502430018969
+  },
+  "summary": {
+    "cohort": 3,
+    "rendered": 9,
+    "gate_pass": 9,
+    "gate_fail": 0,
+    "exact_length": 9,
+    "untouched_exact_clip_click": 6,
+    "damaged_and_repaired_wavs": 18,
+    "wav_bytes": 59905020,
+    "clip_affected_samples": 24963,
+    "click_affected_samples": 108,
+    "noise_improvement_db": [
+      5.159000693307294,
+      5.246527089713757,
+      5.360760907397949
+    ],
+    "clip_relative_mse_reduction": [
+      0.758401369006451,
+      0.7837945284802075,
+      0.625177603320691
+    ],
+    "click_relative_mse_reduction": [
+      0.9999693442896175,
+      0.9999264886686224,
+      0.9999527350763057
+    ]
+  },
+  "limits": [
+    "Known artificial stationary white noise with independently generated matched noise profile, mild clipping threshold and explicit short click masks; no blind detector or unknown natural defect qualification.",
+    "Noise profile is deterministically regenerable from pinned source and seed, not a separately persisted WAV; not independent external noise recording.",
+    "Clip mask threshold includes exact threshold samples; interpolation uses local neighboring samples, not a proof of pristine neighboring slopes or long/clumped plateau handling.",
+    "Click results apply to injected three-sample opposite-polarity bursts with exact provided positions; no onset/click detection or natural click quality.",
+    "MSE compares to original reference, not independent clean truth for original recording or perceptual quality. No combined repair, spectral anomaly coverage, production adoption, new data, GPU/provider/training/B5/publication."
+  ],
+  "acceptedClaims": 0
+}
