@@ -1,0 +1,159 @@
+{
+  "evaluations": [
+    {
+      "id": "B01:P1:L1",
+      "receipt_sha256": "497d0d2b29e2aa30ddbba396c14dd94a021868f9802de8a24ca5c8083ae1cd38",
+      "result": "LIMITED",
+      "scope": "R42_B01_P1_DELTA_L1_SYNTHETIC_ONLY"
+    }
+  ],
+  "format": "audio-kg-technical-assets/1",
+  "owner": "B01",
+  "records": [
+    {
+      "id": "ALG-R42-B01-GLOBAL-CLI",
+      "kind": "ALGORITHM",
+      "refs": {
+        "papers": []
+      },
+      "scope": "R42_B01_P1_DELTA_L1_SYNTHETIC_ONLY",
+      "state": "DISCOVERED",
+      "title": "FFmpeg resample plus atempo, pinned successor",
+      "version": 1
+    },
+    {
+      "assets": [
+        {
+          "blob": "bdc9239a1e740149e51e0f1143303933589ee7b4",
+          "commit": "39f5741873418f38296e95a7129d73decdabb218",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_l1_delta.py"
+        },
+        {
+          "blob": "6e131f51f15357a7e629fe2dc8a2d033bac532b1",
+          "commit": "efb1e2bbb3a0e139bd6bf8765db939b65ef229d3",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_l1.py"
+        },
+        {
+          "blob": "38cfd88e7847e14dde95aa8b0369cd754ce3fe28",
+          "commit": "efb1e2bbb3a0e139bd6bf8765db939b65ef229d3",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_note_center_correction.py"
+        }
+      ],
+      "entry": "render",
+      "evidence": [
+        "B01:P1:L1"
+      ],
+      "id": "IMPL-R42-B01-GLOBAL-CLI",
+      "kind": "IMPLEMENTATION",
+      "license_state": "PROJECT_PRIVATE_RND_ONLY",
+      "reason": "Focused synthetic evidence; no natural or production qualification",
+      "refs": {
+        "algorithms": [
+          "ALG-R42-B01-GLOBAL-CLI@1"
+        ]
+      },
+      "runtime_state": "L1_SYNTHETIC_ONLY",
+      "scope": "R42_B01_P1_DELTA_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "Global explicit +/-50c CLI adapter",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "B01:P1:L1"
+      ],
+      "id": "CAP-R42-B01-GLOBAL-SHIFT",
+      "kind": "CAPABILITY",
+      "reason": "Explicit candidate route, not implicit latest or prior local replacement",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-B01-GLOBAL-CLI@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_B01_P1_DELTA_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "vocal.pitch.shift",
+      "version": 1
+    },
+    {
+      "id": "ALG-R42-B01-PHASE-EXPRESSION",
+      "kind": "ALGORITHM",
+      "refs": {
+        "papers": []
+      },
+      "scope": "R42_B01_P1_DELTA_L1_SYNTHETIC_ONLY",
+      "state": "DISCOVERED",
+      "title": "Analytic phase modulation of bounded monocomponent voiced support",
+      "version": 1
+    },
+    {
+      "assets": [
+        {
+          "blob": "bdc9239a1e740149e51e0f1143303933589ee7b4",
+          "commit": "39f5741873418f38296e95a7129d73decdabb218",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_l1_delta.py"
+        },
+        {
+          "blob": "6e131f51f15357a7e629fe2dc8a2d033bac532b1",
+          "commit": "efb1e2bbb3a0e139bd6bf8765db939b65ef229d3",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_l1.py"
+        },
+        {
+          "blob": "38cfd88e7847e14dde95aa8b0369cd754ce3fe28",
+          "commit": "efb1e2bbb3a0e139bd6bf8765db939b65ef229d3",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_note_center_correction.py"
+        }
+      ],
+      "entry": "render",
+      "evidence": [
+        "B01:P1:L1"
+      ],
+      "id": "IMPL-R42-B01-PHASE-EXPRESSION",
+      "kind": "IMPLEMENTATION",
+      "license_state": "PROJECT_PRIVATE_RND_ONLY",
+      "reason": "Focused synthetic evidence; no natural or production qualification",
+      "refs": {
+        "algorithms": [
+          "ALG-R42-B01-PHASE-EXPRESSION@1"
+        ]
+      },
+      "runtime_state": "L1_SYNTHETIC_ONLY",
+      "scope": "R42_B01_P1_DELTA_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "Source-only phase-contour adapter",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "B01:P1:L1"
+      ],
+      "id": "CAP-R42-B01-PHASE-EXPRESSION",
+      "kind": "CAPABILITY",
+      "reason": "Explicit candidate route, not implicit latest or prior local replacement",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-B01-PHASE-EXPRESSION@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_B01_P1_DELTA_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "vocal.pitch.expression",
+      "version": 1
+    }
+  ],
+  "roles": {
+    "production": {
+      "capabilities": [
+        "CAP-R42-B01-GLOBAL-SHIFT@1",
+        "CAP-R42-B01-PHASE-EXPRESSION@1"
+      ],
+      "gap": "L1 focused synthetic only; no production qualification"
+    }
+  }
+}
