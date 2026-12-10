@@ -1,0 +1,137 @@
+{
+  "evaluations": [
+    {
+      "id": "B01:L1",
+      "receipt_sha256": "0cccbf6c3f54131c51ef9b00be8310cb1a4b2b05fcc37d677eec58cd2d3d122c",
+      "result": "LIMITED",
+      "scope": "R42_B01_L1_SYNTHETIC_ONLY"
+    }
+  ],
+  "format": "audio-kg-technical-assets/1",
+  "owner": "B01",
+  "records": [
+    {
+      "id": "ALG-R42-B01-LOCAL-PSOLA",
+      "kind": "ALGORITHM",
+      "refs": {
+        "papers": []
+      },
+      "scope": "R42_B01_L1_SYNTHETIC_ONLY",
+      "state": "DISCOVERED",
+      "title": "Bounded TD-PSOLA with existing explicit center and correlation epoch tracker",
+      "version": 1
+    },
+    {
+      "assets": [
+        {
+          "blob": "6e131f51f15357a7e629fe2dc8a2d033bac532b1",
+          "commit": "e4abe15e5546ad8c9225b8c3aed97d41a3c76af2",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_l1.py"
+        },
+        {
+          "blob": "b664eb38d45cd7e23b8ea78156070204b2c02b71",
+          "commit": "90406a504fdb4906563bae373be118ecc1779ebf",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_local_pitch_edit.py"
+        },
+        {
+          "blob": "38cfd88e7847e14dde95aa8b0369cd754ce3fe28",
+          "commit": "90406a504fdb4906563bae373be118ecc1779ebf",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_note_center_correction.py"
+        },
+        {
+          "blob": "b6282e9164aeecabf64059946ce174e0245fa0ae",
+          "commit": "90406a504fdb4906563bae373be118ecc1779ebf",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_phase_epoch_tracking.py"
+        }
+      ],
+      "entry": "render",
+      "evidence": [
+        "B01:L1"
+      ],
+      "id": "IMPL-R42-B01-LOCAL-PSOLA",
+      "kind": "IMPLEMENTATION",
+      "license_state": "PROJECT_PRIVATE_RND_ONLY",
+      "reason": "Actual scoped synthetic evidence; global/large-shift and natural quality remain held",
+      "refs": {
+        "algorithms": [
+          "ALG-R42-B01-LOCAL-PSOLA@1"
+        ]
+      },
+      "runtime_state": "L1_SYNTHETIC_ONLY",
+      "scope": "R42_B01_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "B01 bounded local pitch engineering adapter",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "B01:L1"
+      ],
+      "id": "CAP-R42-B01-SHIFT",
+      "kind": "CAPABILITY",
+      "reason": "Explicit limited engineering candidate; no adoption, real reference or global route qualification",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-B01-LOCAL-PSOLA@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_B01_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "vocal.pitch.shift",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "B01:L1"
+      ],
+      "id": "CAP-R42-B01-CORRECT",
+      "kind": "CAPABILITY",
+      "reason": "Explicit limited engineering candidate; no adoption, real reference or global route qualification",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-B01-LOCAL-PSOLA@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_B01_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "vocal.pitch.correct",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "B01:L1"
+      ],
+      "id": "CAP-R42-B01-EXPRESSION",
+      "kind": "CAPABILITY",
+      "reason": "Explicit limited engineering candidate; no adoption, real reference or global route qualification",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-B01-LOCAL-PSOLA@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_B01_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "vocal.pitch.expression",
+      "version": 1
+    }
+  ],
+  "roles": {
+    "production": {
+      "capabilities": [
+        "CAP-R42-B01-SHIFT@1",
+        "CAP-R42-B01-CORRECT@1",
+        "CAP-R42-B01-EXPRESSION@1"
+      ],
+      "gap": "L1 local synthetic only; no production qualification"
+    }
+  }
+}
