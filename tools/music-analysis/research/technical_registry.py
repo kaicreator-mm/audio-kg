@@ -144,3 +144,33 @@ def bind_consumer(index, expected_sha, role, capability, implementation, combina
              adaptation_sha256=adaptation_sha,qualification_sha256=qualification_sha)
     need(callable(authorize) and authorize(canonical(out)) is True,"consumer current authority")
     return canonical(out)
+
+
+def extend_index(base, fragment, *, base_sha256, verify_git, verify_evidence, verify_qualification):
+    """Append a verified new-ID fragment to the existing exact canonical index.
+
+    The caller must resolve the base anchor from trusted immutable bytes. Existing
+    revisions/evidence/role coverage are inherited, not requalified or rewritten.
+    Only independent new IDs and a self-contained typed closure are admitted.
+    """
+    need(pin(base_sha256) and sha(canonical(base))==base_sha256 and base.get("format")==FORMAT,"base index anchor")
+    need(set(base)=={"format","records","evaluations","roles"},"base index shape")
+    roles=set(fragment["roles"])
+    need(roles and roles<=set(base["roles"]),"new role not admitted")
+    delta=build([fragment],roles,base["evaluations"],verify_git=verify_git,
+                verify_evidence=verify_evidence,verify_qualification=verify_qualification)
+    need(not (set(base["records"]) & set(delta["records"])),"record revision collision")
+    need(not ({r["id"] for r in base["records"].values()} & {r["id"] for r in delta["records"].values()}),"record ownership collision")
+    need(not (set(base["evaluations"]) & set(delta["evaluations"])),"evaluation collision")
+    # Canonical byte copy prevents caller mutations of the verified ancestor.
+    out=json.loads(canonical(base))
+    out["records"].update(json.loads(canonical(delta["records"])))
+    out["evaluations"].update(json.loads(canonical(delta["evaluations"])))
+    for role,v in delta["roles"].items():
+        slot=out["roles"][role]
+        slot["capabilities"]=sorted(set(slot["capabilities"])|set(v["capabilities"]))
+        gaps={(g["owner"],g["reason"]) for g in slot["gaps"]+v["gaps"]}
+        slot["gaps"]=[{"owner":o,"reason":r} for o,r in sorted(gaps)]
+    for k in delta["records"]:
+        query(out,k)
+    return out
