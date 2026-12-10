@@ -1,0 +1,106 @@
+{
+  "evaluations": [
+    {
+      "id": "B03:L1",
+      "receipt_sha256": "e5b106252cc5825c898a99b3dc3c4dc9a78510f5664467c2231b9ee0270a538d",
+      "result": "LIMITED",
+      "scope": "R42_B03_L1_SYNTHETIC_ONLY"
+    }
+  ],
+  "format": "audio-kg-technical-assets/1",
+  "owner": "B03",
+  "records": [
+    {
+      "id": "ALG-R42-B03-MULTI-WSOLA",
+      "kind": "ALGORITHM",
+      "refs": {
+        "papers": []
+      },
+      "scope": "R42_B03_L1_SYNTHETIC_ONLY",
+      "state": "DISCOVERED",
+      "title": "Bounded multi-region WSOLA with translated explicit transient core",
+      "version": 1
+    },
+    {
+      "assets": [
+        {
+          "blob": "bb432dca679954d14b15fe47f121ef78ed0c9b0c",
+          "commit": "ebbdb32b73ab381ce54ef7de546011691e548af8",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_multi_timing.py"
+        },
+        {
+          "blob": "83b13dec3ce582b596270300cc42503ba91d521d",
+          "commit": "53a48f9aa79254c5fae6fe184d3df785af228dc6",
+          "path": "pipelines/music-analysis/music_algorithms/vocal_local_timing.py"
+        }
+      ],
+      "entry": "render",
+      "evidence": [
+        "B03:L1"
+      ],
+      "id": "IMPL-R42-B03-MULTI-WSOLA",
+      "kind": "IMPLEMENTATION",
+      "license_state": "PROJECT_PRIVATE_RND_ONLY",
+      "reason": "Actual L1 synthetic evidence only; real material, independent professional quality and production not established",
+      "refs": {
+        "algorithms": [
+          "ALG-R42-B03-MULTI-WSOLA@1"
+        ]
+      },
+      "runtime_state": "L1_SYNTHETIC_ONLY",
+      "scope": "R42_B03_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "B03 source-local engineering adapter",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "B03:L1"
+      ],
+      "id": "CAP-R42-B03-TIMING-EDIT",
+      "kind": "CAPABILITY",
+      "reason": "Explicit new candidate record for same semantic alias; not implicit latest or historical route replacement; L2/L3 held",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-B03-MULTI-WSOLA@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_B03_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "vocal.timing.edit",
+      "version": 1
+    },
+    {
+      "evidence": [
+        "B03:L1"
+      ],
+      "id": "CAP-R42-B03-TIMING-TRANSIENT",
+      "kind": "CAPABILITY",
+      "reason": "Explicit new candidate record for same semantic alias; not implicit latest or historical route replacement; L2/L3 held",
+      "refs": {
+        "implementations": [
+          "IMPL-R42-B03-MULTI-WSOLA@1"
+        ]
+      },
+      "roles": [
+        "production"
+      ],
+      "scope": "R42_B03_L1_SYNTHETIC_ONLY",
+      "state": "LIMITED",
+      "title": "vocal.timing.transient",
+      "version": 1
+    }
+  ],
+  "roles": {
+    "production": {
+      "capabilities": [
+        "CAP-R42-B03-TIMING-EDIT@1",
+        "CAP-R42-B03-TIMING-TRANSIENT@1"
+      ],
+      "gap": "Limited L1 evidence only, no production adoption; retain A03 historical exact route"
+    }
+  }
+}
