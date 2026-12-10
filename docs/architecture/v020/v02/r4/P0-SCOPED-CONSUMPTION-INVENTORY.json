@@ -1,0 +1,180 @@
+{
+  "format": "audio-kg-r4-p0-scoped-consumption-inventory/1",
+  "base": "d52e82eb1fe738ce21930b57db0fe7f038dfe001",
+  "base_tree": "be33a6ec69ec4fad61b0cff648878a033e83f766",
+  "status": "SCOPED_READINESS_ONLY",
+  "source_scope": "private original PJS DEV and exact prior known-injection witnesses; no new rights",
+  "groups": [
+    {
+      "id": "B01",
+      "implementations": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_local_pitch_edit.py",
+          "blob_sha": "b664eb38d45cd7e23b8ea78156070204b2c02b71"
+        },
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_note_center_correction.py",
+          "blob_sha": "38cfd88e7847e14dde95aa8b0369cd754ce3fe28"
+        },
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_phase_epoch_tracking.py",
+          "blob_sha": "b6282e9164aeecabf64059946ce174e0245fa0ae"
+        },
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_pitch_dev_admission.py",
+          "blob_sha": "487c0b43e615f31454aae6ba55b4b9177950ecf7"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r4/LOCAL-PITCH-DEV-ACTUAL-RESULT.json",
+          "blob_sha": "5a027103118c454403fc86043feac4a0a42b1b45"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r4/NOTE-CENTER-DEV-ACTUAL-RESULT.json",
+          "blob_sha": "60dacd78b0ab7200c62e92db92a9d7f9a27c6e3b"
+        },
+        {
+          "path": "docs/architecture/v020/v02/r4/PHASE-ENVELOPE-DEV-ACTUAL-RESULT.json",
+          "blob_sha": "b80a87f71c84564dfdac72229db03e36e96d48ac"
+        }
+      ],
+      "qualification": "known explicit pitch offset/center DEV; phase joint 1/2, real contour negative",
+      "remaining": "independent natural targets, real expression, listening, epoch/phase truth",
+      "composition_consumer": "NOT_DISPATCHED"
+    },
+    {
+      "id": "B02",
+      "implementations": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_reference_envelope.py",
+          "blob_sha": "329164bc01d4318d451a8eb860dd87c2b04cec5f"
+        },
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_source_filter.py",
+          "blob_sha": "825160a691ccf6960c5ae43021e31d8f7d72cf87"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r4/PHASE-ENVELOPE-DEV-ACTUAL-RESULT.json",
+          "blob_sha": "b80a87f71c84564dfdac72229db03e36e96d48ac"
+        }
+      ],
+      "qualification": "known aligned reference envelope proxy",
+      "remaining": "independent formant/identity/language/perception",
+      "composition_consumer": "NOT_DISPATCHED"
+    },
+    {
+      "id": "B03",
+      "implementations": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_local_timing.py",
+          "blob_sha": "83b13dec3ce582b596270300cc42503ba91d521d"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r4/LOCAL-TIMING-DEV-ACTUAL-RESULT.json",
+          "blob_sha": "10d82fe075c03988a5fcc3e2a71114309ebaa957"
+        }
+      ],
+      "qualification": "explicit nominal anchor DEV, 2/3 gate",
+      "remaining": "independent timing, transient/consonant/listening, map propagation",
+      "composition_consumer": "NOT_DISPATCHED"
+    },
+    {
+      "id": "C01",
+      "implementations": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_production_dsp.py",
+          "blob_sha": "f58e88485acfb30880c2b5a2d4279ff881e91559"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r4/VOCAL-PRODUCTION-DEV-ACTUAL-RESULT.json",
+          "blob_sha": "5d99d9757ed7b3e77914bb2246583bbe4227f2ca"
+        }
+      ],
+      "qualification": "fixed explicit four-stage recipe DEV",
+      "remaining": "dynamic EQ/plosive/breath, transparent/true-peak limiter, listening",
+      "composition_consumer": "vocal last, fixed order"
+    },
+    {
+      "id": "C02",
+      "implementations": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_audio_repair.py",
+          "blob_sha": "8c3dba9b489c7201bbe1ca8f2f79f8057eb0b9d5"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r4/AUDIO-REPAIR-DEV-ACTUAL-RESULT.json",
+          "blob_sha": "eaba9a1f2e782c771b663e4d06e71f192d3ebcc0"
+        }
+      ],
+      "qualification": "known profile/threshold/mask DEV",
+      "remaining": "unknown defects, broader spectral repair, perception",
+      "composition_consumer": "explicit 3-sample click mask only"
+    },
+    {
+      "id": "C03",
+      "implementations": [
+        {
+          "path": "pipelines/music-analysis/music_algorithms/vocal_dry_stem_restore.py",
+          "blob_sha": "669d11708546537848388b9d914d7008eee46ca7"
+        },
+        {
+          "path": "pipelines/music-analysis/music_algorithms/separation.py",
+          "blob_sha": "7ba22ed8e289966bccf898d465f30d33f5e4b929"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/architecture/v020/v02/r4/DRY-RESTORE-DEV-ACTUAL-RESULT.json",
+          "blob_sha": "15f2ef48cc6f0b52f2de47679520a9ecc272e26f"
+        }
+      ],
+      "qualification": "known matched sparse reflection and leakage DEV",
+      "remaining": "real room/bleed, separation-only and independent dry truth, perception",
+      "composition_consumer": "matching reflection inverse only"
+    }
+  ],
+  "other_reuse": [
+    {
+      "path": "pipelines/music-analysis/song_assets/retained_separation.py",
+      "blob_sha": "aada990a86a658b56b375b4d18438266320cab93"
+    },
+    {
+      "path": "pipelines/music-analysis/song_assets/pipeline_v2_separation.py",
+      "blob_sha": "00f9ac6d8740497e2048fdf3b8ca542410040113"
+    },
+    {
+      "path": "pipelines/music-analysis/song_assets/sap_v2_contract.py",
+      "blob_sha": "747f17ad74f34636687fc8657ca7226354ff6ff0"
+    },
+    {
+      "path": "pipelines/music-analysis/song_assets/pipeline_v2_intent.py",
+      "blob_sha": "a0bcf1cffbadc8354988e574e8c58d0e9cbfbe18"
+    }
+  ],
+  "contract": {
+    "default": "NO_CHANGE",
+    "fixed_recipe": [
+      "click",
+      "reflection",
+      "vocal"
+    ],
+    "time_map": "IDENTITY",
+    "caller_authority_required": true,
+    "production_adoption": false,
+    "full_A00_A01_A02_D02_exit": false
+  },
+  "notes": [
+    "Inventory records actual exact paths and evidence, not global registry replacement or all-history inventory.",
+    "No broad license conclusion; only previously authorized scoped private DEV inputs, no new rights.",
+    "No source-level general qualification or full R4 activation."
+  ]
+}
