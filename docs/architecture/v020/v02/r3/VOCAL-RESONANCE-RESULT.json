@@ -1,0 +1,290 @@
+{
+  "format": "audio-kg-r3-resonance-receipt/1",
+  "scope": "R01_FEASIBILITY_DEV_ENGINEERING_ONLY",
+  "prereg": 7551403139,
+  "tested": {
+    "head": "e7e8ac17077552f1440232f25bf941190c7c630b",
+    "tree": "36c0d2687f31f5ab267e02e764c2e5db2f9d6dca",
+    "job": "job_01M9DDDPR700K19MFBNDC2R0JB",
+    "exit": 0,
+    "tests": 8,
+    "sha256": "e4a16606ed5f3258d7eeef7b9fc82c6f4e3b66ef725327f01b160fd95264c5f5",
+    "bytes": 1306992,
+    "private_file": "v02-r3-cpu-models-376-7546381358/resonance-e7e8ac17.json",
+    "seconds": 2.984
+  },
+  "method": {
+    "frame_samples": 1024,
+    "rate": 16000,
+    "ar_rate": 10000,
+    "orders": [
+      10,
+      12
+    ],
+    "preemphasis": 0.95,
+    "window": "Hann",
+    "estimator": "regularized autocorrelation LPC, not Burg or WLP-AME",
+    "pole_band_hz": [
+      150,
+      4700
+    ],
+    "bandwidth_hz": [
+      20,
+      700
+    ],
+    "agreement": "mutual nearest within120Hz",
+    "sparse_harmonics": "candidate frequency <1.5*F0, heuristic only",
+    "periodicity": "normalized correlation at rounded predicted F0 lag, not HNR",
+    "high_band_share": "Hann power fraction above or equal 3000Hz"
+  },
+  "synthetic": {
+    "seed": 37613,
+    "cases": 30,
+    "shapes": {
+      "a": [
+        750,
+        1200,
+        2500,
+        3500,
+        4400
+      ],
+      "i": [
+        300,
+        2300,
+        3000,
+        3800,
+        4500
+      ],
+      "u": [
+        350,
+        850,
+        2200,
+        3400,
+        4400
+      ]
+    },
+    "excitation": [
+      "broadband",
+      120,
+      240,
+      480,
+      720
+    ],
+    "match_tolerance_hz": 150,
+    "all": [
+      {
+        "route": "order10",
+        "tp": 96,
+        "predicted": 118,
+        "reference": 150,
+        "median_abs_error_hz": 43.24007932212248
+      },
+      {
+        "route": "agreement",
+        "tp": 92,
+        "predicted": 104,
+        "reference": 150,
+        "median_abs_error_hz": 34.35459602060337
+      },
+      {
+        "route": "pitch_guard",
+        "tp": 88,
+        "predicted": 96,
+        "reference": 150,
+        "median_abs_error_hz": 34.35459602060337
+      }
+    ],
+    "first_three": [
+      {
+        "route": "order10",
+        "tp": 68,
+        "predicted": 84,
+        "reference": 90,
+        "median_abs_error_hz": 31.419260034292165
+      },
+      {
+        "route": "agreement",
+        "tp": 68,
+        "predicted": 76,
+        "reference": 90,
+        "median_abs_error_hz": 24.625573863290356
+      },
+      {
+        "route": "pitch_guard",
+        "tp": 64,
+        "predicted": 68,
+        "reference": 90,
+        "median_abs_error_hz": 21.833001602271224
+      }
+    ],
+    "first_three_scope": "uses reference-dependent upper cutoff midpoint of third/fourth poles for diagnostic scoring only; not deployable vowel recognizer",
+    "by_pitch": [
+      {
+        "pitch": "broadband",
+        "reference": 30,
+        "base_tp": 24,
+        "base_pred": 24,
+        "agree_tp": 22,
+        "agree_pred": 22,
+        "guard_tp": 22,
+        "guard_pred": 22
+      },
+      {
+        "pitch": "120",
+        "reference": 30,
+        "base_tp": 24,
+        "base_pred": 24,
+        "agree_tp": 24,
+        "agree_pred": 24,
+        "guard_tp": 24,
+        "guard_pred": 24
+      },
+      {
+        "pitch": "240",
+        "reference": 30,
+        "base_tp": 22,
+        "base_pred": 24,
+        "agree_tp": 24,
+        "agree_pred": 24,
+        "guard_tp": 22,
+        "guard_pred": 22
+      },
+      {
+        "pitch": "480",
+        "reference": 30,
+        "base_tp": 16,
+        "base_pred": 24,
+        "agree_tp": 16,
+        "agree_pred": 20,
+        "guard_tp": 14,
+        "guard_pred": 16
+      },
+      {
+        "pitch": "720",
+        "reference": 30,
+        "base_tp": 10,
+        "base_pred": 22,
+        "agree_tp": 6,
+        "agree_pred": 14,
+        "guard_tp": 6,
+        "guard_pred": 12
+      }
+    ]
+  },
+  "real": {
+    "arrays": 20,
+    "role_seconds": 155.051625,
+    "frames": 1200,
+    "stride_samples": 2048,
+    "available": 1200,
+    "pitch_conditioned": 782,
+    "order10": 4325,
+    "agreement": 3299,
+    "sparse": 53,
+    "unknown_pitch": 820,
+    "groups": [
+      {
+        "group": "belt",
+        "frames": 270,
+        "pitch_conditioned": 237,
+        "agreement": 813,
+        "median_lag_correlation": 0.9528662983966577,
+        "median_high_band_share": 0.05354674168633772
+      },
+      {
+        "group": "fast_piano",
+        "frames": 47,
+        "pitch_conditioned": 41,
+        "agreement": 135,
+        "median_lag_correlation": 0.9540639716909499,
+        "median_high_band_share": 0.0010777911598335683
+      },
+      {
+        "group": "slow_forte",
+        "frames": 123,
+        "pitch_conditioned": 107,
+        "agreement": 403,
+        "median_lag_correlation": 0.8619367919777845,
+        "median_high_band_share": 0.006804146616262636
+      },
+      {
+        "group": "straight",
+        "frames": 124,
+        "pitch_conditioned": 111,
+        "agreement": 379,
+        "median_lag_correlation": 0.9871329887455768,
+        "median_high_band_share": 0.007018947939780747
+      },
+      {
+        "group": "vibrato",
+        "frames": 140,
+        "pitch_conditioned": 119,
+        "agreement": 440,
+        "median_lag_correlation": 0.9068838793092662,
+        "median_high_band_share": 0.015724639496909148
+      },
+      {
+        "group": "vocals",
+        "frames": 248,
+        "pitch_conditioned": 114,
+        "agreement": 583,
+        "median_lag_correlation": 0.9346381266937714,
+        "median_high_band_share": 0.05034079161964907
+      },
+      {
+        "group": "residual",
+        "frames": 248,
+        "pitch_conditioned": 53,
+        "agreement": 546,
+        "median_lag_correlation": 0.4549851020086372,
+        "median_high_band_share": 0.01458662647776644
+      }
+    ],
+    "paired_clips": [
+      {
+        "clip": "08-024",
+        "frames_per_role": 62,
+        "vocal_conditioned": 0,
+        "residual_conditioned": 27,
+        "vocal_corr": null,
+        "residual_corr": 0.4101750725544997
+      },
+      {
+        "clip": "08-040",
+        "frames_per_role": 62,
+        "vocal_conditioned": 37,
+        "residual_conditioned": 3,
+        "vocal_corr": 0.9833310874621082,
+        "residual_corr": 0.9272724524136037
+      },
+      {
+        "clip": "05-170",
+        "frames_per_role": 62,
+        "vocal_conditioned": 26,
+        "residual_conditioned": 21,
+        "vocal_corr": 0.9460105224823412,
+        "residual_corr": 0.4549851020086372
+      },
+      {
+        "clip": "05-155",
+        "frames_per_role": 62,
+        "vocal_conditioned": 51,
+        "residual_conditioned": 2,
+        "vocal_corr": 0.8617313097205751,
+        "residual_corr": 0.3500749874124222
+      }
+    ]
+  },
+  "limitations": [
+    "Known all-pole filter frequencies are synthetic control truth, not human vowel labels or independently measured vocal tract resonance. Periodic synthetic controls provide known F0 while real uses existing SwiftF0 estimates; this is not new pitch-model research.",
+    "Order agreement lowers some false candidates but can discard correct candidates; high F0 performance poor, 720Hz 6/30 matched vs 10/30 baseline, no adoption. Pitch guard heuristic not calibrated and may suppress true low resonances. Candidate poles are not ordered F1/F2/F3 labels. Matched-only median errors exclude misses.",
+    "Real 1200 windows use exposed DEV/estimated role signals, no independent formant/phoneme/source annotations; non-vocal sources also produce resonant poles and periodicity. Correlation summaries conditional on detected pitch, differing support populations, not paired accuracy or source classifier. High-band share not breathiness or vocal physiology.",
+    "No phoneme identification, pronunciation correctness scoring or HSMM run; no new model, audio download, GPU, Gemini, upload, independent qualification, B5 or adoption. R01/R02 remain open, FCPE held. 109 cumulative distinct tests not full suite rerun."
+  ],
+  "storage": {
+    "new_result_bytes": 1306992,
+    "new_pcm_cache_bytes": 0,
+    "temporary_transfer_cleanup": true
+  },
+  "next": "Use source-conditioned resonance trajectories and independently labeled phoneme/source references; test discrimination against matched periodic instrumental controls. Evaluate high-pitch weighted LP or pitch-aware envelope on new controls rather than adjusting thresholds on retained DEV; use explicit phoneme interval/sequence and emission evidence for alignment. No more standalone F0 detector expansion."
+}

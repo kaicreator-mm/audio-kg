@@ -107,3 +107,17 @@ def select(envelope, envelope_sha, data, expected_intent_sha, prior, current_hea
         previous_sha256=head,ordinal=counts.get(stage,0)+1,reserved=allowed[0]["cost"])
     validate(row)
     return c.canonical(row)
+
+
+# R3.1 local professional supplement; separate from production choice ledger.
+# Never expands ADAPTIVE or grants execution/dispatch authority.
+def professional_candidate(*,source_sha256,parent_sha256,role_receipt_sha256,requested,role_bytes,budget):
+    c.need(all(c.pin(x) for x in (source_sha256,parent_sha256,role_receipt_sha256)) and type(requested) is bool,"professional input identity")
+    c.need(set(budget)=={"input_bytes","output_bytes","wall_seconds","address_bytes"} and all(type(v) is int and v>=0 for v in budget.values()),"professional budget")
+    c.need(isinstance(role_bytes,list) and len(role_bytes)<=8 and all(type(x) is int and x>0 for x in role_bytes),"professional role geometry")
+    state="NO_CHANGE";reason="NOT_REQUESTED"
+    if requested:
+        if len(role_bytes)!=4:reason="MISSING_ROLE_INPUT"
+        elif sum(role_bytes)>budget["input_bytes"] or not 1<=budget["wall_seconds"]<=30 or not 64*1024**2<=budget["address_bytes"]<=4*1024**3 or not 4096<=budget["output_bytes"]<=512*1024:reason="BUDGET_UNAVAILABLE"
+        else:state="LOCAL_CANDIDATE";reason="EXPLICIT_PROFESSIONAL_CONSUMER_NEED"
+    return {"format":"audio-kg-r31-professional-candidate-plan/1","source_sha256":source_sha256,"parent_sha256":parent_sha256,"role_receipt_sha256":role_receipt_sha256,"requested":requested,"role_bytes":role_bytes,"budget":budget,"state":state,"reason":reason,"fallback":"RETAIN_ORIGINAL_EVIDENCE","dispatch_authorized":False,"production_adoption":False,"acceptedClaims":0}

@@ -1,0 +1,317 @@
+{
+  "format": "audio-kg-r31-harmonic-envelope-receipt/1",
+  "scope": "LOCAL_SYNTHETIC_ONLY",
+  "parent_head": "3a18adc8cc7d82a12b00fd3cb832b5f9c9cc12c9",
+  "consumed_experience": [
+    "EXP19",
+    "EXP24",
+    "EXP38",
+    "EXP42",
+    "X18",
+    "X21",
+    "X23",
+    "X30",
+    "X33"
+  ],
+  "research": [
+    "https://www.sciencedirect.com/science/article/pii/S0167639323001401",
+    "https://pubmed.ncbi.nlm.nih.gov/38000960/"
+  ],
+  "method": "Project-defined harmonic amplitude samples and shared piecewise-linear log shape with per-frame gain offsets and fixed second-difference regularizer; not WLP-AME or WLP-HPSV reproduction. Known F0 except +3% case; 6 frames 2048 @16k; three synthetic all-pole filters x6 controls; 11 grid points 1000..3500Hz centered log RMSE including sparse predictions, bracket gap<=300Hz descriptive heuristic.",
+  "tested": {
+    "environment": "isolated ChatGPT container NumPy2.3.5 SciPy1.17.0, one BLAS thread",
+    "new_unit_tests": 7,
+    "passed": 7,
+    "seconds": 0.023,
+    "control_cpu_seconds": 0.194332552,
+    "peak_rss_kib": 97508,
+    "raw_local_result_sha256": "ef18256ddbffc66772ba7f288b9c07b0e7f85cf4d97e34ce8bb1aa1c76ab6dfa",
+    "raw_local_bytes": 5497,
+    "local_tested_sha256": {
+      "module": "c8aa06b1c76f21b9313cdac9cabac545a303fbe9dd6960d8f19a35fbdcdcee72",
+      "test": "e904523b4270de6751638bdb0e87f1e1867b728ff357f902f556a2f948f8ba9c",
+      "runner": "cc5b286a064646a903c229393a0279b018a9147fffc1c847add0f796a04c6351",
+      "cepstral_baseline": "9a7424bc14e9c9ac42c997632266df0d4f4f3aaa3c61f057647ad9062723adbd"
+    },
+    "baseline_provenance": "Copied fetched source_filter.py; local git hash df7afa2d7c7770aebf0ffbb5ead430138a5ec690 differs from connector-reported 825160a691ccf6960c5ae43021e31d8f7d72cf87; exploratory comparator only, exact repository baseline not verified."
+  },
+  "rows": [
+    {
+      "shape": 0,
+      "case": "varied",
+      "pooled_rmse_log": 0.09565941905877787,
+      "single_mean_rmse_log": 0.2671549571176057,
+      "cepstral_mean_rmse_log": 0.8888727304466069,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.14099081321220802,
+      "pitch_span_hz": 250,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 0,
+      "case": "fixed",
+      "pooled_rmse_log": 0.29083891567677145,
+      "single_mean_rmse_log": 0.3311829304626005,
+      "cepstral_mean_rmse_log": 0.5460634062282405,
+      "pooled_supported": 0,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.018060386046010256,
+      "pitch_span_hz": 0,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 0,
+      "case": "high_varied",
+      "pooled_rmse_log": 0.1691067661535332,
+      "single_mean_rmse_log": 0.3475584899475583,
+      "cepstral_mean_rmse_log": 1.784505557495957,
+      "pooled_supported": 10,
+      "single_mean_supported": 0.16666666666666666,
+      "fit_rms_log": 0.0975124722289664,
+      "pitch_span_hz": 200,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 0,
+      "case": "leakage",
+      "pooled_rmse_log": 0.09564063212298003,
+      "single_mean_rmse_log": 0.2675603860330125,
+      "cepstral_mean_rmse_log": 1.6069174873705139,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.14096026747588042,
+      "pitch_span_hz": 250,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 0,
+      "case": "changed",
+      "pooled_rmse_log": 0.2848882659234019,
+      "single_mean_rmse_log": 0.3820697702570228,
+      "cepstral_mean_rmse_log": 1.0058707051591986,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.33490863119312075,
+      "pitch_span_hz": 250,
+      "truth_scope": "first_shape_only_not_shared_truth"
+    },
+    {
+      "shape": 0,
+      "case": "pitch_error",
+      "pooled_rmse_log": 0.707150999634112,
+      "single_mean_rmse_log": 1.3191048624713717,
+      "cepstral_mean_rmse_log": 0.8888727304466069,
+      "pooled_supported": 8,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.37780900030381376,
+      "pitch_span_hz": 257.5,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 1,
+      "case": "varied",
+      "pooled_rmse_log": 0.16464405656662157,
+      "single_mean_rmse_log": 0.33241621050416287,
+      "cepstral_mean_rmse_log": 0.84558017649502,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.21758602916293385,
+      "pitch_span_hz": 250,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 1,
+      "case": "fixed",
+      "pooled_rmse_log": 0.3214500573532471,
+      "single_mean_rmse_log": 0.3219027917164738,
+      "cepstral_mean_rmse_log": 0.58331704466015,
+      "pooled_supported": 0,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.03293858489065147,
+      "pitch_span_hz": 0,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 1,
+      "case": "high_varied",
+      "pooled_rmse_log": 0.2506721767395544,
+      "single_mean_rmse_log": 0.4176745379897795,
+      "cepstral_mean_rmse_log": 1.8548932484949414,
+      "pooled_supported": 10,
+      "single_mean_supported": 0.16666666666666666,
+      "fit_rms_log": 0.13373446988537044,
+      "pitch_span_hz": 200,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 1,
+      "case": "leakage",
+      "pooled_rmse_log": 0.16478926202073751,
+      "single_mean_rmse_log": 0.33225564643141065,
+      "cepstral_mean_rmse_log": 1.4629687199183243,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.21767796181251634,
+      "pitch_span_hz": 250,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 1,
+      "case": "changed",
+      "pooled_rmse_log": 0.6389646280106767,
+      "single_mean_rmse_log": 0.7918517424910522,
+      "cepstral_mean_rmse_log": 1.2751608477581857,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.6182525265558351,
+      "pitch_span_hz": 250,
+      "truth_scope": "first_shape_only_not_shared_truth"
+    },
+    {
+      "shape": 1,
+      "case": "pitch_error",
+      "pooled_rmse_log": 1.0354062483122377,
+      "single_mean_rmse_log": 1.1284705942123545,
+      "cepstral_mean_rmse_log": 0.84558017649502,
+      "pooled_supported": 9,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.3961677422524158,
+      "pitch_span_hz": 257.5,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 2,
+      "case": "varied",
+      "pooled_rmse_log": 0.06856820496395716,
+      "single_mean_rmse_log": 0.29199725967782747,
+      "cepstral_mean_rmse_log": 0.9074019421137519,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.17423730697328332,
+      "pitch_span_hz": 250,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 2,
+      "case": "fixed",
+      "pooled_rmse_log": 0.33271372967875457,
+      "single_mean_rmse_log": 0.3407803310028988,
+      "cepstral_mean_rmse_log": 0.45668430081342715,
+      "pooled_supported": 0,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.010181357800214116,
+      "pitch_span_hz": 0,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 2,
+      "case": "high_varied",
+      "pooled_rmse_log": 0.08042240271270205,
+      "single_mean_rmse_log": 0.4194060388717002,
+      "cepstral_mean_rmse_log": 1.9356680275426932,
+      "pooled_supported": 10,
+      "single_mean_supported": 0.16666666666666666,
+      "fit_rms_log": 0.1615405216728361,
+      "pitch_span_hz": 200,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 2,
+      "case": "leakage",
+      "pooled_rmse_log": 0.06851086115903034,
+      "single_mean_rmse_log": 0.29202010338005563,
+      "cepstral_mean_rmse_log": 1.2245193189425796,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.1742993055848258,
+      "pitch_span_hz": 250,
+      "truth_scope": "synthetic_filter"
+    },
+    {
+      "shape": 2,
+      "case": "changed",
+      "pooled_rmse_log": 0.5213666632825096,
+      "single_mean_rmse_log": 0.7449144228728252,
+      "cepstral_mean_rmse_log": 1.146944673319757,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.6867955238767711,
+      "pitch_span_hz": 250,
+      "truth_scope": "first_shape_only_not_shared_truth"
+    },
+    {
+      "shape": 2,
+      "case": "pitch_error",
+      "pooled_rmse_log": 1.17375259984965,
+      "single_mean_rmse_log": 1.2407212859301602,
+      "cepstral_mean_rmse_log": 0.9074019421137519,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.44965551174888035,
+      "pitch_span_hz": 257.5,
+      "truth_scope": "synthetic_filter"
+    }
+  ],
+  "means": {
+    "varied": {
+      "pooled_rmse_log": 0.10962389352978553,
+      "single_mean_rmse_log": 0.29718947576653204,
+      "cepstral_mean_rmse_log": 0.8806182830184596,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.17760471644947506
+    },
+    "fixed": {
+      "pooled_rmse_log": 0.3150009009029244,
+      "single_mean_rmse_log": 0.331288684393991,
+      "cepstral_mean_rmse_log": 0.5286882505672725,
+      "pooled_supported": 0,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.020393442912291948
+    },
+    "high_varied": {
+      "pooled_rmse_log": 0.16673378186859655,
+      "single_mean_rmse_log": 0.394879688936346,
+      "cepstral_mean_rmse_log": 1.858355611177864,
+      "pooled_supported": 10,
+      "single_mean_supported": 0.16666666666666666,
+      "fit_rms_log": 0.13092915459572432
+    },
+    "leakage": {
+      "pooled_rmse_log": 0.10964691843424929,
+      "single_mean_rmse_log": 0.29727871194815964,
+      "cepstral_mean_rmse_log": 1.431468508743806,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.17764584495774083
+    },
+    "changed": {
+      "pooled_rmse_log": 0.4817398524055294,
+      "single_mean_rmse_log": 0.6396119785403002,
+      "cepstral_mean_rmse_log": 1.142658742079047,
+      "pooled_supported": 11,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.5466522272085756
+    },
+    "pitch_error": {
+      "pooled_rmse_log": 0.9721032825986665,
+      "single_mean_rmse_log": 1.229432247537962,
+      "cepstral_mean_rmse_log": 0.8806182830184596,
+      "pooled_supported": 9.333333333333334,
+      "single_mean_supported": 0,
+      "fit_rms_log": 0.4078774181017033
+    }
+  },
+  "disposition": "KEEP_CONDITIONAL_DEV_CANDIDATE_NO_CHANGE_DEFAULT",
+  "limits": [
+    "No real source execution; prior E08-04/13 mixture evaluator remains blocked, no bypass. Synthetic harmonic sum not physiological voice, one off-harmonic leakage control only.",
+    "Changed shape first-shape diagnostic not shared truth; fixed pitch low fit residual does not imply envelope reliability; +3% F0 error degrades result. Bracketing not correctness or confidence. No learned threshold, no adoption, no formant improvement asserted.",
+    "No paired LPC or independent real-music comparison. Cepstral comparator reconstructed content blob mismatch, exploratory only. No preregistration receipt; 165 historical source +7 mixture local +7 envelope local=179 distinct tests across environments, not full rerun."
+  ],
+  "acceptedClaims": 0,
+  "actual_songs": 0,
+  "gpu": false,
+  "provider_calls": 0,
+  "production_adoption": false
+}

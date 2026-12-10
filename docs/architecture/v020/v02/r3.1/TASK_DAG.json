@@ -1,0 +1,272 @@
+{
+  "format": "audio-kg-v02-r3.1-pipeline-driven-dag/1",
+  "status": "FROZEN_CANDIDATE_PENDING_INDEPENDENT_DELTA_ACCEPTANCE_AND_ACTIVATION",
+  "base_head": "84e771d71397c94a56d7e389cb42b1119167799d",
+  "base_tree": "01d07e716bdea6d78ebc2e26897c18a7bd47cde2",
+  "parent_issue": 244,
+  "design_issue": 373,
+  "ads_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "parent_contracts": {
+    "r2": "docs/architecture/v020/v02/r2/TASK_DAG.json",
+    "r3": "docs/architecture/v020/v02/r3/TASK_DAG.json",
+    "sap": "docs/architecture/v020/sap-v2/SAP-V2.md"
+  },
+  "historical": {
+    "r2_nodes": 31,
+    "r2_edges": 52,
+    "r2_closed": 19,
+    "r3_nodes": 12,
+    "r3_edges": 20,
+    "r3_closed": 1,
+    "tests_prior_source": 131,
+    "tests_latest_relay": 8,
+    "independent_reference_new": 0
+  },
+  "gates": {
+    "B5": "LOCKED",
+    "new_gemini_calls_authorized": 0,
+    "prior_gemini_calls_consumed": 5,
+    "gpu_authorized": false,
+    "production_adoption": false,
+    "original_cohorts_unchanged": true,
+    "r2_obligations_unchanged": true,
+    "r3_obligations_unchanged": true,
+    "PR372": "UNACCEPTED",
+    "FCPE": "LICENSE_HOLD",
+    "actual_open_set": "BLOCKED_SSH"
+  },
+  "counts": {
+    "nodes": 12,
+    "edges": 13
+  },
+  "nodes": [
+    {
+      "id": "A00",
+      "deps": [],
+      "priority": "P0",
+      "title": "增量设计冻结与激活",
+      "owner_issue": 373,
+      "deliverable": "Product/L2、DAG、复用清单及对抗审核",
+      "acceptance": "独立 exact-tree 增量设计 ACCEPT_SCOPED 后按 ADS 激活；用户已明确要求固化 R3.1，不能用本次自检冒充独立签发。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "A01",
+      "deps": [
+        "A00"
+      ],
+      "priority": "P0",
+      "title": "SAP 输出与能力缺口映射",
+      "owner_issue": 376,
+      "deliverable": "需求-输出-能力-消费者矩阵、R3 缺口处置表",
+      "acceptance": "核对 SAP 既有语义/技术/知识组件；每个缺口有真实消费点、严重度及同源基线；无消费需求不新建算法。继承本次清单并核对实际运行资格。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "A02",
+      "deps": [
+        "A01"
+      ],
+      "priority": "P0",
+      "title": "能力注册及历史资产复用",
+      "owner_issue": 376,
+      "deliverable": "P02/P03/P04/P05/P06 既有注册表的增量映射及引用验证",
+      "acceptance": "每个路径固定 commit/blob、入口、单位/clock、依赖/许可、测试/收据、状态/消费者；不复制独立算法或建立平行注册系统。25个旧候选逐个有处置，不自动采用。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "B01",
+      "deps": [
+        "A02"
+      ],
+      "priority": "P0",
+      "title": "现有音乐处理管线整合",
+      "owner_issue": 378,
+      "deliverable": "统一入口、按需生成、配对本地路线、资源释放",
+      "acceptance": "复用现有 decode/mix/separation/stem/structure/semantic/SAP/K02；先恢复或重跑必要缓存，在四个 E08 已有片段及两首整曲上实际生成专业证据候选；旧输出/时钟不回退，失败保留基线。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "B02",
+      "deps": [
+        "B01"
+      ],
+      "priority": "P0",
+      "title": "声乐发音与 Gemini 证据协同",
+      "owner_issue": 381,
+      "deliverable": "声乐附包接入现有 evidence/prompt/return；音素候选与未知状态",
+      "acceptance": "完成开放集现有实际评价；只消费来源、区间、序列、发射证据均绑定的音素候选，缺失则未知；保留辅音/非元音/静音/器乐区别，不强制五类元音。历史 Gemini 返回可复用，不冒充新返回。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "B03",
+      "deps": [
+        "B01",
+        "B02"
+      ],
+      "priority": "P0",
+      "title": "自适应工具选择和资源生命周期",
+      "owner_issue": 384,
+      "deliverable": "既有 adaptive route/strategy/evolution controller 增量",
+      "acceptance": "按歌曲/区间/目标选择基础或增强候选，能力不可用/超预算时回退；每个选择记录输入证据、原因、配置、消费结果；临时产物最后消费者后释放，独立复验资产显式 pin。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "C01",
+      "deps": [
+        "B03"
+      ],
+      "priority": "P0",
+      "title": "真实音乐处理与配对基线",
+      "owner_issue": 385,
+      "deliverable": "固定批次实际运行、差异与缺口清单",
+      "acceptance": "先已有2首4片段，再固定 E08 20首原合同（18有效、2失败保留），同源同范围基线/增强组合；不以新增歌曲资产量为 KPI；不自动重跑已验收且未受影响阶段；收据区分可用技术结果、语义候选及未知。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "C02",
+      "deps": [
+        "C01"
+      ],
+      "priority": "P0",
+      "title": "Gemini 双向反馈实证",
+      "owner_issue": 385,
+      "deliverable": "实际组合请求、原返回、反馈卡及配对评价",
+      "acceptance": "历史返回回放与本地编译可执行；新 Gemini Web 调用需单独授权（原5次已耗尽），每首最多一次主要综合请求、仅私有 Drive；未获授权保持 BLOCKED，不算新往返或 R10 完成；反馈只作可验证改进候选。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "C03",
+      "deps": [
+        "C01"
+      ],
+      "priority": "P0",
+      "title": "实际缺口定向整改",
+      "owner_issue": 376,
+      "deliverable": "缺口→现有候选/必要新实现→配对复验",
+      "acceptance": "仅处理 C01 或后续 C02 实证指出的 P0/P1 问题，优先复用；同源实际收益、成本和未知状态；失败/无收益明确 REJECT 或 NO_CHANGE；不要求逐篇复现。新权限或新范围单独申请。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "D01",
+      "deps": [
+        "C03"
+      ],
+      "priority": "P0",
+      "title": "综合质量与独立资格",
+      "owner_issue": 384,
+      "deliverable": "输出消费价值、独立参考与性能对照、采用判定",
+      "acceptance": "按 R02、F02 和 R09 独立参考资格；固定指标与样本隔离；检查源绑定、失败隔离、正确性、覆盖、成本及回归；本地研发可先进行，未合格不得默认采用；旧 R03–R08 未结义务逐条独立裁决。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "D02",
+      "deps": [
+        "D01"
+      ],
+      "priority": "P1",
+      "title": "能力、经验及方法论固化",
+      "owner_issue": 386,
+      "deliverable": "版本化可复用能力/配方/负结果/生命周期记录",
+      "acceptance": "将实际结果写回既有 registry、experience、SAP/K02 消费及回退合同；记录受限适用范围、失败和复现入口；禁止为了流程而重复测试历史未变部分。",
+      "state": "PLANNED",
+      "release_required": true
+    },
+    {
+      "id": "D03",
+      "deps": [
+        "D02",
+        "C02"
+      ],
+      "priority": "P0",
+      "title": "限定交付与累计独立验收",
+      "owner_issue": 386,
+      "deliverable": "R3.1 实施交付、继承义务对账和独立审定",
+      "acceptance": "D01 独立资格、R10 实际双向往返、R11 及全部原R2门禁仍适用；C02阻塞不能被D02替代。对旧义务的延期/拒绝/不可用须独立审定；不关闭未完成任务，不发布新版本，不解锁B5。",
+      "state": "PLANNED",
+      "release_required": true
+    }
+  ],
+  "r3_migration": {
+    "R00": [
+      "A00"
+    ],
+    "R01": [
+      "A01",
+      "A02",
+      "C03"
+    ],
+    "R02": [
+      "D01"
+    ],
+    "R03": [
+      "B01",
+      "B03",
+      "C03",
+      "D01"
+    ],
+    "R04": [
+      "B01",
+      "B03",
+      "C03",
+      "D01"
+    ],
+    "R05": [
+      "B02",
+      "B03",
+      "C03",
+      "D01"
+    ],
+    "R06": [
+      "B02",
+      "C03",
+      "D01"
+    ],
+    "R07": [
+      "B03",
+      "C03",
+      "D01"
+    ],
+    "R08": [
+      "B02",
+      "C03",
+      "D01"
+    ],
+    "R09": [
+      "D01"
+    ],
+    "R10": [
+      "C01",
+      "C02"
+    ],
+    "R11": [
+      "D02",
+      "D03"
+    ]
+  },
+  "first_actual_scope": {
+    "songs": [
+      "E08-05",
+      "E08-08"
+    ],
+    "clips": [
+      "05-155",
+      "05-170",
+      "08-024",
+      "08-040"
+    ],
+    "then": "fixed E08 20 incl 18 valid and 2 failed; no new cohort",
+    "provider": "historical returns only until explicit new authorization"
+  },
+  "scope": "Pipeline-first execution sequencing and reuse; not closure, approval or new release. All old obligations stay; independent disposition required before changing mandatory candidate tasks."
+}

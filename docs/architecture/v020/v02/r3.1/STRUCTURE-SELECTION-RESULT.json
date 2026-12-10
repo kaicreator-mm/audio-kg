@@ -1,0 +1,127 @@
+{
+  "format": "audio-kg-r31-structure-selection-receipt/1",
+  "scope": "C03_REAL_COHORT_GAP_REMEDIATION_DEV_CANDIDATE",
+  "prereg": 7555592109,
+  "tested": {
+    "head": "1abdee9502a1f09b18b1e93b28be29e329de1d30",
+    "tree": "84af9d7c04c657ab483844d10f082500d3631e4d",
+    "job": "job_01M9DNPZPN00M9B8BZ4APSV16Y",
+    "exit": 0,
+    "new_tests": 3,
+    "prior_window_test_rerun": 1,
+    "post_readback_job": "job_01M9DNSHV300YYNEMZTV78XNWH",
+    "post_readback_exit": 0
+  },
+  "reuse": {
+    "structure_manifest_sha256": "c68ad521251328a6d52b8c68eb430fa663a0f7efb1babaa4e44ba09601fdd0fa",
+    "structure_directory": "v02-r1-e08-k02-structure-supplement-317-ecc708ec-r2",
+    "entry": "v02_r31_structure_selection.select; reuse window_candidates and original source runner",
+    "method": "same existing candidate grid, keep high activity, prefer low among windows separated by max(16s,20% song duration) and distinct midpoint region formed by two-route agreed candidate boundaries; fallback temporal-only then original. No cross-route score comparison or canonical section labels."
+  },
+  "plan": {
+    "sha256": "41a9d3cd0bf4cb50fd86c5ffe4ce499184e1b92ddd30ad59a87c1e0eb1021888",
+    "bytes": 15180,
+    "private_file": "v02-r3-cpu-models-376-7546381358/r31-structure-selection-1abdee95.json",
+    "songs": 18,
+    "structural_candidate_and_temporal": 1,
+    "structural_ordinal": 12,
+    "temporal_only": 17,
+    "baseline_fallback": 0,
+    "changed": [
+      3,
+      4,
+      10,
+      11,
+      13
+    ],
+    "targeted_actual": [
+      4,
+      13
+    ],
+    "reason": "only changed selection among prior flagged 04/13/15/18; other changed plans not acoustically evaluated"
+  },
+  "actual": {
+    "sha256": "335586fc10efba1017fb4ed28b49030579864d9246a861095b4e385d7ea47fff",
+    "receipt_bytes": 21788,
+    "private_directory": "v02-r3-cpu-models-376-7546381358/r31-structure-selection-1abdee95.actual",
+    "separation_receipt_sha256": "1cbbe139a00b9c6e26686b0353fe83f3b49f5336e97024f19369c6e0888bf307",
+    "songs": 2,
+    "clips": 4,
+    "role_arrays": 8,
+    "role_seconds": 64,
+    "old_high_role_hashes_equal": 4,
+    "base_cards": 494,
+    "total_cards": 1019,
+    "decoded_bytes": 122831872,
+    "separation_wall_seconds": 28.592565931001445,
+    "analysis_wall_seconds": 1.1557351499941433,
+    "total_wall_seconds": 30.548447553999722,
+    "peak_parent_rss_kib": 307868,
+    "temporary_bytes": 33873430,
+    "retained_bytes": 282111,
+    "new_pcm_cache_bytes": 0,
+    "rows": [
+      {
+        "ordinal": 4,
+        "prior_low": [
+          48,
+          56
+        ],
+        "new_low": [
+          32,
+          40
+        ],
+        "high": [
+          72,
+          80
+        ],
+        "start_separation_old_s": 24,
+        "start_separation_new_s": 40,
+        "low_ratio_old": 0.15073051748374147,
+        "low_ratio_new": 0.7125881006771744,
+        "high_ratio": 1.0945353673419025,
+        "low_reconstruction_old": 0.05922147532756045,
+        "low_reconstruction_new": 0.13681408025429032,
+        "high_reconstruction": 0.09649725535504099,
+        "prior_total_cards": 400,
+        "new_total_cards": 446,
+        "candidate_sha256": "0f6fbf459e3b7910f10bac718f6a3a8fad4148f4f74ad178829741563324a87a",
+        "candidate_bytes": 108182
+      },
+      {
+        "ordinal": 13,
+        "prior_low": [
+          112,
+          120
+        ],
+        "new_low": [
+          24,
+          32
+        ],
+        "high": [
+          104,
+          112
+        ],
+        "start_separation_old_s": 8,
+        "start_separation_new_s": 80,
+        "low_ratio_old": 0.47848759748088576,
+        "low_ratio_new": 0.5200308207273268,
+        "high_ratio": 1.484803824878194,
+        "low_reconstruction_old": 0.03142235419818869,
+        "low_reconstruction_new": 0.08441055755487174,
+        "high_reconstruction": 0.07771902354241042,
+        "prior_total_cards": 585,
+        "new_total_cards": 573,
+        "candidate_sha256": "a44b860ab1368d4a70546779670d226438341a6750fb94521c012b0ffa9f9b17",
+        "candidate_bytes": 136961
+      }
+    ]
+  },
+  "disposition": "NO_CHANGE_DEFAULT; DO_NOT_USE_TEMPORAL_ROUTE_AS_LOW_VOCAL_CONTROL; retain separate temporal-diversity DEV candidate only, not qualified adoption. Structural boundary route insufficient on current constraints; no claim of improved structural representation or acoustic accuracy. Do not rerun unchanged or unflagged cases merely to increase count.",
+  "limitations": [
+    "Actual paired comparison two exposed songs, not independent quality reference. 18-plan baseline is activity-grid counterfactual; for prior 05/08 manually selected actual clips it is not their actual original clip selection. One song with structural support (12) has unchanged selection; both actual reruns temporal-only, not a positive validation of structural branch. Candidate region inferred from mechanical boundaries, not confirmed musical sections.",
+    "Low ratios and mixture reconstruction residual are estimates from the same Demucs model, not truth or calibrated source identification. Both new low candidates increase estimated vocal ratio and reconstruction error; higher temporal distance is not a universal improvement. Original high role hashes exact. Keep original results and compare purpose-specific routes; no forced instrumental label.",
+    "Rerun 1019 fields not added to prior cumulative 8808 baseline. 160 cumulative distinct unit tests, not full rerun. Original 18/20 bounded cohort unchanged; no production adoption, independent qualification or C01/C03 closure. No GPU/provider/acquisition/upload/new PCM. Existing C02 gate remains."
+  ],
+  "next": "Move to actual compact professional evidence consumer: distinguish candidate role/support and uncertainty, aggregate by metric/role with reversible refs and explicit missingness; use existing prompt compiler and SAP consumer, compare exact coverage/bytes and actual usefulness instead of adding more acoustic algorithms. Preserve original activity controls; investigate mixture consistency on flagged E08-04 only if it blocks downstream use."
+}

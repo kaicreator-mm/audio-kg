@@ -1,0 +1,189 @@
+{
+  "format": "audio-kg-r3-vowel-alignment-receipt/1",
+  "scope": "R01_FEASIBILITY_CONSTRUCTED_FEATURE_SEQUENCE_DEV_ONLY",
+  "prereg": 7552155209,
+  "tested": {
+    "head": "455ec9e481ee0cd42cfbcf58ca6ce269fbd0a9f8",
+    "tree": "799f67262eaba47c55da4afac769d553cfe6e81b",
+    "job": "job_01M9DF1C980017GAAEEAZT5TZK",
+    "exit": 0,
+    "tests": 8,
+    "sha256": "655fa6c56a128fd9e254b030ca937f5195bb73c6b0d56c786d2a4310d1395509",
+    "bytes": 67737,
+    "private_file": "v02-r3-cpu-models-376-7546381358/vowel-alignment-455ec9e4.json",
+    "seconds": 0.065
+  },
+  "inputs": {
+    "vowel_evaluation_sha256": "9bc3af91684322f14ef127931fe2032b7d68873e0bd5c80a8d6e2c8b685fbaf1",
+    "reference_manifest_sha256": "d6acff06b47f11641627d692d550ca8a75174e4c0ba628f715f61d73911a9251",
+    "recordings": 30,
+    "singers": 6,
+    "source_windows": 420,
+    "labels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ]
+  },
+  "method": {
+    "route": "fixed band feature route from previous DEV comparison; not reselected on alignment outcome",
+    "split": "6 singer-disjoint folds,25 training recordings,5 held-out recordings per fold, no scaling on test",
+    "cells": "real 2048-sample measured windows, stride1024 at16kHz, 64ms nominal cell grid, constructed concatenations of consecutive feature windows from separate recordings; no waveform splicing",
+    "plans": [
+      [
+        "aeiou",
+        [
+          4,
+          10,
+          5,
+          9,
+          6
+        ]
+      ],
+      [
+        "uoiea",
+        [
+          9,
+          4,
+          8,
+          5,
+          10
+        ]
+      ],
+      [
+        "aioau",
+        [
+          6,
+          9,
+          4,
+          10,
+          5
+        ]
+      ],
+      [
+        "euoie",
+        [
+          10,
+          5,
+          9,
+          4,
+          8
+        ]
+      ]
+    ],
+    "selection": "start=(case+2*position) mod (14-duration+1)",
+    "emissions": "train-only scaled mean squared class-centroid distances, not probabilities",
+    "hsmm": "existing ordered explicit-duration min-cost alignment, bounds2–14 cells per state; no true duration or duration prior supplied; exact input sequence supplied",
+    "equal_duration": "floor(i*T/S) boundaries with same supplied sequence",
+    "framewise": "independent argmin across all five vowel labels, no sequence constraint",
+    "wrong_order": "deterministic cyclic rotation, reverse only if adjacent repeated state would occur, same label multiset",
+    "ordinal_boundary_policy": "only if collapsed predicted label sequence matches supplied reference order; missing/extra runs not silently paired; report coverage explicitly"
+  },
+  "actual": {
+    "cases": 24,
+    "cells": 840,
+    "reference_boundaries": 96,
+    "nominal_constructed_cell_seconds": 53.76,
+    "routes": [
+      {
+        "route": "framewise",
+        "correct_cells": 672,
+        "cells": 840,
+        "ordinal_sequences": 2,
+        "boundaries_scored": 8,
+        "boundaries_reference": 96,
+        "mae_cells": 1,
+        "within_one": 7,
+        "within_two": 7
+      },
+      {
+        "route": "equal",
+        "correct_cells": 708,
+        "cells": 840,
+        "ordinal_sequences": 24,
+        "boundaries_scored": 96,
+        "boundaries_reference": 96,
+        "mae_cells": 1.375,
+        "within_one": 54,
+        "within_two": 84
+      },
+      {
+        "route": "hsmm",
+        "correct_cells": 783,
+        "cells": 840,
+        "ordinal_sequences": 24,
+        "boundaries_scored": 96,
+        "boundaries_reference": 96,
+        "mae_cells": 0.59375,
+        "within_one": 83,
+        "within_two": 88
+      }
+    ],
+    "wrong_order": {
+      "correct_lower_cost": 24,
+      "ties": 0,
+      "cases": 24,
+      "correct_excess_median": 0.011030781413673542,
+      "wrong_excess_median": 0.2703859063687412
+    },
+    "singers": [
+      {
+        "singer": "f7",
+        "hsmm_correct": 138,
+        "framewise_correct": 120,
+        "cells": 140,
+        "wrong_order_lower": 0
+      },
+      {
+        "singer": "f8",
+        "hsmm_correct": 125,
+        "framewise_correct": 84,
+        "cells": 140,
+        "wrong_order_lower": 0
+      },
+      {
+        "singer": "f9",
+        "hsmm_correct": 124,
+        "framewise_correct": 115,
+        "cells": 140,
+        "wrong_order_lower": 0
+      },
+      {
+        "singer": "m7",
+        "hsmm_correct": 125,
+        "framewise_correct": 121,
+        "cells": 140,
+        "wrong_order_lower": 0
+      },
+      {
+        "singer": "m8",
+        "hsmm_correct": 131,
+        "framewise_correct": 117,
+        "cells": 140,
+        "wrong_order_lower": 0
+      },
+      {
+        "singer": "m9",
+        "hsmm_correct": 140,
+        "framewise_correct": 115,
+        "cells": 140,
+        "wrong_order_lower": 0
+      }
+    ]
+  },
+  "disposition": "PROMISING_CONDITIONAL_ALIGNMENT_DEV_CANDIDATE; NO_GENERAL_PHONEME_OR_SOURCE_QUALIFICATION",
+  "limitations": [
+    "Constructed sequences reuse 420 real feature windows from prior 30 recordings, 840 cells are correlated/reused, not new audio or independent trials. Splice indices are exact construction references, not natural phone boundaries. Nominal 38ms MAE is cell-grid conversion only, not measured real-singing timing accuracy. No coarticulation, consonants, silence or natural transitions evaluated.",
+    "Supplied sequence confers an information advantage over framewise baseline. Equal-duration comparator uses the same sequence; HSMM improves 708 to783 cells and 88 to38ms nominal boundary MAE. Framewise MAE based only8/96 eligible ordinal boundaries, not directly comparable to full96. Exact order recovery in constrained model is by construction, not detection accuracy.",
+    "24 incorrect-order comparisons rank correct lower, but no deployed rejection threshold or calibrated confidence, no actual provider text or unknown sequence recognition. Wrong order still yields a feasible conditional partition; keep candidate only. Adjacent identical labels unsupported because no identifiable acoustic boundary. No independently verified source identity or pronunciation accuracy.",
+    "131 distinct passed tests cumulative, not full historical suite rerun; R01/R02 open, FCPE held. No new audio/model acquisition, F0 inference, GPU, Gemini, upload, B5 or adoption."
+  ],
+  "storage": {
+    "result_bytes": 67737,
+    "new_audio_cache_bytes": 0,
+    "temporary_workspace_cleanup": true
+  },
+  "next": "Obtain actual singing phoneme timing with lawful verified reference provenance and include consonant/silence/unvoiced/unknown states and natural transitions. Explicit pronunciation sequence from lyrics or provider must remain candidate until qualified. Add conditional alignment evidence to sidecar only with source-bound real clock/sequence and calibrated rejection from independent references. In parallel prioritize actual periodic instrument vs human reference, no more F0 detector expansion."
+}

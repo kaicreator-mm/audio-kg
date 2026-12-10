@@ -1,0 +1,119 @@
+{
+  "format": "audio-kg-r31-new-source-pilot-receipt/1",
+  "scope": "FIXED20_DEMAND_SCAN_AND_TWO_NEW_SOURCE_CANDIDATES",
+  "prereg": 7554905716,
+  "tested": {
+    "head": "b9eda339f0da98af813eb313d00f0eb304acf85a",
+    "tree": "8fef31e265e908338b74b27ad66d8663f0352a11",
+    "job": "job_01M9DMJSTR00JCGVYAEZRT9DHN",
+    "exit": 0,
+    "tests": 1,
+    "result_sha256": "4d0f000b78b067a2250715ccfe7a70e97f10c368d9d0d5d8fbdc2126ec4e2652",
+    "result_bytes": 21624,
+    "private_directory": "v02-r3-cpu-models-376-7546381358/r31-new-source-b9eda339"
+  },
+  "cohort": {
+    "fixed_denominator": 20,
+    "verified_parents": 18,
+    "verified_parent_files": 162,
+    "professional_demand": 18,
+    "retained_failures": [
+      6,
+      20
+    ],
+    "membership_sha256": "43398fbf2bc1603a9450356de443cda61522a6959d47910432224d82cf664398",
+    "r2_e02_policy_sha256": "c546166b1f73258a1e367841ebdfae7cc35022e67fb0058fec14762a7a2c9762",
+    "r2_e03_sha256": "49348abdabfb6e1265d7342c51ba69f63dd6366d2eb9be2dd23888b9e47af729",
+    "frontier_sha256": "bcab170c53f359934e9842c5b97302eb7d61214555096b06e81d6a4283e15267",
+    "clock_result_sha256": "2965ba62431ce962f256015790a6b63e2ac05a260e81a46982778cb9373722c2"
+  },
+  "method": {
+    "selection": "First two valid non-prior remainder ordinals 02/03; two distinct complete 8s grid windows within 10–90% of source duration, highest and lowest retained estimated vocal RMS / sum accompaniment RMS with earliest tie. No identity truth.",
+    "decode": "existing source/FFmpeg/clock/request SHA verified, complete original native f32 decode in memory compared exactly to cleanup-plan hash; existing resample_pcm, native 44100 stereo.",
+    "separation": "existing retained separate_cpu.py SHA58b0d08c5b9cb281d65641842febd1fac95efbf8a0374a8023409051bf0968fd, Demucs4.0.1 CPU, checkpoint955717e8 SHA8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4,4 threads, shifts0 segment5, one load, 180s subprocess timeout, exact existing runtime package pins",
+    "consumer": "existing professional_consumer.demand/consume, role preparation, SwiftPitch, resonance/articulation, sidecar/overlay compile and readback; no historical provider return; explicit UNKNOWN_NO_PROVIDER_RETURN and UNKNOWN_NO_REFERENCE. No new algorithm."
+  },
+  "actual": {
+    "new_songs": 2,
+    "clips": 4,
+    "unique_clip_seconds": 32,
+    "role_arrays": 8,
+    "role_seconds": 64,
+    "decoded_bytes": 182943352,
+    "base_cards": 399,
+    "added_descriptor_fields": 522,
+    "total_cards": 921,
+    "resonance_windows": 64,
+    "separation_receipt_sha256": "3b0199dad090d8fe9b6c8a5fd617bc828f9e4a9a061e6ceeb08097510e4e7511",
+    "items": [
+      {
+        "ordinal": 2,
+        "intervals_seconds": [
+          [
+            32,
+            40
+          ],
+          [
+            160,
+            168
+          ]
+        ],
+        "base": 251,
+        "added": 282,
+        "total": 533,
+        "pcm_sha256": "6decb629ab65218f5f364ebac323fcd5a7113dec0e946e13f7839bcd76cb0903",
+        "candidate_sha256": "7135ae128800efc9bcb8d2bec9537c56e9d23956d4612b63fddf3cf791fdf5a3",
+        "candidate_bytes": 127026,
+        "estimated_vocal_rms": [
+          0.17764849960803986,
+          0.00043970515253022313
+        ],
+        "estimated_residual_rms": [
+          0.16223564743995667,
+          0.3442614674568176
+        ]
+      },
+      {
+        "ordinal": 3,
+        "intervals_seconds": [
+          [
+            144,
+            152
+          ],
+          [
+            176,
+            184
+          ]
+        ],
+        "base": 148,
+        "added": 240,
+        "total": 388,
+        "pcm_sha256": "ff1d1e7972cd5e3a23cbbb34577ee91c0b042517ffdbb4a28e757c46b98e9fa6",
+        "candidate_sha256": "993a2b0d928d669bdcdc1f394dff5db4b222cb7ab3b033d4e43793382401d895",
+        "candidate_bytes": 96300,
+        "estimated_vocal_rms": [
+          0.0004418125899974257,
+          0.12667085230350494
+        ],
+        "estimated_residual_rms": [
+          0.37316593527793884,
+          0.11717359721660614
+        ]
+      }
+    ],
+    "separation_wall_seconds": 28.997909574987716,
+    "analysis_wall_seconds": 1.096447664007428,
+    "total_wall_seconds": 31.156909684999846,
+    "peak_parent_rss_kib": 382924,
+    "temporary_bytes": 33873356,
+    "retained_compact_bytes": 244950,
+    "scratch_released": true,
+    "new_pcm_cache_bytes": 0
+  },
+  "limitations": [
+    "18 parent candidates verified, only two new songs actually decoded and selected four clips separated; no whole-song stem separation and no complete 18-song rerun. Combined earlier E08-05/08 and new E08-02/03 are four distinct songs with bounded professional acoustic processing, not fixed-cohort full completion.",
+    "The clip choices use prior estimated activity, not ground truth; RMS agreement with selection is descriptive, no classification accuracy. 921 scalar fields are correlated and not independent musical facts, no semantic improvement or technique/phoneme/source accuracy claim. No provider return, no historical conditioning fabricated.",
+    "Existing CPU worker reused; 180s timeout, not normal integrated scheduler or full hard memory/disk quota; parent RSS excludes worker. Actual ephemeral scratch deleted, compact candidate/recipe receipt retained, no persistent PCM; full decoded bytes held in memory. No GPU/provider/upload/download/production adoption or closure. 157 distinct cumulative unit tests, not a full rerun."
+  ],
+  "next": "Continue remaining fixed E08 members with the same actual bounded source-to-evidence route, reuse exact scan and existing parent receipts, assess representative clip coverage and actual output gaps; no standalone F0 expansion. Keep full cohort denominator, independent and Gemini gates, and source worker limits."
+}

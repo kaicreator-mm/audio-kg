@@ -1,0 +1,562 @@
+{
+  "format": "audio-kg-r3.1-reuse-index/1",
+  "base_head": "84e771d71397c94a56d7e389cb42b1119167799d",
+  "base_tree": "01d07e716bdea6d78ebc2e26897c18a7bd47cde2",
+  "status": "DESIGN_INDEX_NOT_RUNTIME_REGISTRY",
+  "groups": [
+    {
+      "id": "U01",
+      "name": "音频与原始时间轴",
+      "state": "BASELINE_REUSE",
+      "consumer": "B01",
+      "candidates": [],
+      "assets": [
+        "pipelines/music-analysis/music_algorithms/resampling.py",
+        "pipelines/music-analysis/music_algorithms/channel.py",
+        "pipelines/music-analysis/music_algorithms/waveform.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_prepare.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_pcm.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_encoded_audio.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/v02/A02-E08-NATIVE-CLOCK-RESULT.json"
+      ],
+      "scope": "原始源与clock/recipe/hash；历史缓存按清理清单恢复。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U02",
+      "name": "分轨及伴奏",
+      "state": "BASELINE_REUSE",
+      "consumer": "B01",
+      "candidates": [
+        "C01"
+      ],
+      "assets": [
+        "pipelines/music-analysis/music_algorithms/separation.py",
+        "pipelines/music-analysis/music_algorithms/stem_energy.py",
+        "pipelines/music-analysis/music_algorithms/accompaniment.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_separation.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_stem_assets.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_stem_features.py",
+        "pipelines/music-analysis/song_assets/p09_stem_features.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/v02/E08-D03-CPU-STEM-COMPARISON-ACTUAL-RESULT.json"
+      ],
+      "scope": "估计角色非真值；沿用原Demucs，按需求对照。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U03",
+      "name": "节奏和声结构",
+      "state": "BASELINE_REUSE",
+      "consumer": "B01",
+      "candidates": [],
+      "assets": [
+        "pipelines/music-analysis/music_algorithms/rhythm.py",
+        "pipelines/music-analysis/music_algorithms/harmony.py",
+        "pipelines/music-analysis/music_algorithms/structure.py",
+        "pipelines/music-analysis/music_algorithms/recurrence.py",
+        "pipelines/music-analysis/music_algorithms/recurrence_temporal.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_mix_features.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_accompaniment.py",
+        "pipelines/music-analysis/song_assets/harmony_evidence.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/v02/E08-RETAINED-FULL-MIX-ACTUAL-RESULT.json"
+      ],
+      "scope": "原有混音、节奏、和弦、结构候选原样消费。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U04",
+      "name": "声乐音高与音符候选",
+      "state": "DEV_REUSE",
+      "consumer": "B01",
+      "candidates": [
+        "C06",
+        "C07"
+      ],
+      "assets": [
+        "pipelines/music-analysis/music_algorithms/pitch.py",
+        "pipelines/music-analysis/music_algorithms/vocal_frames.py",
+        "pipelines/music-analysis/music_algorithms/vocal_swift_f0.py",
+        "pipelines/music-analysis/music_algorithms/vocal_pitch_fusion.py",
+        "pipelines/music-analysis/music_algorithms/vocal_pitch_gated.py",
+        "pipelines/music-analysis/music_algorithms/vocal_note_segments.py",
+        "pipelines/music-analysis/music_algorithms/vocal_acoustic_onset.py",
+        "pipelines/music-analysis/music_algorithms/vocal_pitch_modulation.py",
+        "pipelines/music-analysis/music_algorithms/vocal_pitch_evaluation.py",
+        "pipelines/music-analysis/song_assets/p05_feature_payload.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/v02/r3/SWIFTF0-REFERENCE-PILOT-RESULT.json",
+        "docs/architecture/v020/v02/r3/DIVERSE-DEV-FUSION-RESULT.json",
+        "docs/architecture/v020/v02/r3/GATED-PITCH-FEASIBILITY-RESULT.json",
+        "docs/architecture/v020/v02/r3/NOTE-SEGMENT-FEASIBILITY-RESULT.json",
+        "docs/architecture/v020/v02/r3/ACOUSTIC-ONSET-FEASIBILITY-RESULT.json",
+        "docs/architecture/v020/v02/r3/PITCH-MODULATION-RESULT.json"
+      ],
+      "scope": "已有基线与DEV结果分开；不继续单独F0优化，候选须通过适用资格。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U05",
+      "name": "音色及人声归属证据",
+      "state": "DEV_REUSE",
+      "consumer": "B02",
+      "candidates": [
+        "C08",
+        "C09"
+      ],
+      "assets": [
+        "pipelines/music-analysis/music_algorithms/timbre.py",
+        "pipelines/music-analysis/music_algorithms/voiced_descriptor.py",
+        "pipelines/music-analysis/music_algorithms/local_voicing.py",
+        "pipelines/music-analysis/music_algorithms/vocal_source_filter.py",
+        "pipelines/music-analysis/music_algorithms/vocal_resonance.py",
+        "pipelines/music-analysis/music_algorithms/vocal_articulation_trajectory.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/v02/r3/VOCAL-RESONANCE-RESULT.json",
+        "docs/architecture/v020/v02/r3/ARTICULATION-SOURCE-CONTROL-RESULT.json"
+      ],
+      "scope": "周期性、共振和变化不是人声身份，拒绝高频谱变化归属规则；高音LPC局限。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U06",
+      "name": "发音与条件对齐",
+      "state": "DEV_REUSE",
+      "consumer": "B02",
+      "candidates": [
+        "C14",
+        "C17"
+      ],
+      "assets": [
+        "pipelines/music-analysis/music_algorithms/alignment.py",
+        "pipelines/music-analysis/music_algorithms/vocal_duration_alignment.py",
+        "pipelines/music-analysis/music_algorithms/vocal_vowel_context.py",
+        "pipelines/music-analysis/music_algorithms/vocal_vowel_alignment.py",
+        "pipelines/music-analysis/music_algorithms/vocal_vowel_open_set.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_alignment.py",
+        "pipelines/music-analysis/song_assets/live_alignment.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/v02/r3/VOCAL-VOWEL-CONTEXT-RESULT.json",
+        "docs/architecture/v020/v02/r3/VOCAL-VOWEL-ALIGNMENT-RESULT.json",
+        "docs/architecture/v020/v02/r3/VOCAL-OPEN-SET-RESULT.json"
+      ],
+      "scope": "开放集8项relay单测，真实评价SSH阻塞；80%录音上下文与93.21%构造单元不可作真实音素准确率。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U07",
+      "name": "多基频及难例诊断",
+      "state": "DEV_REUSE",
+      "consumer": "B03",
+      "candidates": [
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C16"
+      ],
+      "assets": [
+        "pipelines/music-analysis/music_algorithms/vocal_tf.py",
+        "pipelines/music-analysis/music_algorithms/vocal_phase_advance.py",
+        "pipelines/music-analysis/music_algorithms/vocal_harmonic_nmf.py",
+        "pipelines/music-analysis/music_algorithms/vocal_adaptive_harmonic.py",
+        "pipelines/music-analysis/music_algorithms/vocal_multi_f0.py",
+        "pipelines/music-analysis/music_algorithms/vocal_pitch_hypotheses.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/v02/r3/PROTOTYPE-RESULT.json",
+        "docs/architecture/v020/v02/r3/MULTI-F0-FEASIBILITY-RESULT.json",
+        "docs/architecture/v020/v02/r3/ADAPTIVE-HARMONIC-RESULT.json",
+        "docs/architecture/v020/v02/r3/DECISION-FEASIBILITY-RESULT.json"
+      ],
+      "scope": "仅有实际难例才启用，不要求所有轨道/歌曲全量运行；保留负结果。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U08",
+      "name": "声乐附包与整曲组合",
+      "state": "DEV_REUSE",
+      "consumer": "B02",
+      "candidates": [],
+      "assets": [
+        "pipelines/music-analysis/music_algorithms/vocal_professional_evidence.py",
+        "pipelines/music-analysis/song_assets/v02_r3_vocal_sidecar.py",
+        "pipelines/music-analysis/song_assets/v02_r3_vocal_overlay.py",
+        "pipelines/music-analysis/song_assets/v02_r2_evidence_pack.py",
+        "pipelines/music-analysis/song_assets/v02_r2_prompt_compiler.py",
+        "pipelines/music-analysis/song_assets/v02_r2_knowledge_context.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/v02/r3/PROFESSIONAL-EVIDENCE-RESULT.json",
+        "docs/architecture/v020/v02/r3/VOCAL-SIDECAR-RESULT.json",
+        "docs/architecture/v020/v02/r3/VOCAL-OVERLAY-RESULT.json"
+      ],
+      "scope": "20真实证据/16本地请求；2首4片段真实整曲绑定，未实际新外部往返。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U09",
+      "name": "语义交换与反馈",
+      "state": "BASELINE_REUSE",
+      "consumer": "C02",
+      "candidates": [],
+      "assets": [
+        "pipelines/music-analysis/song_assets/v02_r2_drive_exchange.py",
+        "pipelines/music-analysis/song_assets/v02_r2_drive_admission.py",
+        "pipelines/music-analysis/song_assets/v02_r2_semantic_exchange.py",
+        "pipelines/music-analysis/song_assets/v02_r2_feedback_cards.py",
+        "pipelines/music-analysis/song_assets/v02_r2_integrated_policy.py",
+        "pipelines/music-analysis/song_assets/gemini_batch.py",
+        "pipelines/music-analysis/song_assets/gemini_drive.py",
+        "pipelines/music-analysis/song_assets/v02_r2_semantic_successor.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/v02/r2/PRODUCT-L2-DELTA.md"
+      ],
+      "scope": "保留R2协议、原始返回和五次预算；扩展独立绑定，实际新调用另准。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U10",
+      "name": "调度、策略及自适应",
+      "state": "BASELINE_REUSE",
+      "consumer": "B03",
+      "candidates": [],
+      "assets": [
+        "pipelines/music-analysis/song_assets/pipeline_v2_strategy.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_local_process.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_trial.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_trial_budget.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_ledger.py",
+        "pipelines/music-analysis/song_assets/v02_r2_adaptive_routes.py",
+        "pipelines/music-analysis/song_assets/v02_r2_evolution_controller.py",
+        "pipelines/music-analysis/song_assets/lifecycle.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/v02/CAPABILITY_EVOLUTION.md"
+      ],
+      "scope": "复用阶段与trial账本，避免重造调度；自动GC增量未实现。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U11",
+      "name": "SAP与专业知识消费",
+      "state": "BASELINE_REUSE",
+      "consumer": "D02",
+      "candidates": [],
+      "assets": [
+        "pipelines/music-analysis/song_assets/sap_v2.py",
+        "pipelines/music-analysis/song_assets/sap_v2_contract.py",
+        "pipelines/music-analysis/song_assets/s03_interval_assets.py",
+        "pipelines/music-analysis/song_assets/s04_publication.py",
+        "pipelines/music-analysis/song_assets/k01_song_knowledge.py",
+        "pipelines/music-analysis/song_assets/k01_professional_view.py",
+        "pipelines/music-analysis/song_assets/k02_corpus_consume.py",
+        "pipelines/music-analysis/song_assets/k02_library.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/sap-v2/SAP-V2.md",
+        "docs/architecture/v020/sap-v2/K01-PROFESSIONAL-VIEW-RESULT.json",
+        "docs/architecture/v020/sap-v2/K02-EVIDENCE-CONSUMPTION-RESULT.json"
+      ],
+      "scope": "技术与语义可用性独立，候选不直接成为事实；K02来自sealed SAP。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    },
+    {
+      "id": "U12",
+      "name": "现有注册、参考与资格",
+      "state": "REVIEW_REQUIRED",
+      "consumer": "A02",
+      "candidates": [
+        "C25"
+      ],
+      "assets": [
+        "pipelines/music-analysis/song_assets/pipeline_v2_inventory.py",
+        "pipelines/music-analysis/song_assets/pipeline_v2_qualification.py",
+        "pipelines/music-analysis/song_assets/d01_eligibility.py"
+      ],
+      "evidence": [
+        "docs/architecture/v020/sap-v2/P02-MODULE-REGISTRY-V2.json",
+        "docs/architecture/v020/sap-v2/P03-MODULE-REGISTRY-V2.json",
+        "docs/architecture/v020/sap-v2/P04-MODULE-REGISTRY-V4.json",
+        "docs/architecture/v020/sap-v2/P05-CANDIDATE-MODULE-REGISTRY.json",
+        "docs/architecture/v020/sap-v2/P06-MODULE-REGISTRY.json",
+        "docs/architecture/v020/v02/r3/RESEARCH-CAPABILITIES.json"
+      ],
+      "scope": "沿用现有资产ID，不建平行运行时注册；F02独立资格仍0。",
+      "adoption": "UNCHANGED_EXISTING_SCOPE_ONLY"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C01",
+      "state": "BASELINE_REUSE",
+      "consumer": "B01",
+      "reason": "Demucs exact existing route, no replacement by name",
+      "adopted": false
+    },
+    {
+      "id": "C02",
+      "state": "ON_DEMAND",
+      "consumer": "C03",
+      "reason": "only if measured weak voice/bleed gap; compare Demucs, rights first",
+      "adopted": false
+    },
+    {
+      "id": "C03",
+      "state": "ON_DEMAND",
+      "consumer": "C03",
+      "reason": "semantic source separation only when actual downstream value; GPU/rights gate",
+      "adopted": false
+    },
+    {
+      "id": "C04",
+      "state": "ON_DEMAND",
+      "consumer": "C03",
+      "reason": "not classical phase estimator; stop standalone pitch expansion",
+      "adopted": false
+    },
+    {
+      "id": "C05",
+      "state": "LICENSE_HOLD",
+      "consumer": "C03",
+      "reason": "FCPE weights NC-SA hold; no download/adoption",
+      "adopted": false
+    },
+    {
+      "id": "C06",
+      "state": "DEV_REUSE",
+      "consumer": "B01",
+      "reason": "pinned SwiftF0 CPU candidate, not independent qualified default",
+      "adopted": false
+    },
+    {
+      "id": "C07",
+      "state": "BASELINE_REUSE",
+      "consumer": "B01",
+      "reason": "existing pYIN baseline",
+      "adopted": false
+    },
+    {
+      "id": "C08",
+      "state": "DEV_REUSE",
+      "consumer": "B02",
+      "reason": "source-filter descriptors not identity",
+      "adopted": false
+    },
+    {
+      "id": "C09",
+      "state": "DEV_REUSE",
+      "consumer": "B02",
+      "reason": "cepstrum/timbre evidence only",
+      "adopted": false
+    },
+    {
+      "id": "C10",
+      "state": "ON_DEMAND",
+      "consumer": "C03",
+      "reason": "phase candidate only if observed error",
+      "adopted": false
+    },
+    {
+      "id": "C11",
+      "state": "ON_DEMAND",
+      "consumer": "C03",
+      "reason": "reassignment existing implementation, consumer gap only",
+      "adopted": false
+    },
+    {
+      "id": "C12",
+      "state": "ON_DEMAND",
+      "consumer": "C03",
+      "reason": "existing partial squeeze not full SST/reproduction",
+      "adopted": false
+    },
+    {
+      "id": "C13",
+      "state": "DEV_REUSE",
+      "consumer": "B03",
+      "reason": "fixed/adaptive NMF, residual improvement not identity",
+      "adopted": false
+    },
+    {
+      "id": "C14",
+      "state": "DEV_REUSE",
+      "consumer": "B02",
+      "reason": "explicit sequence/emissions HSMM; no natural timing claim",
+      "adopted": false
+    },
+    {
+      "id": "C15",
+      "state": "ON_DEMAND",
+      "consumer": "D01",
+      "reason": "qualified calibration only if sample/exchangeability supports",
+      "adopted": false
+    },
+    {
+      "id": "C16",
+      "state": "DEV_REUSE",
+      "consumer": "B03",
+      "reason": "existing K-best/multi-F0 candidate, not paper reproduction",
+      "adopted": false
+    },
+    {
+      "id": "C17",
+      "state": "DEV_REUSE",
+      "consumer": "B02",
+      "reason": "existing condition/overlay, genuine phone refs pending",
+      "adopted": false
+    },
+    {
+      "id": "C18",
+      "state": "ON_DEMAND",
+      "consumer": "C03",
+      "reason": "no new model before demonstrated source gap",
+      "adopted": false
+    },
+    {
+      "id": "C19",
+      "state": "ON_DEMAND",
+      "consumer": "C03",
+      "reason": "M0TET availability/need pending",
+      "adopted": false
+    },
+    {
+      "id": "C20",
+      "state": "ON_DEMAND",
+      "consumer": "C03",
+      "reason": "STFT/HCQT MPE only after real polyphonic gap",
+      "adopted": false
+    },
+    {
+      "id": "C21",
+      "state": "ON_DEMAND",
+      "consumer": "C03",
+      "reason": "STARS rights/runtime/technique need pending",
+      "adopted": false
+    },
+    {
+      "id": "C22",
+      "state": "LICENSE_HOLD",
+      "consumer": "D01",
+      "reason": "GTSinger noncommercial; no acquisition/product use",
+      "adopted": false
+    },
+    {
+      "id": "C23",
+      "state": "ON_DEMAND",
+      "consumer": "A02",
+      "reason": "reuse existing runner, framework only if real missing need",
+      "adopted": false
+    },
+    {
+      "id": "C24",
+      "state": "ACCEPTANCE_HOLD",
+      "consumer": "B03",
+      "reason": "PR372 unaccepted, do not import before scoped acceptance",
+      "adopted": false
+    },
+    {
+      "id": "C25",
+      "state": "DEV_REFERENCE",
+      "consumer": "D01",
+      "reason": "existing VocalSet licensed DEV only; independent labels/exposure unresolved",
+      "adopted": false
+    }
+  ],
+  "requirements": [
+    {
+      "id": "S01",
+      "output": "精确源、时钟及解码",
+      "reuse": "U01",
+      "task": "B01",
+      "metric": "same source/clock/hash; zero cross-source references"
+    },
+    {
+      "id": "S02",
+      "output": "分轨、活动与伴奏",
+      "reuse": "U02",
+      "task": "B01",
+      "metric": "actual role evidence and weak-voice/bleed where truth exists"
+    },
+    {
+      "id": "S03",
+      "output": "节奏、和声、结构",
+      "reuse": "U03",
+      "task": "B01",
+      "metric": "existing SAP outputs preserved, same-source coverage/regression"
+    },
+    {
+      "id": "S04",
+      "output": "旋律、音符、乐句",
+      "reuse": "U04",
+      "task": "B01",
+      "metric": "candidate pitch/note coverage, independent scoring only if qualified"
+    },
+    {
+      "id": "S05",
+      "output": "音色、人声及技巧证据",
+      "reuse": "U05",
+      "task": "B02",
+      "metric": "source candidates, local units/intervals, explicit unknown; no physiology"
+    },
+    {
+      "id": "S06",
+      "output": "歌词、音素、发音及旋律对齐",
+      "reuse": "U06",
+      "task": "B02",
+      "metric": "bound sequence/emissions/time; if missing unknown; natural reference only for accuracy"
+    },
+    {
+      "id": "S07",
+      "output": "复杂和声、多声部难例",
+      "reuse": "U07",
+      "task": "B03",
+      "metric": "conditional use justified by actual downstream failure; no forced labels"
+    },
+    {
+      "id": "S08",
+      "output": "专业声乐证据及动态提示词",
+      "reuse": "U08",
+      "task": "B02",
+      "metric": "compact source-bound evidence, local validator, exact request/response pins"
+    },
+    {
+      "id": "S09",
+      "output": "整曲音乐理解、特色、评价及创作建议",
+      "reuse": "U09",
+      "task": "C02",
+      "metric": "inherited eleven-dimension semantic components and applicable 2–4 suggestions, one authorized request, no invented facts"
+    },
+    {
+      "id": "S10",
+      "output": "自适应工具、资源与反馈",
+      "reuse": "U10",
+      "task": "B03",
+      "metric": "trace decisions/cost and consumer value, cleanup and fallback"
+    },
+    {
+      "id": "S11",
+      "output": "专业知识与正式输出",
+      "reuse": "U11",
+      "task": "D02",
+      "metric": "existing SAP/K01/K02 candidate→qualified successor, no false canonical import"
+    },
+    {
+      "id": "S12",
+      "output": "独立参考及验收",
+      "reuse": "U12",
+      "task": "D01",
+      "metric": "independent rights/exposure/split, negative results, gates intact"
+    }
+  ],
+  "rule": "Every mapped path resolves at exact base; A02 verifies per-asset blob/entry/runtime rights and updates existing registry IDs. No acceptance inferred from path presence. Existing code/receipts unchanged."
+}

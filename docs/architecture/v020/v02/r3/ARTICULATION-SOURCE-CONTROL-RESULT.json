@@ -1,0 +1,162 @@
+{
+  "format": "audio-kg-r3-articulation-receipt/1",
+  "scope": "R01_FEASIBILITY_DEV_SYNTHETIC_SURROGATE_AND_ENGINEERING_ONLY",
+  "prereg": 7551564143,
+  "failed": {
+    "head": "536f1c32fa487d31e7f3af95c7cd146f4aa93018",
+    "tree": "1f60f3909199e92e5fbde1d7a8cb58b4f39b9e9c",
+    "job": "job_01M9DDRT840067A7STK1FE07FZ",
+    "tests_passed": 6,
+    "exit": 1,
+    "reason": "Sparse changing bands suppressed by across-band median, both controlled scores zero; benchmark not run"
+  },
+  "tested": {
+    "head": "2ead99c0b167cf2d25b28cfd6c5221d273c81736",
+    "tree": "df50fdea7b952275129e42f187e25f02b4f66e26",
+    "job": "job_01M9DDSYG6000YQPTJE4EPJTB2",
+    "exit": 0,
+    "tests": 7,
+    "sha256": "c920e182dc0c5ea039da9c688c4bc53a28ed70847cb28b6356db370378bba665",
+    "bytes": 130205,
+    "private_file": "v02-r3-cpu-models-376-7546381358/articulation-2ead99c0.json",
+    "seconds": 1.372
+  },
+  "method": {
+    "rate": 16000,
+    "frame_samples": 1024,
+    "hop": 256,
+    "band_edges": "13 geometrically spaced edges150–6000 Hz,12 bands",
+    "normalized_band_power_floor": 0.000001,
+    "relative_band_total_gate": 0.0001,
+    "temporal_lag_samples": 2048,
+    "score": "temporal median of across-band mean absolute relative log-band-power changes",
+    "repair": "across-band mean replaces median after sparse-change unit failure; no real outcome fitting",
+    "directional_rule": "higher score predicts voice-dominant role; exact tie or absent support abstain",
+    "selection": "earliest one-second window on256 sample grid maximizing supported SwiftF0 centers",
+    "surrogate": "harmonic synthesis with interpolated existing estimated pitch trajectory, smoothed original RMS trajectory, broad clip-average spectrum at median-pitch harmonics; equal global L2 norm",
+    "adversarial": "moving harmonic weights exp(1.2 sin(2*pi*3*t+2 log(k)))",
+    "mix": "A=x+b*y; B=y+b*x, equal-energy sources; b=0,.25,.5,.8; swapped decision asserted; dominance in coefficient sense, not physical separated source identity"
+  },
+  "actual": {
+    "singers": 12,
+    "selected_seconds": 12,
+    "voiced_centers_each": 63,
+    "recording_vowel_context": {
+      "a": 11,
+      "i": 1
+    },
+    "cases": 96,
+    "swap_checks": 96,
+    "fixed_correct": 32,
+    "fixed_total": 48,
+    "moving_correct": 0,
+    "moving_total": 48,
+    "abstain": 0,
+    "by_control": [
+      {
+        "control": "fixed",
+        "bleed": 0,
+        "correct": 8,
+        "wrong": 4,
+        "voice_median": 3.401701497294943,
+        "surrogate_median": 2.9010189080702973
+      },
+      {
+        "control": "fixed",
+        "bleed": 0.25,
+        "correct": 9,
+        "wrong": 3,
+        "voice_median": 3.040300448351716,
+        "surrogate_median": 3.314486366607756
+      },
+      {
+        "control": "fixed",
+        "bleed": 0.5,
+        "correct": 8,
+        "wrong": 4,
+        "voice_median": 3.377006881904167,
+        "surrogate_median": 3.585390524087507
+      },
+      {
+        "control": "fixed",
+        "bleed": 0.8,
+        "correct": 7,
+        "wrong": 5,
+        "voice_median": 3.9536663972610566,
+        "surrogate_median": 3.812000933392162
+      },
+      {
+        "control": "moving",
+        "bleed": 0,
+        "correct": 0,
+        "wrong": 12,
+        "voice_median": 3.401701497294943,
+        "surrogate_median": 12.1073229626887
+      },
+      {
+        "control": "moving",
+        "bleed": 0.25,
+        "correct": 0,
+        "wrong": 12,
+        "voice_median": 3.617798099334359,
+        "surrogate_median": 10.1475777012329
+      },
+      {
+        "control": "moving",
+        "bleed": 0.5,
+        "correct": 0,
+        "wrong": 12,
+        "voice_median": 4.432254076624549,
+        "surrogate_median": 8.219262265235926
+      },
+      {
+        "control": "moving",
+        "bleed": 0.8,
+        "correct": 0,
+        "wrong": 12,
+        "voice_median": 5.222081545311095,
+        "surrogate_median": 6.509947760220587
+      }
+    ],
+    "retained": [
+      {
+        "clip": "08-024",
+        "vocals": 3.677242913910684,
+        "residual": 3.8566263612211924,
+        "order": "B"
+      },
+      {
+        "clip": "08-040",
+        "vocals": 6.297980754398861,
+        "residual": 4.2587863670831725,
+        "order": "A"
+      },
+      {
+        "clip": "05-170",
+        "vocals": 4.385175173890006,
+        "residual": 3.596501477106471,
+        "order": "A"
+      },
+      {
+        "clip": "05-155",
+        "vocals": 5.261851113145244,
+        "residual": 3.473725208315056,
+        "order": "A"
+      }
+    ],
+    "retained_role_seconds": 64
+  },
+  "disposition": "REJECT_DIRECTIONAL_SOURCE_RULE; KEEP_DESCRIPTIVE_TRAJECTORY_CANDIDATE_ONLY",
+  "limitations": [
+    "Synthetic surrogates are not physical instrument recordings. Pitch, approximate spectrum and RMS matched by construction, not exact equality of time-frequency distribution. Source mixing has known coefficients, not a real separation evaluation. 96 correlated comparisons from twelve singers, not independent trials or generalization accuracy.",
+    "No source attribution on E08, only descriptive relative trajectory scores; A/B does not establish real source identity. Fixed-band energy changes confounded by pitch motion, spectral leakage, noise, dynamics and phoneme changes. Moving surrogate rejects monotonic attribution rule; do not reverse it or fit threshold on exposed controls.",
+    "Only eleven /a/ and one /i/ recording contexts, insufficient for comparative vowel classifier or pronunciation judgment; not phoneme timestamps. No new phoneme labels or alignment. Prior LPC high-pitch weakness remains.",
+    "116 distinct passed tests cumulative, not full suite retest. R01/R02 open, FCPE held. No GPU, new download, provider call, upload, B5 or adoption."
+  ],
+  "storage": {
+    "result_bytes": 130205,
+    "pcm_cache_bytes": 0,
+    "temporary_transfer_cleanup": true
+  },
+  "next": "Move from weak source heuristics to balanced matched-vowel per-singer recording references and explicit phoneme evidence; qualify existing real instrument controls before source attribution. Compare vowel evidence within same singer/task/pitch rather than fit a new F0 method. Evaluate explicit sequence alignment only with actual provenance-bound emissions; avoid redundant same-set threshold tuning."
+}

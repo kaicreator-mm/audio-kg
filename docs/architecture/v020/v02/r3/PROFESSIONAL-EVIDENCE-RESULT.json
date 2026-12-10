@@ -1,0 +1,105 @@
+{
+  "format": "audio-kg-r3-professional-evidence-receipt/1",
+  "scope": "R01_FEASIBILITY_DEV_ENGINEERING_ONLY",
+  "prereg": 7548842580,
+  "tested": {
+    "head": "fc4575067292e2ce9cd7c2f87529f25cb9eb57cb",
+    "tree": "6761ba98dc762acd9768c0b3a4b5f1d9d9073f76",
+    "job": "job_01M9D7R28G004WS4TPMFBDK0MQ",
+    "exit": 0,
+    "tests": 7,
+    "batch_sha256": "88346c0b63d58b0d7d31e4a2c3b47a7f808a02ceda15f09ba7698f58888bafc3",
+    "batch_bytes": 188443,
+    "private_file": "v02-r3-cpu-models-376-7546381358/professional-evidence-fc457506.json",
+    "model": "SwiftF0 0.3.0",
+    "model_sha256": "6385e8c2ebc3872e82c9ff5946228de44cd3be77a750ea53698b7dbfe94b0a22",
+    "unique_item_ids": 20
+  },
+  "recovery": {
+    "failed_jobs": [
+      "job_01M9D7EMB300JCVEF3D269AQ1H",
+      "job_01M9D7FFXN001P0QWS21A6B178"
+    ],
+    "error": "reverse SSH banner timeout",
+    "temp_build_job": "job_01M9D7P8SE002QYQVHDC41R0YN",
+    "temp_build_exit": 0,
+    "temp_fixture_tests": 7,
+    "temp_fixture_sha256": "f7700602b18de522a8bd705f2db8abea691e2b8ef28e86bd6689e085c4bc2c83",
+    "temp_numpy_wheel_sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+    "temp_scope": "temporary build with synthetic fixture only; no actual audio or model deployment on relay; EXIT trap cleanup",
+    "source_ready_job": "job_01M9D7Q8YG003K2VCAQEX8B4W7"
+  },
+  "real": {
+    "items": 20,
+    "role_seconds": 155.051625,
+    "unique_audio_seconds": 123.051625,
+    "model_frames": 9685,
+    "voiced_frames": 6378,
+    "regions": 144,
+    "boundaries": 50,
+    "onsets": 155,
+    "envelopes": 93,
+    "modulation_windows": 116,
+    "modulation_candidates": 10,
+    "native_bound": 12,
+    "relative_only": 8,
+    "groups": [
+      {
+        "role": "solo_dev",
+        "items": 12,
+        "frames": 5685,
+        "voiced": 4923,
+        "regions": 43,
+        "boundaries": 28,
+        "onsets": 46,
+        "envelopes": 41,
+        "modulation_windows": 114,
+        "modulation_candidates": 10,
+        "native_bound": 12
+      },
+      {
+        "role": "estimated_vocals",
+        "items": 4,
+        "frames": 2000,
+        "voiced": 920,
+        "regions": 39,
+        "boundaries": 13,
+        "onsets": 29,
+        "envelopes": 29,
+        "modulation_windows": 2,
+        "modulation_candidates": 0,
+        "native_bound": 0
+      },
+      {
+        "role": "estimated_residual",
+        "items": 4,
+        "frames": 2000,
+        "voiced": 535,
+        "regions": 62,
+        "boundaries": 9,
+        "onsets": 80,
+        "envelopes": 23,
+        "modulation_windows": 0,
+        "modulation_candidates": 0,
+        "native_bound": 0
+      }
+    ],
+    "prior_report_correction": "solo onset-composed regions were 43, not 41; aggregate144 unchanged"
+  },
+  "source_binding": {
+    "parent_result_sha256": "dc29726e01ed068f1c1c41c61e8500e9103f9635e528606374b0e682ef5b0570",
+    "parent_plan_sha256": "94239e79a49eef4aba3fb9cf9679cab60bd16ea89f6a4b2cbc0a3611e7a9da9b",
+    "source_metadata_jobs": [
+      "job_01M9D7S3TP00JHJCVZXNXBS010",
+      "job_01M9D7T87X002XRN4Y05884KZ8",
+      "job_01M9D7TPJ2005MZA8N5HGHNT4A"
+    ],
+    "disposition": "Parent result and plan contain native frame extent but no explicit original native sample rate; retained roles only RELATIVE_ONLY at 16k, native frame extent declared without mapping. Input_rate44100 is separated input, not original native rate. DEV WAV header rate available and duration checked. Caller verifies role bytes against pinned source record; full original E08 file not reread."
+  },
+  "limitations": [
+    "No independent accuracy or source identity; unknown phonemes/lyrics/note truth explicit. HSMM not run because sequence/emission evidence absent. Evidence IDs for regions/boundaries/onsets, descriptive measurements only.",
+    "Actual batch partition/digest verified; deterministic repeat tested only on synthetic fixture, not actual entire batch. Model adapter pinned, fixture mode explicitly marked and disallowed by default.",
+    "Gemini consumption contract included but not externally tested, no prompt/return claim. No upload or provider calls, GPU, B5, new independent reference or product adoption. R01/R02 remain open; FCPE hold unchanged."
+  ],
+  "next": "Bind original E08 native clock from independently verified source PCM metadata; prepare local dynamic prompt and evidence references from actual batch; implement deterministic returned-claim evidence validation on fixtures, then only owner-authorized external exchange. Prioritize integrated product evidence and avoid further isolated heuristic tuning."
+}

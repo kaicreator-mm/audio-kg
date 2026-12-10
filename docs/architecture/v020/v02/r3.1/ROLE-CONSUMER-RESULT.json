@@ -1,0 +1,83 @@
+{
+  "format": "audio-kg-r31-role-consumer-receipt/1",
+  "scope": "B01_SELECTED_RETAINED_ROLE_EXECUTABLE_CONSUMER_CANDIDATE",
+  "prereg": 7554204910,
+  "tested": {
+    "head": "afad0848bf183659a7683426ac61d6f0ef43ceff",
+    "tree": "96697a81b766c0182b8a39c7f6f1d1fd1b3a6467",
+    "job": "job_01M9DK7AED006SH03C8J5K9KHZ",
+    "exit": 0,
+    "tests": 6,
+    "sha256": "11e3c7f30e9e11b7b3d90ce8aa699fb53369a1ed79c708291bdad81f414525f6",
+    "bytes": 1505,
+    "private_directory": "v02-r3-cpu-models-376-7546381358/r31-role-consumer-afad0848"
+  },
+  "inputs": {
+    "role_receipt_sha256": "dc29726e01ed068f1c1c41c61e8500e9103f9635e528606374b0e682ef5b0570",
+    "cleanup_plan_sha256": "b2fd451214d59128f4c8fc0187e1e0f290f3fb71e274cab6faac26c091c23a6f",
+    "prior_professional_evidence_sha256": "88346c0b63d58b0d7d31e4a2c3b47a7f808a02ceda15f09ba7698f58888bafc3",
+    "prior_sidecar_sha256": "3975c5176613cea594f2eaf2bb1d3fa94acce665ff89a48264ce788334e94a8e",
+    "prior_overlay_sha256": "5c9a6cfa8c0200a98a803d04575bd2aeef8109a31123840d344c23b553bf02f7",
+    "model_sha256": "6385e8c2ebc3872e82c9ff5946228de44cd3be77a750ea53698b7dbfe94b0a22"
+  },
+  "consumer_contract": {
+    "stage": "existing retained R2 estimated-role outputs -> local professional acoustic candidate -> R3 sidecar/overlay -> R3.1 local handoff",
+    "entry": "song_assets/v02_r31_role_consumer.py:prepare_role,extract_pair,make_handoff",
+    "input": "trusted exact original source/clock/request and separation result pins; estimated stereo little-endian float32 at 44100 Hz, bounded <=30s; complete two roles; source interval native half-open",
+    "output": "normalized float32 mono16k, in-memory only; exact rational native sample center mapping; source-bound professional evidence, typed cards, distinct new batch/overlay/handoff manifest, unknown phone/source identity",
+    "reused": [
+      "music_algorithms/resampling.py:resample_pcm",
+      "music_algorithms/vocal_swift_f0.py:SwiftPitch",
+      "music_algorithms/vocal_professional_evidence.py:build",
+      "song_assets/v02_r3_vocal_sidecar.py:compile_clip",
+      "song_assets/v02_r3_vocal_overlay.py:compile_overlay,condition",
+      "song_assets/v02_r31_local_handoff.py:compose,readback"
+    ],
+    "rights": "existing private retained source and pinned authorized CPU model scope only; no new acquisition or provider use; candidate not production qualification",
+    "dependencies": "source venv numpy2.3.5/scipy1.17.0, pinned SwiftF0 CPU, verified exact Git blobs",
+    "recipe": {
+      "channel": "stereo mean to mono",
+      "resample": "existing polyphase Kaiser5 constant padding,160/441, exact length",
+      "scale": "max(1,peak)",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    }
+  },
+  "actual": {
+    "songs": 2,
+    "clips": 4,
+    "role_arrays": 8,
+    "role_seconds": 64,
+    "role_evidence_byte_equivalent": 8,
+    "prior_cards": 457,
+    "new_cards": 457,
+    "exact_same_cards": 457,
+    "base_files_verified": 18,
+    "contained": 225,
+    "unknown": 232,
+    "batch_sha256": "f1c29fc5610d95817446a8f2cae5227b076b9bac886fcf2d79fcf5715830da79",
+    "batch_bytes": 82432,
+    "extension_bytes": 164645,
+    "new_file_bytes": 252566,
+    "peak_rss_kib": 202664,
+    "cpu_seconds": 1.0421608450000002,
+    "items": [
+      {
+        "ordinal": 5,
+        "cards": 221,
+        "manifest_sha256": "1df294de80bd4cee292a7cffdc9336cbe3933a5d6a94b5f712c556cc4e10c09a"
+      },
+      {
+        "ordinal": 8,
+        "cards": 236,
+        "manifest_sha256": "5dd1e66df10531254d12f5c3a3bbd2ff2fea2bea5f520026bb2de90dacff3eb8"
+      }
+    ]
+  },
+  "limitations": [
+    "Same-source repeatability witness and actual role-to-handoff recomputation; no whole-song source separation rerun, no new accuracy or professional semantic improvement claim. Source SHA and clock/request verified against prior exact witnesses; previous baseline compared at same support. New anchor distinct, prior request untouched.",
+    "Selected consumer only, not all 117 runtime contracts, not main pipeline default path or full B01/B02 exit. Source-specific evaluator uses pinned historical artifacts; generic song selection/automatic upstream separation still pending.",
+    "No new GPU, Gemini, upload, downloads, production adoption, canonical import, independent music qualification or old task closure. 145 cumulative distinct source tests, six new only this turn. No PCM cache; compact output retained; exclusive output cleanup on exception, no generic last-consumer GC yet."
+  ],
+  "next": "Wire selected consumer into existing stage strategy/local process entry using explicit optional candidate route, with missing-input baseline fallback and task-owned ephemeral lifecycle. Then consume previously implemented timbre and articulation candidates only for justified SAP output gaps; no standalone F0 expansion."
+}

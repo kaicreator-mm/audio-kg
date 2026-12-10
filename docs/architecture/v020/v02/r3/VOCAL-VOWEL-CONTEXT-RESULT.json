@@ -1,0 +1,299 @@
+{
+  "format": "audio-kg-r3-vowel-context-receipt/1",
+  "scope": "R01_FEASIBILITY_DEV_RECORDING_CONTEXT_ONLY",
+  "prereg": 7551808447,
+  "reference": {
+    "record": "https://zenodo.org/records/1442513",
+    "license": "CC BY 4.0",
+    "archive": "VocalSet11.zip",
+    "archive_md5_metadata_only": "0c09396242f946e7111ad7d8fc649b81",
+    "index_sha256": "a19bc19af8c00ba2bbf97c211ea64b64abaaadf60d735b0dfab5c1713b448a7d",
+    "manifest_sha256": "d6acff06b47f11641627d692d550ca8a75174e4c0ba628f715f61d73911a9251",
+    "private_directory": "v02-r3-cpu-models-376-7546381358/reference-vowels-7551808447",
+    "selection": "f7/f8/f9/m7/m8/m9 x a/e/i/o/u, long_straight, deterministic complete grid, distinct from 12 earlier DEV singers",
+    "recordings": 30,
+    "singers": 6,
+    "labels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ],
+    "failed_job": "job_01M9DE7TAX005GXSXMEXF4XG05",
+    "failed_exit": 1,
+    "failure": "HTTP range response verification failed after four verified members",
+    "recovery_job": "job_01M9DEBPJJ005EW568BS856T9Y",
+    "recovery_exit": 0,
+    "recovery": "same members, existing files length/CRC checked; range-specific cache bypass with exact 206/content-range/length checks; ZIP CRC; v1.2 indexed length and CRC match v1.1 member; computed member SHA256; no full archive",
+    "bytes_apparent": 24402390,
+    "full_archive_verified": false,
+    "independent_labels": false
+  },
+  "tested": {
+    "head": "69c7be7466133ca0e1b1b0ce7dd7da7f12ee514f",
+    "tree": "ed003e4b19d35e2ae489200ae391a83f329d7cd4",
+    "job": "job_01M9DEF9KR00XZJNDQ6KSJ1074",
+    "exit": 0,
+    "tests": 7,
+    "sha256": "9bc3af91684322f14ef127931fe2032b7d68873e0bd5c80a8d6e2c8b685fbaf1",
+    "bytes": 514238,
+    "private_file": "v02-r3-cpu-models-376-7546381358/vowel-context-69c7be74.json",
+    "seconds": 3.145
+  },
+  "method": {
+    "rate": 16000,
+    "selection": "earliest 1s span on 256-sample grid maximizing existing SwiftF0 valid centers; 63 valid centers each",
+    "feature_window_samples": 2048,
+    "feature_stride_samples": 1024,
+    "windows_per_recording": 14,
+    "aggregate": "median across windows",
+    "routes": {
+      "pitch": "log2 existing estimated F0",
+      "band": "12 geometrically spaced 150–6000Hz log normalized band-power",
+      "cepstrum": "existing 16-point normalized cepstral envelope",
+      "combined": "band plus cepstrum; no pitch feature"
+    },
+    "classifier": "per-fold training-only mean/std (floor1e-6), five class mean centroids, mean squared standardized distance; argmin, no abstention or calibrated probabilities",
+    "split": "leave one singer out, 25 training recordings / 5 held out each of six folds; no hyperparameter tuning",
+    "score": "one prediction per recording, labels a/e/i/o/u filename context, not phone-level independent truth"
+  },
+  "actual": {
+    "recordings": 30,
+    "audio_seconds": 276.2996875,
+    "selected_seconds": 30,
+    "feature_windows": 420,
+    "folds": 6,
+    "per_route": [
+      {
+        "route": "pitch",
+        "correct": 5,
+        "total": 30,
+        "per_singer": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "confusion": [
+          [
+            4,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            5,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "route": "band",
+        "correct": 24,
+        "total": 30,
+        "per_singer": [
+          4,
+          3,
+          4,
+          5,
+          4,
+          4
+        ],
+        "confusion": [
+          [
+            5,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "route": "cepstrum",
+        "correct": 20,
+        "total": 30,
+        "per_singer": [
+          3,
+          3,
+          4,
+          4,
+          1,
+          5
+        ],
+        "confusion": [
+          [
+            5,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "route": "combined",
+        "correct": 22,
+        "total": 30,
+        "per_singer": [
+          4,
+          3,
+          5,
+          4,
+          1,
+          5
+        ],
+        "confusion": [
+          [
+            5,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            4
+          ]
+        ]
+      }
+    ],
+    "singer_order": [
+      "f7",
+      "f8",
+      "f9",
+      "m7",
+      "m8",
+      "m9"
+    ],
+    "confusion_order": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ]
+  },
+  "disposition": "BAND_ROUTE_PROMISING_DEV_CANDIDATE_NO_ADOPTION; COMBINATION_NOT_AUTOMATICALLY_BETTER",
+  "limitations": [
+    "Only six singers and one sustained straight task; recording filename label not verified phonetic identity or actual vowel boundary, no pronunciation quality label. Singer-separated cross-validation within DEV not independent external qualification. Full pretraining overlap and broader prior exposure not verified. 420 correlated windows, denominator 30 recordings.",
+    "Band route selected descriptively after comparing fixed routes on same DEV batch; requires new held-out material before any adoption. Pitch-only 5/30 does not exclude F0 influence on spectral features. No general singing/lyrics/consonant/accent/language or instrument classification claim; no phoneme timing or HSMM.",
+    "Per-singer combined performance on m8 1/5 vs band 4/5; preserve negative result, no tuning on this cohort. No new F0 method.",
+    "123 cumulative distinct tests, not full suite rerun; R01/R02 remain open, FCPE held, no independent qualification/adoption, GPU, Gemini, upload, B5 or derived PCM retention."
+  ],
+  "storage": {
+    "reference_directory_apparent_bytes": 24402390,
+    "result_bytes": 514238,
+    "new_pcm_cache_bytes": 0,
+    "temporary_workspace_cleanup": true
+  },
+  "next": "Reuse candidate vowel emission costs with explicit ordered vowel sequences on constructed concatenations of held-out singer recordings, compare framewise and HSMM boundaries, then qualify genuinely time-annotated phoneme/lyric recordings and matched actual instrument controls. Do not use DEV results as real song pronunciation truth."
+}

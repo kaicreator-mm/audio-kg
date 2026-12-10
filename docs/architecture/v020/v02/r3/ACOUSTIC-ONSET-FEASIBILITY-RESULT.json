@@ -1,0 +1,217 @@
+{
+  "format": "audio-kg-r3-acoustic-onset-receipt/1",
+  "scope": "R01_FEASIBILITY_DEV_ENGINEERING_ONLY",
+  "prereg": 7548739176,
+  "tested": {
+    "head": "2d2838ba12ad3e59b60812895bf74fee4bc07d84",
+    "tree": "cea74113e786b2d2c21dee58a21218f6066069ce",
+    "job": "job_01M9D790M800SRFNPY0AXVXGZF",
+    "exit": 0,
+    "tests": 6,
+    "sha256": "21d8608b7d82c092f5d8eb18bdab8698c7e285ed833fa72b63d5d36bda212ecf",
+    "file": "v02-r3-cpu-models-376-7546381358/onset-2d2838ba.json",
+    "seconds": 3.515
+  },
+  "method": {
+    "sample_rate": 16000,
+    "hop_samples": 256,
+    "pre_post_samples": 512,
+    "window": "Hann on both spectral supports",
+    "score": "max(positive RMS rise dB/6, positive L1-normalized spectral flux/.2)",
+    "relative_rms_floor": 0.005,
+    "local_robust_threshold": "max(1, median+4*MAD) within +/-12 cells",
+    "refractory_samples": 1280,
+    "merge_pitch_step_tolerance_samples": 512,
+    "interior_support": "at least five voiced frames on each side; no gap bridging",
+    "thresholds_fitted": false,
+    "identity": "NOT_ASSESSED"
+  },
+  "synthetic": {
+    "seed": 37612,
+    "cases": 42,
+    "nominal_audio_seconds": 67.2,
+    "reference_internal_boundaries": 18,
+    "tolerance_ms": 64,
+    "scope": "GENERATED_WAVEFORM_WITH_KNOWN_GENERATED_F0_FOR_COMPOSITION_NOT_MODEL_INFERENCE",
+    "routes": [
+      {
+        "route": "pitch",
+        "tp": 6,
+        "fp": 0,
+        "fn": 12,
+        "predicted": 6
+      },
+      {
+        "route": "onset",
+        "tp": 18,
+        "fp": 21,
+        "fn": 0,
+        "predicted": 39
+      },
+      {
+        "route": "union",
+        "tp": 18,
+        "fp": 21,
+        "fn": 0,
+        "predicted": 39
+      }
+    ],
+    "by_kind": [
+      {
+        "kind": "gap",
+        "ref": 0,
+        "pitch_tp": 0,
+        "onset_tp": 0,
+        "onset_pred": 1,
+        "union_tp": 0,
+        "union_pred": 1
+      },
+      {
+        "kind": "glide",
+        "ref": 0,
+        "pitch_tp": 0,
+        "onset_tp": 0,
+        "onset_pred": 1,
+        "union_tp": 0,
+        "union_pred": 1
+      },
+      {
+        "kind": "reattack",
+        "ref": 6,
+        "pitch_tp": 0,
+        "onset_tp": 6,
+        "onset_pred": 13,
+        "union_tp": 6,
+        "union_pred": 13
+      },
+      {
+        "kind": "smooth_transition_reattack",
+        "ref": 6,
+        "pitch_tp": 0,
+        "onset_tp": 6,
+        "onset_pred": 12,
+        "union_tp": 6,
+        "union_pred": 12
+      },
+      {
+        "kind": "steady",
+        "ref": 0,
+        "pitch_tp": 0,
+        "onset_tp": 0,
+        "onset_pred": 5,
+        "union_tp": 0,
+        "union_pred": 5
+      },
+      {
+        "kind": "step",
+        "ref": 6,
+        "pitch_tp": 6,
+        "onset_tp": 6,
+        "onset_pred": 7,
+        "union_tp": 6,
+        "union_pred": 7
+      },
+      {
+        "kind": "vibrato",
+        "ref": 0,
+        "pitch_tp": 0,
+        "onset_tp": 0,
+        "onset_pred": 0,
+        "union_tp": 0,
+        "union_pred": 0
+      }
+    ]
+  },
+  "real": {
+    "arrays": 20,
+    "role_seconds": 155.051625,
+    "unique_audio_seconds": 123.051625,
+    "model_frames": 9685,
+    "voiced_frames": 6378,
+    "pitch_boundaries": 9,
+    "onset_boundaries": 43,
+    "union_boundaries": 50,
+    "raw_acoustic_candidates": 155,
+    "rejected_onsets": 112,
+    "regions": 144,
+    "by_group": [
+      {
+        "group": "belt",
+        "pitch": 0,
+        "onset": 16,
+        "union": 16,
+        "acoustic": 19,
+        "rejected": 3,
+        "regions": 20
+      },
+      {
+        "group": "fast_piano",
+        "pitch": 0,
+        "onset": 5,
+        "union": 5,
+        "acoustic": 8,
+        "rejected": 3,
+        "regions": 7
+      },
+      {
+        "group": "slow_forte",
+        "pitch": 0,
+        "onset": 0,
+        "union": 0,
+        "acoustic": 4,
+        "rejected": 4,
+        "regions": 4
+      },
+      {
+        "group": "straight",
+        "pitch": 0,
+        "onset": 7,
+        "union": 7,
+        "acoustic": 12,
+        "rejected": 5,
+        "regions": 9
+      },
+      {
+        "group": "vibrato",
+        "pitch": 0,
+        "onset": 0,
+        "union": 0,
+        "acoustic": 3,
+        "rejected": 3,
+        "regions": 3
+      },
+      {
+        "group": "vocals",
+        "pitch": 5,
+        "onset": 8,
+        "union": 13,
+        "acoustic": 29,
+        "rejected": 21,
+        "regions": 39
+      },
+      {
+        "group": "residual",
+        "pitch": 4,
+        "onset": 7,
+        "union": 9,
+        "acoustic": 80,
+        "rejected": 73,
+        "regions": 62
+      }
+    ],
+    "scope": "DESCRIPTIVE_ONLY_NO_INDEPENDENT_NOTE_LABELS"
+  },
+  "annotations": {
+    "files": 4,
+    "rows": 140,
+    "disposition": "Prior extended1 schema/hash reinspection only, no scoring"
+  },
+  "limitations": [
+    "Onset route is acoustic detections conditioned on pitch-region support, snapping and pitch-boundary refractory suppression; not an independent acoustic-only baseline.",
+    "Waveform reattack attenuation is .08 not true silence; known generated pitch stays voiced; this is easier than inference on real reattacks. Noise and amplitude changes cause false positives; union 21 FP/18 TP, no adoption.",
+    "Real solo group 13->41 regions, 28 additional internal boundaries, but slow_forte/vibrato no additional boundaries. Estimated residual contains many acoustic transients. No evidence of exact note count, identity or true onset accuracy.",
+    "Boundary samples are hypotheses, not acoustically adjudicated onset/offset. Modulation windows recomputed within proposed regions, overlap not independent. Four annotation schemas not independent note truth.",
+    "No new source/model download, GPU, Gemini, B5, new independent reference or production adoption. R01/R02 remain open; FCPE hold unchanged."
+  ],
+  "next": "Treat pitch regions and acoustic onset as separate candidate evidence. Use existing ordered duration alignment only after explicit note/phoneme sequence and emission evidence are available; independently qualify event/source reference before adoption. Prioritize integration of source-bound professional evidence rather than repeated heuristic tuning."
+}

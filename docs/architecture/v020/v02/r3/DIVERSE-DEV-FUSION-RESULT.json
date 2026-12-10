@@ -1,0 +1,187 @@
+{
+  "format": "audio-kg-r3-diverse-dev-fusion-receipt/1",
+  "scope": "R01_FEASIBILITY_R02_DEV_ONLY",
+  "authority": 7546381358,
+  "prereg": 7547331057,
+  "reference": {
+    "acquisition_job": "job_01M9D401160072CDSKF8EGZT1W",
+    "exit": 0,
+    "manifest": "reference-diverse-7547331057/manifest.json",
+    "sha256": "becb90a5401329beda296d9083fedbc0f295d4f441b6edd97e2d3a10644dd60b",
+    "records": [
+      1442513,
+      7061507
+    ],
+    "license": "CC BY 4.0",
+    "audio_archive": "VocalSet11.zip",
+    "v12_match": "basename+size+CRC32; extracted SHA256; whole archive MD5 not verified",
+    "clips": 8,
+    "singers": [
+      "f3",
+      "m3",
+      "f4",
+      "m4",
+      "f5",
+      "m5",
+      "f6",
+      "m6"
+    ],
+    "techniques": [
+      "fast_piano",
+      "slow_forte",
+      "vibrato",
+      "straight"
+    ],
+    "members": 16,
+    "split": "DEV",
+    "previous_dev_singers": [
+      "f1",
+      "f2",
+      "m1",
+      "m2"
+    ],
+    "new_independent_qualified": 0
+  },
+  "provenance": {
+    "annotation": {
+      "paper": "https://doi.org/10.3390/app12189257",
+      "section": "2.1",
+      "method": "Librosa pYIN estimates then Smart-Median smoothing and visual review; 24.5% of original files discarded; event corrections semi-automatic with human review; F0 not independently measured",
+      "disposition": "ALGORITHM_DERIVED_REFERENCE_AGREEMENT_ONLY",
+      "applies_to_prior_pilot": true
+    },
+    "swift": {
+      "training": "https://github.com/lars76/swift-f0-training",
+      "dataset_card": "https://huggingface.co/datasets/lars1234/pitch-benchmark",
+      "reported_training_corpora": [
+        "MDB-stem-synth",
+        "NSynth",
+        "PTDB-TUG",
+        "MOCHA-TIMIT",
+        "CMU Arctic"
+      ],
+      "reported_augmentation": [
+        "LibriSpeech",
+        "MUSDB18",
+        "TAU Urban Acoustic Scenes 2019",
+        "simulated rooms"
+      ],
+      "vocadito": "evaluation corpus",
+      "vocalset": "not listed in published train/augmentation corpus list; no exhaustive source/singer overlap or exact data manifest verification",
+      "training_compilation_license": "CC BY-NC-SA 4.0",
+      "model_package_license": "MIT; training source rights distinct, product scope not adjudicated"
+    }
+  },
+  "tested": {
+    "head": "d6d04ca61097146309f28f8e3ba8132f70c5251d",
+    "tree": "b463d800a50785559f633c25c7b0cb3c2897c9cc",
+    "job": "job_01M9D42NER00F63E3BM40HBZVM",
+    "exit": 0,
+    "tests": 4,
+    "sha256": "e02a53b60742db2b828cd7967df09b80cd2869a45373fb1572e26114a3c1a4e2",
+    "file": "diverse-result-d6d04ca6.json",
+    "seconds_audio": 56.2141875,
+    "common": 1729,
+    "voiced": 1517,
+    "unvoiced": 212,
+    "pyin_seconds": 14.309847431999515,
+    "swift_seconds": 0.504704540988314,
+    "policies_fitted": false,
+    "counts": [
+      {
+        "policy": "pyin",
+        "available": 1729,
+        "missing": 0,
+        "detected": 1392,
+        "false_voiced": 120,
+        "correct_unvoiced": 92,
+        "raw_pitch_correct": 1116,
+        "rpa": 0.7356624917600527,
+        "oa": 0.6986697513013302,
+        "selective_oa": 0.6986697513013302,
+        "coverage": 1
+      },
+      {
+        "policy": "swift",
+        "available": 1729,
+        "missing": 0,
+        "detected": 1494,
+        "false_voiced": 18,
+        "correct_unvoiced": 194,
+        "raw_pitch_correct": 1281,
+        "rpa": 0.8444297956493079,
+        "oa": 0.8530942741469058,
+        "selective_oa": 0.8530942741469058,
+        "coverage": 1
+      },
+      {
+        "policy": "consensus",
+        "available": 1208,
+        "missing": 521,
+        "detected": 1108,
+        "false_voiced": 11,
+        "correct_unvoiced": 87,
+        "raw_pitch_correct": 1028,
+        "rpa": 0.6776532630191167,
+        "oa": 0.6448814343551186,
+        "selective_oa": 0.9230132450331126,
+        "coverage": 0.6986697513013302
+      },
+      {
+        "policy": "swift_fallback",
+        "available": 1729,
+        "missing": 0,
+        "detected": 1515,
+        "false_voiced": 125,
+        "correct_unvoiced": 87,
+        "raw_pitch_correct": 1293,
+        "rpa": 0.8523401450230719,
+        "oa": 0.7981492192018508,
+        "selective_oa": 0.7981492192018508,
+        "coverage": 1
+      }
+    ],
+    "by_technique": [
+      {
+        "tech": "fast_piano",
+        "voiced": 167,
+        "pyin": 125,
+        "swift": 133,
+        "consensus": 110,
+        "fallback": 136
+      },
+      {
+        "tech": "slow_forte",
+        "voiced": 412,
+        "pyin": 231,
+        "swift": 314,
+        "consensus": 192,
+        "fallback": 315
+      },
+      {
+        "tech": "vibrato",
+        "voiced": 486,
+        "pyin": 327,
+        "swift": 405,
+        "consensus": 306,
+        "fallback": 408
+      },
+      {
+        "tech": "straight",
+        "voiced": 452,
+        "pyin": 433,
+        "swift": 429,
+        "consensus": 420,
+        "fallback": 434
+      }
+    ]
+  },
+  "limitations": [
+    "Reference F0 derived from pYIN and smoothing, not independent measured truth; scores are agreement only.",
+    "One clip per new singer, technique confounded with singer, no statistical generalization. Total 12 DEV singers across five conditions; no independent qualification.",
+    "Common pYIN centers, nearest annotation <=12ms and Swift <=8ms; no reuse; different model frequency ranges, 65..1200 pYIN vs Swift defaults; no optimized identical-band or warmed performance benchmark.",
+    "Consensus abstentions counted in full denominator; selective agreement is not calibrated confidence. Unconditional fallback raises false voiced compared with Swift18->125, adds only12 matching voiced; reject default fallback.",
+    "FCPE NC-SA weight hold unchanged, no GPU/provider/B5 or production adoption."
+  ],
+  "next": "Build independent source-bound manual/physical-label reference qualification rather than add pYIN-derived labels as truth; use existing authorized data for source attribution and evidence-gated fallback, no default adoption."
+}
