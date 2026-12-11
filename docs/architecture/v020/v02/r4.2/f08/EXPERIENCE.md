@@ -1,0 +1,7 @@
+# F08 R4.2 optional transient-aware timing demand disposition
+
+Reuse the exact independently accepted B03 actual evidence, not a duplicate experiment. Six shared source-free rows, two identities and four active edits, six active anchors/eight event observations; baseline five protected-core losses, translated-core mature WSOLA adaptation zero. Recomputed six engineering score gates from the stored actual receipt; event median/p95 0.020833333333333332/0.020833333333333332 ms. Builder max RTF 0.4541736110113561; independent max .405539. Historical independent 12/12 PCM/score replay, not new F08 execution.
+
+Prefer mature bounded adaptation when a measured deficit is addressed with same-input regressions. Never treat an adverse-layout label as an abstention if it actually rendered; rows05/06 are actual active edits. Avoid double-counting two ACUs sharing a panel. Preserve X47 FAIL, X48 limits, atempo pin mismatch and unknown natural phoneme/junction/three-four region/continuous map outcomes. No comparison with unrun Signalsmith or new frontier algorithms. Synthetic adequacy only, no blanket timing superiority.
+
+F01 optional DEFER and no selected candidate; no measured remaining objective in this bounded panel justifies new frontier work. Proposed F08 nonselection, not T3/T4/T5 or production qualification. Reopen after independently referenced F12 and admitted DEV show a concrete mature failure with distinct hypothesis, rights, budget and independent change admission. No new execution, GPU or acquisition. C02/F09 HOLD unchanged.
