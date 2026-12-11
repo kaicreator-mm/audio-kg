@@ -38,3 +38,30 @@ assert all(y[k]["required_level"].startswith("R43_") for k in ("A06","F12","F03"
 assert new["execution_policy"]["production_authority"] is False and new["execution_policy"]["r5_activation"] is False
 assert "PENDING" in new["status"] and p["status"]=="DESIGN_CANDIDATE_NOT_ACTIVE"
 print("PASS design only: 34 nodes / 90 edges / 18 closed inherited / 16 open / 22 exact original unit gates / 4 core lines / rights unchanged")
+
+# Focused semantic-routing checks; not runtime/scheduler validation.
+expected={"vocal.pitch.shift":[[0,1],[2],"continuous"],"vocal.pitch.correct":[[0,2,3],[],"event_and_continuous"],"vocal.pitch.expression":[[0,2],[1],"continuous"],"vocal.formant.control":[[0],[1],"continuous"],"vocal.timbre.restore":[[0,1,4],[2],"continuous"],"vocal.timing.edit":[[0,1],[2,3],"continuous"],"vocal.timing.transient":[[0,3],[2],"continuous"],"vocal.eq.parametric":[[0],[1],"continuous"],"vocal.eq.dynamic":[[0,1],[2],"continuous"],"vocal.dynamics.compress":[[0,1],[2],"continuous"],"vocal.dynamics.deess":[[0,1],[2],"event_and_continuous"],"audio.limit.truepeak":[[0,1],[2,3],"continuous"],"vocal.deplosive":[[0,1],[2],"event_and_continuous"],"vocal.breath.control":[[0,1,2],[3],"event_and_continuous"],"audio.defect.detect":[[0,1],[2],"event"],"audio.denoise":[[0],[1,2],"continuous"],"audio.declip":[[0],[1],"continuous"],"audio.declick":[[0],[1,2],"continuous"],"audio.spectral.repair":[[0],[1,2],"continuous"],"vocal.dereverb":[[0],[1],"continuous"],"vocal.bleed.remove":[[0],[1],"continuous"],"vocal.stem.restore":[[0],[1,2],"continuous"]}
+assert set(expected)==set(matrix)
+for k,m in matrix.items():
+    obj,protect,profile=expected[k];z=m["minimum_research"]
+    assert z["mandatory_objective_gate_ids"]==[k+"#"+str(i) for i in obj]
+    assert z["mandatory_preservation_gate_ids"]==[k+"#"+str(i) for i in protect]
+    assert z["minima_profile"]==profile and z["missing_required"]=="HOLD" and z["objective"] and z["reference_contract"] and z["mandatory_common"]
+    assert z["bypass"]=="SAME_INPUT_IMMUTABLE"
+    family=next(f for f in a["families"] if f["id"]==m["family"])
+    assert z["family_reference_roles"]==family["reference_roles"] and z["family_reference_isolation"]==family["independent_reference_isolation"] and z["mature_baseline"]==family["mature_baseline"]
+    assert all(g["gate_id"]==k+"#"+str(i) for i,g in enumerate(m["gates"]))
+    assert {g["gate_id"] for g in m["gates"] if g["classification"]=="MANDATORY_RESEARCH_GATE"}==set(z["mandatory_objective_gate_ids"]+z["mandatory_preservation_gate_ids"])
+assert sum(len(m["gates"]) for m in matrix.values())==68
+assert matrix["vocal.pitch.correct"]["minimum_research"]["additional_required"][0]["id"]=="R43.pitch.correct.withheld_selection"
+assert matrix["vocal.pitch.correct"]["minimum_research"]["additional_required"][0]["value"]==80
+assert set(matrix["vocal.timbre.restore"]["gates"][3]["research_routing"])=={"formant","phoneme","identity","listening"}
+assert matrix["vocal.timing.transient"]["minimum_research"]["additional_required"][0]["id"]=="R43.timing.transient.junction"
+assert {q["lane"]:q["unit"] for q in p["mandatory_frontier_objectives"]}=={"F06":"vocal.pitch.correct","F07":"vocal.timbre.restore","F09":"audio.spectral.repair","F10":"vocal.stem.restore"}
+assert p["slice_freeze"]["mandatory_gate_exclusion"]=="REJECT" and p["slice_freeze"]["mandatory_truth_missing"]=="HOLD"
+fence=new["execution_policy"]["transition_fence"]
+assert fence["affected_native_issues"]==sorted(t["native_issue"] for t in y.values())
+assert fence["old_revision"]=="R4.2" and fence["new_revision"]=="R4.3" and fence["old_base"]==new["base_head"]
+assert fence["status"]=="DESIGN_ONLY_NOT_PUBLISHED" and fence["states"]==["PRECHECK","FENCED","CLAIMS_RECONCILED","DESIGN_INTEGRATED","CONTRACTS_WRITTEN","FINAL_READBACK","ACTIVE_R43"]
+assert len(fence["rules"])==6 and "FENCED_HOLD" in fence["rules"][-1]
+print("PASS focused design: 22 mandatory objective/preservation maps, 68 original gate objects, 4 substantive lanes, claim-specific split and 34-node transition fence")

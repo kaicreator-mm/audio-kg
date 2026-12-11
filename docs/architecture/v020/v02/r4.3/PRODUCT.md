@@ -12,3 +12,6 @@ Prioritize actual acoustic algorithms, reusable ACUs, actual music processing an
 - Preserve original A04 numbers, metric semantics, safety constraints, valid denominators and resource budget for applicable research claims; no post-hoc denominator edits. Full natural/perceptual professional claims remain unavailable without original evidence. No blanket pass; research-required missing evidence remains HOLD, frontier actual failure may be nonadoption with negative receipts, not success. No untested capability closure.
 
 See QUALIFICATION-POLICY.json (exact original A04 gates, explicit routing) and TASK_DAG.json (complete successor, original R4.2 contracts preserved).
+
+## Focused independent-review correction
+Minimum substantive objectives and mandatory protection gates are explicit for every unit and four core lanes. The R43 bounded withheld-target selection metric is distinct from the original natural target metric. Composite formant/phoneme/identity/listening evidence is split without rewriting historical gates. No safety-only, explicit-target-only or latency-only research qualification. See qualification policy. Transition must remain fenced across both generations until a single verified activation receipt.
