@@ -78,17 +78,9 @@ def limits():
     resource.setrlimit(resource.RLIMIT_AS,(1073741824,1073741824))
     resource.setrlimit(resource.RLIMIT_CPU,(30,30))
     resource.setrlimit(resource.RLIMIT_FSIZE,(0,0))
-def isolated(root,row,timeout):
-    env=dict(os.environ)
-    for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"):env[k]="1"
-    env["PYTHONDONTWRITEBYTECODE"]="1"
-    start=time.monotonic()
-    p=subprocess.run([sys.executable,str(Path(__file__).resolve()),"--worker",row,"--admission",CLAIM],env=env,cwd=root,
-        stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout,preexec_fn=limits,check=True)
-    header,pcm=p.stdout.split(b"\n",1)
-    need(len(header)<=old.MAX_MESSAGE and len(pcm)==PCM_BYTES and not p.stderr,"bounded worker output")
-    q=old.decode(header);need(set(q)=={"receipt","rss_bytes"} and type(q["rss_bytes"]) is int and 0<q["rss_bytes"]<=1073741824,"worker resource")
-    return pcm,q["receipt"],dict(wall_seconds=time.monotonic()-start,peak_rss_bytes=q["rss_bytes"],cpu_threads=1,gpu_bytes=0)
+def isolated(root,row,timeout,lifecycle=None):
+    from acu_live_cancel import isolated as run
+    return run(root,row,timeout,lifecycle)
 class Store:
     """Operator-owned private directory. Clients can address only exact content references."""
     def __init__(self,path):
@@ -105,7 +97,8 @@ class Store:
         r=old.decode(raw);need(acu.digest(r)==ref,"receipt digest")
         pcm=old.read(self.root,ref+"/pcm.f32");need(len(pcm)==PCM_BYTES and sha(pcm)==r["output_sha256"],"output digest")
         return r,pcm
-    def put(self,r,pcm,before_commit=None):
+    def put(self,r,pcm,before_commit=None,lifecycle=None):
+        if lifecycle:lifecycle.check()
         ref=acu.digest(r);p=self.root/ref
         need(len(pcm)==PCM_BYTES and sha(pcm)==r["output_sha256"],"commit digest")
         if p.exists():
@@ -116,7 +109,9 @@ class Store:
             for name,data in (("receipt.json",old.dumps(r).encode()),("pcm.f32",pcm)):
                 with (stage/name).open("xb") as f:f.write(data)
             if before_commit is not None:before_commit()
-            stage.rename(p)
+            if lifecycle is None:stage.rename(p)
+            else:
+                with lifecycle.commit():stage.rename(p)
         finally:
             if stage.exists():shutil.rmtree(stage)
         return ref
@@ -142,7 +137,7 @@ class Service:
             verify_artifact=lambda role,h:h==expected["artifacts"][role],
             verify_evidence=lambda d,r:r==expected,check_applicability=lambda d,r:r==expected,
             authorize=lambda d,r:self.permit(row,r))
-    def call(self,name,args=None):
+    def call(self,name,args=None,*,lifecycle=None):
         try:
             args={} if args is None else copy.deepcopy(args)
             need(name in old.OPERATIONS and type(args) is dict and len(old.dumps(args).encode())<=old.MAX_MESSAGE,"operation shape")
@@ -166,7 +161,7 @@ class Service:
                 elif name=="execute":
                     try:
                         need(self.permit(row,req) and req==self.request(row),"execution admission")
-                        pcm,r,metrics=isolated(self.root,row,self.timeout)
+                        pcm,r,metrics=isolated(self.root,row,self.timeout,lifecycle)
                         need(r["input_sha256"]==src and r["output_sha256"]==sha(pcm)==expected and r["input_frames"]==r["output_frames"]==N,"worker receipt")
                         if row=="02":
                             need(r["run_status"]=="NOT_RUN" and sha(pcm)==src,"identity")
@@ -174,7 +169,7 @@ class Service:
                         else:
                             need(r["run_status"]=="RENDERED" and sha(pcm)!=src,"actual render")
                             rec=dict(scope=SCOPE,fixture=row,source_sha256=src,output_sha256=sha(pcm),plan_sha256=p["plan_sha256"],receipt=r)
-                            ref=self.store.put(rec,pcm,self.before_commit)
+                            ref=self.store.put(rec,pcm,self.before_commit,lifecycle)
                             v=dict(state="RENDERED",plan=p,run_status="RENDERED",quality_status="NOT_ASSESSED",output_ref=ref,output_sha256=sha(pcm),worker=metrics)
                     except (OSError,ValueError,KeyError,subprocess.SubprocessError,RuntimeError):
                         v=dict(state="ROLLED_BACK",plan=p,run_status="ROLLED_BACK",quality_status="NOT_ASSESSED",output_ref=None,reason="isolated execution or commit failed; no new output")
@@ -230,21 +225,15 @@ def handle(service,msg):
     if method in ("server/discover","ping","tools/list","tools/call"):return err(-32602,"Invalid params")
     return err(-32601,"Method not found")
 def serve(service):
-    while True:
-        raw=sys.stdin.buffer.readline(old.MAX_MESSAGE+1)
-        if not raw:return
-        if len(raw)>old.MAX_MESSAGE:
-            print(old.dumps(dict(jsonrpc="2.0",id=None,error=dict(code=-32600,message="Request bound"))),flush=True);return
-        try:r=handle(service,old.decode(raw))
-        except (ValueError,UnicodeError,RecursionError):r=dict(jsonrpc="2.0",id=None,error=dict(code=-32700,message="Parse error"))
-        if r is not None:print(old.dumps(r),flush=True)
+    from acu_live_cancel import serve as run
+    run(service)
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("--worker",choices=list(ROWS));a.add_argument("--store",type=Path);a.add_argument("--admission")
     a.add_argument("transport",nargs="?",choices=["call","mcp"]);a.add_argument("operation",nargs="?",choices=old.OPERATIONS)
     z=a.parse_args()
     if z.worker:
-        need(z.store is None and z.admission==CLAIM and z.transport is None,"explicit fixed worker admission");worker(REPO,z.worker);return 0
+        need(z.store is None and z.admission==CLAIM and z.transport is None,"explicit fixed worker admission");limits();worker(REPO,z.worker);return 0
     if z.store is None or z.transport is None:return 2
     # The operator launches the private process for this fixed synthetic claim.
     # Client JSON cannot set this admission or expand its predeclared rows.
