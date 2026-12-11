@@ -20,6 +20,42 @@ class Metrics(unittest.TestCase):
         with self.assertRaises(ValueError): m.pitch_events(truth,{"a":out["a"]})
         out["d"] = dict(state="FAILED",target_cents=None,intervened=None)
         self.assertEqual(m.pitch_events(truth,out)["ambiguous_abstention_pct"],0)
+    def test_pitch_abstention_collision(self):
+        truth = {"p":{"class":"TARGET","target_cents":100},
+                 "n":{"class":"CLEAN","target_cents":0}}
+        a = {k:dict(state="ABSTAIN",target_cents=None,intervened=False) for k in truth}
+        b = {"p":dict(state="PREDICTED",target_cents=200,intervened=True),
+             "n":dict(state="PREDICTED",target_cents=0,intervened=False)}
+        sa,sb = m.pitch_events(truth,a),m.pitch_events(truth,b)
+        self.assertNotEqual(sa,sb)
+        self.assertEqual(sa["outcome_totals"],{"PREDICTED":0,"ABSTAIN":2,"FAILED":0})
+        self.assertEqual(sb["outcome_totals"],{"PREDICTED":2,"ABSTAIN":0,"FAILED":0})
+        for cls in ("TARGET","CLEAN"):
+            self.assertEqual(sa["outcome_counts"][cls]["ABSTAIN"],1)
+            self.assertEqual(sb["outcome_counts"][cls]["PREDICTED"],1)
+        for k in ("selection_pct","unnecessary_pct","negative_worst_case_pct","ambiguous_abstention_pct"):
+            self.assertEqual(sa[k],sb[k])
+
+    def test_pitch_outcome_conservation(self):
+        truth,out = {},{}
+        for cls in ("TARGET","CLEAN","AMBIGUOUS"):
+            for st in ("PREDICTED","ABSTAIN","FAILED"):
+                k = cls+st
+                truth[k] = {"class":cls,"target_cents":None if cls=="AMBIGUOUS" else 100}
+                out[k] = dict(state=st,target_cents=100 if st=="PREDICTED" else None,
+                              intervened=True if st=="PREDICTED" else False if st=="ABSTAIN" else None)
+        s = m.pitch_events(truth,out)
+        self.assertEqual(s["expected_events"],9)
+        self.assertEqual(s["outcome_totals"],{"PREDICTED":3,"ABSTAIN":3,"FAILED":3})
+        for cls,n in zip(("TARGET","CLEAN","AMBIGUOUS"),(s["positive"],s["negative"],s["ambiguous"])):
+            self.assertEqual(s["outcome_counts"][cls],{"PREDICTED":1,"ABSTAIN":1,"FAILED":1})
+            self.assertEqual(sum(s["outcome_counts"][cls].values()),n)
+        self.assertEqual((s["failed"],s["failed_negative"],s["ambiguous_abstained"]),(3,1,1))
+        self.assertAlmostEqual(s["selection_pct"],100/3)
+        self.assertAlmostEqual(s["unnecessary_pct"],100/3)
+        self.assertAlmostEqual(s["negative_worst_case_pct"],200/3)
+        self.assertAlmostEqual(s["ambiguous_abstention_pct"],100/3)
+
     def test_pitch_render(self):
         s=m.pitch_render_error([100,200,300],[105,190,315])
         self.assertEqual(s["median_cents"],10)

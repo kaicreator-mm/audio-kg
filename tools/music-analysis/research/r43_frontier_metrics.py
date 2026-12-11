@@ -45,6 +45,8 @@ def pitch_events(expected, outcomes):
     check(isinstance(expected, dict) and 0 < len(expected) <= 10000
           and set(expected) == set(outcomes), "frozen event set")
     pos = neg = amb = correct = edited = neg_failed = abstain = failed = 0
+    counts = {cls: {st: 0 for st in ("PREDICTED", "ABSTAIN", "FAILED")}
+              for cls in ("TARGET", "CLEAN", "AMBIGUOUS")}
     for k, ref in expected.items():
         check(type(k) is str and bool(k) and set(ref) == {"class", "target_cents"}, "reference event")
         p = outcomes[k]
@@ -58,6 +60,7 @@ def pitch_events(expected, outcomes):
         check((type(pred) in (int, float) and math.isfinite(pred) and type(intervention) is bool)
               if st == "PREDICTED" else pred is None and intervention is False
               if st == "ABSTAIN" else pred is None and intervention is None, "outcome payload")
+        counts[cls][st] += 1
         failed += st == "FAILED"
         if cls == "TARGET":
             pos += 1
@@ -69,8 +72,15 @@ def pitch_events(expected, outcomes):
         else:
             amb += 1
             abstain += st == "ABSTAIN"
+    totals = {st: sum(row[st] for row in counts.values())
+              for st in ("PREDICTED", "ABSTAIN", "FAILED")}
+    check(tuple(sum(counts[cls].values()) for cls in ("TARGET", "CLEAN", "AMBIGUOUS"))
+          == (pos, neg, amb) and sum(totals.values()) == len(expected)
+          and totals["FAILED"] == failed and counts["CLEAN"]["FAILED"] == neg_failed
+          and counts["AMBIGUOUS"]["ABSTAIN"] == abstain, "outcome conservation")
     pct = lambda x, n: 100 * x / n if n else None
-    return dict(positive=pos, negative=neg, ambiguous=amb, matched=correct,
+    return dict(expected_events=len(expected), outcome_counts=counts, outcome_totals=totals,
+                positive=pos, negative=neg, ambiguous=amb, matched=correct,
                 unnecessary=edited, failed_negative=neg_failed, failed=failed,
                 ambiguous_abstained=abstain, selection_pct=pct(correct, pos),
                 unnecessary_pct=pct(edited, neg),
