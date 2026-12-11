@@ -1,6 +1,6 @@
 {
   "format": "audio-kg-r42-a06-natural-reference-readiness/1",
-  "status": "HOLD_MISSING_INDEPENDENT_NATURAL_REFERENCE_RIGHTS_AND_LISTENERS",
+  "status": "HOLD_AFTER_BOUNDED_VOCADITO_ACQUISITION_TIMEOUT",
   "base": "c8c13e544699b3b8d5370d4de45763dd3a383927",
   "base_tree": "607e471f5ae403b4650c5e16ad234c8fecc25c85",
   "pack": "#441/7615267342",
@@ -1526,13 +1526,13 @@
     "B5": "CLOSED"
   },
   "rights_and_people": {
-    "new_acquisition_authority": false,
+    "new_acquisition_authority": "GEN2_SINGLE_BOUNDED_RETRIEVAL_CONSUMED",
     "new_listener_access_authority": false,
     "independent_listener_roster": "NOT_ESTABLISHED_IN_REVIEWED_RECORDS",
     "new_source_or_reference_access": false
   },
   "unblock": {
-    "state": "PROPOSED_NOT_AUTHORIZED",
+    "state": "GEN2_TERMINAL_HOLD",
     "step1": "Owner authorizes exact private L3 source acquisition/usage and independent evaluator/listener access, with rights review, scope and byte/runtime budget; no existing lock opened.",
     "step2": "Freeze source-disjoint exact manifests and hashes, reference role separation, exposure and consent/rights per source; for natural units >=6 clips across >=3 independent groups, per claimed continuous stratum >=6 paired clips; event classifiers >=20 positive and >=20 negative events over same group minima; preserve >=3 additional adverse/clean controls and synthetic fixture contract.",
     "step3": "Confirm >=3 independent qualified listeners, eligible clips >=6 per applicable protocol, randomized blinded level-matched pairs; keep individual disagreements and safety co-primary. Confirm evaluator independence and exact baseline runtime and frozen gates before candidate output exposure.",
@@ -1570,15 +1570,63 @@
     "no_automatic_acquisition": true
   },
   "runtime": {
-    "metadata_only": true,
+    "metadata_only": false,
     "source_bytes_read": 0,
     "new_downloads": 0,
     "dsp": false,
     "model_inference": false,
     "GPU": false,
     "provider": false,
-    "raw_audio_or_label_export": false
+    "raw_audio_or_label_export": false,
+    "failed_partial_downloads": 1,
+    "actual_transfer_bytes": 56229888
   },
   "no_L3_qualification": true,
-  "no_production": true
+  "no_production": true,
+  "gen2_actual": {
+    "previous_record_sha256": "bee03a940ba4b181ac41517544dbababa21959c2cd3d6e5b31afe9d531bbd757",
+    "previous_head": "bd87284c296c474969eb6d7e19ca3ce1ed672273",
+    "previous_tree": "516a695981032f8bf713786f6b90f01df33e2458",
+    "pack": "#441/7616538113",
+    "reservation": "#441/7616539097",
+    "claim": "#441/7616540420",
+    "job": "job_01M9J85W7N00XGZ5F7TWWRZQ39",
+    "exit_code": 0,
+    "receipt": {
+      "scope": "PRIVATE_METADATA_REFERENCE_PILOT_ONLY",
+      "url": "https://zenodo.org/record/5578807/files/vocadito.zip?download=1",
+      "expected_md5": "dea40fd18f14d899643c4ba221b33a46",
+      "license": "CC BY 4.0 per pinned public mirdata documentation; actual archive contents checked where present",
+      "cap_bytes": 100000000,
+      "candidate_cap": 6,
+      "prior_attempted_ids": [
+        1,
+        15,
+        30
+      ],
+      "rows": [],
+      "new_L3_admission": false,
+      "gpu": false,
+      "claim": "#441/7616540420",
+      "final_url": "https://zenodo.org/records/5578807/files/vocadito.zip",
+      "status": "HOLD_ACQUISITION_OR_METADATA_FAILURE",
+      "error": "TimeoutError: download elapsed budget",
+      "transferred_bytes": 56229888,
+      "wall_seconds": 150.09375537501182,
+      "peak_rss_bytes": 27656192,
+      "archive_deleted": true,
+      "source_local_root": "/home/cc/audio-kg-full-two-r10/operator/sap-t05-runtime-2eeed70/v02-r42-a06-vocadito-7616540420",
+      "qualified_L3_clips": 0,
+      "qualified_listener_roster": 0,
+      "retained_pass_rows": 0
+    },
+    "receipt_sha256": "c2ea4cfbe66826c35319991ea8a772eaeccadc4a784b0b2acf5f61ca1e58c17e",
+    "disposition": "HOLD_TIMEOUT_NO_ADMITTED_MATERIAL",
+    "actual_transfer_consumed_bytes": 56229888,
+    "remaining_aggregate_proposal_bytes": 443770112,
+    "retry_authority": false,
+    "L3_qualified_clips": 0,
+    "listener_roster": 0,
+    "next_proposal": "A distinct preregistered acquisition plan, e.g. bounded longer wall budget for complete archive or technically supported selected ZIP members with verifiable integrity, only after separately accepted JIT and cumulative byte accounting; no automatic retry. First check source size and transfer throughput rather than assuming archive byte ceiling determines wall budget. No new source or reference role admitted."
+  }
 }
