@@ -1,0 +1,1304 @@
+{
+  "format": "audio-kg-v02-r43-qualification-policy/1",
+  "status": "DESIGN_CANDIDATE_NOT_ACTIVE",
+  "source": {
+    "r42_dag_blob": "1c37041596bde894117636f42a550ae98074995b",
+    "a04_blob": "e0daec85c8d7209a522d4bbb22e3c7717ab261a5",
+    "base": "c8c13e544699b3b8d5370d4de45763dd3a383927",
+    "tree": "607e471f5ae403b4650c5e16ad234c8fecc25c85"
+  },
+  "goal": "PERSONAL_NONCOMMERCIAL_RESEARCH_ONLY",
+  "tiers": {
+    "L1": "unchanged",
+    "L2": "unchanged actual rights-bound DEV",
+    "R43": "actual scoped research evidence",
+    "PROFESSIONAL_L3": "optional future; exact historical professional criteria; not granted"
+  },
+  "rights": {
+    "existing_license_covered_use": "NO_DUPLICATE_PERMISSION",
+    "new_source_acquisition": false,
+    "new_use_or_transfer": false,
+    "privacy_and_performance_composition_rights": "VERIFY_APPLICABLE",
+    "heldout": "CLOSED",
+    "B5": "CLOSED",
+    "training": false,
+    "provider": false,
+    "gpu": false,
+    "publication": false,
+    "production": false,
+    "r5": false,
+    "source_scope": "A05 existing scoped grants unchanged; task-specific rights/claim/runner/budget required; controlled injection only when applicable license permits modification; EBU original unchanged only; PJS no training/Gemini/distribution"
+  },
+  "minima": {
+    "research_L1": {
+      "min_predeclared_deterministic": 6,
+      "min_clean_no_change": 2,
+      "min_boundary_adverse": 2,
+      "counts_as_independent_natural_evidence": false
+    },
+    "event_classification": {
+      "min_positive_events": 20,
+      "min_negative_events": 20,
+      "same_group_minima": true
+    },
+    "continuous_processing": {
+      "min_paired_clips_per_claimed_stratum": 6,
+      "bypass": "SAME_INPUT_IMMUTABLE",
+      "comparator": "EXACT_MATURE"
+    },
+    "adverse_clean_controls": {
+      "min_distinct": 3,
+      "in_addition_to_positives": true
+    },
+    "actual_DEV_coverage": 22,
+    "core_research_lanes": 4,
+    "max_sources_per_batch": 4,
+    "professional_only": {
+      "min_independent_qualified_listeners": 3,
+      "min_clips": 6,
+      "protocol": "RANDOMIZED_BLINDED_LEVEL_MATCHED_PAIRED",
+      "reporting": "CLIP_LEVEL_MEDIANS_AND_INDIVIDUAL_DISAGREEMENTS",
+      "reject_conditions": [
+        "severe_introduced_artifact",
+        "systematic_loss_vs_mature_comparator"
+      ],
+      "executed_by_A04": false
+    },
+    "natural_claim_minima": {
+      "min_clips": 6,
+      "min_source_groups": 3,
+      "applies": "units with natural_reference_required true"
+    },
+    "rule": "Retain original minima for the applicable claimed metric/stratum; no pooling, post-hoc shrinking, or pseudo-independent truth. Natural-reference minima apply to natural-reference claim, not all engineering/research tasks. Six actual pairs per continuous claimed stratum and 20/20 for classification when applicable; independent known injection or labels can be legitimate research reference, record evidence class and predeclare strata. A06 admission not full coverage; D03 actual 22 remains, D02 mandatory research gates must pass. Professional-only metrics NOT_ASSESSED do not block unrelated research qualification."
+  },
+  "evidence_classes": [
+    "ACTUAL_DEV_INDEPENDENT_KNOWN_CONTROL_ON_LAWFUL_RECORDING",
+    "ACTUAL_DEV_INDEPENDENT_LABEL_OR_REFERENCE",
+    "ACTUAL_DEV_PROXY_OBSERVATION",
+    "ACTUAL_SYNTHETIC_CONTROL",
+    "OPTIONAL_OWNER_SELF_LISTENING",
+    "OPTIONAL_AUTHORIZED_GEMINI_ASSISTANCE",
+    "OPTIONAL_PROFESSIONAL_BLIND_LISTENING"
+  ],
+  "claim_rules": [
+    "Synthetic never counts as actual DEV or independent natural evidence",
+    "Proxy never passes a reference-only metric; independent analytic or injected truth withheld from candidate; given reference distinct from scoring truth",
+    "No independent natural quality without applicable independent natural evidence; no identity claim from spectral envelope or embedding alone",
+    "No audio output from unavailable/invalid rights; no live P1-03 runner until current grant/limits/atomic release proved",
+    "Actual engineering/quality result and review separate; FAIL and ABSTAIN included; NOT_RUN/HOLD not failure evidence; no adoption on failed required research gate",
+    "Every required unit has at least one predeclared measurable actual task-specific research objective and comparable mature baseline/bypass, applicable safety/geometry gate and actual result, no empty applicability set",
+    "F03 actual real DEV four lines; negative challenger valid disposition only, cannot replace required mature capability pass",
+    "Optional subjective report only; Gemini requires separate applicable permission (EBU/PJS restrictions preserved); no new provider call authorized",
+    "Professional track historical criteria preserved exactly by pinned A04; R43 labels not old professional T4/T5"
+  ],
+  "unit_gates": [
+    {
+      "family": "B01",
+      "id": "vocal.pitch.shift",
+      "original_natural_reference_required": false,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "deterministic_pitch_shift_sweep_fixtures",
+        "vibrato_and_glide_parameterized_fixtures",
+        "note_event_grid_fixtures_with_known_targets",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "known_requested_shift_median_abs_error",
+            "stat": "median",
+            "op": "<=",
+            "value": 15,
+            "unit": "cents"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "known_requested_shift_p95_abs_error",
+            "stat": "p95",
+            "op": "<=",
+            "value": 35,
+            "unit": "cents"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "duration_and_outside_support",
+            "op": "==",
+            "value": "EXACT"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "B01",
+      "id": "vocal.pitch.correct",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "note_event_grid_fixtures_with_known_targets",
+        "deterministic_pitch_shift_sweep_fixtures",
+        "vibrato_and_glide_parameterized_fixtures",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "explicit_target_median_abs_error",
+            "stat": "median",
+            "op": "<=",
+            "value": 12,
+            "unit": "cents"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "natural_target_selection_correct_match",
+            "stat": "rate",
+            "op": ">=",
+            "value": 80,
+            "unit": "percent",
+            "scope": "independent_note_events_within_50c_note_tolerance"
+          },
+          "classification": "NATURAL_TARGET_CLAIM_ONLY",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "correct_note_negatives_unnecessary_intervention",
+            "stat": "rate",
+            "op": "<=",
+            "value": 5,
+            "unit": "percent"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "ambiguous_cases",
+            "op": "==",
+            "value": "ABSTAIN"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "B01",
+      "id": "vocal.pitch.expression",
+      "original_natural_reference_required": true,
+      "original_listening_required": true,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "vibrato_and_glide_parameterized_fixtures",
+        "deterministic_pitch_shift_sweep_fixtures",
+        "note_event_grid_fixtures_with_known_targets",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures",
+        "matched_renderer_reference_pair"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "centered_contour_rmse_delta_vs_before",
+            "stat": "rmse",
+            "op": "<=",
+            "value": 0.5,
+            "unit": "cents",
+            "scope": "fixed_control_and_real_paired_observations"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "protected_consonant_voicing_failures",
+            "op": "==",
+            "value": "REPORTED"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "vibrato_glide_synthetic_historical_rmse",
+            "stat": "rmse",
+            "op": "<=",
+            "value": 15,
+            "unit": "cents",
+            "scope": "historical_retained"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "B02",
+      "id": "vocal.formant.control",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "known_resonator_reference_fixtures",
+        "formant_boundary_shift_fixtures",
+        "harmonic_driven_signal_change_assertion",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures",
+        "full_bin_same_solver_ablation"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "relative_formant_displacement_error",
+            "stat": "median",
+            "op": "<=",
+            "value": 10,
+            "unit": "percent",
+            "scope": "known_resonator_or_reference"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "unrequested_f0_median_shift",
+            "stat": "median",
+            "op": "<=",
+            "value": 15,
+            "unit": "cents",
+            "semantics": "MUST_NOT_EXCEED"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "B02",
+      "id": "vocal.timbre.restore",
+      "original_natural_reference_required": true,
+      "original_listening_required": true,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "known_resonator_reference_fixtures",
+        "harmonic_driven_signal_change_assertion",
+        "formant_boundary_shift_fixtures",
+        "equal_information_X41_control",
+        "full_bin_same_solver_ablation",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "neutral_warp_residual",
+            "op": "<=",
+            "value": 3,
+            "unit": "dB",
+            "scope": "bounded"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "paired_restoration_benefit_vs_bypass",
+            "stat": "reduction",
+            "op": ">=",
+            "value": 10,
+            "unit": "percent",
+            "scope": "prespecified_envelope_or_formant_error_independently_measurable"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "material_loss_vs_X41",
+            "op": "==",
+            "value": "NONE"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "labels",
+            "op": "==",
+            "value": "INDEPENDENT_FORMANT_PHONEME_IDENTITY_AND_LISTENING"
+          },
+          "classification": "PERCEPTUAL_OR_PROFESSIONAL_CLAIM_ONLY",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "distinct_change",
+            "op": "==",
+            "value": "HARMONIC_DRIVEN_SIGNAL_CHANGE_REQUIRED"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "B03",
+      "id": "vocal.timing.edit",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "synthetic_anchor_map_fixtures_with_known_events",
+        "plus_minus_40ms_fixed_offset_placements_historical",
+        "padding_crop_and_junction_cases",
+        "wsola_and_atempo_comparator_pair",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "requested_output_event_median_error",
+            "stat": "median",
+            "op": "<=",
+            "value": 20,
+            "unit": "ms"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "requested_output_event_p95_error",
+            "stat": "p95",
+            "op": "<=",
+            "value": 50,
+            "unit": "ms"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "duration_outside_and_clock_mapping",
+            "op": "==",
+            "value": "EXACT"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "mapped_f0_median_error",
+            "stat": "median",
+            "op": "<=",
+            "value": 25,
+            "unit": "cents"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "B03",
+      "id": "vocal.timing.transient",
+      "original_natural_reference_required": true,
+      "original_listening_required": true,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "padding_crop_and_junction_cases",
+        "plus_minus_40ms_fixed_offset_placements_historical",
+        "synthetic_anchor_map_fixtures_with_known_events",
+        "X47_failure_replay",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "protected_onset_consonant_displacement",
+            "stat": "median",
+            "op": "<=",
+            "value": 20,
+            "unit": "ms",
+            "scope": "relative_intended_map"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "audible_junction",
+            "op": "==",
+            "value": "NO_SEVERE"
+          },
+          "classification": "PERCEPTUAL_OR_PROFESSIONAL_CLAIM_ONLY",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "duration",
+            "op": "==",
+            "value": "EXACT"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "output_event_labels",
+            "op": "==",
+            "value": "ACTUAL_INDEPENDENT_REQUIRED"
+          },
+          "classification": "INDEPENDENT_LABEL_REQUIRED_FOR_EVENT_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C01",
+      "id": "vocal.eq.parametric",
+      "original_natural_reference_required": false,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "predeclared_supported_sweep_fixtures",
+        "sweep_edge_cases_fixtures",
+        "over_and_sub_ceiling_fixtures",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "target_response_max_error",
+            "stat": "max",
+            "op": "<=",
+            "value": 1,
+            "unit": "dB",
+            "scope": "predeclared_supported_sweep"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "gain_stability",
+            "op": "==",
+            "value": "STABLE_BOUNDED"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C01",
+      "id": "vocal.eq.dynamic",
+      "original_natural_reference_required": false,
+      "original_listening_required": true,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "calibrated_gain_step_fixtures",
+        "sweep_edge_cases_fixtures",
+        "over_and_sub_ceiling_fixtures",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "active_band_gain_target_error",
+            "stat": "measured",
+            "op": "<=",
+            "value": 1,
+            "unit": "dB"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "attack_release_time_error",
+            "stat": "measured",
+            "op": "<=",
+            "value": 20,
+            "unit": "percent",
+            "scope": "specified_time_on_calibrated_steps"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "inactive_band_unintended_change",
+            "op": "<=",
+            "value": 0.5,
+            "unit": "dB"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C01",
+      "id": "vocal.dynamics.compress",
+      "original_natural_reference_required": false,
+      "original_listening_required": true,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "calibrated_gain_step_fixtures",
+        "over_and_sub_ceiling_fixtures",
+        "sweep_edge_cases_fixtures",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "settled_gain_error",
+            "op": "<=",
+            "value": 1,
+            "unit": "dB"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "envelope_time_error",
+            "op": "<=",
+            "value": 20,
+            "unit": "percent",
+            "scope": "target"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "transients",
+            "op": "==",
+            "value": "PROTECTED"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C01",
+      "id": "vocal.dynamics.deess",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "known_sibilant_and_non_sibilant_event_fixtures",
+        "breath_and_phoneme_negative_fixtures",
+        "sweep_edge_cases_fixtures",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "event_precision",
+            "stat": "independent",
+            "op": ">=",
+            "value": 0.8,
+            "unit": "ratio"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "event_recall",
+            "stat": "independent",
+            "op": ">=",
+            "value": 0.8,
+            "unit": "ratio"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "non_sibilant_attenuation",
+            "op": "<=",
+            "value": 1,
+            "unit": "dB"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C01",
+      "id": "audio.limit.truepeak",
+      "original_natural_reference_required": false,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "over_and_sub_ceiling_fixtures",
+        "sweep_edge_cases_fixtures",
+        "oversampled_truepeak_meter_reference_fixtures",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "truepeak_measurement_error",
+            "stat": "independent_4x_oversampled",
+            "measure": "OUTPUT_DBTP",
+            "op": "<=",
+            "value": 0.1,
+            "unit": "dB",
+            "scope": "requested_ceiling_plus_0.1db_not_sample_peak_not_meter_discrepancy"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "over_ceiling_intervention",
+            "op": "==",
+            "value": "POSITIVE_ACTUAL"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "sub_ceiling",
+            "op": "==",
+            "value": "IDENTITY"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "latency",
+            "op": "==",
+            "value": "DOCUMENTED"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C01",
+      "id": "vocal.deplosive",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "plosive_consonant_event_fixtures",
+        "breath_and_phoneme_negative_fixtures",
+        "sweep_edge_cases_fixtures",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "event_precision",
+            "stat": "independent",
+            "op": ">=",
+            "value": 0.8,
+            "unit": "ratio"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "event_recall",
+            "stat": "independent",
+            "op": ">=",
+            "value": 0.8,
+            "unit": "ratio"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "unaffected_low_frequency_consonant_region_loss",
+            "op": "<=",
+            "value": 1,
+            "unit": "dB"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C01",
+      "id": "vocal.breath.control",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "breath_and_phoneme_negative_fixtures",
+        "plosive_consonant_event_fixtures",
+        "sweep_edge_cases_fixtures",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "event_precision",
+            "stat": "independent",
+            "op": ">=",
+            "value": 0.8,
+            "unit": "ratio"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "event_recall",
+            "stat": "independent",
+            "op": ">=",
+            "value": 0.8,
+            "unit": "ratio"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "prescribed_breath_gain_error",
+            "op": "<=",
+            "value": 1,
+            "unit": "dB"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "intentional_breath_phoneme_false_edit",
+            "stat": "negatives",
+            "op": "<=",
+            "value": 5,
+            "unit": "percent"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C02",
+      "id": "audio.defect.detect",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "known_injection_matrix_9_cases_historical",
+        "severe_degradation_boundary_fixtures",
+        "clean_no_change_controls",
+        "identity_no_change_fixtures",
+        "X44_replay",
+        "fixed_AR_and_spectral_interpolation_comparator_pair"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "per_defect_event_precision",
+            "stat": "independent",
+            "op": ">=",
+            "value": 0.8,
+            "unit": "ratio"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "per_defect_event_recall",
+            "stat": "independent",
+            "op": ">=",
+            "value": 0.8,
+            "unit": "ratio"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "clean_false_positive",
+            "stat": "event_opportunities",
+            "op": "<=",
+            "value": 5,
+            "unit": "percent"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C02",
+      "id": "audio.denoise",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "known_injection_matrix_9_cases_historical",
+        "deterministic_noise_clipping_and_click_fixtures",
+        "severe_degradation_boundary_fixtures",
+        "clean_no_change_controls",
+        "identity_no_change_fixtures",
+        "fixed_AR_and_spectral_interpolation_comparator_pair"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "clean_paired_error_energy_improvement_over_degraded",
+            "stat": "independent",
+            "op": ">=",
+            "value": 3,
+            "unit": "dB"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "music_target_preservation",
+            "op": "==",
+            "value": "SCORED_SEPARATELY"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "strata",
+            "op": "==",
+            "value": "STATIONARY_AND_NONSTATIONARY_SEPARATE"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C02",
+      "id": "audio.declip",
+      "original_natural_reference_required": false,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "known_injection_matrix_9_cases_historical",
+        "severe_degradation_boundary_fixtures",
+        "clean_no_change_controls",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "affected_mse_reduction",
+            "stat": "known_injection",
+            "op": ">=",
+            "value": 20,
+            "unit": "percent"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "outside_local_mask",
+            "op": "==",
+            "value": "EXACT_UNTOUCHED_WHEN_LOCAL_MASK_SUPPLIED"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C02",
+      "id": "audio.declick",
+      "original_natural_reference_required": false,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "known_injection_matrix_9_cases_historical",
+        "severe_degradation_boundary_fixtures",
+        "clean_no_change_controls",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "affected_mse_reduction",
+            "stat": "known_short_clicks",
+            "op": ">=",
+            "value": 80,
+            "unit": "percent"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "outside_local_support",
+            "op": "==",
+            "value": "EXACT"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "transient_negatives",
+            "op": "==",
+            "value": "PRESERVED"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C02",
+      "id": "audio.spectral.repair",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "known_injection_matrix_9_cases_historical",
+        "severe_degradation_boundary_fixtures",
+        "clean_no_change_controls",
+        "identity_no_change_fixtures",
+        "oracle_vs_estimated_mask_ablation",
+        "fixed_AR_and_spectral_interpolation_comparator_pair"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "masked_region_error_energy_improvement_vs_degraded",
+            "op": ">=",
+            "value": 3,
+            "unit": "dB",
+            "scope": "declared_clean_scoring_truth"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "observed_bin_consistency",
+            "op": "==",
+            "value": "RESIDUAL_REPORTED"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "outside_authorized_support",
+            "op": "==",
+            "value": "EXACT_WITHIN_DECLARED_RECONSTRUCTION_TOLERANCE"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C03",
+      "id": "vocal.dereverb",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "paired_dry_wet_synthetic_room_fixtures",
+        "leakage_mix_fixtures_with_known_target_and_non_target",
+        "room_mismatch_boundary_fixtures",
+        "frozen_separation_only_reference_output",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "paired_dry_wet_si_sdr_improvement_over_unchanged_wet",
+            "stat": "independent",
+            "op": ">=",
+            "value": 1,
+            "unit": "dB",
+            "scope": "mismatched_or_unknown_room"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "vocal_harm_vs_mature_comparator",
+            "op": "==",
+            "value": "NO_MATERIAL"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C03",
+      "id": "vocal.bleed.remove",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "leakage_mix_fixtures_with_known_target_and_non_target",
+        "room_mismatch_boundary_fixtures",
+        "frozen_separation_only_reference_output",
+        "X45_matched_arithmetic_control",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "independent_bleed_attenuation",
+            "op": ">=",
+            "value": 3,
+            "unit": "dB"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "target_energy_loss_in_protected_support",
+            "op": "<=",
+            "value": 1,
+            "unit": "dB",
+            "scope": "paired_actual_target_non_target_truth"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    },
+    {
+      "family": "C03",
+      "id": "vocal.stem.restore",
+      "original_natural_reference_required": true,
+      "original_listening_required": false,
+      "original_fixture_plan": {
+        "total": 6,
+        "clean_no_change": 2,
+        "adverse_boundary": 2
+      },
+      "original_controls": [
+        "leakage_mix_fixtures_with_known_target_and_non_target",
+        "room_mismatch_boundary_fixtures",
+        "paired_dry_wet_synthetic_room_fixtures",
+        "frozen_separation_only_reference_output",
+        "X45_matched_arithmetic_control",
+        "same_input_bypass_pair",
+        "identity_no_change_fixtures"
+      ],
+      "gates": [
+        {
+          "gate": {
+            "metric": "paired_si_sdr_over_frozen_separation_only",
+            "op": ">=",
+            "value": 1,
+            "unit": "dB"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "target_harm",
+            "op": "==",
+            "value": "NO_MATERIAL"
+          },
+          "classification": "UNCHANGED_WHEN_APPLICABLE_TO_DECLARED_RESEARCH_CLAIM",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        },
+        {
+          "gate": {
+            "metric": "dry_truth",
+            "op": "==",
+            "value": "INDEPENDENT_WITHHELD"
+          },
+          "classification": "REFERENCE_REQUIRED_FOR_RESTORATION_SCORE",
+          "missing_evidence": "NOT_ASSESSED_NEVER_PASS"
+        }
+      ]
+    }
+  ],
+  "unchanged_budgets": {
+    "cpu_threads_max": 2,
+    "memory_mib_max": 1024,
+    "gpu_bytes": 0,
+    "clip_seconds_max": 30,
+    "seconds_per_clip_max": 120,
+    "lane_caps_precedence": {
+      "F06": {
+        "seconds_per_clip_max": 30,
+        "clip_seconds_max": 30
+      },
+      "F07": {
+        "seconds_per_clip_max": 60,
+        "clip_seconds_max": 15
+      },
+      "F09": {
+        "seconds_per_clip_max": 120,
+        "clip_seconds_max": 5
+      },
+      "F10": {
+        "seconds_per_clip_max": 60,
+        "clip_seconds_max": 30
+      }
+    },
+    "record_per_run": [
+      "wall_seconds",
+      "cpu_seconds",
+      "peak_rss_bytes",
+      "input_duration_seconds",
+      "real_time_factor",
+      "latency",
+      "cleanup"
+    ],
+    "mature_route_target": "LTE_1X_REALTIME_ON_LTE_30S_CLIPS",
+    "research_method": "MAY_BE_SLOWER_WITHIN_FROZEN_CAP_NOT_PRODUCTION_QUALIFIED",
+    "a04_disk_writes": "NO_NEW_DISK_OR_AUDIO_WRITES_METADATA_ONLY"
+  },
+  "known_blockers": {
+    "F09": "PR449 independent execution tool-level HOLD; no bypass",
+    "C02": "PR446 independent execution tool-level HOLD; no bypass",
+    "D01": "PR459 integration action blocked; no bypass",
+    "A06": "new research admission contract requires accepted activation and actual lawful path verification; not auto-closed",
+    "F12": "P1-01/02 scoped accepted; P1-03 actual cgroup/metadata evidence retained; live authorization+atomic release HOLD"
+  },
+  "prior_evidence": [
+    "#441/7620740468",
+    "#441/7626630747",
+    "#419/7627822882",
+    "#419/7627970185",
+    "#419/7628102962",
+    "#440/7615195456",
+    "#422/7625007457"
+  ],
+  "review": "required exact-head independent design; no runtime/merge activation yet"
+}
