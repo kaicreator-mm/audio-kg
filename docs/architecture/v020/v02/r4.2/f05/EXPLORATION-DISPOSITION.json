@@ -1,0 +1,415 @@
+{
+  "format": "audio-kg-r42-f05-exploration-disposition/1",
+  "base": "3cdd12000f2c211709e1f1e2745497a09734ba69",
+  "base_tree": "51878437406bed7362051cfd8d19e1c0d487424d",
+  "task_pack": "#412@7613163363",
+  "claim": "#412@7613168534",
+  "scope": "OPTIONAL_METADATA_AND_ACCEPTED_EVIDENCE_ONLY",
+  "source_pins": {
+    "A01": "c3f7d72bd1a7a4ae0dd38f64338e59434e17b4d0",
+    "F01": "315898105b5d7e2e6eb09281ddc1022e429d1bf8",
+    "A04": "e0daec85c8d7209a522d4bbb22e3c7717ab261a5",
+    "F06": "4822208e099025d12c8b1d822f2eaa2aa69aa7d1",
+    "F07": "e4265617c6417f0bde9c5e6a65b7cdc29e343f3b",
+    "F08": "561277dfe572016e826ff5bc10fe64f433c7300d",
+    "F10": "395b3ef026762e9054f74dfbb7e564b5404a08df",
+    "F11": "06931cb4cfbff07b8f598ffd359061e5dc66ed69"
+  },
+  "accepted_evidence": [
+    {
+      "task": "F06",
+      "closure": "#413/7601231998",
+      "finding": "Context 3/4 vs nearest 4/4; one harmful ~100c target, all four contour deltas exceed .5c; no superiority."
+    },
+    {
+      "task": "F07",
+      "closure": "#414/7601433977",
+      "finding": "Reference-conditioned 3/3 paired synthetic improvements; blind HOLD, X41 negative2 and full-bin negative1; no natural identity qualification."
+    },
+    {
+      "task": "F08",
+      "closure": "#415/7612057485",
+      "finding": "Mature bounded repair 5->0 core losses; optional nonselection only; natural phoneme/junction not assessed."
+    },
+    {
+      "task": "F09",
+      "state": "HOLD_UNMERGED",
+      "reference": "#416/7602043397",
+      "finding": "No independent execution, no T3 acceptance; no alternative routing or replacement."
+    },
+    {
+      "task": "F10",
+      "closure": "#417/7602811011",
+      "finding": "Specialized stable SI-SDR gain 8.8072 vs generic9.3986dB; overlap below3dB bleed gate, synthetic fixed-mask only."
+    },
+    {
+      "task": "F11",
+      "closure": "#418/7611218874",
+      "finding": "Rule and bounded constrained optimizer both 2/2 positives; initial RMS failure retained, 53 search trials, no demonstrated frontier demand in scope."
+    }
+  ],
+  "candidate_unit": "vocal.singing.research_edit",
+  "candidate_count": 8,
+  "selected_count": 0,
+  "rows": [
+    {
+      "candidate": "ProSing",
+      "a01_disposition": "DEFER",
+      "assessment": "Paper-level technique conversion, code/weights/data not established; optional D01.",
+      "paper_sources": [
+        {
+          "id": "prosing",
+          "adoption_authority": false,
+          "code_license": "SEPARATE_FROM_PAPER",
+          "code_status": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "runtime": "NOT_RUN",
+          "source": "arXiv abstract search result",
+          "url": "https://arxiv.org/abs/2611.19223",
+          "version": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED"
+        }
+      ],
+      "upstream_sources": [],
+      "route": "DISTINCT_OPTIONAL_STYLE_CONVERSION",
+      "decision": "DEFER_UNMET_DEMAND_AND_RIGHTS_UNESTABLISHED",
+      "trigger": "An explicit rights-qualified request to transfer singing technique while retaining lyrics, melody and singer identity; current F06/F07 local methods cannot satisfy that request.",
+      "comparator": "Same input bypass and separately qualified local pitch/formant/expression edit on same requested attributes",
+      "guard": "Independent target technique annotation, preserve lyrics, timing, identity and non-requested pitch; level-matched blind evaluation; no voice impersonation or training authority.",
+      "selected": false,
+      "runtime_authority": false
+    },
+    {
+      "candidate": "reference-free correction",
+      "a01_disposition": "DEFER",
+      "assessment": "Paper/demo leads; no established runnable author implementation or weights; F06 selects bounded key method.",
+      "paper_sources": [
+        {
+          "id": "rfspc",
+          "adoption_authority": false,
+          "code_license": "SEPARATE_FROM_PAPER",
+          "code_status": "DEMO_ONLY",
+          "data_license": "NOT_ESTABLISHED",
+          "runtime": "NOT_RUN",
+          "source": "prior #404/7586769155; pinned author demo repo and author project page https://dongb001.github.io/RF-SPC/; arXiv direct read failed, version unresolved",
+          "url": "https://arxiv.org/abs/2610.11524",
+          "version": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED"
+        },
+        {
+          "id": "bert_apc",
+          "adoption_authority": false,
+          "code_license": "SEPARATE_FROM_PAPER",
+          "code_status": "DEMO_ONLY",
+          "data_license": "NOT_ESTABLISHED",
+          "runtime": "NOT_RUN",
+          "source": "arXiv abstract, revised 2026-04-28",
+          "url": "https://arxiv.org/abs/2511.20006v3",
+          "version": "v3",
+          "weights_license": "NOT_ESTABLISHED"
+        }
+      ],
+      "upstream_sources": [
+        {
+          "id": "rfspc",
+          "repository": "Dongb001/RF-SPC",
+          "head": "f39a057d14e020a6d6a057a1a39870184f21f61a",
+          "source_license_status": "UNRESOLVED",
+          "dependency_license": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "license_files": [],
+          "runtime": "NOT_RUN",
+          "performance": "NOT_RUN"
+        },
+        {
+          "id": "bert_apc",
+          "repository": "Joshua-1995/BERT-APC-Demo",
+          "head": "0b5a5d3f813c92eea08aad930c63403540bd074f",
+          "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+          "dependency_license": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "license_files": [
+            {
+              "blob_sha": "09b3fbf3a433672822859f55c49a691c43f4d0d5",
+              "first_line": "MIT License",
+              "path": "LICENSE"
+            }
+          ],
+          "runtime": "NOT_RUN",
+          "performance": "NOT_RUN"
+        }
+      ],
+      "route": "F06_CORE",
+      "decision": "REFER_CORE_NO_DUPLICATE",
+      "trigger": "F06 actual DEV failure with natural target reference; use existing F06/F03 gates, not F05/D01.",
+      "comparator": "Nearest, context rule, local same renderer and bypass",
+      "guard": "Correct-note negatives, contour, voicing, consonants; no hidden natural labels in inference.",
+      "selected": false,
+      "runtime_authority": false
+    },
+    {
+      "candidate": "SRF-SVB",
+      "a01_disposition": "DEFER",
+      "assessment": "Paper-level pitch/rhythm beautification; exact runnable code and model rights not established.",
+      "paper_sources": [
+        {
+          "id": "srf",
+          "adoption_authority": false,
+          "code_license": "SEPARATE_FROM_PAPER",
+          "code_status": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "runtime": "NOT_RUN",
+          "source": "arXiv abstract and ISCA proceedings abstract",
+          "url": "https://arxiv.org/abs/2609.25610",
+          "version": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED"
+        }
+      ],
+      "upstream_sources": [],
+      "route": "DISTINCT_OPTIONAL_JOINT_BEAUTIFICATION",
+      "decision": "DEFER_UNMET_JOINT_OBJECTIVE_AND_RIGHTS_UNESTABLISHED",
+      "trigger": "Separately qualified B01/B03 combination fails a predeclared joint pitch/rhythm request despite safe individual routes, on admitted DEV.",
+      "comparator": "Same-source sequential B01/B03, identical explicit target information and bypass",
+      "guard": "Exact timeline/lyrics, independent pitch/rhythm target, vibrato and consonants, no unwanted alteration; blind listening.",
+      "selected": false,
+      "runtime_authority": false
+    },
+    {
+      "candidate": "MeloDISinger",
+      "a01_disposition": "DEFER",
+      "assessment": "Paper-level lyric infilling, different goal from pitch correction; exact model rights unresolved.",
+      "paper_sources": [
+        {
+          "id": "melo",
+          "adoption_authority": false,
+          "code_license": "SEPARATE_FROM_PAPER",
+          "code_status": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "runtime": "NOT_RUN",
+          "source": "arXiv and ISCA proceedings abstracts",
+          "url": "https://arxiv.org/abs/2606.30580",
+          "version": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED"
+        }
+      ],
+      "upstream_sources": [],
+      "route": "DISTINCT_OPTIONAL_LYRIC_INFILL",
+      "decision": "DEFER_OUTSIDE_CURRENT_EDIT_SCOPE_AND_RIGHTS_UNESTABLISHED",
+      "trigger": "Owner explicitly adds lyric infill/creative replacement objective; do not mistake existing audio repair for lyric generation.",
+      "comparator": "Identity outside requested masked interval; explicitly authorized conventional edit or splice with same provided lyric target",
+      "guard": "Independent lyric correctness, singer identity, timing, boundary and rights; no training or model acquisition without new authorization.",
+      "selected": false,
+      "runtime_authority": false
+    },
+    {
+      "candidate": "pitch-shift restoration",
+      "a01_disposition": "DEFER",
+      "assessment": "Paper describes shallow diffusion restoration; no runnable author implementation/weight rights established.",
+      "paper_sources": [
+        {
+          "id": "pitch_restore",
+          "adoption_authority": false,
+          "code_license": "SEPARATE_FROM_PAPER",
+          "code_status": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "runtime": "NOT_RUN",
+          "source": "arXiv abstract",
+          "url": "https://arxiv.org/abs/2601.10345v1",
+          "version": "v1",
+          "weights_license": "NOT_ESTABLISHED"
+        }
+      ],
+      "upstream_sources": [
+        {
+          "id": "world",
+          "repository": "mmorise/World",
+          "head": "c794856b537758a3d300757db2e5e31685a822c2",
+          "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+          "dependency_license": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "license_files": [
+            {
+              "blob_sha": "1c12e7699545c3f2a4340f339664c6925de4d634",
+              "first_line": "/* ----------------------------------------------------------------- */",
+              "path": "LICENSE.txt"
+            }
+          ],
+          "runtime": "NOT_RUN",
+          "performance": "NOT_RUN"
+        }
+      ],
+      "route": "F07_CORE",
+      "decision": "REFER_CORE_NO_DUPLICATE",
+      "trigger": "Independently referenced F07 restoration residual or blind-route need; existing blind HOLD not bypassed.",
+      "comparator": "Equal-information X41, full-bin and harmonic F07 routes, bypass",
+      "guard": "Separate restoration from formant warp, independent formant/phoneme/identity and listening.",
+      "selected": false,
+      "runtime_authority": false
+    },
+    {
+      "candidate": "SonicMaster",
+      "a01_disposition": "DEFER",
+      "assessment": "Unified restoration/mastering research; source and paper identified, checkpoints/data/rights not qualified.",
+      "paper_sources": [
+        {
+          "id": "sonicmaster",
+          "adoption_authority": false,
+          "code_license": "SEPARATE_FROM_PAPER",
+          "code_status": "SOURCE_REPO_PINNED",
+          "data_license": "NOT_ESTABLISHED",
+          "runtime": "NOT_RUN",
+          "source": "primary proceedings abstract and source repository",
+          "url": "https://proceedings.mlr.press/v306/melechovsky26a.html",
+          "version": "PMLR v306 proceedings",
+          "weights_license": "NOT_ESTABLISHED"
+        }
+      ],
+      "upstream_sources": [
+        {
+          "id": "sonicmaster",
+          "repository": "AMAAI-Lab/SonicMaster",
+          "head": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+          "dependency_license": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "license_files": [
+            {
+              "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+              "first_line": "                                 Apache License",
+              "path": "LICENSE"
+            }
+          ],
+          "runtime": "NOT_RUN",
+          "performance": "NOT_RUN"
+        }
+      ],
+      "route": "F09_F10_CORE_AND_R5_DISTINCT_MASTERING",
+      "decision": "DEFER_MODEL_RIGHTS_AND_DISTINCT_NEED_UNESTABLISHED",
+      "trigger": "An admitted same-input repair/restoration objective remains unmet after C02/C03 and F09/F10; route to those owners, or a separately authorized R5 mastering objective outside this revision.",
+      "comparator": "Applicable mature repair/recovery chain and bypass with equal input information",
+      "guard": "Independent defect/target preservation, loudness/peak, no invented content, no automatic adoption; checkpoint and data rights required.",
+      "selected": false,
+      "runtime_authority": false
+    },
+    {
+      "candidate": "DDSP",
+      "a01_disposition": "DEFER",
+      "assessment": "Concrete differentiable core/effects/synthesis source; training and parameter quality not authorized.",
+      "paper_sources": [],
+      "upstream_sources": [
+        {
+          "id": "ddsp",
+          "repository": "magenta/ddsp",
+          "head": "676aa9d8016e9b0e962d02cb9133081439e4a435",
+          "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+          "dependency_license": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "license_files": [
+            {
+              "blob_sha": "85a98a45eb09114bae531bf26fce12303d9f91c7",
+              "first_line": "Copyright 2019 Google LLC.",
+              "path": "LICENSE"
+            }
+          ],
+          "runtime": "NOT_RUN",
+          "performance": "NOT_RUN"
+        }
+      ],
+      "route": "F11_PARAMETER_OR_DISTINCT_OPTIONAL_SYNTHESIS",
+      "decision": "DEFER_PARAMETER_NO_DEMAND_AND_SYNTHESIS_OUT_OF_SCOPE",
+      "trigger": "F11 measurable unmet mature parameter objective or separate explicitly requested synthesis capability; synthesis not equivalent to editing.",
+      "comparator": "Same admitted deterministic effect with direct rule, bounded search, bypass; synthesis requires separate benchmark",
+      "guard": "Waveform/shape, RMS/dynamics/peak, cost and source identity; no new training rights.",
+      "selected": false,
+      "runtime_authority": false
+    },
+    {
+      "candidate": "dasp",
+      "a01_disposition": "DEFER",
+      "assessment": "Concrete differentiable effect code; optional F11, runtime and parameter inference benefit not established.",
+      "paper_sources": [],
+      "upstream_sources": [
+        {
+          "id": "dasp",
+          "repository": "csteinmetz1/dasp-pytorch",
+          "head": "c9ae0126e1c441979b93995da061503a0abdceff",
+          "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+          "dependency_license": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "license_files": [
+            {
+              "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+              "first_line": "                                 Apache License",
+              "path": "LICENSE"
+            }
+          ],
+          "runtime": "NOT_RUN",
+          "performance": "NOT_RUN"
+        },
+        {
+          "id": "ddsp",
+          "repository": "magenta/ddsp",
+          "head": "676aa9d8016e9b0e962d02cb9133081439e4a435",
+          "source_license_status": "PINNED_LICENSE_FILES_REQUIRES_TERMS_AND_DEPENDENCY_REVIEW",
+          "dependency_license": "UNRESOLVED",
+          "weights_license": "NOT_ESTABLISHED",
+          "data_license": "NOT_ESTABLISHED",
+          "license_files": [
+            {
+              "blob_sha": "85a98a45eb09114bae531bf26fce12303d9f91c7",
+              "first_line": "Copyright 2019 Google LLC.",
+              "path": "LICENSE"
+            }
+          ],
+          "runtime": "NOT_RUN",
+          "performance": "NOT_RUN"
+        }
+      ],
+      "route": "F11_OPTIONAL",
+      "decision": "REFER_F11_DEFER_NO_DUPLICATE",
+      "trigger": "F11 admitted unmet effect parameter objective after deterministic rule and constrained search.",
+      "comparator": "Same effect and same explicit target, rule and bounded numerical search",
+      "guard": "Fixed shape/RMS/peak/dynamic gates and resource comparison, dependency license and change admission.",
+      "selected": false,
+      "runtime_authority": false
+    }
+  ],
+  "other_optional_units": "C04 owns reference EQ, reverb, saturation and midside; no F05 implementation or disposition of those native obligations.",
+  "disposition": "NO_NEW_OPTIONAL_FRONTIER_SELECTED",
+  "priority": "Core F06/F07/F09/F10, F02/F03/F04 and A05/A06/D03 remain mandatory and independently gated; D01 consumes F05 but retains own separate node; F14 tracking distinct.",
+  "budget": {
+    "current": {
+      "dsp_runs": 0,
+      "model_runs": 0,
+      "downloads": 0,
+      "gpu_bytes": 0,
+      "training": false,
+      "provider_calls": 0
+    },
+    "proposed_future_source_free_cpu_first_slice": {
+      "max_fixed_clips": 6,
+      "max_clip_seconds": 5,
+      "max_threads": 1,
+      "max_memory_mib": 1024,
+      "max_seconds_per_clip": 120,
+      "gpu_bytes": 0,
+      "training": false,
+      "provider_calls": 0,
+      "authority": false,
+      "applicability": "Only separately admitted feasible CPU method; model-only proposals require separate license/feasibility and budget. Not a cap change for any mandatory lane."
+    }
+  },
+  "future_gate": "Explicit unmet objective and rights, independently frozen same-input comparator/controls/metrics and budget, exact source/dependency/weights/data/runtime qualification, independent change admission F01-F04, retain negative results and abstention; no automatic adoption.",
+  "new_experiments": 0,
+  "T3": "NOT_RUN",
+  "T4": "NOT_RUN",
+  "T5": "NOT_QUALIFIED",
+  "production_adoption": false,
+  "execution_authority": false
+}
