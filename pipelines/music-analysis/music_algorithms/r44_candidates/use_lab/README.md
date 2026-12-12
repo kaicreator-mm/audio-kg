@@ -47,3 +47,7 @@ Run `python quality.py verify` and `python -m unittest -v test_quality` from thi
 ## Use pass 4 — time-varying mix budget
 
 `temporal_budget.py run|verify` compares constant and bounded piecewise-linear band gains on six generated scenes. `temporal_index.py query temporal-budget|shared-preparation` exposes actual retention, modulation costs and exact shared-preparation evidence. Use the constant route when strict modulation protection is required; no universal winner. See `TEMPORAL-EXPERIENCE.md`. This remains an isolated generated-fixture lab, not a real-source dispatcher.
+
+## Use pass 5 — guarded pitch and envelope compensation
+
+`python vocal_timbre.py run|verify` uses six generated two-note phrases and compares pitch-only with explicit model-based local compensation. `vocal_timbre_index.py query pitch-envelope|support|shared-profile` returns evidence-bound advice, not execution authority. See [VOCAL-TIMBRE-EXPERIENCE.md](VOCAL-TIMBRE-EXPERIENCE.md). Known stationary harmonic/AR model only; mismatch, gain cap and pitch refusal remain explicit. `vocal_timbre_benchmark.py` measures shared observed-window design, not a full pipeline. No natural-song processing or new catalog candidate IDs.

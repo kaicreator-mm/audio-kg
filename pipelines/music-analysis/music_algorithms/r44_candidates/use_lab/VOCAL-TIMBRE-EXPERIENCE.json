@@ -1,0 +1,33 @@
+{
+  "format": "audio-kg-r44-vocal-timbre-experience/1",
+  "receipt_sha256": "c0e3295e032afda9c72e729f6a9c953ac4e7192761d08ddb7461838848841112",
+  "entries": {
+    "pitch-envelope": {
+      "rule": "For supplied stationary voiced spans and an explicit excitation/filter hypothesis, compare source harmonic shape in two disjoint observed windows before applying the shifted-envelope compensation to the pitch-rendered interior. Retain pitch-only on unsupported model, cap or final guard; retain original if pitch itself refuses.",
+      "limitations": "Matching synthetic magnitude-only model, supplied F0 and excitation; no blind vocal identity, true natural formant or phoneme accuracy; phase is not restored to a physical filter response; hidden/model-equivalent alternatives remain unidentifiable. Fades excluded from interior RMSE.",
+      "cases": [
+        "vocal-timbre-0",
+        "vocal-timbre-1",
+        "vocal-timbre-2",
+        "vocal-timbre-3",
+        "vocal-timbre-4",
+        "vocal-timbre-5"
+      ],
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "support": {
+      "rule": "Crop the settled interior after pitch fade; apply envelope compensation there with another bounded fade, then check actual exterior PCM at both stages and report edit derivative separately.",
+      "limitations": "Exact exterior does not imply unchanged interior phase, seamless perception or arbitrary downstream protection.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "shared-profile": {
+      "rule": "When observed windows have the same length and F0 basis, share the matrix factorization with independent right-hand sides, not a joint shared coefficient fit.",
+      "limitations": "Kernel measurement only; no end-to-end or all-hardware guarantee.",
+      "performance_sha256": "1c8ed6b6cf598af82c5c6c5d6cd8a0668527ac6cb2ddcdb25dc34df9a5768aea",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    }
+  }
+}
