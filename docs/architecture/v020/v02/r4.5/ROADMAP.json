@@ -1,0 +1,196 @@
+{
+  "format": "audio-kg-r45-roadmap-proposal/1",
+  "status": "ADVISORY_PRE_PRODUCT_FREEZE_NOT_TASK_DAG",
+  "planning_issue": 482,
+  "authority": false,
+  "source": "d1ae189bc7ccb7cc4323c84aeb74cae2804ad7a4",
+  "notes": [
+    "No task issues, claims, native dependency or dispatch are created here.",
+    "V01–V07 and G01 are independent optional/conditional consumers of O01; I01 consumes actual admitted outputs per song, not global V completion. Later frozen Task DAG must model selected per-song route prerequisites explicitly; absent route is not consumed.",
+    "E02 new batch has separate rights, evaluation and actual use admission; A01 is the inherited source contract, not approval for additional songs.",
+    "Z01 scope must account for every planned core obligation and apply original gates; this advisory edge list does not waive conditional gates or grant closure."
+  ],
+  "tasks": [
+    {
+      "id": "R00",
+      "priority": "P0",
+      "title": "精确源继承及实际路线准入",
+      "depends_on": [],
+      "acceptance": "绑定 R4.4 accepted research，按适用原 gate 取得可执行路线；未准入不执行",
+      "execution_authority": false
+    },
+    {
+      "id": "A01",
+      "priority": "P0",
+      "title": "5首 AI 音乐真实素材及权利合同",
+      "depends_on": [],
+      "acceptance": "合法固定来源、分轨与用途、时钟和预算；不得自行扩权",
+      "execution_authority": false
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "title": "评价基线与盲听合同",
+      "depends_on": [],
+      "acceptance": "冻结同源 A/B、N/E/H 意图、盲码与响度匹配、听者及独立集",
+      "execution_authority": false
+    },
+    {
+      "id": "O01",
+      "priority": "P0",
+      "title": "真实素材观察与段落/乐句/音符证据",
+      "depends_on": [
+        "R00",
+        "A01"
+      ],
+      "acceptance": "仅有合法源及适用准入才实际观测；未知弃权",
+      "execution_authority": false
+    },
+    {
+      "id": "G01",
+      "priority": "P1",
+      "title": "Gemini/LLM 表现意图与证据反馈",
+      "depends_on": [
+        "O01"
+      ],
+      "acceptance": "按 R2 当前授权；每条建议有证据与目标；可选，不阻塞纯确定性",
+      "execution_authority": false
+    },
+    {
+      "id": "V01",
+      "priority": "P0",
+      "title": "音高与演唱自然化",
+      "depends_on": [
+        "O01",
+        "A02"
+      ],
+      "acceptance": "现有表达/修音/局部保护路线实际对照",
+      "execution_authority": false
+    },
+    {
+      "id": "V02",
+      "priority": "P0",
+      "title": "共振峰、音色与声线保持",
+      "depends_on": [
+        "O01",
+        "A02"
+      ],
+      "acceptance": "现有 P02 与补偿；模型失配拒绝",
+      "execution_authority": false
+    },
+    {
+      "id": "V03",
+      "priority": "P0",
+      "title": "乐句情感、重音与动态",
+      "depends_on": [
+        "O01",
+        "A02"
+      ],
+      "acceptance": "曲风语言依赖、局部动态、呼吸保持",
+      "execution_authority": false
+    },
+    {
+      "id": "V04",
+      "priority": "P0",
+      "title": "微时序律动及瞬态",
+      "depends_on": [
+        "O01",
+        "A02"
+      ],
+      "acceptance": "跨阶段时钟与非均匀锚点",
+      "execution_authority": false
+    },
+    {
+      "id": "V05",
+      "priority": "P0",
+      "title": "Hook及乐段反差",
+      "depends_on": [
+        "O01",
+        "A02"
+      ],
+      "acceptance": "副歌/高潮关键区对照与整曲听评",
+      "execution_authority": false
+    },
+    {
+      "id": "V06",
+      "priority": "P0",
+      "title": "智能混音与声音空间",
+      "depends_on": [
+        "O01",
+        "A02"
+      ],
+      "acceptance": "现有频谱避让、时变预算、联动和文件链",
+      "execution_authority": false
+    },
+    {
+      "id": "V07",
+      "priority": "P1",
+      "title": "实际AI伪影有限修复",
+      "depends_on": [
+        "O01",
+        "A02"
+      ],
+      "acceptance": "局部诊断修复，按需启用；不要求P06",
+      "execution_authority": false
+    },
+    {
+      "id": "I01",
+      "priority": "P0",
+      "title": "N/E/H 实际可执行组合",
+      "depends_on": [
+        "O01",
+        "A02"
+      ],
+      "acceptance": "按每首适用已准入 V 路线构造；不等待全部V/G；保留未适用/失败",
+      "execution_authority": false
+    },
+    {
+      "id": "E01",
+      "priority": "P0",
+      "title": "首批5首实际对照与听评",
+      "depends_on": [
+        "I01",
+        "A01",
+        "A02"
+      ],
+      "acceptance": "匹配响度和盲听、失败分母保留；无听评不通过质量",
+      "execution_authority": false
+    },
+    {
+      "id": "X01",
+      "priority": "P0",
+      "title": "实际反馈和最有价值缺口整改",
+      "depends_on": [
+        "E01"
+      ],
+      "acceptance": "1–3项按证据优化、只复验受影响项、经验化；未发现则有据NO_CHANGE",
+      "execution_authority": false
+    },
+    {
+      "id": "E02",
+      "priority": "P0",
+      "title": "后续20首规模实际验证",
+      "depends_on": [
+        "X01",
+        "A01",
+        "A02"
+      ],
+      "acceptance": "另行冻结素材与授权，按歌曲族分离验证；不复用锁定旧集",
+      "execution_authority": false
+    },
+    {
+      "id": "Z01",
+      "priority": "P0",
+      "title": "R4.5 综合限定验收与正式采用边界",
+      "depends_on": [
+        "E02"
+      ],
+      "acceptance": "完整范围/独立质量证据；适用所有既有门槛，未完成V及P06义务如实处置，不豁免",
+      "execution_authority": false
+    }
+  ],
+  "stats": {
+    "nodes": 17,
+    "edges": 27
+  }
+}

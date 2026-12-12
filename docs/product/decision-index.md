@@ -1,5 +1,9 @@
 # 已讨论决策与研究结论索引
 
+## V02-R4.5 产品方向（DRAFT，尚未 Product Freeze）
+
+Owner 指定 AI Music Expressiveness & Humanization；[规划 #482](https://github.com/kaicreator-mm/audio-kg/issues/482)，[L1](../architecture/v020/v02/r4.5/L1-PRODUCT-EVIDENCE.md)、[PRD 候选](../architecture/v020/v02/r4.5/PRD.md)、[评价提案](../architecture/v020/v02/r4.5/EVALUATION-PROPOSAL.md)、[继承边界](../architecture/v020/v02/r4.5/INHERITANCE.md)、[非执行路线](../architecture/v020/v02/r4.5/ROADMAP.md)。已接受 R4.4 研究 handoff 保持原范围，不授予正式激活或真实素材处理；待独立产品审核、Owner exact freeze 后进入 L2 和正式 DAG。
+
 状态 DRAFT planning authority index，2026-11-26，Issue #1/#3。为跨对话 Agent/LLM 恢复工作提供入口，不是第二事实源；具体约束以链接文档为准，历史方案以 Git history 为准。本索引按用户确认与研究建议分别记录，未完成 L1/L2 freeze。
 
 ## V02-R2 双向协同进化（冻结候选，未激活）
