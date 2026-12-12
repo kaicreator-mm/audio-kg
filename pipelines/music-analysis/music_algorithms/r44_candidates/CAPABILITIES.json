@@ -6924,6 +6924,565 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p04.mix_gain_fit",
+      "unit": "audio.mix.gain",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.mix_gain_fit",
+      "parameter_bounds": {
+        "stems": "2..8 aligned mono",
+        "split": [
+          0.3,
+          0.8
+        ],
+        "max_gain": [
+          0.1,
+          4
+        ]
+      },
+      "input": "explicit aligned mono sources and target; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Independent per-stem level adjustment cannot model correlated source contributions.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status RENDERED; evidence rows/mix_gain_fit, negative/mix_gain_fit. Not quality.",
+      "limitations": "Bounded joint LS; refusal first stem not target; collinear/holdout mismatch refuses. No mix aesthetics.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.priority_peak_mix",
+      "unit": "audio.mix.priority",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.priority_peak_mix",
+      "parameter_bounds": {
+        "ceiling": [
+          0.1,
+          0.99
+        ],
+        "block": [
+          120,
+          4800
+        ]
+      },
+      "input": "aligned mono/stereo foreground and background; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Ordinary bus limiter changes foreground; RMS budget differs.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status RENDERED; evidence rows/priority_peak_mix, negative/priority_peak_mix. Not quality.",
+      "limitations": "Nonnegative feasible peak gain per block; over-limit foreground refuses, discontinuities; sample peak only.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.priority_energy_mix",
+      "unit": "audio.mix.priority",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.priority_energy_mix",
+      "parameter_bounds": {
+        "rms_limit": [
+          0.01,
+          0.8
+        ],
+        "block": [
+          120,
+          9600
+        ]
+      },
+      "input": "aligned mono/stereo foreground and background; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Sample peak mix not same constraint.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status RENDERED; evidence rows/priority_energy_mix, negative/priority_energy_mix. Not quality.",
+      "limitations": "Quadratic cross-term RMS budget, not peak; over-limit foreground refuses; block transitions.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.spectral_carve",
+      "unit": "audio.mix.masking",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.spectral_carve",
+      "parameter_bounds": {
+        "ratio": [
+          0.1,
+          4
+        ],
+        "max_cut_db": [
+          1,
+          24
+        ],
+        "frame": [
+          256,
+          512,
+          1024,
+          2048
+        ]
+      },
+      "input": "aligned mono source and explicit key; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Existing dynamic EQ uses band thresholds; per-bin key and target energy law here.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status RENDERED; evidence rows/spectral_carve, negative/spectral_carve. Not quality.",
+      "limitations": "Centered STFT ratio attenuation; wrong key removes wanted content; not source separation.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.stereo_correlation_guard",
+      "unit": "audio.stereo.width",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.stereo_correlation_guard",
+      "parameter_bounds": {
+        "target": [
+          0,
+          0.95
+        ],
+        "block": [
+          120,
+          9600
+        ]
+      },
+      "input": "stereo; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Static width and fixed band width do not adapt to observed power.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 2 channel(s), status RENDERED; evidence rows/stereo_correlation_guard, negative/stereo_correlation_guard. Not quality.",
+      "limitations": "Per-block side/mid energy constraint; normalized cross-power surrogate, not Pearson; side-only refuses; discontinuities.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.itd_ild_pan",
+      "unit": "audio.stereo.pan",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.itd_ild_pan",
+      "parameter_bounds": {
+        "pan": [
+          -1,
+          1
+        ],
+        "max_delay": [
+          1,
+          48
+        ],
+        "ild_db": [
+          0,
+          18
+        ]
+      },
+      "input": "mono to stereo; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Scalar equal-power pan lacks delay cue.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 2 channel(s), status RENDERED; evidence rows/itd_ild_pan, negative/itd_ild_pan. Not quality.",
+      "limitations": "Interaural delay and level, crop, mono cancellation; no HRTF.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.band_pan",
+      "unit": "audio.stereo.pan",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.band_pan",
+      "parameter_bounds": {
+        "cutoff": [
+          150,
+          8000
+        ],
+        "low_pan": [
+          -1,
+          1
+        ],
+        "high_pan": [
+          -1,
+          1
+        ]
+      },
+      "input": "mono to stereo; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Scalar fullband pan and stereo balance.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 2 channel(s), status RENDERED; evidence rows/band_pan, negative/band_pan. Not quality.",
+      "limitations": "Complementary centered FIR spatial positions; crossover and edge behavior.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.moving_pan",
+      "unit": "audio.stereo.pan",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.moving_pan",
+      "parameter_bounds": {
+        "knots": "2..128 ordered integer full-span frames",
+        "positions": [
+          -1,
+          1
+        ]
+      },
+      "input": "mono to stereo; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Existing scalar pan only; dynamic geometry is distinct use route.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 2 channel(s), status RENDERED; evidence rows/moving_pan, negative/moving_pan. Not quality.",
+      "limitations": "Continuous position curve, equal-power family extension, mono level varies; not new equal-power primitive.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.principal_mono",
+      "unit": "audio.stereo.downmix",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.principal_mono",
+      "parameter_bounds": {
+        "axis": "dominant uncentered covariance; ambiguity refuses"
+      },
+      "input": "stereo to mono; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Ordinary average may cancel antiphase; neither preserves all content.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status RENDERED; evidence rows/principal_mono, negative/principal_mono. Not quality.",
+      "limitations": "Dominant eigenvector projection, loses quiet independent content; sign anchored, output shape changes.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.covariance_color",
+      "unit": "audio.stereo.color",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.covariance_color",
+      "parameter_bounds": {
+        "max_gain": [
+          1,
+          4
+        ]
+      },
+      "input": "same-frame stereo and explicit stereo reference; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Static width/balance vs full 2x2 covariance target.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 2 channel(s), status RENDERED; evidence rows/covariance_color, negative/covariance_color. Not quality.",
+      "limitations": "SPD covariance transport, conditioning and gain checks; not time-domain identity or phase proof.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.stereo_matrix_room",
+      "unit": "vocal.space.reverb",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.stereo_matrix_room",
+      "parameter_bounds": {
+        "ir": "2x2 output/input, 2..24000 taps, per-output L1<=3",
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "input": "stereo; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Existing shared mono IR does not model cross-channel paths.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 2 channel(s), status RENDERED; evidence rows/stereo_matrix_room, negative/stereo_matrix_room. Not quality.",
+      "limitations": "MIMO convolution routing extends shared IR, not new convolution primitive; tail cropped.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.channel_vocoder",
+      "unit": "vocal.timbre.color",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.channel_vocoder",
+      "parameter_bounds": {
+        "bands": "3..12 ordered edges 80..12000 Hz, spacing >=80",
+        "smooth_ms": [
+          5,
+          100
+        ]
+      },
+      "input": "aligned mono carrier and modulator; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "LPC residual matching and ordinary EQ differ.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status RENDERED; evidence rows/channel_vocoder, negative/channel_vocoder. Not quality.",
+      "limitations": "Causal filterbank envelope cross synthesis; intentional generated timbre, not restoration or intelligibility.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.subharmonic_layer",
+      "unit": "vocal.timbre.color",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.subharmonic_layer",
+      "parameter_bounds": {
+        "f0": "per-sample supplied 50..1000 Hz",
+        "amount": [
+          0,
+          0.5
+        ]
+      },
+      "input": "mono + explicit F0; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Harmonic exciter adds higher nonlinear components.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status RENDERED; evidence rows/subharmonic_layer, negative/subharmonic_layer. Not quality.",
+      "limitations": "Synthesized half-frequency oscillator, wrong F0 creates wrong tone, no source-bound F0 proof.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.granular_texture",
+      "unit": "audio.space.texture",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.granular_texture",
+      "parameter_bounds": {
+        "grain": [
+          240,
+          4800
+        ],
+        "hop": "grain/4..grain",
+        "starts": "2..2000 bounded integer source starts"
+      },
+      "input": "mono; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Periodic granular pitch and WSOLA target preservation differ.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status RENDERED; evidence rows/granular_texture, negative/granular_texture. Not quality.",
+      "limitations": "Explicit grain order and weighted OLA, uncovered frames zero; creative, not natural time stretch.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.phase_diffuse",
+      "unit": "audio.space.texture",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.phase_diffuse",
+      "parameter_bounds": {
+        "amount": [
+          0,
+          1
+        ],
+        "seed": [
+          0,
+          4294967295
+        ]
+      },
+      "input": "mono; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Causal allpass/phaser has different transfer and locality.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status RENDERED; evidence rows/phase_diffuse, negative/phase_diffuse. Not quality.",
+      "limitations": "Whole-clip FFT seeded phase perturbation, circular timing/attacks changed; same magnitude not same waveform.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.spectral_freeze",
+      "unit": "audio.space.texture",
+      "lane": "P04",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.spectral_freeze",
+      "parameter_bounds": {
+        "frame": [
+          512,
+          1024,
+          2048,
+          4096
+        ],
+        "start": "integer frame start <=N-frame"
+      },
+      "input": "mono; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "comparator": "Time stretch tracks changing frames; this deliberately freezes one spectrum.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status RENDERED; evidence rows/spectral_freeze, negative/spectral_freeze. Not quality.",
+      "limitations": "One window spectrum repeated by bin-phase advance, creative sustain; off-bin coloration/startup fade.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p01.harmonic_chroma",
+      "unit": "music.harmony.observe",
+      "lane": "P01",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.harmonic_chroma",
+      "parameter_bounds": {
+        "low": [
+          50,
+          500
+        ],
+        "high": "low+100..10000 Hz"
+      },
+      "input": "mono; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Read-only observation; exact PCM copy",
+      "comparator": "F0 track is monophonic; pitch class peaks support separate harmony hypotheses.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status OBSERVED; evidence rows/harmonic_chroma, negative/harmonic_chroma. Not quality.",
+      "limitations": "Peak-energy chroma, harmonic bias and no temporal context; observation only.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p01.tuning_offset",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.tuning_offset",
+      "parameter_bounds": {
+        "frequencies": "3..10000 supplied 50..5000 Hz",
+        "weights": "same length [0,1]"
+      },
+      "input": "PCM + explicit frequency observations; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Read-only observation; exact PCM copy",
+      "comparator": "Per-note correction/robust drift not global tuning phase.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status OBSERVED; evidence rows/tuning_offset, negative/tuning_offset. Not quality.",
+      "limitations": "Weighted circular tuning modulo semitone; ambiguous concentration refuses; supplied observations not bound to source.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p01.chord_template",
+      "unit": "music.harmony.observe",
+      "lane": "P01",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.chord_template",
+      "parameter_bounds": {
+        "chroma": "12 supplied entries [0,1]",
+        "min_margin": [
+          0.01,
+          0.5
+        ]
+      },
+      "input": "PCM + explicit chroma; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Read-only observation; exact PCM copy",
+      "comparator": "Chroma is feature not chord classification; no full harmony qualification.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status OBSERVED; evidence rows/chord_template, negative/chord_template. Not quality.",
+      "limitations": "24 triad hypotheses, cosine + margin; ambiguous refuses; no temporal context or source binding.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.swing_targets",
+      "unit": "vocal.timing.observe",
+      "lane": "P03",
+      "folder": "p04_p01_mixcraft",
+      "source": "p04_p01_mixcraft/mixcraft.py",
+      "source_sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae",
+      "python_entrypoint": "mixcraft.swing_targets",
+      "parameter_bounds": {
+        "beats": "2..128 ordered integer frames",
+        "onsets": "1..256 ordered integer frames",
+        "ratio": [
+          0.5,
+          0.8
+        ],
+        "max_shift": [
+          1,
+          4800
+        ]
+      },
+      "input": "PCM + explicit beat/onset grids; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "output_geometry": "Read-only observation; exact PCM copy",
+      "comparator": "Timing observation and anchor interpolation are separate.",
+      "synthetic_observation": "Actual generated control: 24000 frames, 1 channel(s), status OBSERVED; evidence rows/swing_targets, negative/swing_targets. Not quality.",
+      "limitations": "Bounded swing target proposal; collisions/shift limit refuse, no rendering.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p01_mixcraft/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

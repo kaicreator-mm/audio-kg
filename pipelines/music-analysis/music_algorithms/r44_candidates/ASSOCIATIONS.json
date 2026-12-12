@@ -1,10 +1,10 @@
 {
   "format": "audio-kg-r44-associations/1",
-  "source_head": "e6a28bc990058161688e19d35908bb4b5f7d10fd",
-  "scope": "228 offline candidates; read-only association metadata, no ACU registration",
+  "source_head": "17122e05bbd6bbb05a409efc518025373de9b5c7",
+  "scope": "248 offline candidates; read-only association metadata, no ACU registration",
   "catalog": {
     "path": "CAPABILITIES.json",
-    "sha256": "4f59cd810372cd7ed7d501b2e2f5055233dbfbf2ed9f13a4d6f1c2807aef4ce3"
+    "sha256": "8ebd794d9a4dc4dea8992cb3e07c98e56d7c9d093a2d89e1ea0851dad9609aab"
   },
   "execution_authority": false,
   "candidates": [
@@ -4964,7 +4964,8 @@
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "generator F0 hypotheses; no historical replay",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -5493,7 +5494,8 @@
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "historical three-window YIN and explicit sieve; no matched natural replay",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -5592,7 +5594,8 @@
         "p03.beat_phase",
         "p03.beat_path",
         "p03.whitened_flux",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "same-law scalar FFT, not historical transient detector replay",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -5787,7 +5790,8 @@
       "limitations": "Anti-phase content removed at width=0; overflow abstains; no perceptual or mono compatibility guarantee.",
       "alternatives_same_unit": [
         "p04.bass_stereo_width",
-        "p04.stereo_allpass_decorrelate"
+        "p04.stereo_allpass_decorrelate",
+        "p04.stereo_correlation_guard"
       ],
       "historical_comparator": "explicit mid-side algebra; no historic replay",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -5993,7 +5997,8 @@
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "explicit generator known note run geometry",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -6536,7 +6541,8 @@
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "independent per-frame max confidence; scalar DP recurrence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -7575,7 +7581,8 @@
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "generator track and linear trend residual",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -7775,7 +7782,8 @@
       "limitations": "Wanted antiphase bass lost; centered support and range refusal.",
       "alternatives_same_unit": [
         "p04.mid_side_width",
-        "p04.stereo_allpass_decorrelate"
+        "p04.stereo_allpass_decorrelate",
+        "p04.stereo_correlation_guard"
       ],
       "historical_comparator": "same-input bypass and mid/side projection",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -8662,7 +8670,8 @@
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "known supplied linear track with outlier",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -8785,7 +8794,8 @@
         "p03.beat_phase",
         "p03.beat_path",
         "p03.whitened_flux",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "diagonal path cost and same-law scalar recurrence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -9224,7 +9234,8 @@
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "known synthetic F0; sparse tone refusal",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -9541,7 +9552,8 @@
         "p03.beat_phase",
         "p03.beat_path",
         "p03.whitened_flux",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "known shifted envelope; flat control",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -9635,7 +9647,11 @@
       "usage": "Explicit equal-power mono panning; no inferred placement.",
       "composition_boundary": "Before stereo dynamics; recheck geometry, downmix and peak.",
       "limitations": "Center mono sum +3.01dB; explicit downmix and spatial intent.",
-      "alternatives_same_unit": [],
+      "alternatives_same_unit": [
+        "p04.itd_ild_pan",
+        "p04.band_pan",
+        "p04.moving_pan"
+      ],
       "historical_comparator": "analytic squared-sum",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
       "execution_authority": false,
@@ -10487,7 +10503,8 @@
         "p03.beat_phase",
         "p03.beat_path",
         "p03.whitened_flux",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "known generator onset",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -10599,7 +10616,8 @@
         "p03.beat_phase",
         "p03.beat_path",
         "p03.whitened_flux",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "explicit periodic novelty pulse train",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -11416,7 +11434,8 @@
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -11528,7 +11547,8 @@
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -12067,7 +12087,8 @@
         "p03.beat_phase",
         "p03.beat_path",
         "p03.whitened_flux",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -12177,7 +12198,8 @@
         "p03.beat_phase",
         "p03.beat_path",
         "p03.whitened_flux",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -12956,7 +12978,8 @@
       "limitations": "Mono downmix loses 4.41 dB at 6 kHz, frequency dependent image.",
       "alternatives_same_unit": [
         "p04.mid_side_width",
-        "p04.bass_stereo_width"
+        "p04.bass_stereo_width",
+        "p04.stereo_correlation_guard"
       ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -13655,7 +13678,8 @@
         "p01.partial_phase_frequency",
         "p01.voicing_hysteresis",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -13961,7 +13985,9 @@
       "limitations": "Not selective formant control, wanted low content attenuated, edge state; output overflow refuses.",
       "alternatives_same_unit": [
         "p04.frequency_shift",
-        "p04.ring_mod"
+        "p04.ring_mod",
+        "p04.channel_vocoder",
+        "p04.subharmonic_layer"
       ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -14290,7 +14316,8 @@
         "p03.beat_phase",
         "p03.beat_path",
         "p03.whitened_flux",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -14514,7 +14541,8 @@
         "p03.complex_onset",
         "p03.beat_path",
         "p03.whitened_flux",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -17290,7 +17318,8 @@
         "p03.complex_onset",
         "p03.beat_phase",
         "p03.whitened_flux",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -17398,7 +17427,8 @@
         "p03.complex_onset",
         "p03.beat_phase",
         "p03.beat_path",
-        "p03.monotone_anchor_map"
+        "p03.monotone_anchor_map",
+        "p03.swing_targets"
       ],
       "historical_comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -18026,7 +18056,8 @@
         "p01.partial_phase_frequency",
         "p01.amdf_pitch",
         "p01.note_drift_target",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "single threshold vs two-state threshold; supplied run boundaries",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -18139,7 +18170,8 @@
         "p01.partial_phase_frequency",
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
-        "p01.epoch_check"
+        "p01.epoch_check",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "known drift+short modulation target",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -18381,7 +18413,8 @@
         "p01.partial_phase_frequency",
         "p01.amdf_pitch",
         "p01.voicing_hysteresis",
-        "p01.note_drift_target"
+        "p01.note_drift_target",
+        "p01.tuning_offset"
       ],
       "historical_comparator": "known anomalous interval and wrong coherent track",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -19256,7 +19289,8 @@
         "p03.complex_onset",
         "p03.beat_phase",
         "p03.beat_path",
-        "p03.whitened_flux"
+        "p03.whitened_flux",
+        "p03.swing_targets"
       ],
       "historical_comparator": "exact anchors and extreme local slope refusal",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -22583,7 +22617,8 @@
       "limitations": "Explicit IR overlap-add; cropped tail, zero startup, not IR acquisition.",
       "alternatives_same_unit": [
         "p04.schroeder_room",
-        "p04.fdn_room"
+        "p04.fdn_room",
+        "p04.stereo_matrix_room"
       ],
       "historical_comparator": "Direct linear convolution; multitap overlaps sparse IR.",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -22687,7 +22722,8 @@
       "limitations": "Parallel comb and allpass diffusion; finite tail crop, fixed delays and coloration.",
       "alternatives_same_unit": [
         "p04.convolution_room",
-        "p04.fdn_room"
+        "p04.fdn_room",
+        "p04.stereo_matrix_room"
       ],
       "historical_comparator": "IR and FDN different mechanisms.",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -22791,7 +22827,8 @@
       "limitations": "Four Hadamard-scattered feedback delays, fixed mono output; crop not complete tail.",
       "alternatives_same_unit": [
         "p04.convolution_room",
-        "p04.schroeder_room"
+        "p04.schroeder_room",
+        "p04.stereo_matrix_room"
       ],
       "historical_comparator": "Parallel comb vs mutually coupled delays.",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -23444,7 +23481,9 @@
       "limitations": "Additive frequency translation, finite Hilbert edge; negative frequencies fold, not pitch-preserving.",
       "alternatives_same_unit": [
         "p02.preemphasis",
-        "p04.ring_mod"
+        "p04.ring_mod",
+        "p04.channel_vocoder",
+        "p04.subharmonic_layer"
       ],
       "historical_comparator": "Pitch ratio methods not equivalents.",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -23548,7 +23587,9 @@
       "limitations": "Double-sideband product, wet-only removes carrier; deliberate effect.",
       "alternatives_same_unit": [
         "p02.preemphasis",
-        "p04.frequency_shift"
+        "p04.frequency_shift",
+        "p04.channel_vocoder",
+        "p04.subharmonic_layer"
       ],
       "historical_comparator": "Single-sideband additive shift.",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -24619,6 +24660,2066 @@
         "p04.uniform_peak_headroom"
       ],
       "historical_comparator": "Base-rate block gain and sample limiter.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.mix_gain_fit",
+      "unit": "audio.mix.gain",
+      "catalog_entry_sha256": "d65007ff8363a5244a469e327e6d37088a1ace38b14b0eda085f748fa042ff8f",
+      "signature": "mix_gain_fit(stems, target, split=0.6, max_gain=2.0)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "explicit aligned mono sources and target; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "stems": "2..8 aligned mono",
+        "split": [
+          0.3,
+          0.8
+        ],
+        "max_gain": [
+          0.1,
+          4
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_mix_gain_fit",
+        "direct_call_methods": [
+          "test_mix_gain_fit"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_mix_gain_fit"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/mix_gain_fit",
+          "negative/mix_gain_fit",
+          "additional_paired/gain_fit"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Joint gains only for explicit aligned stem and reference geometry; require identifiable fit and holdout.",
+      "composition_boundary": "Verify rights/reference provenance; use actual output and peak checks; refuse mismatch.",
+      "limitations": "Bounded joint LS; refusal first stem not target; collinear/holdout mismatch refuses. No mix aesthetics.",
+      "alternatives_same_unit": [],
+      "historical_comparator": "Independent per-stem level adjustment cannot model correlated source contributions.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.priority_peak_mix",
+      "unit": "audio.mix.priority",
+      "catalog_entry_sha256": "64f947e8b8df23cdd3069bde08b14e45e5fdc6898a4ad9207ea540b5cda61320",
+      "signature": "priority_peak_mix(foreground, background, ceiling=0.8, block=960)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "aligned mono/stereo foreground and background; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "ceiling": [
+          0.1,
+          0.99
+        ],
+        "block": [
+          120,
+          4800
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_priority_peak_mix",
+        "direct_call_methods": [
+          "test_priority_peak_mix",
+          "test_composed_mix",
+          "test_validation"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_priority_peak_mix"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/priority_peak_mix",
+          "negative/priority_peak_mix",
+          "additional_paired/peak_budget",
+          "composition",
+          "optimization"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Allocate accompaniment gain under a specified sample-peak or mixed-power budget while retaining explicit foreground.",
+      "composition_boundary": "Block discontinuities and constraints differ; remeasure after downstream changes, no natural mix claim.",
+      "limitations": "Nonnegative feasible peak gain per block; over-limit foreground refuses, discontinuities; sample peak only.",
+      "alternatives_same_unit": [
+        "p04.priority_energy_mix"
+      ],
+      "historical_comparator": "Ordinary bus limiter changes foreground; RMS budget differs.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.priority_energy_mix",
+      "unit": "audio.mix.priority",
+      "catalog_entry_sha256": "641adc2bdd6343a3f6f6d1a0e56ecdea4440e6e399cae7aeffc24db79db75089",
+      "signature": "priority_energy_mix(foreground, background, rms_limit=0.15, block=2400)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "aligned mono/stereo foreground and background; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "rms_limit": [
+          0.01,
+          0.8
+        ],
+        "block": [
+          120,
+          9600
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_priority_energy_mix",
+        "direct_call_methods": [
+          "test_priority_energy_mix",
+          "test_peak_cross_term"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_priority_energy_mix"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/priority_energy_mix",
+          "negative/priority_energy_mix"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Allocate accompaniment gain under a specified sample-peak or mixed-power budget while retaining explicit foreground.",
+      "composition_boundary": "Block discontinuities and constraints differ; remeasure after downstream changes, no natural mix claim.",
+      "limitations": "Quadratic cross-term RMS budget, not peak; over-limit foreground refuses; block transitions.",
+      "alternatives_same_unit": [
+        "p04.priority_peak_mix"
+      ],
+      "historical_comparator": "Sample peak mix not same constraint.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.spectral_carve",
+      "unit": "audio.mix.masking",
+      "catalog_entry_sha256": "208a81f44db7facc4faa6dfbb2f14d3a2052152facf374c73721572936aa0aa5",
+      "signature": "spectral_carve(x, key, ratio=1.0, max_cut_db=12.0, frame=1024)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "aligned mono source and explicit key; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "ratio": [
+          0.1,
+          4
+        ],
+        "max_cut_db": [
+          1,
+          24
+        ],
+        "frame": [
+          256,
+          512,
+          1024,
+          2048
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_spectral_carve",
+        "direct_call_methods": [
+          "test_spectral_carve",
+          "test_composed_mix"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_spectral_carve"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/spectral_carve",
+          "negative/spectral_carve",
+          "additional_paired/carve",
+          "composition"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit key-driven time-frequency intentional mix attenuation; not blind source isolation.",
+      "composition_boundary": "Before priority allocation and final peak; verify reference intent and nonoverlap loss.",
+      "limitations": "Centered STFT ratio attenuation; wrong key removes wanted content; not source separation.",
+      "alternatives_same_unit": [],
+      "historical_comparator": "Existing dynamic EQ uses band thresholds; per-bin key and target energy law here.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.stereo_correlation_guard",
+      "unit": "audio.stereo.width",
+      "catalog_entry_sha256": "5645edd0d38688dd98537a2758f341062778f5a6e0f3cde18e71333bcc873e72",
+      "signature": "stereo_correlation_guard(x, target=0.4, block=2400)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "stereo; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "target": [
+          0,
+          0.95
+        ],
+        "block": [
+          120,
+          9600
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_stereo_correlation_guard",
+        "direct_call_methods": [
+          "test_stereo_correlation_guard"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_stereo_correlation_guard"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/stereo_correlation_guard",
+          "negative/stereo_correlation_guard"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit mid-side geometry; stereo only.",
+      "composition_boundary": "Before final peak verification; inspect wanted side content, overflow and downmix.",
+      "limitations": "Per-block side/mid energy constraint; normalized cross-power surrogate, not Pearson; side-only refuses; discontinuities.",
+      "alternatives_same_unit": [
+        "p04.mid_side_width",
+        "p04.bass_stereo_width",
+        "p04.stereo_allpass_decorrelate"
+      ],
+      "historical_comparator": "Static width and fixed band width do not adapt to observed power.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.itd_ild_pan",
+      "unit": "audio.stereo.pan",
+      "catalog_entry_sha256": "739d3a9955f9faf9884ae848e98e2e761714572b1b926b62d722030d624d4629",
+      "signature": "itd_ild_pan(x, pan=0.5, max_delay=24, ild_db=9.0)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "mono to stereo; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "pan": [
+          -1,
+          1
+        ],
+        "max_delay": [
+          1,
+          48
+        ],
+        "ild_db": [
+          0,
+          18
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_itd_ild_pan",
+        "direct_call_methods": [
+          "test_itd_ild_pan"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_itd_ild_pan"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/itd_ild_pan",
+          "negative/itd_ild_pan"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit equal-power mono panning; no inferred placement.",
+      "composition_boundary": "Before stereo dynamics; recheck geometry, downmix and peak.",
+      "limitations": "Interaural delay and level, crop, mono cancellation; no HRTF.",
+      "alternatives_same_unit": [
+        "p04.equal_power_pan",
+        "p04.band_pan",
+        "p04.moving_pan"
+      ],
+      "historical_comparator": "Scalar equal-power pan lacks delay cue.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.band_pan",
+      "unit": "audio.stereo.pan",
+      "catalog_entry_sha256": "259a5b7fd65ed454233f49ddb5a62f2e21b57735cb1ee60eaa64d22b817e02f8",
+      "signature": "band_pan(x, cutoff=1200.0, low_pan=-0.5, high_pan=0.5)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "mono to stereo; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "cutoff": [
+          150,
+          8000
+        ],
+        "low_pan": [
+          -1,
+          1
+        ],
+        "high_pan": [
+          -1,
+          1
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_band_pan",
+        "direct_call_methods": [
+          "test_band_pan"
+        ],
+        "suite_methods_not_direct": [
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_band_pan"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/band_pan",
+          "negative/band_pan"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit equal-power mono panning; no inferred placement.",
+      "composition_boundary": "Before stereo dynamics; recheck geometry, downmix and peak.",
+      "limitations": "Complementary centered FIR spatial positions; crossover and edge behavior.",
+      "alternatives_same_unit": [
+        "p04.equal_power_pan",
+        "p04.itd_ild_pan",
+        "p04.moving_pan"
+      ],
+      "historical_comparator": "Scalar fullband pan and stereo balance.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.moving_pan",
+      "unit": "audio.stereo.pan",
+      "catalog_entry_sha256": "923eb94a1071d570b3899c3286d74e004576b169841298aef9e432d8f39d6910",
+      "signature": "moving_pan(x, knots, positions)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "mono to stereo; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "knots": "2..128 ordered integer full-span frames",
+        "positions": [
+          -1,
+          1
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_moving_pan",
+        "direct_call_methods": [
+          "test_moving_pan"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_moving_pan"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/moving_pan",
+          "negative/moving_pan"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit equal-power mono panning; no inferred placement.",
+      "composition_boundary": "Before stereo dynamics; recheck geometry, downmix and peak.",
+      "limitations": "Continuous position curve, equal-power family extension, mono level varies; not new equal-power primitive.",
+      "alternatives_same_unit": [
+        "p04.equal_power_pan",
+        "p04.itd_ild_pan",
+        "p04.band_pan"
+      ],
+      "historical_comparator": "Existing scalar pan only; dynamic geometry is distinct use route.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.principal_mono",
+      "unit": "audio.stereo.downmix",
+      "catalog_entry_sha256": "bdc98044dd5b85c49a0d27d315b1d23c89adb050c103c5d9f9ef038fd902b913",
+      "signature": "principal_mono(x)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "stereo to mono; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "axis": "dominant uncentered covariance; ambiguity refuses"
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_principal_mono",
+        "direct_call_methods": [
+          "test_principal_mono"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_principal_mono"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/principal_mono",
+          "negative/principal_mono"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Covariance principal mono projection only with explicit mono output intent.",
+      "composition_boundary": "Quiet independent sources may disappear; verify compatibility and output channel change.",
+      "limitations": "Dominant eigenvector projection, loses quiet independent content; sign anchored, output shape changes.",
+      "alternatives_same_unit": [],
+      "historical_comparator": "Ordinary average may cancel antiphase; neither preserves all content.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.covariance_color",
+      "unit": "audio.stereo.color",
+      "catalog_entry_sha256": "af1ad50c34415e6126a43f65125f7515edda18b6d1233f1e5e2753e4f0214f49",
+      "signature": "covariance_color(x, reference, max_gain=3.0)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "same-frame stereo and explicit stereo reference; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "max_gain": [
+          1,
+          4
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_covariance_color",
+        "direct_call_methods": [
+          "test_covariance_color"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_covariance_color"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/covariance_color",
+          "negative/covariance_color",
+          "additional_paired/covariance"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Match explicit stereo covariance, bounded SPD transform, not identity.",
+      "composition_boundary": "Verify reference and phase/peak intent; covariance equality alone not quality.",
+      "limitations": "SPD covariance transport, conditioning and gain checks; not time-domain identity or phase proof.",
+      "alternatives_same_unit": [],
+      "historical_comparator": "Static width/balance vs full 2x2 covariance target.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.stereo_matrix_room",
+      "unit": "vocal.space.reverb",
+      "catalog_entry_sha256": "fee58c689d60ceb90aa2ac7bb32623962feed3c0b6b12f4a922aa66742b65f75",
+      "signature": "stereo_matrix_room(x, ir, wet=0.3)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "stereo; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "ir": "2x2 output/input, 2..24000 taps, per-output L1<=3",
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_stereo_matrix_room",
+        "direct_call_methods": [
+          "test_stereo_matrix_room"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_stereo_matrix_room"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/stereo_matrix_room",
+          "negative/stereo_matrix_room"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Creative room rendering only, explicit IR or stable algorithmic delays.",
+      "composition_boundary": "Before final dynamics; retain input and document tail crop and gain. Never treat as dereverb.",
+      "limitations": "MIMO convolution routing extends shared IR, not new convolution primitive; tail cropped.",
+      "alternatives_same_unit": [
+        "p04.convolution_room",
+        "p04.schroeder_room",
+        "p04.fdn_room"
+      ],
+      "historical_comparator": "Existing shared mono IR does not model cross-channel paths.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.channel_vocoder",
+      "unit": "vocal.timbre.color",
+      "catalog_entry_sha256": "d465ea605da2fc7d24f40597fb44defdc83522ee733d8396a99883858a50e563",
+      "signature": "channel_vocoder(carrier, modulator, bands=(200, 400, 800, 1600, 3200, 6400), smooth_ms=20.0)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "aligned mono carrier and modulator; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "bands": "3..12 ordered edges 80..12000 Hz, spacing >=80",
+        "smooth_ms": [
+          5,
+          100
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_channel_vocoder",
+        "direct_call_methods": [
+          "test_channel_vocoder"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_channel_vocoder"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/channel_vocoder",
+          "negative/channel_vocoder"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit coloration, not reference restoration or formant control.",
+      "composition_boundary": "Before final peak check, compare desired tonal balance and edge state.",
+      "limitations": "Causal filterbank envelope cross synthesis; intentional generated timbre, not restoration or intelligibility.",
+      "alternatives_same_unit": [
+        "p02.preemphasis",
+        "p04.frequency_shift",
+        "p04.ring_mod",
+        "p04.subharmonic_layer"
+      ],
+      "historical_comparator": "LPC residual matching and ordinary EQ differ.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.subharmonic_layer",
+      "unit": "vocal.timbre.color",
+      "catalog_entry_sha256": "60bac289ddf5fe3f11ea3db41c8560ee69f93b580c0a57f17ae13197515995b4",
+      "signature": "subharmonic_layer(x, f0, amount=0.2)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "mono + explicit F0; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "f0": "per-sample supplied 50..1000 Hz",
+        "amount": [
+          0,
+          0.5
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_subharmonic_layer",
+        "direct_call_methods": [
+          "test_subharmonic_layer",
+          "test_overflow"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_subharmonic_layer"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/subharmonic_layer",
+          "negative/subharmonic_layer"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit coloration, not reference restoration or formant control.",
+      "composition_boundary": "Before final peak check, compare desired tonal balance and edge state.",
+      "limitations": "Synthesized half-frequency oscillator, wrong F0 creates wrong tone, no source-bound F0 proof.",
+      "alternatives_same_unit": [
+        "p02.preemphasis",
+        "p04.frequency_shift",
+        "p04.ring_mod",
+        "p04.channel_vocoder"
+      ],
+      "historical_comparator": "Harmonic exciter adds higher nonlinear components.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.granular_texture",
+      "unit": "audio.space.texture",
+      "catalog_entry_sha256": "8d9b32496154f1a5cf008be1ae25a6f12730a22682cb72e9da973002408a98e8",
+      "signature": "granular_texture(x, starts, grain=960, hop=480)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "mono; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "grain": [
+          240,
+          4800
+        ],
+        "hop": "grain/4..grain",
+        "starts": "2..2000 bounded integer source starts"
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_granular_texture",
+        "direct_call_methods": [
+          "test_granular_texture"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_granular_texture"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/granular_texture",
+          "negative/granular_texture"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Creative grain/phase/freeze synthesis, not natural restoration.",
+      "composition_boundary": "Preserve dry asset, inspect generated content and tail/peak before final level.",
+      "limitations": "Explicit grain order and weighted OLA, uncovered frames zero; creative, not natural time stretch.",
+      "alternatives_same_unit": [
+        "p04.phase_diffuse",
+        "p04.spectral_freeze"
+      ],
+      "historical_comparator": "Periodic granular pitch and WSOLA target preservation differ.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.phase_diffuse",
+      "unit": "audio.space.texture",
+      "catalog_entry_sha256": "3cef9271a1238e3a31696c051c142f237e242b57343f4b8fc0f74805092fbb5e",
+      "signature": "phase_diffuse(x, amount=0.5, seed=0)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "mono; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "amount": [
+          0,
+          1
+        ],
+        "seed": [
+          0,
+          4294967295
+        ]
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_phase_diffuse",
+        "direct_call_methods": [
+          "test_phase_diffuse",
+          "test_validation"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_phase_diffuse"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/phase_diffuse",
+          "negative/phase_diffuse"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Creative grain/phase/freeze synthesis, not natural restoration.",
+      "composition_boundary": "Preserve dry asset, inspect generated content and tail/peak before final level.",
+      "limitations": "Whole-clip FFT seeded phase perturbation, circular timing/attacks changed; same magnitude not same waveform.",
+      "alternatives_same_unit": [
+        "p04.granular_texture",
+        "p04.spectral_freeze"
+      ],
+      "historical_comparator": "Causal allpass/phaser has different transfer and locality.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.spectral_freeze",
+      "unit": "audio.space.texture",
+      "catalog_entry_sha256": "e38c75b5f876cef0537a5bd06b30adefbfdd1b8524d8f36e253993a1a402493f",
+      "signature": "spectral_freeze(x, start, frame=1024)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "mono; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "frame": [
+          512,
+          1024,
+          2048,
+          4096
+        ],
+        "start": "integer frame start <=N-frame"
+      },
+      "output_geometry": "Same frames; channel conversion only when explicitly described; refusal original input copy (gain fit first stem), not valid render",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_spectral_freeze",
+        "direct_call_methods": [
+          "test_spectral_freeze"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_spectral_freeze"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/spectral_freeze",
+          "negative/spectral_freeze"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Creative grain/phase/freeze synthesis, not natural restoration.",
+      "composition_boundary": "Preserve dry asset, inspect generated content and tail/peak before final level.",
+      "limitations": "One window spectrum repeated by bin-phase advance, creative sustain; off-bin coloration/startup fade.",
+      "alternatives_same_unit": [
+        "p04.granular_texture",
+        "p04.phase_diffuse"
+      ],
+      "historical_comparator": "Time stretch tracks changing frames; this deliberately freezes one spectrum.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p01.harmonic_chroma",
+      "unit": "music.harmony.observe",
+      "catalog_entry_sha256": "7ff917f0a5fdb5faa854f292a479124330328f1f40791e6b433e4a50a933e70b",
+      "signature": "harmonic_chroma(x, low=80.0, high=5000.0)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "mono; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "low": [
+          50,
+          500
+        ],
+        "high": "low+100..10000 Hz"
+      },
+      "output_geometry": "Read-only observation; exact PCM copy",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_harmonic_chroma",
+        "direct_call_methods": [
+          "test_harmonic_chroma"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_harmonic_chroma"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/harmonic_chroma",
+          "negative/harmonic_chroma"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Advisory pitch-class or triad hypotheses; explicit evidence and ambiguity.",
+      "composition_boundary": "Before independent context reasoning; do not automatically correct or promote music truth.",
+      "limitations": "Peak-energy chroma, harmonic bias and no temporal context; observation only.",
+      "alternatives_same_unit": [
+        "p01.chord_template"
+      ],
+      "historical_comparator": "F0 track is monophonic; pitch class peaks support separate harmony hypotheses.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p01.tuning_offset",
+      "unit": "vocal.pitch.observe",
+      "catalog_entry_sha256": "737ff50f34ac1b0e8bd864698a6c266d644639ea429207ed9df4433228646837",
+      "signature": "tuning_offset(x, frequencies, weights)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "PCM + explicit frequency observations; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "frequencies": "3..10000 supplied 50..5000 Hz",
+        "weights": "same length [0,1]"
+      },
+      "output_geometry": "Read-only observation; exact PCM copy",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_tuning_offset",
+        "direct_call_methods": [
+          "test_tuning_offset"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_tuning_offset"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/tuning_offset",
+          "negative/tuning_offset"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Read-only bounded pitch hypotheses; ambiguity is not a confirmed note.",
+      "composition_boundary": "Before pitch correction; human or independently supported target required, no automatic edit.",
+      "limitations": "Weighted circular tuning modulo semitone; ambiguous concentration refuses; supplied observations not bound to source.",
+      "alternatives_same_unit": [
+        "p01.harmonic_sieve",
+        "p01.nsdf_pitch_track",
+        "p01.note_run_proposals",
+        "p01.octave_continuity_path",
+        "p01.vibrato_track_observe",
+        "p01.robust_pitch_drift",
+        "p01.cepstral_f0_observe",
+        "p01.harmonic_product_f0",
+        "p01.partial_phase_frequency",
+        "p01.amdf_pitch",
+        "p01.voicing_hysteresis",
+        "p01.note_drift_target",
+        "p01.epoch_check"
+      ],
+      "historical_comparator": "Per-note correction/robust drift not global tuning phase.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p01.chord_template",
+      "unit": "music.harmony.observe",
+      "catalog_entry_sha256": "0e012a0a3424aa34d8d868176088ddb6e8bb7e8280fe7dcdf50facbf3acd91da",
+      "signature": "chord_template(x, chroma, min_margin=0.08)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "PCM + explicit chroma; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "chroma": "12 supplied entries [0,1]",
+        "min_margin": [
+          0.01,
+          0.5
+        ]
+      },
+      "output_geometry": "Read-only observation; exact PCM copy",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_chord_template",
+        "direct_call_methods": [
+          "test_chord_template"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_swing_targets",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_chord_template"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/chord_template",
+          "negative/chord_template"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Advisory pitch-class or triad hypotheses; explicit evidence and ambiguity.",
+      "composition_boundary": "Before independent context reasoning; do not automatically correct or promote music truth.",
+      "limitations": "24 triad hypotheses, cosine + margin; ambiguous refuses; no temporal context or source binding.",
+      "alternatives_same_unit": [
+        "p01.harmonic_chroma"
+      ],
+      "historical_comparator": "Chroma is feature not chord classification; no full harmony qualification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p03.swing_targets",
+      "unit": "vocal.timing.observe",
+      "catalog_entry_sha256": "76271bbc01a407d77690fa086534c534e0edb1958a48c6abe38a9f2fcd3816f1",
+      "signature": "swing_targets(x, beats, onsets, ratio=2 / 3, max_shift=1200)",
+      "source": {
+        "path": "p04_p01_mixcraft/mixcraft.py",
+        "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+      },
+      "input": "PCM + explicit beat/onset grids; bounded normalized float32 PCM 48k .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "beats": "2..128 ordered integer frames",
+        "onsets": "1..256 ordered integer frames",
+        "ratio": [
+          0.5,
+          0.8
+        ],
+        "max_shift": [
+          1,
+          4800
+        ]
+      },
+      "output_geometry": "Read-only observation; exact PCM copy",
+      "test": {
+        "path": "p04_p01_mixcraft/test_mixcraft.py",
+        "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812",
+        "class": "MixTests",
+        "representative": "test_swing_targets",
+        "direct_call_methods": [
+          "test_swing_targets"
+        ],
+        "suite_methods_not_direct": [
+          "test_band_pan",
+          "test_channel_vocoder",
+          "test_chord_template",
+          "test_composed_mix",
+          "test_covariance_color",
+          "test_granular_texture",
+          "test_harmonic_chroma",
+          "test_itd_ild_pan",
+          "test_mix_gain_fit",
+          "test_moving_pan",
+          "test_overflow",
+          "test_peak_cross_term",
+          "test_peak_vector_equivalence",
+          "test_phase_diffuse",
+          "test_principal_mono",
+          "test_priority_energy_mix",
+          "test_priority_peak_mix",
+          "test_spectral_carve",
+          "test_spectral_freeze",
+          "test_stereo_correlation_guard",
+          "test_stereo_matrix_room",
+          "test_subharmonic_layer",
+          "test_tuning_offset",
+          "test_validation"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mixcraft.MixTests.test_swing_targets"
+        ],
+        "cwd": "p04_p01_mixcraft"
+      },
+      "experiment": {
+        "path": "p04_p01_mixcraft/benchmark.py",
+        "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_p01_mixcraft/evidence.json",
+        "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092",
+        "sections": [
+          "rows/swing_targets",
+          "negative/swing_targets"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_p01_mixcraft/EXPERIENCE.md",
+        "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Read-only acoustic flux proposals, not verified anchors.",
+      "composition_boundary": "Before independent event adjudication; never automatically edit from proposals.",
+      "limitations": "Bounded swing target proposal; collisions/shift limit refuse, no rendering.",
+      "alternatives_same_unit": [
+        "p03.positive_spectral_flux",
+        "p03.banded_feature_dtw",
+        "p03.rms_envelope_lag",
+        "p03.block_energy_onsets",
+        "p03.tempo_periodicity",
+        "p03.zero_crossing_splice",
+        "p03.normalized_overlap_lag",
+        "p03.complex_onset",
+        "p03.beat_phase",
+        "p03.beat_path",
+        "p03.whitened_flux",
+        "p03.monotone_anchor_map"
+      ],
+      "historical_comparator": "Timing observation and anchor interpolation are separate.",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
       "execution_authority": false,
       "quality": "NOT_ASSESSED"

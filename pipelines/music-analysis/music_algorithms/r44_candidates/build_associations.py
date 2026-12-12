@@ -233,8 +233,35 @@ p04.tpdf_dither|test_production.py|test_tpdf_dither|rows/tpdf_dither,negative/tp
 p04.shaped_dither|test_production.py|test_shaped_dither|rows/shaped_dither,negative/shaped_dither,additional_paired/dither
 p04.loudnorm_two_pass|test_production.py|test_loudnorm_two_pass|rows/loudnorm_two_pass,negative/loudnorm_two_pass,additional_paired/loudnorm
 p04.spectral_transient_shape|test_production.py|test_spectral_transient_shape|rows/spectral_transient_shape,negative/spectral_transient_shape
-p04.oversampled_domain_limit|test_production.py|test_oversampled_domain_limit|rows/oversampled_domain_limit,negative/oversampled_domain_limit,additional_paired/limiter,composition'''
+p04.oversampled_domain_limit|test_production.py|test_oversampled_domain_limit|rows/oversampled_domain_limit,negative/oversampled_domain_limit,additional_paired/limiter,composition
+p04.mix_gain_fit|test_mixcraft.py|test_mix_gain_fit|rows/mix_gain_fit,negative/mix_gain_fit,additional_paired/gain_fit
+p04.priority_peak_mix|test_mixcraft.py|test_priority_peak_mix|rows/priority_peak_mix,negative/priority_peak_mix,additional_paired/peak_budget,composition,optimization
+p04.priority_energy_mix|test_mixcraft.py|test_priority_energy_mix|rows/priority_energy_mix,negative/priority_energy_mix
+p04.spectral_carve|test_mixcraft.py|test_spectral_carve|rows/spectral_carve,negative/spectral_carve,additional_paired/carve,composition
+p04.stereo_correlation_guard|test_mixcraft.py|test_stereo_correlation_guard|rows/stereo_correlation_guard,negative/stereo_correlation_guard
+p04.itd_ild_pan|test_mixcraft.py|test_itd_ild_pan|rows/itd_ild_pan,negative/itd_ild_pan
+p04.band_pan|test_mixcraft.py|test_band_pan|rows/band_pan,negative/band_pan
+p04.moving_pan|test_mixcraft.py|test_moving_pan|rows/moving_pan,negative/moving_pan
+p04.principal_mono|test_mixcraft.py|test_principal_mono|rows/principal_mono,negative/principal_mono
+p04.covariance_color|test_mixcraft.py|test_covariance_color|rows/covariance_color,negative/covariance_color,additional_paired/covariance
+p04.stereo_matrix_room|test_mixcraft.py|test_stereo_matrix_room|rows/stereo_matrix_room,negative/stereo_matrix_room
+p04.channel_vocoder|test_mixcraft.py|test_channel_vocoder|rows/channel_vocoder,negative/channel_vocoder
+p04.subharmonic_layer|test_mixcraft.py|test_subharmonic_layer|rows/subharmonic_layer,negative/subharmonic_layer
+p04.granular_texture|test_mixcraft.py|test_granular_texture|rows/granular_texture,negative/granular_texture
+p04.phase_diffuse|test_mixcraft.py|test_phase_diffuse|rows/phase_diffuse,negative/phase_diffuse
+p04.spectral_freeze|test_mixcraft.py|test_spectral_freeze|rows/spectral_freeze,negative/spectral_freeze
+p01.harmonic_chroma|test_mixcraft.py|test_harmonic_chroma|rows/harmonic_chroma,negative/harmonic_chroma
+p01.tuning_offset|test_mixcraft.py|test_tuning_offset|rows/tuning_offset,negative/tuning_offset
+p01.chord_template|test_mixcraft.py|test_chord_template|rows/chord_template,negative/chord_template
+p03.swing_targets|test_mixcraft.py|test_swing_targets|rows/swing_targets,negative/swing_targets'''
 POLICY={
+'audio.mix.gain':('Joint gains only for explicit aligned stem and reference geometry; require identifiable fit and holdout.','Verify rights/reference provenance; use actual output and peak checks; refuse mismatch.'),
+'audio.mix.priority':('Allocate accompaniment gain under a specified sample-peak or mixed-power budget while retaining explicit foreground.','Block discontinuities and constraints differ; remeasure after downstream changes, no natural mix claim.'),
+'audio.mix.masking':('Explicit key-driven time-frequency intentional mix attenuation; not blind source isolation.','Before priority allocation and final peak; verify reference intent and nonoverlap loss.'),
+'audio.stereo.downmix':('Covariance principal mono projection only with explicit mono output intent.','Quiet independent sources may disappear; verify compatibility and output channel change.'),
+'audio.stereo.color':('Match explicit stereo covariance, bounded SPD transform, not identity.','Verify reference and phase/peak intent; covariance equality alone not quality.'),
+'audio.space.texture':('Creative grain/phase/freeze synthesis, not natural restoration.','Preserve dry asset, inspect generated content and tail/peak before final level.'),
+'music.harmony.observe':('Advisory pitch-class or triad hypotheses; explicit evidence and ambiguity.','Before independent context reasoning; do not automatically correct or promote music truth.'),
 'vocal.space.reverb':('Creative room rendering only, explicit IR or stable algorithmic delays.','Before final dynamics; retain input and document tail crop and gain. Never treat as dereverb.'),
 'audio.space.modulation':('Explicit creative modulation, not natural expression correction.','Before final level/peak; check altered time, pitch and mono intent.'),
 'audio.space.delay':('Intentional echo, explicit delay/feedback or dry-driven wet attenuation; static taps alone overlap convolution.','Check crop, mono intent, peak; do not inherit dry timing.'),
@@ -314,6 +341,6 @@ def build():
         if ident in ('p01.ffmpeg_pitch','p03.ffmpeg_tempo','p04.loudnorm_two_pass') or (x['folder']=='p01_p05_library' and name in ('rubberband_pitch','rubberband_tempo','fft_noise_reduce','wavelet_noise_reduce','nonlocal_noise_reduce','ffmpeg_declick','ffmpeg_declip','ffmpeg_sample_limit','ffmpeg_deess','ffmpeg_tilt')):dependencies.append(ref(folder/'FFMPEG-REPLAY.txt'))
         deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
         rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
-    assert len(rows)==len(by)==228 and {r['id'] for r in rows}==set(by)
-    return {'format':'audio-kg-r44-associations/1','source_head':'e6a28bc990058161688e19d35908bb4b5f7d10fd','scope':'228 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+    assert len(rows)==len(by)==248 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'17122e05bbd6bbb05a409efc518025373de9b5c7','scope':'248 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))

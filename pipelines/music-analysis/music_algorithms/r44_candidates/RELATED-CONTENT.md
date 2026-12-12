@@ -85,3 +85,5 @@ FOCUSED-01 round 1: `p01_p05_focused/` contains 20 additional bounded candidates
 ## FOCUSED-01 round 3 — professional production routes
 
 228 offline candidates. See `p04_production/EXPERIENCE.md`, `evidence.json`, `test_production.py`, and preserved EX query failures/recovery. 20 new creative/production processing candidates; optional effects not required-unit closure; dynamic ducked echo replaces redundant sparse static echo. Do not claim natural restoration, certified loudness/truepeak, or new P06 credit. Final signed-grid dither is last; verify peak after it. Finalize associated documents before rebuilding index. Batches dynamically cover all 36 folders. Stage size exceeds guidance (user requested twenty); prioritize actual use and optimization and unresolved real capability gaps next, not counts.
+
+FOCUSED-01 round 4 adds 20 candidates with direct test methods, per-route negative evidence, fitted mix and explicit mix composition, local kernel timing; 248 associated candidates. Dynamic pan/MIMO extend existing families; no new required unit or distinct-math claim.
