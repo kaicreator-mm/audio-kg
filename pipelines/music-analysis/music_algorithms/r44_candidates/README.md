@@ -51,3 +51,5 @@ Batch 13: five additional P05 routes in `p05_alternatives/`: robust curvature ev
 Batch 14 adds `p01_p04_diverse/` five callable alternatives: harmonic modulation, all-pole LPC warp, locked PV, minimum-phase FIR and causal dynamic EQ. 33 isolated candidates. See the local benchmark, evidence and experience; no P06 extension or formal admission.
 
 Batch 15 adds five bounded source-free routes in `p01_p04_events/`: periodic granular pitch, spectral-noise de-essing, median-relative LF transient correction, broadband noise proxy control, and feedback RMS compression. See `EXPERIENCE.md`, `evidence.json`, `benchmark.py` and the pinned preopt comparator. 38 candidate IDs; no active registry or formal quality change.
+
+Batch 16 adds five independent routes under `p01_p05_composition/`: explicit-F0 harmonic fit pitch, time-aligned local reference spectrum compensation, exact-silence redistribution, uniform finite-grid headroom, and decision-directed Wiener. 43 isolated prototypes; no ACU or execution authority. See evidence and experience for narrow synthetic scope and harms.

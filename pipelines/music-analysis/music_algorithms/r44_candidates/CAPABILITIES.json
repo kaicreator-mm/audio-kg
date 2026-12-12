@@ -1210,6 +1210,144 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.harmonic_fit_pitch",
+      "unit": "vocal.pitch.shift",
+      "lane": "P01",
+      "folder": "p01_p05_composition",
+      "source": "p01_p05_composition/composition.py",
+      "source_sha256": "ace2807c7415807e9be6dcd0b0445922610e002840e42453f17592c5211e1845",
+      "python_entrypoint": "composition.harmonic_pitch",
+      "parameter_bounds": {
+        "f0": [
+          80,
+          440
+        ],
+        "cents": [
+          -300,
+          300
+        ],
+        "harmonics": [
+          2,
+          24
+        ]
+      },
+      "input": "normalized finite mono float32 48k .25–10s; explicit caller reference/spans where applicable",
+      "output_geometry": "same frames; abstain exact source",
+      "comparator": "nominal synthetic pitch target, no historic replay",
+      "synthetic_observation": "6/6 length and estimated error <=.270 cents",
+      "limitations": "Explicit stationary F0; fixed harmonic amplitudes; AM/noise refusal; not formant or transient protection.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_composition/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.aligned_local_timbre",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "folder": "p01_p05_composition",
+      "source": "p01_p05_composition/composition.py",
+      "source_sha256": "ace2807c7415807e9be6dcd0b0445922610e002840e42453f17592c5211e1845",
+      "python_entrypoint": "composition.aligned_timbre",
+      "parameter_bounds": {
+        "max_db": [
+          1,
+          12
+        ],
+        "strength": [
+          0,
+          1
+        ]
+      },
+      "input": "normalized finite mono float32 48k .25–10s; explicit caller reference/spans where applicable",
+      "output_geometry": "same frames; aligned reference same length; abstain exact source",
+      "comparator": "same-input bypass against generator reference",
+      "synthetic_observation": "3/3 MSE improvement .686–.724 dB",
+      "limitations": "Aligned reference must match content; wrong reference worsens error; level normalization of envelope not overall output level guarantee; noncausal STFT.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_composition/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.redistribute_exact_silence",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p01_p05_composition",
+      "source": "p01_p05_composition/composition.py",
+      "source_sha256": "ace2807c7415807e9be6dcd0b0445922610e002840e42453f17592c5211e1845",
+      "python_entrypoint": "composition.redistribute_silence",
+      "parameter_bounds": {
+        "edits": "0–32 sorted disjoint exact-zero half-open spans >=240 frames; new length 0–96000 each; total ratio .8–1.25"
+      },
+      "input": "normalized finite mono float32 48k .25–10s; explicit caller reference/spans where applicable",
+      "output_geometry": "length sum of edits; untouched active PCM exact; identity or abstain original",
+      "comparator": "same-law repeated reverse splice",
+      "synthetic_observation": "3/3 active segments exact; 31-span 10s splice speed benchmark",
+      "limitations": "Exact zeros only; no quiet/breath inference; abrupt original boundaries retained; no active sound stretching.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_composition/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.uniform_peak_headroom",
+      "unit": "audio.limit.truepeak",
+      "lane": "P04",
+      "folder": "p01_p05_composition",
+      "source": "p01_p05_composition/composition.py",
+      "source_sha256": "ace2807c7415807e9be6dcd0b0445922610e002840e42453f17592c5211e1845",
+      "python_entrypoint": "composition.uniform_peak_cap",
+      "parameter_bounds": {
+        "ceiling_db": [
+          -12,
+          -0.1
+        ]
+      },
+      "input": "normalized finite mono float32 48k .25–10s; explicit caller reference/spans where applicable",
+      "output_geometry": "same frames; exact low-level bypass; abstain may remain above ceiling",
+      "comparator": "sample clip; independent 16x finite filter diagnostic",
+      "synthetic_observation": "6/6 finite-grid threshold vs sample clipping 0/6",
+      "limitations": "Scalar headroom not dynamic limiter; attenuates all audio; not certified ITU/continuous peak; no stereo.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_composition/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.decision_directed_wiener",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_composition",
+      "source": "p01_p05_composition/composition.py",
+      "source_sha256": "ace2807c7415807e9be6dcd0b0445922610e002840e42453f17592c5211e1845",
+      "python_entrypoint": "composition.decision_wiener",
+      "parameter_bounds": {
+        "alpha": [
+          0.8,
+          0.99
+        ],
+        "floor": [
+          0.05,
+          0.5
+        ]
+      },
+      "input": "normalized finite mono float32 48k .25–10s; explicit caller reference/spans where applicable",
+      "output_geometry": "same frames; zero noise reference identity; abstain original",
+      "comparator": "same-input noisy bypass",
+      "synthetic_observation": "3/3 MSE improvement 16.13–16.32 dB",
+      "limitations": "Stationary independent noise-only reference required; contaminated reference can destroy target; not historical C02 replay; no natural source qualification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_composition/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
