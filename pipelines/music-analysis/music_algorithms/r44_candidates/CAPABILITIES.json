@@ -305,6 +305,48 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p04.multiband_rms",
+      "unit": "vocal.dynamics.compress",
+      "lane": "P04",
+      "folder": "p04_multiband",
+      "source": "p04_multiband/multiband.py",
+      "source_sha256": "df1405239cca17d6ff600806605829672cbdb1a6c7365298d3f648fbc63d2e92",
+      "python_entrypoint": "multiband.render",
+      "parameter_bounds": {
+        "bands": "3 Band objects in low/mid/high order, fixed crossover 400/4000 Hz",
+        "threshold_db": [
+          -60,
+          0
+        ],
+        "ratio": [
+          1,
+          20
+        ],
+        "attack_ms": [
+          1,
+          100
+        ],
+        "release_ms": [
+          10,
+          1000
+        ],
+        "detector_ms": [
+          5,
+          100
+        ]
+      },
+      "input": "normalized float32 48k mono/stereo; 4096–480000 frames",
+      "output_geometry": "same frames/channels; exact-copy identity or ABSTAIN_RANGE",
+      "comparator": "local same-law full-band RMS, not historical ACU replay",
+      "synthetic_observation": "6 three-tone paired cases; target attenuation 5.259–9.828 dB; protected carrier max .001289 dB",
+      "limitations": "Centered FIR context 512 frames; measured pre-onset peak .04628, crossover leakage; no causal/streaming, truepeak, listening or actual DEV qualification; stereo link tested, 10s stereo resource cost not measured.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_multiband/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

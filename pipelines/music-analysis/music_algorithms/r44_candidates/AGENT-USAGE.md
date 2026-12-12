@@ -77,6 +77,17 @@ print(result.anchors, len(result.audio))
 
 For explicit known transient centers, consider `p03.anchored_phase_vocoder` rather than unanchored PV. It preserves core samples, not necessarily adjacent phase continuity. Check local gap geometry and output status; ABSTAIN returns the original length. Do not infer a detector, a natural transient score or seam safety. The existing WSOLA route remains an alternative; use independent comparisons after lawful admission.
 
+```python
+# p04_multiband/ — 48k normalized float32, source-free example
+import numpy as np
+from multiband import Band, Settings, render
+x = (0.4*np.sin(2*np.pi*150*np.arange(96000)/48000) + 0.08*np.sin(2*np.pi*1200*np.arange(96000)/48000)).astype(np.float32)
+y, receipt = render(x, Settings((Band(-24,4), Band(), Band())))
+print(receipt)
+```
+
+Consider `p04.multiband_rms` for explicitly selected low/mid/high dynamic attenuation. Ratio 1 leaves that band neutral. Fixed 400/4000 Hz crossover, centered noncausal FIR; onset ringing and crossover leakage measured. Use full-band compression for intentional broadband gain; do not assume sample-wise attenuation or true-peak safety. Check `state`, abstain on range refusal, preserve all negative outcomes. No new actual-use authority.
+
 ## Result handling and feedback
 
 - `Result(audio,status,reason)` (anchored PV additionally returns `anchors`) or `(samples,receipt)` are the original local interfaces. `ABSTAIN` returns source copy; neutral states are not quality passes. Invalid inputs raise instead of silently coercing. Peak-compressor attenuation-only invariant failure raises. Preserve every negative, unchanged result and refusal.
