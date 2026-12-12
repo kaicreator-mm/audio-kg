@@ -336,3 +336,5 @@ From `p01_p05_practical/`, use `practical` and `related <id>` for exact signatur
 ## Batch 29
 
 From `p01_p05_extended/`, use `related <id>` for exact signatures, supported bounds and replay. Examples: `extended.harmonic_product_f0(x)` returns observation only; `extended.sparse_dct_gap(x,24000,24064)` requires generator-known or independently supported gap; `extended.local_polynomial_smooth(x,11,3)` assumes intended low-band content. Inspect every status and geometry. Fixed OLA is a negative comparison baseline; no automatic use. Frequency median can remove musical tones and allpass can impair mono downmix. Do not derive masks or target marks from observations without support. No active authority.
+
+Batch 30: `python candidate_catalog.py related p01.ffmpeg_pitch` and `python candidate_catalog.py related p05.calibrated_fir_cancel` expose signatures, constraints and reproduction pointers. Use only source-free authorized fixtures; external FFmpeg pin is in `p01_p05_mature/FFMPEG-REPLAY.txt`. Calibration must be target-free; observations never authorize edits. Use `python run_tests.py --batch 5` for the newest group.

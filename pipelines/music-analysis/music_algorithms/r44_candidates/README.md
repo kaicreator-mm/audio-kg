@@ -91,3 +91,6 @@ Batch 28 extends the pool to 108 candidates in 30 algorithm suites. Ten independ
 ## Batch 29
 
 Batch 29 adds twenty independent bounded functions in `p01_p05_extended/`: seven read-only observations, thirteen processing functions including a fixed-OLA negative comparison baseline. 128/128 association records. See local EXPERIENCE.md and raw evidence; no real-source authorization.
+
+### Batch 30: mature and complementary routes
+20 new candidates (148 total), including actual pinned FFmpeg pitch and atempo, causal biquad/Butterworth, reference cancellation, Hankel repair and RTS smoothing. See `p01_p05_mature/EXPERIENCE.md`. The two FFmpeg adapters require the local exact version and report tail correction; never silently substitute runtime. No active registry or natural quality claim.
