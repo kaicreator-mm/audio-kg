@@ -202,3 +202,21 @@ print(spectral_inpaint(x,14,19,60,66).status) # synthetic explicit rectangle
 ```
 
 Never treat a tone/noise reference as automatically noise-only in real use; never pass an unverified event to repair. The explicit examples deliberately illustrate interfaces, not natural repair recommendations. Use no output from an abstention as a successful repair. Read `p05_repair/EXPERIENCE.md` for false-positive, contaminated-reference, heavy-clipping, unpredictable-context and wrong-mask risks. Record actual source/output digests and local support, preserve negative outcomes. C02 independent acceptance remains separate and unresolved.
+
+## Batch 13: P05 independent alternatives
+
+Use `describe p05.click_innovations` for read-only candidate indices; never treat them as confirmed defects or automatically repair them. For short caller-identified smooth gaps, compare Hermite and AR; for known shallow clipping compare local quadratic and projected routes. Noise-profile gate needs an explicit same-source noise-only span. Complex AR spectral repair needs a bounded caller-supplied rectangle and coherent adjacent context. Always inspect status and reason; no silent fallback or implied quality.
+
+```python
+# p05_alternatives/ — synthetic-only local example
+import numpy as np
+from alternatives import click_innovations, hermite_declick
+x = (0.3*np.sin(2*np.pi*440*np.arange(48000)/48000)).astype(np.float32)
+x[12001] += .5
+indices = click_innovations(x) # evidence only
+# Explicit generator-known gap, not automatic conversion of evidence to repair.
+r = hermite_declick(x, [(12001,12002)])
+print(indices, r.status, r.reason)
+```
+
+See `p05_alternatives/EXPERIENCE.md` for limitations and negative controls. No historical C02 independent replay, no actual-use permission.

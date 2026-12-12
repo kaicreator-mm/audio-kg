@@ -45,3 +45,5 @@ Batch 10 adds `p04_block_truepeak/`: finite-grid oversampled detector and guard 
 Batch 11 adds three isolated candidates: `p01/observed_notes.py` (YIN-style observation + key correction), `p02_lpc_transfer/` (reference all-pole envelope transfer), and `p03_anchored_wsola/` (explicit-anchor waveform overlap-add). 18 candidates, not active ACUs. See individual experience/evidence; batch regression log `BATCH11-TESTS.txt`.
 
 Batch 12 adds five P05 diagnostic/repair primitives in `p05_repair/repair.py`, with independently callable functions, fixed synthetic benchmark and original full-buffer comparator. See `p05_repair/EXPERIENCE.md`, `evidence.json`, `TESTS.txt`. Cumulative 23 isolated candidates, not registered ACUs or C02 independent replay.
+
+Batch 13: five additional P05 routes in `p05_alternatives/`: robust curvature evidence, noise-profile ratio gate, local quadratic declip, Hermite gap interpolation and two-sided complex AR spectral inpaint. 28 isolated candidate entries; no actual-use authority. See `p05_alternatives/EXPERIENCE.md`.

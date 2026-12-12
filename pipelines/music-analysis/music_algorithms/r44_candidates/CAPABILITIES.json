@@ -769,6 +769,136 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p05.click_innovations",
+      "unit": "audio.defect.detect",
+      "lane": "P05",
+      "folder": "p05_alternatives",
+      "source": "p05_alternatives/alternatives.py",
+      "source_sha256": "33b62c6ad0de90c0071847ba68a027659338db4763ae90a8681bc95e1abcdc27",
+      "python_entrypoint": "alternatives.click_innovations",
+      "parameter_bounds": {
+        "threshold": [
+          0.02,
+          0.5
+        ],
+        "factor": [
+          4,
+          20
+        ]
+      },
+      "input": "mono normalized float32 48k; 12000–480000 frames",
+      "output_geometry": "array of candidate sample indices, no PCM modification",
+      "comparator": "injected isolated impulses and clean tone bypass",
+      "synthetic_observation": "6/6 injected centers, 0 clean hits on three tones",
+      "limitations": "Intentional impulse false positive; not a diagnostic classifier.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p05_alternatives/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.noise_profile_gate",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p05_alternatives",
+      "source": "p05_alternatives/alternatives.py",
+      "source_sha256": "33b62c6ad0de90c0071847ba68a027659338db4763ae90a8681bc95e1abcdc27",
+      "python_entrypoint": "alternatives.noise_profile_gate",
+      "parameter_bounds": {
+        "noise_start/noise_end": "explicit same-source noise-only half-open span >=4096 samples with >=8 full STFT frames",
+        "margin_db": [
+          3,
+          15
+        ],
+        "floor_db": [
+          -30,
+          0
+        ]
+      },
+      "input": "mono normalized float32 48k; 12000–480000 frames",
+      "output_geometry": "same frames; identity/abstain copy",
+      "comparator": "corrupted bypass vs generator clean truth",
+      "synthetic_observation": "3/3 MSE improves 9.045–9.441dB",
+      "limitations": "Contaminated profile harms desired tone; no automatic noise-span discovery.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p05_alternatives/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.local_quadratic_declip",
+      "unit": "audio.declip",
+      "lane": "P05",
+      "folder": "p05_alternatives",
+      "source": "p05_alternatives/alternatives.py",
+      "source_sha256": "33b62c6ad0de90c0071847ba68a027659338db4763ae90a8681bc95e1abcdc27",
+      "python_entrypoint": "alternatives.local_quadratic_declip",
+      "parameter_bounds": {
+        "ceiling": [
+          0.2,
+          0.95
+        ],
+        "support": "<=20% mask, <=4096 runs, 1–32 samples, 4 intact samples per side"
+      },
+      "input": "mono normalized float32 48k; 12000–480000 frames",
+      "output_geometry": "same frames, exact unmasked copy; atomic refusal",
+      "comparator": "bypass vs generated clean and same-law uncached fit",
+      "synthetic_observation": "3/3 shallow clip improves 19.395–39.332dB; 3.33x fit-cache speedup",
+      "limitations": "Heavy clip/unsupported geometry refuses; shallow smooth signal only.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p05_alternatives/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.hermite_declick",
+      "unit": "audio.declick",
+      "lane": "P05",
+      "folder": "p05_alternatives",
+      "source": "p05_alternatives/alternatives.py",
+      "source_sha256": "33b62c6ad0de90c0071847ba68a027659338db4763ae90a8681bc95e1abcdc27",
+      "python_entrypoint": "alternatives.hermite_declick",
+      "parameter_bounds": {
+        "spans": "0–32 sorted half-open spans of 1–32 samples, four intact samples each side and between spans"
+      },
+      "input": "mono normalized float32 48k; 12000–480000 frames",
+      "output_geometry": "same frames, exact outside spans, atomic range refusal",
+      "comparator": "linear interpolation and corrupted bypass",
+      "synthetic_observation": "3/3 smooth-tone gaps lower MSE vs linear",
+      "limitations": "Incorrect spans can harm; no automatic detection or prediction quality guard.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p05_alternatives/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.ar_spectral_inpaint",
+      "unit": "audio.spectral.repair",
+      "lane": "P05",
+      "folder": "p05_alternatives",
+      "source": "p05_alternatives/alternatives.py",
+      "source_sha256": "33b62c6ad0de90c0071847ba68a027659338db4763ae90a8681bc95e1abcdc27",
+      "python_entrypoint": "alternatives.ar_spectral_inpaint",
+      "parameter_bounds": {
+        "start_bin/end_bin": "1–512, half-open width<=16",
+        "start_frame/end_frame": "4<=start<end<=ceil(n/256)-3, width<=16; 1024/256 STFT"
+      },
+      "input": "mono normalized float32 48k; 12000–480000 frames",
+      "output_geometry": "same frames; exact outside modified frame union; refusal copy",
+      "comparator": "corrupted bypass vs clean generated exact-bin tone",
+      "synthetic_observation": "3/3 MSE improves 14.351–14.425dB",
+      "limitations": "Explicit rectangle only; incoherent context refuses; wrong mask and nonstationarity may harm.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p05_alternatives/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
