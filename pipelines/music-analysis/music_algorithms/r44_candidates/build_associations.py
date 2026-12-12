@@ -1,4 +1,4 @@
-"""Build the frozen, read-only association manifest for the 63 candidates.
+"""Build the frozen, read-only association manifest for the 68 candidates.
 No algorithm invocation, dynamic imports, network or execution admission.
 """
 import ast, hashlib, json
@@ -68,8 +68,15 @@ p01.note_run_proposals|test_workflow.py|test_notes|notes,negative/note_octave_la
 p02.reference_octave_shape|test_workflow.py|test_band|band_match,negative/wrong_band_same_source_rmse
 p03.explicit_varispeed_map|test_workflow.py|test_map|varispeed,negative/map_changes_pitch
 p04.dual_rms_transient_shape|test_workflow.py|test_transient|transient,negative/wanted_attack_cut_db,composition
-p05.reference_spectral_subtraction|test_workflow.py|test_subtraction|subtraction,negative/contaminated_noise_rmse,profile_optimization,composition'''
+p05.reference_spectral_subtraction|test_workflow.py|test_subtraction|subtraction,negative/contaminated_noise_rmse,profile_optimization,composition
+p01.octave_continuity_path|test_editing.py|test_octave|octave,negative/true_short_octave_missed_frames,optimization
+p03.crossfade_remove|test_editing.py|test_crossfade|crossfade,negative/antiphase_mid_abs,composition
+p04.stereo_balance|test_editing.py|test_balance|balance,negative/intentional_pan_cut_db
+p04.oversampled_soft_saturation|test_editing.py|test_saturation|saturation
+p05.known_narrowband_notch|test_editing.py|test_notch|notch,negative/same_frequency_wanted_cut_db,composition'''
 POLICY={
+'audio.stereo.balance':('Explicit whole-span RMS balance only; intentional pan may be harmed.','Before final peak check; protect stereo intent and verify channel levels.'),
+'vocal.dynamics.saturate':('Intentional nonlinear coloration; compare same-law oversampling on identical input.','Before final peak check; inspect gain, aliasing and wanted timbre, not a limiter.'),
 'vocal.dynamics.transient':('Fast/slow envelope contrast; not an onset classifier.','Before final peak check; measure wanted attacks and steady ripple, protect existing anchors.'),
 'vocal.pitch.shift':('Stationary pitch adjustment; select one renderer for a given edit.','After trusted F0 when required; remeasure pitch and duration before timbre or dynamics.'),
 'vocal.pitch.correct':('Explicit note or pitch target; compare correction and bypass on identical support.','Before time-coordinate changes; reobserve pitch after edits; retain passing notes and low-confidence refusals.'),
@@ -123,6 +130,6 @@ def build():
         if ident in ('p01.context_note_correction','p01.observed_key_correction'):dependencies.extend(ref(folder/p) for p in ('pitch.py','p02_p03_reused.py'))
         deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
         rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
-    assert len(rows)==len(by)==63 and {r['id'] for r in rows}==set(by)
-    return {'format':'audio-kg-r44-associations/1','source_head':'7cf8f1a5dad6a3520e764c475581b072b23b7a66','scope':'63 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+    assert len(rows)==len(by)==68 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'584aa5b6620831842982c0de5208daf7847c3a8f','scope':'68 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))

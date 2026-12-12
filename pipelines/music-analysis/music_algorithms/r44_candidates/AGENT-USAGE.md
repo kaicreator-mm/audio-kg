@@ -304,3 +304,7 @@ if a.status == 'RENDERED':
 ```
 
 Refer to `candidate_catalog.py related <id>` and `p01_p05_workflow/EXPERIENCE.md`. The same-folder composition is verified on synthetic truth, not real music. Measure final output independently after gain or clock edits; no new admission.
+
+## Batch 22 editing and conditioning (synthetic only)
+
+From `p01_p05_editing/`, `editing.octave_path(x, hypotheses, confidences, hop=480, jump_penalty=.5)` returns a source copy and candidate path (0 unassigned), not edit authority. `editing.crossfade_remove(x, [(12000,16824)], fade_frames=480)` takes trusted explicit spans; output shortens by 5304 frames in this example; use returned `edits` to update downstream coordinates. `editing.stereo_balance(stereo, max_cut_db=6., tolerance_db=.25)` expects frames x 2 and attenuates only louder channel; check stereo intent. `editing.soft_saturate(x, drive_db=12., oversample=4)` intentionally changes timbre and level; finite oversampling is not complete alias elimination. `editing.narrowband_notch(x, [500], q=30.)` needs independently known interference, not just spectral peaks. All require normalized float32 and 48kHz; inspect returned status and `detail`. Test notch -> deletion with explicit fixture truth, not automatic defect-to-edit. Keep original and intermediate output geometry, verify final residual and peak. No historical independent replay or use admission.

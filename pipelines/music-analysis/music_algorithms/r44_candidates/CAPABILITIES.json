@@ -1931,6 +1931,147 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "folder": "p01_p05_editing",
+      "source": "p01_p05_editing/editing.py",
+      "source_sha256": "df48ba76ed896157af6bccd842135c46b237d7d20ca6856b1b917616c05e2d75",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_editing/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false,
+      "id": "p01.octave_continuity_path",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "python_entrypoint": "editing.octave_path",
+      "parameter_bounds": {
+        "hop": [
+          120,
+          960
+        ],
+        "jump_penalty": [
+          0,
+          2
+        ],
+        "hypotheses": "2–4 per frame; 0 absent or 70–1200Hz; confidence .5–1 eligible"
+      },
+      "input": "finite normalized float32 48k .25–10s; mono plus explicit aligned hypothesis/confidence matrices",
+      "output_geometry": "source copy, OBSERVED hypothesis per frame, 0 unassigned",
+      "comparator": "independent per-frame max confidence; scalar DP recurrence",
+      "synthetic_observation": "3 stationary fixtures 2 wrong frames -> 0 each",
+      "limitations": "True short octave jump can be suppressed; caller confidence not calibrated; no F0 or edit truth."
+    },
+    {
+      "folder": "p01_p05_editing",
+      "source": "p01_p05_editing/editing.py",
+      "source_sha256": "df48ba76ed896157af6bccd842135c46b237d7d20ca6856b1b917616c05e2d75",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_editing/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false,
+      "id": "p03.crossfade_remove",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "python_entrypoint": "editing.crossfade_remove",
+      "parameter_bounds": {
+        "spans": "1–32 sorted disjoint half-open input intervals with nonoverlapping fade contexts",
+        "fade_frames": [
+          48,
+          2400
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, caller-owned explicit deletion spans",
+      "output_geometry": "output length n - sum(span+fade); output overlap coordinates; exact outside support; refusal copy",
+      "comparator": "hard splice proxy; output lengths differ",
+      "synthetic_observation": "3/3 outside exact; local step smaller than hard seam",
+      "limitations": "Antiphase overlap cancellation, wanted content loss, changed clock; no natural seam qualification."
+    },
+    {
+      "folder": "p01_p05_editing",
+      "source": "p01_p05_editing/editing.py",
+      "source_sha256": "df48ba76ed896157af6bccd842135c46b237d7d20ca6856b1b917616c05e2d75",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_editing/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false,
+      "id": "p04.stereo_balance",
+      "unit": "audio.stereo.balance",
+      "lane": "P04",
+      "python_entrypoint": "editing.stereo_balance",
+      "parameter_bounds": {
+        "max_cut_db": [
+          0,
+          12
+        ],
+        "tolerance_db": [
+          0,
+          1
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; stereo frames x 2",
+      "output_geometry": "same length and channels; attenuate louder channel only, silent channel refusal",
+      "comparator": "same-input RMS difference and bypass",
+      "synthetic_observation": "3 balance pairs residual <= .042 dB",
+      "limitations": "Intentional pan/arrangement harmed; global RMS only; not spatial correction."
+    },
+    {
+      "folder": "p01_p05_editing",
+      "source": "p01_p05_editing/editing.py",
+      "source_sha256": "df48ba76ed896157af6bccd842135c46b237d7d20ca6856b1b917616c05e2d75",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_editing/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false,
+      "id": "p04.oversampled_soft_saturation",
+      "unit": "vocal.dynamics.saturate",
+      "lane": "P04",
+      "python_entrypoint": "editing.soft_saturate",
+      "parameter_bounds": {
+        "drive_db": [
+          0,
+          18
+        ],
+        "oversample": [
+          1,
+          2,
+          4
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono",
+      "output_geometry": "same length; neutral bypass; output range refusal",
+      "comparator": "same-law 1x nonlinear route",
+      "synthetic_observation": "selected alias component reduced 21.82–80.18dB at 4x in three high tone fixtures",
+      "limitations": "Intentional level/timbre change; zero-drive bypass differs from positive drive; not total alias suppression or limiter."
+    },
+    {
+      "folder": "p01_p05_editing",
+      "source": "p01_p05_editing/editing.py",
+      "source_sha256": "df48ba76ed896157af6bccd842135c46b237d7d20ca6856b1b917616c05e2d75",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_editing/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false,
+      "id": "p05.known_narrowband_notch",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "python_entrypoint": "editing.narrowband_notch",
+      "parameter_bounds": {
+        "frequencies_hz": "1–8 sorted 50–12000, >=5Hz apart",
+        "q": [
+          10,
+          100
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, externally identified stationary interference frequencies",
+      "output_geometry": "same length, causal zero-state, range refusal",
+      "comparator": "same-input bypass and protected tone projection",
+      "synthetic_observation": "3 targets cut 68.72–72.07dB on settled interval",
+      "limitations": "Same-frequency musical tone also removed; onset residual, detuning unqualified; not automatic detector."
     }
   ]
 }

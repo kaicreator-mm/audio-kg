@@ -34,3 +34,7 @@ The prior batch-19 record above is historical. The generated association catalog
 ## Batch 21 extension (63 candidates)
 
 Five new records generated with source signature, representative direct test, experiment/evidence selectors, dependencies, experience, same-unit alternatives and composition boundary; historical evidence unchanged. `p05.reference_spectral_subtraction` → `p04.dual_rms_transient_shape` is a source-free same-folder fixture with known noise, final waveform error and exact geometry. Note-run evidence does not authorize a pitch edit. Explicit varispeed changes pitch and time-coordinate relationships even at equal output length. Four bounded replay groups remain. See `p01_p05_workflow/EXPERIENCE.md` for the two original failed assertions, reference contamination and other measured negative results.
+
+## Batch 22 extension (68 candidates)
+
+Five new records include signatures, explicit representative tests, evidence selectors, dependency/runtime pins, experience and composition boundaries. The new notch -> crossfade removal fixture verifies residual and output mapping against generator-owned known interference/span; no diagnostic authorization. Stereo balance and saturation are support units. A subsequent stage cannot assume unchanged coordinates after deletion. See `p01_p05_editing/EXPERIENCE.md` and the four batch-22 full regression logs. Historical source and evidence remain unchanged.
