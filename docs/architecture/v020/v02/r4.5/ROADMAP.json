@@ -1,6 +1,6 @@
 {
   "format": "audio-kg-r45-roadmap-proposal/1",
-  "status": "ADVISORY_PRE_PRODUCT_FREEZE_NOT_TASK_DAG",
+  "status": "ADVISORY_PRE_SUCCESSOR_PRODUCT_FREEZE_NOT_TASK_DAG",
   "planning_issue": 482,
   "authority": false,
   "source": "d1ae189bc7ccb7cc4323c84aeb74cae2804ad7a4",
@@ -8,7 +8,8 @@
     "No task issues, claims, native dependency or dispatch are created here.",
     "V01–V07 and G01 are independent optional/conditional consumers of O01; I01 consumes actual admitted outputs per song, not global V completion. Later frozen Task DAG must model selected per-song route prerequisites explicitly; absent route is not consumed.",
     "E02 new batch has separate rights, evaluation and actual use admission; A01 is the inherited source contract, not approval for additional songs.",
-    "Z01 scope must account for every planned core obligation and apply original gates; this advisory edge list does not waive conditional gates or grant closure."
+    "Z01 scope must account for every planned core obligation and apply original gates; this advisory edge list does not waive conditional gates or grant closure.",
+    "R01/R02 conditional reference inputs before selected edit planning; R03 selected fragment refinement consumes eligible outputs from R01/R02 or explicit no-reference path and V01–V07 as needed; no global dependency on unavailable reference. I01 per-candidate depends on R03 when selected. All actual edges materialize per song after L2 freeze; missing/declined reference does not block other routes, but never counts as reference success."
   ],
   "tasks": [
     {
@@ -134,6 +135,40 @@
       "execution_authority": false
     },
     {
+      "id": "R01",
+      "priority": "P0",
+      "title": "MIDI/乐谱与音频多模态对齐",
+      "depends_on": [
+        "O01",
+        "A01"
+      ],
+      "acceptance": "可信谱/转录区别，合法参考与源时钟/版本/歌词对齐，置信度和拒绝，供选中路线消费",
+      "execution_authority": false
+    },
+    {
+      "id": "R02",
+      "priority": "P0",
+      "title": "真人原唱及表演参考引导",
+      "depends_on": [
+        "O01",
+        "A01"
+      ],
+      "acceptance": "合法参考角色、相对表达目标与可比片段，身份/内容保护；无权限或不兼容不执行",
+      "execution_authority": false
+    },
+    {
+      "id": "R03",
+      "priority": "P0",
+      "title": "多参考片段修音及条件重建",
+      "depends_on": [
+        "O01",
+        "A02",
+        "R00"
+      ],
+      "acceptance": "选中参考依赖和V路线按片段显式展开，常规修音优先；条件重建/真人重录单独授权；原音与接缝/整曲守门",
+      "execution_authority": false
+    },
+    {
       "id": "I01",
       "priority": "P0",
       "title": "N/E/H 实际可执行组合",
@@ -141,7 +176,7 @@
         "O01",
         "A02"
       ],
-      "acceptance": "按每首适用已准入 V 路线构造；不等待全部V/G；保留未适用/失败",
+      "acceptance": "按每首适用已准入 V 路线构造；不等待全部V/G；保留未适用/失败；R03仅在被选中时作为必需依赖",
       "execution_authority": false
     },
     {
@@ -190,7 +225,8 @@
     }
   ],
   "stats": {
-    "nodes": 17,
-    "edges": 27
-  }
+    "nodes": 20,
+    "edges": 34
+  },
+  "product_parent": "0a512cfd1480c83c952c9b7a5b1783bb3e7100ab"
 }
