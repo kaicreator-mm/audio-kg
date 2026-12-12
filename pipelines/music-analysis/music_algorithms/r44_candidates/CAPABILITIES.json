@@ -347,6 +347,42 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.context_note_correction",
+      "unit": "vocal.pitch.correct",
+      "lane": "P01",
+      "folder": "p01",
+      "source": "p01/context_notes.py",
+      "source_sha256": "43bd2f81b7926a3b97e81da49204cda77c037aec4ce51c69e1b5731764841a8d",
+      "python_entrypoint": "context_notes.render",
+      "parameter_bounds": {
+        "spans": "1–32 sorted, nonoverlapping explicit spans, >=12000 frames, caller F0 55–1200 Hz and confidence [0,1]",
+        "allowed_notes": "sorted unique MIDI integers 36–84",
+        "transition_penalty": [
+          0,
+          4
+        ],
+        "minimum_confidence": [
+          0.5,
+          1
+        ],
+        "deadband_cents": [
+          0,
+          20
+        ],
+        "max_shift_cents": 100
+      },
+      "input": "normalized mono float32 48k, 12000–480000 frames",
+      "output_geometry": "same frames; untouched gaps and low-confidence spans; atomic exact-copy abstention on renderer failure",
+      "comparator": "same spectral renderer with zero transition penalty; not historical TD-PSOLA replay",
+      "synthetic_observation": "jitter correct 4/5->5/5, switches 2->0; sustained step 5/5 both; passing-note negative 5/5->4/5",
+      "limitations": "Explicit caller observations and allowed notes only, no F0 detection or segmentation. Short true notes may be suppressed; 20ms fade and per-span spectral route do not guarantee audible seams, formants or natural expression.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01/CONTEXT-EVIDENCE.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

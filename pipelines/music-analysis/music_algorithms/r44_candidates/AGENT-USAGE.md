@@ -94,3 +94,18 @@ Consider `p04.multiband_rms` for explicitly selected low/mid/high dynamic attenu
 - For future *separately admitted* use: freeze same-input source, parameter recipe, route/runtime, support/clock, bypass and mature comparator. Compare bounded useful challengers, record signal changes, harm, costs, errors and abstentions. Store unknown truth as `NOT_ASSESSED`; retain denominators and use-specific applicability. Never infer natural quality from tone or spectral-centroid proxies. No automatic production adoption.
 - Record source and output digests, exact code identity, test scope, parameter ranges, wall time/peak RSS and failures; verify original source immutable. Quality qualification requires original mandatory positive evidence and independent review. Do not bypass any existing restriction; no blocked operation may be retried, redirected or delegated.
 - Use the single existing technical registry/ACU integration path once admitted, not this catalog as a second registry. Future algorithm PRs must include code, unit tests, usage contract, actual evidence, negative results, dependencies and experience together. Preserve earlier receipts and declare not-tested conditions. GitHub is the durable source of truth.
+
+### P01 context note correction (explicit observations)
+
+`p01.context_note_correction` takes caller-declared span F0/confidence and a sorted allowed MIDI-note set. Use context only when stabilizing nearby observations is desirable; a genuine passing note may be suppressed. Compare penalty 0 against the proposed penalty on identical input; preserve note sequence, confidence, skipped spans and output error. Do not invent F0, segmentation, key or note truth. Example in `p01/`, synthetic only:
+
+```python
+import numpy as np
+from context_notes import Span, render
+f0 = 440 * 2**((60.4-69)/12)
+x = (0.2*np.sin(2*np.pi*f0*np.arange(48000)/48000)).astype(np.float32)
+r = render(x, [Span(0,48000,f0,1.0)], [60,61])
+print(r.status,r.reason,r.notes,r.cents)
+```
+
+Check the returned status and notes; low-confidence/unreachable spans are untouched, renderer failure rolls back all edits. IDENTITY/NO_EDIT includes cases with no confident correction, not a success score. No actual-use permission follows from this example.

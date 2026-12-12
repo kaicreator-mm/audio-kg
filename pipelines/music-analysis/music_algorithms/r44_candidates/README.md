@@ -29,3 +29,5 @@ python run_tests.py
 The historical experiment entry points are `experiment.py` in P01/P02/P03 and `benchmark.py` in the P04 folders; run from the relevant folder. Read the original experiment scripts and each `EXPERIENCE.md` before replay. Evidence JSON and logs describe original local measurements; timing and RSS are environment-dependent. Do not overwrite historical evidence in a new run.
 
 All source-free candidates have `quality=NOT_ASSESSED`, no execution authority, and no actual DEV, professional, production, or R5 claim. Exact repository duplicate audit, project ACU adaptation and independent integration acceptance remain outstanding. Actual use requires the already-defined activation and admitted scope. No migration or denied operation is attempted by this subtree.
+
+Batch 05 adds `p01/context_notes.py`: explicit-span Viterbi note assignment with the existing spectral pitch renderer, a nearest-note same-renderer control, and a retained passing-note failure. See `p01/CONTEXT-EXPERIENCE.md` and `p01/CONTEXT-EVIDENCE.json`. Ten isolated prototypes, not active ACUs.
