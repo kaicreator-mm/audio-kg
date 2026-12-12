@@ -1,6 +1,6 @@
 """F10 evaluator-only matched-pair adapter composing two accepted metric modules verbatim.
 
-One frozen digest/rate/support binding; identical immutable snapshots to both families;
+One frozen digest/rate/support binding; three common immutable snapshots; other is stem-only;
 receipt reconciliation; explicit identifiability/silence/zero-scale states. No separator,
 no thresholds, no quality/authority, no estimated-stem-as-truth, no new dependencies.
 """
@@ -14,7 +14,7 @@ FORMAT = 'audio-kg-r43-f10-matched-evaluator/1'
 
 
 def _snapshot(x, tag):
-    """Immutable identical snapshot handed to both metric families."""
+    """Immutable PCM snapshot for the relevant metric family."""
     if (type(x) is not np.ndarray or x.dtype != np.dtype('<f4') or x.ndim != 1
             or not 1024 <= x.size <= 30 * RATE or not np.isfinite(x).all()
             or np.any(np.abs(x) > 1)):
@@ -29,7 +29,7 @@ def _sha(x):
 
 
 def measure_matched(dry, other, frozen, candidate, support, *, expected_frozen_sha256):
-    """Both accepted evaluators run on the same four immutable snapshots.
+    """Both evaluators share dry/frozen/candidate; other is stem-only.
 
     Reconciliation covers rate/frames/support, all component hashes, the frozen
     digest binding and the two distinct exterior semantics (numeric vs byte).
@@ -56,23 +56,48 @@ def measure_matched(dry, other, frozen, candidate, support, *, expected_frozen_s
                            sample_rate=RATE,
                            expected_frozen_sha256=expected_frozen_sha256)
 
-    reconciliation = {
-        'rate_agrees': ev['rate'] == ah['rate'] == RATE,
-        'frames_agrees': ev['frames'] == ah['frames'] == n,
-        'support_agrees': tuple(ev['support']) == tuple(ah['support']) == support,
-        'outside_frames_agrees': ev['outside_frames'] == ah['outside_frames'],
-        'dry_hash_agrees': ev['pcm_sha256']['dry'] == ah['sha256']['dry'] == _sha(snaps['dry']),
-        'frozen_hash_agrees': (ev['pcm_sha256']['frozen'] == ah['sha256']['frozen']
-                               == _sha(snaps['frozen']) == expected_frozen_sha256),
-        'candidate_hash_agrees': (ev['pcm_sha256']['candidate'] == ah['sha256']['candidate']
-                                  == _sha(snaps['candidate'])),
-    }
-    if not all(reconciliation.values()):
-        raise ValueError('receipt reconciliation mismatch')
-
-    other_hash_agrees = ev['pcm_sha256']['other'] == _sha(snaps['other'])
-    if not other_hash_agrees:
-        raise ValueError('receipt reconciliation mismatch')
+    a, b = support
+    expected_outside = n - (b - a)
+    try:
+        for receipt in (ev, ah):
+            if (type(receipt) is not dict
+                    or type(receipt['rate']) is not int or receipt['rate'] != RATE
+                    or type(receipt['frames']) is not int or receipt['frames'] != n
+                    or type(receipt['support']) is not tuple or receipt['support'] != support
+                    or any(type(k) is not int for k in receipt['support'])
+                    or type(receipt['outside_frames']) is not int
+                    or receipt['outside_frames'] != expected_outside
+                    or receipt['quality'] != 'NOT_ASSESSED'
+                    or receipt['execution_authority'] is not False):
+                raise ValueError('receipt geometry or scope mismatch')
+        frozen_pcm, candidate_pcm = snaps['frozen'], snaps['candidate']
+        numeric_exact = bool(np.array_equal(frozen_pcm[:a], candidate_pcm[:a])
+                             and np.array_equal(frozen_pcm[b:], candidate_pcm[b:]))
+        byte_exact = (frozen_pcm[:a].tobytes() == candidate_pcm[:a].tobytes()
+                      and frozen_pcm[b:].tobytes() == candidate_pcm[b:].tobytes())
+        if ev['outside_exact'] is not numeric_exact or ah['outside_byte_exact'] is not byte_exact:
+            raise ValueError('receipt exterior mismatch')
+        reconciliation = {
+            'rate_agrees': True, 'frames_agrees': True, 'support_agrees': True,
+            'outside_frames_agrees': True,
+            'dry_hash_agrees': ev['pcm_sha256']['dry'] == ah['sha256']['dry'] == _sha(snaps['dry']),
+            'frozen_hash_agrees': (ev['pcm_sha256']['frozen'] == ah['sha256']['frozen']
+                                   == _sha(snaps['frozen']) == expected_frozen_sha256),
+            'candidate_hash_agrees': (ev['pcm_sha256']['candidate'] == ah['sha256']['candidate']
+                                      == _sha(snaps['candidate'])),
+        }
+        if not all(reconciliation.values()) or ev['pcm_sha256']['other'] != _sha(snaps['other']):
+            raise ValueError('receipt reconciliation mismatch')
+        states = dict(
+            reference_state=ev['reference_state'], identifiability_ratio=ev['singular_ratio'],
+            si_sdr_baseline_state=ev['baseline']['si_sdr']['state'],
+            si_sdr_candidate_state=ev['candidate']['si_sdr']['state'],
+            leakage_attenuation_state=ev['leakage_attenuation']['state'],
+            perfect_scale_samples_candidate=ah['candidate']['full_scale_samples'],
+            signed_zero_exterior_note='outside_exact is numeric; outside_byte_exact is byte-level',
+        )
+    except (KeyError, TypeError) as exc:
+        raise ValueError('malformed evaluator receipt') from exc
 
     return dict(
         format=FORMAT,
@@ -83,16 +108,8 @@ def measure_matched(dry, other, frozen, candidate, support, *, expected_frozen_s
         si_sdr_metrics=ev,
         peak_dc_metrics=ah,
         reconciliation=reconciliation,
-        states=dict(
-            reference_state=ev['reference_state'],
-            identifiability_ratio=ev['singular_ratio'],
-            si_sdr_baseline_state=ev['baseline']['si_sdr']['state'],
-            si_sdr_candidate_state=ev['candidate']['si_sdr']['state'],
-            leakage_attenuation_state=ev['leakage_attenuation']['state'],
-            perfect_scale_samples_candidate=ah['candidate']['full_scale_samples'],
-            signed_zero_exterior_note='outside_exact is numeric; outside_byte_exact is byte-level',
-        ),
-        exterior=dict(numeric_exact=ev['outside_exact'], byte_exact=ah['outside_byte_exact'],
-                      outside_frames=int(ev['outside_frames'])),
+        states=states,
+        exterior=dict(numeric_exact=numeric_exact, byte_exact=byte_exact,
+                      outside_frames=expected_outside),
         quality='NOT_ASSESSED', execution_authority=False,
         estimated_stem_is_truth=False, automatic_harm_threshold=False)
