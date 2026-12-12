@@ -5,6 +5,7 @@ receipt reconciliation; explicit identifiability/silence/zero-scale states. No s
 no thresholds, no quality/authority, no estimated-stem-as-truth, no new dependencies.
 """
 import hashlib
+import math
 import numpy as np
 import r43_stem_measure as stem_metrics
 import r43_stem_harm as harm_metrics
@@ -67,6 +68,7 @@ def measure_matched(dry, other, frozen, candidate, support, *, expected_frozen_s
                     or any(type(k) is not int for k in receipt['support'])
                     or type(receipt['outside_frames']) is not int
                     or receipt['outside_frames'] != expected_outside
+                    or type(receipt['quality']) is not str
                     or receipt['quality'] != 'NOT_ASSESSED'
                     or receipt['execution_authority'] is not False):
                 raise ValueError('receipt geometry or scope mismatch')
@@ -77,6 +79,10 @@ def measure_matched(dry, other, frozen, candidate, support, *, expected_frozen_s
                       and frozen_pcm[b:].tobytes() == candidate_pcm[b:].tobytes())
         if ev['outside_exact'] is not numeric_exact or ah['outside_byte_exact'] is not byte_exact:
             raise ValueError('receipt exterior mismatch')
+        for hashes, keys in ((ev['pcm_sha256'], ('dry', 'other', 'frozen', 'candidate')),
+                             (ah['sha256'], ('dry', 'frozen', 'candidate'))):
+            if type(hashes) is not dict or any(type(hashes[k]) is not str for k in keys):
+                raise ValueError('malformed component hashes')
         reconciliation = {
             'rate_agrees': True, 'frames_agrees': True, 'support_agrees': True,
             'outside_frames_agrees': True,
@@ -88,6 +94,31 @@ def measure_matched(dry, other, frozen, candidate, support, *, expected_frozen_s
         }
         if not all(reconciliation.values()) or ev['pcm_sha256']['other'] != _sha(snaps['other']):
             raise ValueError('receipt reconciliation mismatch')
+        ref = ev['reference_state']
+        ratio = ev['singular_ratio']
+        unavailable = ('SILENT_TARGET', 'SILENT_OTHER', 'NONIDENTIFIABLE')
+        if type(ref) is not str or ref not in ('IDENTIFIABLE', *unavailable):
+            raise ValueError('invalid reference state')
+        if ref in unavailable[:2]:
+            if ratio is not None:
+                raise ValueError('silent reference ratio must be unavailable')
+        elif (type(ratio) not in (int, float) or not 0 <= ratio <= 1
+              or not math.isfinite(ratio)
+              or (ratio >= stem_metrics.MIN_SINGULAR_RATIO) != (ref == 'IDENTIFIABLE')):
+            raise ValueError('invalid identifiability ratio')
+        sdr_states = ('SILENT_REFERENCE', 'SILENT_ESTIMATE', 'NO_PROJECTION',
+                      'PERFECT_SCALE_MATCH', 'MEASURED')
+        for key in ('baseline', 'candidate'):
+            state = ev[key]['si_sdr']['state']
+            if type(state) is not str or state not in sdr_states:
+                raise ValueError('invalid SI-SDR state')
+        attenuation = ev['leakage_attenuation']['state']
+        allowed = ('ZERO_BASELINE', 'ZERO_REMAINING', 'MEASURED') if ref == 'IDENTIFIABLE' else (ref,)
+        if type(attenuation) is not str or attenuation not in allowed:
+            raise ValueError('invalid leakage attenuation state')
+        count = ah['candidate']['full_scale_samples']
+        if type(count) is not int or not 0 <= count <= b - a:
+            raise ValueError('invalid full-scale sample count')
         states = dict(
             reference_state=ev['reference_state'], identifiability_ratio=ev['singular_ratio'],
             si_sdr_baseline_state=ev['baseline']['si_sdr']['state'],
