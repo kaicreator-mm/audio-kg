@@ -108,3 +108,7 @@ R6 architecture/output/runtime accepted #237/7440467347; R7 implementation plan 
 
 ### #237 P05 actual implementation feedback (candidate)
 [Methodology H](../architecture/v020/sap-v2/PIPELINE-ENGINEERING-METHOD.md), [P05 experience successor](../architecture/v020/sap-v2/P05-EXPERIENCE-SUCCESSOR.json), [R04 consumption witness](../architecture/v020/sap-v2/P05-R04-CONSUMPTION-WITNESS-RESULT.json). Original two private local seals, actual one true-reference separation evaluation, scoped validity and exact version evidence; candidate handoff only, no new Owner design decision, no DAG/registry/production promotion.
+
+
+## V02-R4.5 Stage 2 architecture candidate
+Product Freeze #482/7661260585 exact 0a512cfd1480c83c952c9b7a5b1783bb3e7100ab. [L2 architecture evidence](../architecture/v020/v02/r4.5/L2-ARCHITECTURE-EVIDENCE.md), [reuse mapping](../architecture/v020/v02/r4.5/REUSE-MAP.json), [bounded U1 demo](../architecture/v020/v02/r4.5/DEMO-PLAN.md), [task decomposition candidate](../architecture/v020/v02/r4.5/TASK-DEFINITION-CANDIDATE.json). Existing fixed synthetic ACU runner must not be mistaken for natural-song executor; material U1 remains NOT_RUN; no new registry, final DAG or execution authority. Experience: static evidence of fixed-row worker and atomic rollback can inform interface but not arbitrary source admission; separate candidate selection from eligibility, instantiate only selected per-song edges. Historical evidence and obligations retained.
