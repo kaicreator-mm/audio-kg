@@ -51,3 +51,7 @@ Run `python quality.py verify` and `python -m unittest -v test_quality` from thi
 ## Use pass 5 — guarded pitch and envelope compensation
 
 `python vocal_timbre.py run|verify` uses six generated two-note phrases and compares pitch-only with explicit model-based local compensation. `vocal_timbre_index.py query pitch-envelope|support|shared-profile` returns evidence-bound advice, not execution authority. See [VOCAL-TIMBRE-EXPERIENCE.md](VOCAL-TIMBRE-EXPERIENCE.md). Known stationary harmonic/AR model only; mismatch, gain cap and pitch refusal remain explicit. `vocal_timbre_benchmark.py` measures shared observed-window design, not a full pipeline. No natural-song processing or new catalog candidate IDs.
+
+## Use pass 6 — nonuniform transient anchors
+
+`timing.py run|verify` exercises seven generated scenes, comparing the existing WSOLA gap helper and phase vocoder on explicit nonuniform target maps, including exact core preservation, atomic refusal and adaptive fade selection. `timing_index.py query nonuniform-anchors|unmarked-event|shared-center-profile` reads scoped evidence; see [TIMING-EXPERIENCE.md](TIMING-EXPERIENCE.md). `timing_benchmark.py` compares scoring-only shared profiles. No new catalog IDs, inferred anchors or real-source dispatch.

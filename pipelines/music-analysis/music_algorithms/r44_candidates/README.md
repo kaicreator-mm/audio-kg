@@ -137,3 +137,5 @@ FOCUSED-01 use pass 2: [constraint-first recipe selection and protected composit
 Use pass 4: `use_lab/temporal_budget.py` adds slope-bounded temporal band gain allocation as a composite research route. Compare under the same foreground and finite-grid peak constraints, explicitly check gain modulation and post-dither peak. Query `use_lab/temporal_index.py` before choosing; preserve constant gain when modulation or cost outweighs benefit. See `use_lab/TEMPORAL-EXPERIENCE.md`. Candidate count unchanged (248).
 
 Use-driven pass 5: [guarded local pitch/envelope composition](use_lab/VOCAL-TIMBRE-EXPERIENCE.md), six generated phrases, independent observed-model checks, localized compensation and pitch-only/unchanged fallbacks; existing candidate count unchanged. See `use_lab/vocal_timbre.py verify` and the advisory index.
+
+FOCUSED-01 use pass 6: [nonuniform transient timing composition](use_lab/TIMING-EXPERIENCE.md) reuses two DSP routes, adapts each explicit gap and preserves marked cores; includes measured proxy tradeoffs, atomic refusal and scoring-only profile reuse. No new candidate count or actual-source authority.
