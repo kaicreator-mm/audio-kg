@@ -1,4 +1,4 @@
-"""Build the frozen, read-only association manifest for the 108 candidates.
+"""Build the frozen, read-only association manifest for the 128 candidates.
 No algorithm invocation, dynamic imports, network or execution admission.
 """
 import ast, hashlib, json
@@ -113,8 +113,29 @@ p04.delayed_stereo_crossfeed|test_practical.py|test_crossfeed|crossfeed,negative
 p04.local_rms_gain_rider|test_practical.py|test_rider|rider,negative/wanted_quiet_gain_db,optimization
 p05.cycle_spun_haar|test_practical.py|test_wavelet|wavelet,negative/wavelet_contaminated_ref_rmse
 p05.damped_ring_remove|test_practical.py|test_ring|ring,negative/wanted_ring_loss_rmse,composition
-p05.temporal_median_spectral|test_practical.py|test_median|median,negative/wanted_transient_rmse'''
+p05.temporal_median_spectral|test_practical.py|test_median|median,negative/wanted_transient_rmse
+p01.harmonic_product_f0|test_extended.py|test_hps|rows/hps,negative/hps_sparse
+p01.partial_phase_frequency|test_extended.py|test_phase|rows/phase,negative/phase_wrong_partial
+p01.explicit_epoch_resynthesis|test_extended.py|test_epochs|rows/epochs,negative/epoch_wrong_marks_rmse
+p02.lpc_pole_observe|test_extended.py|test_lpc|rows/lpc,negative/lpc_tone_poles
+p02.erb_band_observe|test_extended.py|test_erb|rows/erb,negative/erb_below_band_power
+p02.minimum_phase_reference|test_extended.py|test_reference|rows/reference,negative/reference_wrong_shape_rmse
+p03.zero_crossing_splice|test_extended.py|test_splice|rows/splice,negative/splice_constant
+p03.normalized_overlap_lag|test_extended.py|test_lag|rows/lag,negative/lag_periodic
+p03.fixed_ola_stretch|test_extended.py|test_ola|rows/ola,negative/ola_tone_220_amp
+p03.cubic_fractional_delay|test_extended.py|test_delay|rows/delay,negative/delay_high_frequency_gain_db
+p04.linkwitz_riley_equalize|test_extended.py|test_crossover|rows/crossover,negative/crossover_unity_waveform_rmse
+p04.multiband_sidechain_duck|test_extended.py|test_duck|rows/duck,negative/duck_wrong_reference_high_db
+p04.hold_release_gate|test_extended.py|test_gate|rows/gate,negative/gate_wanted_quiet_db
+p04.rms_lookahead_compress|test_extended.py|test_compress|rows/compress,negative/compress_pre_onset_db
+p04.stereo_allpass_decorrelate|test_extended.py|test_allpass|rows/allpass,negative/allpass_downmix_6k_db
+p04.frequency_selective_balance|test_extended.py|test_balance|rows/balance,negative/balance_intentional_low_right_db
+p05.hampel_evidence|test_extended.py|test_hampel|rows/hampel,negative/hampel_intended_impulse_detected,optimization
+p05.sparse_dct_gap|test_extended.py|test_dct|rows/dct,negative/dct_hidden_content_rmse,composition
+p05.frequency_median_suppress|test_extended.py|test_median_mixture|rows/median,negative/median_wanted_tone_db
+p05.local_polynomial_smooth|test_extended.py|test_smooth|rows/smooth,negative/smooth_wanted_high_db,composition'''
 POLICY={
+'vocal.timbre.observe':('Read-only spectral energy and all-pole observations; not phonetic or timbre truth.','Before independently supported timbre edits; preserve source, observation limits and reference context.'),
 'vocal.expression.observe':('Read-only explicit-rate amplitude observation; not general expression truth.','Before any independently supported expression edit; retain carrier and rate uncertainty.'),
 'audio.stereo.crossfeed':('Explicit delayed opposite-channel mixture, not HRTF.','Before stereo dynamics, verify mono comb cancellation, edge loss and peak.'),
 'vocal.timbre.harmonic_gain':('Caller-selected stationary harmonics and gains only; no automatic timbre inference.','After verified F0; compare harmonic magnitudes and residual, protect changing content.'),
@@ -180,6 +201,6 @@ def build():
         if ident in ('p03.banded_feature_dtw','p04.mid_side_block_compress'):dependencies.append(ref(folder/'baseline_preopt.py'))
         deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
         rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
-    assert len(rows)==len(by)==108 and {r['id'] for r in rows}==set(by)
-    return {'format':'audio-kg-r44-associations/1','source_head':'5f56a27665291ad847de5223184f8f2795d7bf66','scope':'108 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+    assert len(rows)==len(by)==128 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'27b6c595e5e6f8538bfb72869ca9d19a56f9fece','scope':'128 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))

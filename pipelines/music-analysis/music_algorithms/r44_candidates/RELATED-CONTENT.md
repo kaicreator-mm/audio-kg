@@ -62,3 +62,7 @@ Ten new route-specific associations; exact test commands, evidence selectors, de
 ## Batch 28
 
 108/108 association records. Ten new route-specific source signatures, exact direct-call test commands, evidence sections, dependency pins, limitations and same-unit alternatives. Three observations remain read-only. Initial harmonic leakage failure and equivalent crossfeed replacement retained in EXPERIENCE.md; final crossfeed has explicit delay. Historical records remain unchanged except regenerated alternative links. See BATCH28-TESTS logs.
+
+## Batch 29
+
+128 route records; twenty exact source/test/evidence signatures and limitations added. Same-unit alternatives are not interchangeable. DCT gap→local polynomial smoothing tests final output against an identically smoothed clean target; fixed-hop OLA is a negative comparison baseline, not pitch preservation. See local EXPERIENCE.md and batch29 logs.

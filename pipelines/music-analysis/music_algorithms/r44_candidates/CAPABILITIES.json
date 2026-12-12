@@ -3291,6 +3291,592 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.harmonic_product_f0",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.harmonic_product_f0",
+      "parameter_bounds": {
+        "low_hz": [
+          50,
+          150
+        ],
+        "high_hz": [
+          200,
+          800
+        ],
+        "harmonics": 4,
+        "grid_hz": 0.25
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, read-only exact copy",
+      "output_geometry": "mono, read-only exact copy",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 ideal F0 estimates exact",
+      "limitations": "Four partials required; sparse tone refuses; missing/ambiguous harmonics.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p01.partial_phase_frequency",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.partial_phase_frequency",
+      "parameter_bounds": {
+        "nominal_hz": [
+          80,
+          2000
+        ],
+        "window": 2048,
+        "hop": 240
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, read-only exact copy",
+      "output_geometry": "mono, read-only exact copy",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 local partial estimates max error .000641 Hz",
+      "limitations": "Supplied nearby isolated partial; phase-wrap ambiguity, wrong nominal can refuse or alias.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p01.explicit_epoch_resynthesis",
+      "unit": "vocal.pitch.shift",
+      "lane": "P01",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.epoch_resynthesis",
+      "parameter_bounds": {
+        "radius": [
+          120,
+          480
+        ],
+        "marks_each": [
+          4,
+          6000
+        ],
+        "spacing": "radius//3 <= spacing < 2*radius; all marks inside radius"
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, same length, explicit source/target frame marks",
+      "output_geometry": "mono, same length, explicit source/target frame marks",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 periodic cases exact length; target amplitudes .174–.200",
+      "limitations": "Wrong marks cause phase damage; only explicit epoch geometry, no automatic pitch tracking.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.lpc_pole_observe",
+      "unit": "vocal.timbre.observe",
+      "lane": "P02",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.lpc_pole_observe",
+      "parameter_bounds": {
+        "order": [
+          4,
+          24
+        ],
+        "support_frames_max": 48000
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, read-only exact copy",
+      "output_geometry": "mono, read-only exact copy",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 synthetic 1200 Hz pole estimates 1178–1198 Hz",
+      "limitations": "Poles are not formant truth; tone also yields poles; singular predictor may refuse.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.erb_band_observe",
+      "unit": "vocal.timbre.observe",
+      "lane": "P02",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.erb_band_observe",
+      "parameter_bounds": {
+        "bands": 24,
+        "frequency_hz": [
+          80,
+          16000
+        ],
+        "welch_frames": 4096
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, read-only exact copy",
+      "output_geometry": "mono, read-only exact copy",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 tone energies .02 in expected dominant band",
+      "limitations": "Excluded frequencies not represented; spectral energy not phonetic truth.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.minimum_phase_reference",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.minimum_phase_reference",
+      "parameter_bounds": {
+        "cap_db": [
+          0,
+          9
+        ],
+        "fir_taps": 1025,
+        "welch_frames": 2048
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, same length, independent reference mono",
+      "output_geometry": "mono, same length, independent reference mono",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 relative shape RMSE 2.477–2.493 to .204 dB",
+      "limitations": "Wrong reference damage, minimum-phase coloration, edge/startup transient.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.zero_crossing_splice",
+      "unit": "vocal.timing.observe",
+      "lane": "P03",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.zero_crossing_splice",
+      "parameter_bounds": {
+        "center": "1..length-2",
+        "radius": [
+          1,
+          1200
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, read-only exact copy",
+      "output_geometry": "mono, read-only exact copy",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 nearest sign transitions observed",
+      "limitations": "No guarantee of splice continuity or edit authorization.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.normalized_overlap_lag",
+      "unit": "vocal.timing.observe",
+      "lane": "P03",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.normalized_overlap_lag",
+      "parameter_bounds": {
+        "max_lag": [
+          1,
+          2000
+        ],
+        "reference": "same-length mono"
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, read-only exact copy",
+      "output_geometry": "mono, read-only exact copy",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 signed integer lags exact",
+      "limitations": "Ambiguous periodic or weak correlation refuses, no time edit.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.fixed_ola_stretch",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.fixed_ola_stretch",
+      "parameter_bounds": {
+        "stretch": [
+          0.8,
+          1.25
+        ],
+        "window": 960,
+        "hop": 480
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, rounded length stretch*N",
+      "output_geometry": "mono, rounded length stretch*N",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 exact lengths; substantial carrier loss",
+      "limitations": "Negative comparison baseline only: not pitch-preserving, audible modulation and discontinuity risk.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.cubic_fractional_delay",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.cubic_fractional_delay",
+      "parameter_bounds": {
+        "delay_frames": [
+          -12,
+          12
+        ],
+        "order": 3
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, same length, zero extension",
+      "output_geometry": "mono, same length, zero extension",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 cases interior RMSE 2.68e-8–3.63e-8",
+      "limitations": "18 kHz attenuation 5.26 dB; edge loss; not allpass.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.linkwitz_riley_equalize",
+      "unit": "vocal.eq.parametric",
+      "lane": "P04",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.linkwitz_riley_equalize",
+      "parameter_bounds": {
+        "cutoff_hz": [
+          100,
+          8000
+        ],
+        "low_db": [
+          -12,
+          6
+        ],
+        "high_db": [
+          -12,
+          6
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, same length, causal zero state",
+      "output_geometry": "mono, same length, causal zero state",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 target low gains; high change <.008 dB",
+      "limitations": "Crossover phase rotation, unity gain not waveform identity; distinct crossover EQ not peaking EQ.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.multiband_sidechain_duck",
+      "unit": "vocal.eq.dynamic",
+      "lane": "P04",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.multiband_sidechain_duck",
+      "parameter_bounds": {
+        "cutoff_hz": [
+          500,
+          8000
+        ],
+        "threshold_db": [
+          -48,
+          -6
+        ],
+        "cut_db": [
+          0,
+          12
+        ],
+        "reference": "same-length mono"
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, same length, centered FIR",
+      "output_geometry": "mono, same length, centered FIR",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 targeted high cuts, low change <.000020 dB",
+      "limitations": "Wrong reference harms treble; centered filter has pre-support.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.hold_release_gate",
+      "unit": "vocal.dynamics.expand",
+      "lane": "P04",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.hold_release_gate",
+      "parameter_bounds": {
+        "threshold_db": [
+          -60,
+          -6
+        ],
+        "cut_db": [
+          0,
+          30
+        ],
+        "hold_ms": [
+          0,
+          200
+        ],
+        "release_ms": [
+          5,
+          200
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, same length, 240 frame block detector",
+      "output_geometry": "mono, same length, 240 frame block detector",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 hold segments exact and tail cuts achieved",
+      "limitations": "Quiet wanted signal attenuated; block lookahead and step gain.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.rms_lookahead_compress",
+      "unit": "vocal.dynamics.compress",
+      "lane": "P04",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.rms_lookahead_compress",
+      "parameter_bounds": {
+        "threshold_db": [
+          -48,
+          -6
+        ],
+        "ratio": [
+          1,
+          12
+        ],
+        "lookahead_ms": [
+          2,
+          40
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, same length, forward window",
+      "output_geometry": "mono, same length, forward window",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 steady cuts .758–6.727 dB",
+      "limitations": "Pre-onset attenuation and end padding; not peak limiter.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.stereo_allpass_decorrelate",
+      "unit": "audio.stereo.width",
+      "lane": "P04",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.stereo_allpass_decorrelate",
+      "parameter_bounds": {
+        "coefficient": [
+          0.1,
+          0.85
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; stereo, same length, causal zero state",
+      "output_geometry": "stereo, same length, causal zero state",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 per-channel RMS errors <=3.62e-9",
+      "limitations": "Mono downmix loses 4.41 dB at 6 kHz, frequency dependent image.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.frequency_selective_balance",
+      "unit": "audio.stereo.balance",
+      "lane": "P04",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.frequency_selective_balance",
+      "parameter_bounds": {
+        "cutoff_hz": [
+          100,
+          6000
+        ],
+        "low_right_db": [
+          -12,
+          0
+        ],
+        "high_left_db": [
+          -12,
+          0
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; stereo, same length, centered FIR",
+      "output_geometry": "stereo, same length, centered FIR",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 band controls; protected high-right change <.002 dB",
+      "limitations": "Intentional stereo localization can be damaged; filter edges.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.hampel_evidence",
+      "unit": "audio.defect.detect",
+      "lane": "P05",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.hampel_evidence",
+      "parameter_bounds": {
+        "radius": [
+          2,
+          15
+        ],
+        "sigma": [
+          3,
+          12
+        ],
+        "floor": [
+          0.005,
+          0.2
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, read-only exact copy",
+      "output_geometry": "mono, read-only exact copy",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 injected centers observed",
+      "limitations": "Intentional impulses indistinguishable; local median MAD proxy.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.sparse_dct_gap",
+      "unit": "audio.spectral.repair",
+      "lane": "P05",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.sparse_dct_gap",
+      "parameter_bounds": {
+        "start": "512..N-513",
+        "end": "start+1..min(start+128,N-512)",
+        "keep": [
+          2,
+          32
+        ],
+        "iterations": [
+          10,
+          150
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, same length, exact outside explicit gap",
+      "output_geometry": "mono, same length, exact outside explicit gap",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 settings same DCT-sparse fixture RMSE <=3.44e-11",
+      "limitations": "Hidden content unrecoverable; not a general missing audio repair.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.frequency_median_suppress",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.frequency_median_suppress",
+      "parameter_bounds": {
+        "ratio": [
+          2,
+          12
+        ],
+        "cut_db": [
+          0,
+          18
+        ],
+        "fft": 1024,
+        "hop": 256
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, same length, centered STFT",
+      "output_geometry": "mono, same length, centered STFT",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 tonal interference mixtures RMSE .14142→.03726–.03745",
+      "limitations": "Wanted narrowband tones also cut about 12 dB; not automatic source classification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.local_polynomial_smooth",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_extended",
+      "source": "p01_p05_extended/extended.py",
+      "source_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "python_entrypoint": "extended.local_polynomial_smooth",
+      "parameter_bounds": {
+        "window": "odd 5..41",
+        "order": "2..4 and less than window"
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, same length, centered local polynomial",
+      "output_geometry": "mono, same length, centered local polynomial",
+      "comparator": "explicit generator truth or same-input bypass; see route evidence",
+      "synthetic_observation": "3 low-tone mixtures improve 6.77–6.83 dB",
+      "limitations": "Wanted high frequencies harmed (18 kHz -21.41 dB), edge changes.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_extended/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

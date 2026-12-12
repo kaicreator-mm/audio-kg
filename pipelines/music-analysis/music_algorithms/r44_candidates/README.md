@@ -87,3 +87,7 @@ Ten additional bounded primitives in `p01_p05_spatial/`, 98 candidates and 98 as
 ## Batch 28
 
 Batch 28 extends the pool to 108 candidates in 30 algorithm suites. Ten independent functions in `p01_p05_practical/`; three read-only observations, seven processing routes. Five bounded test groups, exact association records. See local EXPERIENCE.md; no active registry or real-source authority.
+
+## Batch 29
+
+Batch 29 adds twenty independent bounded functions in `p01_p05_extended/`: seven read-only observations, thirteen processing functions including a fixed-OLA negative comparison baseline. 128/128 association records. See local EXPERIENCE.md and raw evidence; no real-source authorization.
