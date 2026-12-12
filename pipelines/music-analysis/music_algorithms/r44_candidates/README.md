@@ -41,3 +41,5 @@ Batch 08 adds `p04_local_deplosive/`: explicit-span low-frequency correction wit
 Batch 09 adds `p04_breath_target/`: explicit-span RMS target with linked-channel gain, fixed cosine dB fades, attenuation cap and exact outside-support identity. Fourteen isolated candidates, not active ACUs.
 
 Batch 10 adds `p04_block_truepeak/`: finite-grid oversampled detector and guard with base-rate block gain, bounded interpolation slices, six paired synthetic tone cases and negative neighbor-attenuation witness. Fifteen isolated prototypes; not active ACUs.
+
+Batch 11 adds three isolated candidates: `p01/observed_notes.py` (YIN-style observation + key correction), `p02_lpc_transfer/` (reference all-pole envelope transfer), and `p03_anchored_wsola/` (explicit-anchor waveform overlap-add). 18 candidates, not active ACUs. See individual experience/evidence; batch regression log `BATCH11-TESTS.txt`.

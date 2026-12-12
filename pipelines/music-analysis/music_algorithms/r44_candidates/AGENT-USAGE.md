@@ -174,3 +174,11 @@ print(r.status, r.reason, r.input_peak, r.candidate_peak)
 ```
 
 Choose for offline base-rate gain with a finite 16x output diagnostic, not certified dBTP or streaming. On ABSTAIN the returned original may exceed the threshold: never treat it as limited or publish as successful. `candidate_peak` describes the rejected candidate on ABSTAIN, not the returned audio. Preserve low-level identity, measure neighbor attenuation, verify final representation independently after admitted use. No automatic normalization or fallback.
+
+## Batch 11: additional routes (synthetic-only)
+
+- `p01.observed_key_correction`: stationary span only, caller supplies allowed MIDI notes (40–84); estimates F0 from three YIN-style windows. `from observed_notes import render; result, hz, note = render(x, [57])` in `p01/`. Missing fundamental and unobserved changes can mislead; do not use as a whole-song tracker. `ABSTAIN` is unchanged, not correction.
+- `p02.reference_lpc_transfer`: independent reference waveform needed, same 48 kHz mono format; all-pole spectral ratio with centered gain and cap. `from lpc_transfer import render; result = render(x, reference, order=12, cap_db=9.)` from `p02_lpc_transfer/`. The stochastic-resonator experiments do not qualify natural timbre; mixed phonemes can be harmed.
+- `p03.anchored_wsola`: `from anchored_wsola import render; result = render(x, 1.1, [48000])` from `p03_anchored_wsola/`, e.g. a three-second synthetic mono waveform. Anchors are explicit frame centers; waveform correlation search, exact core, rounded output length; reject incompatible gap geometry. Compare against anchored PV, not a global winner. No seam or natural quality guarantee.
+
+Every route retains prior authority restrictions. Check status/reason, exact source/runtime and output geometry; do not promote the index into an active registry.

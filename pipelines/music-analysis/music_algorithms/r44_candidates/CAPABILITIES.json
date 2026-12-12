@@ -547,6 +547,91 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.observed_key_correction",
+      "unit": "vocal.pitch.correct",
+      "lane": "P01",
+      "folder": "p01",
+      "source": "p01/observed_notes.py",
+      "source_sha256": "235cb82b96a10adb3f3e322a5e99c54200bbd5e25b3f69a1e27f597b3d2cfa43",
+      "python_entrypoint": "observed_notes.render",
+      "parameter_bounds": {
+        "allowed_notes": "sorted unique MIDI notes 40–84",
+        "deadband": [
+          0,
+          20
+        ]
+      },
+      "input": "mono normalized float32 48k, 0.25–10s, stationary voiced span",
+      "output_geometry": "Result + estimated Hz and note; same frames or abstain exact copy",
+      "comparator": "source-free detuned tone bypass; existing spectral pitch_shift reused; no historical TD-PSOLA replay",
+      "synthetic_observation": "6/6 corrections; estimated nominal pitch error <=.0712 cents; output YIN proxy error <=.047 cents",
+      "limitations": "Three short observation windows, misses intervening changes, even-only harmonic octave ambiguity; no natural F0, formant, seam or actual DEV qualification",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01/OBSERVED-EVIDENCE.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.reference_lpc_transfer",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "folder": "p02_lpc_transfer",
+      "source": "p02_lpc_transfer/lpc_transfer.py",
+      "source_sha256": "42033a4b2f3b807748b647eca279f6abdffc349a7100bfcfccf316913e5accb5",
+      "python_entrypoint": "lpc_transfer.render",
+      "parameter_bounds": {
+        "order": [
+          4,
+          24
+        ],
+        "cap_db": [
+          0,
+          12
+        ]
+      },
+      "input": "source/reference mono normalized float32 48k 0.25–10s each",
+      "output_geometry": "same frames; identity or abstention copy",
+      "comparator": "bypass + exact preopt full FFT correlation; no historical LPC formant replay",
+      "synthetic_observation": "6 paired same-excitation AR colored-noise proxies; centered Welch RMSE improved; short-lag correlation optimization",
+      "limitations": "Global all-pole model, stochastic synthetic evidence not natural voice; already-matched mixed half worsens; gain cap residual, noncausal spectral filtering",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p02_lpc_transfer/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.anchored_wsola",
+      "unit": "vocal.timing.transient",
+      "lane": "P03",
+      "folder": "p03_anchored_wsola",
+      "source": "p03_anchored_wsola/anchored_wsola.py",
+      "source_sha256": "33603d51c93322a4c6cf5112f495d2ed20e6830302f5aecac6b0ffb4df4df09d",
+      "python_entrypoint": "anchored_wsola.render",
+      "parameter_bounds": {
+        "stretch": [
+          0.8,
+          1.25
+        ],
+        "anchors": "1–4 sorted distinct integer source centers, nonoverlapping cores; gaps >=4800 and local ratio .8–1.25",
+        "half_width": [
+          240,
+          960
+        ]
+      },
+      "input": "mono normalized float32 48k 0.25–10s",
+      "output_geometry": "success round(n*stretch), explicit mapped cores; abstain original length",
+      "comparator": "local unanchored waveform gap route and sibling anchored PV, no historical WSOLA replay",
+      "synthetic_observation": "6 pairs /9 explicit cores exact; unanchored peak displacement 112–222 frames absolute; measured stationary tone runtime",
+      "limitations": "Explicit anchors only, near-seam discontinuity and unsupported gap refusal; no automatic detector, transient quality or actual DEV",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p03_anchored_wsola/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
