@@ -2072,6 +2072,161 @@
       "comparator": "same-input bypass and protected tone projection",
       "synthetic_observation": "3 targets cut 68.72–72.07dB on settled interval",
       "limitations": "Same-frequency musical tone also removed; onset residual, detuning unqualified; not automatic detector."
+    },
+    {
+      "folder": "p01_p05_render_support",
+      "source": "p01_p05_render_support/render_support.py",
+      "source_sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_render_support/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false,
+      "id": "p01.inverse_explicit_tremolo",
+      "unit": "vocal.expression.level",
+      "lane": "P01",
+      "python_entrypoint": "render_support.inverse_tremolo",
+      "parameter_bounds": {
+        "rate_hz": [
+          1,
+          12
+        ],
+        "depth": [
+          0,
+          0.6
+        ],
+        "phase_rad": [
+          -3.141592653589793,
+          3.141592653589793
+        ],
+        "max_boost_db": [
+          0,
+          9
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono; explicit modulation law",
+      "output_geometry": "same length; capped inverse gain; refusal original",
+      "comparator": "known clean tone and bypass",
+      "synthetic_observation": "three RMSE .03 -> <=3.53e-9",
+      "limitations": "Wrong law creates amplitude modulation; not automatic detector or pitch renderer."
+    },
+    {
+      "folder": "p01_p05_render_support",
+      "source": "p01_p05_render_support/render_support.py",
+      "source_sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_render_support/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false,
+      "id": "p02.smoothed_reference_eq",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "python_entrypoint": "render_support.smoothed_reference_eq",
+      "parameter_bounds": {
+        "max_db": [
+          0,
+          9
+        ],
+        "smooth_bins": [
+          4,
+          32
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono source and explicit mono reference",
+      "output_geometry": "same length; centered FIR 1025 taps; refusal original",
+      "comparator": "relative Welch shape and bypass",
+      "synthetic_observation": "three relative shape RMSE .3557–.3559 -> .000448–.000483 dB",
+      "limitations": "Reference mismatch, centered boundary coloration; cap on requested curve, not certified response."
+    },
+    {
+      "folder": "p01_p05_render_support",
+      "source": "p01_p05_render_support/render_support.py",
+      "source_sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_render_support/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false,
+      "id": "p03.correlation_crossfade",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "python_entrypoint": "render_support.correlation_crossfade",
+      "parameter_bounds": {
+        "fade_frames": [
+          48,
+          2400
+        ],
+        "output_frames": "<=480000"
+      },
+      "input": "finite normalized float32 48k .25–10s; two explicit mono clips",
+      "output_geometry": "left+right-fade; exact outside overlap; refusal LEFT ONLY",
+      "comparator": "same coherent overlap naive equal-power",
+      "synthetic_observation": "three coherent overlap RMSE zero; peaks .278–.282 -> .2",
+      "limitations": "Strong negative correlation refusal; unknown phase, unequal overlap not qualified; clock changes."
+    },
+    {
+      "folder": "p01_p05_render_support",
+      "source": "p01_p05_render_support/render_support.py",
+      "source_sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_render_support/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false,
+      "id": "p04.linked_lookahead_sample_limit",
+      "unit": "audio.limit.samplepeak",
+      "lane": "P04",
+      "python_entrypoint": "render_support.linked_lookahead_limit",
+      "parameter_bounds": {
+        "ceiling_db": [
+          -18,
+          -0.1
+        ],
+        "lookahead_half_frames": [
+          24,
+          480
+        ],
+        "release_ms": [
+          5,
+          300
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono or stereo frames x 2",
+      "output_geometry": "same length, linked gain; sample peak with float32 tolerance",
+      "comparator": "bypass; padded window max kernel",
+      "synthetic_observation": "three ceilings -3/-6/-9 dBFS; linked cross-product error <=1.50e-8",
+      "limitations": "Offline immediate attack to future-window gain; pre-neighbor attenuation; not true peak."
+    },
+    {
+      "folder": "p01_p05_render_support",
+      "source": "p01_p05_render_support/render_support.py",
+      "source_sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_render_support/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false,
+      "id": "p05.calibrated_piecewise_baseline",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "python_entrypoint": "render_support.calibrated_baseline",
+      "parameter_bounds": {
+        "spans": "2–16 ordered nonoverlapping caller baseline-only spans, 240–4800 frames each",
+        "max_abs_offset": [
+          0.001,
+          0.3
+        ],
+        "max_mad": [
+          0,
+          0.03
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono and explicit baseline calibration spans",
+      "output_geometry": "same length; interpolated offset subtraction; refusal original",
+      "comparator": "generator clean and bypass",
+      "synthetic_observation": "three offset drift scales RMSE .01478–.04435 -> .000104–.000313",
+      "limitations": "Desired constant component removed if wrong annotation; nonlinear drift not qualified."
     }
   ]
 }

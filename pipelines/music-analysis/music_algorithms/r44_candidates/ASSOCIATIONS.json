@@ -1,10 +1,10 @@
 {
   "format": "audio-kg-r44-associations/1",
-  "source_head": "584aa5b6620831842982c0de5208daf7847c3a8f",
-  "scope": "68 offline candidates; read-only association metadata, no ACU registration",
+  "source_head": "1ff53a187c3ac28f5a048e1693f9684edf4c1eac",
+  "scope": "73 offline candidates; read-only association metadata, no ACU registration",
   "catalog": {
     "path": "CAPABILITIES.json",
-    "sha256": "6a2a10343792cd93dd8c9acaeb15b6c742b60aadb8cc096849f7abb15d2dd92d"
+    "sha256": "a4977dce4bb8ad56354edf73e540f1b45133b6286539f67f05b8e8bde7df3aac"
   },
   "execution_authority": false,
   "candidates": [
@@ -365,7 +365,8 @@
         "p03.fractional_delay",
         "p03.gcc_phat_align",
         "p03.explicit_varispeed_map",
-        "p03.crossfade_remove"
+        "p03.crossfade_remove",
+        "p03.correlation_crossfade"
       ],
       "historical_comparator": "historical WSOLA retained",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/issues/402#issuecomment-7651561072",
@@ -1094,7 +1095,8 @@
         "p02.reference_lpc_transfer",
         "p02.aligned_local_timbre",
         "p02.reference_spectral_tilt",
-        "p02.reference_octave_shape"
+        "p02.reference_octave_shape",
+        "p02.smoothed_reference_eq"
       ],
       "historical_comparator": "same-input bypass; known harmonic generator target, not historical LPC replay",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -1652,7 +1654,8 @@
         "p02.reference_harmonic_timbre",
         "p02.aligned_local_timbre",
         "p02.reference_spectral_tilt",
-        "p02.reference_octave_shape"
+        "p02.reference_octave_shape",
+        "p02.smoothed_reference_eq"
       ],
       "historical_comparator": "bypass + exact preopt full FFT correlation; no historical LPC formant replay",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -1944,7 +1947,8 @@
         "p05.harmonic_hum_projection",
         "p05.dc_block",
         "p05.reference_spectral_subtraction",
-        "p05.known_narrowband_notch"
+        "p05.known_narrowband_notch",
+        "p05.calibrated_piecewise_baseline"
       ],
       "historical_comparator": "bypass vs generated clean truth",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -2418,7 +2422,8 @@
         "p05.harmonic_hum_projection",
         "p05.dc_block",
         "p05.reference_spectral_subtraction",
-        "p05.known_narrowband_notch"
+        "p05.known_narrowband_notch",
+        "p05.calibrated_piecewise_baseline"
       ],
       "historical_comparator": "corrupted bypass vs generator clean truth",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -2981,7 +2986,8 @@
         "p03.fractional_delay",
         "p03.gcc_phat_align",
         "p03.explicit_varispeed_map",
-        "p03.crossfade_remove"
+        "p03.crossfade_remove",
+        "p03.correlation_crossfade"
       ],
       "historical_comparator": "exact sibling uniform phase vocoder",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -3841,7 +3847,8 @@
         "p02.reference_harmonic_timbre",
         "p02.reference_lpc_transfer",
         "p02.reference_spectral_tilt",
-        "p02.reference_octave_shape"
+        "p02.reference_octave_shape",
+        "p02.smoothed_reference_eq"
       ],
       "historical_comparator": "same-input bypass against generator reference",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -3934,7 +3941,8 @@
         "p03.fractional_delay",
         "p03.gcc_phat_align",
         "p03.explicit_varispeed_map",
-        "p03.crossfade_remove"
+        "p03.crossfade_remove",
+        "p03.correlation_crossfade"
       ],
       "historical_comparator": "same-law repeated reverse splice",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -4123,7 +4131,8 @@
         "p05.harmonic_hum_projection",
         "p05.dc_block",
         "p05.reference_spectral_subtraction",
-        "p05.known_narrowband_notch"
+        "p05.known_narrowband_notch",
+        "p05.calibrated_piecewise_baseline"
       ],
       "historical_comparator": "same-input noisy bypass",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -4312,7 +4321,8 @@
         "p02.reference_harmonic_timbre",
         "p02.reference_lpc_transfer",
         "p02.aligned_local_timbre",
-        "p02.reference_octave_shape"
+        "p02.reference_octave_shape",
+        "p02.smoothed_reference_eq"
       ],
       "historical_comparator": "same-source reference, untreated bypass",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -4408,7 +4418,8 @@
         "p03.redistribute_exact_silence",
         "p03.gcc_phat_align",
         "p03.explicit_varispeed_map",
-        "p03.crossfade_remove"
+        "p03.crossfade_remove",
+        "p03.correlation_crossfade"
       ],
       "historical_comparator": "rounded integer delay and same-law FFT comparator",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -4619,7 +4630,8 @@
         "p05.decision_directed_wiener",
         "p05.dc_block",
         "p05.reference_spectral_subtraction",
-        "p05.known_narrowband_notch"
+        "p05.known_narrowband_notch",
+        "p05.calibrated_piecewise_baseline"
       ],
       "historical_comparator": "same input untreated, synthetic known tones",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -4808,7 +4820,8 @@
         "p03.redistribute_exact_silence",
         "p03.fractional_delay",
         "p03.explicit_varispeed_map",
-        "p03.crossfade_remove"
+        "p03.crossfade_remove",
+        "p03.correlation_crossfade"
       ],
       "historical_comparator": "same input bypass and known injected integer shift",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -5002,7 +5015,8 @@
         "p05.decision_directed_wiener",
         "p05.harmonic_hum_projection",
         "p05.reference_spectral_subtraction",
-        "p05.known_narrowband_notch"
+        "p05.known_narrowband_notch",
+        "p05.calibrated_piecewise_baseline"
       ],
       "historical_comparator": "same input bypass with known DC offset",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -5755,7 +5769,8 @@
         "p02.reference_harmonic_timbre",
         "p02.reference_lpc_transfer",
         "p02.aligned_local_timbre",
-        "p02.reference_spectral_tilt"
+        "p02.reference_spectral_tilt",
+        "p02.smoothed_reference_eq"
       ],
       "historical_comparator": "same-input bypass on filtered-noise proxy",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -5853,7 +5868,8 @@
         "p03.redistribute_exact_silence",
         "p03.fractional_delay",
         "p03.gcc_phat_align",
-        "p03.crossfade_remove"
+        "p03.crossfade_remove",
+        "p03.correlation_crossfade"
       ],
       "historical_comparator": "generator expected local frequencies and bypass",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -6055,7 +6071,8 @@
         "p05.decision_directed_wiener",
         "p05.harmonic_hum_projection",
         "p05.dc_block",
-        "p05.known_narrowband_notch"
+        "p05.known_narrowband_notch",
+        "p05.calibrated_piecewise_baseline"
       ],
       "historical_comparator": "same-input corrupted bypass; profile kernel scipy STFT",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -6250,7 +6267,8 @@
         "p03.redistribute_exact_silence",
         "p03.fractional_delay",
         "p03.gcc_phat_align",
-        "p03.explicit_varispeed_map"
+        "p03.explicit_varispeed_map",
+        "p03.correlation_crossfade"
       ],
       "historical_comparator": "hard splice proxy; output lengths differ",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -6531,9 +6549,500 @@
         "p05.decision_directed_wiener",
         "p05.harmonic_hum_projection",
         "p05.dc_block",
-        "p05.reference_spectral_subtraction"
+        "p05.reference_spectral_subtraction",
+        "p05.calibrated_piecewise_baseline"
       ],
       "historical_comparator": "same-input bypass and protected tone projection",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p01.inverse_explicit_tremolo",
+      "unit": "vocal.expression.level",
+      "catalog_entry_sha256": "c23c3038ec7a234ecc237faee83ba5264dbcce6a755075eb82736d066b772fce",
+      "signature": "inverse_tremolo(x, rate_hz, depth, phase_rad=0.0, max_boost_db=6.0)",
+      "source": {
+        "path": "p01_p05_render_support/render_support.py",
+        "sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1"
+      },
+      "input": "finite normalized float32 48k .25–10s; mono; explicit modulation law",
+      "parameter_bounds": {
+        "rate_hz": [
+          1,
+          12
+        ],
+        "depth": [
+          0,
+          0.6
+        ],
+        "phase_rad": [
+          -3.141592653589793,
+          3.141592653589793
+        ],
+        "max_boost_db": [
+          0,
+          9
+        ]
+      },
+      "output_geometry": "same length; capped inverse gain; refusal original",
+      "test": {
+        "path": "p01_p05_render_support/test_render_support.py",
+        "sha256": "fbcb10770c4d0c005f91ebe32ea3a68595e9cc5ab0ea48abee082e906515d654",
+        "class": "RenderSupportTests",
+        "representative": "test_tremolo",
+        "direct_call_methods": [
+          "test_tremolo",
+          "test_tremolo_wrong",
+          "test_tremolo_cap",
+          "test_composition",
+          "test_input_bounds"
+        ],
+        "suite_methods_not_direct": [
+          "test_antiphase",
+          "test_baseline",
+          "test_baseline_refusal",
+          "test_baseline_wrong",
+          "test_future_peak",
+          "test_join",
+          "test_join_coherent",
+          "test_limiter",
+          "test_limiter_negative",
+          "test_reference",
+          "test_reference_refuse"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_render_support.RenderSupportTests.test_tremolo"
+        ],
+        "cwd": "p01_p05_render_support"
+      },
+      "experiment": {
+        "path": "p01_p05_render_support/benchmark.py",
+        "sha256": "beeaf871dcc72989c4b3cd6a47337ef55b9b257442d72771ef9f87db7562c6c9",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p01_p05_render_support/evidence.json",
+        "sha256": "eea8f430b838f99ae8058685b6f3e2a40d4cd74ccde6439a6805a9f59faf37ce",
+        "sections": [
+          "tremolo",
+          "negative/wrong_tremolo_rmse",
+          "composition"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p01_p05_render_support/EXPERIENCE.md",
+        "sha256": "f1205af119b093c74019c972b32a465fa4abbfcb60bda3451ad5f56fcb769260"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit known amplitude modulation law only; not pitch or inferred expression.",
+      "composition_boundary": "Before gain processing; compare intended envelope and recheck output peak.",
+      "limitations": "Wrong law creates amplitude modulation; not automatic detector or pitch renderer.",
+      "alternatives_same_unit": [],
+      "historical_comparator": "known clean tone and bypass",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p02.smoothed_reference_eq",
+      "unit": "vocal.timbre.restore",
+      "catalog_entry_sha256": "3b0ad827880728acd38745b282dac41b3c86fc0b94e524e4083f34d03b8802c8",
+      "signature": "smoothed_reference_eq(x, reference, max_db=6.0, smooth_bins=12.0)",
+      "source": {
+        "path": "p01_p05_render_support/render_support.py",
+        "sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1"
+      },
+      "input": "finite normalized float32 48k .25–10s; mono source and explicit mono reference",
+      "parameter_bounds": {
+        "max_db": [
+          0,
+          9
+        ],
+        "smooth_bins": [
+          4,
+          32
+        ]
+      },
+      "output_geometry": "same length; centered FIR 1025 taps; refusal original",
+      "test": {
+        "path": "p01_p05_render_support/test_render_support.py",
+        "sha256": "fbcb10770c4d0c005f91ebe32ea3a68595e9cc5ab0ea48abee082e906515d654",
+        "class": "RenderSupportTests",
+        "representative": "test_reference",
+        "direct_call_methods": [
+          "test_reference",
+          "test_reference_refuse"
+        ],
+        "suite_methods_not_direct": [
+          "test_antiphase",
+          "test_baseline",
+          "test_baseline_refusal",
+          "test_baseline_wrong",
+          "test_composition",
+          "test_future_peak",
+          "test_input_bounds",
+          "test_join",
+          "test_join_coherent",
+          "test_limiter",
+          "test_limiter_negative",
+          "test_tremolo",
+          "test_tremolo_cap",
+          "test_tremolo_wrong"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_render_support.RenderSupportTests.test_reference"
+        ],
+        "cwd": "p01_p05_render_support"
+      },
+      "experiment": {
+        "path": "p01_p05_render_support/benchmark.py",
+        "sha256": "beeaf871dcc72989c4b3cd6a47337ef55b9b257442d72771ef9f87db7562c6c9",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p01_p05_render_support/evidence.json",
+        "sha256": "eea8f430b838f99ae8058685b6f3e2a40d4cd74ccde6439a6805a9f59faf37ce",
+        "sections": [
+          "reference",
+          "negative/wrong_reference_shape_error_db"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p01_p05_render_support/EXPERIENCE.md",
+        "sha256": "f1205af119b093c74019c972b32a465fa4abbfcb60bda3451ad5f56fcb769260"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Reference-conditioned relative spectral shape; verify same intended source/phonetic context.",
+      "composition_boundary": "After alignment when needed; compare bypass and local spans; do not chain alternative restorers blindly.",
+      "limitations": "Reference mismatch, centered boundary coloration; cap on requested curve, not certified response.",
+      "alternatives_same_unit": [
+        "p02.reference_harmonic_timbre",
+        "p02.reference_lpc_transfer",
+        "p02.aligned_local_timbre",
+        "p02.reference_spectral_tilt",
+        "p02.reference_octave_shape"
+      ],
+      "historical_comparator": "relative Welch shape and bypass",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p03.correlation_crossfade",
+      "unit": "vocal.timing.edit",
+      "catalog_entry_sha256": "1a73bc1e47f3145a72894d9a7d14e4d15efe0f455cfd8676601bc3205cb2f5ee",
+      "signature": "correlation_crossfade(x, right, fade_frames=480)",
+      "source": {
+        "path": "p01_p05_render_support/render_support.py",
+        "sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1"
+      },
+      "input": "finite normalized float32 48k .25–10s; two explicit mono clips",
+      "parameter_bounds": {
+        "fade_frames": [
+          48,
+          2400
+        ],
+        "output_frames": "<=480000"
+      },
+      "output_geometry": "left+right-fade; exact outside overlap; refusal LEFT ONLY",
+      "test": {
+        "path": "p01_p05_render_support/test_render_support.py",
+        "sha256": "fbcb10770c4d0c005f91ebe32ea3a68595e9cc5ab0ea48abee082e906515d654",
+        "class": "RenderSupportTests",
+        "representative": "test_join",
+        "direct_call_methods": [
+          "test_join",
+          "test_antiphase",
+          "test_join_coherent",
+          "test_input_bounds"
+        ],
+        "suite_methods_not_direct": [
+          "test_baseline",
+          "test_baseline_refusal",
+          "test_baseline_wrong",
+          "test_composition",
+          "test_future_peak",
+          "test_limiter",
+          "test_limiter_negative",
+          "test_reference",
+          "test_reference_refuse",
+          "test_tremolo",
+          "test_tremolo_cap",
+          "test_tremolo_wrong"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_render_support.RenderSupportTests.test_join"
+        ],
+        "cwd": "p01_p05_render_support"
+      },
+      "experiment": {
+        "path": "p01_p05_render_support/benchmark.py",
+        "sha256": "beeaf871dcc72989c4b3cd6a47337ef55b9b257442d72771ef9f87db7562c6c9",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p01_p05_render_support/evidence.json",
+        "sha256": "eea8f430b838f99ae8058685b6f3e2a40d4cd74ccde6439a6805a9f59faf37ce",
+        "sections": [
+          "join",
+          "negative/antiphase_status"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p01_p05_render_support/EXPERIENCE.md",
+        "sha256": "f1205af119b093c74019c972b32a465fa4abbfcb60bda3451ad5f56fcb769260"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Choose time-stretch, silence-edit or delay according to its actual geometry; they are not substitutes.",
+      "composition_boundary": "Before downstream sample-index edits, remap coordinates, record lost edge/inserted samples and remeasure.",
+      "limitations": "Strong negative correlation refusal; unknown phase, unequal overlap not qualified; clock changes.",
+      "alternatives_same_unit": [
+        "p03.phase_vocoder",
+        "p03.locked_phase_vocoder",
+        "p03.redistribute_exact_silence",
+        "p03.fractional_delay",
+        "p03.gcc_phat_align",
+        "p03.explicit_varispeed_map",
+        "p03.crossfade_remove"
+      ],
+      "historical_comparator": "same coherent overlap naive equal-power",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.linked_lookahead_sample_limit",
+      "unit": "audio.limit.samplepeak",
+      "catalog_entry_sha256": "6de24484e386980ce781b66d84d75f018aa2e6403bda04264fa1b3ca70f0aaed",
+      "signature": "linked_lookahead_limit(x, ceiling_db=-3.0, lookahead_half_frames=120, release_ms=40.0)",
+      "source": {
+        "path": "p01_p05_render_support/render_support.py",
+        "sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1"
+      },
+      "input": "finite normalized float32 48k .25–10s; mono or stereo frames x 2",
+      "parameter_bounds": {
+        "ceiling_db": [
+          -18,
+          -0.1
+        ],
+        "lookahead_half_frames": [
+          24,
+          480
+        ],
+        "release_ms": [
+          5,
+          300
+        ]
+      },
+      "output_geometry": "same length, linked gain; sample peak with float32 tolerance",
+      "test": {
+        "path": "p01_p05_render_support/test_render_support.py",
+        "sha256": "fbcb10770c4d0c005f91ebe32ea3a68595e9cc5ab0ea48abee082e906515d654",
+        "class": "RenderSupportTests",
+        "representative": "test_limiter",
+        "direct_call_methods": [
+          "test_limiter",
+          "test_limiter_negative",
+          "test_input_bounds"
+        ],
+        "suite_methods_not_direct": [
+          "test_antiphase",
+          "test_baseline",
+          "test_baseline_refusal",
+          "test_baseline_wrong",
+          "test_composition",
+          "test_future_peak",
+          "test_join",
+          "test_join_coherent",
+          "test_reference",
+          "test_reference_refuse",
+          "test_tremolo",
+          "test_tremolo_cap",
+          "test_tremolo_wrong"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_render_support.RenderSupportTests.test_limiter"
+        ],
+        "cwd": "p01_p05_render_support"
+      },
+      "experiment": {
+        "path": "p01_p05_render_support/benchmark.py",
+        "sha256": "beeaf871dcc72989c4b3cd6a47337ef55b9b257442d72771ef9f87db7562c6c9",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p01_p05_render_support/evidence.json",
+        "sha256": "eea8f430b838f99ae8058685b6f3e2a40d4cd74ccde6439a6805a9f59faf37ce",
+        "sections": [
+          "limiter",
+          "negative/preceding_gain",
+          "optimization"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p01_p05_render_support/EXPERIENCE.md",
+        "sha256": "f1205af119b093c74019c972b32a465fa4abbfcb60bda3451ad5f56fcb769260"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Linked sample peak ceiling only, not true peak.",
+      "composition_boundary": "Near final output; independently measure representation and intersample peak, preserve transient intent.",
+      "limitations": "Offline immediate attack to future-window gain; pre-neighbor attenuation; not true peak.",
+      "alternatives_same_unit": [],
+      "historical_comparator": "bypass; padded window max kernel",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p05.calibrated_piecewise_baseline",
+      "unit": "audio.denoise",
+      "catalog_entry_sha256": "226c90bd46948030f43f75660cf2d399014ed0822f1e30b2f5a123dc72247608",
+      "signature": "calibrated_baseline(x, spans, max_abs_offset=0.2, max_mad=0.005)",
+      "source": {
+        "path": "p01_p05_render_support/render_support.py",
+        "sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1"
+      },
+      "input": "finite normalized float32 48k .25–10s; mono and explicit baseline calibration spans",
+      "parameter_bounds": {
+        "spans": "2–16 ordered nonoverlapping caller baseline-only spans, 240–4800 frames each",
+        "max_abs_offset": [
+          0.001,
+          0.3
+        ],
+        "max_mad": [
+          0,
+          0.03
+        ]
+      },
+      "output_geometry": "same length; interpolated offset subtraction; refusal original",
+      "test": {
+        "path": "p01_p05_render_support/test_render_support.py",
+        "sha256": "fbcb10770c4d0c005f91ebe32ea3a68595e9cc5ab0ea48abee082e906515d654",
+        "class": "RenderSupportTests",
+        "representative": "test_baseline",
+        "direct_call_methods": [
+          "test_baseline",
+          "test_baseline_refusal",
+          "test_baseline_wrong",
+          "test_composition",
+          "test_input_bounds"
+        ],
+        "suite_methods_not_direct": [
+          "test_antiphase",
+          "test_future_peak",
+          "test_join",
+          "test_join_coherent",
+          "test_limiter",
+          "test_limiter_negative",
+          "test_reference",
+          "test_reference_refuse",
+          "test_tremolo",
+          "test_tremolo_cap",
+          "test_tremolo_wrong"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_render_support.RenderSupportTests.test_baseline"
+        ],
+        "cwd": "p01_p05_render_support"
+      },
+      "experiment": {
+        "path": "p01_p05_render_support/benchmark.py",
+        "sha256": "beeaf871dcc72989c4b3cd6a47337ef55b9b257442d72771ef9f87db7562c6c9",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p01_p05_render_support/evidence.json",
+        "sha256": "eea8f430b838f99ae8058685b6f3e2a40d4cd74ccde6439a6805a9f59faf37ce",
+        "sections": [
+          "baseline",
+          "negative/wanted_baseline_rmse",
+          "composition"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p01_p05_render_support/EXPERIENCE.md",
+        "sha256": "f1205af119b093c74019c972b32a465fa4abbfcb60bda3451ad5f56fcb769260"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Match reference-noise, known-hum or DC problem to actual route; they are not interchangeable.",
+      "composition_boundary": "Before dynamics if supported; compare residual noise and desired content; verify reference provenance.",
+      "limitations": "Desired constant component removed if wrong annotation; nonlinear drift not qualified.",
+      "alternatives_same_unit": [
+        "p05.reference_wiener",
+        "p05.noise_profile_gate",
+        "p05.decision_directed_wiener",
+        "p05.harmonic_hum_projection",
+        "p05.dc_block",
+        "p05.reference_spectral_subtraction",
+        "p05.known_narrowband_notch"
+      ],
+      "historical_comparator": "generator clean and bypass",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
       "execution_authority": false,
       "quality": "NOT_ASSESSED"

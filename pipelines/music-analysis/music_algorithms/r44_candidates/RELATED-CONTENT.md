@@ -38,3 +38,7 @@ Five new records generated with source signature, representative direct test, ex
 ## Batch 22 extension (68 candidates)
 
 Five new records include signatures, explicit representative tests, evidence selectors, dependency/runtime pins, experience and composition boundaries. The new notch -> crossfade removal fixture verifies residual and output mapping against generator-owned known interference/span; no diagnostic authorization. Stereo balance and saturation are support units. A subsequent stage cannot assume unchanged coordinates after deletion. See `p01_p05_editing/EXPERIENCE.md` and the four batch-22 full regression logs. Historical source and evidence remain unchanged.
+
+## Batch 23 extension (73 candidates)
+
+Five new associations with explicit signatures, source/test/experience and evidence pointers, alternatives and composition boundaries. `test_render_support.py` exercises explicit inverse tremolo → baseline subtraction, source-free known calibration and modulation; tests check actual output RMSE. Crossfade refusal returns left only; do not interpret as joined output. Sample limiting is not true peak. All previous algorithm/evidence assets retained; see `p01_p05_render_support/EXPERIENCE.md` and bounded batch logs. No natural quality, active registry or required-unit closure.
