@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/mnt/data/r44_focused05/pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/workflows.py", line 160, in <module>
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['run','verify']);a=p.parse_args();r,t=run()
+                                                                                                                          ~~~^^
+  File "/mnt/data/r44_focused05/pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/workflows.py", line 156, in run
+    lab=Lab();cases=[f(lab,i) for f in (repair_case,vocal_case,mix_case) for i in range(3)]
+                     ~^^^^^^^
+  File "/mnt/data/r44_focused05/pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/workflows.py", line 107, in repair_case
+    repaired,ok=lab.chain(case,label,base,[route]);assert ok
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/r44_focused05/pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/workflows.py", line 88, in chain
+    x,ok=self.call(case,branch,ident,x,*args,**kwargs)
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/r44_focused05/pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/workflows.py", line 75, in call
+    r=ROUTES[ident](x,*args,**kwargs);elapsed=perf_counter()-start
+  File "/mnt/data/r44_focused05/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/library.py", line 169, in pchip_gap
+    x=_audio(x);s=_int(start,4,len(x)-5);e=_int(end,s+1,min(s+32,len(x)-4));idx=np.r_[s-4:s,e:e+4];v=x[idx].astype(float)
+                                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/r44_focused05/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/library.py", line 22, in _int
+    if type(x) is not int or not a<=x<=b: raise ValueError('integer bounds')
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: integer bounds

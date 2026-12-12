@@ -1,0 +1,25 @@
+{
+  "format": "audio-kg-r44-block-experience/1",
+  "receipt_sha256": "019aa60f942baf27842dafe088277031a1a30978bbe42bba5ec1edaa50bea66c",
+  "performance_sha256": "d8825fd30c8964deff5869cb57199561291e9de464e093809d95f412f0d9763b",
+  "entries": {
+    "continuous-state": {
+      "rule": "For causal highpass, sample-envelope compression and causal FIR room composition, carry SOS state, squared-envelope state and input history across chunk boundaries. Preserve float32 between processors, zero state only at whole-stream start; crop IR tail to original length.",
+      "limits": "Three generated mono cases, one 12s; numerical parity not exact for differing FFT partitions; no real song or generic statefulness of other algorithms. Input and output retained in memory, not a file/stream API.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "atomic-late-refusal": {
+      "rule": "Stage the full result; if a downstream processor exceeds normalized range after earlier blocks, refuse the complete candidate and return original PCM, not a partial artifact.",
+      "limits": "In-memory rollback tested; does not imply durable file publication, cancellation, arbitrary resource bounds, or real-source authorization.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "ir-spectrum-reuse": {
+      "rule": "Reuse immutable IR spectrum for the same FFT size and IR across blocks; recompute if either changes. Validate actual full-chain parity and measure whole cost.",
+      "limits": "36 to 1 IR transforms in one case; modest full-chain improvement; no guaranteed general speedup; no per-route RSS attribution.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    }
+  }
+}

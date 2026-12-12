@@ -1,0 +1,252 @@
+{
+  "unit": "audio.denoise",
+  "results": [
+    {
+      "id": "p05.cycle_spun_haar",
+      "status": "CONTEXT_CONTRADICTED",
+      "unknown_facts": [],
+      "contradicted_facts": [
+        "reference_compatible",
+        "reference_target_free"
+      ],
+      "rules": [
+        "EXR02"
+      ],
+      "usage": "Match reference-noise, known-hum or DC problem to actual route; they are not interchangeable.",
+      "composition_boundary": "Before dynamics if supported; compare residual noise and desired content; verify reference provenance.",
+      "limitations": "Contaminated reference, high-frequency loss, added transform cost.",
+      "evidence": {
+        "path": "p01_p05_practical/evidence.json",
+        "sha256": "6de565c4e0ad1324d8025012ab13d6e1c2bec0ae626a4ac9a3927d48452104ae",
+        "sections": [
+          "wavelet",
+          "negative/wavelet_contaminated_ref_rmse"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "test": {
+        "path": "p01_p05_practical/test_practical.py",
+        "sha256": "71f56dc6479826e132a7c56258a7439dc126e983385efc177a9658f3a9f95335",
+        "method": "test_wavelet",
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_practical.Tests.test_wavelet"
+        ],
+        "cwd": "p01_p05_practical"
+      },
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED",
+      "use_family": "reference wavelet threshold",
+      "local_feedback": [
+        {
+          "id": "EXS02",
+          "predecessor_rules": [
+            "EXR02"
+          ],
+          "subjects": [
+            "p05.haar_reference_shrink",
+            "p05.cycle_spun_haar"
+          ],
+          "guidance": "Single-shift versus cycle-spun wavelet must use the same reference and mixture; scale-specific thresholds also differ. Reject a contaminated reference for ordinary use even if a diagnostic run renders.",
+          "receipt_pointer": "comparisons/1",
+          "receipt_sha256": "57b16e54533333130da66a120cbcc285736d14cab6df7e55d42ad3cba6459ef4",
+          "scope": "SYNTHETIC_USE_SCOPED_NOT_REAL_SONG_OR_ADOPTION",
+          "execution_authority": false,
+          "quality": "NOT_ASSESSED"
+        },
+        {
+          "id": "EXS06",
+          "predecessor_rules": [
+            "EXR02"
+          ],
+          "subjects": [
+            "p05.cycle_spun_haar"
+          ],
+          "guidance": "A successful render with contradicted reference facts is not quality evidence. Preserve the contaminated-reference control; do not auto-select this result.",
+          "receipt_pointer": "rows/5",
+          "receipt_sha256": "57b16e54533333130da66a120cbcc285736d14cab6df7e55d42ad3cba6459ef4",
+          "scope": "SYNTHETIC_USE_SCOPED_NOT_REAL_SONG_OR_ADOPTION",
+          "execution_authority": false,
+          "quality": "NOT_ASSESSED"
+        }
+      ],
+      "stale_feedback_withheld": 0
+    }
+  ],
+  "rule_details": [
+    {
+      "id": "EXR02",
+      "category": "reference",
+      "subjects": [
+        "p05.reference_wiener",
+        "p05.noise_profile_gate",
+        "p05.decision_directed_wiener",
+        "p05.reference_spectral_subtraction",
+        "p05.haar_reference_shrink",
+        "p05.cycle_spun_haar",
+        "p05.stereo_covariance_denoise",
+        "p05.nlms_cancel",
+        "p05.calibrated_fir_cancel"
+      ],
+      "facts_to_check": [
+        "reference_target_free",
+        "reference_compatible"
+      ],
+      "observation": "Contaminated noise or cancellation references harmed desired content; covariance cancellation could erase target.",
+      "guidance": "Verify reference provenance and stationary compatibility; use contaminated-reference negative and compare untouched target.",
+      "limitations": "A coherence observation is not evidence of target-free reference; no general separation claim.",
+      "inherited_exp_refs": [
+        "EXP16",
+        "EXP24",
+        "EXP26",
+        "EXP38",
+        "EXP42"
+      ],
+      "evidence_refs": [
+        {
+          "candidate": "p05.reference_wiener",
+          "path": "p05_repair/evidence.json",
+          "sha256": "998f40260f9d6f88a0cc62371ee400ed181a34ca3fd90efcbb9f63bbdceb801f",
+          "sections": [
+            "rows/wiener",
+            "negative/contaminated_reference_clean_mse",
+            "timing_median_s/wiener_10s"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p05_repair/EXPERIENCE.md",
+            "sha256": "88e1ada2754e9df6ac3ba7813fd98d9ff21c9847eaf5e782d3e04ebb079adf1b"
+          }
+        },
+        {
+          "candidate": "p05.noise_profile_gate",
+          "path": "p05_alternatives/evidence.json",
+          "sha256": "a8732ac0b858ba61803d91ffb00df5c841af72f3b27f6d9df60b4cd2bd9c828b",
+          "sections": [
+            "rows/gate",
+            "negative/contaminated_noise_span_mse"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p05_alternatives/EXPERIENCE.md",
+            "sha256": "96337c4f90f5c5e666dbb1f44f736589667aef1d3c65618c8c92d7fea792f735"
+          }
+        },
+        {
+          "candidate": "p05.decision_directed_wiener",
+          "path": "p01_p05_composition/evidence.json",
+          "sha256": "1d4318ae9e7a5945b0944d4795c1d65f52c132671613f0af80760592c01c34f8",
+          "sections": [
+            "decision_wiener"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_composition/EXPERIENCE.md",
+            "sha256": "934ea4c3dd02175e49e3ba6e71cba4a2693229f12c55ecbc606fee08736877ec"
+          }
+        },
+        {
+          "candidate": "p05.reference_spectral_subtraction",
+          "path": "p01_p05_workflow/evidence.json",
+          "sha256": "b406e7e58a31ed60bbd7e04a344187b392b2069f95c943a1e04096d35a94996d",
+          "sections": [
+            "subtraction",
+            "negative/contaminated_noise_rmse",
+            "profile_optimization",
+            "composition"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_workflow/EXPERIENCE.md",
+            "sha256": "cc58a454635f66c447763f0e10c26e76be89690845473a1ca7f448ccf424ab66"
+          }
+        },
+        {
+          "candidate": "p05.haar_reference_shrink",
+          "path": "p01_p05_adaptive/evidence.json",
+          "sha256": "597575c58e617e09abcb9239dc56eb67bd006f5977ddc7581ec1de9b9f86cb49",
+          "sections": [
+            "wavelet",
+            "negative/contaminated_reference_rmse",
+            "composition"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_adaptive/EXPERIENCE.md",
+            "sha256": "058db1dc560900e9fe434215232630956a419a3b0cc8c9066901172f251eb395"
+          }
+        },
+        {
+          "candidate": "p05.cycle_spun_haar",
+          "path": "p01_p05_practical/evidence.json",
+          "sha256": "6de565c4e0ad1324d8025012ab13d6e1c2bec0ae626a4ac9a3927d48452104ae",
+          "sections": [
+            "wavelet",
+            "negative/wavelet_contaminated_ref_rmse"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_practical/EXPERIENCE.md",
+            "sha256": "4252dd6ff1dc14559971ec5d0f6bdae29e0997fb017f7cd3aaa07ebb29206ede"
+          }
+        },
+        {
+          "candidate": "p05.stereo_covariance_denoise",
+          "path": "p01_p05_spatial/evidence.json",
+          "sha256": "2c10ae25d2587fcd28e29a37adbadb3cdc050d561b9e310668645fc2e74e964d",
+          "sections": [
+            "covariance",
+            "negative/contaminated_reference_output_rms",
+            "composition"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_spatial/EXPERIENCE.md",
+            "sha256": "064de6fafc099990ed964f4409155e5a00844db08ae3e8f6e66c3c405ffb6aaa"
+          }
+        },
+        {
+          "candidate": "p05.nlms_cancel",
+          "path": "p01_p05_mature/evidence.json",
+          "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+          "sections": [
+            "rows/nlms_cancel",
+            "negative/nlms_cancel"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_mature/EXPERIENCE.md",
+            "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+          }
+        },
+        {
+          "candidate": "p05.calibrated_fir_cancel",
+          "path": "p01_p05_mature/evidence.json",
+          "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+          "sections": [
+            "rows/calibrated_fir_cancel",
+            "negative/calibrated_fir_cancel",
+            "rows/composition"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_mature/EXPERIENCE.md",
+            "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+          }
+        }
+      ],
+      "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+      "execution_authority": false
+    }
+  ],
+  "added_since_baseline_in_unit": [],
+  "ordering": "lexical_not_quality_rank",
+  "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+  "execution_authority": false,
+  "quality": "NOT_ASSESSED",
+  "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+  "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+}

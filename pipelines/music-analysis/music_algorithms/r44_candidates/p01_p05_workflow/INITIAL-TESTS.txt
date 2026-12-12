@@ -1,0 +1,42 @@
+test_bad_input (test_workflow.WorkflowTests.test_bad_input) ... ok
+test_band (test_workflow.WorkflowTests.test_band) ... ok
+test_band_level_identity (test_workflow.WorkflowTests.test_band_level_identity) ... ok
+test_band_sparse (test_workflow.WorkflowTests.test_band_sparse) ... ok
+test_composition (test_workflow.WorkflowTests.test_composition) ... ok
+test_map (test_workflow.WorkflowTests.test_map) ... FAIL
+test_map_identity (test_workflow.WorkflowTests.test_map_identity) ... ok
+test_map_refusal (test_workflow.WorkflowTests.test_map_refusal) ... ok
+test_note_bad (test_workflow.WorkflowTests.test_note_bad) ... ok
+test_notes (test_workflow.WorkflowTests.test_notes) ... ok
+test_short_and_confidence (test_workflow.WorkflowTests.test_short_and_confidence) ... ok
+test_subtraction (test_workflow.WorkflowTests.test_subtraction) ... ok
+test_subtraction_neutral (test_workflow.WorkflowTests.test_subtraction_neutral) ... ok
+test_transient (test_workflow.WorkflowTests.test_transient) ... FAIL
+test_transient_identity (test_workflow.WorkflowTests.test_transient_identity) ... ok
+test_transient_overflow (test_workflow.WorkflowTests.test_transient_overflow) ... ok
+
+======================================================================
+FAIL: test_map (test_workflow.WorkflowTests.test_map)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_b21/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_workflow/test_workflow.py", line 23, in test_map
+    x=tone();r=varispeed_map(x,[(0,0),(24000,28800),(47999,47999)]);self.assertEqual(r.status,'RENDERED');self.assertEqual(len(r.audio),len(x));self.assertAlmostEqual(r.detail['slopes'][0],1.2);z=r.audio[4000:20000];hz=np.argmax(np.abs(np.fft.rfft(z)))*SR/len(z);self.assertLess(abs(hz-528),3.1)
+                                                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ABSTAIN' != 'RENDERED'
+- ABSTAIN
++ RENDERED
+
+
+======================================================================
+FAIL: test_transient (test_workflow.WorkflowTests.test_transient)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_b21/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_workflow/test_workflow.py", line 29, in test_transient
+    x=tone();x[:12000]=0;r=transient_shape(x,-6);self.assertEqual(r.status,'RENDERED');np.testing.assert_array_equal(r.audio[:12000],x[:12000]);self.assertLess(np.max(abs(r.audio[12000:12500])),np.max(abs(x[12000:12500]))*.85);self.assertLess(np.max(abs(r.audio[-1000:]-x[-1000:])),.002)
+                                                                                                                                                                                                                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float32(0.0032863617) not less than 0.002
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.100s
+
+FAILED (failures=2)

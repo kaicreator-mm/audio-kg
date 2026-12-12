@@ -1,0 +1,27 @@
+{
+  "format": "audio-kg-r44-temporal-experience/1",
+  "receipt_sha256": "d43dc77426c26d89cbd6030365c7f8785eb5146aa57fe504a9d599571c414988",
+  "entries": {
+    "temporal-budget": {
+      "rule": "On supplied stems with nonstationary foreground, compare constant gain to slope-bounded time-varying band gains under same peak/foreground contract; verify after dither; retain constant route if no meaningful carrier benefit or modulation exceeds caller budget.",
+      "limitations": "Generated periodic carrier backgrounds; time variation introduces modulation sidebands; lower minimum gain may increase pumping. RMS/loudness differ, not perceptual ranking. Finite sampled-grid peaks only, no natural-audio or true-peak certification.",
+      "cases": [
+        "temporal-0",
+        "temporal-1",
+        "temporal-2",
+        "temporal-3",
+        "temporal-4",
+        "temporal-5"
+      ],
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "shared-preparation": {
+      "rule": "For two envelope slope requests, reuse identical weighted-sample interpolation basis and solve independently; never multiply interpolated waveforms by interpolated envelopes as an equivalent operator.",
+      "limitations": "Request-local reuse only; cost depends on knot count and duration; exact recipe and numerical runtime required.",
+      "performance_sha256": "31fbf5d8b56f8c83d412793859405f21f08f4b381bb8ec2b829413e1aaf6bcc1",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    }
+  }
+}

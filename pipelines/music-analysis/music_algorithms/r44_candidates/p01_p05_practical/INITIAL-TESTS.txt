@@ -1,0 +1,36 @@
+test_am (test_practical.Tests.test_am) ... ok
+test_am_negative (test_practical.Tests.test_am_negative) ... ok
+test_composition (test_practical.Tests.test_composition) ... ok
+test_crossfeed (test_practical.Tests.test_crossfeed) ... ok
+test_crossfeed_antiphase (test_practical.Tests.test_crossfeed_antiphase) ... ok
+test_duck (test_practical.Tests.test_duck) ... ok
+test_duck_reference (test_practical.Tests.test_duck_reference) ... ok
+test_harmonics (test_practical.Tests.test_harmonics) ... FAIL
+test_harmonics_unstable (test_practical.Tests.test_harmonics_unstable) ... ok
+test_kernel (test_practical.Tests.test_kernel) ... ok
+test_median (test_practical.Tests.test_median) ... ok
+test_median_identity (test_practical.Tests.test_median_identity) ... ok
+test_onset (test_practical.Tests.test_onset) ... ok
+test_onset_intent (test_practical.Tests.test_onset_intent) ... ok
+test_rider (test_practical.Tests.test_rider) ... ok
+test_rider_floor (test_practical.Tests.test_rider_floor) ... ok
+test_ring (test_practical.Tests.test_ring) ... ok
+test_ring_wrong_mask (test_practical.Tests.test_ring_wrong_mask) ... ok
+test_tempo (test_practical.Tests.test_tempo) ... ok
+test_tempo_flat (test_practical.Tests.test_tempo_flat) ... ok
+test_wavelet (test_practical.Tests.test_wavelet) ... ok
+test_wavelet_zero (test_practical.Tests.test_wavelet_zero) ... ok
+
+======================================================================
+FAIL: test_harmonics (test_practical.Tests.test_harmonics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_batch28work/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_practical/test_practical.py", line 13, in test_harmonics
+    h=tone();n=tone(713,a=.1);r=harmonic_residual_balance(h+n);self.assertEqual(r.status,'RENDERED');self.assertLess(rmse(r.audio,h+n*10**(-6/20)),1e-7)
+                                                                                                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0004915073389204757 not less than 1e-07
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.264s
+
+FAILED (failures=1)

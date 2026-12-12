@@ -1,0 +1,25 @@
+{
+  "format": "audio-kg-r44-file-experience/1",
+  "receipt_sha256": "b3dfb0f1086a736cc56c9a6b01733a7763b7c35489707b71932927d8ee2f332b",
+  "performance_sha256": "6fdfebc5087792f87b14f721a761fb099d255bfc6fda03b3931be1232368c06b",
+  "entries": {
+    "file-state": {
+      "rule": "Use the same block geometry, continuous SOS and linked envelope, and FIR input history for bounded float WAV; read, process and write blocks without accumulating the full PCM. Verify same-partition parity and independently compare partitions.",
+      "limits": "Generated 48k float WAV only, mono/stereo diagonal IR, 180s design cap tested 60s. No arbitrary file decoder, true-peak certification or admitted real-audio dispatcher.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "staged-publication": {
+      "rule": "Stage output in private same-filesystem scratch, verify complete input fingerprint and staged output readback, fsync the staged file and publish via no-overwrite hard link. On range, identity or cooperative cancellation failure, do not select an output.",
+      "limits": "No directory fsync/crash recovery claim, no security isolation against hostile directory races, no durable job cancellation or source authorization from a hash. Requires hard-link support.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "file-memory": {
+      "rule": "Measure per-route fresh-process RSS and full file processing time separately. Use file blocks for bounded working-set growth rather than assuming higher throughput.",
+      "limits": "Five 24s scalar paired trials, one 60s stream measurement, imports in RSS and out of timer, cache uncontrolled, memory control lacks atomic staging, not production benchmark.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    }
+  }
+}

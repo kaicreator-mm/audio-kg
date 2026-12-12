@@ -1,0 +1,56 @@
+test_band_pan (test_mixcraft.MixTests.test_band_pan) ... ok
+test_channel_vocoder (test_mixcraft.MixTests.test_channel_vocoder) ... ok
+test_chord_template (test_mixcraft.MixTests.test_chord_template) ... ok
+test_composed_mix (test_mixcraft.MixTests.test_composed_mix) ... FAIL
+test_covariance_color (test_mixcraft.MixTests.test_covariance_color) ... ok
+test_granular_texture (test_mixcraft.MixTests.test_granular_texture) ... ok
+test_harmonic_chroma (test_mixcraft.MixTests.test_harmonic_chroma) ... ok
+test_itd_ild_pan (test_mixcraft.MixTests.test_itd_ild_pan) ... ok
+test_mix_gain_fit (test_mixcraft.MixTests.test_mix_gain_fit) ... ok
+test_moving_pan (test_mixcraft.MixTests.test_moving_pan) ... ok
+test_overflow (test_mixcraft.MixTests.test_overflow) ... ok
+test_peak_cross_term (test_mixcraft.MixTests.test_peak_cross_term) ... ok
+test_phase_diffuse (test_mixcraft.MixTests.test_phase_diffuse) ... FAIL
+test_principal_mono (test_mixcraft.MixTests.test_principal_mono) ... ok
+test_priority_energy_mix (test_mixcraft.MixTests.test_priority_energy_mix) ... ok
+test_priority_peak_mix (test_mixcraft.MixTests.test_priority_peak_mix) ... FAIL
+test_spectral_carve (test_mixcraft.MixTests.test_spectral_carve) ... ok
+test_spectral_freeze (test_mixcraft.MixTests.test_spectral_freeze) ... ok
+test_stereo_correlation_guard (test_mixcraft.MixTests.test_stereo_correlation_guard) ... ok
+test_stereo_matrix_room (test_mixcraft.MixTests.test_stereo_matrix_room) ... ok
+test_subharmonic_layer (test_mixcraft.MixTests.test_subharmonic_layer) ... ok
+test_swing_targets (test_mixcraft.MixTests.test_swing_targets) ... ok
+test_tuning_offset (test_mixcraft.MixTests.test_tuning_offset) ... ok
+test_validation (test_mixcraft.MixTests.test_validation) ... ok
+
+======================================================================
+FAIL: test_composed_mix (test_mixcraft.MixTests.test_composed_mix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_focused04/pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/test_mixcraft.py", line 64, in test_composed_mix
+    a=tone(375,.25);b=tone(375,.35)+tone(3000,.25);c=m.spectral_carve(b,a,2,18,1024);r=m.priority_peak_mix(a,c.audio,.45,960);self.assertEqual(r.status,'RENDERED');self.assertLessEqual(peak(r.audio),.4500001);self.assertGreater(amp(r.audio-a,3000),.12)
+                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.10416812500080626 not greater than 0.12
+
+======================================================================
+FAIL: test_phase_diffuse (test_mixcraft.MixTests.test_phase_diffuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_focused04/pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/test_mixcraft.py", line 52, in test_phase_diffuse
+    x=tone(200)+tone(450);r=m.phase_diffuse(x,.8,1);neutral=m.phase_diffuse(x,0,1);self.assertLess(rmse(r.audio,neutral.audio)+1e-30,.4);self.assertLess(np.max(abs(abs(np.fft.rfft(r.audio))-abs(np.fft.rfft(x)))),1e-4);self.assertGreater(rmse(r.audio,x),.01);self.record('phase_diffuse',r,dict(waveform_damage=rmse(r.audio,x)),magnitude_delta=float(np.max(abs(abs(np.fft.rfft(r.audio))-abs(np.fft.rfft(x))))))
+                                                                                                                                         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float32(0.00012207031) not less than 0.0001
+
+======================================================================
+FAIL: test_priority_peak_mix (test_mixcraft.MixTests.test_priority_peak_mix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_focused04/pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/test_mixcraft.py", line 21, in test_priority_peak_mix
+    a,b=tone(220,.45),tone(220,.5);r=m.priority_peak_mix(a,b,.7);bad=m.priority_peak_mix(a,b,.3);self.assertLessEqual(peak(r.audio),.7000001);self.assertEqual(bad.reason,'FOREGROUND_EXCEEDS_CEILING');self.assertLess(rmse(r.audio,a+.5*b),1e-7);self.record('priority_peak_mix',r,dict(lead_over_ceiling=bad.reason),before=peak(a+b),after=peak(r.audio),gain=r.detail['gains'][0])
+                                                                                                                                                                                                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3.006086905343128e-06 not less than 1e-07
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.130s
+
+FAILED (failures=3)

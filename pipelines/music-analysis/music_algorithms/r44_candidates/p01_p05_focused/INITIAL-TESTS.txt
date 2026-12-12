@@ -1,0 +1,42 @@
+test_cepstral_distance_track (test_focused.FocusedTests.test_cepstral_distance_track) ... ok
+test_chirp_correct (test_focused.FocusedTests.test_chirp_correct) ... ok
+test_composition (test_focused.FocusedTests.test_composition) ... ok
+test_compound_defect_evidence (test_focused.FocusedTests.test_compound_defect_evidence) ... ok
+test_crest_target (test_focused.FocusedTests.test_crest_target) ... ok
+test_epoch_check (test_focused.FocusedTests.test_epoch_check) ... ok
+test_harmonic_filter_compensation (test_focused.FocusedTests.test_harmonic_filter_compensation) ... ok
+test_invalid_and_atomic (test_focused.FocusedTests.test_invalid_and_atomic) ... ok
+test_lag_join (test_focused.FocusedTests.test_lag_join) ... ok
+test_lpc_residual_recolor (test_focused.FocusedTests.test_lpc_residual_recolor) ... ok
+test_matrix_pencil_gap (test_focused.FocusedTests.test_matrix_pencil_gap) ... ok
+test_monotone_anchor_map (test_focused.FocusedTests.test_monotone_anchor_map) ... ok
+test_note_drift_target (test_focused.FocusedTests.test_note_drift_target) ... ok
+test_paired_fir_transfer (test_focused.FocusedTests.test_paired_fir_transfer) ... FAIL
+test_protected_spectral_subtract (test_focused.FocusedTests.test_protected_spectral_subtract) ... ok
+test_regularized_band_match (test_focused.FocusedTests.test_regularized_band_match) ... ok
+test_robust_poly_gap (test_focused.FocusedTests.test_robust_poly_gap) ... ok
+test_transient_move (test_focused.FocusedTests.test_transient_move) ... ok
+test_transient_reset_pv (test_focused.FocusedTests.test_transient_reset_pv) ... ok
+test_varying_ar_recolor (test_focused.FocusedTests.test_varying_ar_recolor) ... ok
+test_voicing_hysteresis (test_focused.FocusedTests.test_voicing_hysteresis) ... ok
+test_weighted_span_level (test_focused.FocusedTests.test_weighted_span_level) ... ok
+
+======================================================================
+FAIL: test_paired_fir_transfer (test_focused.FocusedTests.test_paired_fir_transfer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_focused01/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/test_focused.py", line 56, in test_paired_fir_transfer
+    x=noise(24000,amp=.05);ref=signal.lfilter([.7,.25,-.1],[1],x).astype('f4');r=a.paired_fir_transfer(x,ref,(0,8000),(12000,20000),4);self.render(x,r);self.assertLess(rmse(r.audio,ref),1e-6);bad=ref.copy();bad[12000:20000]*=-1;q=a.paired_fir_transfer(x,bad,(0,8000),(12000,20000),4);self.abstain(x,q);mark('paired_fir_transfer',r.detail,{'contradicted_validation':q.reason})
+                                                                                                                                                                                                                                                                                            ~~~~~~~~~~~~^^^^^
+  File "/mnt/data/r44_focused01/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/test_focused.py", line 16, in abstain
+    self.assertEqual(r.status,'ABSTAIN',r.reason);np.testing.assert_array_equal(x,r.audio)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RENDERED' != 'ABSTAIN'
+- RENDERED
++ ABSTAIN
+ : OK
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.144s
+
+FAILED (failures=1)

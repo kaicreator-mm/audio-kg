@@ -1,0 +1,25 @@
+{
+  "format": "audio-kg-r44-linked-block-experience/1",
+  "receipt_sha256": "d13a4f52c3581cf4d93c958016109cbbf01f08b5b683e19ce077532ea3eaad00",
+  "performance_sha256": "a5f7987fddbabbcf4e9472090ed734dddebe60a860c2ff4609224607b26d040c",
+  "entries": {
+    "linked-stereo": {
+      "rule": "For the causal sample-envelope compressor when instantaneous stereo balance must be retained, derive one squared max-channel power detector and apply the identical gain to both channels. Carry one envelope and independent SOS/FIR histories over chunks.",
+      "limits": "Two generated stereo fixtures, mono backward parity; weak channel is additionally attenuated. Not proof of stereo perception or desired mix, nor arbitrary multichannel/IR routing.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "optional-jit": {
+      "rule": "Use explicit warmed JIT backend for repeated envelope recurrence only when available and exact-law parity is established. Retain scalar for cold/short work; compare total chain and compilation overhead separately.",
+      "limits": "Numba/llvmlite versions pinned in receipt, no automatic installation/fallback; compilation cost may dominate, no real-time guarantee. Combined RSS only.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "stereo-rollback": {
+      "rule": "Validate all channels and stage the entire candidate output; if either channel violates normalized range, reject both and return original PCM.",
+      "limits": "In-memory bounded generated arrays; no file streaming, durable publication or cancellation qualification.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    }
+  }
+}

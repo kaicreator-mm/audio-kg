@@ -1,0 +1,187 @@
+{
+  "unit": "vocal.eq.parametric",
+  "results": [
+    {
+      "id": "p04.butter_pass",
+      "status": "CONTEXT_MISSING",
+      "unknown_facts": [
+        "support_checked"
+      ],
+      "contradicted_facts": [],
+      "rules": [
+        "EXR15"
+      ],
+      "usage": "Choose phase/latency tradeoff; compare same target magnitude not raw waveform only.",
+      "composition_boundary": "Before final peak check; assess pre/post ringing and output headroom.",
+      "limitations": "Wanted frequencies may be heavily attenuated; not a peaking EQ.",
+      "evidence": {
+        "path": "p01_p05_mature/evidence.json",
+        "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+        "sections": [
+          "rows/butter_pass",
+          "negative/butter_pass"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "test": {
+        "path": "p01_p05_mature/test_mature.py",
+        "sha256": "fbf38ec7fe3576a52ecdb58fbe16704ac3a36f3e6d695156c5805ca307037640",
+        "method": "test_butter",
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_mature.Tests.test_butter"
+        ],
+        "cwd": "p01_p05_mature"
+      },
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED",
+      "use_family": "pass filter",
+      "local_feedback": [],
+      "stale_feedback_withheld": 0
+    }
+  ],
+  "rule_details": [
+    {
+      "id": "EXR15",
+      "category": "filter",
+      "subjects": [
+        "p04.linear_phase_fir_eq",
+        "p04.minimum_phase_eq",
+        "p04.spectral_dynamic_eq",
+        "p04.causal_dynamic_eq",
+        "p04.linkwitz_riley_equalize",
+        "p04.biquad_peaking",
+        "p04.butter_pass"
+      ],
+      "facts_to_check": [
+        "support_checked"
+      ],
+      "observation": "Centered filters pre-ring; causal filters rotate phase and have startup; crossover unity gain need not be identity.",
+      "guidance": "Record phase, support, edge and off-target response; recheck protected regions.",
+      "limitations": "No generic zero-latency or streaming claim.",
+      "inherited_exp_refs": [
+        "EXP19",
+        "EXP38",
+        "EXP42",
+        "EXP44"
+      ],
+      "evidence_refs": [
+        {
+          "candidate": "p04.linear_phase_fir_eq",
+          "path": "p04_fir_eq/evidence.json",
+          "sha256": "5d354a70d164fce2037b74748584c2ddf0b37ef52e24de4d561458a05d296a04",
+          "sections": [
+            "cases",
+            "max_center_error_db",
+            "max_response_error_db",
+            "iir_magnitude_delta_db",
+            "narrow_case"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p04_fir_eq/EXPERIENCE.md",
+            "sha256": "778d60a24120024ea419a8694036752df28143ddfaa631a5e1c6b68968494bb2"
+          }
+        },
+        {
+          "candidate": "p04.minimum_phase_eq",
+          "path": "p01_p04_diverse/evidence.json",
+          "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+          "sections": [
+            "minphase",
+            "minphase_impulse"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p04_diverse/EXPERIENCE.md",
+            "sha256": "d0046a0cc3e7c3abd0f7dd89ebec7256b3f26ce5446be458b7a05183847bbb49"
+          }
+        },
+        {
+          "candidate": "p04.spectral_dynamic_eq",
+          "path": "p04_spectral_dynamic_eq/evidence.json",
+          "sha256": "455fd0bdd48a53d0130bbeb4ed0e164be3427ba4998a45e01658cef87ef19661",
+          "sections": [
+            "steady",
+            "burst",
+            "timing_s",
+            "max_pcm_delta"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p04_spectral_dynamic_eq/EXPERIENCE.md",
+            "sha256": "561df8d96176c988c1c7f402744fd1dd53d804dbe3cdd7d6b068a71e8b419023"
+          }
+        },
+        {
+          "candidate": "p04.causal_dynamic_eq",
+          "path": "p01_p04_diverse/evidence.json",
+          "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+          "sections": [
+            "dynamic"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p04_diverse/EXPERIENCE.md",
+            "sha256": "d0046a0cc3e7c3abd0f7dd89ebec7256b3f26ce5446be458b7a05183847bbb49"
+          }
+        },
+        {
+          "candidate": "p04.linkwitz_riley_equalize",
+          "path": "p01_p05_extended/evidence.json",
+          "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+          "sections": [
+            "rows/crossover",
+            "negative/crossover_unity_waveform_rmse"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_extended/EXPERIENCE.md",
+            "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+          }
+        },
+        {
+          "candidate": "p04.biquad_peaking",
+          "path": "p01_p05_mature/evidence.json",
+          "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+          "sections": [
+            "rows/biquad_peaking",
+            "negative/biquad_peaking",
+            "rows/composition"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_mature/EXPERIENCE.md",
+            "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+          }
+        },
+        {
+          "candidate": "p04.butter_pass",
+          "path": "p01_p05_mature/evidence.json",
+          "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+          "sections": [
+            "rows/butter_pass",
+            "negative/butter_pass"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_mature/EXPERIENCE.md",
+            "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+          }
+        }
+      ],
+      "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+      "execution_authority": false
+    }
+  ],
+  "added_since_baseline_in_unit": [],
+  "ordering": "lexical_not_quality_rank",
+  "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+  "execution_authority": false,
+  "quality": "NOT_ASSESSED",
+  "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+  "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+}

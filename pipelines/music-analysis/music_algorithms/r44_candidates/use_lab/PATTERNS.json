@@ -1,0 +1,181 @@
+{
+  "format": "audio-kg-r44-use-pattern-successor/1",
+  "receipt_sha256": "5cc34386f735d4dbfe9bff89da8e1dd8bb5e0fc3c5057ddf8eb87051582d0671",
+  "base_head": "d2afcfad3b3df34c0ca7cf08fde71778d836cb07",
+  "entries": {
+    "repair": {
+      "candidates": [
+        "p05.inverse_softclip",
+        "p05.harmonic_am_gap",
+        "p05.matrix_pencil_gap",
+        "p05.pchip_gap",
+        "p04.biquad_peaking"
+      ],
+      "conditions": [
+        "known tanh transfer and nonsaturated input",
+        "explicit gap coordinates and validated harmonic context",
+        "PCHIP only for <=32 frames",
+        "EQ target is separately requested"
+      ],
+      "guidance": "Invert the known nonlinear transfer before local gap fitting in these fixtures. Compare harmonic AM and matrix pencil; neither can reconstruct an unknown hidden event. Verify exterior PCM before EQ, then compare to an identically equalized target. Stop on model mismatch.",
+      "negative": "Wrong supplied frequency refuses; hidden high-frequency content is lost; local preservation does not survive nonneutral EQ.",
+      "case_ids": [
+        "repair-0",
+        "repair-1",
+        "repair-2"
+      ],
+      "call_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "scope": "SYNTHETIC_MATCHED_FIXTURES_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    "vocal": {
+      "candidates": [
+        "p01.chirp_correct",
+        "p04.relative_energy_deess",
+        "p04.sliding_peak_compressor"
+      ],
+      "conditions": [
+        "explicit voiced spans",
+        "known source and target pitch trajectories",
+        "harmonic-fit adequacy",
+        "high-band attenuation requested"
+      ],
+      "guidance": "Apply pitch editing to explicit voiced spans only. Compare deess-before-compress and the reverse at the same settings; the former attenuates the synthetic high-band burst slightly more. This is not a natural consonant or listening preference claim.",
+      "negative": "Unmodeled voiced noise refuses the pitch stage and stops the branch. A desired bright transient could also be attenuated.",
+      "case_ids": [
+        "vocal-0",
+        "vocal-1",
+        "vocal-2"
+      ],
+      "call_indices": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "scope": "SYNTHETIC_MATCHED_FIXTURES_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    "mix": {
+      "candidates": [
+        "p04.spectral_carve",
+        "p04.priority_peak_mix",
+        "p04.oversampled_domain_limit",
+        "p04.uniform_peak_headroom",
+        "p04.tpdf_dither"
+      ],
+      "conditions": [
+        "explicit foreground and background roles",
+        "aligned same-clock inputs",
+        "foreground within sample ceiling",
+        "nonoverlap band relevant to target",
+        "final finite-grid check after dither"
+      ],
+      "guidance": "Test frequency carve before peak-priority mix when preserving nonconflicting background is important. Compare local vs global limiting with identical final ceiling; global preserves more background amplitude on these fixtures but is not universally preferable. Share unchanged prefix within the comparison only.",
+      "negative": "Nonoverlap band still loses substantial amplitude, overlap projection cannot identify each stem, local/global actual peak differs, finite grid is not true-peak certification. Overbudget foreground refuses.",
+      "case_ids": [
+        "mix-0",
+        "mix-1",
+        "mix-2"
+      ],
+      "call_indices": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "scope": "SYNTHETIC_MATCHED_FIXTURES_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    }
+  },
+  "execution_authority": false,
+  "automatic_selection": false
+}

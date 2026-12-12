@@ -1,0 +1,13 @@
+{
+  "baseline_head": "2786831d67602da9d65505935ddef4cd68a02541",
+  "scope": "READ_ONLY_HISTORICAL_SOURCE_AND_EVIDENCE_LOCATORS_NOT_NEW_IMPLEMENTATIONS_OR_ADMISSION",
+  "target_slots": 6,
+  "historical": [
+    {"unit": "vocal.dereverb", "route": "explicit sparse reflection inverse", "source": "pipelines/music-analysis/music_algorithms/vocal_dry_stem_restore.py", "blob": "669d11708546537848388b9d914d7008eee46ca7", "entrypoint": "cancel_reflections", "test": "pipelines/music-analysis/music_algorithms/test_vocal_dry_stem_restore.py", "test_blob": "41e3c03253f9255037341e5f2aae4e122fb57c22", "test_method": "DryRestoreTests.test_reflection", "limits": "Explicit sparse reflection model; explicit_dev; not unknown room or general dereverberation. Existing test read, not replayed."},
+    {"unit": "vocal.bleed.remove", "route": "explicit reference cancellation", "source": "pipelines/music-analysis/music_algorithms/vocal_dry_stem_restore.py", "blob": "669d11708546537848388b9d914d7008eee46ca7", "entrypoint": "cancel_leakage", "test": "pipelines/music-analysis/music_algorithms/test_vocal_dry_stem_restore.py", "test_blob": "41e3c03253f9255037341e5f2aae4e122fb57c22", "test_method": "DryRestoreTests.test_leakage", "limits": "Requires target-free calibration and explicit reference, not arbitrary vocal isolation."},
+    {"unit": "vocal.stem.restore", "route": "F10-M01 residual-conditioned post-separator bleed suppression", "source": "pipelines/music-analysis/music_algorithms/vocal_residual_bleed_f10.py", "blob": "3d40327a275a3be4f42b62a7d7aa30011a83d082", "entrypoint": "repair", "evidence": "docs/architecture/v020/v02/r4.2/f10/T3-EVIDENCE.json", "evidence_blob": "395b3ef026762e9054f74dfbb7e564b5404a08df", "experience": "docs/architecture/v020/v02/r4.2/f10/EXPERIENCE.md", "experience_blob": "7ba31d77eddd81548b675a3acadb6cd6f2c2e16f", "limits": "Generic versus specialized weights within same coefficient family; synthetic fixed-mask separator only; real separator residual, dereverb and detail recovery NOT_ASSESSED, T4 HOLD, T5 NOT_QUALIFIED. Do not double-count weighting variants as independent stem recovery routes."}
+  ],
+  "remaining": "Exact WPE/second dereverb, adaptive bleed and independent stem routes not reconciled in this bounded read; the six slots are not declared complete. Preserve C03 historical stop, no new P06 synthetic extensions or replay absent eligible evidence. No source audio accessed.",
+  "new_algorithms_counted": 0,
+  "execution_authority": false
+}

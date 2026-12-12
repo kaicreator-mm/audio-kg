@@ -1,0 +1,1173 @@
+{
+  "rule": "Keep foreground gain floor and overlap floor explicit; solve band gains under finite-grid peak budget. Compare strict and bounded foreground contracts separately; measure again after quantization.",
+  "limitation": "Fixed lead preserved as an additive term, not isolated from the summed mix. Strict foreground produced less background retention than prior unconstrained mix; .95 gain floor is a different contract. Hard FFT bands can ring and require periodic/boundary context; not source separation or certified true peak.",
+  "cases": [
+    "budget-0",
+    "budget-1",
+    "budget-2",
+    "budget-3",
+    "budget-4"
+  ],
+  "call_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "quality": "NOT_ASSESSED",
+  "execution_authority": false,
+  "receipt_sha256": "cf574e4dde3d4a265045fe670788779e960d49434e46dc8dbd6dd4b42f4ce620",
+  "measurements": [
+    {
+      "case": "budget-0",
+      "prior": {
+        "grid16": 0.39962657331517604,
+        "retention": 0.41036429970050703,
+        "overlap_amplitude": 0.3233786212053152,
+        "rms": 0.235912829470185,
+        "output": {
+          "sha256": "ff03e4d481a2e78de421e9fa2aaa5d18bf6597989b1af5d346931141707c7466",
+          "shape": [
+            48000
+          ],
+          "dtype": "<f4"
+        }
+      },
+      "variants": {
+        "fixed": {
+          "budget": {
+            "status": "RENDERED",
+            "gains": [
+              1.0,
+              0.05,
+              0.3697412803297137
+            ],
+            "iterations": 3,
+            "active_rows": 6,
+            "grid8": 0.399,
+            "grid16": 0.3989999759282888,
+            "output": {
+              "sha256": "b52f90f69682cf550eaf02513531b73f4f543fcbc04e32acdb16c19acb654e59",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "band": [
+              350.0,
+              400.0
+            ],
+            "lead": {
+              "sha256": "cb6e37e8d08eadb720a5bbe49f616505c2ef8a6fb6094c9a3a69764be85df2bb",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "lead_floor": 1.0,
+            "budget": 0.4,
+            "objective": 0.3702412803297137,
+            "scope": "FINITE_GRID_ONLY"
+          },
+          "selected": {
+            "grid16": 0.39904168717657773,
+            "retention": 0.36974164704554247,
+            "overlap_amplitude": 0.33099997771913864,
+            "rms": 0.23982216449395538,
+            "output": {
+              "sha256": "09fc21ab97da7b42769d83cc6e99763856552911deda8b4dd01963d4e4edf052",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            }
+          }
+        },
+        "bounded": {
+          "budget": {
+            "status": "RENDERED",
+            "gains": [
+              0.95,
+              0.05,
+              0.44877035310925006
+            ],
+            "iterations": 3,
+            "active_rows": 6,
+            "grid8": 0.399,
+            "grid16": 0.39901052839033785,
+            "output": {
+              "sha256": "0142c6b31415ba57ec2da73699514ed75493d20ee407751ff122df0d7164ec75",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "band": [
+              350.0,
+              400.0
+            ],
+            "lead": {
+              "sha256": "cb6e37e8d08eadb720a5bbe49f616505c2ef8a6fb6094c9a3a69764be85df2bb",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "lead_floor": 0.95,
+            "budget": 0.4,
+            "objective": 0.44927035310925006,
+            "scope": "FINITE_GRID_ONLY"
+          },
+          "selected": {
+            "grid16": 0.3990585491014148,
+            "retention": 0.4487698997218209,
+            "overlap_amplitude": 0.31500003356790524,
+            "rms": 0.2316039707930029,
+            "output": {
+              "sha256": "b36350ec89a2d288919d59cd04ed26dda26fb5ab52e9768d6c6e5c25af877fa1",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            }
+          }
+        }
+      },
+      "retention_floor": 0.0,
+      "lead": {
+        "sha256": "cb6e37e8d08eadb720a5bbe49f616505c2ef8a6fb6094c9a3a69764be85df2bb",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "background": {
+        "sha256": "867770cac1ff2fe69466af7282704551411210cbf206eb32ab0f7809ca14ff72",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      }
+    },
+    {
+      "case": "budget-1",
+      "prior": {
+        "grid16": 0.39964087305973583,
+        "retention": 0.425802798970689,
+        "overlap_amplitude": 0.3243734751364733,
+        "rms": 0.23713982266568476,
+        "output": {
+          "sha256": "ecbdc29d7a9bbf7f4c5d24f4c754a2c324de9f0a86926b9e3327c4354ef61e84",
+          "shape": [
+            48000
+          ],
+          "dtype": "<f4"
+        }
+      },
+      "variants": {
+        "fixed": {
+          "budget": {
+            "status": "RENDERED",
+            "gains": [
+              1.0,
+              0.05,
+              0.3905875111709375
+            ],
+            "iterations": 3,
+            "active_rows": 6,
+            "grid8": 0.399,
+            "grid16": 0.399010637812303,
+            "output": {
+              "sha256": "5852d8a939c855e163f99bbcea239b6643266e82e70a529f4bfb272935542e81",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "band": [
+              475.0,
+              525.0
+            ],
+            "lead": {
+              "sha256": "66e68e52e884dc622c193a1aef1e163cca179c088a9339b78bd33cc719cc2abb",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "lead_floor": 1.0,
+            "budget": 0.4,
+            "objective": 0.3910875111709375,
+            "scope": "FINITE_GRID_ONLY"
+          },
+          "selected": {
+            "grid16": 0.3990512090779987,
+            "retention": 0.39058799476161427,
+            "overlap_amplitude": 0.33099987218925964,
+            "rms": 0.24048209407729015,
+            "output": {
+              "sha256": "ce433ea9d8d7ae0e9156121cf8550ef2feff2a7a26e72471df647c4bf3ce371d",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            }
+          }
+        },
+        "bounded": {
+          "budget": {
+            "status": "RENDERED",
+            "gains": [
+              0.95,
+              0.05,
+              0.46919771236936497
+            ],
+            "iterations": 3,
+            "active_rows": 6,
+            "grid8": 0.3990000000000001,
+            "grid16": 0.399004133155832,
+            "output": {
+              "sha256": "84271efcc04464b2f599adc48a290343f6174c38ab6e137b66d3dcbfa69546dc",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "band": [
+              475.0,
+              525.0
+            ],
+            "lead": {
+              "sha256": "66e68e52e884dc622c193a1aef1e163cca179c088a9339b78bd33cc719cc2abb",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "lead_floor": 0.95,
+            "budget": 0.4,
+            "objective": 0.469697712369365,
+            "scope": "FINITE_GRID_ONLY"
+          },
+          "selected": {
+            "grid16": 0.39904023885478523,
+            "retention": 0.4691980143950297,
+            "overlap_amplitude": 0.31499985928746577,
+            "rms": 0.2324121155587324,
+            "output": {
+              "sha256": "cae17226727713ff3efa28c741db93678df57461292f47dff66f57c4aff38191",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            }
+          }
+        }
+      },
+      "retention_floor": 0.0,
+      "lead": {
+        "sha256": "66e68e52e884dc622c193a1aef1e163cca179c088a9339b78bd33cc719cc2abb",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "background": {
+        "sha256": "a2154ad3665818395bbb0dbfac4a46f2d2472dcae4f890e8802f0a3b936d7ff8",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      }
+    },
+    {
+      "case": "budget-2",
+      "prior": {
+        "grid16": 0.3995788748049357,
+        "retention": 0.3917764585411424,
+        "overlap_amplitude": 0.3217054763904332,
+        "rms": 0.2341303339107595,
+        "output": {
+          "sha256": "a13dde04d9d4e66c91937331e6ec39126fbe06c69deba2c35029ca9ba8d7b283",
+          "shape": [
+            48000
+          ],
+          "dtype": "<f4"
+        }
+      },
+      "variants": {
+        "fixed": {
+          "budget": {
+            "status": "RENDERED",
+            "gains": [
+              1.0,
+              0.05,
+              0.3429385966288139
+            ],
+            "iterations": 2,
+            "active_rows": 7,
+            "grid8": 0.399,
+            "grid16": 0.3990002075922058,
+            "output": {
+              "sha256": "fc9b54e66c7cf488605fd4e02578154b8e07e59990420872188b639b69bde9ad",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "band": [
+              600.0,
+              650.0
+            ],
+            "lead": {
+              "sha256": "998b837c632e0c93a6bc863e362830ec5dd617e4eb522bae895358f21102fcde",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "lead_floor": 1.0,
+            "budget": 0.4,
+            "objective": 0.3434385966288139,
+            "scope": "FINITE_GRID_ONLY"
+          },
+          "selected": {
+            "grid16": 0.3990222548497301,
+            "retention": 0.3429386892070357,
+            "overlap_amplitude": 0.33099993798670924,
+            "rms": 0.23902430547396827,
+            "output": {
+              "sha256": "631aa48e73d9a795e6a68c8e5f46d5bad5ab36b13e7fe97aa59fe8d96008ba22",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            }
+          }
+        },
+        "bounded": {
+          "budget": {
+            "status": "RENDERED",
+            "gains": [
+              0.95,
+              0.05,
+              0.4229128143104556
+            ],
+            "iterations": 2,
+            "active_rows": 7,
+            "grid8": 0.399,
+            "grid16": 0.3990001879953204,
+            "output": {
+              "sha256": "cf2f792b2ec57bd630d8ab1f73bdc0cb50e854d4eaf258907975ee20e0e127c3",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "band": [
+              600.0,
+              650.0
+            ],
+            "lead": {
+              "sha256": "998b837c632e0c93a6bc863e362830ec5dd617e4eb522bae895358f21102fcde",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            },
+            "lead_floor": 0.95,
+            "budget": 0.4,
+            "objective": 0.4234128143104556,
+            "scope": "FINITE_GRID_ONLY"
+          },
+          "selected": {
+            "grid16": 0.3990221246175827,
+            "retention": 0.4229128763957299,
+            "overlap_amplitude": 0.31500000082344515,
+            "rms": 0.23062872008185564,
+            "output": {
+              "sha256": "ecc6ea5367cffaba2fe2357202cb7054632f40a55e67a3a1160d33d4ec4bc573",
+              "shape": [
+                48000
+              ],
+              "dtype": "<f4"
+            }
+          }
+        }
+      },
+      "retention_floor": 0.0,
+      "lead": {
+        "sha256": "998b837c632e0c93a6bc863e362830ec5dd617e4eb522bae895358f21102fcde",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "background": {
+        "sha256": "66f69c55db3d76400e3bb54f326315bd2df6e7613ad2c684ab7c9f261cd25aad",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      }
+    },
+    {
+      "case": "budget-3",
+      "prior": {
+        "grid16": 0.39964258744130216,
+        "retention": 0.42580265897507596,
+        "overlap_amplitude": 0.32437342914910167,
+        "rms": 0.23713978613437872,
+        "output": {
+          "sha256": "663a2b81b02b63fac6ccd34f2b15eee0efd2e95cf26907b03274f1a665f33b45",
+          "shape": [
+            48000
+          ],
+          "dtype": "<f4"
+        }
+      },
+      "variants": {
+        "fixed": {
+          "budget": {
+            "status": "ABSTAIN",
+            "reason": "NO_FEASIBLE_BUDGET",
+            "iterations": 2
+          },
+          "selected": null
+        },
+        "bounded": {
+          "budget": {
+            "status": "ABSTAIN",
+            "reason": "NO_FEASIBLE_BUDGET",
+            "iterations": 2
+          },
+          "selected": null
+        }
+      },
+      "retention_floor": 0.95,
+      "lead": {
+        "sha256": "66e68e52e884dc622c193a1aef1e163cca179c088a9339b78bd33cc719cc2abb",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "background": {
+        "sha256": "a2154ad3665818395bbb0dbfac4a46f2d2472dcae4f890e8802f0a3b936d7ff8",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      }
+    },
+    {
+      "case": "budget-4",
+      "prior": null,
+      "variants": {
+        "fixed": {
+          "budget": {
+            "status": "ABSTAIN",
+            "reason": "FOREGROUND_OVER_BUDGET"
+          },
+          "selected": null
+        },
+        "bounded": {
+          "budget": {
+            "status": "ABSTAIN",
+            "reason": "FOREGROUND_OVER_BUDGET"
+          },
+          "selected": null
+        }
+      },
+      "retention_floor": 0.0,
+      "lead": {
+        "sha256": "59e6b1bda1460691e6d4ff8a617c22f5e5ec1a0abf120094a0a6efadd6cce72c",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "background": {
+        "sha256": "a2154ad3665818395bbb0dbfac4a46f2d2472dcae4f890e8802f0a3b936d7ff8",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      }
+    }
+  ]
+}
+{
+  "rule": "Add disjoint nearer observed holdouts to distant validation if local model continuity is required; no eligible route means unchanged audio.",
+  "limitation": "Local rejection is conservative, may reject an otherwise recoverable gap. Identical observed PCM cannot reveal hidden events; near holdouts do not certify gap truth.",
+  "cases": [
+    "near-gap-0",
+    "near-gap-1",
+    "near-gap-2"
+  ],
+  "call_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "quality": "NOT_ASSESSED",
+  "execution_authority": false,
+  "receipt_sha256": "cf574e4dde3d4a265045fe670788779e960d49434e46dc8dbd6dd4b42f4ce620",
+  "measurements": [
+    {
+      "case": "near-gap-0",
+      "rows": [
+        {
+          "route": "am",
+          "errors": {
+            "far-0": 2.3992816660332615e-08,
+            "far-1": 2.3992816660332615e-08,
+            "near-0": 2.5326896825959812e-08,
+            "near-1": 4.108467002054964e-09
+          },
+          "far_eligible": true,
+          "near_eligible": true,
+          "actual": {
+            "sha256": "7530e166514ea93a7081fc71355e2a89e7370ac683e5a525f68252f05dd7c122",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          }
+        },
+        {
+          "route": "pencil",
+          "errors": {
+            "far-0": 1.7766725179833715e-08,
+            "far-1": 1.7766725179833715e-08,
+            "near-0": 3.441493120005346e-08,
+            "near-1": 1.3070100966596415e-08
+          },
+          "far_eligible": true,
+          "near_eligible": true,
+          "actual": {
+            "sha256": "6723fa291d35ceca82cdae8b607bec0b15d1ef731c4acf47ebcb763853f806ca",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          }
+        }
+      ],
+      "prior": "pencil",
+      "selected": "pencil",
+      "output": {
+        "sha256": "6723fa291d35ceca82cdae8b607bec0b15d1ef731c4acf47ebcb763853f806ca",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "observed": {
+        "sha256": "c145470ad969fe240c3be2b4eed96a07cf9734bbceeeea1ccae744f435ac1293",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "gap_rmse": 7.153624433901727e-09,
+      "no_change": false
+    },
+    {
+      "case": "near-gap-1",
+      "rows": [
+        {
+          "route": "am",
+          "errors": {
+            "far-0": 2.3992816660332615e-08,
+            "far-1": 2.3992816660332615e-08,
+            "near-0": null,
+            "near-1": 4.108467002054964e-09
+          },
+          "far_eligible": true,
+          "near_eligible": false,
+          "actual": {
+            "sha256": "398295bc97dc9811bc6827db2a525a616beacbdd3d5ce9bff50c94acda69f2e4",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          }
+        },
+        {
+          "route": "pencil",
+          "errors": {
+            "far-0": 1.7766725179833715e-08,
+            "far-1": 1.7766725179833715e-08,
+            "near-0": null,
+            "near-1": 1.3070100966596415e-08
+          },
+          "far_eligible": true,
+          "near_eligible": false,
+          "actual": {
+            "sha256": "cede820e889235f1d15472f7977dd0f824feca9c332ab280c394e1d4bda11045",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          }
+        }
+      ],
+      "prior": "pencil",
+      "selected": null,
+      "output": {
+        "sha256": "3bf8dcb8f17e88d5ae7adb61903f4b7af7dbcc94f2e6d04cfdf090f6d341764c",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "observed": {
+        "sha256": "3bf8dcb8f17e88d5ae7adb61903f4b7af7dbcc94f2e6d04cfdf090f6d341764c",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "gap_rmse": 0.1559547401259269,
+      "no_change": true
+    },
+    {
+      "case": "near-gap-2",
+      "rows": [
+        {
+          "route": "am",
+          "errors": {
+            "far-0": 2.3992816660332615e-08,
+            "far-1": 2.3992816660332615e-08,
+            "near-0": 2.5326896825959812e-08,
+            "near-1": 4.108467002054964e-09
+          },
+          "far_eligible": true,
+          "near_eligible": true,
+          "actual": {
+            "sha256": "7530e166514ea93a7081fc71355e2a89e7370ac683e5a525f68252f05dd7c122",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          }
+        },
+        {
+          "route": "pencil",
+          "errors": {
+            "far-0": 1.7766725179833715e-08,
+            "far-1": 1.7766725179833715e-08,
+            "near-0": 3.441493120005346e-08,
+            "near-1": 1.3070100966596415e-08
+          },
+          "far_eligible": true,
+          "near_eligible": true,
+          "actual": {
+            "sha256": "6723fa291d35ceca82cdae8b607bec0b15d1ef731c4acf47ebcb763853f806ca",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          }
+        }
+      ],
+      "prior": "pencil",
+      "selected": "pencil",
+      "output": {
+        "sha256": "6723fa291d35ceca82cdae8b607bec0b15d1ef731c4acf47ebcb763853f806ca",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "observed": {
+        "sha256": "c145470ad969fe240c3be2b4eed96a07cf9734bbceeeea1ccae744f435ac1293",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "gap_rmse": 0.06369359905209011,
+      "no_change": false
+    }
+  ]
+}
+{
+  "rule": "Compare explicit allowed transition widths with final attenuation, edit derivative, exterior equality and peak constraints; minimize non-target waveform error rather than level alone.",
+  "limitation": "Generated single-burst fixtures, supplied support; derivative of edit is not perceptual seam quality. Shorter fades are not always better.",
+  "cases": [
+    "fade-0",
+    "fade-1",
+    "fade-2",
+    "fade-3"
+  ],
+  "call_indices": [
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
+  "quality": "NOT_ASSESSED",
+  "execution_authority": false,
+  "receipt_sha256": "cf574e4dde3d4a265045fe670788779e960d49434e46dc8dbd6dd4b42f4ce620",
+  "measurements": [
+    {
+      "case": "fade-0",
+      "rows": [
+        {
+          "route": "120",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.72948067721179,
+            "outside_error": 0.001851144236812871,
+            "edge_delta": 0.0019358471035957336,
+            "exterior_error": 0.0,
+            "peak": 0.1729530007975787
+          }
+        },
+        {
+          "route": "240",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.72948067721179,
+            "outside_error": 0.002506764721405984,
+            "edge_delta": 0.002266746014356613,
+            "exterior_error": 0.0,
+            "peak": 0.1729530007975787
+          }
+        },
+        {
+          "route": "480",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.72948067721179,
+            "outside_error": 0.0033204216790921567,
+            "edge_delta": 0.002486199140548706,
+            "exterior_error": 0.0,
+            "peak": 0.1729530007975787
+          }
+        },
+        {
+          "route": "960",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.72948067721179,
+            "outside_error": 0.004518493680194102,
+            "edge_delta": 0.0025570588768459857,
+            "exterior_error": 0.0,
+            "peak": 0.1729530007975787
+          }
+        }
+      ],
+      "decision": {
+        "status": "SELECTED_SYNTHETIC",
+        "selected": "120",
+        "constraints": {
+          "cut_db": [
+            10.0,
+            null
+          ],
+          "edge_delta": [
+            0.0,
+            0.035
+          ],
+          "exterior_error": [
+            0.0,
+            0.0
+          ],
+          "peak": [
+            0.0,
+            0.6
+          ]
+        },
+        "objective": "outside_error",
+        "decisions": [
+          {
+            "route": "120",
+            "reasons": []
+          },
+          {
+            "route": "240",
+            "reasons": []
+          },
+          {
+            "route": "480",
+            "reasons": []
+          },
+          {
+            "route": "960",
+            "reasons": []
+          }
+        ],
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      "output": {
+        "sha256": "4f05f336dec3085782f086f1d8f634c350a688f7705d4f029436054652186193",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "no_change": false
+    },
+    {
+      "case": "fade-1",
+      "rows": [
+        {
+          "route": "120",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.719388415122706,
+            "outside_error": 0.0012459771897522917,
+            "edge_delta": 0.0016533583402633667,
+            "exterior_error": 0.0,
+            "peak": 0.17207197907178076
+          }
+        },
+        {
+          "route": "240",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.719388415122706,
+            "outside_error": 0.001829997527685044,
+            "edge_delta": 0.0015548914670944214,
+            "exterior_error": 0.0,
+            "peak": 0.17207197907178076
+          }
+        },
+        {
+          "route": "480",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.719388415122706,
+            "outside_error": 0.002893671586893454,
+            "edge_delta": 0.002156447619199753,
+            "exterior_error": 0.0,
+            "peak": 0.17207197907178076
+          }
+        },
+        {
+          "route": "960",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.719388415122706,
+            "outside_error": 0.004227462815249284,
+            "edge_delta": 0.0026734357234090567,
+            "exterior_error": 0.0,
+            "peak": 0.17207197907178076
+          }
+        }
+      ],
+      "decision": {
+        "status": "SELECTED_SYNTHETIC",
+        "selected": "120",
+        "constraints": {
+          "cut_db": [
+            10.0,
+            null
+          ],
+          "edge_delta": [
+            0.0,
+            0.035
+          ],
+          "exterior_error": [
+            0.0,
+            0.0
+          ],
+          "peak": [
+            0.0,
+            0.6
+          ]
+        },
+        "objective": "outside_error",
+        "decisions": [
+          {
+            "route": "120",
+            "reasons": []
+          },
+          {
+            "route": "240",
+            "reasons": []
+          },
+          {
+            "route": "480",
+            "reasons": []
+          },
+          {
+            "route": "960",
+            "reasons": []
+          }
+        ],
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      "output": {
+        "sha256": "791a1b266d3c562352da244632d954c92080838cdc483987c222dcee13b2c0bd",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "no_change": false
+    },
+    {
+      "case": "fade-2",
+      "rows": [
+        {
+          "route": "120",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.742050406103685,
+            "outside_error": 0.001071628765225343,
+            "edge_delta": 0.0011681169271469116,
+            "exterior_error": 0.0,
+            "peak": 0.172424307364998
+          }
+        },
+        {
+          "route": "240",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.742050406103685,
+            "outside_error": 0.0020724541393160154,
+            "edge_delta": 0.0023297369480133057,
+            "exterior_error": 0.0,
+            "peak": 0.172424307364998
+          }
+        },
+        {
+          "route": "480",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.742050406103685,
+            "outside_error": 0.0030479068837921497,
+            "edge_delta": 0.003094466868788004,
+            "exterior_error": 0.0,
+            "peak": 0.172424307364998
+          }
+        },
+        {
+          "route": "960",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.742050406103685,
+            "outside_error": 0.004326484183087222,
+            "edge_delta": 0.00333980075083673,
+            "exterior_error": 0.0,
+            "peak": 0.172424307364998
+          }
+        }
+      ],
+      "decision": {
+        "status": "SELECTED_SYNTHETIC",
+        "selected": "120",
+        "constraints": {
+          "cut_db": [
+            10.0,
+            null
+          ],
+          "edge_delta": [
+            0.0,
+            0.035
+          ],
+          "exterior_error": [
+            0.0,
+            0.0
+          ],
+          "peak": [
+            0.0,
+            0.6
+          ]
+        },
+        "objective": "outside_error",
+        "decisions": [
+          {
+            "route": "120",
+            "reasons": []
+          },
+          {
+            "route": "240",
+            "reasons": []
+          },
+          {
+            "route": "480",
+            "reasons": []
+          },
+          {
+            "route": "960",
+            "reasons": []
+          }
+        ],
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      "output": {
+        "sha256": "a30bebdb47d867417b7690ba4d419c852d24f1d9e4491d919b99bbce38b7b88c",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "no_change": false
+    },
+    {
+      "case": "fade-3",
+      "rows": [
+        {
+          "route": "120",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.719388415122706,
+            "outside_error": 0.0012459771897522917,
+            "edge_delta": 0.0016533583402633667,
+            "exterior_error": 0.0,
+            "peak": 0.17207197907178076
+          }
+        },
+        {
+          "route": "240",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.719388415122706,
+            "outside_error": 0.001829997527685044,
+            "edge_delta": 0.0015548914670944214,
+            "exterior_error": 0.0,
+            "peak": 0.17207197907178076
+          }
+        },
+        {
+          "route": "480",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.719388415122706,
+            "outside_error": 0.002893671586893454,
+            "edge_delta": 0.002156447619199753,
+            "exterior_error": 0.0,
+            "peak": 0.17207197907178076
+          }
+        },
+        {
+          "route": "960",
+          "complete": true,
+          "metrics": {
+            "cut_db": 10.719388415122706,
+            "outside_error": 0.004227462815249284,
+            "edge_delta": 0.0026734357234090567,
+            "exterior_error": 0.0,
+            "peak": 0.17207197907178076
+          }
+        }
+      ],
+      "decision": {
+        "status": "NO_FEASIBLE_ROUTE",
+        "selected": null,
+        "constraints": {
+          "cut_db": [
+            30.0,
+            null
+          ],
+          "edge_delta": [
+            0.0,
+            0.035
+          ],
+          "exterior_error": [
+            0.0,
+            0.0
+          ],
+          "peak": [
+            0.0,
+            0.6
+          ]
+        },
+        "objective": "outside_error",
+        "decisions": [
+          {
+            "route": "120",
+            "reasons": [
+              "BOUND:cut_db"
+            ]
+          },
+          {
+            "route": "240",
+            "reasons": [
+              "BOUND:cut_db"
+            ]
+          },
+          {
+            "route": "480",
+            "reasons": [
+              "BOUND:cut_db"
+            ]
+          },
+          {
+            "route": "960",
+            "reasons": [
+              "BOUND:cut_db"
+            ]
+          }
+        ],
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      "output": {
+        "sha256": "54862b859cfb3f4d30f8783beb4f576218db179f53117097e5c449c6e10100d4",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "no_change": true
+    }
+  ]
+}

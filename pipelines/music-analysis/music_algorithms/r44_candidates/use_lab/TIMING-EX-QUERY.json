@@ -1,0 +1,361 @@
+{
+  "unit": "vocal.timing.transient",
+  "results": [
+    {
+      "id": "p03.anchored_phase_vocoder",
+      "status": "CONTEXT_MISSING",
+      "unknown_facts": [
+        "alignment_measured",
+        "anchors_verified"
+      ],
+      "contradicted_facts": [],
+      "rules": [
+        "EXR09"
+      ],
+      "usage": "Explicit anchors; choose one transient-aware route and retain seam hazards.",
+      "composition_boundary": "Before downstream span operations; consume returned output anchors, not original indices.",
+      "limitations": "Explicit anchors only; phase blending seam risk; short or unsupported gap abstains; no natural detection, listening, streaming, stereo, cancellation or actual DEV qualification.",
+      "evidence": {
+        "path": "p03_anchored_pv/evidence.json",
+        "sha256": "a72727387e4941dabde945bc74f2fdbb098009af814d27c295acaef804f26622",
+        "sections": [
+          "rows",
+          "mixed",
+          "negative"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "test": {
+        "path": "p03_anchored_pv/test_anchored_pv.py",
+        "sha256": "5782955c7404fb9f7e6b6ed73e249b6bafd166c5ec8c95731e636b6db06153b7",
+        "method": "test_exact_cores",
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_anchored_pv.Tests.test_exact_cores"
+        ],
+        "cwd": "p03_anchored_pv"
+      },
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED",
+      "use_family": "anchored stretch",
+      "local_feedback": [],
+      "stale_feedback_withheld": 0
+    },
+    {
+      "id": "p03.anchored_wsola",
+      "status": "CONTEXT_MISSING",
+      "unknown_facts": [
+        "alignment_measured",
+        "anchors_verified",
+        "independent_truth"
+      ],
+      "contradicted_facts": [],
+      "rules": [
+        "EXR09",
+        "EXR24"
+      ],
+      "usage": "Explicit anchors; choose one transient-aware route and retain seam hazards.",
+      "composition_boundary": "Before downstream span operations; consume returned output anchors, not original indices.",
+      "limitations": "Explicit anchors only, near-seam discontinuity and unsupported gap refusal; no automatic detector, transient quality or actual DEV",
+      "evidence": {
+        "path": "p03_anchored_wsola/evidence.json",
+        "sha256": "f7b6309706d3fe8969822c643d4e079d92250ee22cc3f04f060adfe7f59f1950",
+        "sections": [
+          "rows",
+          "seam_step_max",
+          "source_step_max",
+          "ten_second_wsola_median_s",
+          "ten_second_pv_median_s"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "test": {
+        "path": "p03_anchored_wsola/test_anchored_wsola.py",
+        "sha256": "1a16bc8b5c67384f460b6bb7ec5b801f01b627a075e603c4f11181a737403b60",
+        "method": "test_anchor",
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_anchored_wsola.WsolaTests.test_anchor"
+        ],
+        "cwd": "p03_anchored_wsola"
+      },
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED",
+      "use_family": "anchored stretch",
+      "local_feedback": [],
+      "stale_feedback_withheld": 0
+    }
+  ],
+  "rule_details": [
+    {
+      "id": "EXR09",
+      "category": "timing",
+      "subjects": [
+        "p03.phase_vocoder",
+        "p03.locked_phase_vocoder",
+        "p03.anchored_phase_vocoder",
+        "p03.anchored_wsola",
+        "p03.ffmpeg_tempo",
+        "p03.rubberband_tempo",
+        "p03.explicit_varispeed_map",
+        "p03.clock_drift_resample"
+      ],
+      "facts_to_check": [
+        "anchors_verified",
+        "alignment_measured"
+      ],
+      "observation": "Exact lengths and protected cores do not guarantee transients, joins or pitch; varispeed changes pitch.",
+      "guidance": "Track source/output coordinate map, test anchors/seams and pitch independently.",
+      "limitations": "No universal time-stretch winner; anchors may be unnecessary for a global edit but must be checked when required.",
+      "inherited_exp_refs": [
+        "EXP16",
+        "EXP24",
+        "EXP38",
+        "EXP42",
+        "EXP44"
+      ],
+      "evidence_refs": [
+        {
+          "candidate": "p03.phase_vocoder",
+          "path": "p02_p03/EVIDENCE.json",
+          "sha256": "834dde125869ed578912a227810a6f0935cf167c758b5d8d5a760fe2f158fc69",
+          "sections": [
+            "stretch",
+            "impulse_negative",
+            "benchmark"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p02_p03/EXPERIENCE.md",
+            "sha256": "c549ba21aee1ac79f1edd656bcebca9aa1b5b0da04395fddb1b3e31f7ce366ad"
+          }
+        },
+        {
+          "candidate": "p03.locked_phase_vocoder",
+          "path": "p01_p04_diverse/evidence.json",
+          "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+          "sections": [
+            "pv",
+            "pv_impulse",
+            "nearest_kernel"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p04_diverse/EXPERIENCE.md",
+            "sha256": "d0046a0cc3e7c3abd0f7dd89ebec7256b3f26ce5446be458b7a05183847bbb49"
+          }
+        },
+        {
+          "candidate": "p03.anchored_phase_vocoder",
+          "path": "p03_anchored_pv/evidence.json",
+          "sha256": "a72727387e4941dabde945bc74f2fdbb098009af814d27c295acaef804f26622",
+          "sections": [
+            "rows",
+            "mixed",
+            "negative"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p03_anchored_pv/EXPERIENCE.md",
+            "sha256": "4fad19c218711a1f94b5c262f60fd7f844ccde722b3bdf0b8ce74e280690077e"
+          }
+        },
+        {
+          "candidate": "p03.anchored_wsola",
+          "path": "p03_anchored_wsola/evidence.json",
+          "sha256": "f7b6309706d3fe8969822c643d4e079d92250ee22cc3f04f060adfe7f59f1950",
+          "sections": [
+            "rows",
+            "seam_step_max",
+            "source_step_max",
+            "ten_second_wsola_median_s",
+            "ten_second_pv_median_s"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p03_anchored_wsola/EXPERIENCE.md",
+            "sha256": "6b5ac74ec798a9886aabd019b34c3239b98efe233c1ef679236083db835b84a0"
+          }
+        },
+        {
+          "candidate": "p03.ffmpeg_tempo",
+          "path": "p01_p05_mature/evidence.json",
+          "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+          "sections": [
+            "rows/ffmpeg_tempo",
+            "negative/ffmpeg_tempo"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_mature/EXPERIENCE.md",
+            "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+          }
+        },
+        {
+          "candidate": "p03.rubberband_tempo",
+          "path": "p01_p05_library/evidence.json",
+          "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+          "sections": [
+            "rows/rubberband_tempo",
+            "negative/rubberband_tempo"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_library/EXPERIENCE.md",
+            "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+          }
+        },
+        {
+          "candidate": "p03.explicit_varispeed_map",
+          "path": "p01_p05_workflow/evidence.json",
+          "sha256": "b406e7e58a31ed60bbd7e04a344187b392b2069f95c943a1e04096d35a94996d",
+          "sections": [
+            "varispeed",
+            "negative/map_changes_pitch"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_workflow/EXPERIENCE.md",
+            "sha256": "cc58a454635f66c447763f0e10c26e76be89690845473a1ca7f448ccf424ab66"
+          }
+        },
+        {
+          "candidate": "p03.clock_drift_resample",
+          "path": "p01_p05_adaptive/evidence.json",
+          "sha256": "597575c58e617e09abcb9239dc56eb67bd006f5977ddc7581ec1de9b9f86cb49",
+          "sections": [
+            "drift",
+            "negative/one_ppm_status",
+            "composition"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_adaptive/EXPERIENCE.md",
+            "sha256": "058db1dc560900e9fe434215232630956a419a3b0cc8c9066901172f251eb395"
+          }
+        }
+      ],
+      "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+      "execution_authority": false
+    },
+    {
+      "id": "EXR24",
+      "category": "validation",
+      "subjects": [
+        "p01.spectral_pitch_shift",
+        "p02.cepstral_envelope",
+        "p03.anchored_wsola",
+        "p04.block_truepeak",
+        "p05.hankel_gap"
+      ],
+      "facts_to_check": [
+        "independent_truth"
+      ],
+      "observation": "Synthetic tone, model and exact geometry witnesses validate only scoped mathematical properties.",
+      "guidance": "Keep raw evidence and negative controls; natural musical adoption needs appropriate independent reference/listening when available.",
+      "limitations": "Engineering callable, authorized research use and formal adoption remain separate.",
+      "inherited_exp_refs": [
+        "EXP19",
+        "EXP24",
+        "EXP40",
+        "EXP41",
+        "EXP42"
+      ],
+      "evidence_refs": [
+        {
+          "candidate": "p01.spectral_pitch_shift",
+          "path": "p01/EVIDENCE.json",
+          "sha256": "af3c19b388ca216c736efa9e4751202a26150354a1e074343c8ae04eaa376694",
+          "sections": [
+            "pitch",
+            "negative",
+            "benchmark"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01/EXPERIENCE.md",
+            "sha256": "ca1a930a3ac861b8b773668bd7a5b54109aa0729b1de37a2c8e46b297daa5085"
+          }
+        },
+        {
+          "candidate": "p02.cepstral_envelope",
+          "path": "p02_p03/EVIDENCE.json",
+          "sha256": "834dde125869ed578912a227810a6f0935cf167c758b5d8d5a760fe2f158fc69",
+          "sections": [
+            "formant"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p02_p03/EXPERIENCE.md",
+            "sha256": "c549ba21aee1ac79f1edd656bcebca9aa1b5b0da04395fddb1b3e31f7ce366ad"
+          }
+        },
+        {
+          "candidate": "p03.anchored_wsola",
+          "path": "p03_anchored_wsola/evidence.json",
+          "sha256": "f7b6309706d3fe8969822c643d4e079d92250ee22cc3f04f060adfe7f59f1950",
+          "sections": [
+            "rows",
+            "seam_step_max",
+            "source_step_max",
+            "ten_second_wsola_median_s",
+            "ten_second_pv_median_s"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p03_anchored_wsola/EXPERIENCE.md",
+            "sha256": "6b5ac74ec798a9886aabd019b34c3239b98efe233c1ef679236083db835b84a0"
+          }
+        },
+        {
+          "candidate": "p04.block_truepeak",
+          "path": "p04_block_truepeak/evidence.json",
+          "sha256": "7525be2608104ccc5c0c9928ea5a3cfede97df020bf12da9050f29b14bee29b6",
+          "sections": [
+            "rows",
+            "negative",
+            "benchmark"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p04_block_truepeak/EXPERIENCE.md",
+            "sha256": "b6cd18ffcafa94dbe15ada0a9b3779c23be55a3bdd709fd030c44cb0179cd985"
+          }
+        },
+        {
+          "candidate": "p05.hankel_gap",
+          "path": "p01_p05_mature/evidence.json",
+          "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+          "sections": [
+            "rows/hankel_gap",
+            "negative/hankel_gap"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+          "experience": {
+            "path": "p01_p05_mature/EXPERIENCE.md",
+            "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+          }
+        }
+      ],
+      "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+      "execution_authority": false
+    }
+  ],
+  "added_since_baseline_in_unit": [
+    "p03.lag_join",
+    "p03.transient_move",
+    "p03.transient_reset_pv"
+  ],
+  "ordering": "lexical_not_quality_rank",
+  "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+  "execution_authority": false,
+  "quality": "NOT_ASSESSED",
+  "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+  "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+}

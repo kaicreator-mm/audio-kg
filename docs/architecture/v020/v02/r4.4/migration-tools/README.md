@@ -1,0 +1,3 @@
+# Offline migration planner (not an executor)
+
+The original plan-only checker and tests from #402/7651202063. Run `python -m unittest -v` here. The checker accepts already available DAG and snapshot JSON as files and outputs a proposed graph delta. It does not contact GitHub, dispatch, acquire claims or grant activation authority. The historical complete live readback was blocked; this package does not attempt or delegate that operation. Owner authority #402/7651214792 and draft contract #402/7651347557 remain historical preparation, not activation. Before any mutation the actual supported serialized controller must independently establish complete current state and the required fence; never use planner output as proof.
