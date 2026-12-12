@@ -1,4 +1,4 @@
-"""Build the frozen, read-only association manifest for the 53 inherited candidates.
+"""Build the frozen, read-only association manifest for the 58 candidates.
 No algorithm invocation, dynamic imports, network or execution admission.
 """
 import ast, hashlib, json
@@ -58,7 +58,12 @@ p01.harmonic_sieve|test_conditioning.py|test_missing_f0|pitch,pitch_even_only_ne
 p03.gcc_phat_align|test_conditioning.py|test_lags|alignment
 p04.gated_rms|test_conditioning.py|test_gated|normalization,composition
 p05.dc_block|test_conditioning.py|test_dc|dc,dc_low_negative_db,composition
-p05.dropout_runs|test_conditioning.py|test_dropout|zero_runs,transition_kernel'''
+p05.dropout_runs|test_conditioning.py|test_dropout|zero_runs,transition_kernel
+p01.nsdf_pitch_track|test_utilities.py|test_pitch|pitch,octave_negative
+p03.positive_spectral_flux|test_utilities.py|test_onset|onsets,flux_optimization
+p04.downward_rms_expander|test_utilities.py|test_expand|expander
+p04.mid_side_width|test_utilities.py|test_width|width
+p05.explicit_multisine_gap|test_utilities.py|test_gap|gap,gap_hidden_negative_rmse'''
 POLICY={
 'vocal.pitch.shift':('Stationary pitch adjustment; select one renderer for a given edit.','After trusted F0 when required; remeasure pitch and duration before timbre or dynamics.'),
 'vocal.pitch.correct':('Explicit note or pitch target; compare correction and bypass on identical support.','Before time-coordinate changes; reobserve pitch after edits; retain passing notes and low-confidence refusals.'),
@@ -80,6 +85,9 @@ POLICY={
 'audio.denoise':('Match reference-noise, known-hum or DC problem to actual route; they are not interchangeable.','Before dynamics if supported; compare residual noise and desired content; verify reference provenance.'),
 'audio.declip':('Known clipping geometry; refuse unsupported masks; compare same-input alternatives.','Before later gain/dynamics; preserve unmasked samples and retain heavy clipping refusals.'),
 'audio.declick':('Explicit short gap with predictable context; retain original support coordinates.','Before timing edits; compare AR and interpolation only on comparable support; preserve outside samples.'),
+'vocal.timing.observe':('Read-only acoustic flux proposals, not verified anchors.','Before independent event adjudication; never automatically edit from proposals.'),
+'vocal.dynamics.expand':('Attenuate low-level audio intentionally; not noise isolation.','Before final dynamics/peak check; verify quiet wanted content and attack/release.'),
+'audio.stereo.width':('Explicit mid-side geometry; stereo only.','Before final peak verification; inspect wanted side content, overflow and downmix.'),
 'audio.spectral.repair':('Explicit bounded time-frequency rectangle and coherent context.','Before timing changes; freeze STFT geometry and compare local damage, not aggregate improvement only.')}
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def ref(p):return {'path':str(p.relative_to(ROOT)), 'sha256':digest(p)}
@@ -109,6 +117,6 @@ def build():
         if ident in ('p01.context_note_correction','p01.observed_key_correction'):dependencies.extend(ref(folder/p) for p in ('pitch.py','p02_p03_reused.py'))
         deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
         rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
-    assert len(rows)==len(by)==53 and {r['id'] for r in rows}==set(by)
-    return {'format':'audio-kg-r44-associations/1','source_head':'a6c7f7339ceee4c233f1433266fa9c0d0cc1d99a','scope':'53 inherited offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+    assert len(rows)==len(by)==58 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'a6a71a18ec1e63b8aff4c927cf95e641dec3fe07','scope':'58 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))

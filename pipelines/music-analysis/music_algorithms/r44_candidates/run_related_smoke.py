@@ -5,7 +5,7 @@ from candidate_catalog import load_related, ROOT
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--batch", type=int, choices=(1,2,3), help="Fixed seven-folder replay groups")
+    parser.add_argument("--batch", type=int, choices=(1,2,3,4), help="Fixed seven-folder replay groups")
     args=parser.parse_args()
     groups=defaultdict(list)
     for r in load_related().values():

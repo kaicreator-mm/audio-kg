@@ -1637,6 +1637,149 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.nsdf_pitch_track",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_utilities",
+      "source": "p01_p05_utilities/utilities.py",
+      "source_sha256": "7db2c1f790c34ca38a6c044d13abeb489e17be381a129a87231519c9b8a2d09a",
+      "python_entrypoint": "utilities.pitch_track",
+      "parameter_bounds": {
+        "min_hz": [
+          70,
+          200
+        ],
+        "max_hz": [
+          250,
+          800
+        ]
+      },
+      "input": "mono float32 normalized 48k .25–10s",
+      "output_geometry": "read-only exact PCM; complete frame centers and nullable Hz",
+      "comparator": "historical three-window YIN and explicit sieve; no matched natural replay",
+      "synthetic_observation": "six stationary interiors max median Hz error 8.45e-5",
+      "limitations": "Octave ambiguity, mixed boundary windows, periodicity not calibrated confidence.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_utilities/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.positive_spectral_flux",
+      "unit": "vocal.timing.observe",
+      "lane": "P03",
+      "folder": "p01_p05_utilities",
+      "source": "p01_p05_utilities/utilities.py",
+      "source_sha256": "7db2c1f790c34ca38a6c044d13abeb489e17be381a129a87231519c9b8a2d09a",
+      "python_entrypoint": "utilities.onset_flux",
+      "parameter_bounds": {
+        "sensitivity": [
+          2,
+          12
+        ]
+      },
+      "input": "mono float32 normalized 48k .25–10s",
+      "output_geometry": "read-only exact PCM; frame-center proposals",
+      "comparator": "same-law scalar FFT, not historical transient detector replay",
+      "synthetic_observation": "6 starts within 256 frames; 6 offsets also proposed; exact scores in batch vs scalar",
+      "limitations": "Offset false positives; global threshold, not verified anchors or onset labels.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_utilities/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.downward_rms_expander",
+      "unit": "vocal.dynamics.expand",
+      "lane": "P04",
+      "folder": "p01_p05_utilities",
+      "source": "p01_p05_utilities/utilities.py",
+      "source_sha256": "7db2c1f790c34ca38a6c044d13abeb489e17be381a129a87231519c9b8a2d09a",
+      "python_entrypoint": "utilities.downward_expand",
+      "parameter_bounds": {
+        "threshold_db": [
+          -60,
+          -10
+        ],
+        "ratio": [
+          1,
+          4
+        ],
+        "max_cut_db": [
+          0,
+          30
+        ],
+        "attack_ms": [
+          1,
+          100
+        ],
+        "release_ms": [
+          10,
+          500
+        ]
+      },
+      "input": "mono float32 normalized 48k .25–10s",
+      "output_geometry": "same length; attenuation only; neutral exact copy",
+      "comparator": "steady RMS theoretical curve, not a mature expander replay",
+      "synthetic_observation": "3 quiet cuts .9294–12.9705 dB, settled loud sections unchanged",
+      "limitations": "Quiet wanted audio also attenuated; initial transients; not limiter or gate.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_utilities/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.mid_side_width",
+      "unit": "audio.stereo.width",
+      "lane": "P04",
+      "folder": "p01_p05_utilities",
+      "source": "p01_p05_utilities/utilities.py",
+      "source_sha256": "7db2c1f790c34ca38a6c044d13abeb489e17be381a129a87231519c9b8a2d09a",
+      "python_entrypoint": "utilities.stereo_width",
+      "parameter_bounds": {
+        "width": [
+          0,
+          2
+        ]
+      },
+      "input": "stereo (frames,2) float32 normalized 48k .25–10s",
+      "output_geometry": "same geometry; exact neutral/range refusal copy",
+      "comparator": "explicit mid-side algebra; no historic replay",
+      "synthetic_observation": "3 widths, max mid error 2.98e-8",
+      "limitations": "Anti-phase content removed at width=0; overflow abstains; no perceptual or mono compatibility guarantee.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_utilities/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.explicit_multisine_gap",
+      "unit": "audio.spectral.repair",
+      "lane": "P05",
+      "folder": "p01_p05_utilities",
+      "source": "p01_p05_utilities/utilities.py",
+      "source_sha256": "7db2c1f790c34ca38a6c044d13abeb489e17be381a129a87231519c9b8a2d09a",
+      "python_entrypoint": "utilities.multisine_gap",
+      "parameter_bounds": {
+        "span": "half-open internal 1–480 frames, 2048 context each side",
+        "frequencies": "1–8 distinct explicit frequencies 80–10000 Hz"
+      },
+      "input": "mono float32 normalized 48k .25–10s",
+      "output_geometry": "same geometry; exact outside gap; refusal exact copy",
+      "comparator": "corrupted bypass on same input, no matched AR replay",
+      "synthetic_observation": "3 gap RMSE .22289–.22991 to 9.50e-9–1.104e-8",
+      "limitations": "Stationary known-frequency basis only; hidden new content not recoverable; reject mismatched context.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_utilities/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
