@@ -275,6 +275,36 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p03.anchored_phase_vocoder",
+      "unit": "vocal.timing.transient",
+      "lane": "P03",
+      "folder": "p03_anchored_pv",
+      "source": "p03_anchored_pv/anchored_pv.py",
+      "source_sha256": "49618ae5c02f0ddac5b8546d732b857f1ceec3efa7d2d3eb38566e03c98681dc",
+      "python_entrypoint": "anchored_pv.render",
+      "parameter_bounds": {
+        "stretch": [
+          0.8,
+          1.25
+        ],
+        "anchors": "1–4 sorted distinct integer input-frame centers; nonoverlapping cores; gaps >=12000 frames and local ratio .8–1.25",
+        "half_width": [
+          240,
+          960
+        ]
+      },
+      "input": "mono float32 normalized 48k; 12000–480000 frames",
+      "output_geometry": "RENDERED round(n*stretch); IDENTITY/ABSTAIN source copy; returned anchors in output frames only on success or identity",
+      "comparator": "exact sibling unanchored phase_vocoder; historical WSOLA not replayed",
+      "synthetic_observation": "9/9 impulses offset zero vs 16–576 frames absolute baseline; 6/6 mixed cores exact",
+      "limitations": "Explicit anchors only; phase blending seam risk; short or unsupported gap abstains; no natural detection, listening, streaming, stereo, cancellation or actual DEV qualification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p03_anchored_pv/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

@@ -64,9 +64,22 @@ y, receipt = render(x, Settings(center_hz=3000, threshold_db=-24))
 print(receipt)
 ```
 
+```python
+# p03_anchored_pv/ (source-free example, explicit anchor)
+import numpy as np
+from anchored_pv import render
+x = np.zeros(144000, np.float32)
+x[36000] = 0.7
+result = render(x, 1.1, [36000])
+assert result.status == 'RENDERED'
+print(result.anchors, len(result.audio))
+```
+
+For explicit known transient centers, consider `p03.anchored_phase_vocoder` rather than unanchored PV. It preserves core samples, not necessarily adjacent phase continuity. Check local gap geometry and output status; ABSTAIN returns the original length. Do not infer a detector, a natural transient score or seam safety. The existing WSOLA route remains an alternative; use independent comparisons after lawful admission.
+
 ## Result handling and feedback
 
-- `Result(audio,status,reason)` or `(samples,receipt)` are the original local interfaces. `ABSTAIN` returns source copy; neutral states are not quality passes. Invalid inputs raise instead of silently coercing. Peak-compressor attenuation-only invariant failure raises. Preserve every negative, unchanged result and refusal.
+- `Result(audio,status,reason)` (anchored PV additionally returns `anchors`) or `(samples,receipt)` are the original local interfaces. `ABSTAIN` returns source copy; neutral states are not quality passes. Invalid inputs raise instead of silently coercing. Peak-compressor attenuation-only invariant failure raises. Preserve every negative, unchanged result and refusal.
 - For future *separately admitted* use: freeze same-input source, parameter recipe, route/runtime, support/clock, bypass and mature comparator. Compare bounded useful challengers, record signal changes, harm, costs, errors and abstentions. Store unknown truth as `NOT_ASSESSED`; retain denominators and use-specific applicability. Never infer natural quality from tone or spectral-centroid proxies. No automatic production adoption.
 - Record source and output digests, exact code identity, test scope, parameter ranges, wall time/peak RSS and failures; verify original source immutable. Quality qualification requires original mandatory positive evidence and independent review. Do not bypass any existing restriction; no blocked operation may be retried, redirected or delegated.
 - Use the single existing technical registry/ACU integration path once admitted, not this catalog as a second registry. Future algorithm PRs must include code, unit tests, usage contract, actual evidence, negative results, dependencies and experience together. Preserve earlier receipts and declare not-tested conditions. GitHub is the durable source of truth.

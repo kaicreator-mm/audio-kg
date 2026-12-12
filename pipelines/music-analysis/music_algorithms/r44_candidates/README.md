@@ -6,6 +6,7 @@ This additive research subtree preserves the seven exact delivered algorithms, t
 
 - `p01/`: spectral pitch shift, narrowband Hilbert expression modulation, original reused dependency.
 - `p02_p03/`: cepstral envelope warp, phase vocoder, original pre-optimization comparator.
+- `p03_anchored_pv/`: explicit-anchor phase-vocoder composition, locked PCM cores and gap stretching.
 - `p04_fir_eq/`: linear-phase parametric FIR EQ.
 - `p04_peak_compressor/`: sliding-peak linked-channel compressor.
 - `p04_spectral_dynamic_eq/`: centered spectral dynamics with band-RMS detection and bounded attenuation.
