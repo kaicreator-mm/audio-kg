@@ -372,3 +372,5 @@ FOCUSED-01 round 4: use `p04_p01_mixcraft/` only with explicit aligned input/ref
 ## FOCUSED-01 use-driven integration — pass 1
 
 Use [use_lab/README.md](use_lab/README.md) and `python use_lab/workflow_index.py query repair|vocal|mix` (select one recipe name) for three measured cross-folder composition recipes. Nine generated music fixtures, 92 actual calls, 13 reused candidates; no new algorithms counted. Compare actual paired results and failure boundaries before proposing a route. `python use_lab/workflows.py verify` replays pinned synthetic evidence only. This is not a real-song or ACU execution route.
+
+For FOCUSED-01 use-driven work, consult `python use_lab/selection_index.py query repair` (or `vocal`, `mix`) for measured conditions and negative witnesses. Do not choose an incomplete or infeasible route; missing metrics are unknown. Support protection must hold at final output, not only at an earlier stage. These are generated fixtures; do not dispatch on real audio based on this index. See `use_lab/SELECTION-EXPERIENCE.md`.

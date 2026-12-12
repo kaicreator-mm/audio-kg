@@ -127,3 +127,5 @@ FOCUSED-01 round 4: `p04_p01_mixcraft/` adds 20 mix/creative/context candidates 
 ## FOCUSED-01 use-driven integration — pass 1
 
 Use [use_lab/README.md](use_lab/README.md) and `python use_lab/workflow_index.py query repair|vocal|mix` (select one recipe name) for three measured cross-folder composition recipes. Nine generated music fixtures, 92 actual calls, 13 reused candidates; no new algorithms counted. Compare actual paired results and failure boundaries before proposing a route. `python use_lab/workflows.py verify` replays pinned synthetic evidence only. This is not a real-song or ACU execution route.
+
+FOCUSED-01 use pass 2: [constraint-first recipe selection and protected composition](use_lab/SELECTION-EXPERIENCE.md), using 10 existing candidates; exact 13-case replay and advisory selection index. No additional candidate count or real-source authority.
