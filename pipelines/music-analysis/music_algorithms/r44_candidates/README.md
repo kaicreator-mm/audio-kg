@@ -1,6 +1,6 @@
 # R4.4 candidate pool — offline prototypes
 
-This additive research subtree preserves the six exact previously delivered algorithms, the original tests, experiment scripts, baseline outputs, receipts and experience. It is not the active ACU registry and does not activate R4.4. Existing L1 algorithms remain unchanged. Candidate source code is kept in the four replay folders; the P01 byte-identical P02/P03 dependency copy is retained to preserve the original P01 test/experiment pins, not counted as a separate algorithm. Do not add a second production implementation of that dependency when adapting the ACU.
+This additive research subtree preserves the seven exact delivered algorithms, the original tests, experiment scripts, baseline outputs, receipts and experience. It is not the active ACU registry and does not activate R4.4. Existing L1 algorithms remain unchanged. Candidate source code is kept in the five replay folders; the P01 byte-identical P02/P03 dependency copy is retained to preserve the original P01 test/experiment pins, not counted as a separate algorithm. Do not add a second production implementation of that dependency when adapting the ACU.
 
 ## Contents
 
@@ -8,6 +8,7 @@ This additive research subtree preserves the six exact previously delivered algo
 - `p02_p03/`: cepstral envelope warp, phase vocoder, original pre-optimization comparator.
 - `p04_fir_eq/`: linear-phase parametric FIR EQ.
 - `p04_peak_compressor/`: sliding-peak linked-channel compressor.
+- `p04_spectral_dynamic_eq/`: centered spectral dynamics with band-RMS detection and bounded attenuation.
 - `CAPABILITIES.json`: machine-readable candidate IDs, units, exact source digests, input/parameter/geometry contracts, scope, limitations, evidence and historical receipts.
 - `AGENT-USAGE.md`: route-selection, invocation and evidence guidance.
 - `candidate_catalog.py`: read-only list/describe, verifies code digest; no processing or dispatch.

@@ -223,6 +223,58 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p04.spectral_dynamic_eq",
+      "unit": "vocal.eq.dynamic",
+      "lane": "P04",
+      "folder": "p04_spectral_dynamic_eq",
+      "source": "p04_spectral_dynamic_eq/spectral_dynamic_eq.py",
+      "source_sha256": "52479de629987d0db2440fd91c0cd994399056e939b1f92d90bf059f086ee3fa",
+      "python_entrypoint": "spectral_dynamic_eq.render",
+      "parameter_bounds": {
+        "center_hz": [
+          500,
+          10000
+        ],
+        "width_oct": [
+          0.5,
+          2
+        ],
+        "threshold_db": [
+          -60,
+          -6
+        ],
+        "ratio": [
+          1,
+          10
+        ],
+        "max_cut_db": [
+          0,
+          18
+        ],
+        "attack_ms": [
+          5,
+          100
+        ],
+        "release_ms": [
+          20,
+          500
+        ],
+        "rate": {
+          "const": 48000
+        }
+      },
+      "input": "mono float32 48k; 2048–480000 frames",
+      "output_geometry": "same frames; exact identity/range abstention copy",
+      "comparator": "historical C01 complementary FIR retained; local idealized static cut not matched mature dynamic comparator",
+      "synthetic_observation": "6/6 tone renders; max gain-law error .001686 dB; protected carrier .010609 dB max",
+      "limitations": "Centered noncausal WOLA: near-onset pre-attenuation -3.9406 dB, recovery attenuation; no stereo, natural phonetic, truepeak, streaming or cancellation qualification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_spectral_dynamic_eq/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

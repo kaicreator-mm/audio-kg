@@ -10,6 +10,8 @@ Read `CAPABILITIES.json` or invoke `python candidate_catalog.py list` from this 
 - P04 FIR EQ: propose offline linear-phase magnitude shaping when boundary context and pre-ringing are acceptable; use IIR for latency-sensitive work.
 - P04 peak compressor: propose transient-sensitive peak control, not true-peak limiting; RMS is a separate average-level route. Check recovery attenuation and gain matching.
 
+- P04 spectral dynamic EQ: propose offline frequency-selective attenuation when intermittent band energy exceeds threshold. Do not choose it for strict causal/transient protection: centered frames can pre-attenuate. Historical complementary FIR route remains distinct.
+
 ## Invocation patterns (only synthetic local examples)
 
 The original modules have local imports. Run examples from the named folder in isolated Python processes. Do not send real audio or infer any source rights from these examples. Explicit float32 48k input only; no implicit resampling or normalization.
@@ -50,6 +52,15 @@ import numpy as np
 from r44_peak_compressor import Settings, compress
 x = (0.4*np.sin(2*np.pi*440*np.arange(48000)/48000)).astype(np.float32)
 y, receipt = compress(x, sample_rate=48000, settings=Settings(threshold_db=-18, ratio=4))
+print(receipt)
+```
+
+```python
+# p04_spectral_dynamic_eq/
+import numpy as np
+from spectral_dynamic_eq import Settings, render
+x = (0.3*np.sin(2*np.pi*3000*np.arange(48000)/48000)).astype(np.float32)
+y, receipt = render(x, Settings(center_hz=3000, threshold_db=-24))
 print(receipt)
 ```
 

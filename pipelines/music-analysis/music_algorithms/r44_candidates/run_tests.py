@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SUITES = ('p01', 'p02_p03', 'p04_fir_eq', 'p04_peak_compressor')
+SUITES = ('p01', 'p02_p03', 'p04_fir_eq', 'p04_peak_compressor', 'p04_spectral_dynamic_eq')
 
 
 def main():
