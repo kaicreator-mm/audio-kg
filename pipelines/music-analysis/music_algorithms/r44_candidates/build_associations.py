@@ -1,0 +1,114 @@
+"""Build the frozen, read-only association manifest for the 53 inherited candidates.
+No algorithm invocation, dynamic imports, network or execution admission.
+"""
+import ast, hashlib, json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+# Ordered with the batch-18 catalog. These are explicit human-selected source-local
+# test methods and evidence sections, not inferred quality rankings.
+ROWS = '''p01.spectral_pitch_shift|test_pitch.py|test_signed_pitch|pitch,negative,benchmark
+p01.hilbert_expression|test_pitch.py|test_signed_expression|expression,negative,benchmark
+p02.cepstral_envelope|test_algorithms.py|test_formant_direction|formant
+p03.phase_vocoder|test_algorithms.py|test_stretch_pitch_length|stretch,impulse_negative,benchmark
+p04.linear_phase_fir_eq|test_r44_fir_eq.py|test_peaking_gain_cut_and_boost|cases,max_center_error_db,max_response_error_db,iir_magnitude_delta_db,narrow_case
+p04.sliding_peak_compressor|test_r44_peak_compressor.py|test_static_hard_knee|burst,steady_sine,perf,limitations
+p04.spectral_dynamic_eq|test_spectral_dynamic_eq.py|test_gain_law|steady,burst,timing_s,max_pcm_delta
+p03.anchored_phase_vocoder|test_anchored_pv.py|test_exact_cores|rows,mixed,negative
+p04.multiband_rms|test_multiband.py|test_selective|paired,crossover_400hz_db,burst_pre_onset_peak,timing_median_seconds
+p01.context_note_correction|test_context_notes.py|test_render_exact_geometry_and_no_mutation|cases,ten_second_median_seconds
+p02.reference_harmonic_timbre|test_reference_timbre.py|test_restore_same_f0|rows,extreme,mixed,median_seconds
+p04.relative_energy_deess|test_relative_deess.py|test_target_and_protected|rows,negative,onset,ten_second_wall_median_s
+p04.explicit_span_deplosive|test_local_deplosive.py|test_target|rows,false_annotation_bass_db,benchmark
+p04.explicit_breath_target|test_breath_target.py|test_target|rows,wrong_span_tone_db,median_10s_seconds
+p04.block_truepeak|test_block_truepeak.py|test_inter_sample|rows,negative,benchmark
+p01.observed_key_correction|test_observed_notes.py|test_correction|rows,missing_fundamental_nominal_hz,observed_hz,noise_abstain
+p02.reference_lpc_transfer|test_lpc_transfer.py|test_improvement|rows,mixed_already_matched_second_after,ten_second_median_s,preopt_median_s
+p03.anchored_wsola|test_anchored_wsola.py|test_anchor|rows,seam_step_max,source_step_max,ten_second_wsola_median_s,ten_second_pv_median_s
+p05.plateau_evidence|test_repair.py|test_detection_exact|rows/plateau,negative/flat_constant_hits,timing_median_s/detect_10s
+p05.reference_wiener|test_repair.py|test_wiener_improvement|rows/wiener,negative/contaminated_reference_clean_mse,timing_median_s/wiener_10s
+p05.projected_declip|test_repair.py|test_declip|rows/declip,negative/heavy_clipping_status,timing_median_s/declip_1s
+p05.bidirectional_ar_declick|test_repair.py|test_ar|rows/ar,negative/ar_noise_status,timing_median_s/ar_10s_one_span
+p05.local_spectral_inpaint|test_repair.py|test_spectral|rows/spectral,negative/wrong_spectral_mask_clean_mse,optimization
+p05.click_innovations|test_alternatives.py|test_click_exact|rows/detect,negative/intentional_impulse_hits
+p05.noise_profile_gate|test_alternatives.py|test_gate_pairs|rows/gate,negative/contaminated_noise_span_mse
+p05.local_quadratic_declip|test_alternatives.py|test_declip_pairs_and_protection|rows/declip,negative/heavy_clip_status,optimization
+p05.hermite_declick|test_alternatives.py|test_hermite_pairs|rows/declick,negative/wrong_clean_span_local_mse
+p05.ar_spectral_inpaint|test_alternatives.py|test_ar_pairs_and_protection|rows/spectral,negative/ar_noise_status
+p01.harmonic_expression|test_diverse.py|test_harmonics|expression
+p02.lpc_formant_warp|test_diverse.py|test_lpc_harmonic|lpc
+p03.locked_phase_vocoder|test_diverse.py|test_pv_length|pv,pv_impulse,nearest_kernel
+p04.minimum_phase_eq|test_diverse.py|test_minimum_phase_gain|minphase,minphase_impulse
+p04.causal_dynamic_eq|test_diverse.py|test_dynamic_target|dynamic
+p01.periodic_granular_pitch|test_events.py|test_pitch|pitch,optimization
+p04.noise_deess|test_events.py|test_deess_burst|events
+p04.transient_low_cut|test_events.py|test_low_burst|events,negative_bass_cut_db
+p04.noise_breath_control|test_events.py|test_breath|events,negative_noise_instrument_cut_db
+p04.feedback_compress|test_events.py|test_feedback|compress,feedback_initial_5ms_peak
+p01.harmonic_fit_pitch|test_composition.py|test_harmonic_pitch|harmonic_pitch,harmonic_am
+p02.aligned_local_timbre|test_composition.py|test_timbre|aligned_timbre
+p03.redistribute_exact_silence|test_composition.py|test_silence_geometry|silence,splice_benchmark
+p04.uniform_peak_headroom|test_composition.py|test_peak|uniform_peak
+p05.decision_directed_wiener|test_composition.py|test_wiener|decision_wiener
+p01.explicit_contour_correct|test_alignment.py|test_contour|contour,contour_negative
+p02.reference_spectral_tilt|test_alignment.py|test_tilt|tilt,tilt_negative
+p03.fractional_delay|test_alignment.py|test_delay_fractional|delay,delay_negative,optimization
+p04.highpass_sidechain_compress|test_alignment.py|test_compress_high|compress,compress_negative
+p05.harmonic_hum_projection|test_alignment.py|test_hum|hum,hum_negative
+p01.harmonic_sieve|test_conditioning.py|test_missing_f0|pitch,pitch_even_only_negative
+p03.gcc_phat_align|test_conditioning.py|test_lags|alignment
+p04.gated_rms|test_conditioning.py|test_gated|normalization,composition
+p05.dc_block|test_conditioning.py|test_dc|dc,dc_low_negative_db,composition
+p05.dropout_runs|test_conditioning.py|test_dropout|zero_runs,transition_kernel'''
+POLICY={
+'vocal.pitch.shift':('Stationary pitch adjustment; select one renderer for a given edit.','After trusted F0 when required; remeasure pitch and duration before timbre or dynamics.'),
+'vocal.pitch.correct':('Explicit note or pitch target; compare correction and bypass on identical support.','Before time-coordinate changes; reobserve pitch after edits; retain passing notes and low-confidence refusals.'),
+'vocal.pitch.expression':('Controlled modulation with explicit stationary F0; not automatic vibrato removal.','After pitch correction only if intentional expression is still required; avoid double modulation.'),
+'vocal.pitch.observe':('Read-only bounded pitch hypotheses; ambiguity is not a confirmed note.','Before pitch correction; human or independently supported target required, no automatic edit.'),
+'vocal.formant.control':('Envelope adjustment with explicit F0/ratio, not individual formant truth.','After pitch edit if support still valid; measure pitch and relative shape separately.'),
+'vocal.timbre.restore':('Reference-conditioned relative spectral shape; verify same intended source/phonetic context.','After alignment when needed; compare bypass and local spans; do not chain alternative restorers blindly.'),
+'vocal.timing.edit':('Choose time-stretch, silence-edit or delay according to its actual geometry; they are not substitutes.','Before downstream sample-index edits, remap coordinates, record lost edge/inserted samples and remeasure.'),
+'vocal.timing.transient':('Explicit anchors; choose one transient-aware route and retain seam hazards.','Before downstream span operations; consume returned output anchors, not original indices.'),
+'vocal.eq.parametric':('Choose phase/latency tradeoff; compare same target magnitude not raw waveform only.','Before final peak check; assess pre/post ringing and output headroom.'),
+'vocal.eq.dynamic':('Frequency-dependent gain; choose causal vs centered according to support constraints.','Before final peak check; inspect adjacent bands, recovery and unwanted gain.'),
+'vocal.dynamics.compress':('Select detector/gain law according to target dynamics; not a limiter.','Before final independent peak check; inspect attack, release, quiet-neighbor and stereo behavior.'),
+'vocal.dynamics.deess':('Acoustic high-frequency attenuation, not guaranteed sibilance labels.','After trusted event assessment; inspect protected harmonics and false positives; avoid double attenuation.'),
+'vocal.deplosive':('Local low-frequency transient attenuation; protect desired bass and use supported event boundaries.','Before broadband dynamics; validate event support and outside samples.'),
+'vocal.breath.control':('Explicit or acoustic-proxy breath control; not isolation or phonetic recognition.','Before broadband dynamics; compare local RMS, cap and protected voiced content.'),
+'audio.limit.truepeak':('Finite-grid peak control only; scalar headroom and dynamic control differ.','Final amplitude-affecting stage; remeasure final representation; abstention is not a safe output.'),
+'audio.level.normalize':('Gated RMS level target, not LUFS or limiter.','Before final peak check; report achieved level and caps, not requested level alone.'),
+'audio.defect.detect':('Read-only evidence of candidate defects; intentional events can be indistinguishable.','Before independently authorized masks/repair; never convert observations into automatic repair.'),
+'audio.denoise':('Match reference-noise, known-hum or DC problem to actual route; they are not interchangeable.','Before dynamics if supported; compare residual noise and desired content; verify reference provenance.'),
+'audio.declip':('Known clipping geometry; refuse unsupported masks; compare same-input alternatives.','Before later gain/dynamics; preserve unmasked samples and retain heavy clipping refusals.'),
+'audio.declick':('Explicit short gap with predictable context; retain original support coordinates.','Before timing edits; compare AR and interpolation only on comparable support; preserve outside samples.'),
+'audio.spectral.repair':('Explicit bounded time-frequency rectangle and coherent context.','Before timing changes; freeze STFT geometry and compare local damage, not aggregate improvement only.')}
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def ref(p):return {'path':str(p.relative_to(ROOT)), 'sha256':digest(p)}
+def resolve_pointer(data,p):
+    for part in p.split('/'):data=data[part]
+    return data
+def build():
+    catalog=json.loads((ROOT/'CAPABILITIES.json').read_text()); entries=catalog['candidates']; by={x['id']:x for x in entries}; rows=[]
+    for line in ROWS.splitlines():
+        ident,test,method,sections=line.split('|'); x=by[ident]; source=ROOT/x['source']; folder=source.parent; evidence=ROOT/x['evidence']; tree=ast.parse(source.read_text()); name=x['python_entrypoint'].split('.')[-1]; fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name)
+        test_path=folder/test; tt=ast.parse(test_path.read_text()); cls=next(n for n in tt.body if isinstance(n,ast.ClassDef) and any(isinstance(m,ast.FunctionDef) and m.name==method for m in n.body)); alltests=[n.name for n in cls.body if isinstance(n,ast.FunctionDef) and n.name.startswith('test_')]; direct=[n.name for n in cls.body if isinstance(n,ast.FunctionDef) and n.name.startswith('test_') and any(isinstance(k,ast.Call) and ((isinstance(k.func,ast.Name) and k.func.id==name) or (isinstance(k.func,ast.Attribute) and k.func.attr==name)) for k in ast.walk(n))]; assert method in direct,(ident,method)
+        # Include all same-folder test methods but distinguish direct calls from suite-only coverage.
+        experience=folder/(evidence.name.replace('EVIDENCE.json','EXPERIENCE.md') if evidence.name.endswith('EVIDENCE.json') else 'EXPERIENCE.md'); assert experience.is_file()
+        expname={'pitch.py':'experiment.py','context_notes.py':'benchmark_context.py','observed_notes.py':'benchmark_observed.py','algorithms.py':'experiment.py'}.get(source.name,'benchmark.py'); experiment=folder/expname; assert experiment.is_file()
+        data=json.loads(evidence.read_text()); selectors=sections.split(','); [resolve_pointer(data,s) for s in selectors]
+        dependencies=[]; external=set();
+        for n in ast.walk(tree):
+            modules=[n.module] if isinstance(n,ast.ImportFrom) else [a.name for a in n.names] if isinstance(n,ast.Import) else []
+            for m in modules:
+                if not m:continue
+                base=m.split('.')[0]; local=folder/(base+'.py')
+                if local.is_file() and local!=source:dependencies.append(ref(local))
+                elif base in ('numpy','scipy'):external.add(base)
+        # Some cross-folder dependencies are loaded by exact path rather than import.
+        if ident=='p03.anchored_phase_vocoder':dependencies.append(ref(ROOT/'p02_p03/algorithms.py'))
+        if ident=='p03.anchored_wsola':dependencies.extend(ref(ROOT/p) for p in ('p03_anchored_pv/anchored_pv.py','p02_p03/algorithms.py')) # benchmark comparison, not renderer dependency
+        if ident in ('p01.context_note_correction','p01.observed_key_correction'):dependencies.extend(ref(folder/p) for p in ('pitch.py','p02_p03_reused.py'))
+        deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
+        rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
+    assert len(rows)==len(by)==53 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'a6c7f7339ceee4c233f1433266fa9c0d0cc1d99a','scope':'53 inherited offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))

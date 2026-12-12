@@ -1,4 +1,5 @@
 """Run only fixed, local, source-free unit suites in separate interpreters."""
+import argparse
 import os
 import subprocess
 import sys
@@ -9,12 +10,17 @@ SUITES = ('p01', 'p02_p03', 'p04_fir_eq', 'p04_peak_compressor', 'p04_spectral_d
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--batch',type=int,choices=(1,2,3),help='Run a fixed subset to avoid outer invocation timeouts')
+    args=parser.parse_args()
+    selected=SUITES if args.batch is None else SUITES[(args.batch-1)*7:args.batch*7]
     env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
-    for name in SUITES:
+    for name in selected:
         print(f'=== {name} ===', flush=True)
         subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-v', '-s', '.', '-p', 'test_*.py'], cwd=ROOT / name, env=env, timeout=120, check=True)
-    print('=== catalog ===', flush=True)
-    subprocess.run([sys.executable, '-m', 'unittest', '-v', 'test_candidate_catalog'], cwd=ROOT, env=env, timeout=30, check=True)
+    if args.batch is None or args.batch == 3:
+        print('=== catalog and related content ===', flush=True)
+        subprocess.run([sys.executable, '-m', 'unittest', '-v', 'test_candidate_catalog', 'test_related', 'test_cross_folder_composition'], cwd=ROOT, env=env, timeout=30, check=True)
 
 
 if __name__ == '__main__':

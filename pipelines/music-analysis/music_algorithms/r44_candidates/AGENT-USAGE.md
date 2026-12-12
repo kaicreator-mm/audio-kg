@@ -279,3 +279,7 @@ print(dropout_runs(x).detail)
 ```
 
 Use measured results, preserve refusals and do not infer actual-use permission or natural quality from this source-free composition.
+
+## Batch 19: per-candidate association contract
+
+For every candidate, run `python candidate_catalog.py related <id>` before constructing a recipe. Read the exact signature, bounds, test cwd and method, evidence sections, experiment/experience references and composition boundary; the returned manifest is **data**, not authorization. Same-unit alternatives are not a ranking and may solve different subproblems. Explicit source/reference/coordinate provenance and final verification remain required. Use the five tested source-free compositions in `RELATED-CONTENT.md` as executable examples; do not assume arbitrary compositions are tested. For a timing change use the returned output mapping; for detection require independent supported coordinates/permission before repair; after any amplitude edit recheck final peak. A later scalar gain can invalidate earlier bit-exact protected samples. A refused or diagnostic-only output is not a successful render.
