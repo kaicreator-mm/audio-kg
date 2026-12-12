@@ -1,0 +1,539 @@
+{
+  "format": "audio-kg-r44-candidate-pool-plan/1",
+  "status": "DESIGN_ONLY_NOT_RUNTIME_REGISTRY",
+  "source": {
+    "path": "../r4.1/ALGORITHM-SUPPLEMENT.json",
+    "blob": "54749126a2fd66d933c396038ade340608a29904"
+  },
+  "registry": "extend existing technical registry + ACU implementation records; this file is a worklist, not another registry",
+  "rules": {
+    "required_units": 22,
+    "optional_units": 5,
+    "minimum": "one actual engineering-callable implementation per required unit; unavailable required coverage remains HOLD",
+    "second_route_target": "15 common/high-value units target two genuinely distinct runnable processing routes, reuse-first; documented NO_VIABLE_ALTERNATIVE or DEFER remains explicit shortfall, never counted as two; no implementation quotas for all proposed names",
+    "distinct": "different algorithm/meaningful implementation route; different parameter presets, wrapper, model alias, bypass or evaluator alone do not count",
+    "priority": "repair highest-frequency real needs first; choose by demand, available license/runtime, bounded cost; no Cartesian runs",
+    "disposition": "REUSE/ADAPT/NEW_WITH_JUSTIFIED_GAP/REJECT/DEFER/HOLD with exact source/license/version, runtime, tests and consumer; shortlist does not prove availability/license/implementation",
+    "frontier": "four existing mandatory frontier lanes retained; two optional demand-driven; algorithm research scope changes do not unblock a restricted operation"
+  },
+  "units": [
+    {
+      "id": "vocal.pitch.shift",
+      "required": true,
+      "legacy_family": "B01",
+      "pool_task": "P01",
+      "prior_candidate_names": [
+        "TD-PSOLA",
+        "Signalsmith Stretch",
+        "Rubber Band",
+        "phase vocoder",
+        "FFmpeg resample+atempo"
+      ],
+      "planned_routes": [
+        "TD-PSOLA",
+        "FFmpeg resample+atempo",
+        "phase vocoder",
+        "Signalsmith Stretch / Rubber Band"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "known/natural targets; pitch error and artifacts; compare bypass and mature baseline"
+    },
+    {
+      "id": "vocal.pitch.correct",
+      "required": true,
+      "legacy_family": "B01",
+      "pool_task": "P01",
+      "prior_candidate_names": [
+        "TD-PSOLA",
+        "reference-free singing pitch correction",
+        "Signalsmith Stretch"
+      ],
+      "planned_routes": [
+        "nearest/key + TD-PSOLA",
+        "context note inference + TD-PSOLA",
+        "reference-free inference + compatible renderer"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "independent note targets; target selection and drift; abstain ambiguous"
+    },
+    {
+      "id": "vocal.pitch.expression",
+      "required": true,
+      "legacy_family": "B01",
+      "pool_task": "P01",
+      "prior_candidate_names": [
+        "pitch-synchronous local edit",
+        "phase-aware epoch tracking"
+      ],
+      "planned_routes": [
+        "pitch-synchronous local edit",
+        "phase-aware epoch tracking",
+        "phase modulation (bounded monocomponent)"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "preserve vibrato/portamento, voiced/unvoiced and consonants; real paired and listening"
+    },
+    {
+      "id": "vocal.formant.control",
+      "required": true,
+      "legacy_family": "B02",
+      "pool_task": "P02",
+      "prior_candidate_names": [
+        "WORLD",
+        "LPC",
+        "cepstral envelope compensation"
+      ],
+      "planned_routes": [
+        "LPC",
+        "cepstral envelope compensation",
+        "WORLD"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "independent formant targets, identity, artifacts, language"
+    },
+    {
+      "id": "vocal.timbre.restore",
+      "required": true,
+      "legacy_family": "B02",
+      "pool_task": "P02",
+      "prior_candidate_names": [
+        "source-filter resynthesis",
+        "pitch-shift restoration research",
+        "WORLD"
+      ],
+      "planned_routes": [
+        "source-filter resynthesis",
+        "harmonic envelope restoration",
+        "WORLD"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "reference and perceptual identity, no arbitrary clean truth"
+    },
+    {
+      "id": "vocal.timing.edit",
+      "required": true,
+      "legacy_family": "B03",
+      "pool_task": "P03",
+      "prior_candidate_names": [
+        "WSOLA",
+        "SOLA",
+        "phase vocoder",
+        "Signalsmith Stretch",
+        "Rubber Band",
+        "FFmpeg atempo"
+      ],
+      "planned_routes": [
+        "WSOLA",
+        "FFmpeg atempo",
+        "phase vocoder",
+        "Signalsmith Stretch / Rubber Band"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "independent output event timing, multi-anchor maps, local geometry and full duration"
+    },
+    {
+      "id": "vocal.timing.transient",
+      "required": true,
+      "legacy_family": "B03",
+      "pool_task": "P03",
+      "prior_candidate_names": [
+        "transient-aware time stretch",
+        "WSOLA",
+        "phase vocoder"
+      ],
+      "planned_routes": [
+        "transient-aware WSOLA",
+        "anchored phase vocoder"
+      ],
+      "target_distinct_routes": 1,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "consonant/transient integrity and junction artifacts, real listening"
+    },
+    {
+      "id": "vocal.eq.parametric",
+      "required": true,
+      "legacy_family": "C01",
+      "pool_task": "P04",
+      "prior_candidate_names": [
+        "biquad",
+        "FFmpeg filters",
+        "Pedalboard",
+        "LSP",
+        "Faust"
+      ],
+      "planned_routes": [
+        "biquad IIR",
+        "FIR parametric EQ",
+        "FFmpeg / Pedalboard mature adapter"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "multiband parametric response, gain/phase stability, editable units"
+    },
+    {
+      "id": "vocal.eq.dynamic",
+      "required": true,
+      "legacy_family": "C01",
+      "pool_task": "P04",
+      "prior_candidate_names": [
+        "dynamic EQ",
+        "LSP",
+        "Faust",
+        "FFmpeg filters",
+        "Pedalboard"
+      ],
+      "planned_routes": [
+        "band-selective dynamic EQ",
+        "FFmpeg / LSP / Faust mature adapter"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "frequency selective dynamic control, attack/release, listening"
+    },
+    {
+      "id": "vocal.dynamics.compress",
+      "required": true,
+      "legacy_family": "C01",
+      "pool_task": "P04",
+      "prior_candidate_names": [
+        "compressor",
+        "multiband compressor",
+        "Pedalboard",
+        "FFmpeg filters",
+        "LSP",
+        "Faust"
+      ],
+      "planned_routes": [
+        "feed-forward compressor",
+        "multiband compressor",
+        "mature FFmpeg / Pedalboard adapter"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "threshold/ratio/knee/attack/release, level matched, transient preservation"
+    },
+    {
+      "id": "vocal.dynamics.deess",
+      "required": true,
+      "legacy_family": "C01",
+      "pool_task": "P04",
+      "prior_candidate_names": [
+        "band-selective de-esser",
+        "FFmpeg filters",
+        "LSP",
+        "Faust"
+      ],
+      "planned_routes": [
+        "band-selective de-esser",
+        "dynamic EQ"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "phonetic sibilance discrimination and non-sibilant preservation"
+    },
+    {
+      "id": "audio.limit.truepeak",
+      "required": true,
+      "legacy_family": "C01",
+      "pool_task": "P04",
+      "prior_candidate_names": [
+        "lookahead oversampled limiter",
+        "FFmpeg filters",
+        "LSP",
+        "Faust"
+      ],
+      "planned_routes": [
+        "oversampled lookahead limiter",
+        "mature FFmpeg / LSP / Faust adapter with independent true-peak guard"
+      ],
+      "target_distinct_routes": 1,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "independent true-peak reference, latency, overshoot, distortion"
+    },
+    {
+      "id": "vocal.deplosive",
+      "required": true,
+      "legacy_family": "C01",
+      "pool_task": "P04",
+      "prior_candidate_names": [
+        "local low-frequency transient suppression",
+        "dynamic EQ"
+      ],
+      "planned_routes": [
+        "local low-frequency transient suppression",
+        "dynamic EQ"
+      ],
+      "target_distinct_routes": 1,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "detection precision/recall, consonant/low-frequency preservation"
+    },
+    {
+      "id": "vocal.breath.control",
+      "required": true,
+      "legacy_family": "C01",
+      "pool_task": "P04",
+      "prior_candidate_names": [
+        "breath event detection",
+        "local gain/envelope"
+      ],
+      "planned_routes": [
+        "event detection + local gain",
+        "envelope-based local gain"
+      ],
+      "target_distinct_routes": 1,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "breath vs phoneme distinction, intentional expression retention"
+    },
+    {
+      "id": "audio.defect.detect",
+      "required": true,
+      "legacy_family": "C02",
+      "pool_task": "P05",
+      "prior_candidate_names": [
+        "spectral/temporal defect detectors",
+        "clipping plateau detection",
+        "robust transient detection"
+      ],
+      "planned_routes": [
+        "spectral/temporal detector",
+        "plateau/transient detector"
+      ],
+      "target_distinct_routes": 1,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "independent damage reference, false-positive control and clean bypass"
+    },
+    {
+      "id": "audio.denoise",
+      "required": true,
+      "legacy_family": "C02",
+      "pool_task": "P05",
+      "prior_candidate_names": [
+        "Wiener",
+        "spectral suppression",
+        "nonstationary noise estimation",
+        "DeepFilterNet"
+      ],
+      "planned_routes": [
+        "Wiener",
+        "spectral gate / nonstationary estimator",
+        "DeepFilterNet candidate only"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "real stationary/nonstationary noise, clean preservation, music suitability not speech proxy"
+    },
+    {
+      "id": "audio.declip",
+      "required": true,
+      "legacy_family": "C02",
+      "pool_task": "P05",
+      "prior_candidate_names": [
+        "interpolation",
+        "constrained clipping reconstruction"
+      ],
+      "planned_routes": [
+        "local interpolation",
+        "constrained reconstruction"
+      ],
+      "target_distinct_routes": 1,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "mild/severe common clipping, local error/quality, abstain unrepairable"
+    },
+    {
+      "id": "audio.declick",
+      "required": true,
+      "legacy_family": "C02",
+      "pool_task": "P05",
+      "prior_candidate_names": [
+        "interpolation",
+        "automatic click detection"
+      ],
+      "planned_routes": [
+        "local interpolation",
+        "robust AR prediction"
+      ],
+      "target_distinct_routes": 1,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "real click detection and restoration, unaffected transients"
+    },
+    {
+      "id": "audio.spectral.repair",
+      "required": true,
+      "legacy_family": "C02",
+      "pool_task": "P05",
+      "prior_candidate_names": [
+        "spectral inpainting",
+        "time-frequency masking"
+      ],
+      "planned_routes": [
+        "AR interpolation",
+        "constrained TF inpainting"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "local mask, unaffected outside and independent restoration reference"
+    },
+    {
+      "id": "vocal.dereverb",
+      "required": true,
+      "legacy_family": "C03",
+      "pool_task": "P06",
+      "prior_candidate_names": [
+        "WPE",
+        "matched inverse",
+        "music dereverberation"
+      ],
+      "planned_routes": [
+        "matched inverse",
+        "WPE",
+        "music dereverberation model candidate only"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "realistic mismatch and unknown room, paired dry/wet, preserve vocal"
+    },
+    {
+      "id": "vocal.bleed.remove",
+      "required": true,
+      "legacy_family": "C03",
+      "pool_task": "P06",
+      "prior_candidate_names": [
+        "reference cancellation",
+        "adaptive filter",
+        "music source restoration"
+      ],
+      "planned_routes": [
+        "reference cancellation",
+        "adaptive filter"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "actual leakage reference or explicit unknown, separation-only comparison"
+    },
+    {
+      "id": "vocal.stem.restore",
+      "required": true,
+      "legacy_family": "C03",
+      "pool_task": "P06",
+      "prior_candidate_names": [
+        "MSR",
+        "Restore-Separate-Restore",
+        "BandSplit-RoFormer",
+        "HiFi++",
+        "Demucs"
+      ],
+      "planned_routes": [
+        "separation-only mature baseline",
+        "post-separation residual suppression",
+        "MSR / Restore-Separate-Restore candidates",
+        "BandSplit-RoFormer / Demucs candidates"
+      ],
+      "target_distinct_routes": 2,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "retained MSS reference lineage, actual independent reference vs separation-only, no inferred dry truth"
+    },
+    {
+      "id": "vocal.eq.reference",
+      "required": false,
+      "legacy_family": "C04",
+      "pool_task": "C04",
+      "prior_candidate_names": [
+        "reference EQ",
+        "spectral envelope matching"
+      ],
+      "planned_routes": [
+        "reference EQ",
+        "spectral envelope matching"
+      ],
+      "target_distinct_routes": 0,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "reference rights and level matched listening"
+    },
+    {
+      "id": "vocal.space.reverb",
+      "required": false,
+      "legacy_family": "C04",
+      "pool_task": "C04",
+      "prior_candidate_names": [
+        "convolution",
+        "FDN"
+      ],
+      "planned_routes": [
+        "convolution",
+        "FDN"
+      ],
+      "target_distinct_routes": 0,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "room/decay/latency/phase, actual demand"
+    },
+    {
+      "id": "vocal.harmonics.saturate",
+      "required": false,
+      "legacy_family": "C04",
+      "pool_task": "C04",
+      "prior_candidate_names": [
+        "harmonic saturation",
+        "oversampling"
+      ],
+      "planned_routes": [
+        "harmonic saturation",
+        "oversampling"
+      ],
+      "target_distinct_routes": 0,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "alias/distortion/level-matched listening"
+    },
+    {
+      "id": "audio.space.midside",
+      "required": false,
+      "legacy_family": "C04",
+      "pool_task": "C04",
+      "prior_candidate_names": [
+        "Mid-Side",
+        "phase-aware stereo"
+      ],
+      "planned_routes": [
+        "Mid-Side",
+        "phase-aware stereo"
+      ],
+      "target_distinct_routes": 0,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "mono compatibility and phase"
+    },
+    {
+      "id": "vocal.singing.research_edit",
+      "required": false,
+      "legacy_family": "D01",
+      "pool_task": "D01",
+      "prior_candidate_names": [
+        "ProSing",
+        "reference-free correction",
+        "SRF-SVB",
+        "MeloDISinger",
+        "pitch-shift restoration",
+        "SonicMaster",
+        "DDSP",
+        "dasp"
+      ],
+      "planned_routes": [
+        "ProSing",
+        "reference-free correction",
+        "SRF-SVB",
+        "MeloDISinger",
+        "pitch-shift restoration",
+        "SonicMaster",
+        "DDSP",
+        "dasp"
+      ],
+      "target_distinct_routes": 0,
+      "availability": "UNVERIFIED_IN_R44; exact existing receipts may be inherited at original scope",
+      "prior_gate": "verify paper/tool identity and license; actual bounded benefit if selected; explicit disposition otherwise"
+    }
+  ]
+}

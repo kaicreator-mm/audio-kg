@@ -1,0 +1,12 @@
+# V02-R4.4 — 多算法能力池与实际使用驱动进化
+
+Owner direction 2026-12-12: 升级为 R4.4，多算法能力池与实际使用驱动进化. Design candidate only; R4.3 remains active until independent acceptance and serialized migration. Base b5369d6a6f0a62b518fd923707a25dc7503da06c / 0d533891a9024c9c52973b259a1d8532ec341fae. Reuse ADS4.19.0 / 933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c.
+
+## Product outcome
+- Build a reusable, discoverable multi-algorithm ACU pool. Prioritize mature reuse and actual implementation; use independent candidate slices, not all-candidate Cartesian experiments. Each required unit needs at least one callable route, target two genuinely different routes for 15 high-value units (explicit shortfall if unjustified/unavailable). Names in the worklist are hypotheses, not a license/availability claim.
+- 22 required capabilities, five optional, six families, four mandatory frontier lanes retained. New P01–P06 independently expand pools; historical 34 native nodes and accepted scope preserved. Proposed 40 nodes/109 edges, 20 historical closed/20 proposed open, not an active progress report. PR478 candidate still open, not counted. C04/D01 optional demand-driven, not a barrier to common use.
+- Engineering-callable candidates are separately registered as scoped; no full quality qualification to implement or discover. Actual use via admitted safe slices, with BYPASS/mature/selected challengers, no reference-dependent quality claim without truth. Real usage is the engine of algorithm selection, parameter tuning, adaptation and experience. Prefer relevant alternatives, not a global champion.
+- Formal adoption and full research closure retain R43 objectives, A04 numeric and safety gates, 22/22 actual DEV and four core lanes, independent acceptance; existing negative and absent-truth outcomes stay distinct. No professional/production or R5 promotion. No change to rights, safety/tool restrictions or runtime authority; no delegation to bypass a denial.
+- Reuse registry/ACU/runner/evaluator/experience; no separate scheduling or registry infrastructure. Agent selects by actual goal, acoustics, costs and scoped availability; Gemini assistance requires separate permission and never substitutes independent truth.
+
+See TASK_DAG.json, CANDIDATE-POOL.json, USE-POLICY.json. Suggested effort 55/30/10/5 implementation/use and optimization/evaluation-experience/process (guideline, not enforced quota). R44 progress reports engineering route coverage, actual use, quality/adoption and native closure independently.

@@ -1,0 +1,747 @@
+{
+  "format": "audio-kg-r44-task-dag/1",
+  "revision": "R4.4",
+  "status": "DESIGN_CANDIDATE_NOT_ACTIVE",
+  "parent_issue": 402,
+  "predecessor": {
+    "revision": "R4.3",
+    "active_receipt": "#402/7629243514",
+    "head": "b5369d6a6f0a62b518fd923707a25dc7503da06c",
+    "tree": "0d533891a9024c9c52973b259a1d8532ec341fae",
+    "dag_blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb",
+    "policy_blob": "440d61547b4014a0c8571b7f89950b2641b9ea75"
+  },
+  "snapshot": {
+    "native_closed": 20,
+    "native_open": 14,
+    "open_ids": [
+      "F02",
+      "F03",
+      "F04",
+      "F09",
+      "F12",
+      "F13",
+      "F14",
+      "C02",
+      "C03",
+      "C04",
+      "D02",
+      "E02",
+      "Z01",
+      "D03"
+    ],
+    "source": "GitHub open issue search intersect exact 34 native IDs; recheck during activation",
+    "pending_pr478": "OPEN cff4a0af9320ae6e2e36a33308b3d08d3d504e5c; independent review and exact compatibility required, not credited"
+  },
+  "tasks": [
+    {
+      "id": "A00",
+      "title": "继承与限定激活",
+      "priority": "P0",
+      "native_issue": 403,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [],
+      "acceptance": "核对 R4/R3.1 历史及 PR400 exact 集成；独立接受本增量、Owner 激活、native mapping/readback；不豁免未结门禁或授予新素材权利",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "A00",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "A01",
+      "title": "研究和能力缺口对账",
+      "priority": "P0",
+      "native_issue": 404,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A00"
+      ],
+      "acceptance": "逐项核定 ALGORITHM-SUPPLEMENT.json，论文/工具实际来源、版本/代码/权重/数据许可、已有入口/测试/证据/消费者；每项 REUSE/ADAPT/NEW/REJECT/DEFER/NOT_AVAILABLE，未证实不冒充缺失；按能力族增量锁定；成熟技术必须先调查可用成熟实现（项目内、上游库、插件/CLI/模型），记录可复用性/接口/平台/许可/维护与性能；只有已证实缺口才自研，F01 复用同一记录而非另建论文库",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "A01",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "A02",
+      "title": "ACU 最小合同与复用边界",
+      "priority": "P0",
+      "native_issue": 405,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A00"
+      ],
+      "acceptance": "能力 ID/版本、typed artifact/clock、参数及单位、输入/权限/证据、实现/评价/结果/资源/旁路；复用原 registry/runner/experience；不建第二套基础设施",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "A02",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "A03",
+      "title": "纵切 ACU 原型",
+      "priority": "P0",
+      "native_issue": 406,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A01",
+        "A02"
+      ],
+      "acceptance": "既有 WSOLA/atempo 作为同一能力的两个候选，用现有正负证据完成一次 discovery→describe→plan→受限执行或历史回读→evaluate；真实权限/引用分离，拒绝跨路线复用，默认 NO_CHANGE；仅构建最小公共适配",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "A03",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "A04",
+      "title": "独立评价材料与准入",
+      "priority": "P0",
+      "native_issue": 407,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A00"
+      ],
+      "acceptance": "L1 工程研发准入政策和无真实素材验证合同：继承 #407/7592656384 的提议及历史权限边界，固化 22 必需能力/六族/六研究线的可执行合成控制、成熟基线选择、独立参考隔离、指标/预算/分母/否定例、结果分级和禁止外推。验证准入合同 fail-closed；不得访问真实源音频或锁定集，不声称实际 L2/L3 准入。原实际素材和独立专业评价义务分别由 A05/A06/D03/F12/F03/D02/E02 保留。此前工具级执行阻塞必须通过受支持的正式准入解除，设计变更不解除该阻塞。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "A04",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F01",
+      "title": "前沿研究筛选与能力缺口映射",
+      "priority": "P0",
+      "native_issue": 408,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A01"
+      ],
+      "acceptance": "沿用 A01 统一候选记录，核定真实论文/算法/代码/权重/数据版本与许可、可复现性和实际专业需求；按收益、风险、成熟基线、硬件成本选择并冻结每族研究切片。至少自然修音 B01、音乐音源恢复 C03 两条核心研究线各选择一个可执行关键方法；无可行候选则显式 HOLD 或另行独立审定调整，不以论文数量或检索完成替代；保留 B01/C03 原强制研究线，并新增 B02 共振峰/音色保真、C02 未知损伤诊断与修复为必需研究线；F06–F11 专业分线，按实际需求优先选取可执行方法，不要求所有候选实现",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F01",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F02",
+      "title": "前沿算法解构、实现与特化适配",
+      "priority": "P0",
+      "native_issue": 409,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "F01",
+        "A03",
+        "F06",
+        "F07",
+        "F09",
+        "F10",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06"
+      ],
+      "acceptance": "Cumulative implementation/pool engineering inventory, consume producer receipts once. 22/22 required units with >=1 callable implementation or HOLD; 15 high-value two-route targets report achieved/shortfall with reasons, never count aliases; four mandatory frontier T3 actual methods retained. No real-quality prerequisite for implementing or registering a candidate. Not an entry gate for F03/D03 scoped slices.",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F02",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F03",
+      "title": "核心前沿方法与成熟基线实际研究配对",
+      "priority": "P0",
+      "native_issue": 410,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "A04",
+        "A05",
+        "A06",
+        "E01"
+      ],
+      "acceptance": "Use-driven four independent frontier lanes. Each admitted slice needs exact callable candidate(s), safe runner, lawful material and claim-specific executable metric/control; no aggregate F02/F12 prerequisite. Real non-destructive bypass/mature/challenger with same input where applicable; exploratory result allowed with incomplete truth (UNKNOWN/NOT_ASSESSED, not quality PASS). Close only after four mandatory frontier objectives actually evaluated with frozen R43 research minima and valid dispositions incl genuine negative; missing mandatory evidence remains HOLD. No implicit operation permission.",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F03",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F04",
+      "title": "有价值研究成果 ACU 化及资格登记",
+      "priority": "P0",
+      "native_issue": 411,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "F03",
+        "F13",
+        "F12"
+      ],
+      "acceptance": "Formal adoption only after exact per-route mandatory research gates, objective and protection evidence, independent review, actual cost boundary; nonadoption/negative recorded, original four frontier obligations retained. Registry promotes scoped qualification, never auto-adoption or production. Engineering registration happens in P01-P06 and is not blocked here.",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F04",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F05",
+      "title": "高潜力前沿探索",
+      "priority": "P1",
+      "native_issue": 412,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "F01",
+        "A04"
+      ],
+      "acceptance": "按需探索风格保持歌唱编辑、生成式恢复、可微 DSP/智能参数等，不复制已有 F02/F03 或 D01；明确限定实验预算、合法来源、保真与安全约束；有可验证核心收益时通过独立变更准入 F01–F04，不阻塞无关 P0；F08/F11 为时序及可微 DSP/参数研究的需求驱动专门分线；F14 负责版本/迁移后续，F05 不重复其实现或追踪 L1 起步；涉及真实素材、模型、外部服务另需相应实际准入；明确不采用亦可完成可选处置。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F05",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F06",
+      "title": "自然修音与演唱表现前沿实现",
+      "priority": "P0",
+      "native_issue": 413,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "acceptance": "按 FRONTIER-LANES.json B01_REFERENCE_FREE_TARGET_AND_EXPRESSION 独立切片执行 F02 实现阶段；自然音符目标、修正必要性、漂移与微观表现分离；目标推断与实际渲染分开但联合评价。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；至少一个可执行关键方法，实际 F03 配对评价不可省略；阻塞则 HOLD 或独立批准变更。独立自然音符参考、正确音不误修、颤音/滑音、辅音、真实声音及听感；不把离散音符分类精度当最终质量；不重复既有成熟实现或 F02/F03 运行。 R4.2 阶段边界：该节点 T3 工程实施可在 A04 L1 准入后以真实执行的合成信号完成（不是仅结构测试）；L2 DEV 可在对应 A05 切片已准入及单独正式 dispatch 后与实现交替运行，实际配对收据按 D03/F03 去重消费。独立自然参考与盲听等原专业要求仍由 A06/F12/F03/D02 满足；T3 关闭不声称 T4/T5 或生产资格。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F06",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F07",
+      "title": "共振峰、音色身份与变调伪影前沿实现",
+      "priority": "P0",
+      "native_issue": 414,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "acceptance": "按 FRONTIER-LANES.json B02_FORMANT_IDENTITY_AND_ARTIFACT_RESTORATION 独立切片执行 F02 实现阶段；基频与谱包络解耦、独立共振峰控制、变调伪影恢复及身份/语音保持。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；至少一个可执行关键方法，实际 F03 配对评价不可省略；阻塞则 HOLD 或独立批准变更。独立共振峰目标、声音身份和语音/语言保持、实际音频伪影；禁止将谱包络代理或说话人嵌入单独等同身份；不重复既有成熟实现或 F02/F03 运行。 R4.2 阶段边界：该节点 T3 工程实施可在 A04 L1 准入后以真实执行的合成信号完成（不是仅结构测试）；L2 DEV 可在对应 A05 切片已准入及单独正式 dispatch 后与实现交替运行，实际配对收据按 D03/F03 去重消费。独立自然参考与盲听等原专业要求仍由 A06/F12/F03/D02 满足；T3 关闭不声称 T4/T5 或生产资格。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F07",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F08",
+      "title": "瞬态与音素感知时序研究",
+      "priority": "P1",
+      "native_issue": 415,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "acceptance": "按 FRONTIER-LANES.json B03_TRANSIENT_AWARE_TIMING 独立切片执行 F02 实现阶段；多锚点时序、瞬态/辅音保护、表现保持、精确时钟映射；只有成熟实现不能解决且有明确收益才开展。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；需求驱动、无收益或资源不足明确延期，不阻塞核心退出；选择后同样遵守 F02/F03/F04 门禁。独立输出时序目标、音高轮廓、瞬态/辅音和接缝保护、实际听感；保留 X47 失败；不重复既有成熟实现或 F02/F03 运行。 R4.2 阶段边界：该节点 T3 工程实施可在 A04 L1 准入后以真实执行的合成信号完成（不是仅结构测试）；L2 DEV 可在对应 A05 切片已准入及单独正式 dispatch 后与实现交替运行，实际配对收据按 D03/F03 去重消费。独立自然参考与盲听等原专业要求仍由 A06/F12/F03/D02 满足；T3 关闭不声称 T4/T5 或生产资格。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F08",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F09",
+      "title": "未知损伤诊断与约束音频修复前沿实现",
+      "priority": "P0",
+      "native_issue": 416,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "acceptance": "按 FRONTIER-LANES.json C02_UNKNOWN_DEFECT_AND_CONSTRAINED_REPAIR 独立切片执行 F02 实现阶段；未知及复合损伤定位、非平稳噪声、约束频谱修复，区分检测与修复，保留干净区域。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；至少一个可执行关键方法，实际 F03 配对评价不可省略；阻塞则 HOLD 或独立批准变更。独立真实损伤参考和无损伤负例、检测误报/漏报、修复收益、歌词/音色/音乐细节保护；生成内容不能当原始真值；不重复既有成熟实现或 F02/F03 运行。 R4.2 阶段边界：该节点 T3 工程实施可在 A04 L1 准入后以真实执行的合成信号完成（不是仅结构测试）；L2 DEV 可在对应 A05 切片已准入及单独正式 dispatch 后与实现交替运行，实际配对收据按 D03/F03 去重消费。独立自然参考与盲听等原专业要求仍由 A06/F12/F03/D02 满足；T3 关闭不声称 T4/T5 或生产资格。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F09",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F10",
+      "title": "音乐音源恢复与分轨后修复前沿实现",
+      "priority": "P0",
+      "native_issue": 417,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "acceptance": "按 FRONTIER-LANES.json C03_MUSIC_SOURCE_RESTORATION 独立切片执行 F02 实现阶段；分离前后恢复、分离伪影、残余串音及真实混响，优先复用现有 MSS。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；至少一个可执行关键方法，实际 F03 配对评价不可省略；阻塞则 HOLD 或独立批准变更。真实配对参考或明确缺失、实际分轨后收益、目标声保护、串音及伪影、盲听；不得将分离估计干声当原始干声；不重复既有成熟实现或 F02/F03 运行。 R4.2 阶段边界：该节点 T3 工程实施可在 A04 L1 准入后以真实执行的合成信号完成（不是仅结构测试）；L2 DEV 可在对应 A05 切片已准入及单独正式 dispatch 后与实现交替运行，实际配对收据按 D03/F03 去重消费。独立自然参考与盲听等原专业要求仍由 A06/F12/F03/D02 满足；T3 关闭不声称 T4/T5 或生产资格。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F10",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F11",
+      "title": "可微 DSP 与专业参数推断研究",
+      "priority": "P1",
+      "native_issue": 418,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "F01",
+        "A03",
+        "A04"
+      ],
+      "acceptance": "按 FRONTIER-LANES.json C01_DIFFERENTIABLE_DSP_AND_PARAMETER_INFERENCE 独立切片执行 F02 实现阶段；自动效果器参数推断、可微 DSP、目标约束下数值优化；仅当成熟规则/确定性优化不足且实际收益明确时启动。核定可用候选及许可、实际可运行关键方法、测试与资源预算，形成 T3 及 F03 评价入口；需求驱动、无收益或资源不足明确延期，不阻塞核心退出；选择后同样遵守 F02/F03/F04 门禁。相同效果器比较参数方案，响度匹配、音色/动态、真峰值/延迟/资源、听感；不将生成式模型替代安全确定性处理；不重复既有成熟实现或 F02/F03 运行。 R4.2 阶段边界：该节点 T3 工程实施可在 A04 L1 准入后以真实执行的合成信号完成（不是仅结构测试）；L2 DEV 可在对应 A05 切片已准入及单独正式 dispatch 后与实现交替运行，实际配对收据按 D03/F03 去重消费。独立自然参考与盲听等原专业要求仍由 A06/F12/F03/D02 满足；T3 关闭不声称 T4/T5 或生产资格。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F11",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F12",
+      "title": "研究级评价方法与保真风险资格",
+      "priority": "P0",
+      "native_issue": 419,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "A01",
+        "A04"
+      ],
+      "acceptance": "Maintain reusable evaluator methods alongside actual usage; use existing A04 numerical gates and original minimum profiles for claimed qualification; per-slice reference admission, independent preregistration and actual evaluator evidence required for quality claim. Missing reference may leave exploratory result NOT_ASSESSED, not PASS; does not block unrelated implementation or lawful non-quality exploration. Full closure retains four-lane valid actual evaluator and truth/safety evidence under R43 research criteria. P1-03 restricted live runner unchanged.",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F12",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F13",
+      "title": "前沿实现资源特化与质量成本适用边界",
+      "priority": "P0",
+      "native_issue": 420,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "F03"
+      ],
+      "acceptance": "Aggregate actual use-driven cost/quality boundaries; optimize in admitted producer or F03/D03 slices when bottleneck measured, no waiting for aggregate. Freeze bounded change and replay same input; preserve negative and no-change decisions. Close on actual four-lane dispositions and scoped performance evidence, not synthetic-only estimates.",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F13",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "F14",
+      "title": "研究成果持续更新与跨能力迁移",
+      "priority": "P1",
+      "native_issue": 421,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "F04"
+      ],
+      "acceptance": "利用现有技术注册表和经验库维护研究版本、过期/撤回/依赖许可变化与新研究触发条件；按实际能力缺口提出下一轮有界研究，复用可迁移方法并验证目标能力，不自动替换、无无限监控或论文数量 KPI。新增实验/训练/资源权限仍逐项准入，不重复 F05，不阻塞 R4.1 核心退出",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "F14",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "B01",
+      "title": "专业音高能力族",
+      "priority": "P0",
+      "native_issue": 422,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A03",
+        "A04"
+      ],
+      "acceptance": "补自然音符目标、偏差/漂移、局部/整体变调、颤音/滑音/辅音保护；优先成熟适配与已有 TD-PSOLA，评价候选 Signalsmith/Rubber Band/phase vocoder；按原子能力逐项实际渲染、对照、限定资格及经验；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F06 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究 R4.2 节点关闭是完整工程实现范围：本族所有必需原子能力有成熟复用/适配优先的实际可运行实现、独立 ACU 合同、合成可测信号变化、对照、异常/旁路/资源回收、可复用经验和限定工程收据；不可用能力 HOLD，不以接口壳完成。A05 对应 L2 准入后优先立即真实 DEV 配对、有限优化、回归，若暂缺真实素材则独立记录待 D03 补齐的原义务，不能声称实际专业资格。B02/C03 消费工程资格，不自动取得上游生产权。所有原真实信号/自然参考/盲听与限定专业资格在 D03/F03/D02 完成，保留原失败。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "B01",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "B02",
+      "title": "专业共振峰与音色族",
+      "priority": "P0",
+      "native_issue": 423,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A03",
+        "A04",
+        "B01"
+      ],
+      "acceptance": "补独立 formant 控制、source-filter 重建、变调伪影和身份/语音保持；核定 WORLD/LPC/倒谱等候选；消费限定 B01 输出，不把谱包络代理当共振峰真值；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F07 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究 R4.2 节点关闭是完整工程实现范围：本族所有必需原子能力有成熟复用/适配优先的实际可运行实现、独立 ACU 合同、合成可测信号变化、对照、异常/旁路/资源回收、可复用经验和限定工程收据；不可用能力 HOLD，不以接口壳完成。A05 对应 L2 准入后优先立即真实 DEV 配对、有限优化、回归，若暂缺真实素材则独立记录待 D03 补齐的原义务，不能声称实际专业资格。B02/C03 消费工程资格，不自动取得上游生产权。所有原真实信号/自然参考/盲听与限定专业资格在 D03/F03/D02 完成，保留原失败。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "B02",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "B03",
+      "title": "专业时序能力族",
+      "priority": "P0",
+      "native_issue": 424,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A03",
+        "A04"
+      ],
+      "acceptance": "补多音符局部时间拉伸、音素/瞬态保护、时钟组合；WSOLA/atempo 实证基础与成熟 stretch/phase vocoder 候选；保留 X47 FAIL 和 X48 基线风险；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F08 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究 R4.2 节点关闭是完整工程实现范围：本族所有必需原子能力有成熟复用/适配优先的实际可运行实现、独立 ACU 合同、合成可测信号变化、对照、异常/旁路/资源回收、可复用经验和限定工程收据；不可用能力 HOLD，不以接口壳完成。A05 对应 L2 准入后优先立即真实 DEV 配对、有限优化、回归，若暂缺真实素材则独立记录待 D03 补齐的原义务，不能声称实际专业资格。B02/C03 消费工程资格，不自动取得上游生产权。所有原真实信号/自然参考/盲听与限定专业资格在 D03/F03/D02 完成，保留原失败。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "B03",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "C01",
+      "title": "专业人声 EQ/动态能力族",
+      "priority": "P0",
+      "native_issue": 425,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A03",
+        "A04"
+      ],
+      "acceptance": "参数 EQ/动态 EQ、压缩/多频段、de-ess、前瞻/真峰值限制、爆破音和呼吸处理；FFmpeg/Pedalboard/LSP/Faust 等许可核定后适配；真实信号、增益/响度匹配、参数和回退；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F11 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究 R4.2 节点关闭是完整工程实现范围：本族所有必需原子能力有成熟复用/适配优先的实际可运行实现、独立 ACU 合同、合成可测信号变化、对照、异常/旁路/资源回收、可复用经验和限定工程收据；不可用能力 HOLD，不以接口壳完成。A05 对应 L2 准入后优先立即真实 DEV 配对、有限优化、回归，若暂缺真实素材则独立记录待 D03 补齐的原义务，不能声称实际专业资格。B02/C03 消费工程资格，不自动取得上游生产权。所有原真实信号/自然参考/盲听与限定专业资格在 D03/F03/D02 完成，保留原失败。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "C01",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "C02",
+      "title": "专业诊断与修复能力族",
+      "priority": "P0",
+      "native_issue": 426,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "A03",
+        "A04"
+      ],
+      "acceptance": "未知缺陷诊断、噪声/非平稳噪声、削波、爆音、局部频谱修补；Wiener/频谱抑制/插值/时频 inpainting 等、DeepFilterNet 限音乐资格；自动检测单独评价，保留干净旁路与失败；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F09 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究 R4.2 节点关闭是完整工程实现范围：本族所有必需原子能力有成熟复用/适配优先的实际可运行实现、独立 ACU 合同、合成可测信号变化、对照、异常/旁路/资源回收、可复用经验和限定工程收据；不可用能力 HOLD，不以接口壳完成。A05 对应 L2 准入后优先立即真实 DEV 配对、有限优化、回归，若暂缺真实素材则独立记录待 D03 补齐的原义务，不能声称实际专业资格。B02/C03 消费工程资格，不自动取得上游生产权。所有原真实信号/自然参考/盲听与限定专业资格在 D03/F03/D02 完成，保留原失败。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "C02",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "C03",
+      "title": "专业干声与分轨后恢复族",
+      "priority": "P0",
+      "native_issue": 427,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "A03",
+        "A04",
+        "C02"
+      ],
+      "acceptance": "复用 MSS，补真实去混响、泄漏估计与抑制、MSR 处理；核定 WPE/Restore-Separate-Restore/BandSplit-RoFormer/HiFi++；独立干声参考或 NOT_ASSESSED、separation-only 对照及实际收益，不训练默认不调用 GPU；成熟实现优先封装/特化适配；前沿候选按 F01–F04 对应切片消费（非全部 F 任务结束后才开始），保留成熟基线独立推进；对应 F10 研究切片共用本族能力 ID、基线、实际评价和经验，只有独立 F04 限定资格可采用，不强制等待无关研究 R4.2 节点关闭是完整工程实现范围：本族所有必需原子能力有成熟复用/适配优先的实际可运行实现、独立 ACU 合同、合成可测信号变化、对照、异常/旁路/资源回收、可复用经验和限定工程收据；不可用能力 HOLD，不以接口壳完成。A05 对应 L2 准入后优先立即真实 DEV 配对、有限优化、回归，若暂缺真实素材则独立记录待 D03 补齐的原义务，不能声称实际专业资格。B02/C03 消费工程资格，不自动取得上游生产权。所有原真实信号/自然参考/盲听与限定专业资格在 D03/F03/D02 完成，保留原失败。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "C03",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "C04",
+      "title": "空间/谐波/参考音色补充",
+      "priority": "P1",
+      "native_issue": 428,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "C01",
+        "C02"
+      ],
+      "acceptance": "卷积/FDN、谐波饱和、参考 EQ、Mid-Side/相位；仅已证实需求驱动，逐项有处置，常用 P0 不等待无关 P1；完整母带仍属 R5",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "C04",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "D01",
+      "title": "研究型歌唱编辑及神经 DSP",
+      "priority": "P1",
+      "native_issue": 429,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "B02",
+        "B03"
+      ],
+      "acceptance": "原 R4 研究型歌唱编辑及神经 DSP 的专业能力需求与可选消费，消费 F05/F01–F04 已有证据，不重复前沿实现/评估。未选明确理由；无参考修音及真实音源恢复核心需求归 B01/C03+F01–F04，不得降级至 P1。无新训练权利",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "D01",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "D02",
+      "title": "累计个人研究质量资格",
+      "priority": "P0",
+      "native_issue": 430,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "F02",
+        "B01",
+        "B02",
+        "B03",
+        "C01",
+        "C02",
+        "C03",
+        "F04",
+        "D03",
+        "A06",
+        "F12"
+      ],
+      "acceptance": "Formal cumulative research quality only: all original R43 mandatory objectives, protection and exact A04 gates for 22 required units; reference roles, minimum denominators, fixed comparator and independent acceptance unchanged; no exploratory or engineering credit as quality. Missing mandatory evidence HOLD, natural/professional only claims separate.",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "D02",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "E01",
+      "title": "SDK/CLI/MCP 渐进发现与消费",
+      "priority": "P0",
+      "native_issue": 431,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A03",
+        "A04"
+      ],
+      "acceptance": "复用同一 ACU 合同和 runner；有限 search/describe/check/plan/execute/evaluate 接口，引用音频不传 PCM，SDK/CLI/MCP 合同一致；真实 Agent/本地调用、异常/权限/资源测试；不全量暴露 DSP 函数 保留已集成的历史 consumer（#431/7592603179）；新增实际、隔离、源引用式的合成信号 L1 runner，仅在本次正式准入下执行，无当前真实素材访问。实际 SDK/CLI/MCP+真实本地 Agent/受支持第三方 host 的现代协议消费、异常/权限/资源/清理/回退实际验证；禁止将工程执行器登记为生产 QUALIFIED，真实素材 L2 执行仍需 A05 与明确 runner/rights/资源绑定。若未获实际 runner/host 准入则 HOLD。原专业或生产执行义务仍在 E02/D02，E01 关闭仅表示接口与限定实际 runner 工程能力。 R4.3 研究阶段按 QUALIFICATION-POLICY.json 和 A06/F12/F03/D02/E02 新合同；原专业自然参考、多人盲听和工业认证要求仅未来可选专业资格适用。原研究实施、真实运行、数值、安全与权限义务保持。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "E01",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "E02",
+      "title": "实际音乐处理与研究级组合运行验证",
+      "priority": "P0",
+      "native_issue": 432,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "D02",
+        "E01",
+        "D03",
+        "A06"
+      ],
+      "acceptance": "Actual research pipeline qualification as R43; early authorized non-destructive composition slices may run through admitted producer/usage route, no aggregate qualification implied. Formal closure retains actual full-song and authorized finite batch, clock/quality/safety/cost/cleanup/rollback.",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "E02",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "Z01",
+      "title": "R4.3 研究级累计交付与限定消费",
+      "priority": "P0",
+      "native_issue": 433,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "E02"
+      ],
+      "acceptance": "R44 research delivery: engineering inventory F02, use F03/D03, formal qualification D02/F04, actual composition E02 and dispositions all exact, 22 required denominator and four core lanes retained. No professional/industrial/production/R5 activation.",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "Z01",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "A05",
+      "title": "L2 实际研发材料及执行准入",
+      "priority": "P0",
+      "native_issue": 440,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A04"
+      ],
+      "acceptance": "只读核定已授权 DEV 素材的实际可用性、源身份/哈希/时钟/范围/许可、独立源组及已有暴露状态；明确成熟比较器版本、有限预算、受支持的实际执行准入与资源释放；历史控制不能冒充自然独立参考。保留原 PJS 12 固定分割和拒绝 051/091，PJS heldout 与 B5 闭锁；未取得新授权不新增素材/监听者/模型。按能力族逐项许可，缺失标 HOLD，至少有合法可运行 DEV 切片且所有未满足项明确阻塞才允许按范围关闭本准入节点；不得授予未核定切片。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "A05",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "A06",
+      "title": "个人研究素材、参考与评价准入",
+      "priority": "P0",
+      "native_issue": 441,
+      "state": "CLOSED_HISTORICAL_SCOPED",
+      "depends_on": [
+        "A04"
+      ],
+      "acceptance": "复用 A04/A05，按22必需能力及四条核心研究线建立实际研究素材/参考/评价矩阵；核验既有至少一个合法、可读取且可运行的真实 DEV 参考路径及对应版本、许可范围、源哈希/时钟、暴露/分组、预算和评价入口。合法现有录音、已有公开许可覆盖范围内的素材、独立标注及在许可允许时由实际录音构造可控损伤/配对目标可用；合成控制只标为控制。每项明确可执行范围、缺失证据及禁止外推；不要求全量独立自然素材或三名专业人员齐备才关闭准入节点，不要求实际盲听作为研究前置。缺失某范围则该范围 HOLD/NOT_ASSESSED，不阻塞无关有权研究；没有任何实际合法可运行参考路径则 A06 HOLD。已有许可覆盖不重复索要许可；未覆盖用途、版权/隐私/分发/训练或新采集仍单独准入。专业自然参考与三人盲听保留为可选后续专业认证合同，研究关闭不授予专业资格。 R4.3 focused delta: QUALIFICATION-POLICY.json 的 minimum_research/mandatory_frontier_objectives/slice_freeze 是不可省略的最低研究合同；所有实质目标和保护门槛须冻结，缺必要真值 HOLD，实际负结果仅作非采用处置；专业独有项未评估不等于通过。",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "A06",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "D03",
+      "title": "六族实际 DEV 交替处理、反馈与优化",
+      "priority": "P0",
+      "native_issue": 442,
+      "state": "OPEN_INHERITED",
+      "depends_on": [
+        "A04",
+        "A05",
+        "A06",
+        "E01"
+      ],
+      "acceptance": "Begin real per-unit slices independently of aggregate F02/F12 or unrelated families. Exact engineering-callable candidate and permitted material/runtime/JIT are per-slice prerequisites. Up to four sources per batch; non-destructive bypass/mature/candidate, keep failures/abstentions and original fixed 22/22 plus four lanes actual coverage; unknown truth is NOT_ASSESSED, do not grant research quality. At least one evidenced improvement cycle or actual NO_CHANGE. Complete only with original mandatory coverage and actual evidence, never claim closure from partial use.",
+      "prior_contract": {
+        "path": "../r4.3/TASK_DAG.json",
+        "task": "D03",
+        "blob": "f9038695ca58be8cf6702dd54ff47c9ba97c66fb"
+      }
+    },
+    {
+      "id": "P01",
+      "title": "音高与演唱表现：多算法候选池",
+      "priority": "P0",
+      "native_issue": null,
+      "state": "PROPOSED_NOT_DISPATCHABLE",
+      "depends_on": [
+        "A01",
+        "A02",
+        "A04"
+      ],
+      "acceptance": "B01 required units per CANDIDATE-POOL.json; exact reuse/adapter/implementation, actual bounded signal/control tests, engineering-callable registration per candidate; optional and second-route shortfalls explicit. Independent method slices, no need for whole family qualification, no unrelated evaluator prerequisite. No blocked operation retry, alternate route or delegation. Existing closed historical node remains closed; new receipts count only here.",
+      "legacy_family": "B01"
+    },
+    {
+      "id": "P02",
+      "title": "共振峰与音色：多算法候选池",
+      "priority": "P0",
+      "native_issue": null,
+      "state": "PROPOSED_NOT_DISPATCHABLE",
+      "depends_on": [
+        "A01",
+        "A02",
+        "A04"
+      ],
+      "acceptance": "B02 required units per CANDIDATE-POOL.json; exact reuse/adapter/implementation, actual bounded signal/control tests, engineering-callable registration per candidate; optional and second-route shortfalls explicit. Independent method slices, no need for whole family qualification, no unrelated evaluator prerequisite. No blocked operation retry, alternate route or delegation. Existing closed historical node remains closed; new receipts count only here.",
+      "legacy_family": "B02"
+    },
+    {
+      "id": "P03",
+      "title": "时序与瞬态：多算法候选池",
+      "priority": "P0",
+      "native_issue": null,
+      "state": "PROPOSED_NOT_DISPATCHABLE",
+      "depends_on": [
+        "A01",
+        "A02",
+        "A04"
+      ],
+      "acceptance": "B03 required units per CANDIDATE-POOL.json; exact reuse/adapter/implementation, actual bounded signal/control tests, engineering-callable registration per candidate; optional and second-route shortfalls explicit. Independent method slices, no need for whole family qualification, no unrelated evaluator prerequisite. No blocked operation retry, alternate route or delegation. Existing closed historical node remains closed; new receipts count only here.",
+      "legacy_family": "B03"
+    },
+    {
+      "id": "P04",
+      "title": "EQ与动态：多算法候选池",
+      "priority": "P0",
+      "native_issue": null,
+      "state": "PROPOSED_NOT_DISPATCHABLE",
+      "depends_on": [
+        "A01",
+        "A02",
+        "A04"
+      ],
+      "acceptance": "C01 required units per CANDIDATE-POOL.json; exact reuse/adapter/implementation, actual bounded signal/control tests, engineering-callable registration per candidate; optional and second-route shortfalls explicit. Independent method slices, no need for whole family qualification, no unrelated evaluator prerequisite. No blocked operation retry, alternate route or delegation. Existing closed historical node remains closed; new receipts count only here.",
+      "legacy_family": "C01"
+    },
+    {
+      "id": "P05",
+      "title": "诊断与修复：多算法候选池",
+      "priority": "P0",
+      "native_issue": null,
+      "state": "PROPOSED_NOT_DISPATCHABLE",
+      "depends_on": [
+        "A01",
+        "A02",
+        "A04"
+      ],
+      "acceptance": "C02 required units per CANDIDATE-POOL.json; exact reuse/adapter/implementation, actual bounded signal/control tests, engineering-callable registration per candidate; optional and second-route shortfalls explicit. Independent method slices, no need for whole family qualification, no unrelated evaluator prerequisite. No blocked operation retry, alternate route or delegation. Existing closed historical node remains closed; new receipts count only here.",
+      "legacy_family": "C02"
+    },
+    {
+      "id": "P06",
+      "title": "音源与分轨恢复：多算法候选池",
+      "priority": "P0",
+      "native_issue": null,
+      "state": "PROPOSED_NOT_DISPATCHABLE",
+      "depends_on": [
+        "A01",
+        "A02",
+        "A04"
+      ],
+      "acceptance": "C03 required units per CANDIDATE-POOL.json; exact reuse/adapter/implementation, actual bounded signal/control tests, engineering-callable registration per candidate; optional and second-route shortfalls explicit. Independent method slices, no need for whole family qualification, no unrelated evaluator prerequisite. No blocked operation retry, alternate route or delegation. Existing closed historical node remains closed; new receipts count only here.",
+      "legacy_family": "C03"
+    }
+  ],
+  "core_exit": "Z01",
+  "transition": {
+    "status": "NOT_ACTIVE",
+    "authority": "existing serialized ADS controller, all 34 inherited issues and six new mappings; no mutation of native graph until independent exact design approval and supported serialized transition authority",
+    "required": [
+      "re-read active R43 head/tree and PR478/other active writers",
+      "reconcile or park all roles and claims, no implicit release",
+      "canonical enforced TRANSITION_IN_PROGRESS fence before merge/native changes, otherwise HOLD",
+      "merge exact reviewed design against current base; preserve historical bodies/closures/evidence",
+      "create six mapped native issues under #402 using unique R44 IDs; reconcile idempotently; update changed edges and open contract pointers only; journal every mutation",
+      "read back all 40 native mappings, edge set, states, current claim generations and fence, preserve old generation and negative evidence",
+      "single ACTIVE_R44 receipt then lift fence; partial failure FENCED_HOLD and resume/rollback via supported controller"
+    ],
+    "authority_grants": false
+  },
+  "stats": {
+    "nodes": 40,
+    "edges": 109,
+    "historical_closed": 20,
+    "proposed_open": 20,
+    "new_pool_nodes": 6,
+    "required_units": 22,
+    "optional_units": 5,
+    "core_frontier_lanes": 4
+  }
+}
