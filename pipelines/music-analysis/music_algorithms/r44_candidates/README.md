@@ -37,3 +37,5 @@ Batch 06 adds `p02_reference_timbre/`: stationary reference-conditioned harmonic
 Batch 07 adds `p04_relative_deess/`: relative-energy split-band de-essing with absolute-only paired control and sustained high-tone false positive. Twelve isolated prototypes; not active ACUs.
 
 Batch 08 adds `p04_local_deplosive/`: explicit-span low-frequency correction with sparse local convolution, same-law computational baseline and wrong-span bass attenuation negative. Thirteen isolated prototypes; no active ACU qualification.
+
+Batch 09 adds `p04_breath_target/`: explicit-span RMS target with linked-channel gain, fixed cosine dB fades, attenuation cap and exact outside-support identity. Fourteen isolated candidates, not active ACUs.

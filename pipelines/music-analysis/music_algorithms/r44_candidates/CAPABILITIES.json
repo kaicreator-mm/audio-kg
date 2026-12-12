@@ -492,6 +492,36 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p04.explicit_breath_target",
+      "unit": "vocal.breath.control",
+      "lane": "P04",
+      "folder": "p04_breath_target",
+      "source": "p04_breath_target/breath_target.py",
+      "source_sha256": "57337fbe3e8f58e84b780b50dbf17b464cf78ecea96555cbbcc24d0507e8e9eb",
+      "python_entrypoint": "breath_target.render",
+      "parameter_bounds": {
+        "events": "0–32 ordered nonoverlapping Event(start,end,target_dbfs), 1920–96000 frames each",
+        "target_dbfs": [
+          -80,
+          -6
+        ],
+        "max_cut_db": [
+          0,
+          24
+        ]
+      },
+      "input": "normalized float32 mono or frame-major 1/2 channels 48k; 1920–480000 frames",
+      "output_geometry": "same geometry, exact outside spans; attenuation only",
+      "comparator": "local fixed 12dB core gain, not historical C01 replay",
+      "synthetic_observation": "six synthetic noise-level cases; exact outside spans; cap and no-boost limitations retained",
+      "limitations": "Explicit spans only; pooled central RMS is not isolated breath or LUFS. Incorrect labels suppress desired signal. No natural quality, streaming, cancellation or actual DEV qualification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_breath_target/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

@@ -157,3 +157,7 @@ assert np.array_equal(x[:24000],r.audio[:24000])
 ```
 
 Invalid input raises; `ABSTAIN` rolls back the entire edit, no implicit fallback. Store the interval provenance separately from the render receipt. No actual-use authority.
+
+## P04 explicit breath level target
+
+From `p04_breath_target/`, call `breath_target.render(x, [Event(12000, 24000, -35)], max_cut_db=18)` with caller-authorized event coordinates, where `Event` is imported from `breath_target`. Use for explicit breath-span attenuation when absolute pooled central RMS is useful; this is not automatic breath detection or separation. Inspect each receipt's `cut_db`, `capped` and `input_core_dbfs`. Never boost quiet spans; no actual-use authority. Incorrect spans can suppress desired vocal content. Compare same-input bypass and a fixed cut; preserve cap misses and harm.
