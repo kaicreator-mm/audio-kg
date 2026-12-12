@@ -342,3 +342,6 @@ Batch 30: `python candidate_catalog.py related p01.ffmpeg_pitch` and `python can
 ## Batch 31
 
 Batch 31: use `python candidate_catalog.py related p01.rubberband_pitch` or `related p05.pchip_gap` for exact signature, source, evidence and replay. FFmpeg routes have UNVERIFIED alignment even at exact output length. Never use oracle alignment as an automatic correction. Positive `ffmpeg_tilt` parameter emphasizes lower frequencies relative to upper on tested pair. Use only supported explicit gap masks. Observations and negative comparison candidates confer no editing permission. Run `python run_tests.py --batch 5` for newest group.
+
+## EX focused experience successor (baseline 168)
+Use `python experience/experience_index.py query <unit> --candidate <id>` before selecting a renderer; add only relevant caller-asserted facts, then read exact `related` contract and evidence. `rule EXR01`, `pattern PAIR01`, `performance`, `diff` and `feedback-preview` are read-only aids. See [experience/README.md](experience/README.md). 168 is a frozen experience baseline, not a limit on later candidate implementation. Facts, rule matches and prior synthetic results do not authorize execution or imply a quality ranking. A later changed candidate is marked stale, and new IDs are listed for independent review. Preserve all existing authority and scope guards.

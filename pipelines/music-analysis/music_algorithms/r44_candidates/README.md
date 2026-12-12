@@ -98,3 +98,6 @@ Batch 29 adds twenty independent bounded functions in `p01_p05_extended/`: seven
 ## Batch 31
 
 Batch 31 adds 20 source-free candidates (ten actual FFmpeg library adapters and ten native DSP/observations); 168 total. See `p01_p05_library/EXPERIENCE.md` for full-wave versus matched-interior results, actual runtime pin and known limitations. Non-local means has no demonstrated improvement on these fixtures; FFT denoise/declick/declip have full-wave damage. These comparison routes are not automatically selected.
+
+### EX concentrated experience successor
+The first frozen 168-candidate knowledge navigation slice is in [experience/README.md](experience/README.md). It references the existing canonical EXP ledger, indexes cross-algorithm constraints, historical paired patterns and kernel measurements, and provides advisory read-only queries and feedback preview. New candidates may continue independently; do not rebuild this historical baseline in-place or infer runtime/quality admission from the experience index.
