@@ -9,7 +9,7 @@
 | 248 候选 | pipelines/music-analysis/music_algorithms/r44_candidates/CAPABILITIES.json blob d17cd3fe99c755d3394a4b307c099500d67e0c8b | synthetic-only, execution_authority=false；按用途选取，不重建目录 |
 | 248 关联 | 同目录 ASSOCIATIONS.json blob 7f79283dc15fc79c3d85ed40971efb68abd2d134 | 源、测试、证据、经验、限制；不可直接转质量等级 |
 | 10 轮/75 场景 | ../r4.4/closeout/RESEARCH-HANDOFF.{md,json} | 保留599源码 pin、10 manifest、248 replay及历史210回归，负结果不删除 |
-| EX / EXP | r44_candidates/experience/ 与 use_lab/ 经验索引；../../../song-assets/EXPERIENCE-INDEX.md | 先查询相关经验，再用实际反馈补证；不另建全球经验账本 |
+| EX / EXP | r44_candidates/experience/ 与 use_lab/ 经验索引；../../song-assets/EXPERIENCE-INDEX.md | 先查询相关经验，再用实际反馈补证；不另建全球经验账本 |
 | R2 Gemini | ../r2/BIDIRECTIONAL-CONTRACT.md | 原逐批授权、Drive 私有、source/clock、证据与模型反馈合同保留 |
 | P06 | r44_candidates/p01_p05_focused/P06-INHERITANCE.json blob 12fb64ae3a5ba53eda92db8668552c86f30e79db | 三必需能力/六路线 HOLD，历史 locators 未新增重放，不推导真实恢复 |
 
