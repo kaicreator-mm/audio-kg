@@ -236,3 +236,7 @@ v = causal_dynamic_eq(x,1000,1,-24,4)
 print([a.status for a in (r,s,t,u,v)])
 ```
 Explicit harmonic F0 only, LPC global envelope only, locked PV not transient-safe, minimum phase not phase-linear, causal dynamic EQ may boost adjacent frequencies. Always check result status and geometry. Independent qualification and actual-use authority are unchanged; do not run these on real source audio without admission.
+
+### Batch 15: periodic pitch and acoustic event proposals
+
+From `p01_p04_events/`, import `events`. `periodic_granular_pitch(x, f0_hz=220, cents=100)` requires stationary periodic mono support. `noise_deess(x, cut_db=9)`, `transient_low_cut(x, cut_db=12)`, `noise_breath_control(x, cut_db=9)` return `Result.audio/status/reason/spans`; spans are expanded estimated acoustic support, not phonetic labels. Prefer explicit-span routes with trusted event metadata. Do not automatically apply these proxy detectors to unknown music. `feedback_compress(x, threshold_db=-24, ratio=4)` is output-sensed RMS compression, not peak limiting. Check all refusals/identity and retain negative evidence; no actual-use admission implied.

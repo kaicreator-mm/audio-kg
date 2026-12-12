@@ -49,3 +49,5 @@ Batch 12 adds five P05 diagnostic/repair primitives in `p05_repair/repair.py`, w
 Batch 13: five additional P05 routes in `p05_alternatives/`: robust curvature evidence, noise-profile ratio gate, local quadratic declip, Hermite gap interpolation and two-sided complex AR spectral inpaint. 28 isolated candidate entries; no actual-use authority. See `p05_alternatives/EXPERIENCE.md`.
 
 Batch 14 adds `p01_p04_diverse/` five callable alternatives: harmonic modulation, all-pole LPC warp, locked PV, minimum-phase FIR and causal dynamic EQ. 33 isolated candidates. See the local benchmark, evidence and experience; no P06 extension or formal admission.
+
+Batch 15 adds five bounded source-free routes in `p01_p04_events/`: periodic granular pitch, spectral-noise de-essing, median-relative LF transient correction, broadband noise proxy control, and feedback RMS compression. See `EXPERIENCE.md`, `evidence.json`, `benchmark.py` and the pinned preopt comparator. 38 candidate IDs; no active registry or formal quality change.

@@ -1069,6 +1069,147 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.periodic_granular_pitch",
+      "unit": "vocal.pitch.shift",
+      "lane": "P01",
+      "folder": "p01_p04_events",
+      "source": "p01_p04_events/events.py",
+      "source_sha256": "d775c475b22c38107cceede6b8f9f7498967cf3415422d463c9f3fbb988f4233",
+      "python_entrypoint": "events.periodic_granular_pitch",
+      "parameter_bounds": {
+        "f0_hz": [
+          80,
+          400
+        ],
+        "cents": [
+          -300,
+          300
+        ]
+      },
+      "input": "mono normalized float32 48k; 0.5–10s",
+      "output_geometry": "same frames; exact neutral/abstain copy; event routes return edited supports",
+      "comparator": "bypass and known synthetic targets; no historical ACU replay",
+      "synthetic_observation": "six tones max .132264c, exact lengths",
+      "limitations": "Fixed stationary F0; not inferred epochs or formant/seam guarantee; related to historic PSOLA.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p04_events/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.noise_deess",
+      "unit": "vocal.dynamics.deess",
+      "lane": "P04",
+      "folder": "p01_p04_events",
+      "source": "p01_p04_events/events.py",
+      "source_sha256": "d775c475b22c38107cceede6b8f9f7498967cf3415422d463c9f3fbb988f4233",
+      "python_entrypoint": "events.noise_deess",
+      "parameter_bounds": {
+        "cut_db": [
+          0,
+          18
+        ]
+      },
+      "input": "mono normalized float32 48k; 0.5–10s",
+      "output_geometry": "same frames; exact neutral/abstain copy; event routes return edited supports",
+      "comparator": "bypass and known synthetic targets; no historical ACU replay",
+      "synthetic_observation": "three high-band noise bursts 6.9878–7.0032dB total core RMS cut; sustained pure tone identity",
+      "limitations": "Spectral flatness heuristic, can edit broadband instruments; centered noncausal; not phonetic classifier.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p04_events/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.transient_low_cut",
+      "unit": "vocal.deplosive",
+      "lane": "P04",
+      "folder": "p01_p04_events",
+      "source": "p01_p04_events/events.py",
+      "source_sha256": "d775c475b22c38107cceede6b8f9f7498967cf3415422d463c9f3fbb988f4233",
+      "python_entrypoint": "events.transient_low_cut",
+      "parameter_bounds": {
+        "cut_db": [
+          0,
+          18
+        ]
+      },
+      "input": "mono normalized float32 48k; 0.5–10s",
+      "output_geometry": "same frames; exact neutral/abstain copy; event routes return edited supports",
+      "comparator": "bypass and known synthetic targets; no historical ACU replay",
+      "synthetic_observation": "one low-frequency burst geometry 11.3403dB central RMS cut, sustained bass identity",
+      "limitations": "Transient bass false positive, not semantic detection; centered noncausal.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p04_events/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.noise_breath_control",
+      "unit": "vocal.breath.control",
+      "lane": "P04",
+      "folder": "p01_p04_events",
+      "source": "p01_p04_events/events.py",
+      "source_sha256": "d775c475b22c38107cceede6b8f9f7498967cf3415422d463c9f3fbb988f4233",
+      "python_entrypoint": "events.noise_breath_control",
+      "parameter_bounds": {
+        "cut_db": [
+          0,
+          18
+        ]
+      },
+      "input": "mono normalized float32 48k; 0.5–10s",
+      "output_geometry": "same frames; exact neutral/abstain copy; event routes return edited supports",
+      "comparator": "bypass and known synthetic targets; no historical ACU replay",
+      "synthetic_observation": "three noise bursts ~9dB core RMS cut",
+      "limitations": "Noise instruments can trigger; no breath identity or isolation.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p04_events/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.feedback_compress",
+      "unit": "vocal.dynamics.compress",
+      "lane": "P04",
+      "folder": "p01_p04_events",
+      "source": "p01_p04_events/events.py",
+      "source_sha256": "d775c475b22c38107cceede6b8f9f7498967cf3415422d463c9f3fbb988f4233",
+      "python_entrypoint": "events.feedback_compress",
+      "parameter_bounds": {
+        "threshold_db": [
+          -60,
+          0
+        ],
+        "ratio": [
+          1,
+          8
+        ],
+        "attack_ms": [
+          2,
+          100
+        ],
+        "release_ms": [
+          20,
+          500
+        ]
+      },
+      "input": "mono normalized float32 48k; 0.5–10s",
+      "output_geometry": "same frames; exact neutral/abstain copy; event routes return edited supports",
+      "comparator": "bypass and known synthetic targets; no historical ACU replay",
+      "synthetic_observation": "three steady tones max .014964dB equilibrium error",
+      "limitations": "Initial burst peak .88864; not a limiter; mono offline, no state handoff.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p04_events/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
