@@ -244,3 +244,20 @@ From `p01_p04_events/`, import `events`. `periodic_granular_pitch(x, f0_hz=220, 
 ## Batch 16 complementary routes (synthetic only)
 
 Use `p01_p05_composition/composition.py` in its own interpreter: `harmonic_pitch(x,220,200)` requires a stationary harmonic span; `aligned_timbre(x,reference)` requires a corresponding time-aligned reference; `redistribute_silence(x,[(18000,30000,6000)])` requires an exact-zero interval and changes the output clock; `uniform_peak_cap(x,-3)` preserves relative amplitude via global gain, not local limiting; `decision_wiener(x,noise)` requires a separate stationary noise-only reference. Check every status, do not treat abstained peak-cap output as compliant. The synthetic composed `harmonic_pitch` then `uniform_peak_cap` regression checks duration, frequency and finite-grid peak, not natural quality. Perform clock remapping before subsequent sample-index operations after silence edits. Wrong-reference harms are tested; no new use authority.
+
+## Batch 17: alignment and complementary conditioning
+
+From `p01_p05_alignment/`, `alignment.py` exposes five bounded functions; inspect candidate index before invocation. `contour_correct(x, target_hz, max_cents=150)` requires a same-length continuous floating-point target frequency track and monocomponent input; abstention is not a successful correction. `reference_tilt(x, reference, max_db=6., strength=1.)` adjusts only broad spectral slope, not loudness or individual formants. `fractional_delay(x, delay_frames)` preserves length via zero extension and cropping; do not use when edge content must survive without padding. `sidechain_compress(x, threshold_db=-18, ratio=4, highpass_hz=150, attack_ms=10, release_ms=100)` excludes some bass from detector, but gain acts on the full signal. `harmonic_hum(x, base_hz=50, harmononics=6, max_cut_db=24)` requires externally known stationary hum frequency, and cannot distinguish same-frequency musical content. All require finite normalized mono float32 48 kHz, .25–10 s; invalid parameters raise; output range refusal returns exact source. No new execution authority. Synthetic replay example:
+
+```python
+import numpy as np
+from alignment import harmonic_hum, fractional_delay
+n=96000; t=np.arange(n)/48000
+x=(.2*np.sin(2*np.pi*50*t)+.15*np.sin(2*np.pi*733*t)).astype(np.float32)
+a=harmonic_hum(x, base_hz=50)
+if a.status == 'RENDERED':
+    b=fractional_delay(a.audio, 1.5)
+    print(a.status,b.status,b.audio.shape)
+```
+
+Do not interpret the composition as natural-audio quality or authorize other tasks. Preserve source/target identities, exact output clock, intermediate status, and negative examples; in particular, an incorrect reference, incorrectly identified hum, broadband gain triggered by other bands, or a shift beyond the available edge context can cause harm.

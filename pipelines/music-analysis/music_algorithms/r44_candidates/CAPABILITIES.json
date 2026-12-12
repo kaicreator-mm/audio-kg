@@ -1348,6 +1348,160 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.explicit_contour_correct",
+      "unit": "vocal.pitch.correct",
+      "lane": "P01",
+      "folder": "p01_p05_alignment",
+      "source": "p01_p05_alignment/alignment.py",
+      "source_sha256": "fa6f39f68f7637be26d37f49fa9b7775d8650ebbedfe821d0e26e03c2028e22b",
+      "python_entrypoint": "alignment.contour_correct",
+      "parameter_bounds": {
+        "target_hz": "per-sample finite float array, 100–600 Hz, adjacent change <=0.05 Hz",
+        "max_cents": [
+          1,
+          300
+        ]
+      },
+      "input": "normalized finite mono float32 48k; 12000–480000 frames; explicit supplied reference/target as applicable",
+      "output_geometry": "same frames; identity/abstain exact copy; range refusal",
+      "comparator": "detuned bypass against generator target; not historical renderer",
+      "synthetic_observation": "6 synthetic chirps, median absolute frequency error .00984–.02755 Hz vs 5Hz input",
+      "limitations": "Explicit mono narrowband target only; Hilbert IF and envelope guard are heuristic; harmonic/noise refusal, tail phase blend; not F0 or note inference.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_alignment/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.reference_spectral_tilt",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "folder": "p01_p05_alignment",
+      "source": "p01_p05_alignment/alignment.py",
+      "source_sha256": "fa6f39f68f7637be26d37f49fa9b7775d8650ebbedfe821d0e26e03c2028e22b",
+      "python_entrypoint": "alignment.reference_tilt",
+      "parameter_bounds": {
+        "max_db": [
+          1,
+          12
+        ],
+        "strength": [
+          0,
+          1
+        ]
+      },
+      "input": "normalized finite mono float32 48k; 12000–480000 frames; explicit supplied reference/target as applicable",
+      "output_geometry": "same frames; identity/abstain exact copy; range refusal",
+      "comparator": "same-source reference, untreated bypass",
+      "synthetic_observation": "3 lowpass-reference noise pairs centered spectral RMSE 3.967–3.969 to 1.162–1.164 dB",
+      "limitations": "Broad tilt only; mismatched reference damages clean source, 3.735 dB shape error; no phoneme or natural timbre claims.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_alignment/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.fractional_delay",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p01_p05_alignment",
+      "source": "p01_p05_alignment/alignment.py",
+      "source_sha256": "fa6f39f68f7637be26d37f49fa9b7775d8650ebbedfe821d0e26e03c2028e22b",
+      "python_entrypoint": "alignment.fractional_delay",
+      "parameter_bounds": {
+        "delay_frames": [
+          -480,
+          480
+        ]
+      },
+      "input": "normalized finite mono float32 48k; 12000–480000 frames; explicit supplied reference/target as applicable",
+      "output_geometry": "same frames; identity/abstain exact copy; range refusal",
+      "comparator": "rounded integer delay and same-law FFT comparator",
+      "synthetic_observation": "6 tone cases RMSE 8.19e-7–1.08e-6 vs rounded delay .00463–.03692",
+      "limitations": "Fixed-length, zero extension loses edge content; centered sinc pre/post ringing, no lag detection or time-stretch.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_alignment/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.highpass_sidechain_compress",
+      "unit": "vocal.dynamics.compress",
+      "lane": "P04",
+      "folder": "p01_p05_alignment",
+      "source": "p01_p05_alignment/alignment.py",
+      "source_sha256": "fa6f39f68f7637be26d37f49fa9b7775d8650ebbedfe821d0e26e03c2028e22b",
+      "python_entrypoint": "alignment.sidechain_compress",
+      "parameter_bounds": {
+        "threshold_db": [
+          -60,
+          0
+        ],
+        "ratio": [
+          1,
+          20
+        ],
+        "highpass_hz": [
+          0,
+          1000
+        ],
+        "attack_ms": [
+          1,
+          100
+        ],
+        "release_ms": [
+          10,
+          1000
+        ]
+      },
+      "input": "normalized finite mono float32 48k; 12000–480000 frames; explicit supplied reference/target as applicable",
+      "output_geometry": "same frames; identity/abstain exact copy; range refusal",
+      "comparator": "same law with detector HP disabled",
+      "synthetic_observation": "50Hz tone exact bypass vs -7.013dB unweighted; 1kHz -6.741dB",
+      "limitations": "Broadband gain still reduces simultaneous low tone (-4.505dB), zero-state, not limiter, not streaming-qualified.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_alignment/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.harmonic_hum_projection",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_alignment",
+      "source": "p01_p05_alignment/alignment.py",
+      "source_sha256": "fa6f39f68f7637be26d37f49fa9b7775d8650ebbedfe821d0e26e03c2028e22b",
+      "python_entrypoint": "alignment.harmonic_hum",
+      "parameter_bounds": {
+        "base_hz": [
+          45,
+          65
+        ],
+        "harmonics": [
+          1,
+          12
+        ],
+        "max_cut_db": [
+          0,
+          30
+        ]
+      },
+      "input": "normalized finite mono float32 48k; 12000–480000 frames; explicit supplied reference/target as applicable",
+      "output_geometry": "same frames; identity/abstain exact copy; range refusal",
+      "comparator": "same input untreated, synthetic known tones",
+      "synthetic_observation": "3 stationary hum pairs -24dB, 733Hz protected change <4e-9dB",
+      "limitations": "Caller supplies stationary frequency, no detection; legitimate same-frequency tone loses 24dB; not music source separation.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_alignment/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
