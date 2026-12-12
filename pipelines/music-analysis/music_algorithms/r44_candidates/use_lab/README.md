@@ -55,3 +55,7 @@ Run `python quality.py verify` and `python -m unittest -v test_quality` from thi
 ## Use pass 6 — nonuniform transient anchors
 
 `timing.py run|verify` exercises seven generated scenes, comparing the existing WSOLA gap helper and phase vocoder on explicit nonuniform target maps, including exact core preservation, atomic refusal and adaptive fade selection. `timing_index.py query nonuniform-anchors|unmarked-event|shared-center-profile` reads scoped evidence; see [TIMING-EXPERIENCE.md](TIMING-EXPERIENCE.md). `timing_benchmark.py` compares scoring-only shared profiles. No new catalog IDs, inferred anchors or real-source dispatch.
+
+## Use pass 7 — cross-stage timing and local vocal processing
+
+`cross_stage.py run|verify` executes eight generated cross-stage fixtures and an explicit wrong-observation control. Use exact source translation only within copied equal-length gaps; independently supplied output-clock observations are required in changed gaps. Protect the mapped timing cores and validate the final PCM. A timing-only diagnostic rollback is not a selected final artifact. `cross_stage_index.py query output-clock|atomic-protection|shared-timing-prefix` exposes three evidence-bound rules. See [CROSS-STAGE-EXPERIENCE.md](CROSS-STAGE-EXPERIENCE.md). No real-source dispatcher or new candidate IDs.

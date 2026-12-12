@@ -1,0 +1,27 @@
+{
+  "format": "audio-kg-r44-cross-stage-experience/1",
+  "receipt_sha256": "4157b9de80c81dcbf6dbec9dda427b793ce95a6e9f4f71b1c4cbb7fcb98a48c8",
+  "initial_sha256": "38cabe98ea0915b4279f6eb2c8e75a8f00a4d568543a0ad8b006413c1dd302c0",
+  "entries": {
+    "output-clock": {
+      "rule": "Bind every downstream span to the exact timing output fingerprint. Translate source spans only in equal-length copied gaps; changed gaps require fresh explicit output-clock observations. Keep timing seams and core neighbors outside editable spans.",
+      "limitations": "Generated caller observations, not automatic alignment; a wrong observation honestly or falsely labelled current can still pass geometry. Fingerprint is artifact identity, not authority or semantic proof.",
+      "evidence": "eight cases plus deliberately wrong-observation control",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "atomic-protection": {
+      "rule": "If timing refuses, do not run local vocal processing. Validate all spans before rendering; an immutable sample above the final ceiling proves infeasibility. Return timing-only diagnostic on downstream refusal, not a selected final artifact.",
+      "limitations": "Timing-only rollback may itself exceed the requested final cap; explicit receipt says so. Finite 16x grid is not true-peak certification. No whole-song or natural listening claim.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "shared-timing-prefix": {
+      "rule": "For distinct downstream timbre policies with exactly the same timing source, anchors, lengths and settings, reuse the immutable timing artifact. Keep downstream note receipts and separate policy decisions.",
+      "limitations": "Two generated alternatives, not universal speedup; no cache across unrelated input, policy or runtime.",
+      "performance_sha256": "b228187495326600c12de5d9d07ea5ec6af2680a132c26b8692fc3238b1fe6cf",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    }
+  }
+}

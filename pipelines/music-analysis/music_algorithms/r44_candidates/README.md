@@ -139,3 +139,5 @@ Use pass 4: `use_lab/temporal_budget.py` adds slope-bounded temporal band gain a
 Use-driven pass 5: [guarded local pitch/envelope composition](use_lab/VOCAL-TIMBRE-EXPERIENCE.md), six generated phrases, independent observed-model checks, localized compensation and pitch-only/unchanged fallbacks; existing candidate count unchanged. See `use_lab/vocal_timbre.py verify` and the advisory index.
 
 FOCUSED-01 use pass 6: [nonuniform transient timing composition](use_lab/TIMING-EXPERIENCE.md) reuses two DSP routes, adapts each explicit gap and preserves marked cores; includes measured proxy tradeoffs, atomic refusal and scoring-only profile reuse. No new candidate count or actual-source authority.
+
+Use-driven pass 7 integrates timing and local pitch/envelope processing on the exact output clock. See `use_lab/CROSS-STAGE-EXPERIENCE.md` and `use_lab/cross_stage.py`; shared timing prefix, explicit changed-gap observations, and negative coordinate controls. Candidate count remains 248.
