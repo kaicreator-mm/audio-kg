@@ -413,6 +413,55 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p04.relative_energy_deess",
+      "unit": "vocal.dynamics.deess",
+      "lane": "P04",
+      "folder": "p04_relative_deess",
+      "source": "p04_relative_deess/relative_deess.py",
+      "source_sha256": "d55d124e25dea901d8c4a0754511005ac4fd301fdce7dcc9bc64f8836de3fc62",
+      "python_entrypoint": "relative_deess.render",
+      "parameter_bounds": {
+        "absolute_db": [
+          -60,
+          -6
+        ],
+        "relative_db": [
+          -30,
+          12
+        ],
+        "ratio": [
+          1,
+          10
+        ],
+        "max_cut_db": [
+          0,
+          18
+        ],
+        "detector_ms": [
+          2,
+          30
+        ],
+        "attack_ms": [
+          1,
+          20
+        ],
+        "release_ms": [
+          10,
+          300
+        ]
+      },
+      "input": "normalized mono float32 48k; 4096–480000 frames",
+      "output_geometry": "same geometry; exact copy identity or ABSTAIN_RANGE",
+      "comparator": "local same-law absolute-only split-band detector, not historical C01 replay",
+      "synthetic_observation": "3/3 low-relative-band exact identity; 3/3 high-relative-band -8.69 to -9.38 dB; protected 500 Hz max .000036 dB",
+      "limitations": "Not phonetic detection; sustained high tone false positive -12 dB; centered 256-frame context, recovery residual; no stereo/streaming/truepeak/natural quality or actual DEV qualification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_relative_deess/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

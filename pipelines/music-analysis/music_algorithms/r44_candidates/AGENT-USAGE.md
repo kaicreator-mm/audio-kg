@@ -124,3 +124,19 @@ print(r.status, r.reason, len(r.audio))
 ```
 
 Inspect returned status and preserve input/output digests. Check relative spectral shape and absolute gain separately; no normalization, no claim of individual formant restoration or identity. Global correction can worsen one local span; do not assume a positive aggregate metric protects every phoneme. Before any real invocation use existing authorized ACU integration and source rights gates; this index is not execution authority.
+
+## Batch 07: relative-energy de-essing
+
+`p04.relative_energy_deess` is an explicit 4.5–10 kHz attenuation route gated on both absolute and relative energy, not a phoneme classifier. Choose only for the declared attenuation target; sustained high tones can falsely trigger. It is centered/offline and mono-only. Inspect the state and gate-frame count; neither implies valid sibilance detection.
+
+```python
+# p04_relative_deess/ — synthetic only
+from relative_deess import Settings, render
+import numpy as np
+t = np.arange(96000)/48000
+x = (0.1*np.sin(2*np.pi*500*t)+0.15*np.sin(2*np.pi*6500*t)).astype(np.float32)
+y, receipt = render(x, Settings(absolute_db=-36, relative_db=-8))
+print(receipt)
+```
+
+Compare same-input bypass and same-law absolute-only reference; retain natural-label uncertainty and false-positive witness. No new execution authority.
