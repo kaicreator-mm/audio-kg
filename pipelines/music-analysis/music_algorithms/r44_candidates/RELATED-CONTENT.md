@@ -58,3 +58,7 @@ Batch 26: five additional associated routes, 88 total. Donor gap → gain automa
 ## Batch 27 (98 candidates)
 
 Ten new route-specific associations; exact test commands, evidence selectors, dependencies, source and experience hashes, same-unit alternatives and composition boundaries. Stereo covariance denoise → Mid-Side compression tested on ideal synthetic common/side signals with a clean compressed comparator. Panning, polarity and shelf are support units; two observations do not authorize edits. The original scalar block gain comparator is pinned. Five bounded runner batches now cover all 29 algorithm suites and catalog/related/composition checks. No change to prior algorithm/evidence assets or admission.
+
+## Batch 28
+
+108/108 association records. Ten new route-specific source signatures, exact direct-call test commands, evidence sections, dependency pins, limitations and same-unit alternatives. Three observations remain read-only. Initial harmonic leakage failure and equivalent crossfeed replacement retained in EXPERIENCE.md; final crossfeed has explicit delay. Historical records remain unchanged except regenerated alternative links. See BATCH28-TESTS logs.

@@ -83,3 +83,7 @@ Batch 26: 88 offline candidates; see `p01_p05_context/EXPERIENCE.md` for robust 
 ## Batch 27
 
 Ten additional bounded primitives in `p01_p05_spatial/`, 98 candidates and 98 associations. Two observations, eight processing operations; no mandatory closure credit. Run `run_tests.py --batch 1` through `--batch 5`; representative replay supports the same five groups. See local experience and raw benchmark, including stereo reference contamination, downmix and nonconstant allpass phase delay.
+
+## Batch 28
+
+Batch 28 extends the pool to 108 candidates in 30 algorithm suites. Ten independent functions in `p01_p05_practical/`; three read-only observations, seven processing routes. Five bounded test groups, exact association records. See local EXPERIENCE.md; no active registry or real-source authority.
