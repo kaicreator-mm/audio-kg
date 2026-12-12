@@ -63,3 +63,7 @@ Run `python quality.py verify` and `python -m unittest -v test_quality` from thi
 ## Use pass 8 — causal block-state composition
 
 See `use_lab/BLOCK-EXPERIENCE.md` (inside `use_lab`, `BLOCK-EXPERIENCE.md`). From `use_lab`, `python block_chain.py verify`, `python -m unittest -v test_block_chain test_block_index` and `python block_index.py query continuous-state` replay the bounded generated-fixture work. Carry SOS, compressor envelope and causal IR history across blocks; preserve stage dtype, refuse the whole result on late range failure. This is mono in-memory research composition, not a production streaming/file API or real-source dispatch. No new catalog candidates.
+
+## Use pass 9 — linked stereo and faster envelope recurrence
+
+`linked_block.py run|verify` exercises four generated fixtures, including a 12-second stereo clip. `linked_index.py query linked-stereo|optional-jit|stereo-rollback` exposes [LINKED-EXPERIENCE.md](LINKED-EXPERIENCE.md). The explicit optional JIT requires the receipt's available Numba/llvmlite versions; scalar remains usable without JIT. Warm and first-call costs are separate. This is still an in-memory source-free research lab; no actual-source dispatcher.

@@ -388,3 +388,5 @@ Use pass 7: consult `use_lab/cross_stage_index.py query output-clock|atomic-prot
 ## Use pass 8 — causal block-state composition
 
 See `use_lab/BLOCK-EXPERIENCE.md` (inside `use_lab`, `BLOCK-EXPERIENCE.md`). From `use_lab`, `python block_chain.py verify`, `python -m unittest -v test_block_chain test_block_index` and `python block_index.py query continuous-state` replay the bounded generated-fixture work. Carry SOS, compressor envelope and causal IR history across blocks; preserve stage dtype, refuse the whole result on late range failure. This is mono in-memory research composition, not a production streaming/file API or real-source dispatch. No new catalog candidates.
+
+For the use-lab causal block chain, query `use_lab/linked_index.py query linked-stereo|optional-jit|stereo-rollback`. The linked detector preserves relative stereo gain at the compressor stage but may attenuate a weak channel. Choose scalar or explicitly available warmed JIT by actual workload; do not infer production admission or real-source authorization from synthetic parity.

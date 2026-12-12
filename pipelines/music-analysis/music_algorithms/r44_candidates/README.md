@@ -145,3 +145,5 @@ Use-driven pass 7 integrates timing and local pitch/envelope processing on the e
 ## Use pass 8 — causal block-state composition
 
 See `use_lab/BLOCK-EXPERIENCE.md` (inside `use_lab`, `BLOCK-EXPERIENCE.md`). From `use_lab`, `python block_chain.py verify`, `python -m unittest -v test_block_chain test_block_index` and `python block_index.py query continuous-state` replay the bounded generated-fixture work. Carry SOS, compressor envelope and causal IR history across blocks; preserve stage dtype, refuse the whole result on late range failure. This is mono in-memory research composition, not a production streaming/file API or real-source dispatch. No new catalog candidates.
+
+Use pass 9 extends the causal block lab with linked stereo dynamics and an explicit optional JIT recurrence backend; see `use_lab/LINKED-EXPERIENCE.md` for measured parity, weak-channel tradeoffs and cold/warm costs. No new candidate IDs or execution authority.
