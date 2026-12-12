@@ -22,7 +22,7 @@ def main():
         print('=== catalog and related content ===', flush=True)
         subprocess.run([sys.executable, '-m', 'unittest', '-v', 'test_candidate_catalog', 'test_related', 'test_cross_folder_composition'], cwd=ROOT, env=env, timeout=30, check=True)
         print('=== experience successor ===', flush=True)
-        subprocess.run([sys.executable, '-m', 'unittest', '-v', 'test_experience_index'], cwd=ROOT / 'experience', env=env, timeout=30, check=True)
+        subprocess.run([sys.executable, '-m', 'unittest', '-v', 'test_experience_index', 'test_experience_successor'], cwd=ROOT / 'experience', env=env, timeout=30, check=True)
 
 
 if __name__ == '__main__':

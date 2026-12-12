@@ -7,14 +7,100 @@
   "edge_semantics": "Evidence dependency for full EX objective, not scheduling or completion gate for separately usable scoped slices",
   "baseline_head": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
   "nodes": [
-    {"id":"EX01","deps":[],"objective":"历史实践证据提取与现有EXP账本承接","status":"IMPLEMENTED_SCOPED","evidence":"BASELINE.json/history, 9 exact historical pins + 168 candidate associations","remaining":"按新需求扩展历史定位；未逐项复审所有历史Issue"},
-    {"id":"EX02","deps":["EX01"],"objective":"分类、能力映射与语义去重","status":"PARTIAL","evidence":"168 nodes, 41 unit groups, 660 same-unit pairs, AST body review leads; prior crossfeed equivalence example","remaining":"按实际使用进行数学/语义比较，不将same-unit当等价；未逐对证明660对"},
-    {"id":"EX03","deps":["EX01"],"objective":"算法适用条件与失效边界","status":"IMPLEMENTED_SCOPED","evidence":"34 rules, 198 links, 168/168 coverage","remaining":"真实歌曲及实际使用修订"},
-    {"id":"EX04","deps":["EX01"],"objective":"组合顺序、相互作用与保护边界","status":"IMPLEMENTED_SCOPED","evidence":"10 composition patterns; COMPOSITION-REPLAY.txt 10/10","remaining":"真实任务组合、全链路优化"},
-    {"id":"EX05","deps":["EX01"],"objective":"性能优化与计算模式提炼","status":"IMPLEMENTED_SCOPED","evidence":"10 historical paired measurements recomputed from exact JSON selectors","remaining":"实际端到端、长音频与内存评估"},
-    {"id":"EX06","deps":["EX01"],"objective":"验证、负例及质量评价方法论","status":"IMPLEMENTED_SCOPED","evidence":"README + EXR01,17,18,19,22,24 and original negative witnesses","remaining":"合规实际使用及自然音频专业评价"},
-    {"id":"EX07","deps":["EX02","EX03","EX04"],"objective":"Agent选择及参数推理的条件化上下文","status":"IMPLEMENTED_SCOPED","evidence":"query, rule, pattern + contract pointers and context checks","remaining":"真实 Agent消费与业务效果；EX02部分状态不作为此离线切片阻塞"},
-    {"id":"EX08","deps":["EX01","EX03","EX04","EX05","EX06"],"objective":"结构化证据图与查询接口","status":"IMPLEMENTED_SCOPED","evidence":"BASELINE.json, experience_index.py, 25 tests; read-only local successor","remaining":"正式集成和独立验收"},
-    {"id":"EX09","deps":["EX07","EX08"],"objective":"使用反馈与增量更新","status":"PARTIAL","evidence":"diff and feedback-preview; dedup/conflict/stale/threshold tests","remaining":"真实使用收据核验、后继规则实际更新、业务消费闭环"}
+    {
+      "id": "EX01",
+      "deps": [],
+      "objective": "历史实践证据提取与现有EXP账本承接",
+      "status": "IMPLEMENTED_SCOPED",
+      "evidence": "BASELINE.json/history, 9 exact historical pins + 168 candidate associations",
+      "remaining": "按新需求扩展历史定位；未逐项复审所有历史Issue"
+    },
+    {
+      "id": "EX02",
+      "deps": [
+        "EX01"
+      ],
+      "objective": "分类、能力映射与语义去重",
+      "status": "IMPLEMENTED_SCOPED",
+      "evidence": "SUCCESSOR.json: 168 mapped to 97 narrower use families, all 660 same-unit pairs triaged (115 overlap/545 distinct family), 10 cross-unit review leads; 4 fresh matched counterexamples in USE-RECEIPT.json",
+      "remaining": "Mathematical equivalence across the full domain not proved; no deletion. Resolve residual equivalence leads as use warrants, not a global gate."
+    },
+    {
+      "id": "EX03",
+      "deps": [
+        "EX01"
+      ],
+      "objective": "算法适用条件与失效边界",
+      "status": "IMPLEMENTED_SCOPED",
+      "evidence": "34 rules, 198 links, 168/168 coverage",
+      "remaining": "真实歌曲及实际使用修订"
+    },
+    {
+      "id": "EX04",
+      "deps": [
+        "EX01"
+      ],
+      "objective": "组合顺序、相互作用与保护边界",
+      "status": "IMPLEMENTED_SCOPED",
+      "evidence": "10 composition patterns; COMPOSITION-REPLAY.txt 10/10",
+      "remaining": "真实任务组合、全链路优化"
+    },
+    {
+      "id": "EX05",
+      "deps": [
+        "EX01"
+      ],
+      "objective": "性能优化与计算模式提炼",
+      "status": "IMPLEMENTED_SCOPED",
+      "evidence": "10 historical paired measurements recomputed from exact JSON selectors",
+      "remaining": "实际端到端、长音频与内存评估"
+    },
+    {
+      "id": "EX06",
+      "deps": [
+        "EX01"
+      ],
+      "objective": "验证、负例及质量评价方法论",
+      "status": "IMPLEMENTED_SCOPED",
+      "evidence": "README + EXR01,17,18,19,22,24 and original negative witnesses",
+      "remaining": "合规实际使用及自然音频专业评价"
+    },
+    {
+      "id": "EX07",
+      "deps": [
+        "EX02",
+        "EX03",
+        "EX04"
+      ],
+      "objective": "Agent选择及参数推理的条件化上下文",
+      "status": "IMPLEMENTED_SCOPED",
+      "evidence": "query, rule, pattern + contract pointers and context checks",
+      "remaining": "真实 Agent消费与业务效果；EX02部分状态不作为此离线切片阻塞"
+    },
+    {
+      "id": "EX08",
+      "deps": [
+        "EX01",
+        "EX03",
+        "EX04",
+        "EX05",
+        "EX06"
+      ],
+      "objective": "结构化证据图与查询接口",
+      "status": "IMPLEMENTED_SCOPED",
+      "evidence": "BASELINE.json, experience_index.py, 25 tests; read-only local successor",
+      "remaining": "正式集成和独立验收"
+    },
+    {
+      "id": "EX09",
+      "deps": [
+        "EX07",
+        "EX08"
+      ],
+      "objective": "使用反馈与增量更新",
+      "status": "IMPLEMENTED_SCOPED",
+      "evidence": "USE-RECEIPT.json actual source-free 4-note phrase/controlled inputs, 12 calls /9 candidates, exact local replay; six evidence-bound supplements consumed by experience_successor.py query, stale peer withholding",
+      "remaining": "Real authorized song/Agent feedback, general external receipt review and formal adoption remain pending; no simulated provider or song claim."
+    }
   ]
 }

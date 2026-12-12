@@ -38,3 +38,31 @@ python experience/experience_index.py feedback-preview /path/to/review-events.js
 `feedback-preview` 接收至多 100 条 JSON 数组。每条严格包含 `candidate`, `source_sha256`, `evidence_locator`, `run_id`, `observation`, `negative_result`, `scope`。`scope` 可为 SYNTHETIC/RESEARCH_USE/REAL_USE_UNREVIEWED；必须绑定冻结源码哈希，run_id 受限。同候选同 run 完全一致时去重，内容不同则拒绝。输出 PENDING_REVIEW_NOT_INGESTED；引用仅为提案，未拉取或认证，零持久写入，不能伪造真实收据。后续真实合法使用由调用方保留真实收据、核验当前输入和版本，再将相关增量提交本仓库并核对原规则；无自动晋级、无未经证实的音乐知识入图。真实反馈闭环尚未运行，下一批有实际使用后再验证。
 
 `BASELINE.json` 为固定可复现的证据后继。`build` 只用于精确168基线重建；新增候选时用 `diff`；不覆盖历史 baseline。将来在独立后继中更新规则/基线，保留原有历史。EX01–EX09 进展见 `TASKS.json`。默认实施投入约80%算法、20%经验（指导比例而非硬配额），EX 不新增 P01–P06 全局依赖，不改变原有安全/正式质量门槛或 native DAG 状态。
+
+## EX02/EX09 successor — scoped implementation closure (second pass)
+
+First-pass statements above describe the frozen first delivery, not the latest status. `TASKS.json` now records 9/9 scoped implementation objectives; no change to the native DAG or original acceptance scope. This successor preserves `BASELINE.json`, original 34 rules, historical EXP01–44 and all prior evidence, does not run previously blocked tasks, and does not add algorithms to the count.
+
+- **EX02:** 168 candidates assigned to 97 narrower use families within 41 units. All 660 same-unit pairs have a curated disposition: 115 overlapping-use alternatives for comparison, 545 different use families. Ten explicitly described cross-unit review leads. Four fresh paired comparisons demonstrate distinct output on matched fixtures; integer shift exact agreement does not establish fractional equivalence. Group labels are advisory use-family classification, not a pairwise mathematical proof; 656 pairs have no fresh direct comparison and all unproven relations remain unproven. No algorithm removed or automatically interchangeable. This is operational triage of the frozen pool, not exhaustive global semantic equivalence closure.
+- **EX09:** actual source-free local DSP workflow on a generated four-note harmonic phrase and bounded comparison controls, 12 candidate calls across nine candidates (plus two clean/control gain evaluations). `USE-RECEIPT.json` binds the code, baseline, recipe/runtime, source fingerprints, call parameters, input/output PCM SHA256, geometry, measured error and original advice/facts. The contaminated reference was deliberately rendered as a negative diagnostic control, not selected for ordinary use. Facts unknown before a call remain unknown; post-run measurements are separately recorded. Exact replay on the recorded runtime reconstructs output bytes and the entire receipt; a mismatch is not accepted or silently re-bound. This is actual algorithm usage on synthetic material, **not a real song, actual external Agent, natural quality or production use**.
+- Six scoped supplements `EXS01–06` extend existing EXR rules by reference to exact receipt selectors, with no changes to old rules. `experience_successor.py query` now returns both prior guidance and new evidence-bound supplements, suppressing feedback if any referenced peer changed or disappeared. `QUERY-USE.json` records actual consumption of EXS02 and EXS06 for a contradicted noise-reference condition. No automatic rule replacement, authorization, quality ranking, or external data ingestion. Other future feedback still begins at the original `feedback-preview` and needs actual evidence and review in a new successor; the frozen receipt verifier is recipe-specific, not a general authenticated real-use receipt importer.
+
+### Practical findings (same-input, scoped)
+
+- PCHIP vs Hermite, 16-frame explicit gap in a generated note: local RMSE 0.00168882 vs 0.000302332, both exact outside the gap. Not a universal interpolation ranking.
+- Reference Haar vs cycle-spun Haar, same mixture/reference: whole-phrase RMSE 0.0203601 vs 0.0178911, contaminated reference yields 0.0323430 for cycle-spun. Threshold law also differs, so improvement cannot be assigned solely to cycle spinning.
+- Windowed sinc vs cubic Lagrange: integer 3-frame output byte-equal; 0.5-frame delay with 700/14000 Hz mixture gives interior RMSE 7.657e-7 vs 0.0127061. Restrict replacement to separately demonstrated domain; one match does not prove general equivalence.
+- Whole-band vs bass-only width 0.5: 2800 Hz side amplitude 0.0300000 vs 0.0599989, preserve intended band rather than ranking widths.
+- PCHIP → non-neutral gain automation, against identically gained clean target: 0.000851334 → 0.0000138493 RMSE. Intermediate outside-gap PCM is exact; final outside-gap PCM equals the transformed target but not original PCM. Always evaluate after the last operation.
+
+From `r44_candidates/`:
+
+```sh
+python experience/experience_successor.py stats
+python experience/experience_successor.py relations
+python experience/experience_successor.py query audio.denoise --candidate p05.cycle_spun_haar --facts '{"reference_target_free":false,"reference_compatible":false}'
+python experience/experience_successor.py feedback
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python experience/experience_successor.py verify
+```
+
+Use the new `query` for the baseline and current scoped feedback; keep `experience_index.py` for original rule/pattern/performance/history/diff and future feedback preview. Ordinary query validates the checked-in receipt and curation pins against the reproducible successor; exact trusted Git revision is the integrity anchor, not self-authentication of caller-provided data. `verify` actually regenerates the fixed synthetic evidence on the pinned runtime. Future authorized use must record actual artifacts and review before creating another successor. Source or evidence changes cause stale guidance withholding. This is a complete scoped engineering loop, not completion of real-song feedback or exhaustive mathematical deduplication. Independent adoption remains pending.

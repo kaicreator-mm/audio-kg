@@ -101,3 +101,5 @@ Batch 31 adds 20 source-free candidates (ten actual FFmpeg library adapters and 
 
 ### EX concentrated experience successor
 The first frozen 168-candidate knowledge navigation slice is in [experience/README.md](experience/README.md). It references the existing canonical EXP ledger, indexes cross-algorithm constraints, historical paired patterns and kernel measurements, and provides advisory read-only queries and feedback preview. New candidates may continue independently; do not rebuild this historical baseline in-place or infer runtime/quality admission from the experience index.
+
+EX second pass: [experience successor](experience/README.md) adds 97 use families, all 660 same-unit pair dispositions, ten cross-unit leads, four fresh paired witnesses and a source-bound replayable synthetic use-feedback loop. Six scoped supplements are consumed by the new advisory query; original 168 baseline and 34 rules remain unchanged. All nine EX objectives implemented in the limited engineering scope; exhaustive equivalence and authorized real-song feedback remain open research/usage boundaries, not new global gates.
