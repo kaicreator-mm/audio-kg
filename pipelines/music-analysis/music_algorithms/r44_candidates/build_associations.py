@@ -1,4 +1,4 @@
-"""Build the frozen, read-only association manifest for the 148 candidates.
+"""Build the frozen, read-only association manifest for the 188 candidates.
 No algorithm invocation, dynamic imports, network or execution admission.
 """
 import ast, hashlib, json
@@ -173,8 +173,29 @@ p04.stereo_rotate|test_library.py|test_rotate|rows/stereo_rotate,negative/stereo
 p04.interpolated_peak|test_library.py|test_peak|rows/interpolated_peak,negative/interpolated_peak
 p04.band_expander|test_library.py|test_expander|rows/band_expander,negative/band_expander
 p05.reference_coherence|test_library.py|test_coherence|rows/reference_coherence,negative/reference_coherence
-p05.pchip_gap|test_library.py|test_pchip|rows/pchip_gap,negative/pchip_gap,composition'''
+p05.pchip_gap|test_library.py|test_pchip|rows/pchip_gap,negative/pchip_gap,composition
+p01.voicing_hysteresis|test_focused.py|test_voicing_hysteresis|rows/voicing_hysteresis,negative/voicing_hysteresis
+p01.note_drift_target|test_focused.py|test_note_drift_target|rows/note_drift_target,negative/note_drift_target
+p01.chirp_correct|test_focused.py|test_chirp_correct|rows/chirp_correct,negative/chirp_correct,additional_paired,composition
+p01.epoch_check|test_focused.py|test_epoch_check|rows/epoch_check,negative/epoch_check
+p02.lpc_residual_recolor|test_focused.py|test_lpc_residual_recolor|rows/lpc_residual_recolor,negative/lpc_residual_recolor
+p02.harmonic_filter_compensation|test_focused.py|test_harmonic_filter_compensation|rows/harmonic_filter_compensation,negative/harmonic_filter_compensation
+p02.varying_ar_recolor|test_focused.py|test_varying_ar_recolor|rows/varying_ar_recolor,negative/varying_ar_recolor
+p02.cepstral_distance_track|test_focused.py|test_cepstral_distance_track|rows/cepstral_distance_track,negative/cepstral_distance_track
+p03.transient_move|test_focused.py|test_transient_move|rows/transient_move,negative/transient_move
+p03.lag_join|test_focused.py|test_lag_join|rows/lag_join,negative/lag_join,optimization
+p03.transient_reset_pv|test_focused.py|test_transient_reset_pv|rows/transient_reset_pv,negative/transient_reset_pv,composition/reset_pulse_witness
+p03.monotone_anchor_map|test_focused.py|test_monotone_anchor_map|rows/monotone_anchor_map,negative/monotone_anchor_map
+p05.compound_defect_evidence|test_focused.py|test_compound_defect_evidence|rows/compound_defect_evidence,negative/compound_defect_evidence
+p05.matrix_pencil_gap|test_focused.py|test_matrix_pencil_gap|rows/matrix_pencil_gap,negative/matrix_pencil_gap,additional_paired,composition
+p05.protected_spectral_subtract|test_focused.py|test_protected_spectral_subtract|rows/protected_spectral_subtract,negative/protected_spectral_subtract
+p05.robust_poly_gap|test_focused.py|test_robust_poly_gap|rows/robust_poly_gap,negative/robust_poly_gap
+p04.regularized_band_match|test_focused.py|test_regularized_band_match|rows/regularized_band_match,negative/regularized_band_match
+p04.crest_target|test_focused.py|test_crest_target|rows/crest_target,negative/crest_target
+p04.weighted_span_level|test_focused.py|test_weighted_span_level|rows/weighted_span_level,negative/weighted_span_level
+p04.paired_fir_transfer|test_focused.py|test_paired_fir_transfer|rows/paired_fir_transfer,negative/paired_fir_transfer,additional_paired,composition'''
 POLICY={
+'vocal.eq.reference':('Explicit matched-target linear transfer or band fitting, not source identity.','Before final peak check; require independently supported reference, holdout where applicable, and monitor ringing.'),
 'audio.stereo.rotate':('Explicit orthogonal stereo rotation, not panning or width scaling.','Before final peak check; validate mono sum and spatial intent.'),
 'vocal.timbre.color':('Explicit coloration, not reference restoration or formant control.','Before final peak check, compare desired tonal balance and edge state.'),
 'audio.stereo.observe':('Read-only interchannel measurements, not stereo intent.','Before independently supported stereo edits; inspect downmix and channel energy.'),
@@ -242,10 +263,10 @@ def build():
         if ident=='p03.anchored_phase_vocoder':dependencies.append(ref(ROOT/'p02_p03/algorithms.py'))
         if ident=='p03.anchored_wsola':dependencies.extend(ref(ROOT/p) for p in ('p03_anchored_pv/anchored_pv.py','p02_p03/algorithms.py')) # benchmark comparison, not renderer dependency
         if ident in ('p01.context_note_correction','p01.observed_key_correction'):dependencies.extend(ref(folder/p) for p in ('pitch.py','p02_p03_reused.py'))
-        if ident in ('p03.banded_feature_dtw','p04.mid_side_block_compress'):dependencies.append(ref(folder/'baseline_preopt.py'))
+        if ident in ('p03.banded_feature_dtw','p04.mid_side_block_compress','p03.lag_join'):dependencies.append(ref(folder/'baseline_preopt.py'))
         if ident in ('p01.ffmpeg_pitch','p03.ffmpeg_tempo') or (x['folder']=='p01_p05_library' and name in ('rubberband_pitch','rubberband_tempo','fft_noise_reduce','wavelet_noise_reduce','nonlocal_noise_reduce','ffmpeg_declick','ffmpeg_declip','ffmpeg_sample_limit','ffmpeg_deess','ffmpeg_tilt')):dependencies.append(ref(folder/'FFMPEG-REPLAY.txt'))
         deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
         rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
-    assert len(rows)==len(by)==168 and {r['id'] for r in rows}==set(by)
-    return {'format':'audio-kg-r44-associations/1','source_head':'d022f8fb17aebff88560e48448703059dc234fe6','scope':'168 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+    assert len(rows)==len(by)==188 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'2786831d67602da9d65505935ddef4cd68a02541','scope':'188 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))

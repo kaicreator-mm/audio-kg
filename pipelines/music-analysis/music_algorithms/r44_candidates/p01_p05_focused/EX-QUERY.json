@@ -1,0 +1,3376 @@
+{
+  "audio_spectral_repair-query": {
+    "unit": "audio.spectral.repair",
+    "results": [
+      {
+        "id": "p05.ar_spectral_inpaint",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "mask_verified",
+          "model_matches_context"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR05"
+        ],
+        "usage": "Explicit bounded time-frequency rectangle and coherent context.",
+        "composition_boundary": "Before timing changes; freeze STFT geometry and compare local damage, not aggregate improvement only.",
+        "limitations": "Explicit rectangle only; incoherent context refuses; wrong mask and nonstationarity may harm.",
+        "evidence": {
+          "path": "p05_alternatives/evidence.json",
+          "sha256": "a8732ac0b858ba61803d91ffb00df5c841af72f3b27f6d9df60b4cd2bd9c828b",
+          "sections": [
+            "rows/spectral",
+            "negative/ar_noise_status"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p05_alternatives/test_alternatives.py",
+          "sha256": "659f0c86f7316c6067a7e7a380e9715838ab3fd95a5d5b3d91ef223099de4b4f",
+          "method": "test_ar_pairs_and_protection",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_alternatives.Tests.test_ar_pairs_and_protection"
+          ],
+          "cwd": "p05_alternatives"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "spectrotemporal inpaint",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p05.explicit_multisine_gap",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "mask_verified",
+          "model_matches_context"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR05"
+        ],
+        "usage": "Explicit bounded time-frequency rectangle and coherent context.",
+        "composition_boundary": "Before timing changes; freeze STFT geometry and compare local damage, not aggregate improvement only.",
+        "limitations": "Stationary known-frequency basis only; hidden new content not recoverable; reject mismatched context.",
+        "evidence": {
+          "path": "p01_p05_utilities/evidence.json",
+          "sha256": "58f29fcaf590d715e09976990a74e5ee70795da59e3a154e3f67ce1d9a89545f",
+          "sections": [
+            "gap",
+            "gap_hidden_negative_rmse"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_utilities/test_utilities.py",
+          "sha256": "25dc1275c81ba6e4759c131fe9fd8330444d38d61309bb35279e72faea485af5",
+          "method": "test_gap",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_utilities.UtilityTests.test_gap"
+          ],
+          "cwd": "p01_p05_utilities"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "waveform model gap",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p05.hankel_gap",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "independent_truth",
+          "mask_verified",
+          "model_matches_context"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR05",
+          "EXR24"
+        ],
+        "usage": "Explicit bounded time-frequency rectangle and coherent context.",
+        "composition_boundary": "Before timing changes; freeze STFT geometry and compare local damage, not aggregate improvement only.",
+        "limitations": "Low-rank context, hidden content not recoverable; bounded SVD iterations.",
+        "evidence": {
+          "path": "p01_p05_mature/evidence.json",
+          "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+          "sections": [
+            "rows/hankel_gap",
+            "negative/hankel_gap"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_mature/test_mature.py",
+          "sha256": "fbf38ec7fe3576a52ecdb58fbe16704ac3a36f3e6d695156c5805ca307037640",
+          "method": "test_hankel",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_mature.Tests.test_hankel"
+          ],
+          "cwd": "p01_p05_mature"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "waveform model gap",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p05.local_spectral_inpaint",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "mask_verified",
+          "model_matches_context"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR05"
+        ],
+        "usage": "Explicit bounded time-frequency rectangle and coherent context.",
+        "composition_boundary": "Before timing changes; freeze STFT geometry and compare local damage, not aggregate improvement only.",
+        "limitations": "Explicit rectangle only; phase ambiguity, nonstationary signal and incorrect mask can harm. No nonmasked STFT consistency guarantee.",
+        "evidence": {
+          "path": "p05_repair/evidence.json",
+          "sha256": "998f40260f9d6f88a0cc62371ee400ed181a34ca3fd90efcbb9f63bbdceb801f",
+          "sections": [
+            "rows/spectral",
+            "negative/wrong_spectral_mask_clean_mse",
+            "optimization"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p05_repair/test_repair.py",
+          "sha256": "a905ab3985af636bcbd174ed24db22b9811738e09d1d92c447667f1434e33da1",
+          "method": "test_spectral",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_repair.Tests.test_spectral"
+          ],
+          "cwd": "p05_repair"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "spectrotemporal inpaint",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p05.sparse_dct_gap",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "final_peak_measured",
+          "mask_verified",
+          "model_matches_context",
+          "support_checked"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR05",
+          "EXR18"
+        ],
+        "usage": "Explicit bounded time-frequency rectangle and coherent context.",
+        "composition_boundary": "Before timing changes; freeze STFT geometry and compare local damage, not aggregate improvement only.",
+        "limitations": "Hidden content unrecoverable; not a general missing audio repair.",
+        "evidence": {
+          "path": "p01_p05_extended/evidence.json",
+          "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+          "sections": [
+            "rows/dct",
+            "negative/dct_hidden_content_rmse",
+            "composition"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_extended/test_extended.py",
+          "sha256": "b49e4c8b61b8c58e8192bacb56101ae59006d53599b38ff7733476eb03b5fb3b",
+          "method": "test_dct",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_extended.Tests.test_dct"
+          ],
+          "cwd": "p01_p05_extended"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "waveform model gap",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      }
+    ],
+    "rule_details": [
+      {
+        "id": "EXR05",
+        "category": "geometry",
+        "subjects": [
+          "p05.bidirectional_ar_declick",
+          "p05.hermite_declick",
+          "p05.explicit_median_click",
+          "p05.pchip_gap",
+          "p05.local_quadratic_declip",
+          "p05.shoulder_hermite_declip",
+          "p05.projected_declip",
+          "p05.local_spectral_inpaint",
+          "p05.ar_spectral_inpaint",
+          "p05.sparse_dct_gap",
+          "p05.hankel_gap",
+          "p05.explicit_multisine_gap",
+          "p05.repeated_donor_gap"
+        ],
+        "facts_to_check": [
+          "mask_verified",
+          "model_matches_context"
+        ],
+        "observation": "Explicit short repairs can preserve outside PCM but hidden content is not recoverable and false masks harm.",
+        "guidance": "Bind mask and source clock; compare local error and outside exactness; abstain on unsupported context.",
+        "limitations": "No unknown-content reconstruction guarantee; later global operations can invalidate outside exactness.",
+        "inherited_exp_refs": [
+          "EXP24",
+          "EXP26",
+          "EXP42",
+          "EXP44"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p05.bidirectional_ar_declick",
+            "path": "p05_repair/evidence.json",
+            "sha256": "998f40260f9d6f88a0cc62371ee400ed181a34ca3fd90efcbb9f63bbdceb801f",
+            "sections": [
+              "rows/ar",
+              "negative/ar_noise_status",
+              "timing_median_s/ar_10s_one_span"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p05_repair/EXPERIENCE.md",
+              "sha256": "88e1ada2754e9df6ac3ba7813fd98d9ff21c9847eaf5e782d3e04ebb079adf1b"
+            }
+          },
+          {
+            "candidate": "p05.hermite_declick",
+            "path": "p05_alternatives/evidence.json",
+            "sha256": "a8732ac0b858ba61803d91ffb00df5c841af72f3b27f6d9df60b4cd2bd9c828b",
+            "sections": [
+              "rows/declick",
+              "negative/wrong_clean_span_local_mse"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p05_alternatives/EXPERIENCE.md",
+              "sha256": "96337c4f90f5c5e666dbb1f44f736589667aef1d3c65618c8c92d7fea792f735"
+            }
+          },
+          {
+            "candidate": "p05.explicit_median_click",
+            "path": "p01_p05_spatial/evidence.json",
+            "sha256": "2c10ae25d2587fcd28e29a37adbadb3cdc050d561b9e310668645fc2e74e964d",
+            "sections": [
+              "median",
+              "negative/median_high_frequency_refusal",
+              "negative/wrong_mask_change"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_spatial/EXPERIENCE.md",
+              "sha256": "064de6fafc099990ed964f4409155e5a00844db08ae3e8f6e66c3c405ffb6aaa"
+            }
+          },
+          {
+            "candidate": "p05.pchip_gap",
+            "path": "p01_p05_library/evidence.json",
+            "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+            "sections": [
+              "rows/pchip_gap",
+              "negative/pchip_gap",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_library/EXPERIENCE.md",
+              "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+            }
+          },
+          {
+            "candidate": "p05.local_quadratic_declip",
+            "path": "p05_alternatives/evidence.json",
+            "sha256": "a8732ac0b858ba61803d91ffb00df5c841af72f3b27f6d9df60b4cd2bd9c828b",
+            "sections": [
+              "rows/declip",
+              "negative/heavy_clip_status",
+              "optimization"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p05_alternatives/EXPERIENCE.md",
+              "sha256": "96337c4f90f5c5e666dbb1f44f736589667aef1d3c65618c8c92d7fea792f735"
+            }
+          },
+          {
+            "candidate": "p05.shoulder_hermite_declip",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/shoulder_hermite_declip",
+              "negative/shoulder_hermite_declip"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          },
+          {
+            "candidate": "p05.projected_declip",
+            "path": "p05_repair/evidence.json",
+            "sha256": "998f40260f9d6f88a0cc62371ee400ed181a34ca3fd90efcbb9f63bbdceb801f",
+            "sections": [
+              "rows/declip",
+              "negative/heavy_clipping_status",
+              "timing_median_s/declip_1s"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p05_repair/EXPERIENCE.md",
+              "sha256": "88e1ada2754e9df6ac3ba7813fd98d9ff21c9847eaf5e782d3e04ebb079adf1b"
+            }
+          },
+          {
+            "candidate": "p05.local_spectral_inpaint",
+            "path": "p05_repair/evidence.json",
+            "sha256": "998f40260f9d6f88a0cc62371ee400ed181a34ca3fd90efcbb9f63bbdceb801f",
+            "sections": [
+              "rows/spectral",
+              "negative/wrong_spectral_mask_clean_mse",
+              "optimization"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p05_repair/EXPERIENCE.md",
+              "sha256": "88e1ada2754e9df6ac3ba7813fd98d9ff21c9847eaf5e782d3e04ebb079adf1b"
+            }
+          },
+          {
+            "candidate": "p05.ar_spectral_inpaint",
+            "path": "p05_alternatives/evidence.json",
+            "sha256": "a8732ac0b858ba61803d91ffb00df5c841af72f3b27f6d9df60b4cd2bd9c828b",
+            "sections": [
+              "rows/spectral",
+              "negative/ar_noise_status"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p05_alternatives/EXPERIENCE.md",
+              "sha256": "96337c4f90f5c5e666dbb1f44f736589667aef1d3c65618c8c92d7fea792f735"
+            }
+          },
+          {
+            "candidate": "p05.sparse_dct_gap",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/dct",
+              "negative/dct_hidden_content_rmse",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p05.hankel_gap",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/hankel_gap",
+              "negative/hankel_gap"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          },
+          {
+            "candidate": "p05.explicit_multisine_gap",
+            "path": "p01_p05_utilities/evidence.json",
+            "sha256": "58f29fcaf590d715e09976990a74e5ee70795da59e3a154e3f67ce1d9a89545f",
+            "sections": [
+              "gap",
+              "gap_hidden_negative_rmse"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_utilities/EXPERIENCE.md",
+              "sha256": "2166ab752421325650dadec0879754e4a2b49810e67332c66e9dbd41f0c6a8e2"
+            }
+          },
+          {
+            "candidate": "p05.repeated_donor_gap",
+            "path": "p01_p05_context/evidence.json",
+            "sha256": "d91357201a016faf1c82f8062b65d00d3b7c90c63875be5240bb80218d8c984e",
+            "sections": [
+              "gap",
+              "negative/hidden_content_rmse",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_context/EXPERIENCE.md",
+              "sha256": "d2a39f14aa9cc03fc64c3a3b3b1d038b008f421f8bcb064285117b26239dcafd"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      },
+      {
+        "id": "EXR18",
+        "category": "composition",
+        "subjects": [
+          "p05.sparse_dct_gap",
+          "p05.local_polynomial_smooth",
+          "p05.pchip_gap",
+          "p04.ffmpeg_sample_limit",
+          "p05.repeated_donor_gap",
+          "p04.explicit_gain_automation"
+        ],
+        "facts_to_check": [
+          "support_checked",
+          "final_peak_measured"
+        ],
+        "observation": "Explicit-gap outside exactness belongs to that intermediate; following global smoothing/gain/limiting changes PCM.",
+        "guidance": "Re-evaluate whole composition against identically transformed clean target and separately test final protected regions.",
+        "limitations": "Stage guarantees are not transitive.",
+        "inherited_exp_refs": [
+          "EXP19",
+          "EXP26",
+          "EXP42",
+          "EXP44"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p05.sparse_dct_gap",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/dct",
+              "negative/dct_hidden_content_rmse",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p05.local_polynomial_smooth",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/smooth",
+              "negative/smooth_wanted_high_db",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p05.pchip_gap",
+            "path": "p01_p05_library/evidence.json",
+            "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+            "sections": [
+              "rows/pchip_gap",
+              "negative/pchip_gap",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_library/EXPERIENCE.md",
+              "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+            }
+          },
+          {
+            "candidate": "p04.ffmpeg_sample_limit",
+            "path": "p01_p05_library/evidence.json",
+            "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+            "sections": [
+              "rows/ffmpeg_sample_limit",
+              "negative/ffmpeg_sample_limit",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_library/EXPERIENCE.md",
+              "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+            }
+          },
+          {
+            "candidate": "p05.repeated_donor_gap",
+            "path": "p01_p05_context/evidence.json",
+            "sha256": "d91357201a016faf1c82f8062b65d00d3b7c90c63875be5240bb80218d8c984e",
+            "sections": [
+              "gap",
+              "negative/hidden_content_rmse",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_context/EXPERIENCE.md",
+              "sha256": "d2a39f14aa9cc03fc64c3a3b3b1d038b008f421f8bcb064285117b26239dcafd"
+            }
+          },
+          {
+            "candidate": "p04.explicit_gain_automation",
+            "path": "p01_p05_context/evidence.json",
+            "sha256": "d91357201a016faf1c82f8062b65d00d3b7c90c63875be5240bb80218d8c984e",
+            "sections": [
+              "gain",
+              "negative/gain_overflow",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_context/EXPERIENCE.md",
+              "sha256": "d2a39f14aa9cc03fc64c3a3b3b1d038b008f421f8bcb064285117b26239dcafd"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      },
+      {
+        "id": "EXR24",
+        "category": "validation",
+        "subjects": [
+          "p01.spectral_pitch_shift",
+          "p02.cepstral_envelope",
+          "p03.anchored_wsola",
+          "p04.block_truepeak",
+          "p05.hankel_gap"
+        ],
+        "facts_to_check": [
+          "independent_truth"
+        ],
+        "observation": "Synthetic tone, model and exact geometry witnesses validate only scoped mathematical properties.",
+        "guidance": "Keep raw evidence and negative controls; natural musical adoption needs appropriate independent reference/listening when available.",
+        "limitations": "Engineering callable, authorized research use and formal adoption remain separate.",
+        "inherited_exp_refs": [
+          "EXP19",
+          "EXP24",
+          "EXP40",
+          "EXP41",
+          "EXP42"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p01.spectral_pitch_shift",
+            "path": "p01/EVIDENCE.json",
+            "sha256": "af3c19b388ca216c736efa9e4751202a26150354a1e074343c8ae04eaa376694",
+            "sections": [
+              "pitch",
+              "negative",
+              "benchmark"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01/EXPERIENCE.md",
+              "sha256": "ca1a930a3ac861b8b773668bd7a5b54109aa0729b1de37a2c8e46b297daa5085"
+            }
+          },
+          {
+            "candidate": "p02.cepstral_envelope",
+            "path": "p02_p03/EVIDENCE.json",
+            "sha256": "834dde125869ed578912a227810a6f0935cf167c758b5d8d5a760fe2f158fc69",
+            "sections": [
+              "formant"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p02_p03/EXPERIENCE.md",
+              "sha256": "c549ba21aee1ac79f1edd656bcebca9aa1b5b0da04395fddb1b3e31f7ce366ad"
+            }
+          },
+          {
+            "candidate": "p03.anchored_wsola",
+            "path": "p03_anchored_wsola/evidence.json",
+            "sha256": "f7b6309706d3fe8969822c643d4e079d92250ee22cc3f04f060adfe7f59f1950",
+            "sections": [
+              "rows",
+              "seam_step_max",
+              "source_step_max",
+              "ten_second_wsola_median_s",
+              "ten_second_pv_median_s"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p03_anchored_wsola/EXPERIENCE.md",
+              "sha256": "6b5ac74ec798a9886aabd019b34c3239b98efe233c1ef679236083db835b84a0"
+            }
+          },
+          {
+            "candidate": "p04.block_truepeak",
+            "path": "p04_block_truepeak/evidence.json",
+            "sha256": "7525be2608104ccc5c0c9928ea5a3cfede97df020bf12da9050f29b14bee29b6",
+            "sections": [
+              "rows",
+              "negative",
+              "benchmark"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p04_block_truepeak/EXPERIENCE.md",
+              "sha256": "b6cd18ffcafa94dbe15ada0a9b3779c23be55a3bdd709fd030c44cb0179cd985"
+            }
+          },
+          {
+            "candidate": "p05.hankel_gap",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/hankel_gap",
+              "negative/hankel_gap"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      }
+    ],
+    "added_since_baseline_in_unit": [],
+    "ordering": "lexical_not_quality_rank",
+    "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+    "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+  },
+  "vocal_eq_dynamic-query": {
+    "unit": "vocal.eq.dynamic",
+    "results": [
+      {
+        "id": "p04.causal_dynamic_eq",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "support_checked"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR15"
+        ],
+        "usage": "Frequency-dependent gain; choose causal vs centered according to support constraints.",
+        "composition_boundary": "Before final peak check; inspect adjacent bands, recovery and unwanted gain.",
+        "limitations": "Adjacent band gain +.13734 dB observed; no samplewise attenuation, streaming state, truepeak or natural quality guarantee.",
+        "evidence": {
+          "path": "p01_p04_diverse/evidence.json",
+          "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+          "sections": [
+            "dynamic"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p04_diverse/test_diverse.py",
+          "sha256": "b7a3b12244de892a328fad9e08fc013bcb1c4f4d04302f9ad22d0662da685031",
+          "method": "test_dynamic_target",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_diverse.Tests.test_dynamic_target"
+          ],
+          "cwd": "p01_p04_diverse"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "dynamic frequency attenuation",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p04.multiband_sidechain_duck",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "intent_verified",
+          "reference_compatible",
+          "support_checked"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR31"
+        ],
+        "usage": "Frequency-dependent gain; choose causal vs centered according to support constraints.",
+        "composition_boundary": "Before final peak check; inspect adjacent bands, recovery and unwanted gain.",
+        "limitations": "Wrong reference harms treble; centered filter has pre-support.",
+        "evidence": {
+          "path": "p01_p05_extended/evidence.json",
+          "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+          "sections": [
+            "rows/duck",
+            "negative/duck_wrong_reference_high_db"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_extended/test_extended.py",
+          "sha256": "b49e4c8b61b8c58e8192bacb56101ae59006d53599b38ff7733476eb03b5fb3b",
+          "method": "test_duck",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_extended.Tests.test_duck"
+          ],
+          "cwd": "p01_p05_extended"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "dynamic frequency attenuation",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p04.spectral_dynamic_eq",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "support_checked"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR15"
+        ],
+        "usage": "Frequency-dependent gain; choose causal vs centered according to support constraints.",
+        "composition_boundary": "Before final peak check; inspect adjacent bands, recovery and unwanted gain.",
+        "limitations": "Centered noncausal WOLA: near-onset pre-attenuation -3.9406 dB, recovery attenuation; no stereo, natural phonetic, truepeak, streaming or cancellation qualification.",
+        "evidence": {
+          "path": "p04_spectral_dynamic_eq/evidence.json",
+          "sha256": "455fd0bdd48a53d0130bbeb4ed0e164be3427ba4998a45e01658cef87ef19661",
+          "sections": [
+            "steady",
+            "burst",
+            "timing_s",
+            "max_pcm_delta"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p04_spectral_dynamic_eq/test_spectral_dynamic_eq.py",
+          "sha256": "977b9e55ffeeba56d45e1c5de039bd47e323e13dff5cbc74ec37dba489662f98",
+          "method": "test_gain_law",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_spectral_dynamic_eq.TestDynamicEQ.test_gain_law"
+          ],
+          "cwd": "p04_spectral_dynamic_eq"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "dynamic frequency attenuation",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      }
+    ],
+    "rule_details": [
+      {
+        "id": "EXR15",
+        "category": "filter",
+        "subjects": [
+          "p04.linear_phase_fir_eq",
+          "p04.minimum_phase_eq",
+          "p04.spectral_dynamic_eq",
+          "p04.causal_dynamic_eq",
+          "p04.linkwitz_riley_equalize",
+          "p04.biquad_peaking",
+          "p04.butter_pass"
+        ],
+        "facts_to_check": [
+          "support_checked"
+        ],
+        "observation": "Centered filters pre-ring; causal filters rotate phase and have startup; crossover unity gain need not be identity.",
+        "guidance": "Record phase, support, edge and off-target response; recheck protected regions.",
+        "limitations": "No generic zero-latency or streaming claim.",
+        "inherited_exp_refs": [
+          "EXP19",
+          "EXP38",
+          "EXP42",
+          "EXP44"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p04.linear_phase_fir_eq",
+            "path": "p04_fir_eq/evidence.json",
+            "sha256": "5d354a70d164fce2037b74748584c2ddf0b37ef52e24de4d561458a05d296a04",
+            "sections": [
+              "cases",
+              "max_center_error_db",
+              "max_response_error_db",
+              "iir_magnitude_delta_db",
+              "narrow_case"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p04_fir_eq/EXPERIENCE.md",
+              "sha256": "778d60a24120024ea419a8694036752df28143ddfaa631a5e1c6b68968494bb2"
+            }
+          },
+          {
+            "candidate": "p04.minimum_phase_eq",
+            "path": "p01_p04_diverse/evidence.json",
+            "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+            "sections": [
+              "minphase",
+              "minphase_impulse"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p04_diverse/EXPERIENCE.md",
+              "sha256": "d0046a0cc3e7c3abd0f7dd89ebec7256b3f26ce5446be458b7a05183847bbb49"
+            }
+          },
+          {
+            "candidate": "p04.spectral_dynamic_eq",
+            "path": "p04_spectral_dynamic_eq/evidence.json",
+            "sha256": "455fd0bdd48a53d0130bbeb4ed0e164be3427ba4998a45e01658cef87ef19661",
+            "sections": [
+              "steady",
+              "burst",
+              "timing_s",
+              "max_pcm_delta"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p04_spectral_dynamic_eq/EXPERIENCE.md",
+              "sha256": "561df8d96176c988c1c7f402744fd1dd53d804dbe3cdd7d6b068a71e8b419023"
+            }
+          },
+          {
+            "candidate": "p04.causal_dynamic_eq",
+            "path": "p01_p04_diverse/evidence.json",
+            "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+            "sections": [
+              "dynamic"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p04_diverse/EXPERIENCE.md",
+              "sha256": "d0046a0cc3e7c3abd0f7dd89ebec7256b3f26ce5446be458b7a05183847bbb49"
+            }
+          },
+          {
+            "candidate": "p04.linkwitz_riley_equalize",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/crossover",
+              "negative/crossover_unity_waveform_rmse"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p04.biquad_peaking",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/biquad_peaking",
+              "negative/biquad_peaking",
+              "rows/composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          },
+          {
+            "candidate": "p04.butter_pass",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/butter_pass",
+              "negative/butter_pass"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      },
+      {
+        "id": "EXR31",
+        "category": "dynamics",
+        "subjects": [
+          "p04.dual_rms_transient_shape",
+          "p04.external_sidechain_duck",
+          "p04.multiband_sidechain_duck"
+        ],
+        "facts_to_check": [
+          "intent_verified",
+          "reference_compatible",
+          "support_checked"
+        ],
+        "observation": "Wrong sidechain and normal attacks can be attenuated; centered/forward support changes neighbors.",
+        "guidance": "Check reference relationship or bypass for no external reference, remeasure wanted attacks and adjacent samples.",
+        "limitations": "No automatic transient classification or limiter claim.",
+        "inherited_exp_refs": [
+          "EXP24",
+          "EXP38",
+          "EXP42"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p04.dual_rms_transient_shape",
+            "path": "p01_p05_workflow/evidence.json",
+            "sha256": "b406e7e58a31ed60bbd7e04a344187b392b2069f95c943a1e04096d35a94996d",
+            "sections": [
+              "transient",
+              "negative/wanted_attack_cut_db",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_workflow/EXPERIENCE.md",
+              "sha256": "cc58a454635f66c447763f0e10c26e76be89690845473a1ca7f448ccf424ab66"
+            }
+          },
+          {
+            "candidate": "p04.external_sidechain_duck",
+            "path": "p01_p05_practical/evidence.json",
+            "sha256": "6de565c4e0ad1324d8025012ab13d6e1c2bec0ae626a4ac9a3927d48452104ae",
+            "sections": [
+              "duck",
+              "negative/duck_wrong_reference_cut_db",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_practical/EXPERIENCE.md",
+              "sha256": "4252dd6ff1dc14559971ec5d0f6bdae29e0997fb017f7cd3aaa07ebb29206ede"
+            }
+          },
+          {
+            "candidate": "p04.multiband_sidechain_duck",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/duck",
+              "negative/duck_wrong_reference_high_db"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      }
+    ],
+    "added_since_baseline_in_unit": [],
+    "ordering": "lexical_not_quality_rank",
+    "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+    "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+  },
+  "vocal_timbre_restore-query": {
+    "unit": "vocal.timbre.restore",
+    "results": [
+      {
+        "id": "p02.aligned_local_timbre",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "reference_compatible"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR03"
+        ],
+        "usage": "Reference-conditioned relative spectral shape; verify same intended source/phonetic context.",
+        "composition_boundary": "After alignment when needed; compare bypass and local spans; do not chain alternative restorers blindly.",
+        "limitations": "Aligned reference must match content; wrong reference worsens error; level normalization of envelope not overall output level guarantee; noncausal STFT.",
+        "evidence": {
+          "path": "p01_p05_composition/evidence.json",
+          "sha256": "1d4318ae9e7a5945b0944d4795c1d65f52c132671613f0af80760592c01c34f8",
+          "sections": [
+            "aligned_timbre"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_composition/test_composition.py",
+          "sha256": "8602377ca88fcd35c1da10f4747c303d259aee318099314a5d993f1db20064de",
+          "method": "test_timbre",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_composition.Tests.test_timbre"
+          ],
+          "cwd": "p01_p05_composition"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "time-aligned transfer",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p02.cepstral_reference_match",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "reference_compatible"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR03"
+        ],
+        "usage": "Reference-conditioned relative spectral shape; verify same intended source/phonetic context.",
+        "composition_boundary": "After alignment when needed; compare bypass and local spans; do not chain alternative restorers blindly.",
+        "limitations": "Wrong reference shape damage; sparse profile refusal; centered ringing; no formant truth.",
+        "evidence": {
+          "path": "p02_p05_mix/evidence.json",
+          "sha256": "ba42faff51799632e7c434d623f514b8b20c1c207f011bff30322b53ba13bb77",
+          "sections": [
+            "cepstral",
+            "negative/wrong_reference_shape_error"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p02_p05_mix/test_mix.py",
+          "sha256": "fe2a52a2f01c5495c8a558e72e9453abe397e2f4af92b51a49761d211049e595",
+          "method": "test_cepstral",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_mix.MixTests.test_cepstral"
+          ],
+          "cwd": "p02_p05_mix"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "stationary spectral shape",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p02.minimum_phase_reference",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "reference_compatible"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR03"
+        ],
+        "usage": "Reference-conditioned relative spectral shape; verify same intended source/phonetic context.",
+        "composition_boundary": "After alignment when needed; compare bypass and local spans; do not chain alternative restorers blindly.",
+        "limitations": "Wrong reference damage, minimum-phase coloration, edge/startup transient.",
+        "evidence": {
+          "path": "p01_p05_extended/evidence.json",
+          "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+          "sections": [
+            "rows/reference",
+            "negative/reference_wrong_shape_rmse"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_extended/test_extended.py",
+          "sha256": "b49e4c8b61b8c58e8192bacb56101ae59006d53599b38ff7733476eb03b5fb3b",
+          "method": "test_reference",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_extended.Tests.test_reference"
+          ],
+          "cwd": "p01_p05_extended"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "stationary spectral shape",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p02.reference_harmonic_timbre",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "reference_compatible"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR03"
+        ],
+        "usage": "Reference-conditioned relative spectral shape; verify same intended source/phonetic context.",
+        "composition_boundary": "After alignment when needed; compare bypass and local spans; do not chain alternative restorers blindly.",
+        "limitations": "Caller F0 and reference rights/phonetic compatibility required; mixed local timbre negative; gain cap residual; no voice identity, causality, truepeak, listening, actual DEV or cancellation qualification.",
+        "evidence": {
+          "path": "p02_reference_timbre/evidence.json",
+          "sha256": "8425a25a16bf614a305042743be15006a32d05ea06890faafd9936c7fc3b09fd",
+          "sections": [
+            "rows",
+            "extreme",
+            "mixed",
+            "median_seconds"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p02_reference_timbre/test_reference_timbre.py",
+          "sha256": "06c0e5de1eade5678aef42e7f459ef2d210e74c91f5712d50def7316e22832a4",
+          "method": "test_restore_same_f0",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_reference_timbre.Tests.test_restore_same_f0"
+          ],
+          "cwd": "p02_reference_timbre"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "harmonic shape transfer",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p02.reference_lpc_transfer",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "reference_compatible"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR03"
+        ],
+        "usage": "Reference-conditioned relative spectral shape; verify same intended source/phonetic context.",
+        "composition_boundary": "After alignment when needed; compare bypass and local spans; do not chain alternative restorers blindly.",
+        "limitations": "Global all-pole model, stochastic synthetic evidence not natural voice; already-matched mixed half worsens; gain cap residual, noncausal spectral filtering",
+        "evidence": {
+          "path": "p02_lpc_transfer/evidence.json",
+          "sha256": "6396e3365c7c44d9831b4aa6e95be0031be3c15f6dd68bb4e2959ad50cafcc93",
+          "sections": [
+            "rows",
+            "mixed_already_matched_second_after",
+            "ten_second_median_s",
+            "preopt_median_s"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p02_lpc_transfer/test_lpc_transfer.py",
+          "sha256": "9d6bb14d1d6ff4c4a0c980bc43e17c183155af763bdadeb0c7ebc98afe9bfcfa",
+          "method": "test_improvement",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_lpc_transfer.TransferTests.test_improvement"
+          ],
+          "cwd": "p02_lpc_transfer"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "all-pole transfer",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p02.reference_octave_shape",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "reference_compatible"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR03"
+        ],
+        "usage": "Reference-conditioned relative spectral shape; verify same intended source/phonetic context.",
+        "composition_boundary": "After alignment when needed; compare bypass and local spans; do not chain alternative restorers blindly.",
+        "limitations": "Broad global spectral shape only; wrong reference, sparse band refusal, phase/ringing; no natural formant truth.",
+        "evidence": {
+          "path": "p01_p05_workflow/evidence.json",
+          "sha256": "b406e7e58a31ed60bbd7e04a344187b392b2069f95c943a1e04096d35a94996d",
+          "sections": [
+            "band_match",
+            "negative/wrong_band_same_source_rmse"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_workflow/test_workflow.py",
+          "sha256": "3a6a0e235e4248e3b8a1c52d3c47cffba30eb16b1a46a163adbb5edf3a97c955",
+          "method": "test_band",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_workflow.WorkflowTests.test_band"
+          ],
+          "cwd": "p01_p05_workflow"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "stationary spectral shape",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p02.reference_spectral_tilt",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "reference_compatible"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR03"
+        ],
+        "usage": "Reference-conditioned relative spectral shape; verify same intended source/phonetic context.",
+        "composition_boundary": "After alignment when needed; compare bypass and local spans; do not chain alternative restorers blindly.",
+        "limitations": "Broad tilt only; mismatched reference damages clean source, 3.735 dB shape error; no phoneme or natural timbre claims.",
+        "evidence": {
+          "path": "p01_p05_alignment/evidence.json",
+          "sha256": "750232d4f0eb944c1bf696591d3c3aa5aae5bf71560d7506c6154118612f6b16",
+          "sections": [
+            "tilt",
+            "tilt_negative"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_alignment/test_alignment.py",
+          "sha256": "91c4f281307f26b29fae48cba7601d8bd38fc0eacdc7df813807c082591d39d1",
+          "method": "test_tilt",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_alignment.Tests.test_tilt"
+          ],
+          "cwd": "p01_p05_alignment"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "stationary spectral shape",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p02.smoothed_reference_eq",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "reference_compatible"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR03"
+        ],
+        "usage": "Reference-conditioned relative spectral shape; verify same intended source/phonetic context.",
+        "composition_boundary": "After alignment when needed; compare bypass and local spans; do not chain alternative restorers blindly.",
+        "limitations": "Reference mismatch, centered boundary coloration; cap on requested curve, not certified response.",
+        "evidence": {
+          "path": "p01_p05_render_support/evidence.json",
+          "sha256": "eea8f430b838f99ae8058685b6f3e2a40d4cd74ccde6439a6805a9f59faf37ce",
+          "sections": [
+            "reference",
+            "negative/wrong_reference_shape_error_db"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_render_support/test_render_support.py",
+          "sha256": "fbcb10770c4d0c005f91ebe32ea3a68595e9cc5ab0ea48abee082e906515d654",
+          "method": "test_reference",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_render_support.RenderSupportTests.test_reference"
+          ],
+          "cwd": "p01_p05_render_support"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "stationary spectral shape",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      }
+    ],
+    "rule_details": [
+      {
+        "id": "EXR03",
+        "category": "reference",
+        "subjects": [
+          "p02.reference_harmonic_timbre",
+          "p02.reference_lpc_transfer",
+          "p02.aligned_local_timbre",
+          "p02.reference_spectral_tilt",
+          "p02.reference_octave_shape",
+          "p02.smoothed_reference_eq",
+          "p02.cepstral_reference_match",
+          "p02.minimum_phase_reference"
+        ],
+        "facts_to_check": [
+          "reference_compatible"
+        ],
+        "observation": "Wrong timbre references and mixed already-matched material worsened results.",
+        "guidance": "Check phonetic/content matching, local context and gain bounds; compare the already-matched negative.",
+        "limitations": "Envelope shape improvement is not natural voice identity or formant truth.",
+        "inherited_exp_refs": [
+          "EXP16",
+          "EXP24",
+          "EXP26",
+          "EXP38",
+          "EXP42"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p02.reference_harmonic_timbre",
+            "path": "p02_reference_timbre/evidence.json",
+            "sha256": "8425a25a16bf614a305042743be15006a32d05ea06890faafd9936c7fc3b09fd",
+            "sections": [
+              "rows",
+              "extreme",
+              "mixed",
+              "median_seconds"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p02_reference_timbre/EXPERIENCE.md",
+              "sha256": "0ae4631754c4b91a72d97bf06f410069801b916b76f8d0c2abadeaa34b737641"
+            }
+          },
+          {
+            "candidate": "p02.reference_lpc_transfer",
+            "path": "p02_lpc_transfer/evidence.json",
+            "sha256": "6396e3365c7c44d9831b4aa6e95be0031be3c15f6dd68bb4e2959ad50cafcc93",
+            "sections": [
+              "rows",
+              "mixed_already_matched_second_after",
+              "ten_second_median_s",
+              "preopt_median_s"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p02_lpc_transfer/EXPERIENCE.md",
+              "sha256": "3ea14ad98f57fce83b06e2c9beaa6681ae0dc31a9192751c1cf1346d6c5f2088"
+            }
+          },
+          {
+            "candidate": "p02.aligned_local_timbre",
+            "path": "p01_p05_composition/evidence.json",
+            "sha256": "1d4318ae9e7a5945b0944d4795c1d65f52c132671613f0af80760592c01c34f8",
+            "sections": [
+              "aligned_timbre"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_composition/EXPERIENCE.md",
+              "sha256": "934ea4c3dd02175e49e3ba6e71cba4a2693229f12c55ecbc606fee08736877ec"
+            }
+          },
+          {
+            "candidate": "p02.reference_spectral_tilt",
+            "path": "p01_p05_alignment/evidence.json",
+            "sha256": "750232d4f0eb944c1bf696591d3c3aa5aae5bf71560d7506c6154118612f6b16",
+            "sections": [
+              "tilt",
+              "tilt_negative"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_alignment/EXPERIENCE.md",
+              "sha256": "22fb571b3004120506695ae7b5240520bbac1856ded66892994ac02a41f4ec7b"
+            }
+          },
+          {
+            "candidate": "p02.reference_octave_shape",
+            "path": "p01_p05_workflow/evidence.json",
+            "sha256": "b406e7e58a31ed60bbd7e04a344187b392b2069f95c943a1e04096d35a94996d",
+            "sections": [
+              "band_match",
+              "negative/wrong_band_same_source_rmse"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_workflow/EXPERIENCE.md",
+              "sha256": "cc58a454635f66c447763f0e10c26e76be89690845473a1ca7f448ccf424ab66"
+            }
+          },
+          {
+            "candidate": "p02.smoothed_reference_eq",
+            "path": "p01_p05_render_support/evidence.json",
+            "sha256": "eea8f430b838f99ae8058685b6f3e2a40d4cd74ccde6439a6805a9f59faf37ce",
+            "sections": [
+              "reference",
+              "negative/wrong_reference_shape_error_db"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_render_support/EXPERIENCE.md",
+              "sha256": "f1205af119b093c74019c972b32a465fa4abbfcb60bda3451ad5f56fcb769260"
+            }
+          },
+          {
+            "candidate": "p02.cepstral_reference_match",
+            "path": "p02_p05_mix/evidence.json",
+            "sha256": "ba42faff51799632e7c434d623f514b8b20c1c207f011bff30322b53ba13bb77",
+            "sections": [
+              "cepstral",
+              "negative/wrong_reference_shape_error"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p02_p05_mix/EXPERIENCE.md",
+              "sha256": "887101aa2a13f8102f24561a16dfdc79b3bb483575e18664f561663502d209ce"
+            }
+          },
+          {
+            "candidate": "p02.minimum_phase_reference",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/reference",
+              "negative/reference_wrong_shape_rmse"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      }
+    ],
+    "added_since_baseline_in_unit": [],
+    "ordering": "lexical_not_quality_rank",
+    "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+    "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+  },
+  "vocal_formant_control-query": {
+    "unit": "vocal.formant.control",
+    "results": [
+      {
+        "id": "p02.cepstral_envelope",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "independent_truth"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR24"
+        ],
+        "usage": "Envelope adjustment with explicit F0/ratio, not individual formant truth.",
+        "composition_boundary": "After pitch edit if support still valid; measure pitch and relative shape separately.",
+        "limitations": "Global envelope warp; centroid proxy is not F1 truth, no natural voice/phoneme qualification; periodicity guard is heuristic.",
+        "evidence": {
+          "path": "p02_p03/EVIDENCE.json",
+          "sha256": "834dde125869ed578912a227810a6f0935cf167c758b5d8d5a760fe2f158fc69",
+          "sections": [
+            "formant"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p02_p03/test_algorithms.py",
+          "sha256": "b9b80834c04cb8fe675c5429a3aa406dc11ed49d5fe84a02951643d54f1ea6ba",
+          "method": "test_formant_direction",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_algorithms.Test.test_formant_direction"
+          ],
+          "cwd": "p02_p03"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "envelope warp",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p02.lpc_formant_warp",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "model_matches_context"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR26"
+        ],
+        "usage": "Envelope adjustment with explicit F0/ratio, not individual formant truth.",
+        "composition_boundary": "After pitch edit if support still valid; measure pitch and relative shape separately.",
+        "limitations": "Not individual formant truth; global noncausal EQ, stationary periodicity and stability guards.",
+        "evidence": {
+          "path": "p01_p04_diverse/evidence.json",
+          "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+          "sections": [
+            "lpc"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p04_diverse/test_diverse.py",
+          "sha256": "b7a3b12244de892a328fad9e08fc013bcb1c4f4d04302f9ad22d0662da685031",
+          "method": "test_lpc_harmonic",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_diverse.Tests.test_lpc_harmonic"
+          ],
+          "cwd": "p01_p04_diverse"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "envelope warp",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p02.pole_bandwidth",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "model_matches_context"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR26"
+        ],
+        "usage": "Envelope adjustment with explicit F0/ratio, not individual formant truth.",
+        "composition_boundary": "After pitch edit if support still valid; measure pitch and relative shape separately.",
+        "limitations": "Explicit source denominator model; no inference, wrong model harms signal; startup state matters.",
+        "evidence": {
+          "path": "p01_p05_library/evidence.json",
+          "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+          "sections": [
+            "rows/pole_bandwidth",
+            "negative/pole_bandwidth"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_library/test_library.py",
+          "sha256": "4466ce7d9aa188c412306a766851d6b614d52ae19a289bda51b7a8879cbf55c5",
+          "method": "test_pole",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_library.LibraryTests.test_pole"
+          ],
+          "cwd": "p01_p05_library"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "explicit pole damping",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      }
+    ],
+    "rule_details": [
+      {
+        "id": "EXR24",
+        "category": "validation",
+        "subjects": [
+          "p01.spectral_pitch_shift",
+          "p02.cepstral_envelope",
+          "p03.anchored_wsola",
+          "p04.block_truepeak",
+          "p05.hankel_gap"
+        ],
+        "facts_to_check": [
+          "independent_truth"
+        ],
+        "observation": "Synthetic tone, model and exact geometry witnesses validate only scoped mathematical properties.",
+        "guidance": "Keep raw evidence and negative controls; natural musical adoption needs appropriate independent reference/listening when available.",
+        "limitations": "Engineering callable, authorized research use and formal adoption remain separate.",
+        "inherited_exp_refs": [
+          "EXP19",
+          "EXP24",
+          "EXP40",
+          "EXP41",
+          "EXP42"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p01.spectral_pitch_shift",
+            "path": "p01/EVIDENCE.json",
+            "sha256": "af3c19b388ca216c736efa9e4751202a26150354a1e074343c8ae04eaa376694",
+            "sections": [
+              "pitch",
+              "negative",
+              "benchmark"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01/EXPERIENCE.md",
+              "sha256": "ca1a930a3ac861b8b773668bd7a5b54109aa0729b1de37a2c8e46b297daa5085"
+            }
+          },
+          {
+            "candidate": "p02.cepstral_envelope",
+            "path": "p02_p03/EVIDENCE.json",
+            "sha256": "834dde125869ed578912a227810a6f0935cf167c758b5d8d5a760fe2f158fc69",
+            "sections": [
+              "formant"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p02_p03/EXPERIENCE.md",
+              "sha256": "c549ba21aee1ac79f1edd656bcebca9aa1b5b0da04395fddb1b3e31f7ce366ad"
+            }
+          },
+          {
+            "candidate": "p03.anchored_wsola",
+            "path": "p03_anchored_wsola/evidence.json",
+            "sha256": "f7b6309706d3fe8969822c643d4e079d92250ee22cc3f04f060adfe7f59f1950",
+            "sections": [
+              "rows",
+              "seam_step_max",
+              "source_step_max",
+              "ten_second_wsola_median_s",
+              "ten_second_pv_median_s"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p03_anchored_wsola/EXPERIENCE.md",
+              "sha256": "6b5ac74ec798a9886aabd019b34c3239b98efe233c1ef679236083db835b84a0"
+            }
+          },
+          {
+            "candidate": "p04.block_truepeak",
+            "path": "p04_block_truepeak/evidence.json",
+            "sha256": "7525be2608104ccc5c0c9928ea5a3cfede97df020bf12da9050f29b14bee29b6",
+            "sections": [
+              "rows",
+              "negative",
+              "benchmark"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p04_block_truepeak/EXPERIENCE.md",
+              "sha256": "b6cd18ffcafa94dbe15ada0a9b3779c23be55a3bdd709fd030c44cb0179cd985"
+            }
+          },
+          {
+            "candidate": "p05.hankel_gap",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/hankel_gap",
+              "negative/hankel_gap"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      },
+      {
+        "id": "EXR26",
+        "category": "timbre",
+        "subjects": [
+          "p02.lpc_formant_warp",
+          "p02.lpc_pole_observe",
+          "p02.pole_bandwidth",
+          "p02.erb_band_observe",
+          "p02.spectral_shape",
+          "p02.spectral_flatness",
+          "p02.subband_contrast"
+        ],
+        "facts_to_check": [
+          "model_matches_context"
+        ],
+        "observation": "Pole and spectral features are proxies; pure tones yield poles and noise-like music can be flat.",
+        "guidance": "Check model stability, voiced context and independent phonetic evidence when interpreting.",
+        "limitations": "No feature-to-formant or source identity inference by itself.",
+        "inherited_exp_refs": [
+          "EXP16",
+          "EXP24",
+          "EXP38",
+          "EXP42"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p02.lpc_formant_warp",
+            "path": "p01_p04_diverse/evidence.json",
+            "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+            "sections": [
+              "lpc"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p04_diverse/EXPERIENCE.md",
+              "sha256": "d0046a0cc3e7c3abd0f7dd89ebec7256b3f26ce5446be458b7a05183847bbb49"
+            }
+          },
+          {
+            "candidate": "p02.lpc_pole_observe",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/lpc",
+              "negative/lpc_tone_poles"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p02.pole_bandwidth",
+            "path": "p01_p05_library/evidence.json",
+            "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+            "sections": [
+              "rows/pole_bandwidth",
+              "negative/pole_bandwidth"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_library/EXPERIENCE.md",
+              "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+            }
+          },
+          {
+            "candidate": "p02.erb_band_observe",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/erb",
+              "negative/erb_below_band_power"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p02.spectral_shape",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/spectral_shape",
+              "negative/spectral_shape"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          },
+          {
+            "candidate": "p02.spectral_flatness",
+            "path": "p01_p05_library/evidence.json",
+            "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+            "sections": [
+              "rows/spectral_flatness",
+              "negative/spectral_flatness"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_library/EXPERIENCE.md",
+              "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+            }
+          },
+          {
+            "candidate": "p02.subband_contrast",
+            "path": "p01_p05_library/evidence.json",
+            "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+            "sections": [
+              "rows/subband_contrast",
+              "negative/subband_contrast"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_library/EXPERIENCE.md",
+              "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      }
+    ],
+    "added_since_baseline_in_unit": [],
+    "ordering": "lexical_not_quality_rank",
+    "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+    "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+  },
+  "vocal_timing_transient-query": {
+    "unit": "vocal.timing.transient",
+    "results": [
+      {
+        "id": "p03.anchored_phase_vocoder",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "alignment_measured",
+          "anchors_verified"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR09"
+        ],
+        "usage": "Explicit anchors; choose one transient-aware route and retain seam hazards.",
+        "composition_boundary": "Before downstream span operations; consume returned output anchors, not original indices.",
+        "limitations": "Explicit anchors only; phase blending seam risk; short or unsupported gap abstains; no natural detection, listening, streaming, stereo, cancellation or actual DEV qualification.",
+        "evidence": {
+          "path": "p03_anchored_pv/evidence.json",
+          "sha256": "a72727387e4941dabde945bc74f2fdbb098009af814d27c295acaef804f26622",
+          "sections": [
+            "rows",
+            "mixed",
+            "negative"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p03_anchored_pv/test_anchored_pv.py",
+          "sha256": "5782955c7404fb9f7e6b6ed73e249b6bafd166c5ec8c95731e636b6db06153b7",
+          "method": "test_exact_cores",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_anchored_pv.Tests.test_exact_cores"
+          ],
+          "cwd": "p03_anchored_pv"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "anchored stretch",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p03.anchored_wsola",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "alignment_measured",
+          "anchors_verified",
+          "independent_truth"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR09",
+          "EXR24"
+        ],
+        "usage": "Explicit anchors; choose one transient-aware route and retain seam hazards.",
+        "composition_boundary": "Before downstream span operations; consume returned output anchors, not original indices.",
+        "limitations": "Explicit anchors only, near-seam discontinuity and unsupported gap refusal; no automatic detector, transient quality or actual DEV",
+        "evidence": {
+          "path": "p03_anchored_wsola/evidence.json",
+          "sha256": "f7b6309706d3fe8969822c643d4e079d92250ee22cc3f04f060adfe7f59f1950",
+          "sections": [
+            "rows",
+            "seam_step_max",
+            "source_step_max",
+            "ten_second_wsola_median_s",
+            "ten_second_pv_median_s"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p03_anchored_wsola/test_anchored_wsola.py",
+          "sha256": "1a16bc8b5c67384f460b6bb7ec5b801f01b627a075e603c4f11181a737403b60",
+          "method": "test_anchor",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_anchored_wsola.WsolaTests.test_anchor"
+          ],
+          "cwd": "p03_anchored_wsola"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "anchored stretch",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      }
+    ],
+    "rule_details": [
+      {
+        "id": "EXR09",
+        "category": "timing",
+        "subjects": [
+          "p03.phase_vocoder",
+          "p03.locked_phase_vocoder",
+          "p03.anchored_phase_vocoder",
+          "p03.anchored_wsola",
+          "p03.ffmpeg_tempo",
+          "p03.rubberband_tempo",
+          "p03.explicit_varispeed_map",
+          "p03.clock_drift_resample"
+        ],
+        "facts_to_check": [
+          "anchors_verified",
+          "alignment_measured"
+        ],
+        "observation": "Exact lengths and protected cores do not guarantee transients, joins or pitch; varispeed changes pitch.",
+        "guidance": "Track source/output coordinate map, test anchors/seams and pitch independently.",
+        "limitations": "No universal time-stretch winner; anchors may be unnecessary for a global edit but must be checked when required.",
+        "inherited_exp_refs": [
+          "EXP16",
+          "EXP24",
+          "EXP38",
+          "EXP42",
+          "EXP44"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p03.phase_vocoder",
+            "path": "p02_p03/EVIDENCE.json",
+            "sha256": "834dde125869ed578912a227810a6f0935cf167c758b5d8d5a760fe2f158fc69",
+            "sections": [
+              "stretch",
+              "impulse_negative",
+              "benchmark"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p02_p03/EXPERIENCE.md",
+              "sha256": "c549ba21aee1ac79f1edd656bcebca9aa1b5b0da04395fddb1b3e31f7ce366ad"
+            }
+          },
+          {
+            "candidate": "p03.locked_phase_vocoder",
+            "path": "p01_p04_diverse/evidence.json",
+            "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+            "sections": [
+              "pv",
+              "pv_impulse",
+              "nearest_kernel"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p04_diverse/EXPERIENCE.md",
+              "sha256": "d0046a0cc3e7c3abd0f7dd89ebec7256b3f26ce5446be458b7a05183847bbb49"
+            }
+          },
+          {
+            "candidate": "p03.anchored_phase_vocoder",
+            "path": "p03_anchored_pv/evidence.json",
+            "sha256": "a72727387e4941dabde945bc74f2fdbb098009af814d27c295acaef804f26622",
+            "sections": [
+              "rows",
+              "mixed",
+              "negative"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p03_anchored_pv/EXPERIENCE.md",
+              "sha256": "4fad19c218711a1f94b5c262f60fd7f844ccde722b3bdf0b8ce74e280690077e"
+            }
+          },
+          {
+            "candidate": "p03.anchored_wsola",
+            "path": "p03_anchored_wsola/evidence.json",
+            "sha256": "f7b6309706d3fe8969822c643d4e079d92250ee22cc3f04f060adfe7f59f1950",
+            "sections": [
+              "rows",
+              "seam_step_max",
+              "source_step_max",
+              "ten_second_wsola_median_s",
+              "ten_second_pv_median_s"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p03_anchored_wsola/EXPERIENCE.md",
+              "sha256": "6b5ac74ec798a9886aabd019b34c3239b98efe233c1ef679236083db835b84a0"
+            }
+          },
+          {
+            "candidate": "p03.ffmpeg_tempo",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/ffmpeg_tempo",
+              "negative/ffmpeg_tempo"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          },
+          {
+            "candidate": "p03.rubberband_tempo",
+            "path": "p01_p05_library/evidence.json",
+            "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+            "sections": [
+              "rows/rubberband_tempo",
+              "negative/rubberband_tempo"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_library/EXPERIENCE.md",
+              "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+            }
+          },
+          {
+            "candidate": "p03.explicit_varispeed_map",
+            "path": "p01_p05_workflow/evidence.json",
+            "sha256": "b406e7e58a31ed60bbd7e04a344187b392b2069f95c943a1e04096d35a94996d",
+            "sections": [
+              "varispeed",
+              "negative/map_changes_pitch"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_workflow/EXPERIENCE.md",
+              "sha256": "cc58a454635f66c447763f0e10c26e76be89690845473a1ca7f448ccf424ab66"
+            }
+          },
+          {
+            "candidate": "p03.clock_drift_resample",
+            "path": "p01_p05_adaptive/evidence.json",
+            "sha256": "597575c58e617e09abcb9239dc56eb67bd006f5977ddc7581ec1de9b9f86cb49",
+            "sections": [
+              "drift",
+              "negative/one_ppm_status",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_adaptive/EXPERIENCE.md",
+              "sha256": "058db1dc560900e9fe434215232630956a419a3b0cc8c9066901172f251eb395"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      },
+      {
+        "id": "EXR24",
+        "category": "validation",
+        "subjects": [
+          "p01.spectral_pitch_shift",
+          "p02.cepstral_envelope",
+          "p03.anchored_wsola",
+          "p04.block_truepeak",
+          "p05.hankel_gap"
+        ],
+        "facts_to_check": [
+          "independent_truth"
+        ],
+        "observation": "Synthetic tone, model and exact geometry witnesses validate only scoped mathematical properties.",
+        "guidance": "Keep raw evidence and negative controls; natural musical adoption needs appropriate independent reference/listening when available.",
+        "limitations": "Engineering callable, authorized research use and formal adoption remain separate.",
+        "inherited_exp_refs": [
+          "EXP19",
+          "EXP24",
+          "EXP40",
+          "EXP41",
+          "EXP42"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p01.spectral_pitch_shift",
+            "path": "p01/EVIDENCE.json",
+            "sha256": "af3c19b388ca216c736efa9e4751202a26150354a1e074343c8ae04eaa376694",
+            "sections": [
+              "pitch",
+              "negative",
+              "benchmark"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01/EXPERIENCE.md",
+              "sha256": "ca1a930a3ac861b8b773668bd7a5b54109aa0729b1de37a2c8e46b297daa5085"
+            }
+          },
+          {
+            "candidate": "p02.cepstral_envelope",
+            "path": "p02_p03/EVIDENCE.json",
+            "sha256": "834dde125869ed578912a227810a6f0935cf167c758b5d8d5a760fe2f158fc69",
+            "sections": [
+              "formant"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p02_p03/EXPERIENCE.md",
+              "sha256": "c549ba21aee1ac79f1edd656bcebca9aa1b5b0da04395fddb1b3e31f7ce366ad"
+            }
+          },
+          {
+            "candidate": "p03.anchored_wsola",
+            "path": "p03_anchored_wsola/evidence.json",
+            "sha256": "f7b6309706d3fe8969822c643d4e079d92250ee22cc3f04f060adfe7f59f1950",
+            "sections": [
+              "rows",
+              "seam_step_max",
+              "source_step_max",
+              "ten_second_wsola_median_s",
+              "ten_second_pv_median_s"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p03_anchored_wsola/EXPERIENCE.md",
+              "sha256": "6b5ac74ec798a9886aabd019b34c3239b98efe233c1ef679236083db835b84a0"
+            }
+          },
+          {
+            "candidate": "p04.block_truepeak",
+            "path": "p04_block_truepeak/evidence.json",
+            "sha256": "7525be2608104ccc5c0c9928ea5a3cfede97df020bf12da9050f29b14bee29b6",
+            "sections": [
+              "rows",
+              "negative",
+              "benchmark"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p04_block_truepeak/EXPERIENCE.md",
+              "sha256": "b6cd18ffcafa94dbe15ada0a9b3779c23be55a3bdd709fd030c44cb0179cd985"
+            }
+          },
+          {
+            "candidate": "p05.hankel_gap",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/hankel_gap",
+              "negative/hankel_gap"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      }
+    ],
+    "added_since_baseline_in_unit": [],
+    "ordering": "lexical_not_quality_rank",
+    "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+    "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+  },
+  "audio_defect_detect-query": {
+    "unit": "audio.defect.detect",
+    "results": [
+      {
+        "id": "p05.click_innovations",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "independent_event_evidence"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR04"
+        ],
+        "usage": "Read-only evidence of candidate defects; intentional events can be indistinguishable.",
+        "composition_boundary": "Before independently authorized masks/repair; never convert observations into automatic repair.",
+        "limitations": "Intentional impulse false positive; not a diagnostic classifier.",
+        "evidence": {
+          "path": "p05_alternatives/evidence.json",
+          "sha256": "a8732ac0b858ba61803d91ffb00df5c841af72f3b27f6d9df60b4cd2bd9c828b",
+          "sections": [
+            "rows/detect",
+            "negative/intentional_impulse_hits"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p05_alternatives/test_alternatives.py",
+          "sha256": "659f0c86f7316c6067a7e7a380e9715838ab3fd95a5d5b3d91ef223099de4b4f",
+          "method": "test_click_exact",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_alternatives.Tests.test_click_exact"
+          ],
+          "cwd": "p05_alternatives"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "sample anomaly evidence",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p05.dropout_runs",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "independent_event_evidence"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR04"
+        ],
+        "usage": "Read-only evidence of candidate defects; intentional events can be indistinguishable.",
+        "composition_boundary": "Before independently authorized masks/repair; never convert observations into automatic repair.",
+        "limitations": "Intentional internal silence indistinguishable; no diagnosis of nonzero loss, no repair authority.",
+        "evidence": {
+          "path": "p01_p05_conditioning/evidence.json",
+          "sha256": "6b09cc64b2a27a84a05b8153d2d379df8c6940df4e94c19bab4befcf85761d09",
+          "sections": [
+            "zero_runs",
+            "transition_kernel"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_conditioning/test_conditioning.py",
+          "sha256": "717d7886f36aa007a2d9adeb0da1f7903fbf2f180f04cc943c8b3136a9db2504",
+          "method": "test_dropout",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_conditioning.Tests.test_dropout"
+          ],
+          "cwd": "p01_p05_conditioning"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "run geometry evidence",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p05.hampel_evidence",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "independent_event_evidence",
+          "matched_comparator"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR04",
+          "EXR19"
+        ],
+        "usage": "Read-only evidence of candidate defects; intentional events can be indistinguishable.",
+        "composition_boundary": "Before independently authorized masks/repair; never convert observations into automatic repair.",
+        "limitations": "Intentional impulses indistinguishable; local median MAD proxy.",
+        "evidence": {
+          "path": "p01_p05_extended/evidence.json",
+          "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+          "sections": [
+            "rows/hampel",
+            "negative/hampel_intended_impulse_detected",
+            "optimization"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_extended/test_extended.py",
+          "sha256": "b49e4c8b61b8c58e8192bacb56101ae59006d53599b38ff7733476eb03b5fb3b",
+          "method": "test_hampel",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_extended.Tests.test_hampel"
+          ],
+          "cwd": "p01_p05_extended"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "sample anomaly evidence",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p05.plateau_evidence",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "independent_event_evidence"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR04"
+        ],
+        "usage": "Read-only evidence of candidate defects; intentional events can be indistinguishable.",
+        "composition_boundary": "Before independently authorized masks/repair; never convert observations into automatic repair.",
+        "limitations": "Constant flat signal false positives; signed plateau evidence only, no diagnostic or repair authority.",
+        "evidence": {
+          "path": "p05_repair/evidence.json",
+          "sha256": "998f40260f9d6f88a0cc62371ee400ed181a34ca3fd90efcbb9f63bbdceb801f",
+          "sections": [
+            "rows/plateau",
+            "negative/flat_constant_hits",
+            "timing_median_s/detect_10s"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p05_repair/test_repair.py",
+          "sha256": "a905ab3985af636bcbd174ed24db22b9811738e09d1d92c447667f1434e33da1",
+          "method": "test_detection_exact",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_repair.Tests.test_detection_exact"
+          ],
+          "cwd": "p05_repair"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "run geometry evidence",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p05.reference_coherence",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "independent_event_evidence"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR04"
+        ],
+        "usage": "Read-only evidence of candidate defects; intentional events can be indistinguishable.",
+        "composition_boundary": "Before independently authorized masks/repair; never convert observations into automatic repair.",
+        "limitations": "Read-only reference relationship, not contamination or source intent; null bands possible.",
+        "evidence": {
+          "path": "p01_p05_library/evidence.json",
+          "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+          "sections": [
+            "rows/reference_coherence",
+            "negative/reference_coherence"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_library/test_library.py",
+          "sha256": "4466ce7d9aa188c412306a766851d6b614d52ae19a289bda51b7a8879cbf55c5",
+          "method": "test_coherence",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_library.LibraryTests.test_coherence"
+          ],
+          "cwd": "p01_p05_library"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "reference relationship evidence",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      }
+    ],
+    "rule_details": [
+      {
+        "id": "EXR04",
+        "category": "diagnostic",
+        "subjects": [
+          "p05.plateau_evidence",
+          "p05.click_innovations",
+          "p05.hampel_evidence",
+          "p05.dropout_runs",
+          "p05.reference_coherence",
+          "p03.positive_spectral_flux",
+          "p03.block_energy_onsets",
+          "p03.complex_onset",
+          "p03.whitened_flux"
+        ],
+        "facts_to_check": [
+          "independent_event_evidence"
+        ],
+        "observation": "Flat constants, intentional impulses, offsets and level changes can be proposed as defects/events.",
+        "guidance": "Treat observations as proposals; require independent semantic/geometry evidence before editing.",
+        "limitations": "No diagnostic classifier or automatic edit permission.",
+        "inherited_exp_refs": [
+          "EXP16",
+          "EXP24",
+          "EXP38",
+          "EXP42"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p05.plateau_evidence",
+            "path": "p05_repair/evidence.json",
+            "sha256": "998f40260f9d6f88a0cc62371ee400ed181a34ca3fd90efcbb9f63bbdceb801f",
+            "sections": [
+              "rows/plateau",
+              "negative/flat_constant_hits",
+              "timing_median_s/detect_10s"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p05_repair/EXPERIENCE.md",
+              "sha256": "88e1ada2754e9df6ac3ba7813fd98d9ff21c9847eaf5e782d3e04ebb079adf1b"
+            }
+          },
+          {
+            "candidate": "p05.click_innovations",
+            "path": "p05_alternatives/evidence.json",
+            "sha256": "a8732ac0b858ba61803d91ffb00df5c841af72f3b27f6d9df60b4cd2bd9c828b",
+            "sections": [
+              "rows/detect",
+              "negative/intentional_impulse_hits"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p05_alternatives/EXPERIENCE.md",
+              "sha256": "96337c4f90f5c5e666dbb1f44f736589667aef1d3c65618c8c92d7fea792f735"
+            }
+          },
+          {
+            "candidate": "p05.hampel_evidence",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/hampel",
+              "negative/hampel_intended_impulse_detected",
+              "optimization"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p05.dropout_runs",
+            "path": "p01_p05_conditioning/evidence.json",
+            "sha256": "6b09cc64b2a27a84a05b8153d2d379df8c6940df4e94c19bab4befcf85761d09",
+            "sections": [
+              "zero_runs",
+              "transition_kernel"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_conditioning/EXPERIENCE.md",
+              "sha256": "d6ac1fdc647a0ce851c0058f4dcab40b341938e6cd8b7d053da4a99b079412db"
+            }
+          },
+          {
+            "candidate": "p05.reference_coherence",
+            "path": "p01_p05_library/evidence.json",
+            "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+            "sections": [
+              "rows/reference_coherence",
+              "negative/reference_coherence"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_library/EXPERIENCE.md",
+              "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+            }
+          },
+          {
+            "candidate": "p03.positive_spectral_flux",
+            "path": "p01_p05_utilities/evidence.json",
+            "sha256": "58f29fcaf590d715e09976990a74e5ee70795da59e3a154e3f67ce1d9a89545f",
+            "sections": [
+              "onsets",
+              "flux_optimization"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_utilities/EXPERIENCE.md",
+              "sha256": "2166ab752421325650dadec0879754e4a2b49810e67332c66e9dbd41f0c6a8e2"
+            }
+          },
+          {
+            "candidate": "p03.block_energy_onsets",
+            "path": "p01_p05_practical/evidence.json",
+            "sha256": "6de565c4e0ad1324d8025012ab13d6e1c2bec0ae626a4ac9a3927d48452104ae",
+            "sections": [
+              "onsets",
+              "negative/wanted_level_change_proposal"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_practical/EXPERIENCE.md",
+              "sha256": "4252dd6ff1dc14559971ec5d0f6bdae29e0997fb017f7cd3aaa07ebb29206ede"
+            }
+          },
+          {
+            "candidate": "p03.complex_onset",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/complex_onset",
+              "negative/complex_onset"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          },
+          {
+            "candidate": "p03.whitened_flux",
+            "path": "p01_p05_library/evidence.json",
+            "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+            "sections": [
+              "rows/whitened_flux",
+              "negative/whitened_flux",
+              "optimization"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_library/EXPERIENCE.md",
+              "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      },
+      {
+        "id": "EXR19",
+        "category": "performance",
+        "subjects": [
+          "p05.hampel_evidence",
+          "p05.local_hum_projection",
+          "p03.banded_feature_dtw",
+          "p04.mid_side_block_compress",
+          "p04.slew_gain",
+          "p05.fft_noise_reduce"
+        ],
+        "facts_to_check": [
+          "matched_comparator"
+        ],
+        "observation": "Measured kernel speedups ranged from modest batched FFT to large naive-median replacement; matched outputs tested.",
+        "guidance": "Retain same-law comparator, repeated medians, geometry, output equivalence and resource scope.",
+        "limitations": "No multiplying kernel speedups or claiming full pipeline/RSS reduction from buffer geometry.",
+        "inherited_exp_refs": [
+          "EXP19",
+          "EXP41",
+          "EXP42",
+          "EXP44"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p05.hampel_evidence",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/hampel",
+              "negative/hampel_intended_impulse_detected",
+              "optimization"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p05.local_hum_projection",
+            "path": "p02_p05_mix/evidence.json",
+            "sha256": "ba42faff51799632e7c434d623f514b8b20c1c207f011bff30322b53ba13bb77",
+            "sections": [
+              "hum",
+              "negative/wanted_same_frequency_cut_db",
+              "performance",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p02_p05_mix/EXPERIENCE.md",
+              "sha256": "887101aa2a13f8102f24561a16dfdc79b3bb483575e18664f561663502d209ce"
+            }
+          },
+          {
+            "candidate": "p03.banded_feature_dtw",
+            "path": "p01_p05_context/evidence.json",
+            "sha256": "d91357201a016faf1c82f8062b65d00d3b7c90c63875be5240bb80218d8c984e",
+            "sections": [
+              "dtw",
+              "negative/unrelated_features",
+              "optimization"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_context/EXPERIENCE.md",
+              "sha256": "d2a39f14aa9cc03fc64c3a3b3b1d038b008f421f8bcb064285117b26239dcafd"
+            }
+          },
+          {
+            "candidate": "p04.mid_side_block_compress",
+            "path": "p01_p05_spatial/evidence.json",
+            "sha256": "2c10ae25d2587fcd28e29a37adbadb3cdc050d561b9e310668645fc2e74e964d",
+            "sections": [
+              "ms",
+              "optimization",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_spatial/EXPERIENCE.md",
+              "sha256": "064de6fafc099990ed964f4409155e5a00844db08ae3e8f6e66c3c405ffb6aaa"
+            }
+          },
+          {
+            "candidate": "p04.slew_gain",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/slew_gain",
+              "negative/slew_gain",
+              "benchmark"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          },
+          {
+            "candidate": "p05.fft_noise_reduce",
+            "path": "p01_p05_library/evidence.json",
+            "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f",
+            "sections": [
+              "rows/fft_noise_reduce",
+              "negative/fft_noise_reduce"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_library/EXPERIENCE.md",
+              "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      }
+    ],
+    "added_since_baseline_in_unit": [],
+    "ordering": "lexical_not_quality_rank",
+    "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+    "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+  },
+  "vocal_pitch_correct-query": {
+    "unit": "vocal.pitch.correct",
+    "results": [
+      {
+        "id": "p01.context_note_correction",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "pitch_hypotheses_verified"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR06"
+        ],
+        "usage": "Explicit note or pitch target; compare correction and bypass on identical support.",
+        "composition_boundary": "Before time-coordinate changes; reobserve pitch after edits; retain passing notes and low-confidence refusals.",
+        "limitations": "Explicit caller observations and allowed notes only, no F0 detection or segmentation. Short true notes may be suppressed; 20ms fade and per-span spectral route do not guarantee audible seams, formants or natural expression.",
+        "evidence": {
+          "path": "p01/CONTEXT-EVIDENCE.json",
+          "sha256": "f5d451a344516c25c8c93390e1d77b599b90936d531f6b7ee11af39f5f36d609",
+          "sections": [
+            "cases",
+            "ten_second_median_seconds"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01/test_context_notes.py",
+          "sha256": "602d6a933671660ddfbb1bfef496d3e25534dfb59c335986b20c7dc14fe5905a",
+          "method": "test_render_exact_geometry_and_no_mutation",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_context_notes.ContextTests.test_render_exact_geometry_and_no_mutation"
+          ],
+          "cwd": "p01"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "inferred note target",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p01.explicit_contour_correct",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "model_matches_context",
+          "pitch_hypotheses_verified"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR07"
+        ],
+        "usage": "Explicit note or pitch target; compare correction and bypass on identical support.",
+        "composition_boundary": "Before time-coordinate changes; reobserve pitch after edits; retain passing notes and low-confidence refusals.",
+        "limitations": "Explicit mono narrowband target only; Hilbert IF and envelope guard are heuristic; harmonic/noise refusal, tail phase blend; not F0 or note inference.",
+        "evidence": {
+          "path": "p01_p05_alignment/evidence.json",
+          "sha256": "750232d4f0eb944c1bf696591d3c3aa5aae5bf71560d7506c6154118612f6b16",
+          "sections": [
+            "contour",
+            "contour_negative"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p05_alignment/test_alignment.py",
+          "sha256": "91c4f281307f26b29fae48cba7601d8bd38fc0eacdc7df813807c082591d39d1",
+          "method": "test_contour",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_alignment.Tests.test_contour"
+          ],
+          "cwd": "p01_p05_alignment"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "provided contour target",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p01.observed_key_correction",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "pitch_hypotheses_verified"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR06"
+        ],
+        "usage": "Explicit note or pitch target; compare correction and bypass on identical support.",
+        "composition_boundary": "Before time-coordinate changes; reobserve pitch after edits; retain passing notes and low-confidence refusals.",
+        "limitations": "Three short observation windows, misses intervening changes, even-only harmonic octave ambiguity; no natural F0, formant, seam or actual DEV qualification",
+        "evidence": {
+          "path": "p01/OBSERVED-EVIDENCE.json",
+          "sha256": "ae91d399656ac66700c3061c3c42b9a88b1f067fd3aadf1be9ab4024eee3a1ff",
+          "sections": [
+            "rows",
+            "missing_fundamental_nominal_hz",
+            "observed_hz",
+            "noise_abstain"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01/test_observed_notes.py",
+          "sha256": "e7fc95050ab1d66fd2052c771e72a9aa9240150e91835ee43a3f52766af6d525",
+          "method": "test_correction",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_observed_notes.ObservedTests.test_correction"
+          ],
+          "cwd": "p01"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "inferred note target",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      }
+    ],
+    "rule_details": [
+      {
+        "id": "EXR06",
+        "category": "pitch",
+        "subjects": [
+          "p01.harmonic_sieve",
+          "p01.nsdf_pitch_track",
+          "p01.cepstral_f0_observe",
+          "p01.amdf_pitch",
+          "p01.harmonic_product_f0",
+          "p01.observed_key_correction",
+          "p01.octave_continuity_path",
+          "p01.context_note_correction"
+        ],
+        "facts_to_check": [
+          "pitch_hypotheses_verified"
+        ],
+        "observation": "Even-only harmonics permit octave ambiguity; smoothing can remove genuine short octave jumps or notes.",
+        "guidance": "Retain alternate hypotheses and confidence; test true short note transitions, abstain when ambiguous.",
+        "limitations": "Stationary synthetic pitch accuracy is not singing F0 or musical note truth.",
+        "inherited_exp_refs": [
+          "EXP16",
+          "EXP24",
+          "EXP38",
+          "EXP42"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p01.harmonic_sieve",
+            "path": "p01_p05_conditioning/evidence.json",
+            "sha256": "6b09cc64b2a27a84a05b8153d2d379df8c6940df4e94c19bab4befcf85761d09",
+            "sections": [
+              "pitch",
+              "pitch_even_only_negative"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_conditioning/EXPERIENCE.md",
+              "sha256": "d6ac1fdc647a0ce851c0058f4dcab40b341938e6cd8b7d053da4a99b079412db"
+            }
+          },
+          {
+            "candidate": "p01.nsdf_pitch_track",
+            "path": "p01_p05_utilities/evidence.json",
+            "sha256": "58f29fcaf590d715e09976990a74e5ee70795da59e3a154e3f67ce1d9a89545f",
+            "sections": [
+              "pitch",
+              "octave_negative"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_utilities/EXPERIENCE.md",
+              "sha256": "2166ab752421325650dadec0879754e4a2b49810e67332c66e9dbd41f0c6a8e2"
+            }
+          },
+          {
+            "candidate": "p01.cepstral_f0_observe",
+            "path": "p01_p05_spatial/evidence.json",
+            "sha256": "2c10ae25d2587fcd28e29a37adbadb3cdc050d561b9e310668645fc2e74e964d",
+            "sections": [
+              "cepstrum",
+              "negative/missing_odd_partials",
+              "negative/cepstrum_sparse"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_spatial/EXPERIENCE.md",
+              "sha256": "064de6fafc099990ed964f4409155e5a00844db08ae3e8f6e66c3c405ffb6aaa"
+            }
+          },
+          {
+            "candidate": "p01.amdf_pitch",
+            "path": "p01_p05_mature/evidence.json",
+            "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d",
+            "sections": [
+              "rows/amdf_pitch",
+              "negative/amdf_pitch"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_mature/EXPERIENCE.md",
+              "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+            }
+          },
+          {
+            "candidate": "p01.harmonic_product_f0",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/hps",
+              "negative/hps_sparse"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p01.observed_key_correction",
+            "path": "p01/OBSERVED-EVIDENCE.json",
+            "sha256": "ae91d399656ac66700c3061c3c42b9a88b1f067fd3aadf1be9ab4024eee3a1ff",
+            "sections": [
+              "rows",
+              "missing_fundamental_nominal_hz",
+              "observed_hz",
+              "noise_abstain"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01/OBSERVED-EXPERIENCE.md",
+              "sha256": "62733dc74026b2d145d148a454cecd3dcdb9049658ea03d9523980c1eef1286e"
+            }
+          },
+          {
+            "candidate": "p01.octave_continuity_path",
+            "path": "p01_p05_editing/evidence.json",
+            "sha256": "7f0cebe0ae881764ee293916c10eb147ffaefe980f9fc77b304cc6a066c85a15",
+            "sections": [
+              "octave",
+              "negative/true_short_octave_missed_frames",
+              "optimization"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_editing/EXPERIENCE.md",
+              "sha256": "d4818ff432a54f017f4b37b290f84d9cbcd8c89755e54257fe12b3c06fb60ac4"
+            }
+          },
+          {
+            "candidate": "p01.context_note_correction",
+            "path": "p01/CONTEXT-EVIDENCE.json",
+            "sha256": "f5d451a344516c25c8c93390e1d77b599b90936d531f6b7ee11af39f5f36d609",
+            "sections": [
+              "cases",
+              "ten_second_median_seconds"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01/CONTEXT-EXPERIENCE.md",
+              "sha256": "af8dfb13e40bb90e925c93f8da5ad9adb1d5d5fe27dc72fcf697466acb543544"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      },
+      {
+        "id": "EXR07",
+        "category": "pitch",
+        "subjects": [
+          "p01.hilbert_expression",
+          "p01.harmonic_expression",
+          "p01.harmonic_fit_pitch",
+          "p01.explicit_contour_correct",
+          "p01.explicit_epoch_resynthesis",
+          "p01.periodic_granular_pitch",
+          "p01.inverse_explicit_tremolo"
+        ],
+        "facts_to_check": [
+          "model_matches_context",
+          "pitch_hypotheses_verified"
+        ],
+        "observation": "Explicit narrowband or epoch/harmonic models fail when their supplied model is wrong.",
+        "guidance": "Validate source-bound F0/marks/modulation and measure residual or mismatch before choosing renderer.",
+        "limitations": "No generic polyphonic or arbitrary expressive correction.",
+        "inherited_exp_refs": [
+          "EXP16",
+          "EXP24",
+          "EXP38",
+          "EXP42"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p01.hilbert_expression",
+            "path": "p01/EVIDENCE.json",
+            "sha256": "af3c19b388ca216c736efa9e4751202a26150354a1e074343c8ae04eaa376694",
+            "sections": [
+              "expression",
+              "negative",
+              "benchmark"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01/EXPERIENCE.md",
+              "sha256": "ca1a930a3ac861b8b773668bd7a5b54109aa0729b1de37a2c8e46b297daa5085"
+            }
+          },
+          {
+            "candidate": "p01.harmonic_expression",
+            "path": "p01_p04_diverse/evidence.json",
+            "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+            "sections": [
+              "expression"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p04_diverse/EXPERIENCE.md",
+              "sha256": "d0046a0cc3e7c3abd0f7dd89ebec7256b3f26ce5446be458b7a05183847bbb49"
+            }
+          },
+          {
+            "candidate": "p01.harmonic_fit_pitch",
+            "path": "p01_p05_composition/evidence.json",
+            "sha256": "1d4318ae9e7a5945b0944d4795c1d65f52c132671613f0af80760592c01c34f8",
+            "sections": [
+              "harmonic_pitch",
+              "harmonic_am"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_composition/EXPERIENCE.md",
+              "sha256": "934ea4c3dd02175e49e3ba6e71cba4a2693229f12c55ecbc606fee08736877ec"
+            }
+          },
+          {
+            "candidate": "p01.explicit_contour_correct",
+            "path": "p01_p05_alignment/evidence.json",
+            "sha256": "750232d4f0eb944c1bf696591d3c3aa5aae5bf71560d7506c6154118612f6b16",
+            "sections": [
+              "contour",
+              "contour_negative"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_alignment/EXPERIENCE.md",
+              "sha256": "22fb571b3004120506695ae7b5240520bbac1856ded66892994ac02a41f4ec7b"
+            }
+          },
+          {
+            "candidate": "p01.explicit_epoch_resynthesis",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/epochs",
+              "negative/epoch_wrong_marks_rmse"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p01.periodic_granular_pitch",
+            "path": "p01_p04_events/evidence.json",
+            "sha256": "496bdfe02d0bcfb211ab07eb861f5d5d66dca5544d9a240ad6d10fa2f0127572",
+            "sections": [
+              "pitch",
+              "optimization"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p04_events/EXPERIENCE.md",
+              "sha256": "fa3c1c6bc11e295fb6f023c45d389f7272297c18f61eb90dbf547c1ac5cc5870"
+            }
+          },
+          {
+            "candidate": "p01.inverse_explicit_tremolo",
+            "path": "p01_p05_render_support/evidence.json",
+            "sha256": "eea8f430b838f99ae8058685b6f3e2a40d4cd74ccde6439a6805a9f59faf37ce",
+            "sections": [
+              "tremolo",
+              "negative/wrong_tremolo_rmse",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_render_support/EXPERIENCE.md",
+              "sha256": "f1205af119b093c74019c972b32a465fa4abbfcb60bda3451ad5f56fcb769260"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      }
+    ],
+    "added_since_baseline_in_unit": [],
+    "ordering": "lexical_not_quality_rank",
+    "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+    "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+  },
+  "vocal_pitch_expression-query": {
+    "unit": "vocal.pitch.expression",
+    "results": [
+      {
+        "id": "p01.harmonic_expression",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "model_matches_context",
+          "pitch_hypotheses_verified"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR07"
+        ],
+        "usage": "Controlled modulation with explicit stationary F0; not automatic vibrato removal.",
+        "composition_boundary": "After pitch correction only if intentional expression is still required; avoid double modulation.",
+        "limitations": "Explicit stationary F0, 1–10s active; residual guard, not arbitrary singing modulation or F0 inference.",
+        "evidence": {
+          "path": "p01_p04_diverse/evidence.json",
+          "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+          "sections": [
+            "expression"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01_p04_diverse/test_diverse.py",
+          "sha256": "b7a3b12244de892a328fad9e08fc013bcb1c4f4d04302f9ad22d0662da685031",
+          "method": "test_harmonics",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_diverse.Tests.test_harmonics"
+          ],
+          "cwd": "p01_p04_diverse"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "phase/frequency modulation",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      },
+      {
+        "id": "p01.hilbert_expression",
+        "status": "CONTEXT_MISSING",
+        "unknown_facts": [
+          "model_matches_context",
+          "pitch_hypotheses_verified"
+        ],
+        "contradicted_facts": [],
+        "rules": [
+          "EXR07"
+        ],
+        "usage": "Controlled modulation with explicit stationary F0; not automatic vibrato removal.",
+        "composition_boundary": "After pitch correction only if intentional expression is still required; avoid double modulation.",
+        "limitations": "Monocomponent ONLY; rejects harmonic-rich/noisy signals. Not general vocal expression or arbitrary vibrato removal.",
+        "evidence": {
+          "path": "p01/EVIDENCE.json",
+          "sha256": "af3c19b388ca216c736efa9e4751202a26150354a1e074343c8ae04eaa376694",
+          "sections": [
+            "expression",
+            "negative",
+            "benchmark"
+          ],
+          "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+        },
+        "test": {
+          "path": "p01/test_pitch.py",
+          "sha256": "a7ec0a66e186f1dd93b2b244d73d27ad1c3585afb604dda27f09b04003e3d249",
+          "method": "test_signed_expression",
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "-v",
+            "test_pitch.Pitch.test_signed_expression"
+          ],
+          "cwd": "p01"
+        },
+        "execution_authority": false,
+        "quality": "NOT_ASSESSED",
+        "use_family": "phase/frequency modulation",
+        "local_feedback": [],
+        "stale_feedback_withheld": 0
+      }
+    ],
+    "rule_details": [
+      {
+        "id": "EXR07",
+        "category": "pitch",
+        "subjects": [
+          "p01.hilbert_expression",
+          "p01.harmonic_expression",
+          "p01.harmonic_fit_pitch",
+          "p01.explicit_contour_correct",
+          "p01.explicit_epoch_resynthesis",
+          "p01.periodic_granular_pitch",
+          "p01.inverse_explicit_tremolo"
+        ],
+        "facts_to_check": [
+          "model_matches_context",
+          "pitch_hypotheses_verified"
+        ],
+        "observation": "Explicit narrowband or epoch/harmonic models fail when their supplied model is wrong.",
+        "guidance": "Validate source-bound F0/marks/modulation and measure residual or mismatch before choosing renderer.",
+        "limitations": "No generic polyphonic or arbitrary expressive correction.",
+        "inherited_exp_refs": [
+          "EXP16",
+          "EXP24",
+          "EXP38",
+          "EXP42"
+        ],
+        "evidence_refs": [
+          {
+            "candidate": "p01.hilbert_expression",
+            "path": "p01/EVIDENCE.json",
+            "sha256": "af3c19b388ca216c736efa9e4751202a26150354a1e074343c8ae04eaa376694",
+            "sections": [
+              "expression",
+              "negative",
+              "benchmark"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01/EXPERIENCE.md",
+              "sha256": "ca1a930a3ac861b8b773668bd7a5b54109aa0729b1de37a2c8e46b297daa5085"
+            }
+          },
+          {
+            "candidate": "p01.harmonic_expression",
+            "path": "p01_p04_diverse/evidence.json",
+            "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3",
+            "sections": [
+              "expression"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p04_diverse/EXPERIENCE.md",
+              "sha256": "d0046a0cc3e7c3abd0f7dd89ebec7256b3f26ce5446be458b7a05183847bbb49"
+            }
+          },
+          {
+            "candidate": "p01.harmonic_fit_pitch",
+            "path": "p01_p05_composition/evidence.json",
+            "sha256": "1d4318ae9e7a5945b0944d4795c1d65f52c132671613f0af80760592c01c34f8",
+            "sections": [
+              "harmonic_pitch",
+              "harmonic_am"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_composition/EXPERIENCE.md",
+              "sha256": "934ea4c3dd02175e49e3ba6e71cba4a2693229f12c55ecbc606fee08736877ec"
+            }
+          },
+          {
+            "candidate": "p01.explicit_contour_correct",
+            "path": "p01_p05_alignment/evidence.json",
+            "sha256": "750232d4f0eb944c1bf696591d3c3aa5aae5bf71560d7506c6154118612f6b16",
+            "sections": [
+              "contour",
+              "contour_negative"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_alignment/EXPERIENCE.md",
+              "sha256": "22fb571b3004120506695ae7b5240520bbac1856ded66892994ac02a41f4ec7b"
+            }
+          },
+          {
+            "candidate": "p01.explicit_epoch_resynthesis",
+            "path": "p01_p05_extended/evidence.json",
+            "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a",
+            "sections": [
+              "rows/epochs",
+              "negative/epoch_wrong_marks_rmse"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_extended/EXPERIENCE.md",
+              "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+            }
+          },
+          {
+            "candidate": "p01.periodic_granular_pitch",
+            "path": "p01_p04_events/evidence.json",
+            "sha256": "496bdfe02d0bcfb211ab07eb861f5d5d66dca5544d9a240ad6d10fa2f0127572",
+            "sections": [
+              "pitch",
+              "optimization"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p04_events/EXPERIENCE.md",
+              "sha256": "fa3c1c6bc11e295fb6f023c45d389f7272297c18f61eb90dbf547c1ac5cc5870"
+            }
+          },
+          {
+            "candidate": "p01.inverse_explicit_tremolo",
+            "path": "p01_p05_render_support/evidence.json",
+            "sha256": "eea8f430b838f99ae8058685b6f3e2a40d4cd74ccde6439a6805a9f59faf37ce",
+            "sections": [
+              "tremolo",
+              "negative/wrong_tremolo_rmse",
+              "composition"
+            ],
+            "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment",
+            "experience": {
+              "path": "p01_p05_render_support/EXPERIENCE.md",
+              "sha256": "f1205af119b093c74019c972b32a465fa4abbfcb60bda3451ad5f56fcb769260"
+            }
+          }
+        ],
+        "qualification": "SYNTHETIC_OR_HISTORICAL_ENGINEERING_ONLY",
+        "execution_authority": false
+      }
+    ],
+    "added_since_baseline_in_unit": [],
+    "ordering": "lexical_not_quality_rank",
+    "facts_scope": "caller assertions only; unknown omitted, not independently verified; advisory checks for the stated use, not preconditions for every observation or authorized research",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "semantic_scope": "Curated use-family triage for all same-unit pairs; no exhaustive mathematical or cross-unit equivalence proof.",
+    "feedback_scope": "SCOPED_LOCAL_SYNTHETIC_FEEDBACK_ONLY"
+  }
+}

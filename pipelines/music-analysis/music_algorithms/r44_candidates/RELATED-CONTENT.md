@@ -72,3 +72,6 @@ Batch 30 extends association coverage to 148/148, with 20 new explicit test/evid
 ## Batch 31
 
 Batch 31 extends the existing association manifest to 168/168, snapshot parent `d022f8fb17aebff88560e48448703059dc234fe6`. All 20 new entries include exact source signatures, representative direct tests, raw per-route and negative evidence selectors, experience and external runtime pins where applicable; original batch19 historical blob snapshot unchanged. Alternatives share a unit, not guaranteed substitutability. Composition PCHIP→sample limiter and FFT magnitude kernel optimization are independently scoped.
+
+
+FOCUSED-01 round 1: `p01_p05_focused/` contains 20 additional bounded candidates (14 renders, 6 observation/target helpers), exact controls, matched composition, EX-QUERY.json, and P06-INHERITANCE.json (read-only historical locators, not new P06 credit). `EXPERIENCE.md` records constraints and failures. New total 188; original EX 168 baseline remains immutable and reports additions. Use case-specific bounds; no production or real-song authority.

@@ -353,3 +353,6 @@ Use `python experience/experience_successor.py query <unit> --candidate <id> --f
 ## R4.4 focused implementation plan (Owner-approved work guidance)
 
 Follow [FOCUSED-01](../../../../docs/architecture/v020/v02/r4.4/ALGORITHM-IMPLEMENTATION-PLAN.md) and its JSON companion for subsequent batches: reconcile P06 historical scope, prioritize high-value professional routes, then demand-driven options. Use EX successor before implementation. The 200–220 scale is guidance only, not a quota; reuse and genuine distinctness take priority. Existing admission, evidence and DAG boundaries remain unchanged.
+
+
+FOCUSED-01 round 1: `p01_p05_focused/` contains 20 additional bounded candidates (14 renders, 6 observation/target helpers), exact controls, matched composition, EX-QUERY.json, and P06-INHERITANCE.json (read-only historical locators, not new P06 credit). `EXPERIENCE.md` records constraints and failures. New total 188; original EX 168 baseline remains immutable and reports additions. Use case-specific bounds; no production or real-song authority.

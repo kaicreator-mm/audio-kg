@@ -4963,6 +4963,628 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.voicing_hysteresis",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.voicing_hysteresis",
+      "parameter_bounds": {
+        "confidence": "external frame vector [0,1]",
+        "enter": [
+          0.5,
+          1
+        ],
+        "leave": [
+          0,
+          0.8
+        ],
+        "hop": [
+          120,
+          960
+        ],
+        "min_frames": [
+          1,
+          10
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "OBSERVED copy, no audio edit",
+      "comparator": "single threshold vs two-state threshold; supplied run boundaries",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/voicing_hysteresis and negative/voicing_hysteresis",
+      "limitations": "Caller confidence unbound; false high confidence gives false run. No F0 inference.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p01.note_drift_target",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.note_drift_target",
+      "parameter_bounds": {
+        "cents": "11–1000 values ±2400",
+        "score_cents": "matched track",
+        "window": "odd 5–101",
+        "max_correction": [
+          0,
+          200
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "OBSERVED copy, no audio edit",
+      "comparator": "known drift+short modulation target",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/note_drift_target and negative/note_drift_target",
+      "limitations": "Target proposal only; wrong score harms, short runs unchanged; edge smoothing.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p01.chirp_correct",
+      "unit": "vocal.pitch.correct",
+      "lane": "P01",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.chirp_correct",
+      "parameter_bounds": {
+        "span_frames": [
+          4800,
+          96000
+        ],
+        "source_hz": [
+          70,
+          700
+        ],
+        "target_hz": [
+          70,
+          700
+        ],
+        "track_points": [
+          2,
+          64
+        ],
+        "change_cents": [
+          -300,
+          300
+        ],
+        "harmonics": [
+          1,
+          8
+        ],
+        "fade": [
+          120,
+          960
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "same voiced-span bypass and analytic target",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/chirp_correct and negative/chirp_correct",
+      "limitations": "Explicit model; mixed harmonics/noise may refuse; boundary fade differs from target, no general singing inference.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p01.epoch_check",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.epoch_check",
+      "parameter_bounds": {
+        "epochs": "3–5000 ordered in-range integers",
+        "expected_hz": [
+          70,
+          700
+        ],
+        "tolerance": [
+          0.03,
+          0.4
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "OBSERVED copy, no audio edit",
+      "comparator": "known anomalous interval and wrong coherent track",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/epoch_check and negative/epoch_check",
+      "limitations": "Consistency only; wrong but consistent marks pass.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.lpc_residual_recolor",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.lpc_residual_recolor",
+      "parameter_bounds": {
+        "source_ar": "monic order 1–12 poles <.985",
+        "target_ar": "same contract, independent order"
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "known source/target causal filters and bypass",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/lpc_residual_recolor and negative/lpc_residual_recolor",
+      "limitations": "Known AR model, wrong source damages; zero startup state; no identity claim.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.harmonic_filter_compensation",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.harmonic_filter_compensation",
+      "parameter_bounds": {
+        "source_hz": [
+          70,
+          700
+        ],
+        "target_hz": [
+          70,
+          700
+        ],
+        "ar": "stable monic order 1–12",
+        "harmonics": [
+          2,
+          10
+        ],
+        "max_db": [
+          1,
+          18
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "analytic H(k*f) envelope and bypass",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/harmonic_filter_compensation and negative/harmonic_filter_compensation",
+      "limitations": "Stationary shifted harmonics, explicit filter model; no general formant truth; wrong model.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.varying_ar_recolor",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.varying_ar_recolor",
+      "parameter_bounds": {
+        "source_rows": "2–64 rows, order 1–6, L1 <=.9",
+        "target_rows": "same shape, L1 <=.9"
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "same model inverse roundtrip, wrong direction",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/varying_ar_recolor and negative/varying_ar_recolor",
+      "limitations": "Conservative contraction limits resonance strength; model must match; zero history.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.cepstral_distance_track",
+      "unit": "vocal.timbre.observe",
+      "lane": "P02",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.cepstral_distance_track",
+      "parameter_bounds": {
+        "reference": "aligned same-length mono",
+        "frame": [
+          512,
+          4096
+        ],
+        "coefficients": [
+          4,
+          32
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "OBSERVED copy, no audio edit",
+      "comparator": "identical and filtered matched reference",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/cepstral_distance_track and negative/cepstral_distance_track",
+      "limitations": "Distance not phonetic identity; clock mismatch changes local score.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.transient_move",
+      "unit": "vocal.timing.transient",
+      "lane": "P03",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.transient_move",
+      "parameter_bounds": {
+        "event_frames": [
+          32,
+          12000
+        ],
+        "destination": "interior disjoint exact-zero span"
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "exact target relocation, occupied-destination refusal",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/transient_move and negative/transient_move",
+      "limitations": "Exact-zero surroundings only; moving event changes coordinates, not inferred onset.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.lag_join",
+      "unit": "vocal.timing.transient",
+      "lane": "P03",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.lag_join",
+      "parameter_bounds": {
+        "cut": "interior with bounded context",
+        "guide": "explicit matched overlap [-1,1]",
+        "overlap": [
+          120,
+          1920
+        ],
+        "max_lag": "1–overlap/2"
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "explicit shifted guide; same-law lag kernel comparator",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/lag_join and negative/lag_join",
+      "limitations": "Guide dependence, periodic ambiguity, seam continuity unproven; no global shift.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.transient_reset_pv",
+      "unit": "vocal.timing.transient",
+      "lane": "P03",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.transient_reset_pv",
+      "parameter_bounds": {
+        "span_frames": [
+          8192,
+          96000
+        ],
+        "stretch": [
+          0.8,
+          1.2
+        ],
+        "reset_frames": "0–64 valid integer STFT frame indices"
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "same input PV without reset; occupied destination refusal",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/transient_reset_pv and negative/transient_reset_pv",
+      "limitations": "Comparison candidate: no reset superiority/pitch/transient protection proof; exact length not alignment, tail adjustment; expansion must be silence.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.monotone_anchor_map",
+      "unit": "vocal.timing.observe",
+      "lane": "P03",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.monotone_anchor_map",
+      "parameter_bounds": {
+        "anchors": "3–64 strict ordered in-range pairs",
+        "queries": "1–2000 inside anchors",
+        "sampled_slope": [
+          0.25,
+          4
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "OBSERVED copy, no audio edit",
+      "comparator": "exact anchors and extreme local slope refusal",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/monotone_anchor_map and negative/monotone_anchor_map",
+      "limitations": "Map only; supplied anchors unverified, derivative sampled not exact global bound.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.compound_defect_evidence",
+      "unit": "audio.defect.detect",
+      "lane": "P05",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.compound_defect_evidence",
+      "parameter_bounds": {
+        "plateau": [
+          0.2,
+          0.99
+        ],
+        "impulse": [
+          0.05,
+          1
+        ],
+        "zero_min": [
+          4,
+          480
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "OBSERVED copy, no audio edit",
+      "comparator": "known plateau, click, dropout; intentional pause control",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/compound_defect_evidence and negative/compound_defect_evidence",
+      "limitations": "Read-only union of acoustic proposals; intentional silence/attack misclassification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.matrix_pencil_gap",
+      "unit": "audio.spectral.repair",
+      "lane": "P05",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.matrix_pencil_gap",
+      "parameter_bounds": {
+        "gap_frames": [
+          1,
+          256
+        ],
+        "context": [
+          64,
+          512
+        ],
+        "rank": [
+          2,
+          12
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "known two-tone gap, changed right context",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/matrix_pencil_gap and negative/matrix_pencil_gap",
+      "limitations": "Periodic mode model only, right context mismatch refusal, hidden gap content unknown.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.protected_spectral_subtract",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.protected_spectral_subtract",
+      "parameter_bounds": {
+        "reference": "mono noise-only hypothesis",
+        "protected": "exact bool PCM mask",
+        "amount": [
+          0.1,
+          2
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "same mixed waveform and protected-mask target, wrong reference",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/protected_spectral_subtract and negative/protected_spectral_subtract",
+      "limitations": "Protected PCM retained; transition region blends, contaminated reference harms wanted tone.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.robust_poly_gap",
+      "unit": "audio.declick",
+      "lane": "P05",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.robust_poly_gap",
+      "parameter_bounds": {
+        "gap_frames": [
+          1,
+          64
+        ],
+        "context": [
+          8,
+          64
+        ],
+        "degree": [
+          1,
+          3
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "known low frequency gap with contaminated shoulder vs bypass",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/robust_poly_gap and negative/robust_poly_gap",
+      "limitations": "Smooth local model; high frequency and intended hidden content can be damaged; no detection.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.regularized_band_match",
+      "unit": "vocal.eq.reference",
+      "lane": "P04",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.regularized_band_match",
+      "parameter_bounds": {
+        "reference": "same-length aligned target",
+        "edges": "1–5 ordered 80–12000 Hz",
+        "ridge": [
+          1e-06,
+          0.1
+        ],
+        "max_db": [
+          1,
+          12
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "known two-band target and bypass",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/regularized_band_match and negative/regularized_band_match",
+      "limitations": "Same-reference fit only, rectangular band ringing and circular boundary; no held-out generalization.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.crest_target",
+      "unit": "vocal.dynamics.saturate",
+      "lane": "P04",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.crest_target",
+      "parameter_bounds": {
+        "target_db": [
+          2,
+          15
+        ],
+        "max_drive": [
+          1,
+          8
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "normalized RMS tanh search vs unprocessed crest",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/crest_target and negative/crest_target",
+      "limitations": "Nonlinear coloration, discrete search, crest proxy not truepeak or mastering quality.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.weighted_span_level",
+      "unit": "audio.level.normalize",
+      "lane": "P04",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.weighted_span_level",
+      "parameter_bounds": {
+        "spans": "1–32 ordered disjoint spans >=120 frames",
+        "target_db": [
+          -60,
+          -6
+        ],
+        "weights": [
+          0.01,
+          10
+        ],
+        "max_db": [
+          1,
+          18
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "explicit weighted region dB least-squares vs zero gain",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/weighted_span_level and negative/weighted_span_level",
+      "limitations": "Global RMS gain, conflicting regional objectives; not LUFS, downstream peak required.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.paired_fir_transfer",
+      "unit": "vocal.eq.reference",
+      "lane": "P04",
+      "folder": "p01_p05_focused",
+      "source": "p01_p05_focused/focused.py",
+      "source_sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3",
+      "python_entrypoint": "focused.paired_fir_transfer",
+      "parameter_bounds": {
+        "reference": "same-length matched target",
+        "calibration": "explicit >=1024 frames",
+        "validation": "disjoint >=1024 frames",
+        "taps": [
+          2,
+          32
+        ],
+        "ridge": [
+          1e-08,
+          0.01
+        ]
+      },
+      "input": "mono float32 normalized 48k; .25–10s; explicit metadata/reference per bounds",
+      "output_geometry": "same frame count; abstain exact copy; explicit support as documented",
+      "comparator": "known causal FIR target and contradicted validation",
+      "synthetic_observation": "Measured positive and negative controls: evidence.json rows/paired_fir_transfer and negative/paired_fir_transfer",
+      "limitations": "Held-out correlation/residual safeguards limited to supplied target; target provenance unverified, filter can modify entire span.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
