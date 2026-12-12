@@ -47,3 +47,5 @@ Batch 11 adds three isolated candidates: `p01/observed_notes.py` (YIN-style obse
 Batch 12 adds five P05 diagnostic/repair primitives in `p05_repair/repair.py`, with independently callable functions, fixed synthetic benchmark and original full-buffer comparator. See `p05_repair/EXPERIENCE.md`, `evidence.json`, `TESTS.txt`. Cumulative 23 isolated candidates, not registered ACUs or C02 independent replay.
 
 Batch 13: five additional P05 routes in `p05_alternatives/`: robust curvature evidence, noise-profile ratio gate, local quadratic declip, Hermite gap interpolation and two-sided complex AR spectral inpaint. 28 isolated candidate entries; no actual-use authority. See `p05_alternatives/EXPERIENCE.md`.
+
+Batch 14 adds `p01_p04_diverse/` five callable alternatives: harmonic modulation, all-pole LPC warp, locked PV, minimum-phase FIR and causal dynamic EQ. 33 isolated candidates. See the local benchmark, evidence and experience; no P06 extension or formal admission.

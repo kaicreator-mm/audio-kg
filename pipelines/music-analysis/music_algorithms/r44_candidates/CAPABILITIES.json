@@ -899,6 +899,176 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.harmonic_expression",
+      "unit": "vocal.pitch.expression",
+      "lane": "P01",
+      "folder": "p01_p04_diverse",
+      "source": "p01_p04_diverse/diverse.py",
+      "source_sha256": "6cb85323d5410f492092c4b38749700bcd97bf295073b62b79e1b09c21bde432",
+      "python_entrypoint": "diverse.harmonic_expression",
+      "parameter_bounds": {
+        "f0_hz": [
+          100,
+          300
+        ],
+        "depth_cents": [
+          -30,
+          30
+        ],
+        "rate_hz": [
+          3,
+          7
+        ],
+        "harmonics": [
+          1,
+          8
+        ]
+      },
+      "input": "mono normalized float32 48k; 0.5–10s",
+      "output_geometry": "same frames; neutral/abstain exact copy",
+      "comparator": "existing monocomponent Hilbert; no matched historical replay",
+      "synthetic_observation": "9 harmonic observations max depth error .001414 cents",
+      "limitations": "Explicit stationary F0, 1–10s active; residual guard, not arbitrary singing modulation or F0 inference.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p04_diverse/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.lpc_formant_warp",
+      "unit": "vocal.formant.control",
+      "lane": "P02",
+      "folder": "p01_p04_diverse",
+      "source": "p01_p04_diverse/diverse.py",
+      "source_sha256": "6cb85323d5410f492092c4b38749700bcd97bf295073b62b79e1b09c21bde432",
+      "python_entrypoint": "diverse.lpc_formant_warp",
+      "parameter_bounds": {
+        "f0_hz": [
+          80,
+          300
+        ],
+        "ratio": [
+          0.9,
+          1.1
+        ],
+        "order": [
+          16,
+          24,
+          32
+        ]
+      },
+      "input": "mono normalized float32 48k; 0.5–10s",
+      "output_geometry": "same frames; neutral/abstain exact copy",
+      "comparator": "existing cepstral warp distinct; historical LPC not replayed",
+      "synthetic_observation": "6/6 synthetic centroid direction",
+      "limitations": "Not individual formant truth; global noncausal EQ, stationary periodicity and stability guards.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p04_diverse/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.locked_phase_vocoder",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p01_p04_diverse",
+      "source": "p01_p04_diverse/diverse.py",
+      "source_sha256": "6cb85323d5410f492092c4b38749700bcd97bf295073b62b79e1b09c21bde432",
+      "python_entrypoint": "diverse.locked_phase_vocoder",
+      "parameter_bounds": {
+        "stretch": [
+          0.8,
+          1.25
+        ]
+      },
+      "input": "mono normalized float32 48k; 0.5–10s",
+      "output_geometry": "round(n*stretch) on success; original geometry on abstention",
+      "comparator": "exact sibling uniform phase vocoder",
+      "synthetic_observation": "6/6 duration and FFT peak preservation; impulse offset +64 both",
+      "limitations": "No transient guarantee; spectral peak tracking discontinuity, no audible quality or streaming claim.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p04_diverse/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.minimum_phase_eq",
+      "unit": "vocal.eq.parametric",
+      "lane": "P04",
+      "folder": "p01_p04_diverse",
+      "source": "p01_p04_diverse/diverse.py",
+      "source_sha256": "6cb85323d5410f492092c4b38749700bcd97bf295073b62b79e1b09c21bde432",
+      "python_entrypoint": "diverse.minimum_phase_eq",
+      "parameter_bounds": {
+        "hz": [
+          250,
+          12000
+        ],
+        "q": [
+          0.4,
+          4
+        ],
+        "gain_db": [
+          -12,
+          12
+        ]
+      },
+      "input": "mono normalized float32 48k; 0.5–10s",
+      "output_geometry": "same frames; neutral/abstain exact copy",
+      "comparator": "exact sibling linear-phase FIR single-band",
+      "synthetic_observation": "6/6 center error <=2e-7 dB; single impulse pre-peak 2.15e-17",
+      "limitations": "Single band, phase distortion, post-ringing, zero-state; response guard; not novel vs IIR or streaming qualified.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p04_diverse/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.causal_dynamic_eq",
+      "unit": "vocal.eq.dynamic",
+      "lane": "P04",
+      "folder": "p01_p04_diverse",
+      "source": "p01_p04_diverse/diverse.py",
+      "source_sha256": "6cb85323d5410f492092c4b38749700bcd97bf295073b62b79e1b09c21bde432",
+      "python_entrypoint": "diverse.causal_dynamic_eq",
+      "parameter_bounds": {
+        "center_hz": [
+          500,
+          8000
+        ],
+        "width_oct": [
+          0.5,
+          2
+        ],
+        "threshold_db": [
+          -60,
+          -6
+        ],
+        "ratio": [
+          1,
+          10
+        ],
+        "max_cut_db": [
+          0,
+          18
+        ]
+      },
+      "input": "mono normalized float32 48k; 0.5–10s",
+      "output_geometry": "same frames; neutral/abstain exact copy",
+      "comparator": "bypass steady tones; historical dynamic EQ not replayed",
+      "synthetic_observation": "3 target cuts 11.972–11.9999 dB",
+      "limitations": "Adjacent band gain +.13734 dB observed; no samplewise attenuation, streaming state, truepeak or natural quality guarantee.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p04_diverse/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

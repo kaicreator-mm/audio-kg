@@ -220,3 +220,19 @@ print(indices, r.status, r.reason)
 ```
 
 See `p05_alternatives/EXPERIENCE.md` for limitations and negative controls. No historical C02 independent replay, no actual-use permission.
+
+## Batch 14 route selection (synthetic example only)
+
+From `p01_p04_diverse/`:
+```python
+import numpy as np
+from diverse import harmonic_expression, lpc_formant_warp, locked_phase_vocoder, minimum_phase_eq, causal_dynamic_eq
+x = (0.2*np.sin(2*np.pi*200*np.arange(96000)/48000)).astype(np.float32)
+r = harmonic_expression(x,200,20,5,1)
+s = lpc_formant_warp(x,200,1.05)
+t = locked_phase_vocoder(x,1.1)
+u = minimum_phase_eq(x,1000,1,3)
+v = causal_dynamic_eq(x,1000,1,-24,4)
+print([a.status for a in (r,s,t,u,v)])
+```
+Explicit harmonic F0 only, LPC global envelope only, locked PV not transient-safe, minimum phase not phase-linear, causal dynamic EQ may boost adjacent frequencies. Always check result status and geometry. Independent qualification and actual-use authority are unchanged; do not run these on real source audio without admission.
