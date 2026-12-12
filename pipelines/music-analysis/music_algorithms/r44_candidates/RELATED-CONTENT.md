@@ -42,3 +42,7 @@ Five new records include signatures, explicit representative tests, evidence sel
 ## Batch 23 extension (73 candidates)
 
 Five new associations with explicit signatures, source/test/experience and evidence pointers, alternatives and composition boundaries. `test_render_support.py` exercises explicit inverse tremolo → baseline subtraction, source-free known calibration and modulation; tests check actual output RMSE. Crossfade refusal returns left only; do not interpret as joined output. Sample limiting is not true peak. All previous algorithm/evidence assets retained; see `p01_p05_render_support/EXPERIENCE.md` and bounded batch logs. No natural quality, active registry or required-unit closure.
+
+## Batch 24
+
+Batch 24: five added association records, 78 total; source signature, evidence selectors, replay and alternative links generated. Composition Haar reference shrink → explicit clock resample checks intermediate error and final duration/frequency, not same-clock final waveform error. See `p01_p05_adaptive/EXPERIENCE.md`; all previous algorithm/evidence assets preserved.

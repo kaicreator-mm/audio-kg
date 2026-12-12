@@ -2227,6 +2227,153 @@
       "comparator": "generator clean and bypass",
       "synthetic_observation": "three offset drift scales RMSE .01478–.04435 -> .000104–.000313",
       "limitations": "Desired constant component removed if wrong annotation; nonlinear drift not qualified."
+    },
+    {
+      "id": "p01.vibrato_track_observe",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_adaptive",
+      "source": "p01_p05_adaptive/adaptive.py",
+      "source_sha256": "9dc13dff810637b0cf519eeccc994a11ad22c64db52fec6a62b9c523b589c0b8",
+      "python_entrypoint": "adaptive.vibrato_observe",
+      "parameter_bounds": {
+        "f0_hz": "aligned explicit caller track 0–1000Hz",
+        "confidence": "aligned [0,1]",
+        "hop_frames": [
+          240,
+          960
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono with explicit F0/confidence track",
+      "output_geometry": "PCM exact, read-only observation or refusal",
+      "comparator": "generator track and linear trend residual",
+      "synthetic_observation": "3/3 grid-aligned 3.5/5/7.5Hz rate and 15/30/50c depth recovered",
+      "limitations": "Does not verify F0 against waveform; wrong track may be accepted; evolving vibrato unqualified.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_adaptive/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.clock_drift_resample",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p01_p05_adaptive",
+      "source": "p01_p05_adaptive/adaptive.py",
+      "source_sha256": "9dc13dff810637b0cf519eeccc994a11ad22c64db52fec6a62b9c523b589c0b8",
+      "python_entrypoint": "adaptive.clock_drift_resample",
+      "parameter_bounds": {
+        "ppm": [
+          -5000,
+          5000
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, known source clock error",
+      "output_geometry": "round(N/(1+ppm*1e-6)); original on refusal; output coordinate remap",
+      "comparator": "generator tone/target duration",
+      "synthetic_observation": "3/3 exact target lengths; max FFT-bin frequency error .00421Hz",
+      "limitations": "Not drift estimator, bounded denominator refuses small drift; changes pitch, edge coloration.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_adaptive/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.bass_stereo_width",
+      "unit": "audio.stereo.width",
+      "lane": "P04",
+      "folder": "p01_p05_adaptive",
+      "source": "p01_p05_adaptive/adaptive.py",
+      "source_sha256": "9dc13dff810637b0cf519eeccc994a11ad22c64db52fec6a62b9c523b589c0b8",
+      "python_entrypoint": "adaptive.bass_stereo_width",
+      "parameter_bounds": {
+        "width": [
+          0,
+          1.5
+        ],
+        "crossover_hz": [
+          100,
+          400
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; stereo",
+      "output_geometry": "same length, centered FIR, mid preserved within float32 precision",
+      "comparator": "same-input bypass and mid/side projection",
+      "synthetic_observation": "3 widths, mid max error 2.98e-8, high side change <.000003dB",
+      "limitations": "Wanted antiphase bass lost; centered support and range refusal.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_adaptive/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.hysteresis_gate",
+      "unit": "vocal.dynamics.expand",
+      "lane": "P04",
+      "folder": "p01_p05_adaptive",
+      "source": "p01_p05_adaptive/adaptive.py",
+      "source_sha256": "9dc13dff810637b0cf519eeccc994a11ad22c64db52fec6a62b9c523b589c0b8",
+      "python_entrypoint": "adaptive.hysteresis_gate",
+      "parameter_bounds": {
+        "open_db": [
+          -60,
+          -6
+        ],
+        "close_db": [
+          -80,
+          -6
+        ],
+        "hold_ms": [
+          0,
+          200
+        ],
+        "cut_db": [
+          0,
+          36
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono, close threshold strictly below open",
+      "output_geometry": "same length, 240-frame block detection; smooth gain",
+      "comparator": "bypass and analytic state sequence",
+      "synthetic_observation": "2 quiet tails -18dB, third in hysteresis band unchanged; loud interiors exact RMS",
+      "limitations": "Wanted quiet content attenuated; block lookahead not strict causal; no event classification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_adaptive/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.haar_reference_shrink",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_adaptive",
+      "source": "p01_p05_adaptive/adaptive.py",
+      "source_sha256": "9dc13dff810637b0cf519eeccc994a11ad22c64db52fec6a62b9c523b589c0b8",
+      "python_entrypoint": "adaptive.wavelet_shrink",
+      "parameter_bounds": {
+        "strength": [
+          0,
+          3
+        ],
+        "levels": [
+          1,
+          6
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono and explicit independent noise-only reference",
+      "output_geometry": "same length, decimated Haar, reflect pad and crop",
+      "comparator": "generator clean and bypass",
+      "synthetic_observation": "3 pairs RMSE improvement 6.29–6.36dB",
+      "limitations": "Noise reference contamination harms wanted content; shift variant; not speech separation.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_adaptive/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

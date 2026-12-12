@@ -69,3 +69,7 @@ Batch 21 adds five candidates in `p01_p05_workflow/`: note-run proposals, octave
 Batch 22 adds five candidates in `p01_p05_editing/`: explicit octave-continuity hypothesis path, crossfade deletion, stereo RMS balance, oversampled soft saturation and caller-known narrowband notch. 68 candidates and complete 68-route association records. Crossfade changes coordinates; saturation and stereo balance are support units, not required-unit closure. See local tests, evidence and experience; four bounded runner groups. No active registry or actual-source admission.
 
 Batch 23 adds `p01_p05_render_support/`: explicit inverse tremolo, smoothed reference EQ, correlation-normalized clip join, linked sample-peak limit, calibrated baseline correction; 73 source-free candidate records. See associated evidence and experience; no new ACU or authority.
+
+## Batch 24
+
+Batch 24 adds five bounded candidates in `p01_p05_adaptive/`, with 78 total associations. See local EXPERIENCE.md and evidence.json.
