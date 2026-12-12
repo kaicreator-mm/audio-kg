@@ -1,4 +1,4 @@
-"""Build the frozen, read-only association manifest for the 83 candidates.
+"""Build the frozen, read-only association manifest for the 98 candidates.
 No algorithm invocation, dynamic imports, network or execution admission.
 """
 import ast, hashlib, json
@@ -93,8 +93,22 @@ p01.robust_pitch_drift|test_context.py|test_drift|drift,negative/unrelated_track
 p03.banded_feature_dtw|test_context.py|test_dtw|dtw,negative/unrelated_features,optimization
 p04.explicit_gain_automation|test_context.py|test_gain|gain,negative/gain_overflow,composition
 p05.repeated_donor_gap|test_context.py|test_gap|gap,negative/hidden_content_rmse,composition
-p05.lower_quantile_denoise|test_context.py|test_noise|denoise,negative/continuous_tone_cut_db'''
+p05.lower_quantile_denoise|test_context.py|test_noise|denoise,negative/continuous_tone_cut_db
+p01.cepstral_f0_observe|test_spatial.py|test_cepstrum|cepstrum,negative/missing_odd_partials,negative/cepstrum_sparse
+p02.explicit_harmonic_gain|test_spatial.py|test_harmonic_gain|harmonic,negative/unstable_harmonic
+p03.causal_allpass_delay|test_spatial.py|test_allpass|allpass
+p03.rms_envelope_lag|test_spatial.py|test_envelope|envelope,negative/flat_envelope
+p04.equal_power_pan|test_spatial.py|test_pan|pan,negative/center_mono_sum_gain_db
+p04.explicit_polarity_invert|test_spatial.py|test_polarity|polarity,negative/wrong_polarity_mono_rms
+p04.complementary_shelf|test_spatial.py|test_shelf|shelf
+p04.mid_side_block_compress|test_spatial.py|test_ms|ms,optimization,composition
+p05.stereo_covariance_denoise|test_spatial.py|test_covariance|covariance,negative/contaminated_reference_output_rms,composition
+p05.explicit_median_click|test_spatial.py|test_median|median,negative/median_high_frequency_refusal,negative/wrong_mask_change'''
 POLICY={
+'vocal.timbre.harmonic_gain':('Caller-selected stationary harmonics and gains only; no automatic timbre inference.','After verified F0; compare harmonic magnitudes and residual, protect changing content.'),
+'audio.stereo.pan':('Explicit equal-power mono panning; no inferred placement.','Before stereo dynamics; recheck geometry, downmix and peak.'),
+'audio.stereo.polarity':('Explicit selected channel sign flip; not polarity detection.','Before stereo covariance or downmix; verify source intent and mono compatibility.'),
+'audio.eq.shelf':('Asymptotic shelf magnitude target; causal phase response, not peaking EQ.','Before final peak check; measure frequency response and edge state.'),
 'audio.level.automation':('Explicit gain knots only; not loudness or limiting.','After coordinate remapping; recheck output range and final peak.'),
 'vocal.expression.level':('Explicit known amplitude modulation law only; not pitch or inferred expression.','Before gain processing; compare intended envelope and recheck output peak.'),
 'audio.limit.samplepeak':('Linked sample peak ceiling only, not true peak.','Near final output; independently measure representation and intersample peak, preserve transient intent.'),
@@ -151,9 +165,9 @@ def build():
         if ident=='p03.anchored_phase_vocoder':dependencies.append(ref(ROOT/'p02_p03/algorithms.py'))
         if ident=='p03.anchored_wsola':dependencies.extend(ref(ROOT/p) for p in ('p03_anchored_pv/anchored_pv.py','p02_p03/algorithms.py')) # benchmark comparison, not renderer dependency
         if ident in ('p01.context_note_correction','p01.observed_key_correction'):dependencies.extend(ref(folder/p) for p in ('pitch.py','p02_p03_reused.py'))
-        if ident=='p03.banded_feature_dtw':dependencies.append(ref(folder/'baseline_preopt.py'))
+        if ident in ('p03.banded_feature_dtw','p04.mid_side_block_compress'):dependencies.append(ref(folder/'baseline_preopt.py'))
         deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
         rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
-    assert len(rows)==len(by)==88 and {r['id'] for r in rows}==set(by)
-    return {'format':'audio-kg-r44-associations/1','source_head':'0509e06c88b7c97fd03cdb7dd5c9c33bafa6df6a','scope':'88 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+    assert len(rows)==len(by)==98 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'4a1beff440c09f0b894388b04d06f8370b6719cd','scope':'98 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))

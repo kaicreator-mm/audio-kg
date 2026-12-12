@@ -54,3 +54,7 @@ All five new routes have exact associations, representative direct-call tests, e
 ## Batch 26
 
 Batch 26: five additional associated routes, 88 total. Donor gap → gain automation compares final clean gained target, not unchanged final outside PCM; DTW and drift observations do not authorize edits. Baseline DTW comparator pinned; evidence, exact representative test and runtime links generated. See `p01_p05_context/EXPERIENCE.md` and batch26 logs.
+
+## Batch 27 (98 candidates)
+
+Ten new route-specific associations; exact test commands, evidence selectors, dependencies, source and experience hashes, same-unit alternatives and composition boundaries. Stereo covariance denoise → Mid-Side compression tested on ideal synthetic common/side signals with a clean compressed comparator. Panning, polarity and shelf are support units; two observations do not authorize edits. The original scalar block gain comparator is pinned. Five bounded runner batches now cover all 29 algorithm suites and catalog/related/composition checks. No change to prior algorithm/evidence assets or admission.

@@ -79,3 +79,7 @@ Batch 25 extends the isolated pool to 83 candidates: cepstral reference shape, p
 ## Batch 26
 
 Batch 26: 88 offline candidates; see `p01_p05_context/EXPERIENCE.md` for robust supplied-track drift, bounded feature DTW, explicit gain automation, repeated donor gap and lower-quantile denoise. Use `related <id>` for replay and contracts.
+
+## Batch 27
+
+Ten additional bounded primitives in `p01_p05_spatial/`, 98 candidates and 98 associations. Two observations, eight processing operations; no mandatory closure credit. Run `run_tests.py --batch 1` through `--batch 5`; representative replay supports the same five groups. See local experience and raw benchmark, including stereo reference contamination, downmix and nonconstant allpass phase delay.

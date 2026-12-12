@@ -2696,6 +2696,295 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.cepstral_f0_observe",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_spatial",
+      "source": "p01_p05_spatial/spatial.py",
+      "source_sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1",
+      "python_entrypoint": "spatial.cepstral_f0",
+      "parameter_bounds": {
+        "low_hz": [
+          60,
+          200
+        ],
+        "high_hz": [
+          250,
+          800
+        ],
+        "min_prominence": [
+          2,
+          20
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono stationary harmonic span",
+      "output_geometry": "PCM exact, central period estimate",
+      "comparator": "known synthetic F0; sparse tone refusal",
+      "synthetic_observation": "3 stacks max error .619Hz",
+      "limitations": "Even-only partials may yield octave error; only central window.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_spatial/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.explicit_harmonic_gain",
+      "unit": "vocal.timbre.harmonic_gain",
+      "lane": "P02",
+      "folder": "p01_p05_spatial",
+      "source": "p01_p05_spatial/spatial.py",
+      "source_sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1",
+      "python_entrypoint": "spatial.harmonic_gain",
+      "parameter_bounds": {
+        "f0_hz": [
+          80,
+          500
+        ],
+        "gains_db": [
+          -12,
+          6
+        ],
+        "harmonics": [
+          1,
+          12
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono stationary explicit F0 and gains",
+      "output_geometry": "same length; additive harmonic correction",
+      "comparator": "analytic per-harmonic gain",
+      "synthetic_observation": "3 stacks max gain error <5e-8dB",
+      "limitations": "Endpoint fit may miss changes in middle; wrong F0/gain can harm.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_spatial/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.causal_allpass_delay",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p01_p05_spatial",
+      "source": "p01_p05_spatial/spatial.py",
+      "source_sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1",
+      "python_entrypoint": "spatial.allpass_delay",
+      "parameter_bounds": {
+        "delay_frames": [
+          0.1,
+          0.9
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono",
+      "output_geometry": "same length zero state; DC delay only",
+      "comparator": "steady sine magnitude/phase",
+      "synthetic_observation": "3 tones magnitude change <2e-7dB",
+      "limitations": "Frequency-dependent phase delay, 8kHz .5367 vs DC .5, startup and tail.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_spatial/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.rms_envelope_lag",
+      "unit": "vocal.timing.observe",
+      "lane": "P03",
+      "folder": "p01_p05_spatial",
+      "source": "p01_p05_spatial/spatial.py",
+      "source_sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1",
+      "python_entrypoint": "spatial.envelope_lag",
+      "parameter_bounds": {
+        "max_lag_blocks": [
+          1,
+          40
+        ],
+        "block_frames": 480
+      },
+      "input": "finite normalized float32 48k .25–10s; mono equal-length related reference",
+      "output_geometry": "PCM exact; signed integer block lag",
+      "comparator": "known shifted envelope; flat control",
+      "synthetic_observation": "3 exact block lags",
+      "limitations": "No phase/source identity; flat or ambiguous envelope refuses.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_spatial/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.equal_power_pan",
+      "unit": "audio.stereo.pan",
+      "lane": "P04",
+      "folder": "p01_p05_spatial",
+      "source": "p01_p05_spatial/spatial.py",
+      "source_sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1",
+      "python_entrypoint": "spatial.equal_power_pan",
+      "parameter_bounds": {
+        "pan": [
+          -1,
+          1
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono",
+      "output_geometry": "same frames, two channels on render",
+      "comparator": "analytic squared-sum",
+      "synthetic_observation": "3 pans power error <=7.45e-9",
+      "limitations": "Center mono sum +3.01dB; explicit downmix and spatial intent.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_spatial/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.explicit_polarity_invert",
+      "unit": "audio.stereo.polarity",
+      "lane": "P04",
+      "folder": "p01_p05_spatial",
+      "source": "p01_p05_spatial/spatial.py",
+      "source_sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1",
+      "python_entrypoint": "spatial.invert_polarity",
+      "parameter_bounds": {
+        "channel": [
+          0,
+          1
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; stereo (frames,2)",
+      "output_geometry": "same frames/channels; explicit sign flip",
+      "comparator": "known antiphase and roundtrip",
+      "synthetic_observation": "3 exact roundtrip cases",
+      "limitations": "Wrong polarity can cancel normal mono signal; no diagnosis.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_spatial/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.complementary_shelf",
+      "unit": "audio.eq.shelf",
+      "lane": "P04",
+      "folder": "p01_p05_spatial",
+      "source": "p01_p05_spatial/spatial.py",
+      "source_sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1",
+      "python_entrypoint": "spatial.complementary_shelf",
+      "parameter_bounds": {
+        "cutoff_hz": [
+          100,
+          8000
+        ],
+        "gain_db": [
+          -12,
+          6
+        ],
+        "side": [
+          "low",
+          "high"
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; mono",
+      "output_geometry": "same length, causal zero state",
+      "comparator": "asymptotic shelf target; protected high tone",
+      "synthetic_observation": "3 cuts at100Hz -2.837 to -10.039dB",
+      "limitations": "Asymptotic target not finite-frequency exact; phase/startup effects.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_spatial/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.mid_side_block_compress",
+      "unit": "vocal.dynamics.compress",
+      "lane": "P04",
+      "folder": "p01_p05_spatial",
+      "source": "p01_p05_spatial/spatial.py",
+      "source_sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1",
+      "python_entrypoint": "spatial.mid_side_compress",
+      "parameter_bounds": {
+        "mid_threshold_db": [
+          -36,
+          -6
+        ],
+        "side_threshold_db": [
+          -36,
+          -6
+        ],
+        "ratio": [
+          1,
+          6
+        ],
+        "block_frames": 480
+      },
+      "input": "finite normalized float32 48k .25–10s; stereo (frames,2)",
+      "output_geometry": "same length, independent block mid/side gains",
+      "comparator": "analytic RMS law; scalar preopt",
+      "synthetic_observation": "3 mid cuts 4.67–8.69dB; low side protected",
+      "limitations": "Image changes, block discontinuities, not limiting.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_spatial/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.stereo_covariance_denoise",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_spatial",
+      "source": "p01_p05_spatial/spatial.py",
+      "source_sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1",
+      "python_entrypoint": "spatial.stereo_covariance_denoise",
+      "parameter_bounds": {
+        "strength": [
+          0,
+          1
+        ]
+      },
+      "input": "finite normalized float32 48k .25–10s; stereo (frames,2); explicit stationary stereo noise-only reference",
+      "output_geometry": "same length and channels; global 2x2 matrix",
+      "comparator": "clean/noisy synthetic orthogonal signals",
+      "synthetic_observation": "3 ideal RMSE 1.11e-9–5.23e-9",
+      "limitations": "Contaminated reference may erase target; global stationarity assumption, not stem separation.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_spatial/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.explicit_median_click",
+      "unit": "audio.declick",
+      "lane": "P05",
+      "folder": "p01_p05_spatial",
+      "source": "p01_p05_spatial/spatial.py",
+      "source_sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1",
+      "python_entrypoint": "spatial.explicit_median_click",
+      "parameter_bounds": {
+        "radius": [
+          3,
+          16
+        ],
+        "span_frames": [
+          1,
+          3
+        ],
+        "max_spans": 128
+      },
+      "input": "finite normalized float32 48k .25–10s; mono explicit nonoverlapping short impulse masks",
+      "output_geometry": "same length; outside mask PCM exact",
+      "comparator": "known injected impulse and clean truth",
+      "synthetic_observation": "3 symmetric zero crossing repairs, outside exact",
+      "limitations": "Wrong masks damage desired content, non-smooth context refuses.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_spatial/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
