@@ -161,3 +161,16 @@ Invalid input raises; `ABSTAIN` rolls back the entire edit, no implicit fallback
 ## P04 explicit breath level target
 
 From `p04_breath_target/`, call `breath_target.render(x, [Event(12000, 24000, -35)], max_cut_db=18)` with caller-authorized event coordinates, where `Event` is imported from `breath_target`. Use for explicit breath-span attenuation when absolute pooled central RMS is useful; this is not automatic breath detection or separation. Inspect each receipt's `cut_db`, `capped` and `input_core_dbfs`. Never boost quiet spans; no actual-use authority. Incorrect spans can suppress desired vocal content. Compare same-input bypass and a fixed cut; preserve cap misses and harm.
+
+### P04 block true-peak candidate (synthetic local only)
+
+```python
+# p04_block_truepeak/
+import numpy as np
+from block_truepeak import render
+x = (0.99*np.sin(2*np.pi*12000*np.arange(48000)/48000+np.pi/4)).astype(np.float32)
+r = render(x, ceiling_dbtp=-2)
+print(r.status, r.reason, r.input_peak, r.candidate_peak)
+```
+
+Choose for offline base-rate gain with a finite 16x output diagnostic, not certified dBTP or streaming. On ABSTAIN the returned original may exceed the threshold: never treat it as limited or publish as successful. `candidate_peak` describes the rejected candidate on ABSTAIN, not the returned audio. Preserve low-level identity, measure neighbor attenuation, verify final representation independently after admitted use. No automatic normalization or fallback.

@@ -522,6 +522,31 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p04.block_truepeak",
+      "unit": "audio.limit.truepeak",
+      "lane": "P04",
+      "folder": "p04_block_truepeak",
+      "source": "p04_block_truepeak/block_truepeak.py",
+      "source_sha256": "4d5dbd47f4eb5d61ad1ecaa4f053abe5e7508e9eece6a2c171524bbbf34d398a",
+      "python_entrypoint": "block_truepeak.render",
+      "parameter_bounds": {
+        "ceiling_dbtp": [
+          -12,
+          0
+        ]
+      },
+      "input": "normalized mono or 1–2 channels float32 48k; 240–480000 frames",
+      "output_geometry": "same frames/channels; IDENTITY/ABSTAIN exact source copy; ABSTAIN may exceed ceiling",
+      "comparator": "sample clip and identical full-buffer meter implementation; not historical C01 replay",
+      "synthetic_observation": "6/6 finite 16x guard passes vs 0/6 sample clipping; exact chunk PCM equivalence",
+      "limitations": "Finite-grid diagnostic, not certified true peak; adjacent quiet attenuation -4.235 dB witness; ABSTAIN is not safe limited output; offline only, no actual DEV or natural quality",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_block_truepeak/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
