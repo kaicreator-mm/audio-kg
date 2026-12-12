@@ -1,10 +1,10 @@
 {
   "format": "audio-kg-r44-associations/1",
-  "source_head": "afda4ad01222ae90819ffbffcb78171855ef1162",
-  "scope": "208 offline candidates; read-only association metadata, no ACU registration",
+  "source_head": "e6a28bc990058161688e19d35908bb4b5f7d10fd",
+  "scope": "228 offline candidates; read-only association metadata, no ACU registration",
   "catalog": {
     "path": "CAPABILITIES.json",
-    "sha256": "69ad07ae75d79991bce6b109150d3baa37be1c14f4204dcb6854ded7207a147b"
+    "sha256": "4f59cd810372cd7ed7d501b2e2f5055233dbfbf2ed9f13a4d6f1c2807aef4ce3"
   },
   "execution_authority": false,
   "candidates": [
@@ -720,7 +720,8 @@
       "limitations": "Centered noncausal WOLA: near-onset pre-attenuation -3.9406 dB, recovery attenuation; no stereo, natural phonetic, truepeak, streaming or cancellation qualification.",
       "alternatives_same_unit": [
         "p04.causal_dynamic_eq",
-        "p04.multiband_sidechain_duck"
+        "p04.multiband_sidechain_duck",
+        "p04.resonance_suppress"
       ],
       "historical_comparator": "historical C01 complementary FIR retained; local idealized static cut not matched mature dynamic comparator",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -1510,7 +1511,8 @@
       "composition_boundary": "Final amplitude-affecting stage; remeasure final representation; abstention is not a safe output.",
       "limitations": "Finite-grid diagnostic, not certified true peak; adjacent quiet attenuation -4.235 dB witness; ABSTAIN is not safe limited output; offline only, no actual DEV or natural quality",
       "alternatives_same_unit": [
-        "p04.uniform_peak_headroom"
+        "p04.uniform_peak_headroom",
+        "p04.oversampled_domain_limit"
       ],
       "historical_comparator": "sample clip and identical full-buffer meter implementation; not historical C01 replay",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -3334,7 +3336,8 @@
       "limitations": "Adjacent band gain +.13734 dB observed; no samplewise attenuation, streaming state, truepeak or natural quality guarantee.",
       "alternatives_same_unit": [
         "p04.spectral_dynamic_eq",
-        "p04.multiband_sidechain_duck"
+        "p04.multiband_sidechain_duck",
+        "p04.resonance_suppress"
       ],
       "historical_comparator": "bypass steady tones; historical dynamic EQ not replayed",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -4202,7 +4205,8 @@
       "composition_boundary": "Final amplitude-affecting stage; remeasure final representation; abstention is not a safe output.",
       "limitations": "Scalar headroom not dynamic limiter; attenuates all audio; not certified ITU/continuous peak; no stereo.",
       "alternatives_same_unit": [
-        "p04.block_truepeak"
+        "p04.block_truepeak",
+        "p04.oversampled_domain_limit"
       ],
       "historical_comparator": "sample clip; independent 16x finite filter diagnostic",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -6301,7 +6305,9 @@
       "usage": "Fast/slow envelope contrast; not an onset classifier.",
       "composition_boundary": "Before final peak check; measure wanted attacks and steady ripple, protect existing anchors.",
       "limitations": "Wanted attacks also affected, zero-state bias, not onset classifier or limiter; boost may refuse.",
-      "alternatives_same_unit": [],
+      "alternatives_same_unit": [
+        "p04.spectral_transient_shape"
+      ],
       "historical_comparator": "same-input bypass on tone onset",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
       "execution_authority": false,
@@ -7345,7 +7351,8 @@
       "composition_boundary": "Near final output; independently measure representation and intersample peak, preserve transient intent.",
       "limitations": "Offline immediate attack to future-window gain; pre-neighbor attenuation; not true peak.",
       "alternatives_same_unit": [
-        "p04.ffmpeg_sample_limit"
+        "p04.ffmpeg_sample_limit",
+        "p04.phase_peak_reduce"
       ],
       "historical_comparator": "bypass; padded window max kernel",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -12618,7 +12625,8 @@
       "limitations": "Wrong reference harms treble; centered filter has pre-support.",
       "alternatives_same_unit": [
         "p04.spectral_dynamic_eq",
-        "p04.causal_dynamic_eq"
+        "p04.causal_dynamic_eq",
+        "p04.resonance_suppress"
       ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -13951,7 +13959,10 @@
       "usage": "Explicit coloration, not reference restoration or formant control.",
       "composition_boundary": "Before final peak check, compare desired tonal balance and edge state.",
       "limitations": "Not selective formant control, wanted low content attenuated, edge state; output overflow refuses.",
-      "alternatives_same_unit": [],
+      "alternatives_same_unit": [
+        "p04.frequency_shift",
+        "p04.ring_mod"
+      ],
       "historical_comparator": "explicit generator truth or same-input bypass; see route evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
       "execution_authority": false,
@@ -16649,7 +16660,8 @@
       "composition_boundary": "Near final output; independently measure representation and intersample peak, preserve transient intent.",
       "limitations": "Lookahead latency option not proof of sample alignment or true peak; nearby content attenuation.",
       "alternatives_same_unit": [
-        "p04.linked_lookahead_sample_limit"
+        "p04.linked_lookahead_sample_limit",
+        "p04.phase_peak_reduce"
       ],
       "historical_comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
@@ -20236,7 +20248,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -20344,7 +20356,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -20460,7 +20472,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -20579,7 +20591,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -20688,7 +20700,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -20801,7 +20813,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -20913,7 +20925,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -21044,7 +21056,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -21171,7 +21183,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -21303,7 +21315,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -21412,7 +21424,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -21530,7 +21542,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -21638,7 +21650,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -21766,7 +21778,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -21877,7 +21889,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -21994,7 +22006,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -22103,7 +22115,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -22216,7 +22228,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -22321,7 +22333,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -22445,7 +22457,7 @@
       },
       "experience": {
         "path": "p04_p05_focused/EXPERIENCE.md",
-        "sha256": "4a2efedc5caa5793b2773107aebe6000b4c3fc9f9c20a31fc08a508628f93c49"
+        "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
       },
       "local_dependency_or_comparator_files": [],
       "runtime_requirements": {
@@ -22466,6 +22478,2147 @@
         "p04.attack_time_fit"
       ],
       "historical_comparator": "Fixed compressor parameters.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.convolution_room",
+      "unit": "vocal.space.reverb",
+      "catalog_entry_sha256": "8c6a26a0efd1e6489efe16a594f4f0ffa340afb2f5996511c5f7a1f9ee01f12b",
+      "signature": "convolution_room(x, ir, wet=0.25)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "ir_frames": [
+          2,
+          48000
+        ],
+        "ir_l1_max": 4,
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_convolution_room",
+        "direct_call_methods": [
+          "test_convolution_room",
+          "test_overflow",
+          "test_combination"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_contract",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_convolution_room"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/convolution_room",
+          "negative/convolution_room",
+          "additional_paired/convolution",
+          "optimization",
+          "composition"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Creative room rendering only, explicit IR or stable algorithmic delays.",
+      "composition_boundary": "Before final dynamics; retain input and document tail crop and gain. Never treat as dereverb.",
+      "limitations": "Explicit IR overlap-add; cropped tail, zero startup, not IR acquisition.",
+      "alternatives_same_unit": [
+        "p04.schroeder_room",
+        "p04.fdn_room"
+      ],
+      "historical_comparator": "Direct linear convolution; multitap overlaps sparse IR.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.schroeder_room",
+      "unit": "vocal.space.reverb",
+      "catalog_entry_sha256": "3fcac99f1ae3708861f3038b247ca5fb598de07ba0382f5e4c0e004fb491556a",
+      "signature": "schroeder_room(x, decay=0.65, wet=0.3)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "decay": [
+          0.1,
+          0.85
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_schroeder_room",
+        "direct_call_methods": [
+          "test_schroeder_room"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_schroeder_room"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/schroeder_room",
+          "negative/schroeder_room"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Creative room rendering only, explicit IR or stable algorithmic delays.",
+      "composition_boundary": "Before final dynamics; retain input and document tail crop and gain. Never treat as dereverb.",
+      "limitations": "Parallel comb and allpass diffusion; finite tail crop, fixed delays and coloration.",
+      "alternatives_same_unit": [
+        "p04.convolution_room",
+        "p04.fdn_room"
+      ],
+      "historical_comparator": "IR and FDN different mechanisms.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.fdn_room",
+      "unit": "vocal.space.reverb",
+      "catalog_entry_sha256": "e2ec4b4419175506f4ea3953fc9c83199ef898d4bb7e299ac3a49d55cf4d912a",
+      "signature": "fdn_room(x, decay=0.65, wet=0.3)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "decay": [
+          0.1,
+          0.85
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_fdn_room",
+        "direct_call_methods": [
+          "test_fdn_room"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_fdn_room"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/fdn_room",
+          "negative/fdn_room"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Creative room rendering only, explicit IR or stable algorithmic delays.",
+      "composition_boundary": "Before final dynamics; retain input and document tail crop and gain. Never treat as dereverb.",
+      "limitations": "Four Hadamard-scattered feedback delays, fixed mono output; crop not complete tail.",
+      "alternatives_same_unit": [
+        "p04.convolution_room",
+        "p04.schroeder_room"
+      ],
+      "historical_comparator": "Parallel comb vs mutually coupled delays.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.chorus",
+      "unit": "audio.space.modulation",
+      "catalog_entry_sha256": "8e0d52c7c7b6c57a36a55da8b191047d878e1ca79d53ffce3a8f58e8a912d69f",
+      "signature": "chorus(x, base_ms=18.0, depth_ms=3.0, rate=0.7, wet=0.35)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "base_ms": [
+          8,
+          35
+        ],
+        "depth_ms": [
+          0.1,
+          7
+        ],
+        "rate": [
+          0.1,
+          5
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_chorus",
+        "direct_call_methods": [
+          "test_chorus"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_chorus"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/chorus",
+          "negative/chorus"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit creative modulation, not natural expression correction.",
+      "composition_boundary": "Before final level/peak; check altered time, pitch and mono intent.",
+      "limitations": "Three feedforward modulated voices, linear interpolation, zero history; pitch/time coloration.",
+      "alternatives_same_unit": [
+        "p04.flanger",
+        "p04.phaser"
+      ],
+      "historical_comparator": "Flanger feedback and fixed delays.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.flanger",
+      "unit": "audio.space.modulation",
+      "catalog_entry_sha256": "c5c8f67dadc01e936957a97f256fd61000ff1f9b8c3463e7e62d38b1f44956ee",
+      "signature": "flanger(x, base_ms=3.0, depth_ms=1.0, rate=0.7, feedback=0.45, wet=0.35)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "base_ms": [
+          1,
+          8
+        ],
+        "depth_ms": "0.1..0.9*base_ms",
+        "rate": [
+          0.1,
+          5
+        ],
+        "feedback": [
+          -0.75,
+          0.75
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_flanger",
+        "direct_call_methods": [
+          "test_flanger",
+          "test_contract"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_flanger"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/flanger",
+          "negative/flanger"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit creative modulation, not natural expression correction.",
+      "composition_boundary": "Before final level/peak; check altered time, pitch and mono intent.",
+      "limitations": "Time-varying feedback delay; altered attack and comb spectrum.",
+      "alternatives_same_unit": [
+        "p04.chorus",
+        "p04.phaser"
+      ],
+      "historical_comparator": "Chorus feedforward and phaser allpass.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.phaser",
+      "unit": "audio.space.modulation",
+      "catalog_entry_sha256": "e6707f7323d76b2e81ef0a246ca0b97fe1359510320556b662f8cfde05b2b2ac",
+      "signature": "phaser(x, rate=0.6, low_hz=250.0, high_hz=2200.0, wet=0.5)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "rate": [
+          0.1,
+          5
+        ],
+        "low_hz": [
+          80,
+          1000
+        ],
+        "high_hz": "low_hz+100..6000",
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_phaser",
+        "direct_call_methods": [
+          "test_phaser"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_phaser"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/phaser",
+          "negative/phaser"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit creative modulation, not natural expression correction.",
+      "composition_boundary": "Before final level/peak; check altered time, pitch and mono intent.",
+      "limitations": "Four time-varying allpass stages, phase and transient changes.",
+      "alternatives_same_unit": [
+        "p04.chorus",
+        "p04.flanger"
+      ],
+      "historical_comparator": "Modulated delay routes.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.pingpong_delay",
+      "unit": "audio.space.delay",
+      "catalog_entry_sha256": "9c5f33e7b370e03bc5e0d3c1fa74b2669129fd5ad0f7ee52da9f5d9f039e75b6",
+      "signature": "pingpong_delay(x, delay_frames=2400, feedback=0.5, wet=0.5)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "delay_frames": [
+          480,
+          24000
+        ],
+        "feedback": [
+          0,
+          0.8
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_pingpong_delay",
+        "direct_call_methods": [
+          "test_pingpong_delay",
+          "test_contract"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_pingpong_delay"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/pingpong_delay",
+          "negative/pingpong_delay"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Intentional echo, explicit delay/feedback or dry-driven wet attenuation; static taps alone overlap convolution.",
+      "composition_boundary": "Check crop, mono intent, peak; do not inherit dry timing.",
+      "limitations": "Alternating feedback channels, crop and mono compatibility.",
+      "alternatives_same_unit": [
+        "p04.ducked_multitap_echo"
+      ],
+      "historical_comparator": "Feedforward multitap and delayed crossfeed.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.ducked_multitap_echo",
+      "unit": "audio.space.delay",
+      "catalog_entry_sha256": "5fd3d23d563559eb465629970459e5ddfd3dd0f337146676c784d818ba6d55f8",
+      "signature": "ducked_multitap_echo(x, taps, wet=0.25, threshold=0.05, depth_db=12.0, release_frames=960)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "taps": "1–12 strictly ordered positive frame delays <=96000, signed gains [-1,1], L1<=2",
+        "wet": [
+          0,
+          1
+        ],
+        "threshold": [
+          0.001,
+          0.5
+        ],
+        "depth_db": [
+          1,
+          24
+        ],
+        "release_frames": [
+          120,
+          4800
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_ducked_multitap_echo",
+        "direct_call_methods": [
+          "test_ducked_multitap_echo",
+          "test_contract"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_convolution_room",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_ducked_multitap_echo"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/ducked_multitap_echo",
+          "negative/ducked_multitap_echo"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Intentional echo, explicit delay/feedback or dry-driven wet attenuation; static taps alone overlap convolution.",
+      "composition_boundary": "Check crop, mono intent, peak; do not inherit dry timing.",
+      "limitations": "Causal dry-RMS controlled wet echo, intentional suppression and cropped tail; detector not speech recognition.",
+      "alternatives_same_unit": [
+        "p04.pingpong_delay"
+      ],
+      "historical_comparator": "Static sparse IR is equivalent to convolution; input-dependent wet gain is not.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.frequency_shift",
+      "unit": "vocal.timbre.color",
+      "catalog_entry_sha256": "203c9fd9f510528d1577299614ce88b159992fd9324b8f49e121797735bd0e5d",
+      "signature": "frequency_shift(x, hz=50.0)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "hz": [
+          -1000,
+          1000
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_frequency_shift",
+        "direct_call_methods": [
+          "test_frequency_shift",
+          "test_contract"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_frequency_shift"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/frequency_shift",
+          "negative/frequency_shift"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit coloration, not reference restoration or formant control.",
+      "composition_boundary": "Before final peak check, compare desired tonal balance and edge state.",
+      "limitations": "Additive frequency translation, finite Hilbert edge; negative frequencies fold, not pitch-preserving.",
+      "alternatives_same_unit": [
+        "p02.preemphasis",
+        "p04.ring_mod"
+      ],
+      "historical_comparator": "Pitch ratio methods not equivalents.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.ring_mod",
+      "unit": "vocal.timbre.color",
+      "catalog_entry_sha256": "eb9354ab6f0335aac4540e1181a22eb1bd2a82f27ea4393919d5e4aae8d23995",
+      "signature": "ring_mod(x, hz=40.0, wet=0.5)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "hz": [
+          10,
+          2000
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_ring_mod",
+        "direct_call_methods": [
+          "test_ring_mod"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_ring_mod"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/ring_mod",
+          "negative/ring_mod"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Explicit coloration, not reference restoration or formant control.",
+      "composition_boundary": "Before final peak check, compare desired tonal balance and edge state.",
+      "limitations": "Double-sideband product, wet-only removes carrier; deliberate effect.",
+      "alternatives_same_unit": [
+        "p02.preemphasis",
+        "p04.frequency_shift"
+      ],
+      "historical_comparator": "Single-sideband additive shift.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.harmonic_exciter",
+      "unit": "vocal.harmonics.saturate",
+      "catalog_entry_sha256": "31e9aed6658e54e32b5d56e6429f871d0658ff0c57b9e4a40ebe04da3324bdaa",
+      "signature": "harmonic_exciter(x, cutoff=3000.0, drive=3.0, amount=0.2)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "cutoff": [
+          1000,
+          10000
+        ],
+        "drive": [
+          1,
+          6
+        ],
+        "amount": [
+          0,
+          0.5
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_harmonic_exciter",
+        "direct_call_methods": [
+          "test_harmonic_exciter"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_harmonic_exciter"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/harmonic_exciter",
+          "negative/harmonic_exciter"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Intentional harmonic coloring, not restoration.",
+      "composition_boundary": "Before final peak; assess alias, level and wanted timbre.",
+      "limitations": "Highpass nonlinear residual mixed into original; no alias guard or transparency claim.",
+      "alternatives_same_unit": [
+        "p04.asymmetric_waveshape"
+      ],
+      "historical_comparator": "Full-band saturation.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.asymmetric_waveshape",
+      "unit": "vocal.harmonics.saturate",
+      "catalog_entry_sha256": "71434fa8e0d79680013599074791a1d8e316260d6032feee5ebd2b623b1bfe06",
+      "signature": "asymmetric_waveshape(x, drive=2.0, asymmetry=0.2, wet=0.5)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "drive": [
+          1,
+          8
+        ],
+        "asymmetry": [
+          0,
+          0.8
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_asymmetric_waveshape",
+        "direct_call_methods": [
+          "test_asymmetric_waveshape"
+        ],
+        "suite_methods_not_direct": [
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_asymmetric_waveshape"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/asymmetric_waveshape",
+          "negative/asymmetric_waveshape"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Intentional harmonic coloring, not restoration.",
+      "composition_boundary": "Before final peak; assess alias, level and wanted timbre.",
+      "limitations": "4x rational asymmetric waveshape and global mean removal; no alias-free claim.",
+      "alternatives_same_unit": [
+        "p04.harmonic_exciter"
+      ],
+      "historical_comparator": "Existing oversampled tanh, exciter residual.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.midside_eq",
+      "unit": "audio.space.midside",
+      "catalog_entry_sha256": "c09dc78f70157464c534858388b6ab398cb9501c3559aed8c0a2788cea08fb81",
+      "signature": "midside_eq(x, hz=1000.0, q=1.0, mid_db=0.0, side_db=3.0)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "hz": [
+          80,
+          16000
+        ],
+        "q": [
+          0.2,
+          8
+        ],
+        "mid_db": [
+          -12,
+          12
+        ],
+        "side_db": [
+          -12,
+          12
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_midside_eq",
+        "direct_call_methods": [
+          "test_midside_eq"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_midside_eq"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/midside_eq",
+          "negative/midside_eq"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Independent mid/side spectral shaping; stereo only.",
+      "composition_boundary": "Measure mid/side and mono compatibility after processing.",
+      "limitations": "Separate M/S parametric EQ, phase and peak may change; not scalar width.",
+      "alternatives_same_unit": [],
+      "historical_comparator": "Mid-side width and frequency selective balance.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.phase_peak_reduce",
+      "unit": "audio.limit.samplepeak",
+      "catalog_entry_sha256": "0cea2abca53bdca2b36afeb76b66a8f7c50a45ebd2f9432c73ecc29ed5f12b77",
+      "signature": "phase_peak_reduce(x, coefficients=(-0.8, -0.4, 0.4, 0.8))",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "coefficients": "1–16 finite values [-.95,.95]"
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_phase_peak_reduce",
+        "direct_call_methods": [
+          "test_phase_peak_reduce"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_phase_peak_reduce"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/phase_peak_reduce",
+          "negative/phase_peak_reduce"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Linked sample peak ceiling only, not true peak.",
+      "composition_boundary": "Near final output; independently measure representation and intersample peak, preserve transient intent.",
+      "limitations": "Select causal allpass only on sample peak decrease; waveform/phase changes; not truepeak.",
+      "alternatives_same_unit": [
+        "p04.linked_lookahead_sample_limit",
+        "p04.ffmpeg_sample_limit"
+      ],
+      "historical_comparator": "Sample limiter gain vs phase-only alteration.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.resonance_suppress",
+      "unit": "vocal.eq.dynamic",
+      "catalog_entry_sha256": "f5a5bd57823efad857877c12a595c859882f5a0777716ad68914e08d08940cd8",
+      "signature": "resonance_suppress(x, threshold_db=12.0, max_cut_db=12.0, frame=1024)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "threshold_db": [
+          3,
+          30
+        ],
+        "max_cut_db": [
+          1,
+          24
+        ],
+        "frame": [
+          512,
+          1024,
+          2048
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_resonance_suppress",
+        "direct_call_methods": [
+          "test_resonance_suppress"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_resonance_suppress"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/resonance_suppress",
+          "negative/resonance_suppress"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Frequency-dependent gain; choose causal vs centered according to support constraints.",
+      "composition_boundary": "Before final peak check; inspect adjacent bands, recovery and unwanted gain.",
+      "limitations": "STFT local frequency prominence attenuation, wanted notes also cut, centered alignment.",
+      "alternatives_same_unit": [
+        "p04.spectral_dynamic_eq",
+        "p04.causal_dynamic_eq",
+        "p04.multiband_sidechain_duck"
+      ],
+      "historical_comparator": "Band-targeted dynamic EQ and median denoise.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.tpdf_dither",
+      "unit": "audio.quantize.dither",
+      "catalog_entry_sha256": "91666780ef53b0946fd5c2e4d31fe765f382f98b8f4ffdbfa4ccd5c6904cbd51",
+      "signature": "tpdf_dither(x, bits=16, seed=0)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "bits": [
+          8,
+          24
+        ],
+        "seed": [
+          0,
+          4294967295
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_tpdf_dither",
+        "direct_call_methods": [
+          "test_tpdf_dither",
+          "test_shaped_dither"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_tpdf_dither"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/tpdf_dither",
+          "negative/tpdf_dither",
+          "additional_paired/dither",
+          "composition"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Final-stage signed-grid quantization, noise added.",
+      "composition_boundary": "Do after all audio gain/processing; remeasure final peak and do not repeat dither.",
+      "limitations": "Seeded TPDF signed-grid quantization; noise added, positive-grid overflow refuses; float output only.",
+      "alternatives_same_unit": [
+        "p04.shaped_dither"
+      ],
+      "historical_comparator": "Error-feedback noise shaping.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.shaped_dither",
+      "unit": "audio.quantize.dither",
+      "catalog_entry_sha256": "385db36c09d2a26fd64981f8d69f468c0736f600f7afe266e7021c83c59d1480",
+      "signature": "shaped_dither(x, bits=16, seed=0, feedback=0.8)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "bits": [
+          8,
+          24
+        ],
+        "seed": [
+          0,
+          4294967295
+        ],
+        "feedback": [
+          0.1,
+          0.95
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_shaped_dither",
+        "direct_call_methods": [
+          "test_shaped_dither"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_shaped_dither"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/shaped_dither",
+          "negative/shaped_dither",
+          "additional_paired/dither"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Final-stage signed-grid quantization, noise added.",
+      "composition_boundary": "Do after all audio gain/processing; remeasure final peak and do not repeat dither.",
+      "limitations": "First-order error-feedback TPDF quantization, more high-band error and total RMS; final stage only.",
+      "alternatives_same_unit": [
+        "p04.tpdf_dither"
+      ],
+      "historical_comparator": "Unshaped TPDF.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.loudnorm_two_pass",
+      "unit": "audio.level.loudness",
+      "catalog_entry_sha256": "463b1892393418f99821640148bc68db8dff87736129b01c77e6a14f1c8c6b4c",
+      "signature": "loudnorm_two_pass(x, target=-18.0, peak=-2.0, lra=7.0)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "target": [
+          -30,
+          -12
+        ],
+        "peak": [
+          -9,
+          -1
+        ],
+        "lra": [
+          1,
+          15
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_loudnorm_two_pass",
+        "direct_call_methods": [
+          "test_loudnorm_two_pass",
+          "test_loudnorm_target_refusal"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_loudnorm_two_pass"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/loudnorm_two_pass",
+          "negative/loudnorm_two_pass",
+          "additional_paired/loudnorm"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [
+        {
+          "path": "p04_production/FFMPEG-REPLAY.txt",
+          "sha256": "b241942a091ee91966e5b04017a34f1f2a3bcfb1cf80a195e274db03874459d9"
+        }
+      ],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Measured two-pass loudness target under explicit peak constraint.",
+      "composition_boundary": "Before final representation; if target unmet abstain; no standards certification.",
+      "limitations": "Actual pinned FFmpeg two-pass linear-only; output reported I/TP guard, no independent certification or alignment.",
+      "alternatives_same_unit": [],
+      "historical_comparator": "RMS normalization not LUFS; library self-measurement.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.spectral_transient_shape",
+      "unit": "vocal.dynamics.transient",
+      "catalog_entry_sha256": "38a9821d13d61f048e4a72012eb4bb92f2b76476704552c816c3aa84a7199d1c",
+      "signature": "spectral_transient_shape(x, amount=0.5, frame=1024)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "amount": [
+          -0.8,
+          1
+        ],
+        "frame": [
+          512,
+          1024,
+          2048
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_spectral_transient_shape",
+        "direct_call_methods": [
+          "test_spectral_transient_shape"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_combination",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_oversampled_domain_limit",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_stereo_limiter_and_bypass",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_spectral_transient_shape"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/spectral_transient_shape",
+          "negative/spectral_transient_shape"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Fast/slow envelope contrast; not an onset classifier.",
+      "composition_boundary": "Before final peak check; measure wanted attacks and steady ripple, protect existing anchors.",
+      "limitations": "Centered spectral flux gain, not trusted onset, wanted attacks modified.",
+      "alternatives_same_unit": [
+        "p04.dual_rms_transient_shape"
+      ],
+      "historical_comparator": "Dual RMS transient shaping.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "p04.oversampled_domain_limit",
+      "unit": "audio.limit.truepeak",
+      "catalog_entry_sha256": "eee6d68f53facb5c67646b2ba9929cdf746f271815fc37556118b9280aa09423",
+      "signature": "oversampled_domain_limit(x, ceiling=0.7, lookahead=120, release=480)",
+      "source": {
+        "path": "p04_production/production.py",
+        "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "parameter_bounds": {
+        "ceiling": [
+          0.25,
+          0.95
+        ],
+        "lookahead": [
+          12,
+          960
+        ],
+        "release": [
+          24,
+          2400
+        ]
+      },
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "test": {
+        "path": "p04_production/test_production.py",
+        "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831",
+        "class": "Tests",
+        "representative": "test_oversampled_domain_limit",
+        "direct_call_methods": [
+          "test_oversampled_domain_limit",
+          "test_stereo_limiter_and_bypass",
+          "test_combination"
+        ],
+        "suite_methods_not_direct": [
+          "test_asymmetric_waveshape",
+          "test_chorus",
+          "test_contract",
+          "test_convolution_room",
+          "test_ducked_multitap_echo",
+          "test_fdn_room",
+          "test_flanger",
+          "test_frequency_shift",
+          "test_harmonic_exciter",
+          "test_loudnorm_target_refusal",
+          "test_loudnorm_two_pass",
+          "test_midside_eq",
+          "test_overflow",
+          "test_phase_peak_reduce",
+          "test_phaser",
+          "test_pingpong_delay",
+          "test_resonance_suppress",
+          "test_ring_mod",
+          "test_schroeder_room",
+          "test_shaped_dither",
+          "test_signed_grid_guard",
+          "test_spectral_transient_shape",
+          "test_tpdf_dither"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v",
+          "test_production.Tests.test_oversampled_domain_limit"
+        ],
+        "cwd": "p04_production"
+      },
+      "experiment": {
+        "path": "p04_production/benchmark.py",
+        "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f",
+        "scope": "shared experiment; do not attribute every measurement to this route"
+      },
+      "evidence": {
+        "path": "p04_production/evidence.json",
+        "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949",
+        "sections": [
+          "rows/oversampled_domain_limit",
+          "negative/oversampled_domain_limit",
+          "additional_paired/limiter",
+          "composition"
+        ],
+        "scope": "existing synthetic observations; shared sections may contain other routes; not a new experiment"
+      },
+      "experience": {
+        "path": "p04_production/EXPERIENCE.md",
+        "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+      },
+      "local_dependency_or_comparator_files": [],
+      "runtime_requirements": {
+        "path": "requirements-replay.txt",
+        "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+      },
+      "numeric_imports": [
+        "numpy",
+        "scipy"
+      ],
+      "usage": "Finite-grid peak control only; scalar headroom and dynamic control differ.",
+      "composition_boundary": "Final amplitude-affecting stage; remeasure final representation; abstention is not a safe output.",
+      "limitations": "4x processing then decimation, 8x guard and separate 16x test; not certified truepeak, possible refusal.",
+      "alternatives_same_unit": [
+        "p04.block_truepeak",
+        "p04.uniform_peak_headroom"
+      ],
+      "historical_comparator": "Base-rate block gain and sample limiter.",
       "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
       "execution_authority": false,
       "quality": "NOT_ASSESSED"

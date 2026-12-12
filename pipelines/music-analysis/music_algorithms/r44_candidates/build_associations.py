@@ -1,4 +1,4 @@
-"""Build the frozen, read-only association manifest for the 208 candidates.
+"""Build the frozen, read-only association manifest for the 228 candidates.
 No algorithm invocation, dynamic imports, network or execution admission.
 """
 import ast, hashlib, json
@@ -213,8 +213,35 @@ p04.attack_time_fit|test_adaptive_repair.py|test_attack_time_fit|rows/attack_tim
 p04.validated_mix|test_adaptive_repair.py|test_validated_mix|rows/validated_mix,negative/validated_mix
 p04.protected_level|test_adaptive_repair.py|test_protected_level|rows/protected_level,negative/protected_level,negative/protected_level_boundary
 p04.quantile_dynamics_match|test_adaptive_repair.py|test_quantile_dynamics_match|rows/quantile_dynamics_match,negative/quantile_dynamics_match
-p04.compressor_curve_fit|test_adaptive_repair.py|test_compressor_curve_fit|rows/compressor_curve_fit,negative/compressor_curve_fit'''
+p04.compressor_curve_fit|test_adaptive_repair.py|test_compressor_curve_fit|rows/compressor_curve_fit,negative/compressor_curve_fit
+p04.convolution_room|test_production.py|test_convolution_room|rows/convolution_room,negative/convolution_room,additional_paired/convolution,optimization,composition
+p04.schroeder_room|test_production.py|test_schroeder_room|rows/schroeder_room,negative/schroeder_room
+p04.fdn_room|test_production.py|test_fdn_room|rows/fdn_room,negative/fdn_room
+p04.chorus|test_production.py|test_chorus|rows/chorus,negative/chorus
+p04.flanger|test_production.py|test_flanger|rows/flanger,negative/flanger
+p04.phaser|test_production.py|test_phaser|rows/phaser,negative/phaser
+p04.pingpong_delay|test_production.py|test_pingpong_delay|rows/pingpong_delay,negative/pingpong_delay
+p04.ducked_multitap_echo|test_production.py|test_ducked_multitap_echo|rows/ducked_multitap_echo,negative/ducked_multitap_echo
+p04.frequency_shift|test_production.py|test_frequency_shift|rows/frequency_shift,negative/frequency_shift
+p04.ring_mod|test_production.py|test_ring_mod|rows/ring_mod,negative/ring_mod
+p04.harmonic_exciter|test_production.py|test_harmonic_exciter|rows/harmonic_exciter,negative/harmonic_exciter
+p04.asymmetric_waveshape|test_production.py|test_asymmetric_waveshape|rows/asymmetric_waveshape,negative/asymmetric_waveshape
+p04.midside_eq|test_production.py|test_midside_eq|rows/midside_eq,negative/midside_eq
+p04.phase_peak_reduce|test_production.py|test_phase_peak_reduce|rows/phase_peak_reduce,negative/phase_peak_reduce
+p04.resonance_suppress|test_production.py|test_resonance_suppress|rows/resonance_suppress,negative/resonance_suppress
+p04.tpdf_dither|test_production.py|test_tpdf_dither|rows/tpdf_dither,negative/tpdf_dither,additional_paired/dither,composition
+p04.shaped_dither|test_production.py|test_shaped_dither|rows/shaped_dither,negative/shaped_dither,additional_paired/dither
+p04.loudnorm_two_pass|test_production.py|test_loudnorm_two_pass|rows/loudnorm_two_pass,negative/loudnorm_two_pass,additional_paired/loudnorm
+p04.spectral_transient_shape|test_production.py|test_spectral_transient_shape|rows/spectral_transient_shape,negative/spectral_transient_shape
+p04.oversampled_domain_limit|test_production.py|test_oversampled_domain_limit|rows/oversampled_domain_limit,negative/oversampled_domain_limit,additional_paired/limiter,composition'''
 POLICY={
+'vocal.space.reverb':('Creative room rendering only, explicit IR or stable algorithmic delays.','Before final dynamics; retain input and document tail crop and gain. Never treat as dereverb.'),
+'audio.space.modulation':('Explicit creative modulation, not natural expression correction.','Before final level/peak; check altered time, pitch and mono intent.'),
+'audio.space.delay':('Intentional echo, explicit delay/feedback or dry-driven wet attenuation; static taps alone overlap convolution.','Check crop, mono intent, peak; do not inherit dry timing.'),
+'vocal.harmonics.saturate':('Intentional harmonic coloring, not restoration.','Before final peak; assess alias, level and wanted timbre.'),
+'audio.space.midside':('Independent mid/side spectral shaping; stereo only.','Measure mid/side and mono compatibility after processing.'),
+'audio.quantize.dither':('Final-stage signed-grid quantization, noise added.','Do after all audio gain/processing; remeasure final peak and do not repeat dither.'),
+'audio.level.loudness':('Measured two-pass loudness target under explicit peak constraint.','Before final representation; if target unmet abstain; no standards certification.'),
 'vocal.eq.reference':('Explicit matched-target linear transfer or band fitting, not source identity.','Before final peak check; require independently supported reference, holdout where applicable, and monitor ringing.'),
 'audio.stereo.rotate':('Explicit orthogonal stereo rotation, not panning or width scaling.','Before final peak check; validate mono sum and spatial intent.'),
 'vocal.timbre.color':('Explicit coloration, not reference restoration or formant control.','Before final peak check, compare desired tonal balance and edge state.'),
@@ -284,9 +311,9 @@ def build():
         if ident=='p03.anchored_wsola':dependencies.extend(ref(ROOT/p) for p in ('p03_anchored_pv/anchored_pv.py','p02_p03/algorithms.py')) # benchmark comparison, not renderer dependency
         if ident in ('p01.context_note_correction','p01.observed_key_correction'):dependencies.extend(ref(folder/p) for p in ('pitch.py','p02_p03_reused.py'))
         if ident in ('p03.banded_feature_dtw','p04.mid_side_block_compress','p03.lag_join'):dependencies.append(ref(folder/'baseline_preopt.py'))
-        if ident in ('p01.ffmpeg_pitch','p03.ffmpeg_tempo') or (x['folder']=='p01_p05_library' and name in ('rubberband_pitch','rubberband_tempo','fft_noise_reduce','wavelet_noise_reduce','nonlocal_noise_reduce','ffmpeg_declick','ffmpeg_declip','ffmpeg_sample_limit','ffmpeg_deess','ffmpeg_tilt')):dependencies.append(ref(folder/'FFMPEG-REPLAY.txt'))
+        if ident in ('p01.ffmpeg_pitch','p03.ffmpeg_tempo','p04.loudnorm_two_pass') or (x['folder']=='p01_p05_library' and name in ('rubberband_pitch','rubberband_tempo','fft_noise_reduce','wavelet_noise_reduce','nonlocal_noise_reduce','ffmpeg_declick','ffmpeg_declip','ffmpeg_sample_limit','ffmpeg_deess','ffmpeg_tilt')):dependencies.append(ref(folder/'FFMPEG-REPLAY.txt'))
         deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
         rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
-    assert len(rows)==len(by)==208 and {r['id'] for r in rows}==set(by)
-    return {'format':'audio-kg-r44-associations/1','source_head':'afda4ad01222ae90819ffbffcb78171855ef1162','scope':'208 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+    assert len(rows)==len(by)==228 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'e6a28bc990058161688e19d35908bb4b5f7d10fd','scope':'228 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))

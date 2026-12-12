@@ -6285,6 +6285,645 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p04.convolution_room",
+      "unit": "vocal.space.reverb",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.convolution_room",
+      "parameter_bounds": {
+        "ir_frames": [
+          2,
+          48000
+        ],
+        "ir_l1_max": 4,
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Direct linear convolution; multitap overlaps sparse IR.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.0010997159 (not quality); evidence rows/convolution_room, negative/convolution_room.",
+      "limitations": "Explicit IR overlap-add; cropped tail, zero startup, not IR acquisition.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.schroeder_room",
+      "unit": "vocal.space.reverb",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.schroeder_room",
+      "parameter_bounds": {
+        "decay": [
+          0.1,
+          0.85
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "IR and FDN different mechanisms.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.0019871742 (not quality); evidence rows/schroeder_room, negative/schroeder_room.",
+      "limitations": "Parallel comb and allpass diffusion; finite tail crop, fixed delays and coloration.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.fdn_room",
+      "unit": "vocal.space.reverb",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.fdn_room",
+      "parameter_bounds": {
+        "decay": [
+          0.1,
+          0.85
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Parallel comb vs mutually coupled delays.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.0022823662 (not quality); evidence rows/fdn_room, negative/fdn_room.",
+      "limitations": "Four Hadamard-scattered feedback delays, fixed mono output; crop not complete tail.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.chorus",
+      "unit": "audio.space.modulation",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.chorus",
+      "parameter_bounds": {
+        "base_ms": [
+          8,
+          35
+        ],
+        "depth_ms": [
+          0.1,
+          7
+        ],
+        "rate": [
+          0.1,
+          5
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Flanger feedback and fixed delays.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.11717868 (not quality); evidence rows/chorus, negative/chorus.",
+      "limitations": "Three feedforward modulated voices, linear interpolation, zero history; pitch/time coloration.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.flanger",
+      "unit": "audio.space.modulation",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.flanger",
+      "parameter_bounds": {
+        "base_ms": [
+          1,
+          8
+        ],
+        "depth_ms": "0.1..0.9*base_ms",
+        "rate": [
+          0.1,
+          5
+        ],
+        "feedback": [
+          -0.75,
+          0.75
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Chorus feedforward and phaser allpass.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.0027718754 (not quality); evidence rows/flanger, negative/flanger.",
+      "limitations": "Time-varying feedback delay; altered attack and comb spectrum.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.phaser",
+      "unit": "audio.space.modulation",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.phaser",
+      "parameter_bounds": {
+        "rate": [
+          0.1,
+          5
+        ],
+        "low_hz": [
+          80,
+          1000
+        ],
+        "high_hz": "low_hz+100..6000",
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Modulated delay routes.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.0015541686 (not quality); evidence rows/phaser, negative/phaser.",
+      "limitations": "Four time-varying allpass stages, phase and transient changes.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.pingpong_delay",
+      "unit": "audio.space.delay",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.pingpong_delay",
+      "parameter_bounds": {
+        "delay_frames": [
+          480,
+          24000
+        ],
+        "feedback": [
+          0,
+          0.8
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "input": "stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Feedforward multitap and delayed crossfeed.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.0020916479 (not quality); evidence rows/pingpong_delay, negative/pingpong_delay.",
+      "limitations": "Alternating feedback channels, crop and mono compatibility.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.ducked_multitap_echo",
+      "unit": "audio.space.delay",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.ducked_multitap_echo",
+      "parameter_bounds": {
+        "taps": "1–12 strictly ordered positive frame delays <=96000, signed gains [-1,1], L1<=2",
+        "wet": [
+          0,
+          1
+        ],
+        "threshold": [
+          0.001,
+          0.5
+        ],
+        "depth_db": [
+          1,
+          24
+        ],
+        "release_frames": [
+          120,
+          4800
+        ]
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Static sparse IR is equivalent to convolution; input-dependent wet gain is not.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.00221853 (not quality); evidence rows/ducked_multitap_echo, negative/ducked_multitap_echo.",
+      "limitations": "Causal dry-RMS controlled wet echo, intentional suppression and cropped tail; detector not speech recognition.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.frequency_shift",
+      "unit": "vocal.timbre.color",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.frequency_shift",
+      "parameter_bounds": {
+        "hz": [
+          -1000,
+          1000
+        ]
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Pitch ratio methods not equivalents.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.15 (not quality); evidence rows/frequency_shift, negative/frequency_shift.",
+      "limitations": "Additive frequency translation, finite Hilbert edge; negative frequencies fold, not pitch-preserving.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.ring_mod",
+      "unit": "vocal.timbre.color",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.ring_mod",
+      "parameter_bounds": {
+        "hz": [
+          10,
+          2000
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Single-sideband additive shift.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.12990381 (not quality); evidence rows/ring_mod, negative/ring_mod.",
+      "limitations": "Double-sideband product, wet-only removes carrier; deliberate effect.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.harmonic_exciter",
+      "unit": "vocal.harmonics.saturate",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.harmonic_exciter",
+      "parameter_bounds": {
+        "cutoff": [
+          1000,
+          10000
+        ],
+        "drive": [
+          1,
+          6
+        ],
+        "amount": [
+          0,
+          0.5
+        ]
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Full-band saturation.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.013762132 (not quality); evidence rows/harmonic_exciter, negative/harmonic_exciter.",
+      "limitations": "Highpass nonlinear residual mixed into original; no alias guard or transparency claim.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.asymmetric_waveshape",
+      "unit": "vocal.harmonics.saturate",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.asymmetric_waveshape",
+      "parameter_bounds": {
+        "drive": [
+          1,
+          8
+        ],
+        "asymmetry": [
+          0,
+          0.8
+        ],
+        "wet": [
+          0,
+          1
+        ]
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Existing oversampled tanh, exciter residual.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.16890891 (not quality); evidence rows/asymmetric_waveshape, negative/asymmetric_waveshape.",
+      "limitations": "4x rational asymmetric waveshape and global mean removal; no alias-free claim.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.midside_eq",
+      "unit": "audio.space.midside",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.midside_eq",
+      "parameter_bounds": {
+        "hz": [
+          80,
+          16000
+        ],
+        "q": [
+          0.2,
+          8
+        ],
+        "mid_db": [
+          -12,
+          12
+        ],
+        "side_db": [
+          -12,
+          12
+        ]
+      },
+      "input": "stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Mid-side width and frequency selective balance.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.035164029 (not quality); evidence rows/midside_eq, negative/midside_eq.",
+      "limitations": "Separate M/S parametric EQ, phase and peak may change; not scalar width.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.phase_peak_reduce",
+      "unit": "audio.limit.samplepeak",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.phase_peak_reduce",
+      "parameter_bounds": {
+        "coefficients": "1–16 finite values [-.95,.95]"
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Sample limiter gain vs phase-only alteration.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.0036742348 (not quality); evidence rows/phase_peak_reduce, negative/phase_peak_reduce.",
+      "limitations": "Select causal allpass only on sample peak decrease; waveform/phase changes; not truepeak.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.resonance_suppress",
+      "unit": "vocal.eq.dynamic",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.resonance_suppress",
+      "parameter_bounds": {
+        "threshold_db": [
+          3,
+          30
+        ],
+        "max_cut_db": [
+          1,
+          24
+        ],
+        "frame": [
+          512,
+          1024,
+          2048
+        ]
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Band-targeted dynamic EQ and median denoise.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.078426683 (not quality); evidence rows/resonance_suppress, negative/resonance_suppress.",
+      "limitations": "STFT local frequency prominence attenuation, wanted notes also cut, centered alignment.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.tpdf_dither",
+      "unit": "audio.quantize.dither",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.tpdf_dither",
+      "parameter_bounds": {
+        "bits": [
+          8,
+          24
+        ],
+        "seed": [
+          0,
+          4294967295
+        ]
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Error-feedback noise shaping.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.0039153583 (not quality); evidence rows/tpdf_dither, negative/tpdf_dither.",
+      "limitations": "Seeded TPDF signed-grid quantization; noise added, positive-grid overflow refuses; float output only.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.shaped_dither",
+      "unit": "audio.quantize.dither",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.shaped_dither",
+      "parameter_bounds": {
+        "bits": [
+          8,
+          24
+        ],
+        "seed": [
+          0,
+          4294967295
+        ],
+        "feedback": [
+          0.1,
+          0.95
+        ]
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Unshaped TPDF.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.0049762143 (not quality); evidence rows/shaped_dither, negative/shaped_dither.",
+      "limitations": "First-order error-feedback TPDF quantization, more high-band error and total RMS; final stage only.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.loudnorm_two_pass",
+      "unit": "audio.level.loudness",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.loudnorm_two_pass",
+      "parameter_bounds": {
+        "target": [
+          -30,
+          -12
+        ],
+        "peak": [
+          -9,
+          -1
+        ],
+        "lra": [
+          1,
+          15
+        ]
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "RMS normalization not LUFS; library self-measurement.",
+      "synthetic_observation": "Actual generated PCM: 96000 frames; change RMSE 0.069347771 (not quality); evidence rows/loudnorm_two_pass, negative/loudnorm_two_pass.",
+      "limitations": "Actual pinned FFmpeg two-pass linear-only; output reported I/TP guard, no independent certification or alignment.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.spectral_transient_shape",
+      "unit": "vocal.dynamics.transient",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.spectral_transient_shape",
+      "parameter_bounds": {
+        "amount": [
+          -0.8,
+          1
+        ],
+        "frame": [
+          512,
+          1024,
+          2048
+        ]
+      },
+      "input": "mono normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Dual RMS transient shaping.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.003516367 (not quality); evidence rows/spectral_transient_shape, negative/spectral_transient_shape.",
+      "limitations": "Centered spectral flux gain, not trusted onset, wanted attacks modified.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.oversampled_domain_limit",
+      "unit": "audio.limit.truepeak",
+      "lane": "P04",
+      "folder": "p04_production",
+      "source": "p04_production/production.py",
+      "source_sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed",
+      "python_entrypoint": "production.oversampled_domain_limit",
+      "parameter_bounds": {
+        "ceiling": [
+          0.25,
+          0.95
+        ],
+        "lookahead": [
+          12,
+          960
+        ],
+        "release": [
+          24,
+          2400
+        ]
+      },
+      "input": "mono/stereo normalized finite float32 48k; .25–10s; explicit parameters",
+      "output_geometry": "Same frame/channel count; effect tails cropped; refusal exact original copy, not valid processed result",
+      "comparator": "Base-rate block gain and sample limiter.",
+      "synthetic_observation": "Actual generated PCM: 24000 frames; change RMSE 0.29631388 (not quality); evidence rows/oversampled_domain_limit, negative/oversampled_domain_limit.",
+      "limitations": "4x processing then decimation, 8x guard and separate 16x test; not certified truepeak, possible refusal.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_production/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

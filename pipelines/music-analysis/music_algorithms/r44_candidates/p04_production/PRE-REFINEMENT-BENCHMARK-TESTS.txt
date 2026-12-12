@@ -1,0 +1,223 @@
+test_asymmetric_waveshape (test_production.Tests.test_asymmetric_waveshape) ... ok
+test_chorus (test_production.Tests.test_chorus) ... ok
+test_combination (test_production.Tests.test_combination) ... ok
+test_contract (test_production.Tests.test_contract) ... ok
+test_convolution_room (test_production.Tests.test_convolution_room) ... ok
+test_fdn_room (test_production.Tests.test_fdn_room) ... ok
+test_flanger (test_production.Tests.test_flanger) ... ok
+test_frequency_shift (test_production.Tests.test_frequency_shift) ... ok
+test_harmonic_exciter (test_production.Tests.test_harmonic_exciter) ... ok
+test_loudnorm_target_refusal (test_production.Tests.test_loudnorm_target_refusal) ... ok
+test_loudnorm_two_pass (test_production.Tests.test_loudnorm_two_pass) ... ok
+test_midside_eq (test_production.Tests.test_midside_eq) ... ok
+test_multitap_echo (test_production.Tests.test_multitap_echo) ... ok
+test_overflow (test_production.Tests.test_overflow) ... ok
+test_oversampled_domain_limit (test_production.Tests.test_oversampled_domain_limit) ... ok
+test_phase_peak_reduce (test_production.Tests.test_phase_peak_reduce) ... ok
+test_phaser (test_production.Tests.test_phaser) ... ok
+test_pingpong_delay (test_production.Tests.test_pingpong_delay) ... ok
+test_resonance_suppress (test_production.Tests.test_resonance_suppress) ... ok
+test_ring_mod (test_production.Tests.test_ring_mod) ... ok
+test_schroeder_room (test_production.Tests.test_schroeder_room) ... ok
+test_shaped_dither (test_production.Tests.test_shaped_dither) ... ok
+test_signed_grid_guard (test_production.Tests.test_signed_grid_guard) ... ok
+test_spectral_transient_shape (test_production.Tests.test_spectral_transient_shape) ... ok
+test_stereo_limiter_and_bypass (test_production.Tests.test_stereo_limiter_and_bypass) ... ok
+test_tpdf_dither (test_production.Tests.test_tpdf_dither) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.616s
+
+OK
+{
+  "composition": {
+    "frames": 24000,
+    "dry_sample_peak": 0.30000001192092896,
+    "room_sample_peak": 0.34374547004699707,
+    "limited_grid_peak": 0.2401147724570403,
+    "final_16x_grid_peak": 0.24011565892044578,
+    "limiter_change_rmse": 0.03726681769113338,
+    "dither_change_rmse": 1.5356922502749927e-05,
+    "scope": "creative wet target; no natural quality/clean target superiority; remeasure after dither"
+  },
+  "optimization": {
+    "frames": 48000,
+    "ir_frames": 6001,
+    "direct_s": [
+      0.06469236399789224,
+      0.06379821299924515,
+      0.06929327399848262,
+      0.06454621699958807,
+      0.06191906500316691,
+      0.06316790100026992,
+      0.0627109350025421
+    ],
+    "overlap_add_s": [
+      0.0032246510018012486,
+      0.002549134998844238,
+      0.002316229001735337,
+      0.002394596998783527,
+      0.0021354849995987024,
+      0.002432977002172265,
+      0.0023957569974299986
+    ],
+    "direct_median_s": 0.06379821299924515,
+    "overlap_add_median_s": 0.0023957569974299986,
+    "speedup": 26.629667811753627,
+    "max_abs_delta": 4.163336342344337e-17
+  },
+  "additional_paired": {
+    "convolution": [
+      {
+        "ir_frames": 1001,
+        "reference_rmse": 5.115318370732659e-10,
+        "change_rmse": 0.0055776774342139145
+      },
+      {
+        "ir_frames": 3001,
+        "reference_rmse": 5.111890607130757e-10,
+        "change_rmse": 0.005554460586362245
+      },
+      {
+        "ir_frames": 6001,
+        "reference_rmse": 5.105633729763134e-10,
+        "change_rmse": 0.005535160542934691
+      }
+    ],
+    "loudnorm": [
+      {
+        "target": -24,
+        "analysis": {
+          "input_i": "-24.95",
+          "input_tp": "-21.94",
+          "input_lra": "0.00",
+          "input_thresh": "-34.95",
+          "output_i": "-24.05",
+          "output_tp": "-20.99",
+          "output_lra": "0.00",
+          "output_thresh": "-34.05",
+          "normalization_type": "linear",
+          "target_offset": "0.05"
+        },
+        "render": {
+          "input_i": "-24.95",
+          "input_tp": "-21.94",
+          "input_lra": "0.00",
+          "input_thresh": "-34.95",
+          "output_i": "-24.05",
+          "output_tp": "-20.99",
+          "output_lra": "0.00",
+          "output_thresh": "-34.05",
+          "normalization_type": "linear",
+          "target_offset": "0.05"
+        },
+        "frames": 96000
+      },
+      {
+        "target": -21,
+        "analysis": {
+          "input_i": "-24.95",
+          "input_tp": "-21.94",
+          "input_lra": "0.00",
+          "input_thresh": "-34.95",
+          "output_i": "-21.05",
+          "output_tp": "-17.99",
+          "output_lra": "0.00",
+          "output_thresh": "-31.05",
+          "normalization_type": "linear",
+          "target_offset": "0.05"
+        },
+        "render": {
+          "input_i": "-24.95",
+          "input_tp": "-21.94",
+          "input_lra": "0.00",
+          "input_thresh": "-34.95",
+          "output_i": "-21.05",
+          "output_tp": "-17.99",
+          "output_lra": "0.00",
+          "output_thresh": "-31.05",
+          "normalization_type": "linear",
+          "target_offset": "0.05"
+        },
+        "frames": 96000
+      },
+      {
+        "target": -18,
+        "analysis": {
+          "input_i": "-24.95",
+          "input_tp": "-21.94",
+          "input_lra": "0.00",
+          "input_thresh": "-34.95",
+          "output_i": "-18.05",
+          "output_tp": "-14.99",
+          "output_lra": "0.00",
+          "output_thresh": "-28.05",
+          "normalization_type": "linear",
+          "target_offset": "0.05"
+        },
+        "render": {
+          "input_i": "-24.95",
+          "input_tp": "-21.94",
+          "input_lra": "0.00",
+          "input_thresh": "-34.95",
+          "output_i": "-18.05",
+          "output_tp": "-14.99",
+          "output_lra": "0.00",
+          "output_thresh": "-28.05",
+          "normalization_type": "linear",
+          "target_offset": "0.05"
+        },
+        "frames": 96000
+      }
+    ],
+    "dither": [
+      {
+        "seed": 7,
+        "low_power_ratio": 0.07867904752492905,
+        "high_power_ratio": 2.9684975147247314,
+        "tpdf_rmse": 0.00391813034237718,
+        "shaped_rmse": 0.005021654168707519
+      },
+      {
+        "seed": 42,
+        "low_power_ratio": 0.08191165328025818,
+        "high_power_ratio": 2.758793592453003,
+        "tpdf_rmse": 0.003915358296596296,
+        "shaped_rmse": 0.004976214267940392
+      },
+      {
+        "seed": 71,
+        "low_power_ratio": 0.07879293709993362,
+        "high_power_ratio": 2.8570809364318848,
+        "tpdf_rmse": 0.0039022408156561515,
+        "shaped_rmse": 0.004976642274866177
+      }
+    ],
+    "limiter": [
+      {
+        "hz": 800,
+        "before_sample_peak": 0.8999999761581421,
+        "after_sample_peak": 0.48001664876937866,
+        "internal_grid_peak": 0.48001850757416165,
+        "separate_16x_grid_peak": 0.48001631614179313,
+        "guard_at_16x": true
+      },
+      {
+        "hz": 6000,
+        "before_sample_peak": 0.8999999761581421,
+        "after_sample_peak": 0.4858514666557312,
+        "internal_grid_peak": 0.4877780842467118,
+        "separate_16x_grid_peak": 0.4876569024114327,
+        "guard_at_16x": true
+      },
+      {
+        "hz": 12000,
+        "before_sample_peak": 0.8999999761581421,
+        "after_sample_peak": 0.4926729202270508,
+        "internal_grid_peak": 0.4926748267593195,
+        "separate_16x_grid_peak": 0.49267257882930066,
+        "guard_at_16x": true
+      }
+    ]
+  }
+}

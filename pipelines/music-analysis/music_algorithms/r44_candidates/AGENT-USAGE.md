@@ -361,3 +361,8 @@ FOCUSED-01 round 1: `p01_p05_focused/` contains 20 additional bounded candidates
 ## FOCUSED-01 round 2 — adaptive controls and compound repair
 
 208 offline candidates. See `p04_p05_focused/EXPERIENCE.md`, `evidence.json`, `test_adaptive_repair.py` and `EX-QUERY.json`. 20 new routes (15 processing/5 observation or parameter estimates), no new P06 or formal adoption. Check current catalog plus immutable EX baseline; new reference-EQ unit absent from baseline query, do not mistake that for absence. Known model and reference provenance required; peak and protected-level objectives may be infeasible or create boundary discontinuities. Compound inverse-softclip→harmonic-AM gap uses matching explicit models only. No actual real-song authority.
+
+
+## FOCUSED-01 round 3 — professional production routes
+
+228 offline candidates. See `p04_production/EXPERIENCE.md`, `evidence.json`, `test_production.py`, and preserved EX query failures/recovery. 20 new creative/production processing candidates; optional effects not required-unit closure; dynamic ducked echo replaces redundant sparse static echo. Do not claim natural restoration, certified loudness/truepeak, or new P06 credit. Final signed-grid dither is last; verify peak after it. Finalize associated documents before rebuilding index. Batches dynamically cover all 36 folders. Stage size exceeds guidance (user requested twenty); prioritize actual use and optimization and unresolved real capability gaps next, not counts.
