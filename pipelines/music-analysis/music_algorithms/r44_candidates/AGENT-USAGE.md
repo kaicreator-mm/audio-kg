@@ -1,0 +1,61 @@
+# LLM / Agent candidate usage contract
+
+## Discover and choose
+
+Read `CAPABILITIES.json` or invoke `python candidate_catalog.py list` from this directory; use `describe <id>` for a candidate. Treat the index as data, not executable authority. Match the **required unit**, input geometry, source availability and documented failure boundaries before proposing a route. Do not select a global winner from synthetic evidence. The exact historical L1 implementations and current official ACU registry remain the source of accepted capabilities.
+
+- P01 pitch shift: propose spectral route for stationary pitch changes at fixed duration; prefer an admitted transient/formant-preserving route when those properties matter. Hilbert expression is only a monocomponent control primitive; never claim general singing correction.
+- P02 envelope warp: propose broad timbre adjustment, not specific formant target accuracy; LPC remains a distinct candidate.
+- P03 phase vocoder: propose stationary pitch-preserving time stretch; prefer admitted WSOLA for sensitive transients. Do not call it multi-anchor or transient-protecting.
+- P04 FIR EQ: propose offline linear-phase magnitude shaping when boundary context and pre-ringing are acceptable; use IIR for latency-sensitive work.
+- P04 peak compressor: propose transient-sensitive peak control, not true-peak limiting; RMS is a separate average-level route. Check recovery attenuation and gain matching.
+
+## Invocation patterns (only synthetic local examples)
+
+The original modules have local imports. Run examples from the named folder in isolated Python processes. Do not send real audio or infer any source rights from these examples. Explicit float32 48k input only; no implicit resampling or normalization.
+
+```python
+# p01/
+import numpy as np
+from pitch import pitch_shift, expression_modulate
+x = (0.2 * np.sin(2*np.pi*220*np.arange(96000)/48000)).astype(np.float32)
+r = pitch_shift(x, cents=100)
+v = expression_modulate(x, f0_hz=220, depth_cents=30, rate_hz=5)
+assert r.audio.shape == x.shape
+print(r.status, r.reason, v.status, v.reason)
+```
+
+```python
+# p02_p03/
+import numpy as np
+from algorithms import cepstral_formant, phase_vocoder
+x = (0.2*np.sin(2*np.pi*120*np.arange(96000)/48000)).astype(np.float32)
+a = cepstral_formant(x, ratio=1.05, f0_hz=120)
+b = phase_vocoder(x, stretch=1.1)
+print(a.status, b.status, len(b.audio))
+```
+
+```python
+# p04_fir_eq/
+import numpy as np
+from r44_fir_eq import Band, render
+x = (0.1*np.sin(2*np.pi*1000*np.arange(48000)/48000)).astype(np.float32)
+y, receipt = render(x, [Band(hz=1000, q=1, gain_db=3)], rate=48000)
+print(receipt)
+```
+
+```python
+# p04_peak_compressor/
+import numpy as np
+from r44_peak_compressor import Settings, compress
+x = (0.4*np.sin(2*np.pi*440*np.arange(48000)/48000)).astype(np.float32)
+y, receipt = compress(x, sample_rate=48000, settings=Settings(threshold_db=-18, ratio=4))
+print(receipt)
+```
+
+## Result handling and feedback
+
+- `Result(audio,status,reason)` or `(samples,receipt)` are the original local interfaces. `ABSTAIN` returns source copy; neutral states are not quality passes. Invalid inputs raise instead of silently coercing. Peak-compressor attenuation-only invariant failure raises. Preserve every negative, unchanged result and refusal.
+- For future *separately admitted* use: freeze same-input source, parameter recipe, route/runtime, support/clock, bypass and mature comparator. Compare bounded useful challengers, record signal changes, harm, costs, errors and abstentions. Store unknown truth as `NOT_ASSESSED`; retain denominators and use-specific applicability. Never infer natural quality from tone or spectral-centroid proxies. No automatic production adoption.
+- Record source and output digests, exact code identity, test scope, parameter ranges, wall time/peak RSS and failures; verify original source immutable. Quality qualification requires original mandatory positive evidence and independent review. Do not bypass any existing restriction; no blocked operation may be retried, redirected or delegated.
+- Use the single existing technical registry/ACU integration path once admitted, not this catalog as a second registry. Future algorithm PRs must include code, unit tests, usage contract, actual evidence, negative results, dependencies and experience together. Preserve earlier receipts and declare not-tested conditions. GitHub is the durable source of truth.

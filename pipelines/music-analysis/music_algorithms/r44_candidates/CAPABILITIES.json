@@ -1,0 +1,228 @@
+{
+  "format": "audio-kg-r44-offline-candidate-index/1",
+  "status": "ISOLATED_PROTOTYPES_NOT_ACTIVE_ACU_REGISTRY",
+  "execution_authority": false,
+  "quality": "NOT_ASSESSED",
+  "design_pr": 479,
+  "design_head": "5e1851d3a5d43b3c81dbd7e8a905f131fcb5db69",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "gpu": 0
+  },
+  "required_before_actual_use": [
+    "ACTIVE_R44",
+    "exact source/runtime and rights",
+    "current task-specific JIT and supported serialized claim",
+    "existing ACU adapter and resource/cancellation guards",
+    "independent scoped acceptance"
+  ],
+  "candidates": [
+    {
+      "id": "p01.spectral_pitch_shift",
+      "unit": "vocal.pitch.shift",
+      "lane": "P01",
+      "folder": "p01",
+      "source": "p01/pitch.py",
+      "source_sha256": "fea4f15dbbb7cf2444abcfc80f9aee338d8c409d7087141ecc953e1883cfd247",
+      "python_entrypoint": "pitch.pitch_shift",
+      "parameter_bounds": {
+        "cents": [
+          -300,
+          300
+        ]
+      },
+      "input": "mono float32 48k; 0.25–10s",
+      "output_geometry": "same frames on success; neutral/abstain exact copy",
+      "comparator": "TD-PSOLA/FFmpeg are historical routes; resampling-only comparator is unmatched duration",
+      "synthetic_observation": "12/12 synthetic tone duration; max .1291001 cents",
+      "limitations": "Not formant- or transient-safe; impulse displacement +253/-102 frames; ratio resolution or support/range abstention.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/issues/402#issuecomment-7651616781",
+      "evidence": "p01/EVIDENCE.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p01.hilbert_expression",
+      "unit": "vocal.pitch.expression",
+      "lane": "P01",
+      "folder": "p01",
+      "source": "p01/pitch.py",
+      "source_sha256": "fea4f15dbbb7cf2444abcfc80f9aee338d8c409d7087141ecc953e1883cfd247",
+      "python_entrypoint": "pitch.expression_modulate",
+      "parameter_bounds": {
+        "f0_hz": [
+          100,
+          600
+        ],
+        "depth_cents": [
+          -60,
+          60
+        ],
+        "rate_hz": [
+          3,
+          8
+        ]
+      },
+      "input": "mono float32 48k; active 1–10s",
+      "output_geometry": "same frames; abstain exact copy",
+      "comparator": "no equivalent historical ACU replay",
+      "synthetic_observation": "6/6 synthetic LFO depth; max .00487098 cents",
+      "limitations": "Monocomponent ONLY; rejects harmonic-rich/noisy signals. Not general vocal expression or arbitrary vibrato removal.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/issues/402#issuecomment-7651616781",
+      "evidence": "p01/EVIDENCE.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.cepstral_envelope",
+      "unit": "vocal.formant.control",
+      "lane": "P02",
+      "folder": "p02_p03",
+      "source": "p02_p03/algorithms.py",
+      "source_sha256": "0d129fec755ba926411e680993cd942db186b67ea4ca1614b727a307dc15f7a7",
+      "python_entrypoint": "algorithms.cepstral_formant",
+      "parameter_bounds": {
+        "ratio": [
+          0.85,
+          1.15
+        ],
+        "f0_hz": [
+          80,
+          300
+        ]
+      },
+      "input": "mono float32 48k; 0.25–10s; stationary voiced proxy",
+      "output_geometry": "same frames; exact copy for identity/abstain",
+      "comparator": "historical LPC route retained",
+      "synthetic_observation": "8/8 synthetic 400–1100 Hz centroid direction",
+      "limitations": "Global envelope warp; centroid proxy is not F1 truth, no natural voice/phoneme qualification; periodicity guard is heuristic.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/issues/402#issuecomment-7651561072",
+      "evidence": "p02_p03/EVIDENCE.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.phase_vocoder",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p02_p03",
+      "source": "p02_p03/algorithms.py",
+      "source_sha256": "0d129fec755ba926411e680993cd942db186b67ea4ca1614b727a307dc15f7a7",
+      "python_entrypoint": "algorithms.phase_vocoder",
+      "parameter_bounds": {
+        "stretch": [
+          0.8,
+          1.25
+        ]
+      },
+      "input": "mono float32 48k; 0.25–10s",
+      "output_geometry": "success: round(input_frames*stretch); abstain: original frames",
+      "comparator": "historical WSOLA retained",
+      "synthetic_observation": "6/6 synthetic length; max .090332 Hz spectral peak error",
+      "limitations": "Not transient-aware or multi-anchor; +256/-112 frame impulse offsets.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/issues/402#issuecomment-7651561072",
+      "evidence": "p02_p03/EVIDENCE.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.linear_phase_fir_eq",
+      "unit": "vocal.eq.parametric",
+      "lane": "P04",
+      "folder": "p04_fir_eq",
+      "source": "p04_fir_eq/r44_fir_eq.py",
+      "source_sha256": "a53c187028e63de78be912fd8bffa49435138d5fa59931cff7dfa43eb5b2464b",
+      "python_entrypoint": "r44_fir_eq.render",
+      "parameter_bounds": {
+        "bands": {
+          "min_items": 1,
+          "max_items": 4,
+          "item": {
+            "hz": [
+              250,
+              12000
+            ],
+            "q": [
+              0.4,
+              4
+            ],
+            "gain_db": [
+              -12,
+              12
+            ]
+          },
+          "aggregate_positive_gain_db_max": 18
+        },
+        "rate": {
+          "const": 48000
+        }
+      },
+      "input": "mono float32 48k; 4097–2880000 frames",
+      "output_geometry": "same frames; exact zero gain or abstention copy",
+      "comparator": "local RBJ IIR magnitude target; historical C01 retained",
+      "synthetic_observation": "10 tone renders; max center gain error .07022251 dB",
+      "limitations": "Pre-ringing, reflection boundary context 2048 frames, response mismatch >.5 dB abstains, range guard is not true peak.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/issues/402#issuecomment-7651461535",
+      "evidence": "p04_fir_eq/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.sliding_peak_compressor",
+      "unit": "vocal.dynamics.compress",
+      "lane": "P04",
+      "folder": "p04_peak_compressor",
+      "source": "p04_peak_compressor/r44_peak_compressor.py",
+      "source_sha256": "ebe12d8143bab324cf25b7d8fd77b6b2f7959a22138373d912953fb99305b836",
+      "python_entrypoint": "r44_peak_compressor.compress",
+      "parameter_bounds": {
+        "settings": {
+          "threshold_db": [
+            -60,
+            0
+          ],
+          "ratio": [
+            1,
+            20
+          ],
+          "knee_db": [
+            0,
+            18
+          ],
+          "attack_ms": [
+            0.1,
+            100
+          ],
+          "release_ms": [
+            5,
+            1000
+          ],
+          "hold_ms": [
+            0,
+            20
+          ]
+        },
+        "sample_rate": {
+          "const": 48000
+        }
+      },
+      "input": "mono or 1–2 channels float32 48k; 1–2880000 frames",
+      "output_geometry": "same geometry; shared attenuation-only gain",
+      "comparator": "local same-law RMS comparator, not historical ACU replay",
+      "synthetic_observation": "synthetic burst peak reduction 4.01 dB vs 1.20 dB RMS",
+      "limitations": "No lookahead or makeup; recovery attenuation/pumping; not a limiter; fresh state each call; 60s stereo cost unmeasured.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/issues/402#issuecomment-7651504994",
+      "evidence": "p04_peak_compressor/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    }
+  ]
+}

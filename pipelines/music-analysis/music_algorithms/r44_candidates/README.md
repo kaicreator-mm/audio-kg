@@ -1,0 +1,28 @@
+# R4.4 candidate pool — offline prototypes
+
+This additive research subtree preserves the six exact previously delivered algorithms, the original tests, experiment scripts, baseline outputs, receipts and experience. It is not the active ACU registry and does not activate R4.4. Existing L1 algorithms remain unchanged. Candidate source code is kept in the four replay folders; the P01 byte-identical P02/P03 dependency copy is retained to preserve the original P01 test/experiment pins, not counted as a separate algorithm. Do not add a second production implementation of that dependency when adapting the ACU.
+
+## Contents
+
+- `p01/`: spectral pitch shift, narrowband Hilbert expression modulation, original reused dependency.
+- `p02_p03/`: cepstral envelope warp, phase vocoder, original pre-optimization comparator.
+- `p04_fir_eq/`: linear-phase parametric FIR EQ.
+- `p04_peak_compressor/`: sliding-peak linked-channel compressor.
+- `CAPABILITIES.json`: machine-readable candidate IDs, units, exact source digests, input/parameter/geometry contracts, scope, limitations, evidence and historical receipts.
+- `AGENT-USAGE.md`: route-selection, invocation and evidence guidance.
+- `candidate_catalog.py`: read-only list/describe, verifies code digest; no processing or dispatch.
+- `run_tests.py`: fixed local synthetic unit suites, isolated module namespaces, CPU thread caps and timeouts. Original tests and logs are preserved unchanged; `INTEGRATION-TESTS.txt` records this packaging replay. This runner is not a production resource/cancellation guard.
+
+## Replay
+
+Use an isolated environment with CPython 3.13.5 and the already available pinned numeric dependencies in `requirements-replay.txt`. No automatic installs or new download permission. From this directory:
+
+```sh
+python candidate_catalog.py list
+python candidate_catalog.py describe p04.linear_phase_fir_eq
+python run_tests.py
+```
+
+The historical experiment entry points are `experiment.py` in P01/P02/P03 and `benchmark.py` in the P04 folders; run from the relevant folder. Read the original experiment scripts and each `EXPERIENCE.md` before replay. Evidence JSON and logs describe original local measurements; timing and RSS are environment-dependent. Do not overwrite historical evidence in a new run.
+
+All source-free candidates have `quality=NOT_ASSESSED`, no execution authority, and no actual DEV, professional, production, or R5 claim. Exact repository duplicate audit, project ACU adaptation and independent integration acceptance remain outstanding. Actual use requires the already-defined activation and admitted scope. No migration or denied operation is attempted by this subtree.
