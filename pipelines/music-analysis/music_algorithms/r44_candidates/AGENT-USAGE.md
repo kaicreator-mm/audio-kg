@@ -261,3 +261,21 @@ if a.status == 'RENDERED':
 ```
 
 Do not interpret the composition as natural-audio quality or authorize other tasks. Preserve source/target identities, exact output clock, intermediate status, and negative examples; in particular, an incorrect reference, incorrectly identified hum, broadband gain triggered by other bands, or a shift beyond the available edge context can cause harm.
+
+### Batch 18 conditioning and observations
+
+Use `p01.harmonic_sieve` only with explicit bounded candidate frequencies and stationary partials; OBSERVED does not authorize a pitch edit. Even-only harmonics can be ambiguous in nominal pitch. `p03.gcc_phat_align` requires equal-length related reference and a bounded integer delay; preserve lag/time mapping and report lost edge samples. `p04.gated_rms` is a sample-peak-bounded uniform level operation, not LUFS or dynamics compression; check achieved level and caps. `p05.dc_block` is DC-only filtering; protect intended low frequency content. `p05.dropout_runs` reports exact-zero internal spans, which may be intentional silence. Never repair solely from this observation. Local synthetic example:
+
+```python
+# p01_p05_conditioning/
+import numpy as np
+from conditioning import dc_block, gated_rms, dropout_runs
+x = (0.12 + 0.2*np.sin(2*np.pi*500*np.arange(48000)/48000)).astype(np.float32)
+r = dc_block(x)
+if r.status == 'RENDERED':
+    q = gated_rms(r.audio, -20)
+    print(q.status, q.detail)
+print(dropout_runs(x).detail)
+```
+
+Use measured results, preserve refusals and do not infer actual-use permission or natural quality from this source-free composition.

@@ -1502,6 +1502,141 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.harmonic_sieve",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_conditioning",
+      "source": "p01_p05_conditioning/conditioning.py",
+      "source_sha256": "c7c00085d23a694b493f20547037109e7df124dfeeffefe2056652aa247338dd",
+      "python_entrypoint": "conditioning.harmonic_sieve",
+      "parameter_bounds": {
+        "candidates": "1–32 unique supplied Hz values, 80–600"
+      },
+      "input": "normalized finite mono float32 48k; 12000–480000 frames; explicit reference for alignment",
+      "output_geometry": "OBSERVED/ABSTAIN exact copy; f0 hypothesis in detail",
+      "comparator": "generator F0 hypotheses; no historical replay",
+      "synthetic_observation": "3/3 missing fundamental with partials 2 and 3",
+      "limitations": "Stationary only; even-only waveform may select octave; pure tone refuses. Diagnostic helper, not pitch correction.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_conditioning/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.gcc_phat_align",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p01_p05_conditioning",
+      "source": "p01_p05_conditioning/conditioning.py",
+      "source_sha256": "c7c00085d23a694b493f20547037109e7df124dfeeffefe2056652aa247338dd",
+      "python_entrypoint": "conditioning.gcc_align",
+      "parameter_bounds": {
+        "max_delay": [
+          1,
+          2400
+        ],
+        "min_confidence": [
+          2,
+          20
+        ]
+      },
+      "input": "normalized finite mono float32 48k; 12000–480000 frames; explicit reference for alignment",
+      "output_geometry": "same length; zero fill at shifted edge; abstain exact copy",
+      "comparator": "same input bypass and known injected integer shift",
+      "synthetic_observation": "4/4 exact injected lag, common interior MSE zero",
+      "limitations": "Equal-length related broadband reference only; periodic/unrelated refusal, boundary content lost, no sub-sample estimate.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_conditioning/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.gated_rms",
+      "unit": "audio.level.normalize",
+      "lane": "P04",
+      "folder": "p01_p05_conditioning",
+      "source": "p01_p05_conditioning/conditioning.py",
+      "source_sha256": "c7c00085d23a694b493f20547037109e7df124dfeeffefe2056652aa247338dd",
+      "python_entrypoint": "conditioning.gated_rms",
+      "parameter_bounds": {
+        "target_db": [
+          -40,
+          -6
+        ],
+        "gate_db": [
+          -80,
+          -20
+        ],
+        "max_gain_db": [
+          0,
+          24
+        ]
+      },
+      "input": "normalized finite mono float32 48k; 12000–480000 frames; explicit reference for alignment",
+      "output_geometry": "same frames, uniform sample gain",
+      "comparator": "ungated RMS gain on half-silent input",
+      "synthetic_observation": "3/3 active RMS reaches -20 dBFS",
+      "limitations": "Supporting unit, not LUFS, compressor or truepeak limiter; peak/gain cap may miss target; ignores incomplete 20ms tail in estimator.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_conditioning/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.dc_block",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_conditioning",
+      "source": "p01_p05_conditioning/conditioning.py",
+      "source_sha256": "c7c00085d23a694b493f20547037109e7df124dfeeffefe2056652aa247338dd",
+      "python_entrypoint": "conditioning.dc_block",
+      "parameter_bounds": {
+        "cutoff_hz": [
+          1,
+          20
+        ]
+      },
+      "input": "normalized finite mono float32 48k; 12000–480000 frames; explicit reference for alignment",
+      "output_geometry": "same frames; range refusal exact copy",
+      "comparator": "same input bypass with known DC offset",
+      "synthetic_observation": "3/3 DC offset residual <1e-9 in settled second half",
+      "limitations": "Narrow DC removal only; low frequency wanted component attenuated, startup transient, not broadband denoising.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_conditioning/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.dropout_runs",
+      "unit": "audio.defect.detect",
+      "lane": "P05",
+      "folder": "p01_p05_conditioning",
+      "source": "p01_p05_conditioning/conditioning.py",
+      "source_sha256": "c7c00085d23a694b493f20547037109e7df124dfeeffefe2056652aa247338dd",
+      "python_entrypoint": "conditioning.dropout_runs",
+      "parameter_bounds": {
+        "min_frames": [
+          2,
+          4800
+        ],
+        "max_frames": "min_frames–24000"
+      },
+      "input": "normalized finite mono float32 48k; 12000–480000 frames; explicit reference for alignment",
+      "output_geometry": "OBSERVED exact copy; internal spans in detail",
+      "comparator": "generator exact-zero intervals",
+      "synthetic_observation": "2/2 internal runs recovered; transition kernel 34 equivalence cases",
+      "limitations": "Intentional internal silence indistinguishable; no diagnosis of nonzero loss, no repair authority.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_conditioning/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
