@@ -111,3 +111,8 @@ Follow [FOCUSED-01](../../../../docs/architecture/v020/v02/r4.4/ALGORITHM-IMPLEM
 
 
 FOCUSED-01 round 1: `p01_p05_focused/` contains 20 additional bounded candidates (14 renders, 6 observation/target helpers), exact controls, matched composition, EX-QUERY.json, and P06-INHERITANCE.json (read-only historical locators, not new P06 credit). `EXPERIENCE.md` records constraints and failures. New total 188; original EX 168 baseline remains immutable and reports additions. Use case-specific bounds; no production or real-song authority.
+
+
+## FOCUSED-01 round 2 — adaptive controls and compound repair
+
+208 offline candidates. See `p04_p05_focused/EXPERIENCE.md`, `evidence.json`, `test_adaptive_repair.py` and `EX-QUERY.json`. 20 new routes (15 processing/5 observation or parameter estimates), no new P06 or formal adoption. Check current catalog plus immutable EX baseline; new reference-EQ unit absent from baseline query, do not mistake that for absence. Known model and reference provenance required; peak and protected-level objectives may be infeasible or create boundary discontinuities. Compound inverse-softclip→harmonic-AM gap uses matching explicit models only. No actual real-song authority.

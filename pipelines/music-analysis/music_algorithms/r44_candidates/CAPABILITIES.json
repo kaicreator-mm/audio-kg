@@ -5585,6 +5585,706 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p05.rail_asymmetry",
+      "unit": "audio.defect.detect",
+      "lane": "P05",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.rail_asymmetry",
+      "parameter_bounds": {
+        "positive": [
+          0.05,
+          1
+        ],
+        "negative": [
+          -1,
+          -0.05
+        ],
+        "tolerance": [
+          0,
+          0.01
+        ],
+        "min_run": [
+          2,
+          128
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Separate supplied positive/negative rail runs; exact PCM observation.; same frame count; abstain exact copy",
+      "comparator": "Polarity-specific explicit rail vs existing magnitude plateau.",
+      "synthetic_observation": "1 synthetic case(s); read exact evidence row and negative witness.",
+      "limitations": "Legitimate square/held rail creates false clipping hypothesis.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.stereo_glitch_coincidence",
+      "unit": "audio.defect.detect",
+      "lane": "P05",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.stereo_glitch_coincidence",
+      "parameter_bounds": {
+        "threshold": [
+          0.01,
+          1
+        ],
+        "radius": [
+          0,
+          16
+        ]
+      },
+      "input": "stereo float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Stereo coincidence vs channel-only second-difference events; exact PCM.; same frame count; abstain exact copy",
+      "comparator": "Mono curvature/plateau vs stereo coincidence.",
+      "synthetic_observation": "1 synthetic case(s); read exact evidence row and negative witness.",
+      "limitations": "Shared high-frequency wanted signal creates false events; no causality.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.bandlimited_gap",
+      "unit": "audio.spectral.repair",
+      "lane": "P05",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.bandlimited_gap",
+      "parameter_bounds": {
+        "context": [
+          8,
+          4096
+        ],
+        "cutoff": [
+          100,
+          12000
+        ],
+        "iterations": [
+          1,
+          300
+        ],
+        "gap_frames": [
+          1,
+          512
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Local alternating projection with known samples, exterior exact.; same frame count; abstain exact copy",
+      "comparator": "Sparse DCT/Hankel and constrained declip different objective.",
+      "synthetic_observation": "3 synthetic case(s); paired baseline/output RMSE [(0.0407824498526584, 4.525907315128302e-09), (0.0684653199819951, 9.971859091163459e-09), (0.07679259107038175, 9.70814147067747e-09)]",
+      "limitations": "Local periodic FFT model, long/hidden or out-of-band content not identifiable.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.harmonic_am_gap",
+      "unit": "audio.spectral.repair",
+      "lane": "P05",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.harmonic_am_gap",
+      "parameter_bounds": {
+        "f0": [
+          70,
+          1500
+        ],
+        "harmonics": [
+          1,
+          8
+        ],
+        "context": [
+          8,
+          4096
+        ],
+        "gap_frames": [
+          1,
+          512
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Fit evolving harmonic quadratures to observed shoulders; exterior exact.; same frame count; abstain exact copy",
+      "comparator": "Stationary multisine and matrix pencil.",
+      "synthetic_observation": "3 synthetic case(s); paired baseline/output RMSE [(0.08225580059371009, 6.652827855280592e-10), (0.0764235433867975, 7.36285254160219e-10), (0.0729611735623941, 9.313225746154785e-10)]",
+      "limitations": "Wrong F0/model refuses; hidden desired event lost.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.stft_phase_bridge",
+      "unit": "audio.spectral.repair",
+      "lane": "P05",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.stft_phase_bridge",
+      "parameter_bounds": {
+        "frame": [
+          128,
+          1024
+        ],
+        "gap_frames": [
+          1,
+          512
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Endpoint FFT phase bridge, exterior exact.; same frame count; abstain exact copy",
+      "comparator": "Complex AR spectral inpaint and DCT.",
+      "synthetic_observation": "3 synthetic case(s); paired baseline/output RMSE [(0.06591299817638195, 1.733519020766161e-16), (0.06897386405904937, 6.323975816237756e-16), (0.07162930789381233, 3.465496626125025e-15)]",
+      "limitations": "Bin-grid model, off-grid leakage/phase ambiguity; not generic STFT reconstruction.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.template_click_remove",
+      "unit": "audio.declick",
+      "lane": "P05",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.template_click_remove",
+      "parameter_bounds": {
+        "template_samples": [
+          8,
+          512
+        ],
+        "template_values": [
+          -1,
+          1
+        ],
+        "cap": [
+          0.01,
+          2
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Explicit local waveform subtraction with nuisance baseline; exterior exact.; same frame count; abstain exact copy",
+      "comparator": "Interpolation, AR and damped-ring removal.",
+      "synthetic_observation": "3 synthetic case(s); paired baseline/output RMSE [(0.04296164728369005, 1.1872079953534493e-09), (0.08592329482303783, 1.862645149230957e-09), (0.12888494088218, 2.813303371331322e-09)]",
+      "limitations": "Desired identical transient removed; exact template required.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.robust_baseline",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.robust_baseline",
+      "parameter_bounds": {
+        "degree": [
+          1,
+          3
+        ],
+        "delta": [
+          1e-05,
+          0.1
+        ],
+        "calibration_spans": [
+          1,
+          128
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Target-free calibration Huber polynomial fit; global subtraction.; same frame count; abstain exact copy",
+      "comparator": "Piecewise baseline and DC blocker.",
+      "synthetic_observation": "1 synthetic case(s); paired baseline/output RMSE [(0.03505265039643467, 0.01935884420781922)]",
+      "limitations": "Calibration contamination and extrapolation; remaining outliers not fixed.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.tracked_narrowband",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.tracked_narrowband",
+      "parameter_bounds": {
+        "frequency_knots_hz": [
+          30,
+          2000
+        ],
+        "knots": [
+          2,
+          128
+        ],
+        "bandwidth": [
+          3,
+          60
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Explicit moving-frequency demodulation and low-pass envelope subtraction.; same frame count; abstain exact copy",
+      "comparator": "Known notch/local stationary harmonic projection.",
+      "synthetic_observation": "3 synthetic case(s); paired baseline/output RMSE [(0.03535536367515686, 0.005895614131479137), (0.03535534999143686, 0.005937264236561004), (0.03535534134940984, 0.006127143710804894)]",
+      "limitations": "Removes wanted tracked component; noncausal edge artifacts.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.sure_dct_denoise",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.sure_dct_denoise",
+      "parameter_bounds": {
+        "sigma": [
+          0.0001,
+          0.2
+        ],
+        "block": [
+          128,
+          2048
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Known-sigma SURE soft DCT shrink.; same frame count; abstain exact copy",
+      "comparator": "Wavelet shrink and spectral gate.",
+      "synthetic_observation": "3 synthetic case(s); paired baseline/output RMSE [(0.02499255988152227, 0.008990359222700141), (0.024874773094635365, 0.008891721270181485), (0.02495414901877624, 0.008974370793680598)]",
+      "limitations": "Block discontinuity, Gaussian noise assumption; low wanted signal lost.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.inverse_softclip",
+      "unit": "audio.declip",
+      "lane": "P05",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.inverse_softclip",
+      "parameter_bounds": {
+        "drive": [
+          0.2,
+          8
+        ],
+        "ceiling": [
+          0.1,
+          1
+        ],
+        "max_input": [
+          0.1,
+          1
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Invert explicitly known tanh response.; same frame count; abstain exact copy",
+      "comparator": "Projected/hard-plateau interpolation.",
+      "synthetic_observation": "3 synthetic case(s); paired baseline/output RMSE [(0.07630978731923492, 7.356858871181122e-09), (0.11138594995235958, 1.2467205919833117e-08), (0.09930014536968118, 2.9802322387695312e-08)]",
+      "limitations": "Wrong transfer distorts; near saturation refuses; not hard clipping recovery.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.peak_constrained_level",
+      "unit": "audio.level.normalize",
+      "lane": "P04",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.peak_constrained_level",
+      "parameter_bounds": {
+        "target_db": [
+          -60,
+          -3
+        ],
+        "peak": [
+          0.05,
+          1
+        ],
+        "max_gain_db": [
+          0,
+          24
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Uniform RMS gain with sample ceiling and gain cap.; same frame count; abstain exact copy",
+      "comparator": "Uniform headroom and gated RMS.",
+      "synthetic_observation": "1 synthetic case(s); paired baseline/output RMSE [(0.029289323655604615, 0.0)]",
+      "limitations": "May not meet target; sample ceiling not true peak; not distinct renderer family from scalar gain.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.smooth_gain_fit",
+      "unit": "audio.level.automation",
+      "lane": "P04",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.smooth_gain_fit",
+      "parameter_bounds": {
+        "desired_db": [
+          -24,
+          24
+        ],
+        "confidence": [
+          0,
+          1
+        ],
+        "knots": [
+          2,
+          1000
+        ],
+        "smoothness": [
+          0.01,
+          100
+        ],
+        "cap_db": [
+          0.1,
+          24
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Confidence-weighted regularized gain curve with cap.; same frame count; abstain exact copy",
+      "comparator": "Explicit knots and slew gain; dense same-objective comparator.",
+      "synthetic_observation": "1 synthetic case(s); paired baseline/output RMSE [(0.029170809955346554, 3.594953392747563e-09)]",
+      "limitations": "Unbound target/weights; smoothness biases sharp requested edits; final peak independent.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.calibrated_transfer",
+      "unit": "vocal.dynamics.compress",
+      "lane": "P04",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.calibrated_transfer",
+      "parameter_bounds": {
+        "input_levels": [
+          0,
+          1
+        ],
+        "output_levels": [
+          0,
+          1
+        ],
+        "pairs": [
+          3,
+          64
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Monotone calibrated static magnitude spline, sign-preserving.; same frame count; abstain exact copy",
+      "comparator": "Static compressor/known nonlinear color.",
+      "synthetic_observation": "1 synthetic case(s); paired baseline/output RMSE [(0.10606601636451035, 0.0)]",
+      "limitations": "No dynamics memory; can create harmonics; extrapolation refused.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.fit_peaking_eq",
+      "unit": "vocal.eq.reference",
+      "lane": "P04",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.fit_peaking_eq",
+      "parameter_bounds": {
+        "frequency": [
+          30,
+          18000
+        ],
+        "desired_db": [
+          -12,
+          12
+        ],
+        "fit_center_hz": [
+          40,
+          16000
+        ],
+        "q": [
+          0.2,
+          10
+        ],
+        "fit_pairs": [
+          5,
+          64
+        ],
+        "validation_pairs": [
+          3,
+          64
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Calibrated single-bell optimization with disjoint validation frequencies.; same frame count; abstain exact copy",
+      "comparator": "Existing peaking EQ, regularized band LS and FIR transfer.",
+      "synthetic_observation": "3 synthetic case(s); paired baseline/output RMSE [(0.03365034147233011, 5.922945317332889e-12), (0.025814598460137565, 0.0), (0.059675223648393436, 9.618658190487367e-11)]",
+      "limitations": "Magnitude only, limited bell model; arbitrary phase/identity not established.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.calibrated_gate_threshold",
+      "unit": "audio.level.observe",
+      "lane": "P04",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.calibrated_gate_threshold",
+      "parameter_bounds": {
+        "noise_db": [
+          -120,
+          0
+        ],
+        "wanted_db": [
+          -120,
+          0
+        ],
+        "margin_db": [
+          0,
+          12
+        ],
+        "samples": [
+          5,
+          2000
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Read-only threshold from separated supplied calibration distributions.; same frame count; abstain exact copy",
+      "comparator": "Fixed gate settings, no new processing renderer.",
+      "synthetic_observation": "1 synthetic case(s); read exact evidence row and negative witness.",
+      "limitations": "Overlapping or wrong labels; no phoneme classification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.attack_time_fit",
+      "unit": "audio.level.observe",
+      "lane": "P04",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.attack_time_fit",
+      "parameter_bounds": {
+        "step_times_ms": [
+          0.01,
+          2000
+        ],
+        "gain": [
+          0,
+          2
+        ],
+        "initial": [
+          0,
+          2
+        ],
+        "final": [
+          0,
+          2
+        ],
+        "samples": [
+          4,
+          200
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Read-only supplied exponential time constant.; same frame count; abstain exact copy",
+      "comparator": "Fixed attack configuration.",
+      "synthetic_observation": "3 synthetic case(s); read exact evidence row and negative witness.",
+      "limitations": "Nonexponential/mismatched curves refuse or bias; not measured device identity.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.validated_mix",
+      "unit": "audio.level.automation",
+      "lane": "P04",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.validated_mix",
+      "parameter_bounds": {
+        "calibration_spans": [
+          1,
+          128
+        ],
+        "validation_spans": [
+          1,
+          128
+        ],
+        "blend_weight": [
+          0,
+          1
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Calibrated convex blend with held-out improvement.; same frame count; abstain exact copy",
+      "comparator": "Explicit parallel compressor blend, not another compressor.",
+      "synthetic_observation": "1 synthetic case(s); paired baseline/output RMSE [(0.04242640654675942, 2.422725636817632e-09)]",
+      "limitations": "Wrong reference or unseen support; no guaranteed natural benefit.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.protected_level",
+      "unit": "audio.level.normalize",
+      "lane": "P04",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.protected_level",
+      "parameter_bounds": {
+        "target_db": [
+          -60,
+          -3
+        ],
+        "peak": [
+          0.05,
+          1
+        ],
+        "max_gain_db": [
+          0,
+          24
+        ],
+        "protected_spans": [
+          1,
+          128
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Remaining-energy gain fit with exact protected samples.; same frame count; abstain exact copy",
+      "comparator": "Global peak-constrained level and weighted span fit.",
+      "synthetic_observation": "1 synthetic case(s); read exact evidence row and negative witness.",
+      "limitations": "Boundary step and infeasible target; not seamless/truepeak; related scalar law.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.quantile_dynamics_match",
+      "unit": "vocal.dynamics.compress",
+      "lane": "P04",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.quantile_dynamics_match",
+      "parameter_bounds": {
+        "block": [
+          120,
+          2048
+        ],
+        "cap_db": [
+          0.1,
+          12
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Unpaired block-RMS quantile map, bounded gains.; same frame count; abstain exact copy",
+      "comparator": "Paired calibration transfer and local RMS rider.",
+      "synthetic_observation": "1 synthetic case(s); paired baseline/output RMSE [(0.020890383380108207, 0.0004664761649355185)]",
+      "limitations": "Block steps and distribution mismatch; no event/time correspondence.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.compressor_curve_fit",
+      "unit": "audio.level.observe",
+      "lane": "P04",
+      "folder": "p04_p05_focused",
+      "source": "p04_p05_focused/adaptive_repair.py",
+      "source_sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b",
+      "python_entrypoint": "adaptive_repair.compressor_curve_fit",
+      "parameter_bounds": {
+        "input_db": [
+          -90,
+          0
+        ],
+        "output_db": [
+          -90,
+          0
+        ],
+        "pairs": [
+          6,
+          200
+        ],
+        "threshold_db": [
+          -60,
+          -3
+        ],
+        "ratio": [
+          1.01,
+          20
+        ]
+      },
+      "input": "mono float32 48k 0.25–10s normalized; supplied explicit model/context where applicable",
+      "output_geometry": "Read-only static hard-knee parameter fit.; same frame count; abstain exact copy",
+      "comparator": "Fixed compressor parameters.",
+      "synthetic_observation": "3 synthetic case(s); read exact evidence row and negative witness.",
+      "limitations": "Supplied curve only; unidentified or wrong calibration, no attack/release.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_p05_focused/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

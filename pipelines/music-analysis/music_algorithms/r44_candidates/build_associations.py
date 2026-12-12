@@ -1,4 +1,4 @@
-"""Build the frozen, read-only association manifest for the 188 candidates.
+"""Build the frozen, read-only association manifest for the 208 candidates.
 No algorithm invocation, dynamic imports, network or execution admission.
 """
 import ast, hashlib, json
@@ -193,7 +193,27 @@ p05.robust_poly_gap|test_focused.py|test_robust_poly_gap|rows/robust_poly_gap,ne
 p04.regularized_band_match|test_focused.py|test_regularized_band_match|rows/regularized_band_match,negative/regularized_band_match
 p04.crest_target|test_focused.py|test_crest_target|rows/crest_target,negative/crest_target
 p04.weighted_span_level|test_focused.py|test_weighted_span_level|rows/weighted_span_level,negative/weighted_span_level
-p04.paired_fir_transfer|test_focused.py|test_paired_fir_transfer|rows/paired_fir_transfer,negative/paired_fir_transfer,additional_paired,composition'''
+p04.paired_fir_transfer|test_focused.py|test_paired_fir_transfer|rows/paired_fir_transfer,negative/paired_fir_transfer,additional_paired,composition
+p05.rail_asymmetry|test_adaptive_repair.py|test_rail_asymmetry|rows/rail_asymmetry,negative/rail_asymmetry
+p05.stereo_glitch_coincidence|test_adaptive_repair.py|test_stereo_glitch_coincidence|rows/stereo_glitch_coincidence,negative/stereo_glitch_coincidence
+p05.bandlimited_gap|test_adaptive_repair.py|test_bandlimited_gap|rows/bandlimited_gap,negative/bandlimited_gap
+p05.harmonic_am_gap|test_adaptive_repair.py|test_harmonic_am_gap|rows/harmonic_am_gap,negative/harmonic_am_gap,composition,negative/hidden_harmonic_gap_event
+p05.stft_phase_bridge|test_adaptive_repair.py|test_stft_phase_bridge|rows/stft_phase_bridge,negative/stft_phase_bridge
+p05.template_click_remove|test_adaptive_repair.py|test_template_click_remove|rows/template_click_remove,negative/template_click_remove
+p05.robust_baseline|test_adaptive_repair.py|test_robust_baseline|rows/robust_baseline,negative/robust_baseline
+p05.tracked_narrowband|test_adaptive_repair.py|test_tracked_narrowband|rows/tracked_narrowband,negative/tracked_narrowband
+p05.sure_dct_denoise|test_adaptive_repair.py|test_sure_dct_denoise|rows/sure_dct_denoise,negative/sure_dct_denoise
+p05.inverse_softclip|test_adaptive_repair.py|test_inverse_softclip|rows/inverse_softclip,negative/inverse_softclip,composition
+p04.peak_constrained_level|test_adaptive_repair.py|test_peak_constrained_level|rows/peak_constrained_level,negative/peak_constrained_level
+p04.smooth_gain_fit|test_adaptive_repair.py|test_smooth_gain_fit|rows/smooth_gain_fit,negative/smooth_gain_fit,optimization
+p04.calibrated_transfer|test_adaptive_repair.py|test_calibrated_transfer|rows/calibrated_transfer,negative/calibrated_transfer
+p04.fit_peaking_eq|test_adaptive_repair.py|test_fit_peaking_eq|rows/fit_peaking_eq,negative/fit_peaking_eq
+p04.calibrated_gate_threshold|test_adaptive_repair.py|test_calibrated_gate_threshold|rows/calibrated_gate_threshold,negative/calibrated_gate_threshold
+p04.attack_time_fit|test_adaptive_repair.py|test_attack_time_fit|rows/attack_time_fit,negative/attack_time_fit
+p04.validated_mix|test_adaptive_repair.py|test_validated_mix|rows/validated_mix,negative/validated_mix
+p04.protected_level|test_adaptive_repair.py|test_protected_level|rows/protected_level,negative/protected_level,negative/protected_level_boundary
+p04.quantile_dynamics_match|test_adaptive_repair.py|test_quantile_dynamics_match|rows/quantile_dynamics_match,negative/quantile_dynamics_match
+p04.compressor_curve_fit|test_adaptive_repair.py|test_compressor_curve_fit|rows/compressor_curve_fit,negative/compressor_curve_fit'''
 POLICY={
 'vocal.eq.reference':('Explicit matched-target linear transfer or band fitting, not source identity.','Before final peak check; require independently supported reference, holdout where applicable, and monitor ringing.'),
 'audio.stereo.rotate':('Explicit orthogonal stereo rotation, not panning or width scaling.','Before final peak check; validate mono sum and spatial intent.'),
@@ -267,6 +287,6 @@ def build():
         if ident in ('p01.ffmpeg_pitch','p03.ffmpeg_tempo') or (x['folder']=='p01_p05_library' and name in ('rubberband_pitch','rubberband_tempo','fft_noise_reduce','wavelet_noise_reduce','nonlocal_noise_reduce','ffmpeg_declick','ffmpeg_declip','ffmpeg_sample_limit','ffmpeg_deess','ffmpeg_tilt')):dependencies.append(ref(folder/'FFMPEG-REPLAY.txt'))
         deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
         rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
-    assert len(rows)==len(by)==188 and {r['id'] for r in rows}==set(by)
-    return {'format':'audio-kg-r44-associations/1','source_head':'2786831d67602da9d65505935ddef4cd68a02541','scope':'188 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+    assert len(rows)==len(by)==208 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'afda4ad01222ae90819ffbffcb78171855ef1162','scope':'208 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))
