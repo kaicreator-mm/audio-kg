@@ -182,3 +182,23 @@ Choose for offline base-rate gain with a finite 16x output diagnostic, not certi
 - `p03.anchored_wsola`: `from anchored_wsola import render; result = render(x, 1.1, [48000])` from `p03_anchored_wsola/`, e.g. a three-second synthetic mono waveform. Anchors are explicit frame centers; waveform correlation search, exact core, rounded output length; reject incompatible gap geometry. Compare against anchored PV, not a global winner. No seam or natural quality guarantee.
 
 Every route retains prior authority restrictions. Check status/reason, exact source/runtime and output geometry; do not promote the index into an active registry.
+
+## P05 bounded repair candidates (batch 12)
+
+Use `p05_repair/` only for synthetic replay until actual-use admission. Inspect explicit source geometry and reference provenance; no automatic repair from plateau evidence.
+
+```python
+import numpy as np
+from repair import detect_plateaus, denoise_reference_wiener, declip_project, declick_ar, spectral_inpaint
+x = (0.4*np.sin(2*np.pi*750*np.arange(48000)/48000)).astype(np.float32)
+rng = np.random.default_rng(1205)
+noise = rng.normal(0,.05,len(x)).astype(np.float32)
+print(detect_plateaus(x, .7)) # diagnostic geometry, not authority
+print(denoise_reference_wiener(x+noise, noise).status) # synthetic example only
+y = np.clip(x*1.925,-.7,.7)
+print(declip_project(y,.7,2000).status)
+print(declick_ar(x,[(15000,15024)]).status) # synthetic explicit mask
+print(spectral_inpaint(x,14,19,60,66).status) # synthetic explicit rectangle
+```
+
+Never treat a tone/noise reference as automatically noise-only in real use; never pass an unverified event to repair. The explicit examples deliberately illustrate interfaces, not natural repair recommendations. Use no output from an abstention as a successful repair. Read `p05_repair/EXPERIENCE.md` for false-positive, contaminated-reference, heavy-clipping, unpredictable-context and wrong-mask risks. Record actual source/output digests and local support, preserve negative outcomes. C02 independent acceptance remains separate and unresolved.

@@ -632,6 +632,143 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p05.plateau_evidence",
+      "unit": "audio.defect.detect",
+      "lane": "P05",
+      "folder": "p05_repair",
+      "source": "p05_repair/repair.py",
+      "source_sha256": "560bb2e34306f67b7779f9d01786e4285c2fe5c5983bda80aed1603cae12c9a8",
+      "python_entrypoint": "repair.detect_plateaus",
+      "parameter_bounds": {
+        "ceiling": [
+          0.2,
+          1
+        ],
+        "min_run": [
+          3,
+          64
+        ]
+      },
+      "input": "mono float32 normalized 48k; 12000–480000 frames",
+      "output_geometry": "returns sorted half-open (start,end,polarity) tuples; no PCM render",
+      "comparator": "known synthetic clipping geometry (not natural classifier)",
+      "synthetic_observation": "5250 exact threshold runs across three clipped tone controls",
+      "limitations": "Constant flat signal false positives; signed plateau evidence only, no diagnostic or repair authority.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p05_repair/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.reference_wiener",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p05_repair",
+      "source": "p05_repair/repair.py",
+      "source_sha256": "560bb2e34306f67b7779f9d01786e4285c2fe5c5983bda80aed1603cae12c9a8",
+      "python_entrypoint": "repair.denoise_reference_wiener",
+      "parameter_bounds": {
+        "strength": [
+          0,
+          2
+        ],
+        "noise": "independent stationary noise-only normalized mono float32 reference 12000–480000 samples"
+      },
+      "input": "mono float32 normalized 48k; 12000–480000 frames",
+      "output_geometry": "same frames; neutral/ABSTAIN exact source copy",
+      "comparator": "bypass vs generated clean truth",
+      "synthetic_observation": "three tone+noise mixtures MSE improves 9.27–9.37dB",
+      "limitations": "Contaminated reference harms clean tone; no blind denoise, stationarity/provenance required.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p05_repair/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.projected_declip",
+      "unit": "audio.declip",
+      "lane": "P05",
+      "folder": "p05_repair",
+      "source": "p05_repair/repair.py",
+      "source_sha256": "560bb2e34306f67b7779f9d01786e4285c2fe5c5983bda80aed1603cae12c9a8",
+      "python_entrypoint": "repair.declip_project",
+      "parameter_bounds": {
+        "ceiling": [
+          0.2,
+          0.95
+        ],
+        "cutoff": [
+          500,
+          6000
+        ],
+        "iterations": [
+          1,
+          80
+        ]
+      },
+      "input": "mono float32 normalized 48k; 12000–480000 frames",
+      "output_geometry": "same frames; exact nonmasked samples; abstention copy",
+      "comparator": "clipped input bypass vs generated clean truth",
+      "synthetic_observation": "2/3 tone cases improve, 1/3 support refusal",
+      "limitations": "Caller-known clipping ceiling and bandlimit; >30% mask or run >128 refuses; periodic FFT boundary; no wideband guarantee.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p05_repair/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.bidirectional_ar_declick",
+      "unit": "audio.declick",
+      "lane": "P05",
+      "folder": "p05_repair",
+      "source": "p05_repair/repair.py",
+      "source_sha256": "560bb2e34306f67b7779f9d01786e4285c2fe5c5983bda80aed1603cae12c9a8",
+      "python_entrypoint": "repair.declick_ar",
+      "parameter_bounds": {
+        "spans": "0–32 sorted half-open 1–64 sample gaps, 512 clean samples each side and between gaps",
+        "order": [
+          4,
+          32
+        ]
+      },
+      "input": "mono float32 normalized 48k; 12000–480000 frames",
+      "output_geometry": "same frames; exact outside spans; all-or-nothing abstention",
+      "comparator": "linear interpolation and corrupted bypass",
+      "synthetic_observation": "3/3 stationary tone gaps improve against bypass and linear interpolation",
+      "limitations": "Explicit gap only, no detector; noise/unpredictable context refuses; false annotation can harm.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p05_repair/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.local_spectral_inpaint",
+      "unit": "audio.spectral.repair",
+      "lane": "P05",
+      "folder": "p05_repair",
+      "source": "p05_repair/repair.py",
+      "source_sha256": "560bb2e34306f67b7779f9d01786e4285c2fe5c5983bda80aed1603cae12c9a8",
+      "python_entrypoint": "repair.spectral_inpaint",
+      "parameter_bounds": {
+        "start_bin/end_bin": "1–512, half-open width<=32",
+        "start_frame/end_frame": "2<=start<end<ceil(n/256), width<=32; 1024 Hann/256 hop"
+      },
+      "input": "mono float32 normalized 48k; 12000–480000 frames",
+      "output_geometry": "same frames, exact outside modified frame union; abstention copy",
+      "comparator": "full-buffer same law plus bypass against generated dropout truth",
+      "synthetic_observation": "3/3 ~1.82dB waveform MSE improvement; sparse local FFT ~14.38x",
+      "limitations": "Explicit rectangle only; phase ambiguity, nonstationary signal and incorrect mask can harm. No nonmasked STFT consistency guarantee.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p05_repair/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

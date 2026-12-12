@@ -5,8 +5,8 @@ from candidate_catalog import load_catalog
 class CandidateCatalogTests(unittest.TestCase):
     def test_exact_candidate_identities_and_scope(self):
         obj = load_catalog()
-        self.assertEqual(len(obj['candidates']), 18)
-        self.assertEqual(len({x['id'] for x in obj['candidates']}), 18)
+        self.assertEqual(len(obj['candidates']), 23)
+        self.assertEqual(len({x['id'] for x in obj['candidates']}), 23)
         self.assertFalse(obj['execution_authority'])
         self.assertTrue(all(x['quality'] == 'NOT_ASSESSED' for x in obj['candidates']))
 
