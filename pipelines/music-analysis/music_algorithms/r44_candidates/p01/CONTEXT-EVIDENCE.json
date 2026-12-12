@@ -1,0 +1,207 @@
+{
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "cases": [
+    {
+      "case": "jitter",
+      "truth": [
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "input_midi": [
+        60.05,
+        60.48,
+        60.52,
+        60.45,
+        60.05
+      ],
+      "routes": {
+        "nearest": {
+          "notes": [
+            60,
+            60,
+            61,
+            60,
+            60
+          ],
+          "correct_notes": 4,
+          "switches": 2,
+          "status": "RENDERED",
+          "frames": 120000,
+          "estimated_midi": [
+            60.04999989640639,
+            60.00002280889589,
+            60.99997636044968,
+            60.0003031950603,
+            60.04999989640639
+          ],
+          "max_error_to_inferred_cents": 4.999989640639058,
+          "max_error_to_truth_cents": 99.99763604496792,
+          "seconds": 0.07306826400008504
+        },
+        "context": {
+          "notes": [
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "correct_notes": 5,
+          "switches": 0,
+          "status": "RENDERED",
+          "frames": 120000,
+          "estimated_midi": [
+            60.04999989640639,
+            60.00002280889589,
+            60.00007045046701,
+            60.0003031950603,
+            60.04999989640639
+          ],
+          "max_error_to_inferred_cents": 4.999989640639058,
+          "max_error_to_truth_cents": 4.999989640639058,
+          "seconds": 0.04324243600012778
+        }
+      }
+    },
+    {
+      "case": "step",
+      "truth": [
+        60,
+        60,
+        62,
+        62,
+        62
+      ],
+      "input_midi": [
+        60.1,
+        60.2,
+        61.8,
+        62.1,
+        62.2
+      ],
+      "routes": {
+        "nearest": {
+          "notes": [
+            60,
+            60,
+            62,
+            62,
+            62
+          ],
+          "correct_notes": 5,
+          "switches": 1,
+          "status": "RENDERED",
+          "frames": 120000,
+          "estimated_midi": [
+            60.00021643385895,
+            59.999854714533626,
+            62.000144571861995,
+            62.000216468042666,
+            61.999854754604854
+          ],
+          "max_error_to_inferred_cents": 0.021646804266595154,
+          "max_error_to_truth_cents": 0.021646804266595154,
+          "seconds": 0.07110716399984085
+        },
+        "context": {
+          "notes": [
+            60,
+            60,
+            62,
+            62,
+            62
+          ],
+          "correct_notes": 5,
+          "switches": 1,
+          "status": "RENDERED",
+          "frames": 120000,
+          "estimated_midi": [
+            60.00021643385895,
+            59.999854714533626,
+            62.000144571861995,
+            62.000216468042666,
+            61.999854754604854
+          ],
+          "max_error_to_inferred_cents": 0.021646804266595154,
+          "max_error_to_truth_cents": 0.021646804266595154,
+          "seconds": 0.07661048599993592
+        }
+      }
+    },
+    {
+      "case": "passing_note_negative",
+      "truth": [
+        60,
+        60,
+        61,
+        60,
+        60
+      ],
+      "input_midi": [
+        60.05,
+        60.05,
+        60.65,
+        60.05,
+        60.05
+      ],
+      "routes": {
+        "nearest": {
+          "notes": [
+            60,
+            60,
+            61,
+            60,
+            60
+          ],
+          "correct_notes": 5,
+          "switches": 2,
+          "status": "RENDERED",
+          "frames": 120000,
+          "estimated_midi": [
+            60.04999989640639,
+            60.04999989640639,
+            60.99975575521131,
+            60.04999989640639,
+            60.04999989640639
+          ],
+          "max_error_to_inferred_cents": 4.999989640639058,
+          "max_error_to_truth_cents": 4.999989640639058,
+          "seconds": 0.014866414000152872
+        },
+        "context": {
+          "notes": [
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "correct_notes": 4,
+          "switches": 0,
+          "status": "RENDERED",
+          "frames": 120000,
+          "estimated_midi": [
+            60.04999989640639,
+            60.04999989640639,
+            60.00013040124044,
+            60.04999989640639,
+            60.04999989640639
+          ],
+          "max_error_to_inferred_cents": 4.999989640639058,
+          "max_error_to_truth_cents": 99.98695987595596,
+          "seconds": 0.019238141999721847
+        }
+      }
+    }
+  ],
+  "ten_second_median_seconds": 0.28989035799986596,
+  "process_peak_rss_kib": 159416,
+  "scope": "synthetic declared F0 and note truth; not natural pitch estimation or perceptual evaluation"
+}

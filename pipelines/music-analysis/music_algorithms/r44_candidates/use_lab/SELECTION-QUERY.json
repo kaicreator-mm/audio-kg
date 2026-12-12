@@ -1,0 +1,1048 @@
+{
+  "conditions": [
+    "explicit permitted support and transition",
+    "explicit high-band attenuation target",
+    "final PCM protection"
+  ],
+  "rule": "Compare original orders and local convex blends. Measure final protected samples and non-target level, not only first-stage protection.",
+  "limitation": "Support and frequency are supplied, not detected. Convex blend does not prove natural timing, phase or listening quality; its edge has zero edit gain, not a general seam certificate.",
+  "cases": [
+    "vocal-select-0",
+    "vocal-select-1",
+    "vocal-select-2",
+    "vocal-select-3",
+    "vocal-select-4"
+  ],
+  "call_indices": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+  ],
+  "selected": 4,
+  "no_feasible": 1,
+  "quality": "NOT_ASSESSED",
+  "execution_authority": false,
+  "receipt_sha256": "c13a6b2cb8f852ed1b47230069a0b3e89e7a4a84775599e81b6ef213728bd143",
+  "measurements": [
+    {
+      "case": "vocal-select-0",
+      "routes": [
+        {
+          "route": "deess-compress",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 10.72948067721179,
+            "voiced_level_delta_db": 2.4193145233340516,
+            "protected_rmse": 0.025113754493639923,
+            "sample_peak": 0.17226794362068176
+          }
+        },
+        {
+          "route": "compress-deess",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 11.060050206238612,
+            "voiced_level_delta_db": 2.53745786937744,
+            "protected_rmse": 0.026013628917009275,
+            "sample_peak": 0.17370443046092987
+          }
+        },
+        {
+          "route": "compress-only",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 5.892701502610054,
+            "voiced_level_delta_db": 2.5374538865552756,
+            "protected_rmse": 0.02601360713599231,
+            "sample_peak": 0.18602950870990753
+          }
+        },
+        {
+          "route": "deess-only",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 6.2623879086884715,
+            "voiced_level_delta_db": 6.42665527611052e-06,
+            "protected_rmse": 3.0727301035260904e-08,
+            "sample_peak": 0.27667269110679626
+          }
+        },
+        {
+          "route": "local-deess-compress",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 10.72948067721179,
+            "voiced_level_delta_db": 0.026803825382795136,
+            "protected_rmse": 0.0,
+            "sample_peak": 0.17226794362068176
+          }
+        },
+        {
+          "route": "local-compress-deess",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 11.060050206238612,
+            "voiced_level_delta_db": 0.030509925995582315,
+            "protected_rmse": 0.0,
+            "sample_peak": 0.17370443046092987
+          }
+        }
+      ],
+      "decision": {
+        "status": "SELECTED_SYNTHETIC",
+        "selected": "local-deess-compress",
+        "constraints": {
+          "burst_cut_db": [
+            7.0,
+            null
+          ],
+          "voiced_level_delta_db": [
+            0.0,
+            4.0
+          ],
+          "sample_peak": [
+            0.0,
+            0.6
+          ],
+          "protected_rmse": [
+            0.0,
+            0.08
+          ]
+        },
+        "objective": "voiced_level_delta_db",
+        "decisions": [
+          {
+            "route": "deess-compress",
+            "reasons": []
+          },
+          {
+            "route": "compress-deess",
+            "reasons": []
+          },
+          {
+            "route": "compress-only",
+            "reasons": [
+              "BOUND:burst_cut_db"
+            ]
+          },
+          {
+            "route": "deess-only",
+            "reasons": [
+              "BOUND:burst_cut_db"
+            ]
+          },
+          {
+            "route": "local-deess-compress",
+            "reasons": []
+          },
+          {
+            "route": "local-compress-deess",
+            "reasons": []
+          }
+        ],
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      "output": {
+        "sha256": "e4b1fd4276c090ceb1d7f329e59f47520119656896e8db9361bcca4114c911c9",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "no_change": false,
+      "strict_protection": false,
+      "local_edits": [
+        {
+          "route": "local-deess-compress",
+          "parent_route": "deess-compress",
+          "source": {
+            "sha256": "fbd2e1ed4e8a80a33d24cf46b4a6124b6458acfb27f22f996b484ae2f1259867",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "processed": {
+            "sha256": "63c72ca35eae94cd5305c103f823589603eb3f3fb05bc883525dba41496afc6e",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "e4b1fd4276c090ceb1d7f329e59f47520119656896e8db9361bcca4114c911c9",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "support": [
+            18520,
+            21480
+          ],
+          "fade_frames": 480,
+          "outside_exact": true,
+          "edge_delta": 0.0
+        },
+        {
+          "route": "local-compress-deess",
+          "parent_route": "compress-deess",
+          "source": {
+            "sha256": "fbd2e1ed4e8a80a33d24cf46b4a6124b6458acfb27f22f996b484ae2f1259867",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "processed": {
+            "sha256": "3b113a5943dd5456064d9299595358abac0f1c9517680141ae5bed1cbe812b52",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "ba776e9d1dfb8d5aec03d112b4220886fbaec22a3d71b7eb15070f46aa3bbe25",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "support": [
+            18520,
+            21480
+          ],
+          "fade_frames": 480,
+          "outside_exact": true,
+          "edge_delta": 0.0
+        }
+      ]
+    },
+    {
+      "case": "vocal-select-1",
+      "routes": [
+        {
+          "route": "deess-compress",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 10.719388415122706,
+            "voiced_level_delta_db": 2.4177130534902362,
+            "protected_rmse": 0.025830311042280507,
+            "sample_peak": 0.16979606449604034
+          }
+        },
+        {
+          "route": "compress-deess",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 11.058604171334053,
+            "voiced_level_delta_db": 2.5362541396159126,
+            "protected_rmse": 0.026762687737696456,
+            "sample_peak": 0.17033062875270844
+          }
+        },
+        {
+          "route": "compress-only",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 5.914053341816468,
+            "voiced_level_delta_db": 2.5362527873205116,
+            "protected_rmse": 0.026762680703261425,
+            "sample_peak": 0.1871408373117447
+          }
+        },
+        {
+          "route": "deess-only",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 6.243196669268581,
+            "voiced_level_delta_db": 2.1845877917058072e-06,
+            "protected_rmse": 1.4648423837901615e-08,
+            "sample_peak": 0.2752588987350464
+          }
+        },
+        {
+          "route": "local-deess-compress",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 10.719388415122706,
+            "voiced_level_delta_db": 0.02313718810940469,
+            "protected_rmse": 0.0,
+            "sample_peak": 0.16979606449604034
+          }
+        },
+        {
+          "route": "local-compress-deess",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 11.058604171334053,
+            "voiced_level_delta_db": 0.026144898518791454,
+            "protected_rmse": 0.0,
+            "sample_peak": 0.17033062875270844
+          }
+        }
+      ],
+      "decision": {
+        "status": "SELECTED_SYNTHETIC",
+        "selected": "local-deess-compress",
+        "constraints": {
+          "burst_cut_db": [
+            7.0,
+            null
+          ],
+          "voiced_level_delta_db": [
+            0.0,
+            4.0
+          ],
+          "sample_peak": [
+            0.0,
+            0.6
+          ],
+          "protected_rmse": [
+            0.0,
+            0.08
+          ]
+        },
+        "objective": "voiced_level_delta_db",
+        "decisions": [
+          {
+            "route": "deess-compress",
+            "reasons": []
+          },
+          {
+            "route": "compress-deess",
+            "reasons": []
+          },
+          {
+            "route": "compress-only",
+            "reasons": [
+              "BOUND:burst_cut_db"
+            ]
+          },
+          {
+            "route": "deess-only",
+            "reasons": [
+              "BOUND:burst_cut_db"
+            ]
+          },
+          {
+            "route": "local-deess-compress",
+            "reasons": []
+          },
+          {
+            "route": "local-compress-deess",
+            "reasons": []
+          }
+        ],
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      "output": {
+        "sha256": "9e8a4d0be00c8ae91fb8a4b37e35b4dc76c15ffa233f809f88f95b6e41d57c77",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "no_change": false,
+      "strict_protection": false,
+      "local_edits": [
+        {
+          "route": "local-deess-compress",
+          "parent_route": "deess-compress",
+          "source": {
+            "sha256": "54862b859cfb3f4d30f8783beb4f576218db179f53117097e5c449c6e10100d4",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "processed": {
+            "sha256": "3084fd33993739ed457021f24b2fae46e069507b85282d47ee77f6df25c75c28",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "9e8a4d0be00c8ae91fb8a4b37e35b4dc76c15ffa233f809f88f95b6e41d57c77",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "support": [
+            18520,
+            21480
+          ],
+          "fade_frames": 480,
+          "outside_exact": true,
+          "edge_delta": 0.0
+        },
+        {
+          "route": "local-compress-deess",
+          "parent_route": "compress-deess",
+          "source": {
+            "sha256": "54862b859cfb3f4d30f8783beb4f576218db179f53117097e5c449c6e10100d4",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "processed": {
+            "sha256": "53296f6792b572db2daa7597088f1989488e2f7ffe3cc09266de8c3e8caa076d",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "d64fa5cace1dd376605179658b58016c5696570842ad72e043b6821207869b1e",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "support": [
+            18520,
+            21480
+          ],
+          "fade_frames": 480,
+          "outside_exact": true,
+          "edge_delta": 0.0
+        }
+      ]
+    },
+    {
+      "case": "vocal-select-2",
+      "routes": [
+        {
+          "route": "deess-compress",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 10.742050406103685,
+            "voiced_level_delta_db": 2.417754508379183,
+            "protected_rmse": 0.02492144459827544,
+            "sample_peak": 0.17180854082107544
+          }
+        },
+        {
+          "route": "compress-deess",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 11.079252498006314,
+            "voiced_level_delta_db": 2.5338632673489316,
+            "protected_rmse": 0.025793539732039315,
+            "sample_peak": 0.17270462214946747
+          }
+        },
+        {
+          "route": "compress-only",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 5.90862667228619,
+            "voiced_level_delta_db": 2.5338661501499447,
+            "protected_rmse": 0.02579355530174249,
+            "sample_peak": 0.18808141350746155
+          }
+        },
+        {
+          "route": "deess-only",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 6.253392866256958,
+            "voiced_level_delta_db": 4.624564861891499e-06,
+            "protected_rmse": 2.456949016810966e-08,
+            "sample_peak": 0.27344638109207153
+          }
+        },
+        {
+          "route": "local-deess-compress",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 10.742050406103685,
+            "voiced_level_delta_db": 0.024498577422171507,
+            "protected_rmse": 0.0,
+            "sample_peak": 0.17180854082107544
+          }
+        },
+        {
+          "route": "local-compress-deess",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 11.079252498006314,
+            "voiced_level_delta_db": 0.02769332314020231,
+            "protected_rmse": 0.0,
+            "sample_peak": 0.17270462214946747
+          }
+        }
+      ],
+      "decision": {
+        "status": "SELECTED_SYNTHETIC",
+        "selected": "local-deess-compress",
+        "constraints": {
+          "burst_cut_db": [
+            7.0,
+            null
+          ],
+          "voiced_level_delta_db": [
+            0.0,
+            4.0
+          ],
+          "sample_peak": [
+            0.0,
+            0.6
+          ],
+          "protected_rmse": [
+            0.0,
+            0.08
+          ]
+        },
+        "objective": "voiced_level_delta_db",
+        "decisions": [
+          {
+            "route": "deess-compress",
+            "reasons": []
+          },
+          {
+            "route": "compress-deess",
+            "reasons": []
+          },
+          {
+            "route": "compress-only",
+            "reasons": [
+              "BOUND:burst_cut_db"
+            ]
+          },
+          {
+            "route": "deess-only",
+            "reasons": [
+              "BOUND:burst_cut_db"
+            ]
+          },
+          {
+            "route": "local-deess-compress",
+            "reasons": []
+          },
+          {
+            "route": "local-compress-deess",
+            "reasons": []
+          }
+        ],
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      "output": {
+        "sha256": "d7ef8cbaab1f14ca87b681133bed2f329a777e0e6ca2e0d743af059a0eaf6f05",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "no_change": false,
+      "strict_protection": false,
+      "local_edits": [
+        {
+          "route": "local-deess-compress",
+          "parent_route": "deess-compress",
+          "source": {
+            "sha256": "6c8e91737a7befe90c52bfb7e2266dcdd2deb1a687e5a1cecfa157d4b77e1506",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "processed": {
+            "sha256": "07bc259108303011b28ab70b5b7dc0bcf70d1abb17a18b6c9f793c42b67372cb",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "d7ef8cbaab1f14ca87b681133bed2f329a777e0e6ca2e0d743af059a0eaf6f05",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "support": [
+            18520,
+            21480
+          ],
+          "fade_frames": 480,
+          "outside_exact": true,
+          "edge_delta": 0.0
+        },
+        {
+          "route": "local-compress-deess",
+          "parent_route": "compress-deess",
+          "source": {
+            "sha256": "6c8e91737a7befe90c52bfb7e2266dcdd2deb1a687e5a1cecfa157d4b77e1506",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "processed": {
+            "sha256": "33dc3d2eee208d2d5e8d88136688fe88ed9337e1832362e52853a9c5a14b6731",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "b9ef57aa25d1fab4170c0b2c02fbef383791c2a4b705aab5a1c53c783bbe3e0f",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "support": [
+            18520,
+            21480
+          ],
+          "fade_frames": 480,
+          "outside_exact": true,
+          "edge_delta": 0.0
+        }
+      ]
+    },
+    {
+      "case": "vocal-select-3",
+      "routes": [
+        {
+          "route": "deess-compress",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 10.719388415122706,
+            "voiced_level_delta_db": 2.4177130534902362,
+            "protected_rmse": 0.025830311042280507,
+            "sample_peak": 0.16979606449604034
+          }
+        },
+        {
+          "route": "compress-deess",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 11.058604171334053,
+            "voiced_level_delta_db": 2.5362541396159126,
+            "protected_rmse": 0.026762687737696456,
+            "sample_peak": 0.17033062875270844
+          }
+        },
+        {
+          "route": "compress-only",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 5.914053341816468,
+            "voiced_level_delta_db": 2.5362527873205116,
+            "protected_rmse": 0.026762680703261425,
+            "sample_peak": 0.1871408373117447
+          }
+        },
+        {
+          "route": "deess-only",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 6.243196669268581,
+            "voiced_level_delta_db": 2.1845877917058072e-06,
+            "protected_rmse": 1.4648423837901615e-08,
+            "sample_peak": 0.2752588987350464
+          }
+        },
+        {
+          "route": "local-deess-compress",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 10.719388415122706,
+            "voiced_level_delta_db": 0.02313718810940469,
+            "protected_rmse": 0.0,
+            "sample_peak": 0.16979606449604034
+          }
+        },
+        {
+          "route": "local-compress-deess",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 11.058604171334053,
+            "voiced_level_delta_db": 0.026144898518791454,
+            "protected_rmse": 0.0,
+            "sample_peak": 0.17033062875270844
+          }
+        }
+      ],
+      "decision": {
+        "status": "SELECTED_SYNTHETIC",
+        "selected": "local-deess-compress",
+        "constraints": {
+          "burst_cut_db": [
+            7.0,
+            null
+          ],
+          "voiced_level_delta_db": [
+            0.0,
+            4.0
+          ],
+          "sample_peak": [
+            0.0,
+            0.6
+          ],
+          "protected_rmse": [
+            0.0,
+            0.0
+          ]
+        },
+        "objective": "voiced_level_delta_db",
+        "decisions": [
+          {
+            "route": "deess-compress",
+            "reasons": [
+              "BOUND:protected_rmse"
+            ]
+          },
+          {
+            "route": "compress-deess",
+            "reasons": [
+              "BOUND:protected_rmse"
+            ]
+          },
+          {
+            "route": "compress-only",
+            "reasons": [
+              "BOUND:burst_cut_db",
+              "BOUND:protected_rmse"
+            ]
+          },
+          {
+            "route": "deess-only",
+            "reasons": [
+              "BOUND:burst_cut_db",
+              "BOUND:protected_rmse"
+            ]
+          },
+          {
+            "route": "local-deess-compress",
+            "reasons": []
+          },
+          {
+            "route": "local-compress-deess",
+            "reasons": []
+          }
+        ],
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      "output": {
+        "sha256": "9e8a4d0be00c8ae91fb8a4b37e35b4dc76c15ffa233f809f88f95b6e41d57c77",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "no_change": false,
+      "strict_protection": true,
+      "local_edits": [
+        {
+          "route": "local-deess-compress",
+          "parent_route": "deess-compress",
+          "source": {
+            "sha256": "54862b859cfb3f4d30f8783beb4f576218db179f53117097e5c449c6e10100d4",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "processed": {
+            "sha256": "3084fd33993739ed457021f24b2fae46e069507b85282d47ee77f6df25c75c28",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "9e8a4d0be00c8ae91fb8a4b37e35b4dc76c15ffa233f809f88f95b6e41d57c77",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "support": [
+            18520,
+            21480
+          ],
+          "fade_frames": 480,
+          "outside_exact": true,
+          "edge_delta": 0.0
+        },
+        {
+          "route": "local-compress-deess",
+          "parent_route": "compress-deess",
+          "source": {
+            "sha256": "54862b859cfb3f4d30f8783beb4f576218db179f53117097e5c449c6e10100d4",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "processed": {
+            "sha256": "53296f6792b572db2daa7597088f1989488e2f7ffe3cc09266de8c3e8caa076d",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "d64fa5cace1dd376605179658b58016c5696570842ad72e043b6821207869b1e",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "support": [
+            18520,
+            21480
+          ],
+          "fade_frames": 480,
+          "outside_exact": true,
+          "edge_delta": 0.0
+        }
+      ]
+    },
+    {
+      "case": "vocal-select-4",
+      "routes": [
+        {
+          "route": "deess-compress",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 10.719388415122706,
+            "voiced_level_delta_db": 2.4177130534902362,
+            "protected_rmse": 0.025830311042280507,
+            "sample_peak": 0.16979606449604034
+          }
+        },
+        {
+          "route": "compress-deess",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 11.058604171334053,
+            "voiced_level_delta_db": 2.5362541396159126,
+            "protected_rmse": 0.026762687737696456,
+            "sample_peak": 0.17033062875270844
+          }
+        },
+        {
+          "route": "compress-only",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 5.914053341816468,
+            "voiced_level_delta_db": 2.5362527873205116,
+            "protected_rmse": 0.026762680703261425,
+            "sample_peak": 0.1871408373117447
+          }
+        },
+        {
+          "route": "deess-only",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 6.243196669268581,
+            "voiced_level_delta_db": 2.1845877917058072e-06,
+            "protected_rmse": 1.4648423837901615e-08,
+            "sample_peak": 0.2752588987350464
+          }
+        },
+        {
+          "route": "local-deess-compress",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 10.719388415122706,
+            "voiced_level_delta_db": 0.02313718810940469,
+            "protected_rmse": 0.0,
+            "sample_peak": 0.16979606449604034
+          }
+        },
+        {
+          "route": "local-compress-deess",
+          "complete": true,
+          "metrics": {
+            "burst_cut_db": 11.058604171334053,
+            "voiced_level_delta_db": 0.026144898518791454,
+            "protected_rmse": 0.0,
+            "sample_peak": 0.17033062875270844
+          }
+        }
+      ],
+      "decision": {
+        "status": "NO_FEASIBLE_ROUTE",
+        "selected": null,
+        "constraints": {
+          "burst_cut_db": [
+            30.0,
+            null
+          ],
+          "voiced_level_delta_db": [
+            0.0,
+            4.0
+          ],
+          "sample_peak": [
+            0.0,
+            0.6
+          ],
+          "protected_rmse": [
+            0.0,
+            0.0
+          ]
+        },
+        "objective": "voiced_level_delta_db",
+        "decisions": [
+          {
+            "route": "deess-compress",
+            "reasons": [
+              "BOUND:burst_cut_db",
+              "BOUND:protected_rmse"
+            ]
+          },
+          {
+            "route": "compress-deess",
+            "reasons": [
+              "BOUND:burst_cut_db",
+              "BOUND:protected_rmse"
+            ]
+          },
+          {
+            "route": "compress-only",
+            "reasons": [
+              "BOUND:burst_cut_db",
+              "BOUND:protected_rmse"
+            ]
+          },
+          {
+            "route": "deess-only",
+            "reasons": [
+              "BOUND:burst_cut_db",
+              "BOUND:protected_rmse"
+            ]
+          },
+          {
+            "route": "local-deess-compress",
+            "reasons": [
+              "BOUND:burst_cut_db"
+            ]
+          },
+          {
+            "route": "local-compress-deess",
+            "reasons": [
+              "BOUND:burst_cut_db"
+            ]
+          }
+        ],
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      "output": {
+        "sha256": "54862b859cfb3f4d30f8783beb4f576218db179f53117097e5c449c6e10100d4",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      "no_change": true,
+      "strict_protection": true,
+      "local_edits": [
+        {
+          "route": "local-deess-compress",
+          "parent_route": "deess-compress",
+          "source": {
+            "sha256": "54862b859cfb3f4d30f8783beb4f576218db179f53117097e5c449c6e10100d4",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "processed": {
+            "sha256": "3084fd33993739ed457021f24b2fae46e069507b85282d47ee77f6df25c75c28",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "9e8a4d0be00c8ae91fb8a4b37e35b4dc76c15ffa233f809f88f95b6e41d57c77",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "support": [
+            18520,
+            21480
+          ],
+          "fade_frames": 480,
+          "outside_exact": true,
+          "edge_delta": 0.0
+        },
+        {
+          "route": "local-compress-deess",
+          "parent_route": "compress-deess",
+          "source": {
+            "sha256": "54862b859cfb3f4d30f8783beb4f576218db179f53117097e5c449c6e10100d4",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "processed": {
+            "sha256": "53296f6792b572db2daa7597088f1989488e2f7ffe3cc09266de8c3e8caa076d",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "d64fa5cace1dd376605179658b58016c5696570842ad72e043b6821207869b1e",
+            "shape": [
+              48000
+            ],
+            "dtype": "<f4"
+          },
+          "support": [
+            18520,
+            21480
+          ],
+          "fade_frames": 480,
+          "outside_exact": true,
+          "edge_delta": 0.0
+        }
+      ]
+    }
+  ]
+}

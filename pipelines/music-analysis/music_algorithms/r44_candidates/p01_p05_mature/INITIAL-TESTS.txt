@@ -1,0 +1,45 @@
+test_amdf (test_mature.Tests.test_amdf) ... ok
+test_beat (test_mature.Tests.test_beat) ... ok
+test_biquad (test_mature.Tests.test_biquad) ... ok
+test_butter (test_mature.Tests.test_butter) ... ok
+test_calibrated (test_mature.Tests.test_calibrated) ... ok
+test_complex (test_mature.Tests.test_complex) ... ERROR
+test_composition (test_mature.Tests.test_composition) ... ok
+test_compress (test_mature.Tests.test_compress) ... ok
+test_crest (test_mature.Tests.test_crest) ... ok
+test_declip (test_mature.Tests.test_declip) ... ok
+test_geometry (test_mature.Tests.test_geometry) ... ok
+test_hankel (test_mature.Tests.test_hankel) ... ok
+test_hnr (test_mature.Tests.test_hnr) ... ok
+test_kalman (test_mature.Tests.test_kalman) ... ok
+test_nlms (test_mature.Tests.test_nlms) ... ok
+test_pause (test_mature.Tests.test_pause) ... ok
+test_pitch (test_mature.Tests.test_pitch) ... ok
+test_preemphasis (test_mature.Tests.test_preemphasis) ... FAIL
+test_shape (test_mature.Tests.test_shape) ... ok
+test_slew (test_mature.Tests.test_slew) ... ok
+test_stereo (test_mature.Tests.test_stereo) ... ok
+test_tempo (test_mature.Tests.test_tempo) ... ok
+
+======================================================================
+ERROR: test_complex (test_mature.Tests.test_complex)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_batch30work/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_mature/test_mature.py", line 51, in test_complex
+    x=np.zeros(48000,np.float32);x[s:]=tone(400,n=len(x)-s);r=complex_onset(x,.3);d=min(abs(k-s) for k in r.detail['frames']);self.assertLessEqual(d,1024);np.testing.assert_array_equal(r.audio,x);rr.append({'truth':s,'nearest_error':d,'proposals':r.detail['frames']})
+                                                                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+
+======================================================================
+FAIL: test_preemphasis (test_mature.Tests.test_preemphasis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_batch30work/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_mature/test_mature.py", line 36, in test_preemphasis
+    x=tone(300)+tone(8000,a=.1);r=preemphasis(x,a);lo=db(amp(r.audio[4800:],300),amp(x[4800:],300));hi=db(amp(r.audio[4800:],8000),amp(x[4800:],8000));self.assertGreater(hi-lo,5);rr.append({'coefficient':a,'low_db':lo,'high_db':hi})
+                                                                                                                                                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 4.75784014682155 not greater than 5
+
+----------------------------------------------------------------------
+Ran 22 tests in 3.286s
+
+FAILED (failures=1, errors=1)

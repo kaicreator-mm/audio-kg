@@ -1,0 +1,26 @@
+{
+  "format": "audio-kg-r44-timing-experience/1",
+  "receipt_sha256": "63cbc21aec675ba7a4601d8e458195896c179911f42fe34fbe3a0fce1d9d892b",
+  "initial_receipt_sha256": "1190626cbcb804d66000cdc28d020ee2e3e94d38d52697e7b1368554a609df7c",
+  "entries": {
+    "nonuniform-anchors": {
+      "rule": "Explicitly pair input and output core centers. Compare WSOLA gap helper and PV on each stationary gap; select feasible route/fade using center spectral difference, RMS and local edit derivative. Lock 961-frame cores and adjacent samples, measure final finite-grid peak.",
+      "limitations": "Mono 48k generated fixtures; gaps >=12000 frames, local ratio .8\u20131.25. Center window proxy does not establish full-gap spectral/phase quality, tempo perception, transient detection or natural pitch preservation. Fixed uniform renderer has different timing contract.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "unmarked-event": {
+      "rule": "A visible abrupt step outside cores may be displaced. Refuse changed-length gaps with source first difference >0.35, preserve input.",
+      "limitations": "Research threshold, not validated onset detector. Smooth or weak events can be missed, normal high-frequency content can trigger it. Initial pulse shifted \u2212236 frames relative to linear map.",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "shared-center-profile": {
+      "rule": "For gaps >=12000 frames, center 8192-frame observation is disjoint from <=480-frame fades. Compute source profile once per gap and output profile once per route.",
+      "limitations": "Scoring kernel excludes DSP, final peak, IO. Identical center scores cannot distinguish changes outside window.",
+      "performance_sha256": "c6e0a900dd20036d88f19f928ebfaee0df86c6fdef1a60f561c690ef2f2bc407",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    }
+  }
+}

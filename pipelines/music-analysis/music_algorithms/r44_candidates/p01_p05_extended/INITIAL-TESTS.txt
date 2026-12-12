@@ -1,0 +1,54 @@
+test_allpass (test_extended.Tests.test_allpass) ... FAIL
+test_balance (test_extended.Tests.test_balance) ... ok
+test_composition (test_extended.Tests.test_composition) ... ok
+test_compress (test_extended.Tests.test_compress) ... ok
+test_crossover (test_extended.Tests.test_crossover) ... ok
+test_dct (test_extended.Tests.test_dct) ... ok
+test_delay (test_extended.Tests.test_delay) ... ok
+test_duck (test_extended.Tests.test_duck) ... ok
+test_epochs (test_extended.Tests.test_epochs) ... ok
+test_erb (test_extended.Tests.test_erb) ... ok
+test_gate (test_extended.Tests.test_gate) ... ok
+test_hampel (test_extended.Tests.test_hampel) ... ok
+test_hps (test_extended.Tests.test_hps) ... ok
+test_invalid (test_extended.Tests.test_invalid) ... ok
+test_kernel (test_extended.Tests.test_kernel) ... ok
+test_lag (test_extended.Tests.test_lag) ... ok
+test_lpc (test_extended.Tests.test_lpc) ... ok
+test_median (test_extended.Tests.test_median) ... ok
+test_observation_refusals (test_extended.Tests.test_observation_refusals) ... ok
+test_ola (test_extended.Tests.test_ola) ... ok
+test_phase (test_extended.Tests.test_phase) ... ok
+test_reference (test_extended.Tests.test_reference) ... ok
+test_smooth (test_extended.Tests.test_smooth) ... ok
+test_splice (test_extended.Tests.test_splice) ... ok
+
+======================================================================
+FAIL: test_allpass (test_extended.Tests.test_allpass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_batch29work/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_extended/test_extended.py", line 56, in test_allpass
+    x=np.column_stack([tone(6000)]*2);r=stereo_allpass_decorrelate(x);np.testing.assert_allclose(np.std(r.audio[4800:],axis=0),np.std(x[4800:],axis=0),atol=1e-7);self.assertLess(np.corrcoef(r.audio[4800:].T)[0,1],.8)
+                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 1711, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 919, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-07
+
+Mismatched elements: 2 / 2 (100%)
+Max absolute difference among violations: 1.4036894e-05
+Max relative difference among violations: 9.9254e-05
+ ACTUAL: array([0.141422, 0.14141 ], dtype=float32)
+ DESIRED: array([0.141424, 0.141424], dtype=float32)
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.420s
+
+FAILED (failures=1)

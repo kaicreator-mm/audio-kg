@@ -1,0 +1,109 @@
+{
+  "format": "audio-kg-r44-use-quality-experience/1",
+  "receipt_sha256": "cf574e4dde3d4a265045fe670788779e960d49434e46dc8dbd6dd4b42f4ce620",
+  "entries": {
+    "budget": {
+      "rule": "Keep foreground gain floor and overlap floor explicit; solve band gains under finite-grid peak budget. Compare strict and bounded foreground contracts separately; measure again after quantization.",
+      "limitation": "Fixed lead preserved as an additive term, not isolated from the summed mix. Strict foreground produced less background retention than prior unconstrained mix; .95 gain floor is a different contract. Hard FFT bands can ring and require periodic/boundary context; not source separation or certified true peak.",
+      "cases": [
+        "budget-0",
+        "budget-1",
+        "budget-2",
+        "budget-3",
+        "budget-4"
+      ],
+      "call_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    "near-gap": {
+      "rule": "Add disjoint nearer observed holdouts to distant validation if local model continuity is required; no eligible route means unchanged audio.",
+      "limitation": "Local rejection is conservative, may reject an otherwise recoverable gap. Identical observed PCM cannot reveal hidden events; near holdouts do not certify gap truth.",
+      "cases": [
+        "near-gap-0",
+        "near-gap-1",
+        "near-gap-2"
+      ],
+      "call_indices": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    "fade": {
+      "rule": "Compare explicit allowed transition widths with final attenuation, edit derivative, exterior equality and peak constraints; minimize non-target waveform error rather than level alone.",
+      "limitation": "Generated single-burst fixtures, supplied support; derivative of edit is not perceptual seam quality. Shorter fades are not always better.",
+      "cases": [
+        "fade-0",
+        "fade-1",
+        "fade-2",
+        "fade-3"
+      ],
+      "call_indices": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    }
+  },
+  "execution_authority": false
+}

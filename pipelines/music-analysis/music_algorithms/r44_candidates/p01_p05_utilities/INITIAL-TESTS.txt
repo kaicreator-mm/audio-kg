@@ -1,0 +1,37 @@
+test_expand (test_utilities.UtilityTests.test_expand) ... FAIL
+test_expand_identity (test_utilities.UtilityTests.test_expand_identity) ... ok
+test_expand_quiet_wanted (test_utilities.UtilityTests.test_expand_quiet_wanted) ... FAIL
+test_gap (test_utilities.UtilityTests.test_gap) ... ok
+test_gap_hidden_change (test_utilities.UtilityTests.test_gap_hidden_change) ... ok
+test_gap_wrong_reference (test_utilities.UtilityTests.test_gap_wrong_reference) ... ok
+test_invalid (test_utilities.UtilityTests.test_invalid) ... ok
+test_onset (test_utilities.UtilityTests.test_onset) ... ok
+test_onset_silence (test_utilities.UtilityTests.test_onset_silence) ... ok
+test_pitch (test_utilities.UtilityTests.test_pitch) ... ok
+test_pitch_noise_silence (test_utilities.UtilityTests.test_pitch_noise_silence) ... ok
+test_pitch_octave_ambiguity (test_utilities.UtilityTests.test_pitch_octave_ambiguity) ... ok
+test_width (test_utilities.UtilityTests.test_width) ... ok
+test_width_mono_and_range (test_utilities.UtilityTests.test_width_mono_and_range) ... ok
+
+======================================================================
+FAIL: test_expand (test_utilities.UtilityTests.test_expand)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_b20/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_utilities/test_utilities.py", line 18, in test_expand
+    x=np.r_[tone(500,48000,.01),tone(500,48000,.4)];r=downward_expand(x);self.assertEqual(r.status,'RENDERED');self.assertLess(rms(r.audio[24000:48000]),rms(x[24000:48000])*.2);self.assertGreater(rms(r.audio[72000:]),.99*rms(x[72000:]));self.assertTrue(np.all(np.abs(r.audio)<=np.abs(x)))
+                                                                                                               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0015883950655368852 not less than 0.0014142135774082652
+
+======================================================================
+FAIL: test_expand_quiet_wanted (test_utilities.UtilityTests.test_expand_quiet_wanted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/r44_b20/pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_utilities/test_utilities.py", line 22, in test_expand_quiet_wanted
+    x=tone(500,48000,.01);self.assertLess(rms(downward_expand(x).audio[24000:]),.2*rms(x[24000:]))
+                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0015883950655368852 not less than 0.0014142135774082652
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.199s
+
+FAILED (failures=2)

@@ -1,0 +1,23 @@
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 0.138s
+
+OK
+Traceback (most recent call last):
+  File "/mnt/data/r44_focused02/pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/benchmark.py", line 22, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/r44_focused02/pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/benchmark.py", line 21, in main
+    print(json.dumps({'runtime':{'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__,'cpu_only':True},'rows':ROWS,'negative':NEG,'composition':COMPOSITION,'optimization':{'kernel':'same weighted tridiagonal objective; dense SPD solve vs banded solve, including matrix construction','n':n,'baseline_seconds':t0,'optimized_seconds':t1,'baseline_median':m0,'optimized_median':m1,'speedup':m0/m1,'max_delta':float(np.max(abs(a-b)))},'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'scope':'synthetic fixture only; no natural quality, no authority'},indent=2,allow_nan=False))
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.13/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.13/json/encoder.py", line 261, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/lib/python3.13/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type float32 is not JSON serializable
