@@ -2374,6 +2374,163 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p02.cepstral_reference_match",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "folder": "p02_p05_mix",
+      "source": "p02_p05_mix/mix.py",
+      "source_sha256": "75cd4f0e23b7764685c95f1def5b06981bc196cedcf975e905a500b51d9dfff7",
+      "python_entrypoint": "mix.cepstral_reference_match",
+      "parameter_bounds": {
+        "lifter": [
+          8,
+          64
+        ],
+        "cap_db": [
+          0,
+          9
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; equal-format independent reference; broadband support",
+      "output_geometry": "same length centered FIR",
+      "comparator": "bypass vs generator target shape",
+      "synthetic_observation": "3 pairs shape RMSE 4.22→0.753dB",
+      "limitations": "Wrong reference shape damage; sparse profile refusal; centered ringing; no formant truth.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p02_p05_mix/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.phase_slope_align",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p02_p05_mix",
+      "source": "p02_p05_mix/mix.py",
+      "source_sha256": "75cd4f0e23b7764685c95f1def5b06981bc196cedcf975e905a500b51d9dfff7",
+      "python_entrypoint": "mix.phase_slope_align",
+      "parameter_bounds": {
+        "max_delay": [
+          1,
+          64
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; equal-length related broadband reference",
+      "output_geometry": "same length zero-padded shift; edge content loss",
+      "comparator": "unshifted reference and bypass",
+      "synthetic_observation": "3 fractional shifts; interior RMSE 0.05→0.8–1.24e-6",
+      "limitations": "Narrowband/unrelated refusal; fixed shift only; edge loss.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p02_p05_mix/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.parallel_rms_compress",
+      "unit": "vocal.dynamics.compress",
+      "lane": "P04",
+      "folder": "p02_p05_mix",
+      "source": "p02_p05_mix/mix.py",
+      "source_sha256": "75cd4f0e23b7764685c95f1def5b06981bc196cedcf975e905a500b51d9dfff7",
+      "python_entrypoint": "mix.parallel_compress",
+      "parameter_bounds": {
+        "threshold_db": [
+          -48,
+          -6
+        ],
+        "ratio": [
+          1,
+          10
+        ],
+        "mix": [
+          0,
+          1
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; mono",
+      "output_geometry": "same length, dry/wet aligned",
+      "comparator": "same-law full wet and bypass",
+      "synthetic_observation": "3 steady cuts 2.24–4.16dB at half mix",
+      "limitations": "Not peak limiter or loudness matched; detector startup and full-band gain.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p02_p05_mix/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.upward_rms_compress",
+      "unit": "vocal.dynamics.compress",
+      "lane": "P04",
+      "folder": "p02_p05_mix",
+      "source": "p02_p05_mix/mix.py",
+      "source_sha256": "75cd4f0e23b7764685c95f1def5b06981bc196cedcf975e905a500b51d9dfff7",
+      "python_entrypoint": "mix.upward_compress",
+      "parameter_bounds": {
+        "threshold_db": [
+          -42,
+          -12
+        ],
+        "ratio": [
+          1,
+          6
+        ],
+        "floor_db": [
+          -80,
+          -48
+        ],
+        "cap_db": [
+          0,
+          18
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; mono",
+      "output_geometry": "same length, capped low-level gain",
+      "comparator": "same-input bypass",
+      "synthetic_observation": "3 quiet cases 3.48–9dB boost",
+      "limitations": "Noise also boosted; no limiter; inspect final peaks and desired dynamics.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p02_p05_mix/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.local_hum_projection",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p02_p05_mix",
+      "source": "p02_p05_mix/mix.py",
+      "source_sha256": "75cd4f0e23b7764685c95f1def5b06981bc196cedcf975e905a500b51d9dfff7",
+      "python_entrypoint": "mix.local_hum",
+      "parameter_bounds": {
+        "base_hz": [
+          45,
+          65
+        ],
+        "harmonics": [
+          1,
+          4
+        ],
+        "cut_db": [
+          0,
+          36
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; mono and externally known hum frequency",
+      "output_geometry": "same length centered overlapping windows",
+      "comparator": "same-law global projection and clean target",
+      "synthetic_observation": "3 varying-amplitude hum cases 23.42–23.45dB improvement",
+      "limitations": "Wanted same-frequency tone attenuated; no frequency tracking or source isolation.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p02_p05_mix/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

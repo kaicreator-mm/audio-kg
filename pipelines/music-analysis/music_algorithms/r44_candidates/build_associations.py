@@ -1,4 +1,4 @@
-"""Build the frozen, read-only association manifest for the 73 candidates.
+"""Build the frozen, read-only association manifest for the 83 candidates.
 No algorithm invocation, dynamic imports, network or execution admission.
 """
 import ast, hashlib, json
@@ -83,7 +83,12 @@ p01.vibrato_track_observe|test_adaptive.py|test_vibrato|vibrato,negative/unrelat
 p03.clock_drift_resample|test_adaptive.py|test_drift|drift,negative/one_ppm_status,composition
 p04.bass_stereo_width|test_adaptive.py|test_width|width,negative/desired_bass_side_cut_db
 p04.hysteresis_gate|test_adaptive.py|test_gate|gate,negative/wanted_quiet_cut_db,optimization
-p05.haar_reference_shrink|test_adaptive.py|test_wavelet|wavelet,negative/contaminated_reference_rmse,composition'''
+p05.haar_reference_shrink|test_adaptive.py|test_wavelet|wavelet,negative/contaminated_reference_rmse,composition
+p02.cepstral_reference_match|test_mix.py|test_cepstral|cepstral,negative/wrong_reference_shape_error
+p03.phase_slope_align|test_mix.py|test_alignment|alignment,negative/unrelated_alignment
+p04.parallel_rms_compress|test_mix.py|test_parallel|parallel,composition
+p04.upward_rms_compress|test_mix.py|test_upward|upward,negative/noise_boost_db
+p05.local_hum_projection|test_mix.py|test_hum|hum,negative/wanted_same_frequency_cut_db,performance,composition'''
 POLICY={
 'vocal.expression.level':('Explicit known amplitude modulation law only; not pitch or inferred expression.','Before gain processing; compare intended envelope and recheck output peak.'),
 'audio.limit.samplepeak':('Linked sample peak ceiling only, not true peak.','Near final output; independently measure representation and intersample peak, preserve transient intent.'),
@@ -142,6 +147,6 @@ def build():
         if ident in ('p01.context_note_correction','p01.observed_key_correction'):dependencies.extend(ref(folder/p) for p in ('pitch.py','p02_p03_reused.py'))
         deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
         rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
-    assert len(rows)==len(by)==78 and {r['id'] for r in rows}==set(by)
-    return {'format':'audio-kg-r44-associations/1','source_head':'f43fbd4447f45132110dfb1ba52445d62e4b2853','scope':'78 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+    assert len(rows)==len(by)==83 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'e82666176597582ff5f128cd56be0124a530e56d','scope':'83 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))

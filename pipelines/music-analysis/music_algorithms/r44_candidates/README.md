@@ -73,3 +73,5 @@ Batch 23 adds `p01_p05_render_support/`: explicit inverse tremolo, smoothed refe
 ## Batch 24
 
 Batch 24 adds five bounded candidates in `p01_p05_adaptive/`, with 78 total associations. See local EXPERIENCE.md and evidence.json.
+
+Batch 25 extends the isolated pool to 83 candidates: cepstral reference shape, phase-slope alignment, parallel and upward compression, local hum projection. See `p02_p05_mix/EXPERIENCE.md`; full related metadata accompanies each route, not execution authority.

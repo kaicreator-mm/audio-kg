@@ -46,3 +46,7 @@ Five new associations with explicit signatures, source/test/experience and evide
 ## Batch 24
 
 Batch 24: five added association records, 78 total; source signature, evidence selectors, replay and alternative links generated. Composition Haar reference shrink → explicit clock resample checks intermediate error and final duration/frequency, not same-clock final waveform error. See `p01_p05_adaptive/EXPERIENCE.md`; all previous algorithm/evidence assets preserved.
+
+## Batch 25 (83 candidates)
+
+All five new routes have exact associations, representative direct-call tests, evidence selectors, runtime pins, experience and alternative links. Composition local hum→parallel compression compares against clean and noisy compressed comparators; actual non-neutral compression verified. Preserve edge loss, noise boost, wrong-reference and same-frequency harm. See `p02_p05_mix/EXPERIENCE.md` and batch-25 regression logs. No changes to prior algorithm/evidence assets or authority.
