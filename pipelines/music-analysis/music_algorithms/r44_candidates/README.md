@@ -1,6 +1,6 @@
 # R4.4 candidate pool — offline prototypes
 
-This additive research subtree preserves the nine delivered algorithm candidates, the original tests, experiment scripts, baseline outputs, receipts and experience. It is not the active ACU registry and does not activate R4.4. Existing L1 algorithms remain unchanged. Candidate source code is kept in the individual replay folders; the P01 byte-identical P02/P03 dependency copy is retained to preserve the original P01 test/experiment pins, not counted as a separate algorithm. Do not add a second production implementation of that dependency when adapting the ACU.
+This additive research subtree preserves the delivered algorithm candidates, the original tests, experiment scripts, baseline outputs, receipts and experience. It is not the active ACU registry and does not activate R4.4. Existing L1 algorithms remain unchanged. Candidate source code is kept in the individual replay folders; the P01 byte-identical P02/P03 dependency copy is retained to preserve the original P01 test/experiment pins, not counted as a separate algorithm. Do not add a second production implementation of that dependency when adapting the ACU.
 
 ## Contents
 
@@ -31,3 +31,5 @@ The historical experiment entry points are `experiment.py` in P01/P02/P03 and `b
 All source-free candidates have `quality=NOT_ASSESSED`, no execution authority, and no actual DEV, professional, production, or R5 claim. Exact repository duplicate audit, project ACU adaptation and independent integration acceptance remain outstanding. Actual use requires the already-defined activation and admitted scope. No migration or denied operation is attempted by this subtree.
 
 Batch 05 adds `p01/context_notes.py`: explicit-span Viterbi note assignment with the existing spectral pitch renderer, a nearest-note same-renderer control, and a retained passing-note failure. See `p01/CONTEXT-EXPERIENCE.md` and `p01/CONTEXT-EVIDENCE.json`. Ten isolated prototypes, not active ACUs.
+
+Batch 06 adds `p02_reference_timbre/`: stationary reference-conditioned harmonic envelope correction with explicitly supplied source/reference F0, bounded gain and mixed-local-timbre negative witness. Eleven isolated prototypes; no active ACU qualification.

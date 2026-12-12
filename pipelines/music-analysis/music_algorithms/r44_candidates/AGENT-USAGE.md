@@ -109,3 +109,18 @@ print(r.status,r.reason,r.notes,r.cents)
 ```
 
 Check the returned status and notes; low-confidence/unreachable spans are untouched, renderer failure rolls back all edits. IDENTITY/NO_EDIT includes cases with no confident correction, not a success score. No actual-use permission follows from this example.
+
+## Batch 06: reference-conditioned timbre restoration
+
+Use `p02.reference_harmonic_timbre` only for a stationary, explicitly reference-conditioned harmonic span. Reference is an independent authorized target of the same intended phonetic context, not automatically inferred. Do not use for sparse harmonics, mixed vowels, singer conversion or pitch correction. For source-free replay only, from `p02_reference_timbre/`:
+
+```python
+from reference_timbre import render
+from test_reference_timbre import harmonic
+x = harmonic(200, 6)
+ref = harmonic(160, 0)
+r = render(x, ref, f0_hz=200, reference_f0_hz=160)
+print(r.status, r.reason, len(r.audio))
+```
+
+Inspect returned status and preserve input/output digests. Check relative spectral shape and absolute gain separately; no normalization, no claim of individual formant restoration or identity. Global correction can worsen one local span; do not assume a positive aggregate metric protects every phoneme. Before any real invocation use existing authorized ACU integration and source rights gates; this index is not execution authority.

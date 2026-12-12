@@ -383,6 +383,36 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p02.reference_harmonic_timbre",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "folder": "p02_reference_timbre",
+      "source": "p02_reference_timbre/reference_timbre.py",
+      "source_sha256": "f7b71f9657a66ff7de2bb68388f578fca04a2af757a3b067e6eb13e1f67bee2c",
+      "python_entrypoint": "reference_timbre.render",
+      "parameter_bounds": {
+        "f0_hz": [
+          80,
+          300
+        ],
+        "reference_f0_hz": [
+          80,
+          300
+        ],
+        "max_harmonic_gain_db": 9
+      },
+      "input": "source and independent reference each mono finite normalized float32 48k; 0.5–10s; stationary harmonic profiles",
+      "output_geometry": "source length and dtype; identity or abstain exact source copy",
+      "comparator": "same-input bypass; known harmonic generator target, not historical LPC replay",
+      "synthetic_observation": "12 paired rows relative harmonic envelope RMSE 3.15488–3.32369 to 0.001125–0.075914 dB",
+      "limitations": "Caller F0 and reference rights/phonetic compatibility required; mixed local timbre negative; gain cap residual; no voice identity, causality, truepeak, listening, actual DEV or cancellation qualification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p02_reference_timbre/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
