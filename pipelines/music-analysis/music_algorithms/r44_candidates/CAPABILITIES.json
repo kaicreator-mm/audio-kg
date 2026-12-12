@@ -4436,6 +4436,533 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.rubberband_pitch",
+      "unit": "vocal.pitch.shift",
+      "lane": "P01",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.rubberband_pitch",
+      "parameter_bounds": {
+        "cents": [
+          -300,
+          300
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono exact input length",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 actual Rubber Band calls, worst estimated frequency error 5.14 Hz",
+      "limitations": "Formant-preserved option not phonetic proof; unverified alignment, pitch error and tail adjustment.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.rubberband_tempo",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.rubberband_tempo",
+      "parameter_bounds": {
+        "ratio": [
+          0.8,
+          1.25
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono round(N/ratio) frames",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 exact target durations; max stationary estimated frequency error 4.65 Hz",
+      "limitations": "Speed ratio not stretch ratio; not exact pitch or anchor preservation; alignment unverified.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.fft_noise_reduce",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.fft_noise_reduce",
+      "parameter_bounds": {
+        "floor_db": [
+          -65,
+          -25
+        ],
+        "reduction_db": [
+          3,
+          24
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames; alignment unverified",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 chirps, 1200-frame evaluation lag, matched interior improvement 1.13–1.16 dB; full waveform worse",
+      "limitations": "Explicit assumed noise floor, no target-free profile; latency and quiet-tone damage. Do not use unaligned as repair.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.wavelet_noise_reduce",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.wavelet_noise_reduce",
+      "parameter_bounds": {
+        "sigma": [
+          0.001,
+          0.12
+        ],
+        "percent": [
+          20,
+          100
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames; alignment unverified",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 chirps full waveform improvement 10.08–10.19 dB",
+      "limitations": "Sym4 filter, assumed noise sigma; raw extra tail trimmed; wanted high-frequency loss.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.nonlocal_noise_reduce",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.nonlocal_noise_reduce",
+      "parameter_bounds": {
+        "strength": [
+          0.0001,
+          0.1
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames; alignment unverified",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 chirps, 192-frame evaluation lag; matched interior essentially unchanged",
+      "limitations": "Comparison route only for tested settings; unaligned error worsens; no general improvement claim.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.ffmpeg_declick",
+      "unit": "audio.declick",
+      "lane": "P05",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.ffmpeg_declick",
+      "parameter_bounds": {
+        "threshold": [
+          1,
+          10
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames; no outside preservation guarantee",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 ideal impulses interior improve about 59 dB but full wave worsens",
+      "limitations": "Whole-span detector/repair may remove desired impulses, boundary damage; no automatic mask authorization.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.ffmpeg_declip",
+      "unit": "audio.declip",
+      "lane": "P05",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.ffmpeg_declip",
+      "parameter_bounds": {
+        "threshold": [
+          4,
+          20
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames; no outside preservation guarantee",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 clipping fixtures interior improvement 1.46–15.14 dB but full wave worsens",
+      "limitations": "Whole-span histogram/AR; boundary damage, slow, clean content can change; no automatic repair authorization.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.ffmpeg_sample_limit",
+      "unit": "audio.limit.samplepeak",
+      "lane": "P04",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.ffmpeg_sample_limit",
+      "parameter_bounds": {
+        "ceiling_db": [
+          -12,
+          -1
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames; alignment unverified",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 sample peak ceilings met",
+      "limitations": "Lookahead latency option not proof of sample alignment or true peak; nearby content attenuation.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.ffmpeg_deess",
+      "unit": "vocal.dynamics.deess",
+      "lane": "P04",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.ffmpeg_deess",
+      "parameter_bounds": {
+        "intensity": [
+          0.1,
+          1
+        ],
+        "maximum": [
+          0.1,
+          0.9
+        ],
+        "frequency": [
+          0.2,
+          0.8
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames; alignment unverified",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 high tones attenuated 15.09–16.36 dB; low tones also attenuated",
+      "limitations": "Normalized filter controls, not Hz; whole-span action, normal treble and lower band affected.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.ffmpeg_tilt",
+      "unit": "audio.eq.shelf",
+      "lane": "P04",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.ffmpeg_tilt",
+      "parameter_bounds": {
+        "frequency": [
+          300,
+          6000
+        ],
+        "gain_db": [
+          -9,
+          9
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames; alignment unverified",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 positive parameter settings high/low difference -5.59 to -16.60 dB",
+      "limitations": "Filter parameter sign: positive low emphasis, negative high emphasis in tested pair; not high-shelf gain sign; range refusal.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.pole_bandwidth",
+      "unit": "vocal.formant.control",
+      "lane": "P02",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.pole_bandwidth",
+      "parameter_bounds": {
+        "frequency": [
+          300,
+          3500
+        ],
+        "bandwidth": [
+          80,
+          500
+        ],
+        "ratio": [
+          0.6,
+          1.8
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 known resonators RMSE 1.59e-10–3.87e-10",
+      "limitations": "Explicit source denominator model; no inference, wrong model harms signal; startup state matters.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.spectral_flatness",
+      "unit": "vocal.timbre.observe",
+      "lane": "P02",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.spectral_flatness",
+      "parameter_bounds": {
+        "parameters": "none"
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono PCM exact, scalar observation",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 tone/noise pairs distinguishable",
+      "limitations": "Noise-like music can be flat; not noise classification or timbre truth.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.subband_contrast",
+      "unit": "vocal.timbre.observe",
+      "lane": "P02",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.subband_contrast",
+      "parameter_bounds": {
+        "parameters": "fixed six bands 250..16000 Hz"
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono PCM exact, six observations",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 tone/noise pairs and six-band measurements",
+      "limitations": "Welch quantile contrast not timbre or phonetic identity.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.beat_path",
+      "unit": "vocal.timing.observe",
+      "lane": "P03",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.beat_path",
+      "parameter_bounds": {
+        "novelty": "nonnegative finite vector length floor(N/480), 100 Hz",
+        "period": [
+          30,
+          100
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono PCM exact, beat sample proposals",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 ideal supplied pulse grids exact",
+      "limitations": "Caller feature track unbound to audio; period assumed; no edit authority.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.whitened_flux",
+      "unit": "vocal.timing.observe",
+      "lane": "P03",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.whitened_flux",
+      "parameter_bounds": {
+        "threshold": [
+          0.05,
+          0.8
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono PCM exact, frame proposals",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 noise-burst fixtures nearest onset error 448 frames",
+      "limitations": "Centered frame geometry, level changes and noise; extra events; no automatic edit.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.stereo_rotate",
+      "unit": "audio.stereo.rotate",
+      "lane": "P04",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.stereo_rotate",
+      "parameter_bounds": {
+        "degrees": [
+          -30,
+          30
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; Nx2 stereo",
+      "output_geometry": "Nx2 stereo, same N",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 orthogonal rotations and inverse roundtrip",
+      "limitations": "Preserves energy not image or mono sum; range refusal on peak overflow.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.interpolated_peak",
+      "unit": "audio.level.observe",
+      "lane": "P04",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.interpolated_peak",
+      "parameter_bounds": {
+        "factor": [
+          4,
+          8,
+          16
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono PCM exact, sample/grid peak observations",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "0.566 sample vs 0.810 finite-grid peak across three factors",
+      "limitations": "Finite-grid estimate not true-peak certification; edge overshoot from zero padding.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.band_expander",
+      "unit": "vocal.dynamics.expand",
+      "lane": "P04",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.band_expander",
+      "parameter_bounds": {
+        "crossover": [
+          1000,
+          6000
+        ],
+        "threshold_db": [
+          -55,
+          -20
+        ],
+        "ratio": [
+          1.2,
+          3
+        ]
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 high tones attenuated 13.87–16.02 dB; low tone ~0.0013 dB",
+      "limitations": "Causal low plus residual high, not perfect split; block smoothing lookahead, wanted quiet treble risk.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.reference_coherence",
+      "unit": "audio.defect.detect",
+      "lane": "P05",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.reference_coherence",
+      "parameter_bounds": {
+        "reference": "same-clock mono float32, length N"
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono PCM exact, four weighted coherence observations",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 matched vs unrelated white noise pairs",
+      "limitations": "Read-only reference relationship, not contamination or source intent; null bands possible.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.pchip_gap",
+      "unit": "audio.declick",
+      "lane": "P05",
+      "folder": "p01_p05_library",
+      "source": "p01_p05_library/library.py",
+      "source_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "python_entrypoint": "library.pchip_gap",
+      "parameter_bounds": {
+        "start": "4..N-5",
+        "end": "start+1..min(start+32,N-4)"
+      },
+      "input": "finite normalized float32 PCM at 48 kHz, .25–10 s; mono",
+      "output_geometry": "mono N frames, outside explicit gap exact",
+      "comparator": "source-free generator truth or same-input bypass; evaluation lag is not output correction; see evidence",
+      "synthetic_observation": "3 low-frequency gaps local RMSE 1.17e-5–2.18e-4",
+      "limitations": "Known short gap only; no hidden oscillatory content inference; caller independently supports mask.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_library/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

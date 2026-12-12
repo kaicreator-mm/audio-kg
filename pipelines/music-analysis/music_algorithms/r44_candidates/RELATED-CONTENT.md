@@ -68,3 +68,7 @@ Ten new route-specific associations; exact test commands, evidence selectors, de
 128 route records; twenty exact source/test/evidence signatures and limitations added. Same-unit alternatives are not interchangeable. DCT gap→local polynomial smoothing tests final output against an identically smoothed clean target; fixed-hop OLA is a negative comparison baseline, not pitch preservation. See local EXPERIENCE.md and batch29 logs.
 
 Batch 30 extends association coverage to 148/148, with 20 new explicit test/evidence rows and FFmpeg version dependency pins on the two adapters. The frozen historical 118-blob association snapshot is unchanged. New experiment evidence includes both paired generator witnesses and counterexamples; all scope/authority boundaries unchanged.
+
+## Batch 31
+
+Batch 31 extends the existing association manifest to 168/168, snapshot parent `d022f8fb17aebff88560e48448703059dc234fe6`. All 20 new entries include exact source signatures, representative direct tests, raw per-route and negative evidence selectors, experience and external runtime pins where applicable; original batch19 historical blob snapshot unchanged. Alternatives share a unit, not guaranteed substitutability. Composition PCHIP→sample limiter and FFT magnitude kernel optimization are independently scoped.

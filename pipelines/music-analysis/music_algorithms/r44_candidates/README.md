@@ -94,3 +94,7 @@ Batch 29 adds twenty independent bounded functions in `p01_p05_extended/`: seven
 
 ### Batch 30: mature and complementary routes
 20 new candidates (148 total), including actual pinned FFmpeg pitch and atempo, causal biquad/Butterworth, reference cancellation, Hankel repair and RTS smoothing. See `p01_p05_mature/EXPERIENCE.md`. The two FFmpeg adapters require the local exact version and report tail correction; never silently substitute runtime. No active registry or natural quality claim.
+
+## Batch 31
+
+Batch 31 adds 20 source-free candidates (ten actual FFmpeg library adapters and ten native DSP/observations); 168 total. See `p01_p05_library/EXPERIENCE.md` for full-wave versus matched-interior results, actual runtime pin and known limitations. Non-local means has no demonstrated improvement on these fixtures; FFT denoise/declick/declip have full-wave damage. These comparison routes are not automatically selected.
