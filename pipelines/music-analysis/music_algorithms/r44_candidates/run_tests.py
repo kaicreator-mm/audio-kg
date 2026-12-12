@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SUITES = ('p01', 'p02_p03', 'p04_fir_eq', 'p04_peak_compressor', 'p04_spectral_dynamic_eq', 'p03_anchored_pv', 'p04_multiband', 'p02_reference_timbre', 'p04_relative_deess', 'p04_local_deplosive', 'p04_breath_target', 'p04_block_truepeak', 'p02_lpc_transfer', 'p03_anchored_wsola', 'p05_repair', 'p05_alternatives', 'p01_p04_diverse', 'p01_p04_events', 'p01_p05_composition', 'p01_p05_alignment', 'p01_p05_conditioning', 'p01_p05_utilities', 'p01_p05_workflow', 'p01_p05_editing', 'p01_p05_render_support', 'p01_p05_adaptive', 'p02_p05_mix', 'p01_p05_context', 'p01_p05_spatial', 'p01_p05_practical', 'p01_p05_extended', 'p01_p05_mature', 'p01_p05_library', 'p01_p05_focused', 'p04_p05_focused', 'p04_production', 'p04_p01_mixcraft')
+SUITES = ('p01', 'p02_p03', 'p04_fir_eq', 'p04_peak_compressor', 'p04_spectral_dynamic_eq', 'p03_anchored_pv', 'p04_multiband', 'p02_reference_timbre', 'p04_relative_deess', 'p04_local_deplosive', 'p04_breath_target', 'p04_block_truepeak', 'p02_lpc_transfer', 'p03_anchored_wsola', 'p05_repair', 'p05_alternatives', 'p01_p04_diverse', 'p01_p04_events', 'p01_p05_composition', 'p01_p05_alignment', 'p01_p05_conditioning', 'p01_p05_utilities', 'p01_p05_workflow', 'p01_p05_editing', 'p01_p05_render_support', 'p01_p05_adaptive', 'p02_p05_mix', 'p01_p05_context', 'p01_p05_spatial', 'p01_p05_practical', 'p01_p05_extended', 'p01_p05_mature', 'p01_p05_library', 'p01_p05_focused', 'p04_p05_focused', 'p04_production', 'p04_p01_mixcraft', 'use_lab')
 
 
 def main():
