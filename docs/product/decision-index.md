@@ -108,3 +108,7 @@ R6 architecture/output/runtime accepted #237/7440467347; R7 implementation plan 
 
 ### #237 P05 actual implementation feedback (candidate)
 [Methodology H](../architecture/v020/sap-v2/PIPELINE-ENGINEERING-METHOD.md), [P05 experience successor](../architecture/v020/sap-v2/P05-EXPERIENCE-SUCCESSOR.json), [R04 consumption witness](../architecture/v020/sap-v2/P05-R04-CONSUMPTION-WITNESS-RESULT.json). Original two private local seals, actual one true-reference separation evaluation, scoped validity and exact version evidence; candidate handoff only, no new Owner design decision, no DAG/registry/production promotion.
+
+
+## V02-R4.5 multi-reference product amendment
+Owner #482/7661400442 directed expansion; original exact freeze #482/7661260585 retained for unchanged scope. [PRD](../architecture/v020/v02/r4.5/PRD.md), [L1](../architecture/v020/v02/r4.5/L1-PRODUCT-EVIDENCE.md), [evaluation](../architecture/v020/v02/r4.5/EVALUATION-PROPOSAL.md), [roadmap](../architecture/v020/v02/r4.5/ROADMAP.md). R01/R02/R03 added; reference target, expressive guide and independent score roles distinct; original AI voice preserved by default. Experience rule: a good reference is an edit-target hypothesis, not truth or permission; evaluate local and whole-song effects, keep fixed pilot denominator. New exact product review/freeze pending; previous L2 PR484/U1 #485 retained, no execution.
