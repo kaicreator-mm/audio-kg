@@ -39,3 +39,7 @@ Retain `INITIAL-ERROR.txt`: initial recipe tried 128-frame PCHIP against its act
 ## Use pass 2 — constrained alternatives and protected composition
 
 See [SELECTION-EXPERIENCE.md](SELECTION-EXPERIENCE.md). `selection.py verify` replays 13 generated scenarios; `selection_index.py query repair|vocal|mix` gives evidence-bound rules, measured alternatives and explicit no-feasible cases. Held-out repair selection avoids rendering unused alternatives; explicit support blending protects the actual final PCM; mix selection enforces both peak and retention. This is still a fixed local generated-fixture research harness, not a production dispatcher. No new candidate IDs.
+
+## Pass 3: quality and bounded gain budgets
+
+Run `python quality.py verify` and `python -m unittest -v test_quality` from this folder. `quality_index.py query budget|near-gap|fade` provides advisory evidence. [QUALITY-EXPERIENCE.md](QUALITY-EXPERIENCE.md) records both trade-offs and negative results; compare contracts separately. `quality_benchmark.py` measures shared preprocessing only. Built-in fixtures, no actual song dispatcher.

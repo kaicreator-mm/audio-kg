@@ -1,0 +1,123 @@
+{
+  "scope": "two solver requests including FFT, interpolation, LP, final meter and receipts; excludes downstream quantization, disk IO and initial imports",
+  "frames": 48000,
+  "trials": {
+    "separate": [
+      0.1427315200016892,
+      0.14363695100109908,
+      0.15414328900078544,
+      0.1494364720019803,
+      0.15128438099782215,
+      0.14369962699856842,
+      0.15066428399950382
+    ],
+    "shared": [
+      0.10501690300225164,
+      0.10506978800185607,
+      0.10448566800187109,
+      0.10909417899893015,
+      0.1017103459998907,
+      0.1020307379985752,
+      0.17326360900187865
+    ]
+  },
+  "median_seconds": {
+    "separate": 0.1494364720019803,
+    "shared": 0.10501690300225164
+  },
+  "speedup": 1.422975423287585,
+  "exact_output_and_receipt": true,
+  "preprocessing_calls": [
+    2,
+    1
+  ],
+  "source_sha256": "7fdc8dedb193a5abde91c0982de2398db2bc507b088131f0a743a52a406348fc",
+  "output": {
+    "fixed": [
+      {
+        "sha256": "5852d8a939c855e163f99bbcea239b6643266e82e70a529f4bfb272935542e81",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      {
+        "status": "RENDERED",
+        "gains": [
+          1.0,
+          0.05,
+          0.3905875111709375
+        ],
+        "iterations": 3,
+        "active_rows": 6,
+        "grid8": 0.399,
+        "grid16": 0.399010637812303,
+        "output": {
+          "sha256": "5852d8a939c855e163f99bbcea239b6643266e82e70a529f4bfb272935542e81",
+          "shape": [
+            48000
+          ],
+          "dtype": "<f4"
+        },
+        "band": [
+          475.0,
+          525.0
+        ],
+        "lead": {
+          "sha256": "66e68e52e884dc622c193a1aef1e163cca179c088a9339b78bd33cc719cc2abb",
+          "shape": [
+            48000
+          ],
+          "dtype": "<f4"
+        },
+        "lead_floor": 1.0,
+        "budget": 0.4,
+        "objective": 0.3910875111709375,
+        "scope": "FINITE_GRID_ONLY"
+      }
+    ],
+    "bounded": [
+      {
+        "sha256": "84271efcc04464b2f599adc48a290343f6174c38ab6e137b66d3dcbfa69546dc",
+        "shape": [
+          48000
+        ],
+        "dtype": "<f4"
+      },
+      {
+        "status": "RENDERED",
+        "gains": [
+          0.95,
+          0.05,
+          0.46919771236936497
+        ],
+        "iterations": 3,
+        "active_rows": 6,
+        "grid8": 0.3990000000000001,
+        "grid16": 0.399004133155832,
+        "output": {
+          "sha256": "84271efcc04464b2f599adc48a290343f6174c38ab6e137b66d3dcbfa69546dc",
+          "shape": [
+            48000
+          ],
+          "dtype": "<f4"
+        },
+        "band": [
+          475.0,
+          525.0
+        ],
+        "lead": {
+          "sha256": "66e68e52e884dc622c193a1aef1e163cca179c088a9339b78bd33cc719cc2abb",
+          "shape": [
+            48000
+          ],
+          "dtype": "<f4"
+        },
+        "lead_floor": 0.95,
+        "budget": 0.4,
+        "objective": 0.469697712369365,
+        "scope": "FINITE_GRID_ONLY"
+      }
+    ]
+  }
+}
