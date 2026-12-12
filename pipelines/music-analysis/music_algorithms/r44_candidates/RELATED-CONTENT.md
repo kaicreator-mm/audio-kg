@@ -50,3 +50,7 @@ Batch 24: five added association records, 78 total; source signature, evidence s
 ## Batch 25 (83 candidates)
 
 All five new routes have exact associations, representative direct-call tests, evidence selectors, runtime pins, experience and alternative links. Composition local hum→parallel compression compares against clean and noisy compressed comparators; actual non-neutral compression verified. Preserve edge loss, noise boost, wrong-reference and same-frequency harm. See `p02_p05_mix/EXPERIENCE.md` and batch-25 regression logs. No changes to prior algorithm/evidence assets or authority.
+
+## Batch 26
+
+Batch 26: five additional associated routes, 88 total. Donor gap → gain automation compares final clean gained target, not unchanged final outside PCM; DTW and drift observations do not authorize edits. Baseline DTW comparator pinned; evidence, exact representative test and runtime links generated. See `p01_p05_context/EXPERIENCE.md` and batch26 logs.

@@ -88,8 +88,14 @@ p02.cepstral_reference_match|test_mix.py|test_cepstral|cepstral,negative/wrong_r
 p03.phase_slope_align|test_mix.py|test_alignment|alignment,negative/unrelated_alignment
 p04.parallel_rms_compress|test_mix.py|test_parallel|parallel,composition
 p04.upward_rms_compress|test_mix.py|test_upward|upward,negative/noise_boost_db
-p05.local_hum_projection|test_mix.py|test_hum|hum,negative/wanted_same_frequency_cut_db,performance,composition'''
+p05.local_hum_projection|test_mix.py|test_hum|hum,negative/wanted_same_frequency_cut_db,performance,composition
+p01.robust_pitch_drift|test_context.py|test_drift|drift,negative/unrelated_track_slope
+p03.banded_feature_dtw|test_context.py|test_dtw|dtw,negative/unrelated_features,optimization
+p04.explicit_gain_automation|test_context.py|test_gain|gain,negative/gain_overflow,composition
+p05.repeated_donor_gap|test_context.py|test_gap|gap,negative/hidden_content_rmse,composition
+p05.lower_quantile_denoise|test_context.py|test_noise|denoise,negative/continuous_tone_cut_db'''
 POLICY={
+'audio.level.automation':('Explicit gain knots only; not loudness or limiting.','After coordinate remapping; recheck output range and final peak.'),
 'vocal.expression.level':('Explicit known amplitude modulation law only; not pitch or inferred expression.','Before gain processing; compare intended envelope and recheck output peak.'),
 'audio.limit.samplepeak':('Linked sample peak ceiling only, not true peak.','Near final output; independently measure representation and intersample peak, preserve transient intent.'),
 'audio.stereo.balance':('Explicit whole-span RMS balance only; intentional pan may be harmed.','Before final peak check; protect stereo intent and verify channel levels.'),
@@ -145,8 +151,9 @@ def build():
         if ident=='p03.anchored_phase_vocoder':dependencies.append(ref(ROOT/'p02_p03/algorithms.py'))
         if ident=='p03.anchored_wsola':dependencies.extend(ref(ROOT/p) for p in ('p03_anchored_pv/anchored_pv.py','p02_p03/algorithms.py')) # benchmark comparison, not renderer dependency
         if ident in ('p01.context_note_correction','p01.observed_key_correction'):dependencies.extend(ref(folder/p) for p in ('pitch.py','p02_p03_reused.py'))
+        if ident=='p03.banded_feature_dtw':dependencies.append(ref(folder/'baseline_preopt.py'))
         deps={d['path']:d for d in dependencies}; use,chain=POLICY[x['unit']]
         rows.append({'id':ident,'unit':x['unit'],'catalog_entry_sha256':hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'signature':name+'('+ast.unparse(fn.args)+')','source':ref(source),'input':x['input'],'parameter_bounds':x['parameter_bounds'],'output_geometry':x['output_geometry'],'test':{**ref(test_path),'class':cls.name,'representative':method,'direct_call_methods':direct,'suite_methods_not_direct':sorted(set(alltests)-set(direct)),'command':['python','-m','unittest','-v',test_path.stem+'.'+cls.name+'.'+method],'cwd':x['folder']},'experiment':{**ref(experiment),'scope':'shared experiment; do not attribute every measurement to this route'},'evidence':{**ref(evidence),'sections':selectors,'scope':'existing synthetic observations; shared sections may contain other routes; not a new experiment'},'experience':ref(experience),'local_dependency_or_comparator_files':list(deps.values()),'runtime_requirements':ref(ROOT/'requirements-replay.txt'),'numeric_imports':sorted(external),'usage':use,'composition_boundary':chain,'limitations':x['limitations'],'alternatives_same_unit':[y['id'] for y in entries if y['unit']==x['unit'] and y['id']!=ident],'historical_comparator':x['comparator'],'receipt':x['receipt'],'execution_authority':False,'quality':'NOT_ASSESSED'})
-    assert len(rows)==len(by)==83 and {r['id'] for r in rows}==set(by)
-    return {'format':'audio-kg-r44-associations/1','source_head':'e82666176597582ff5f128cd56be0124a530e56d','scope':'83 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
+    assert len(rows)==len(by)==88 and {r['id'] for r in rows}==set(by)
+    return {'format':'audio-kg-r44-associations/1','source_head':'0509e06c88b7c97fd03cdb7dd5c9c33bafa6df6a','scope':'88 offline candidates; read-only association metadata, no ACU registration','catalog':ref(ROOT/'CAPABILITIES.json'),'execution_authority':False,'candidates':rows}
 if __name__=='__main__':print(json.dumps(build(),ensure_ascii=False,indent=2))

@@ -2531,6 +2531,171 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.robust_pitch_drift",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_context",
+      "source": "p01_p05_context/context.py",
+      "source_sha256": "84be0f35792d60572fbd467bfde3cf4e311bf596bfd531ba418a96cc355ac495",
+      "python_entrypoint": "context.pitch_drift",
+      "parameter_bounds": {
+        "frames_count": [
+          8,
+          512
+        ],
+        "min_conf": [
+          0.5,
+          1
+        ],
+        "accepted_f0_hz": [
+          60,
+          1000
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; explicit integer frame indices and aligned F0/confidence arrays",
+      "output_geometry": "PCM exact; robust slope and interval only",
+      "comparator": "known supplied linear track with outlier",
+      "synthetic_observation": "three exact supplied slopes with one octave outlier",
+      "limitations": "False supplied track accepted; no waveform estimate or pitch edit.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_context/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.banded_feature_dtw",
+      "unit": "vocal.timing.observe",
+      "lane": "P03",
+      "folder": "p01_p05_context",
+      "source": "p01_p05_context/context.py",
+      "source_sha256": "84be0f35792d60572fbd467bfde3cf4e311bf596bfd531ba418a96cc355ac495",
+      "python_entrypoint": "context.envelope_dtw",
+      "parameter_bounds": {
+        "features_count": [
+          8,
+          256
+        ],
+        "feature_dimensions": [
+          1,
+          8
+        ],
+        "band": [
+          1,
+          64
+        ],
+        "penalty": [
+          0,
+          1
+        ],
+        "max_mean_cost": [
+          0.001,
+          1
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; two explicit bounded feature matrices in [-1,1]",
+      "output_geometry": "PCM exact; monotone feature-index path only",
+      "comparator": "diagonal path cost and same-law scalar recurrence",
+      "synthetic_observation": "3 warped synthetic feature pairs lower selected path cost",
+      "limitations": "Different cost denominators; not ground-truth timing, unrelated tracks may match; no render.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_context/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.explicit_gain_automation",
+      "unit": "audio.level.automation",
+      "lane": "P04",
+      "folder": "p01_p05_context",
+      "source": "p01_p05_context/context.py",
+      "source_sha256": "84be0f35792d60572fbd467bfde3cf4e311bf596bfd531ba418a96cc355ac495",
+      "python_entrypoint": "context.gain_automation",
+      "parameter_bounds": {
+        "knots": [
+          2,
+          128
+        ],
+        "gain_db": [
+          -24,
+          6
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; explicit increasing sample-coordinate knots and gain dB",
+      "output_geometry": "same length, interpolated dB with constant edge extension",
+      "comparator": "analytic gain curve",
+      "synthetic_observation": "3 curves maximum PCM error 7.46e-9",
+      "limitations": "May amplify unwanted content; output range refusal, not peak certification.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_context/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.repeated_donor_gap",
+      "unit": "audio.declick",
+      "lane": "P05",
+      "folder": "p01_p05_context",
+      "source": "p01_p05_context/context.py",
+      "source_sha256": "84be0f35792d60572fbd467bfde3cf4e311bf596bfd531ba418a96cc355ac495",
+      "python_entrypoint": "context.donor_gap",
+      "parameter_bounds": {
+        "gap_frames": [
+          1,
+          2048
+        ],
+        "context": [
+          64,
+          1024
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; explicit gap and non-overlapping donor including flanks",
+      "output_geometry": "same length; PCM outside gap exact",
+      "comparator": "known clean repeated waveform and corrupted bypass",
+      "synthetic_observation": "3 exact repeated fixtures whole-wave RMSE <=2.41e-16",
+      "limitations": "Hidden new content unrecoverable; flank match not proof of donor identity; no automatic selection.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_context/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.lower_quantile_denoise",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_context",
+      "source": "p01_p05_context/context.py",
+      "source_sha256": "84be0f35792d60572fbd467bfde3cf4e311bf596bfd531ba418a96cc355ac495",
+      "python_entrypoint": "context.quantile_denoise",
+      "parameter_bounds": {
+        "quantile": [
+          0.1,
+          0.3
+        ],
+        "max_cut_db": [
+          0,
+          18
+        ],
+        "strength": [
+          0,
+          2
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; mono; stationary noise and independently supported intermittent target",
+      "output_geometry": "same length centered STFT",
+      "comparator": "clean synthetic target and noisy bypass",
+      "synthetic_observation": "3 examples 1.03–1.06 dB RMSE improvement",
+      "limitations": "Continuous wanted tone attenuated ~11.95dB; no automatic selection; noncausal support.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_context/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
