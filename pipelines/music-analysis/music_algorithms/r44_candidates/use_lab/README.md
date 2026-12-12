@@ -67,3 +67,7 @@ See `use_lab/BLOCK-EXPERIENCE.md` (inside `use_lab`, `BLOCK-EXPERIENCE.md`). Fro
 ## Use pass 9 — linked stereo and faster envelope recurrence
 
 `linked_block.py run|verify` exercises four generated fixtures, including a 12-second stereo clip. `linked_index.py query linked-stereo|optional-jit|stereo-rollback` exposes [LINKED-EXPERIENCE.md](LINKED-EXPERIENCE.md). The explicit optional JIT requires the receipt's available Numba/llvmlite versions; scalar remains usable without JIT. Warm and first-call costs are separate. This is still an in-memory source-free research lab; no actual-source dispatcher.
+
+## Use pass 10 — bounded generated WAV streaming
+
+`python file_chain.py run|verify` executes generated file fixtures only. `python -m unittest -v test_file_chain test_file_index` tests exact same-partition parity, staged no-overwrite publication and cooperative refusal. `python file_index.py query file-state|staged-publication|file-memory` retrieves evidence; `file_benchmark.py` measures fresh-process RSS and file I/O. See [FILE-EXPERIENCE.md](FILE-EXPERIENCE.md). Preinstalled SoundFile, float WAV only; not real-source admission, durable publication/cancellation or arbitrary decoder. No new candidate IDs.

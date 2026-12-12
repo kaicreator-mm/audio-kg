@@ -1,0 +1,729 @@
+{
+  "file-state": {
+    "rule": "Use the same block geometry, continuous SOS and linked envelope, and FIR input history for bounded float WAV; read, process and write blocks without accumulating the full PCM. Verify same-partition parity and independently compare partitions.",
+    "limits": "Generated 48k float WAV only, mono/stereo diagonal IR, 180s design cap tested 60s. No arbitrary file decoder, true-peak certification or admitted real-audio dispatcher.",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "measurements": [
+      {
+        "case": "mono-tail",
+        "frames": 96001,
+        "channels": 1,
+        "receipt": {
+          "status": "RENDERED",
+          "selected": true,
+          "frames_processed": 96001,
+          "completed_blocks": 12,
+          "input": {
+            "sha256": "a0ee93373dd9f88a961176dc320f1a972094b1e9100ae95339583a8a21b59f76",
+            "shape": [
+              96001
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "b9178f960b50ba65f203f16becd3481f3cdd97c459f8d67b6996b88d213789a2",
+            "shape": [
+              96001
+            ],
+            "dtype": "<f4"
+          },
+          "ir": {
+            "sha256": "a69819b5f939924a1ebd08e9fdbb341b4dc989da5b58ff8801d1de986db4d333",
+            "shape": [
+              12001
+            ],
+            "dtype": "<f8"
+          },
+          "settings": {
+            "hz": 450.0,
+            "order": 4,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0,
+            "wet": 0.3
+          },
+          "block": 8192,
+          "backend": "scalar",
+          "sample_peak": 0.15005527436733246,
+          "tail": "CROPPED",
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": true,
+        "input_unchanged": true,
+        "stage_clean": true,
+        "reference": {
+          "sha256": "b9178f960b50ba65f203f16becd3481f3cdd97c459f8d67b6996b88d213789a2",
+          "shape": [
+            96001
+          ],
+          "dtype": "<f4"
+        },
+        "exact_pcm": true,
+        "rmse": 0.0
+      },
+      {
+        "case": "stereo-24s",
+        "frames": 1152001,
+        "channels": 2,
+        "receipt": {
+          "status": "RENDERED",
+          "selected": true,
+          "frames_processed": 1152001,
+          "completed_blocks": 141,
+          "input": {
+            "sha256": "644397570fb5377641e09fba721eeec765edd1826ea4a1fdf202ec23be03986e",
+            "shape": [
+              1152001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+            "shape": [
+              1152001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "ir": {
+            "sha256": "a69819b5f939924a1ebd08e9fdbb341b4dc989da5b58ff8801d1de986db4d333",
+            "shape": [
+              12001
+            ],
+            "dtype": "<f8"
+          },
+          "settings": {
+            "hz": 450.0,
+            "order": 4,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0,
+            "wet": 0.3
+          },
+          "block": 8192,
+          "backend": "scalar",
+          "sample_peak": 0.17172880470752716,
+          "tail": "CROPPED",
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": true,
+        "input_unchanged": true,
+        "stage_clean": true,
+        "reference": {
+          "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+          "shape": [
+            1152001,
+            2
+          ],
+          "dtype": "<f4"
+        },
+        "exact_pcm": true,
+        "rmse": 0.0
+      },
+      {
+        "case": "stereo-60s",
+        "frames": 2880001,
+        "channels": 2,
+        "receipt": {
+          "status": "RENDERED",
+          "selected": true,
+          "frames_processed": 2880001,
+          "completed_blocks": 352,
+          "input": {
+            "sha256": "6ef31c4f6c60e87ce1bda6eec22c7d2b0b3e9d39676639360e996c650930d62d",
+            "shape": [
+              2880001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "9d82ae32dc7dc07745caf99b97992b1023ee21001c4911950074a1a50843dce4",
+            "shape": [
+              2880001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "ir": {
+            "sha256": "a69819b5f939924a1ebd08e9fdbb341b4dc989da5b58ff8801d1de986db4d333",
+            "shape": [
+              12001
+            ],
+            "dtype": "<f8"
+          },
+          "settings": {
+            "hz": 450.0,
+            "order": 4,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0,
+            "wet": 0.3
+          },
+          "block": 8192,
+          "backend": "scalar",
+          "sample_peak": 0.17172880470752716,
+          "tail": "CROPPED",
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": true,
+        "input_unchanged": true,
+        "stage_clean": true,
+        "alternate_receipt": {
+          "status": "RENDERED",
+          "selected": true,
+          "frames_processed": 2880001,
+          "completed_blocks": 235,
+          "input": {
+            "sha256": "6ef31c4f6c60e87ce1bda6eec22c7d2b0b3e9d39676639360e996c650930d62d",
+            "shape": [
+              2880001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "ec1a5bcd68431c6941cdc242f2efe807fe07827449c07df87b134e1fd64c44ba",
+            "shape": [
+              2880001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "ir": {
+            "sha256": "a69819b5f939924a1ebd08e9fdbb341b4dc989da5b58ff8801d1de986db4d333",
+            "shape": [
+              12001
+            ],
+            "dtype": "<f8"
+          },
+          "settings": {
+            "hz": 450.0,
+            "order": 4,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0,
+            "wet": 0.3
+          },
+          "block": 12307,
+          "backend": "scalar",
+          "sample_peak": 0.17172880470752716,
+          "tail": "CROPPED",
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "alternate_rmse": 7.933225526706242e-11,
+        "alternate_max_error": 1.4901161193847656e-08
+      },
+      {
+        "case": "late-range",
+        "frames": 96000,
+        "channels": 2,
+        "receipt": {
+          "status": "ABSTAIN",
+          "reason": "STAGE_OUTPUT_RANGE",
+          "selected": false,
+          "completed_blocks": 5,
+          "frames_processed": 40960,
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": false,
+        "input_unchanged": true,
+        "stage_clean": true
+      },
+      {
+        "case": "wrong-hash",
+        "frames": 48000,
+        "channels": 1,
+        "receipt": {
+          "status": "ABSTAIN",
+          "reason": "INPUT_FINGERPRINT_MISMATCH",
+          "selected": false,
+          "completed_blocks": 6,
+          "frames_processed": 48000,
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": false,
+        "input_unchanged": true,
+        "stage_clean": true
+      },
+      {
+        "case": "cancel",
+        "frames": 48000,
+        "channels": 2,
+        "receipt": {
+          "status": "ABSTAIN",
+          "reason": "CANCELLED",
+          "selected": false,
+          "completed_blocks": 3,
+          "frames_processed": 24576,
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": false,
+        "input_unchanged": true,
+        "stage_clean": true
+      }
+    ]
+  },
+  "staged-publication": {
+    "rule": "Stage output in private same-filesystem scratch, verify complete input fingerprint and staged output readback, fsync the staged file and publish via no-overwrite hard link. On range, identity or cooperative cancellation failure, do not select an output.",
+    "limits": "No directory fsync/crash recovery claim, no security isolation against hostile directory races, no durable job cancellation or source authorization from a hash. Requires hard-link support.",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "measurements": [
+      {
+        "case": "mono-tail",
+        "frames": 96001,
+        "channels": 1,
+        "receipt": {
+          "status": "RENDERED",
+          "selected": true,
+          "frames_processed": 96001,
+          "completed_blocks": 12,
+          "input": {
+            "sha256": "a0ee93373dd9f88a961176dc320f1a972094b1e9100ae95339583a8a21b59f76",
+            "shape": [
+              96001
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "b9178f960b50ba65f203f16becd3481f3cdd97c459f8d67b6996b88d213789a2",
+            "shape": [
+              96001
+            ],
+            "dtype": "<f4"
+          },
+          "ir": {
+            "sha256": "a69819b5f939924a1ebd08e9fdbb341b4dc989da5b58ff8801d1de986db4d333",
+            "shape": [
+              12001
+            ],
+            "dtype": "<f8"
+          },
+          "settings": {
+            "hz": 450.0,
+            "order": 4,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0,
+            "wet": 0.3
+          },
+          "block": 8192,
+          "backend": "scalar",
+          "sample_peak": 0.15005527436733246,
+          "tail": "CROPPED",
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": true,
+        "input_unchanged": true,
+        "stage_clean": true,
+        "reference": {
+          "sha256": "b9178f960b50ba65f203f16becd3481f3cdd97c459f8d67b6996b88d213789a2",
+          "shape": [
+            96001
+          ],
+          "dtype": "<f4"
+        },
+        "exact_pcm": true,
+        "rmse": 0.0
+      },
+      {
+        "case": "stereo-24s",
+        "frames": 1152001,
+        "channels": 2,
+        "receipt": {
+          "status": "RENDERED",
+          "selected": true,
+          "frames_processed": 1152001,
+          "completed_blocks": 141,
+          "input": {
+            "sha256": "644397570fb5377641e09fba721eeec765edd1826ea4a1fdf202ec23be03986e",
+            "shape": [
+              1152001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+            "shape": [
+              1152001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "ir": {
+            "sha256": "a69819b5f939924a1ebd08e9fdbb341b4dc989da5b58ff8801d1de986db4d333",
+            "shape": [
+              12001
+            ],
+            "dtype": "<f8"
+          },
+          "settings": {
+            "hz": 450.0,
+            "order": 4,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0,
+            "wet": 0.3
+          },
+          "block": 8192,
+          "backend": "scalar",
+          "sample_peak": 0.17172880470752716,
+          "tail": "CROPPED",
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": true,
+        "input_unchanged": true,
+        "stage_clean": true,
+        "reference": {
+          "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+          "shape": [
+            1152001,
+            2
+          ],
+          "dtype": "<f4"
+        },
+        "exact_pcm": true,
+        "rmse": 0.0
+      },
+      {
+        "case": "stereo-60s",
+        "frames": 2880001,
+        "channels": 2,
+        "receipt": {
+          "status": "RENDERED",
+          "selected": true,
+          "frames_processed": 2880001,
+          "completed_blocks": 352,
+          "input": {
+            "sha256": "6ef31c4f6c60e87ce1bda6eec22c7d2b0b3e9d39676639360e996c650930d62d",
+            "shape": [
+              2880001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "9d82ae32dc7dc07745caf99b97992b1023ee21001c4911950074a1a50843dce4",
+            "shape": [
+              2880001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "ir": {
+            "sha256": "a69819b5f939924a1ebd08e9fdbb341b4dc989da5b58ff8801d1de986db4d333",
+            "shape": [
+              12001
+            ],
+            "dtype": "<f8"
+          },
+          "settings": {
+            "hz": 450.0,
+            "order": 4,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0,
+            "wet": 0.3
+          },
+          "block": 8192,
+          "backend": "scalar",
+          "sample_peak": 0.17172880470752716,
+          "tail": "CROPPED",
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": true,
+        "input_unchanged": true,
+        "stage_clean": true,
+        "alternate_receipt": {
+          "status": "RENDERED",
+          "selected": true,
+          "frames_processed": 2880001,
+          "completed_blocks": 235,
+          "input": {
+            "sha256": "6ef31c4f6c60e87ce1bda6eec22c7d2b0b3e9d39676639360e996c650930d62d",
+            "shape": [
+              2880001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "output": {
+            "sha256": "ec1a5bcd68431c6941cdc242f2efe807fe07827449c07df87b134e1fd64c44ba",
+            "shape": [
+              2880001,
+              2
+            ],
+            "dtype": "<f4"
+          },
+          "ir": {
+            "sha256": "a69819b5f939924a1ebd08e9fdbb341b4dc989da5b58ff8801d1de986db4d333",
+            "shape": [
+              12001
+            ],
+            "dtype": "<f8"
+          },
+          "settings": {
+            "hz": 450.0,
+            "order": 4,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0,
+            "wet": 0.3
+          },
+          "block": 12307,
+          "backend": "scalar",
+          "sample_peak": 0.17172880470752716,
+          "tail": "CROPPED",
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "alternate_rmse": 7.933225526706242e-11,
+        "alternate_max_error": 1.4901161193847656e-08
+      },
+      {
+        "case": "late-range",
+        "frames": 96000,
+        "channels": 2,
+        "receipt": {
+          "status": "ABSTAIN",
+          "reason": "STAGE_OUTPUT_RANGE",
+          "selected": false,
+          "completed_blocks": 5,
+          "frames_processed": 40960,
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": false,
+        "input_unchanged": true,
+        "stage_clean": true
+      },
+      {
+        "case": "wrong-hash",
+        "frames": 48000,
+        "channels": 1,
+        "receipt": {
+          "status": "ABSTAIN",
+          "reason": "INPUT_FINGERPRINT_MISMATCH",
+          "selected": false,
+          "completed_blocks": 6,
+          "frames_processed": 48000,
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": false,
+        "input_unchanged": true,
+        "stage_clean": true
+      },
+      {
+        "case": "cancel",
+        "frames": 48000,
+        "channels": 2,
+        "receipt": {
+          "status": "ABSTAIN",
+          "reason": "CANCELLED",
+          "selected": false,
+          "completed_blocks": 3,
+          "frames_processed": 24576,
+          "scope": "GENERATED_FIXTURES_ONLY",
+          "execution_authority": false
+        },
+        "output_exists": false,
+        "input_unchanged": true,
+        "stage_clean": true
+      }
+    ]
+  },
+  "file-memory": {
+    "rule": "Measure per-route fresh-process RSS and full file processing time separately. Use file blocks for bounded working-set growth rather than assuming higher throughput.",
+    "limits": "Five 24s scalar paired trials, one 60s stream measurement, imports in RSS and out of timer, cache uncontrolled, memory control lacks atomic staging, not production benchmark.",
+    "execution_authority": false,
+    "quality": "NOT_ASSESSED",
+    "measurements": {
+      "format": "audio-kg-r44-file-benchmark/1",
+      "scope": "GENERATED_FIXTURES_ONLY",
+      "execution_authority": false,
+      "source_sha256": "dcc190137f957564bec6e85affe8421ec9ad65ddc72f4fe052924e6716ad995a",
+      "frames": 1152001,
+      "channels": 2,
+      "block": 8192,
+      "rows": [
+        {
+          "stream": {
+            "seconds": 0.6422865940039628,
+            "rss_kib": 153076,
+            "output": {
+              "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+              "shape": [
+                1152001,
+                2
+              ],
+              "dtype": "<f4"
+            }
+          },
+          "memory": {
+            "seconds": 0.7613973589977832,
+            "rss_kib": 177816,
+            "output": {
+              "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+              "shape": [
+                1152001,
+                2
+              ],
+              "dtype": "<f4"
+            }
+          }
+        },
+        {
+          "memory": {
+            "seconds": 0.7463635390013224,
+            "rss_kib": 177780,
+            "output": {
+              "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+              "shape": [
+                1152001,
+                2
+              ],
+              "dtype": "<f4"
+            }
+          },
+          "stream": {
+            "seconds": 0.6793376449932111,
+            "rss_kib": 153080,
+            "output": {
+              "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+              "shape": [
+                1152001,
+                2
+              ],
+              "dtype": "<f4"
+            }
+          }
+        },
+        {
+          "stream": {
+            "seconds": 0.7202941770010511,
+            "rss_kib": 153068,
+            "output": {
+              "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+              "shape": [
+                1152001,
+                2
+              ],
+              "dtype": "<f4"
+            }
+          },
+          "memory": {
+            "seconds": 0.700069122001878,
+            "rss_kib": 177940,
+            "output": {
+              "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+              "shape": [
+                1152001,
+                2
+              ],
+              "dtype": "<f4"
+            }
+          }
+        },
+        {
+          "memory": {
+            "seconds": 0.6943227110023145,
+            "rss_kib": 177872,
+            "output": {
+              "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+              "shape": [
+                1152001,
+                2
+              ],
+              "dtype": "<f4"
+            }
+          },
+          "stream": {
+            "seconds": 0.7213771880051354,
+            "rss_kib": 152952,
+            "output": {
+              "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+              "shape": [
+                1152001,
+                2
+              ],
+              "dtype": "<f4"
+            }
+          }
+        },
+        {
+          "stream": {
+            "seconds": 0.6421674640005222,
+            "rss_kib": 153084,
+            "output": {
+              "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+              "shape": [
+                1152001,
+                2
+              ],
+              "dtype": "<f4"
+            }
+          },
+          "memory": {
+            "seconds": 0.6661204639967764,
+            "rss_kib": 177968,
+            "output": {
+              "sha256": "67c9067fa602b132622519fa8be11e0c8b4b258fa402b45869fe5b7a599dd937",
+              "shape": [
+                1152001,
+                2
+              ],
+              "dtype": "<f4"
+            }
+          }
+        }
+      ],
+      "median": {
+        "stream": {
+          "seconds": 0.6793376449932111,
+          "rss_kib": 153076
+        },
+        "memory": {
+          "seconds": 0.700069122001878,
+          "rss_kib": 177872
+        }
+      },
+      "long_stream": {
+        "seconds": 1.6524322839977685,
+        "rss_kib": 152964,
+        "output": {
+          "sha256": "9d82ae32dc7dc07745caf99b97992b1023ee21001c4911950074a1a50843dce4",
+          "shape": [
+            2880001,
+            2
+          ],
+          "dtype": "<f4"
+        }
+      },
+      "exact_pcm": true,
+      "limits": "fresh process max RSS includes imports; disk cache uncontrolled; worker timing excludes imports/generation; both readback/fsync, only stream stages and links; not a production benchmark"
+    }
+  }
+}
