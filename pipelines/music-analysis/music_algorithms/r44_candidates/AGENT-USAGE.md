@@ -348,3 +348,8 @@ Use `python experience/experience_index.py query <unit> --candidate <id>` before
 
 ### EX02/EX09 successor (recommended experience query)
 Use `python experience/experience_successor.py query <unit> --candidate <id> --facts '<JSON>'` to consume the frozen EX rules plus six new scoped use-feedback supplements and narrower use-family classification. `relations` gives 660 triaged same-unit pairs (not equivalence proofs); `verify` actually replays the fixed synthetic workflow. Stale peers withhold shared feedback. Read exact `related` contracts; do not select on a single synthetic score, copy real-use claims from local fixtures, or auto-ingest caller receipts. See `experience/README.md` for all boundaries. New candidate work remains independent.
+
+
+## R4.4 focused implementation plan (Owner-approved work guidance)
+
+Follow [FOCUSED-01](../../../../docs/architecture/v020/v02/r4.4/ALGORITHM-IMPLEMENTATION-PLAN.md) and its JSON companion for subsequent batches: reconcile P06 historical scope, prioritize high-value professional routes, then demand-driven options. Use EX successor before implementation. The 200–220 scale is guidance only, not a quota; reuse and genuine distinctness take priority. Existing admission, evidence and DAG boundaries remain unchanged.

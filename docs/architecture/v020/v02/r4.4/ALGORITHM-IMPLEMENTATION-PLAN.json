@@ -1,0 +1,511 @@
+{
+  "format": "audio-kg-r44-focused-implementation-plan/1",
+  "status": "OWNER_APPROVED_CANDIDATE_WORK_GUIDANCE_NOT_ACTIVE_DAG",
+  "revision": "R4.4-FOCUSED-01",
+  "parent_issue": 402,
+  "experience_issue": 481,
+  "pr": 480,
+  "baseline": {
+    "head": "ce3556022e1105c3defbd74649264ee652822e3c",
+    "tree": "0100b4d9bbe7a3c8905033a074eb219e39b7f913",
+    "candidate_pool_blob": "28f2abd12d1cb6be28a526a94a42317beabc3e01",
+    "catalog_blob": "7e747b2211ea76d9021389d963d1c234509f8f48",
+    "candidates": 168,
+    "required_mapped_candidates": 110,
+    "auxiliary_candidates": 58,
+    "required_units_with_candidate": 19,
+    "required_units_total": 22,
+    "two_route_raw_count_covered": 12,
+    "two_route_units_total": 15,
+    "minimum_route_targets": 37,
+    "scope": "raw prototype inventory; distinctness, appropriate contract, historical coverage, engineering registration and formal qualification are not implied",
+    "units": [
+      {
+        "unit": "vocal.pitch.shift",
+        "lane": "P01",
+        "target": 2,
+        "candidate_ids": [
+          "p01.spectral_pitch_shift",
+          "p01.periodic_granular_pitch",
+          "p01.harmonic_fit_pitch",
+          "p01.explicit_epoch_resynthesis",
+          "p01.ffmpeg_pitch",
+          "p01.rubberband_pitch"
+        ]
+      },
+      {
+        "unit": "vocal.pitch.correct",
+        "lane": "P01",
+        "target": 2,
+        "candidate_ids": [
+          "p01.context_note_correction",
+          "p01.observed_key_correction",
+          "p01.explicit_contour_correct"
+        ]
+      },
+      {
+        "unit": "vocal.pitch.expression",
+        "lane": "P01",
+        "target": 2,
+        "candidate_ids": [
+          "p01.hilbert_expression",
+          "p01.harmonic_expression"
+        ]
+      },
+      {
+        "unit": "vocal.formant.control",
+        "lane": "P02",
+        "target": 2,
+        "candidate_ids": [
+          "p02.cepstral_envelope",
+          "p02.lpc_formant_warp",
+          "p02.pole_bandwidth"
+        ]
+      },
+      {
+        "unit": "vocal.timbre.restore",
+        "lane": "P02",
+        "target": 2,
+        "candidate_ids": [
+          "p02.reference_harmonic_timbre",
+          "p02.reference_lpc_transfer",
+          "p02.aligned_local_timbre",
+          "p02.reference_spectral_tilt",
+          "p02.reference_octave_shape",
+          "p02.smoothed_reference_eq",
+          "p02.cepstral_reference_match",
+          "p02.minimum_phase_reference"
+        ]
+      },
+      {
+        "unit": "vocal.timing.edit",
+        "lane": "P03",
+        "target": 2,
+        "candidate_ids": [
+          "p03.phase_vocoder",
+          "p03.locked_phase_vocoder",
+          "p03.redistribute_exact_silence",
+          "p03.fractional_delay",
+          "p03.gcc_phat_align",
+          "p03.explicit_varispeed_map",
+          "p03.crossfade_remove",
+          "p03.correlation_crossfade",
+          "p03.clock_drift_resample",
+          "p03.phase_slope_align",
+          "p03.causal_allpass_delay",
+          "p03.fixed_ola_stretch",
+          "p03.cubic_fractional_delay",
+          "p03.ffmpeg_tempo",
+          "p03.insert_pause",
+          "p03.rubberband_tempo"
+        ]
+      },
+      {
+        "unit": "vocal.timing.transient",
+        "lane": "P03",
+        "target": 1,
+        "candidate_ids": [
+          "p03.anchored_phase_vocoder",
+          "p03.anchored_wsola"
+        ]
+      },
+      {
+        "unit": "vocal.eq.parametric",
+        "lane": "P04",
+        "target": 2,
+        "candidate_ids": [
+          "p04.linear_phase_fir_eq",
+          "p04.minimum_phase_eq",
+          "p04.linkwitz_riley_equalize",
+          "p04.biquad_peaking",
+          "p04.butter_pass"
+        ]
+      },
+      {
+        "unit": "vocal.eq.dynamic",
+        "lane": "P04",
+        "target": 2,
+        "candidate_ids": [
+          "p04.spectral_dynamic_eq",
+          "p04.causal_dynamic_eq",
+          "p04.multiband_sidechain_duck"
+        ]
+      },
+      {
+        "unit": "vocal.dynamics.compress",
+        "lane": "P04",
+        "target": 2,
+        "candidate_ids": [
+          "p04.sliding_peak_compressor",
+          "p04.multiband_rms",
+          "p04.feedback_compress",
+          "p04.highpass_sidechain_compress",
+          "p04.parallel_rms_compress",
+          "p04.upward_rms_compress",
+          "p04.mid_side_block_compress",
+          "p04.external_sidechain_duck",
+          "p04.rms_lookahead_compress",
+          "p04.sample_envelope_compress"
+        ]
+      },
+      {
+        "unit": "vocal.dynamics.deess",
+        "lane": "P04",
+        "target": 2,
+        "candidate_ids": [
+          "p04.relative_energy_deess",
+          "p04.noise_deess",
+          "p04.ffmpeg_deess"
+        ]
+      },
+      {
+        "unit": "audio.limit.truepeak",
+        "lane": "P04",
+        "target": 1,
+        "candidate_ids": [
+          "p04.block_truepeak",
+          "p04.uniform_peak_headroom"
+        ]
+      },
+      {
+        "unit": "vocal.deplosive",
+        "lane": "P04",
+        "target": 1,
+        "candidate_ids": [
+          "p04.explicit_span_deplosive",
+          "p04.transient_low_cut"
+        ]
+      },
+      {
+        "unit": "vocal.breath.control",
+        "lane": "P04",
+        "target": 1,
+        "candidate_ids": [
+          "p04.explicit_breath_target",
+          "p04.noise_breath_control"
+        ]
+      },
+      {
+        "unit": "audio.defect.detect",
+        "lane": "P05",
+        "target": 1,
+        "candidate_ids": [
+          "p05.plateau_evidence",
+          "p05.click_innovations",
+          "p05.dropout_runs",
+          "p05.hampel_evidence",
+          "p05.reference_coherence"
+        ]
+      },
+      {
+        "unit": "audio.denoise",
+        "lane": "P05",
+        "target": 2,
+        "candidate_ids": [
+          "p05.reference_wiener",
+          "p05.noise_profile_gate",
+          "p05.decision_directed_wiener",
+          "p05.harmonic_hum_projection",
+          "p05.dc_block",
+          "p05.reference_spectral_subtraction",
+          "p05.known_narrowband_notch",
+          "p05.calibrated_piecewise_baseline",
+          "p05.haar_reference_shrink",
+          "p05.local_hum_projection",
+          "p05.lower_quantile_denoise",
+          "p05.stereo_covariance_denoise",
+          "p05.cycle_spun_haar",
+          "p05.damped_ring_remove",
+          "p05.temporal_median_spectral",
+          "p05.frequency_median_suppress",
+          "p05.local_polynomial_smooth",
+          "p05.nlms_cancel",
+          "p05.calibrated_fir_cancel",
+          "p05.kalman_smooth",
+          "p05.fft_noise_reduce",
+          "p05.wavelet_noise_reduce",
+          "p05.nonlocal_noise_reduce"
+        ]
+      },
+      {
+        "unit": "audio.declip",
+        "lane": "P05",
+        "target": 1,
+        "candidate_ids": [
+          "p05.projected_declip",
+          "p05.local_quadratic_declip",
+          "p05.shoulder_hermite_declip",
+          "p05.ffmpeg_declip"
+        ]
+      },
+      {
+        "unit": "audio.declick",
+        "lane": "P05",
+        "target": 1,
+        "candidate_ids": [
+          "p05.bidirectional_ar_declick",
+          "p05.hermite_declick",
+          "p05.repeated_donor_gap",
+          "p05.explicit_median_click",
+          "p05.ffmpeg_declick",
+          "p05.pchip_gap"
+        ]
+      },
+      {
+        "unit": "audio.spectral.repair",
+        "lane": "P05",
+        "target": 2,
+        "candidate_ids": [
+          "p05.local_spectral_inpaint",
+          "p05.ar_spectral_inpaint",
+          "p05.explicit_multisine_gap",
+          "p05.sparse_dct_gap",
+          "p05.hankel_gap"
+        ]
+      },
+      {
+        "unit": "vocal.dereverb",
+        "lane": "P06",
+        "target": 2,
+        "candidate_ids": []
+      },
+      {
+        "unit": "vocal.bleed.remove",
+        "lane": "P06",
+        "target": 2,
+        "candidate_ids": []
+      },
+      {
+        "unit": "vocal.stem.restore",
+        "lane": "P06",
+        "target": 2,
+        "candidate_ids": []
+      }
+    ],
+    "lanes": [
+      {
+        "lane": "P01",
+        "candidates": 23
+      },
+      {
+        "lane": "P02",
+        "candidates": 20
+      },
+      {
+        "lane": "P03",
+        "candidates": 29
+      },
+      {
+        "lane": "P04",
+        "candidates": 53
+      },
+      {
+        "lane": "P05",
+        "candidates": 43
+      },
+      {
+        "lane": "P06",
+        "candidates": 0
+      }
+    ]
+  },
+  "worklines": [
+    {
+      "id": "GAP",
+      "priority": "P0",
+      "target_route_slots": 6,
+      "mode": "reuse-first inventory and exact scope mapping; zero new experiments solely to fill quota",
+      "units": [
+        {
+          "unit": "vocal.dereverb",
+          "target": 2
+        },
+        {
+          "unit": "vocal.bleed.remove",
+          "target": 2
+        },
+        {
+          "unit": "vocal.stem.restore",
+          "target": 2
+        }
+      ],
+      "actions": [
+        "Locate historical C03/F10 implementation receipts and exact current callable entrypoints; distinguish WPE/matched inverse, reference/adaptive cancellation, separation baseline/post-separation restoration by actual scope.",
+        "Count eligible inherited routes once; generic denoise or separation estimates are not automatically vocal restoration.",
+        "Retain historical C03 stop: do not initiate additional synthetic P06 extensions absent newly admitted real evidence; no blocked-operation retry, workaround or delegation. Record missing/unknown/unavailable and pursue independent eligible work."
+      ]
+    },
+    {
+      "id": "PRO",
+      "priority": "P1",
+      "target_increment_range": [
+        18,
+        28
+      ],
+      "mode": "prioritize practical genuinely distinct methods, mature reuse/adaptation first",
+      "directions": [
+        {
+          "unit": "natural_pitch_expression",
+          "range": [
+            4,
+            6
+          ],
+          "examples": [
+            "confidence-aware voiced/unvoiced boundaries",
+            "pitch target/renderer paired controls",
+            "preserve portamento and vibrato",
+            "explicit note-transition protection"
+          ]
+        },
+        {
+          "unit": "formant_identity",
+          "range": [
+            3,
+            5
+          ],
+          "examples": [
+            "source-filter separation",
+            "independently controlled formant targets",
+            "pitch-change artifact compensation"
+          ]
+        },
+        {
+          "unit": "transient_phoneme_timing",
+          "range": [
+            3,
+            5
+          ],
+          "examples": [
+            "transient-aware local stretch",
+            "multi-anchor protection",
+            "boundary/phase-aware join"
+          ]
+        },
+        {
+          "unit": "compound_damage_repair",
+          "range": [
+            4,
+            6
+          ],
+          "examples": [
+            "multi-defect evidence fusion",
+            "mask-aware nonstationary denoise",
+            "bounded constrained repair and abstention"
+          ]
+        },
+        {
+          "unit": "adaptive_parameter_control",
+          "range": [
+            4,
+            6
+          ],
+          "examples": [
+            "objective/protection constrained parameter inference",
+            "matched bypass and controls",
+            "bounded tuning with no-improvement fallback"
+          ]
+        }
+      ],
+      "note": "Examples are work directions, not claims of novelty or availability. Search existing exact implementations and EX groups; do not count wrappers, presets, diagnostics or negative baselines as distinct processing routes."
+    },
+    {
+      "id": "OPTIONAL",
+      "priority": "P2",
+      "target_increment_range": [
+        10,
+        20
+      ],
+      "mode": "demand-driven; defer if not needed",
+      "directions": [
+        "space/reverb",
+        "harmonic excitation",
+        "mastering dynamics and level control",
+        "reference timbre/EQ",
+        "research singing editing"
+      ],
+      "note": "Check existing auxiliary candidates and actual user demand before adding; avoid duplicating core algorithms or treating optional count as an exit condition."
+    }
+  ],
+  "cadence": {
+    "suggested_rounds": [
+      2,
+      3
+    ],
+    "batch_target": 20,
+    "batch_rule": "Aim for >=20 substantive algorithms or eligible newly integrated distinct routes per implementation batch while useful work remains. Record new, inherited, adapted, optimized, observation and comparison-only separately; never count existing routes twice, or pad with equivalent presets. Final bounded gap or real-use batch may contain fewer than 20; give reason. Independent slices do not wait on P06 or EX.",
+    "sequence": [
+      {
+        "round": 1,
+        "focus": "P0 exact reuse reconciliation in parallel with P1 natural pitch, formant, transient timing; target about 20 substantive routes or improvements where eligible."
+      },
+      {
+        "round": 2,
+        "focus": "P1 compound repair and adaptive parameter control; integrate remaining high-value gaps; select optional work only from evidenced demand."
+      },
+      {
+        "round": 3,
+        "focus": "Conditional residual P1/P2, consolidation and usage/optimization; omit if stage exit reached."
+      }
+    ],
+    "planning_increment_range": [
+      34,
+      54
+    ],
+    "stage_size_reference": [
+      202,
+      222
+    ],
+    "note": "34–54 combines six core route slots and 28–48 suggested professional/optional additions. Reused or already-present routes do not necessarily increase the 168 count, so 202–222 is an arithmetic reference only, not a required size, quota, or promised final count."
+  },
+  "effort_guidance_percent": {
+    "high_value_new_algorithms": 30,
+    "actual_use_and_composition": 40,
+    "effect_and_performance": 20,
+    "experience": 10
+  },
+  "batch_contract": {
+    "before": [
+      "Query experience/experience_successor.py and candidate catalog; check 97 use families, known negative results and existing historical implementations.",
+      "Select actual gap, expected benefit, matched controls, rights and bounded scope. Verify external version/license/runtime for mature routes before relying on them."
+    ],
+    "delivery": [
+      "Callable source or exact inherited implementation binding, input/output/coordinate and parameter constraints, test command, positive and negative witness, baseline/comparator, measured cost where relevant, dependencies, alternative routes, composition boundary, experience and source receipts.",
+      "Update CAPABILITIES and ASSOCIATIONS for eligible new offline candidates, record distinct-route disposition and actual counts. Preserve historical baseline/evidence and prior EXP ledger.",
+      "Perform meaningful combination/use experiment with matched comparator, separate length, alignment, support, quality and runtime; test affected paths and record actual results. Natural audio only with current supported admission."
+    ],
+    "after": [
+      "Record actual commit/tree, test outcomes, omissions, failed runs and restrictions in #402; update EX only for meaningful deltas.",
+      "Do not repeat unchanged evidence or old reviews. CPU by default; GPU only when justified, admitted, and released when done."
+    ],
+    "metrics": [
+      "Required-unit coverage by actual appropriate route",
+      "Distinct two-route target coverage by verified contract and evidence",
+      "Practical processing benefit with matched target and protection",
+      "Actual use receipts and integration scope",
+      "Measured end-to-end or explicitly scoped kernel cost",
+      "Negative outcomes and abstentions"
+    ]
+  },
+  "stage_exit": {
+    "criteria": [
+      "All 22 required units have an actual engineering-callable route or explicit HOLD with missing evidence (HOLD is not success); 15 dual-route targets reconciled, valid distinct routes counted and shortfalls explicit.",
+      "P1 high-value gap review completed or deferred with reason; optional additions need evidenced demand.",
+      "No global algorithm count gate; shift toward use, composition and optimization when substantive additions no longer address actual gaps."
+    ],
+    "formal_boundary": "Does not modify F02/F03/F04/F12/D03/E02/Z01 obligations, four mandatory frontier research lanes, 68 historical gates, quality, execution authority or native DAG activation. Actual DEV/real-song execution requires existing supported admission and exact rights, runner and task claims. No global evaluation gate added."
+  },
+  "experience": {
+    "baseline_head": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+    "successor_head": "ce3556022e1105c3defbd74649264ee652822e3c",
+    "scoped_ex_tasks": "9/9 implemented; natural-song feedback, full equivalence and independent adoption remain open",
+    "incremental": true,
+    "next_consolidation": "Approximately +100 genuine candidates from 168 baseline or substantive admitted use feedback, whichever is meaningful; no artificial delay."
+  },
+  "authority": {
+    "execution_authority": false,
+    "active_dag_mutation": false,
+    "formal_adoption": false,
+    "quality": "NOT_ASSESSED",
+    "no_blocked_operation_workaround": true
+  }
+}
