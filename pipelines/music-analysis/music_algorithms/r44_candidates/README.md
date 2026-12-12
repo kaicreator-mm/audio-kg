@@ -141,3 +141,7 @@ Use-driven pass 5: [guarded local pitch/envelope composition](use_lab/VOCAL-TIMB
 FOCUSED-01 use pass 6: [nonuniform transient timing composition](use_lab/TIMING-EXPERIENCE.md) reuses two DSP routes, adapts each explicit gap and preserves marked cores; includes measured proxy tradeoffs, atomic refusal and scoring-only profile reuse. No new candidate count or actual-source authority.
 
 Use-driven pass 7 integrates timing and local pitch/envelope processing on the exact output clock. See `use_lab/CROSS-STAGE-EXPERIENCE.md` and `use_lab/cross_stage.py`; shared timing prefix, explicit changed-gap observations, and negative coordinate controls. Candidate count remains 248.
+
+## Use pass 8 — causal block-state composition
+
+See `use_lab/BLOCK-EXPERIENCE.md` (inside `use_lab`, `BLOCK-EXPERIENCE.md`). From `use_lab`, `python block_chain.py verify`, `python -m unittest -v test_block_chain test_block_index` and `python block_index.py query continuous-state` replay the bounded generated-fixture work. Carry SOS, compressor envelope and causal IR history across blocks; preserve stage dtype, refuse the whole result on late range failure. This is mono in-memory research composition, not a production streaming/file API or real-source dispatch. No new catalog candidates.

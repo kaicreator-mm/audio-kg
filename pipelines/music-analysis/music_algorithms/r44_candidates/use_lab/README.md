@@ -59,3 +59,7 @@ Run `python quality.py verify` and `python -m unittest -v test_quality` from thi
 ## Use pass 7 — cross-stage timing and local vocal processing
 
 `cross_stage.py run|verify` executes eight generated cross-stage fixtures and an explicit wrong-observation control. Use exact source translation only within copied equal-length gaps; independently supplied output-clock observations are required in changed gaps. Protect the mapped timing cores and validate the final PCM. A timing-only diagnostic rollback is not a selected final artifact. `cross_stage_index.py query output-clock|atomic-protection|shared-timing-prefix` exposes three evidence-bound rules. See [CROSS-STAGE-EXPERIENCE.md](CROSS-STAGE-EXPERIENCE.md). No real-source dispatcher or new candidate IDs.
+
+## Use pass 8 — causal block-state composition
+
+See `use_lab/BLOCK-EXPERIENCE.md` (inside `use_lab`, `BLOCK-EXPERIENCE.md`). From `use_lab`, `python block_chain.py verify`, `python -m unittest -v test_block_chain test_block_index` and `python block_index.py query continuous-state` replay the bounded generated-fixture work. Carry SOS, compressor envelope and causal IR history across blocks; preserve stage dtype, refuse the whole result on late range failure. This is mono in-memory research composition, not a production streaming/file API or real-source dispatch. No new catalog candidates.
