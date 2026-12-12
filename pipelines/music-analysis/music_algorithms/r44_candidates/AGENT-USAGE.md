@@ -140,3 +140,20 @@ print(receipt)
 ```
 
 Compare same-input bypass and same-law absolute-only reference; retain natural-label uncertainty and false-positive witness. No new execution authority.
+
+## P04 explicit-span low-frequency correction (source-free)
+
+Choose `p04.explicit_span_deplosive` only if independently supported event coordinates exist; use a different admitted route if detection is needed. Integer spans are half-open input frame intervals; 512 frames of context, 20–500ms each, at most 32. A false event can cut legitimate bass inside the interval; outside interval PCM identity does not prove natural quality. Local FFT advantage measured for sparse events only.
+
+```python
+# p04_local_deplosive/
+import numpy as np
+from local_deplosive import render
+t = np.arange(96000)/48000
+x = (.2*np.sin(2*np.pi*60*t)+.1*np.sin(2*np.pi*600*t)).astype(np.float32)
+r = render(x, [(24000,48000)], cut_db=12, cutoff_hz=180)
+print(r.status, r.reason)
+assert np.array_equal(x[:24000],r.audio[:24000])
+```
+
+Invalid input raises; `ABSTAIN` rolls back the entire edit, no implicit fallback. Store the interval provenance separately from the render receipt. No actual-use authority.

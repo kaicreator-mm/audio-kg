@@ -35,3 +35,5 @@ Batch 05 adds `p01/context_notes.py`: explicit-span Viterbi note assignment with
 Batch 06 adds `p02_reference_timbre/`: stationary reference-conditioned harmonic envelope correction with explicitly supplied source/reference F0, bounded gain and mixed-local-timbre negative witness. Eleven isolated prototypes; no active ACU qualification.
 
 Batch 07 adds `p04_relative_deess/`: relative-energy split-band de-essing with absolute-only paired control and sustained high-tone false positive. Twelve isolated prototypes; not active ACUs.
+
+Batch 08 adds `p04_local_deplosive/`: explicit-span low-frequency correction with sparse local convolution, same-law computational baseline and wrong-span bass attenuation negative. Thirteen isolated prototypes; no active ACU qualification.

@@ -462,6 +462,36 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p04.explicit_span_deplosive",
+      "unit": "vocal.deplosive",
+      "lane": "P04",
+      "folder": "p04_local_deplosive",
+      "source": "p04_local_deplosive/local_deplosive.py",
+      "source_sha256": "c43752677a95119b694df3e499f22b3f041376cabf9604bcb0a738d834c58c0d",
+      "python_entrypoint": "local_deplosive.render",
+      "parameter_bounds": {
+        "spans": "0–32 sorted nonoverlapping integer [start,end) frame pairs, 960–24000 frames, >=512 frame boundary context",
+        "cut_db": [
+          0,
+          18
+        ],
+        "cutoff_hz": [
+          120,
+          220
+        ]
+      },
+      "input": "normalized mono float32 48k; 4096–480000 frames",
+      "output_geometry": "same frames; exact outside-span samples; identity/ABSTAIN exact input copy",
+      "comparator": "local same-law full-buffer FFT and global cut; no historical C01 replay",
+      "synthetic_observation": "6/6 exact outside span; target cut 11.42–12.00dB; protected 600Hz max .000057dB; sparse FFT optimization ~14.8x",
+      "limitations": "Caller must supply valid event intervals; incorrect span attenuates legitimate bass 11.995dB; centered support 512 frames; not phonetic detection, causal/streaming, stereo, truepeak or natural quality qualified.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p04_local_deplosive/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }
