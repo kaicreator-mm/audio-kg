@@ -1780,6 +1780,157 @@
       "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
       "quality": "NOT_ASSESSED",
       "execution_authority": false
+    },
+    {
+      "id": "p01.note_run_proposals",
+      "unit": "vocal.pitch.observe",
+      "lane": "P01",
+      "folder": "p01_p05_workflow",
+      "source": "p01_p05_workflow/workflow.py",
+      "source_sha256": "c13f05eedcae26f79fa0dfa72b9136e810340a2597b9a57a695444f8ddae56a6",
+      "python_entrypoint": "workflow.note_runs",
+      "parameter_bounds": {
+        "hop": [
+          120,
+          960
+        ],
+        "min_frames": [
+          2,
+          20
+        ],
+        "tolerance_cents": [
+          25,
+          50
+        ],
+        "observations": "len(x)//hop aligned F0 and confidence, confidence >= .8"
+      },
+      "input": "finite normalized mono float32 48k .25–10s; explicit reference/observations where required",
+      "output_geometry": "exact source copy; OBSERVED spans in input frames",
+      "comparator": "explicit generator known note run geometry",
+      "synthetic_observation": "two runs separated by gap, exact PCM",
+      "limitations": "Caller F0, octave errors propagate; not score truth, short or off-grid runs unassigned.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_workflow/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p02.reference_octave_shape",
+      "unit": "vocal.timbre.restore",
+      "lane": "P02",
+      "folder": "p01_p05_workflow",
+      "source": "p01_p05_workflow/workflow.py",
+      "source_sha256": "c13f05eedcae26f79fa0dfa72b9136e810340a2597b9a57a695444f8ddae56a6",
+      "python_entrypoint": "workflow.reference_band_match",
+      "parameter_bounds": {
+        "max_db": [
+          0,
+          9
+        ],
+        "strength": [
+          0,
+          1
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; explicit reference/observations where required",
+      "output_geometry": "same length; exact identity/abstain copy",
+      "comparator": "same-input bypass on filtered-noise proxy",
+      "synthetic_observation": "3 pairs shape RMSE 2.798–2.806 to .498–.506dB",
+      "limitations": "Broad global spectral shape only; wrong reference, sparse band refusal, phase/ringing; no natural formant truth.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_workflow/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p03.explicit_varispeed_map",
+      "unit": "vocal.timing.edit",
+      "lane": "P03",
+      "folder": "p01_p05_workflow",
+      "source": "p01_p05_workflow/workflow.py",
+      "source_sha256": "c13f05eedcae26f79fa0dfa72b9136e810340a2597b9a57a695444f8ddae56a6",
+      "python_entrypoint": "workflow.varispeed_map",
+      "parameter_bounds": {
+        "anchors": "2–32 integer output,input pairs monotone endpoints 0 and n-1",
+        "slopes": [
+          0.8,
+          1.25
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; explicit reference/observations where required",
+      "output_geometry": "same length; explicit output-to-input map; refusal exact copy",
+      "comparator": "generator expected local frequencies and bypass",
+      "synthetic_observation": "3 tones exact length, local frequency follows speed",
+      "limitations": "NOT pitch preserving, whole-span lowpass and interpolation coloration; no PCM preservation; remap metadata.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_workflow/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p04.dual_rms_transient_shape",
+      "unit": "vocal.dynamics.transient",
+      "lane": "P04",
+      "folder": "p01_p05_workflow",
+      "source": "p01_p05_workflow/workflow.py",
+      "source_sha256": "c13f05eedcae26f79fa0dfa72b9136e810340a2597b9a57a695444f8ddae56a6",
+      "python_entrypoint": "workflow.transient_shape",
+      "parameter_bounds": {
+        "amount_db": [
+          -12,
+          12
+        ],
+        "fast_ms": [
+          1,
+          5
+        ],
+        "slow_ms": [
+          20,
+          100
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; explicit reference/observations where required",
+      "output_geometry": "same length; neutral/overflow exact copy",
+      "comparator": "same-input bypass on tone onset",
+      "synthetic_observation": "3 cuts 4.42–4.46dB, steady RMS up to .126dB change",
+      "limitations": "Wanted attacks also affected, zero-state bias, not onset classifier or limiter; boost may refuse.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_workflow/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "p05.reference_spectral_subtraction",
+      "unit": "audio.denoise",
+      "lane": "P05",
+      "folder": "p01_p05_workflow",
+      "source": "p01_p05_workflow/workflow.py",
+      "source_sha256": "c13f05eedcae26f79fa0dfa72b9136e810340a2597b9a57a695444f8ddae56a6",
+      "python_entrypoint": "workflow.spectral_subtract",
+      "parameter_bounds": {
+        "oversubtraction": [
+          0,
+          3
+        ],
+        "floor_db": [
+          -36,
+          -6
+        ]
+      },
+      "input": "finite normalized mono float32 48k .25–10s; explicit reference/observations where required",
+      "output_geometry": "same length; neutral/refusal exact copy",
+      "comparator": "same-input corrupted bypass; profile kernel scipy STFT",
+      "synthetic_observation": "3 tone+noise pairs error improves 7.30–7.40dB",
+      "limitations": "Explicit stationary noise-only reference required; contaminated reference harms wanted audio; mixture STFT whole-span, no real audio claim.",
+      "receipt": "https://github.com/kaicreator-mm/audio-kg/pull/480",
+      "evidence": "p01_p05_workflow/evidence.json",
+      "status": "OFFLINE_PROTOTYPE_SYNTHETIC_ONLY",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
     }
   ]
 }

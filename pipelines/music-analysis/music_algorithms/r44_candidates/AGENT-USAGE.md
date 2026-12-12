@@ -287,3 +287,20 @@ For every candidate, run `python candidate_catalog.py related <id>` before const
 ### Batch 20: periodicity, onset proposals and utility processing
 
 From `p01_p05_utilities/`, use `pitch_track(x)` and `onset_flux(x)` only as read-only acoustic evidence (unchanged PCM), not note truth or edit authorization. Offset proposals and octave ambiguities remain. `downward_expand(x, threshold_db=-30, ratio=2)` attenuates quiet wanted signals too; `stereo_width(stereo, width=1.5)` requires (frames,2) and refuses range overflow; width 0 can remove wanted side content. `multisine_gap(x,(12000,12300),[440,730])` requires independently supported explicit gap and frequencies; wrong context refuses, hidden changes cannot be reconstructed. All require normalized 48k float32 and .25–10s. Check `status`, `reason`, `detail`, source and output support; use `candidate_catalog.py related <id>` for exact signature, test, evidence and composition constraints. See `p01_p05_utilities/test_utilities.py` for executable synthetic examples and composition test. No actual-use authority or natural quality qualification.
+
+## Batch 21: workflow complements (synthetic only)
+
+Use `p01_p05_workflow/workflow.py` from its folder. `note_runs(x,hz,confidence,hop=480,min_frames=5,tolerance_cents=40)` accepts caller-owned aligned pitch observations, returns read-only equal-tempered spans (not score truth). `reference_band_match(x,reference,max_db=6,strength=1)` matches relative octave-band shape, not individual formants or phase. `varispeed_map(x,[(0,0),(24000,28799),(47999,47999)])` for 48000 frames uses explicit output-to-input coordinates; **changes pitch** and filters the whole span, not anchor PCM preservation. `transient_shape(x,amount_db=-6,fast_ms=2,slow_ms=40)` alters wanted attacks too and can change settled level; no limiter. `spectral_subtract(x,noise,oversubtraction=1.5,floor_db=-24)` needs a supported stationary noise-only reference. A contaminated reference suppresses wanted audio. Check status, reason, detail and support before chaining; no authority from observations. Example (source-free):
+
+```python
+import numpy as np
+from workflow import spectral_subtract, transient_shape
+x = (.2*np.sin(2*np.pi*440*np.arange(48000)/48000)).astype(np.float32)
+n = np.random.default_rng(3).normal(0,.05,len(x)).astype(np.float32)
+a = spectral_subtract(x+n,n)
+if a.status == 'RENDERED':
+    b = transient_shape(a.audio,-3)
+    print(a.status,b.status,len(b.audio))
+```
+
+Refer to `candidate_catalog.py related <id>` and `p01_p05_workflow/EXPERIENCE.md`. The same-folder composition is verified on synthetic truth, not real music. Measure final output independently after gain or clock edits; no new admission.
