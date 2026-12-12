@@ -1,0 +1,3900 @@
+{
+  "format": "audio-kg-r44-focused01-closeout/1",
+  "status": "IMPLEMENTER_RESEARCH_HANDOFF_READY_FOR_INDEPENDENT_REVIEW_NOT_FORMAL_CLOSE",
+  "source": {
+    "head": "2edaee820caabe0cf5257f16d7880291242b602b",
+    "tree": "24e6bfe5be5ab6a40bb3919d44618cacd53961dc",
+    "pr": 480,
+    "design_pr": 479,
+    "design_head": "5e1851d3a5d43b3c81dbd7e8a905f131fcb5db69",
+    "plan_blob": "28f2abd12d1cb6be28a526a94a42317beabc3e01"
+  },
+  "counts": {
+    "baseline": 168,
+    "added": 80,
+    "candidates": 248,
+    "associations": 248,
+    "fresh_representative_tests": 248,
+    "unique_test_commands": 248,
+    "folders": 37,
+    "use_passes": 10,
+    "generated_primary_scenarios": 75,
+    "required_units": 22,
+    "raw_covered_units": 19,
+    "dual_targets": 15,
+    "raw_dual_covered": 12,
+    "selected_shortlist_routes": 31
+  },
+  "fresh_smoke": [
+    {
+      "batch": 1,
+      "passed": 11,
+      "exit": 0,
+      "sha256": "c907e28df83dd12f28c4e66235a1435cd712aa118e58e649c88d9476e6270aff"
+    },
+    {
+      "batch": 2,
+      "passed": 7,
+      "exit": 0,
+      "sha256": "2b1dd4768525cf70af286b2bd3d8dd8ec6d7925c4d3e79220cf59c08f14a1446"
+    },
+    {
+      "batch": 3,
+      "passed": 35,
+      "exit": 0,
+      "sha256": "10ba9f44f5eaa5f7a1a1c14e02e1bd788bd6231b5bbe4ca3e1d997b0a9da24c6"
+    },
+    {
+      "batch": 4,
+      "passed": 35,
+      "exit": 0,
+      "sha256": "0189c613ae9e32c77a0ec6dabfc9c381020a15fe623499497cbfc8dba71acb5f"
+    },
+    {
+      "batch": 5,
+      "passed": 120,
+      "exit": 0,
+      "sha256": "3cbd27d1c324db66cdd0e27f28d11d1d890a4ce3e6dbe7b98d938846b945223e"
+    },
+    {
+      "batch": 6,
+      "passed": 40,
+      "exit": 0,
+      "sha256": "bbf862f30f2b95bb0b782cdd93e64c958f020413067d2f8df1cb60cfcfd9a02a"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "gpu": 0
+  },
+  "unit_reconciliation": [
+    {
+      "unit": "vocal.pitch.shift",
+      "target_distinct_routes": 2,
+      "raw_candidates": 6,
+      "candidate_ids": [
+        "p01.explicit_epoch_resynthesis",
+        "p01.ffmpeg_pitch",
+        "p01.harmonic_fit_pitch",
+        "p01.periodic_granular_pitch",
+        "p01.rubberband_pitch",
+        "p01.spectral_pitch_shift"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p01.spectral_pitch_shift",
+          "source": {
+            "path": "p01/pitch.py",
+            "sha256": "fea4f15dbbb7cf2444abcfc80f9aee338d8c409d7087141ecc953e1883cfd247"
+          },
+          "test": "test_pitch.Pitch.test_signed_pitch",
+          "cwd": "p01",
+          "fresh_smoke_batch": 1,
+          "limitations": "Not formant- or transient-safe; impulse displacement +253/-102 frames; ratio resolution or support/range abstention."
+        },
+        {
+          "id": "p01.periodic_granular_pitch",
+          "source": {
+            "path": "p01_p04_events/events.py",
+            "sha256": "d775c475b22c38107cceede6b8f9f7498967cf3415422d463c9f3fbb988f4233"
+          },
+          "test": "test_events.Tests.test_pitch",
+          "cwd": "p01_p04_events",
+          "fresh_smoke_batch": 3,
+          "limitations": "Fixed stationary F0; not inferred epochs or formant/seam guarantee; related to historic PSOLA."
+        }
+      ],
+      "mechanism_or_gap": "spectral phase-vocoder/resampling versus explicit stationary-period granular overlap",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.pitch.correct",
+      "target_distinct_routes": 2,
+      "raw_candidates": 4,
+      "candidate_ids": [
+        "p01.chirp_correct",
+        "p01.context_note_correction",
+        "p01.explicit_contour_correct",
+        "p01.observed_key_correction"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p01.context_note_correction",
+          "source": {
+            "path": "p01/context_notes.py",
+            "sha256": "43bd2f81b7926a3b97e81da49204cda77c037aec4ce51c69e1b5731764841a8d"
+          },
+          "test": "test_context_notes.ContextTests.test_render_exact_geometry_and_no_mutation",
+          "cwd": "p01",
+          "fresh_smoke_batch": 1,
+          "limitations": "Explicit caller observations and allowed notes only, no F0 detection or segmentation. Short true notes may be suppressed; 20ms fade and per-span spectral route do not guarantee audible seams, formants or natural expression."
+        },
+        {
+          "id": "p01.explicit_contour_correct",
+          "source": {
+            "path": "p01_p05_alignment/alignment.py",
+            "sha256": "fa6f39f68f7637be26d37f49fa9b7775d8650ebbedfe821d0e26e03c2028e22b"
+          },
+          "test": "test_alignment.Tests.test_contour",
+          "cwd": "p01_p05_alignment",
+          "fresh_smoke_batch": 3,
+          "limitations": "Explicit mono narrowband target only; Hilbert IF and envelope guard are heuristic; harmonic/noise refusal, tail phase blend; not F0 or note inference."
+        }
+      ],
+      "mechanism_or_gap": "context Viterbi target + per-span spectral render versus explicit Hilbert IF target correction; input contracts differ",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.pitch.expression",
+      "target_distinct_routes": 2,
+      "raw_candidates": 2,
+      "candidate_ids": [
+        "p01.harmonic_expression",
+        "p01.hilbert_expression"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p01.hilbert_expression",
+          "source": {
+            "path": "p01/pitch.py",
+            "sha256": "fea4f15dbbb7cf2444abcfc80f9aee338d8c409d7087141ecc953e1883cfd247"
+          },
+          "test": "test_pitch.Pitch.test_signed_expression",
+          "cwd": "p01",
+          "fresh_smoke_batch": 1,
+          "limitations": "Monocomponent ONLY; rejects harmonic-rich/noisy signals. Not general vocal expression or arbitrary vibrato removal."
+        },
+        {
+          "id": "p01.harmonic_expression",
+          "source": {
+            "path": "p01_p04_diverse/diverse.py",
+            "sha256": "6cb85323d5410f492092c4b38749700bcd97bf295073b62b79e1b09c21bde432"
+          },
+          "test": "test_diverse.Tests.test_harmonics",
+          "cwd": "p01_p04_diverse",
+          "fresh_smoke_batch": 3,
+          "limitations": "Explicit stationary F0, 1–10s active; residual guard, not arbitrary singing modulation or F0 inference."
+        }
+      ],
+      "mechanism_or_gap": "analytic single-component phase modulation versus explicit harmonic model resynthesis; different domains",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.formant.control",
+      "target_distinct_routes": 2,
+      "raw_candidates": 3,
+      "candidate_ids": [
+        "p02.cepstral_envelope",
+        "p02.lpc_formant_warp",
+        "p02.pole_bandwidth"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p02.cepstral_envelope",
+          "source": {
+            "path": "p02_p03/algorithms.py",
+            "sha256": "0d129fec755ba926411e680993cd942db186b67ea4ca1614b727a307dc15f7a7"
+          },
+          "test": "test_algorithms.Test.test_formant_direction",
+          "cwd": "p02_p03",
+          "fresh_smoke_batch": 1,
+          "limitations": "Global envelope warp; centroid proxy is not F1 truth, no natural voice/phoneme qualification; periodicity guard is heuristic."
+        },
+        {
+          "id": "p02.lpc_formant_warp",
+          "source": {
+            "path": "p01_p04_diverse/diverse.py",
+            "sha256": "6cb85323d5410f492092c4b38749700bcd97bf295073b62b79e1b09c21bde432"
+          },
+          "test": "test_diverse.Tests.test_lpc_harmonic",
+          "cwd": "p01_p04_diverse",
+          "fresh_smoke_batch": 3,
+          "limitations": "Not individual formant truth; global noncausal EQ, stationary periodicity and stability guards."
+        }
+      ],
+      "mechanism_or_gap": "cepstral envelope warp versus LPC envelope warp; no independently known natural formants",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.timbre.restore",
+      "target_distinct_routes": 2,
+      "raw_candidates": 11,
+      "candidate_ids": [
+        "p02.aligned_local_timbre",
+        "p02.cepstral_reference_match",
+        "p02.harmonic_filter_compensation",
+        "p02.lpc_residual_recolor",
+        "p02.minimum_phase_reference",
+        "p02.reference_harmonic_timbre",
+        "p02.reference_lpc_transfer",
+        "p02.reference_octave_shape",
+        "p02.reference_spectral_tilt",
+        "p02.smoothed_reference_eq",
+        "p02.varying_ar_recolor"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p02.reference_harmonic_timbre",
+          "source": {
+            "path": "p02_reference_timbre/reference_timbre.py",
+            "sha256": "f7b71f9657a66ff7de2bb68388f578fca04a2af757a3b067e6eb13e1f67bee2c"
+          },
+          "test": "test_reference_timbre.Tests.test_restore_same_f0",
+          "cwd": "p02_reference_timbre",
+          "fresh_smoke_batch": 2,
+          "limitations": "Caller F0 and reference rights/phonetic compatibility required; mixed local timbre negative; gain cap residual; no voice identity, causality, truepeak, listening, actual DEV or cancellation qualification."
+        },
+        {
+          "id": "p02.reference_lpc_transfer",
+          "source": {
+            "path": "p02_lpc_transfer/lpc_transfer.py",
+            "sha256": "42033a4b2f3b807748b647eca279f6abdffc349a7100bfcfccf316913e5accb5"
+          },
+          "test": "test_lpc_transfer.TransferTests.test_improvement",
+          "cwd": "p02_lpc_transfer",
+          "fresh_smoke_batch": 2,
+          "limitations": "Global all-pole model, stochastic synthetic evidence not natural voice; already-matched mixed half worsens; gain cap residual, noncausal spectral filtering"
+        }
+      ],
+      "mechanism_or_gap": "reference harmonic gains versus all-pole envelope transfer; supplied reference validity required",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.timing.edit",
+      "target_distinct_routes": 2,
+      "raw_candidates": 16,
+      "candidate_ids": [
+        "p03.causal_allpass_delay",
+        "p03.clock_drift_resample",
+        "p03.correlation_crossfade",
+        "p03.crossfade_remove",
+        "p03.cubic_fractional_delay",
+        "p03.explicit_varispeed_map",
+        "p03.ffmpeg_tempo",
+        "p03.fixed_ola_stretch",
+        "p03.fractional_delay",
+        "p03.gcc_phat_align",
+        "p03.insert_pause",
+        "p03.locked_phase_vocoder",
+        "p03.phase_slope_align",
+        "p03.phase_vocoder",
+        "p03.redistribute_exact_silence",
+        "p03.rubberband_tempo"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p03.phase_vocoder",
+          "source": {
+            "path": "p02_p03/algorithms.py",
+            "sha256": "0d129fec755ba926411e680993cd942db186b67ea4ca1614b727a307dc15f7a7"
+          },
+          "test": "test_algorithms.Test.test_stretch_pitch_length",
+          "cwd": "p02_p03",
+          "fresh_smoke_batch": 1,
+          "limitations": "Not transient-aware or multi-anchor; +256/-112 frame impulse offsets."
+        },
+        {
+          "id": "p03.ffmpeg_tempo",
+          "source": {
+            "path": "p01_p05_mature/mature.py",
+            "sha256": "a4d47bc5c1f38ff6f90d16b8c5a5fdb5e7684e078110cd883ce377244f73bb19"
+          },
+          "test": "test_mature.Tests.test_tempo",
+          "cwd": "p01_p05_mature",
+          "fresh_smoke_batch": 5,
+          "limitations": "Not anchor-preserving, tail correction changes content; version pin not build hash."
+        }
+      ],
+      "mechanism_or_gap": "phase vocoder versus FFmpeg atempo time-domain implementation; no anchor guarantee",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.timing.transient",
+      "target_distinct_routes": 1,
+      "raw_candidates": 5,
+      "candidate_ids": [
+        "p03.anchored_phase_vocoder",
+        "p03.anchored_wsola",
+        "p03.lag_join",
+        "p03.transient_move",
+        "p03.transient_reset_pv"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p03.anchored_wsola",
+          "source": {
+            "path": "p03_anchored_wsola/anchored_wsola.py",
+            "sha256": "33603d51c93322a4c6cf5112f495d2ed20e6830302f5aecac6b0ffb4df4df09d"
+          },
+          "test": "test_anchored_wsola.WsolaTests.test_anchor",
+          "cwd": "p03_anchored_wsola",
+          "fresh_smoke_batch": 2,
+          "limitations": "Explicit anchors only, near-seam discontinuity and unsupported gap refusal; no automatic detector, transient quality or actual DEV"
+        }
+      ],
+      "mechanism_or_gap": "explicit protected core/anchor WSOLA; not transient inference",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.eq.parametric",
+      "target_distinct_routes": 2,
+      "raw_candidates": 5,
+      "candidate_ids": [
+        "p04.biquad_peaking",
+        "p04.butter_pass",
+        "p04.linear_phase_fir_eq",
+        "p04.linkwitz_riley_equalize",
+        "p04.minimum_phase_eq"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p04.linear_phase_fir_eq",
+          "source": {
+            "path": "p04_fir_eq/r44_fir_eq.py",
+            "sha256": "a53c187028e63de78be912fd8bffa49435138d5fa59931cff7dfa43eb5b2464b"
+          },
+          "test": "test_r44_fir_eq.FIRTests.test_peaking_gain_cut_and_boost",
+          "cwd": "p04_fir_eq",
+          "fresh_smoke_batch": 1,
+          "limitations": "Pre-ringing, reflection boundary context 2048 frames, response mismatch >.5 dB abstains, range guard is not true peak."
+        },
+        {
+          "id": "p04.biquad_peaking",
+          "source": {
+            "path": "p01_p05_mature/mature.py",
+            "sha256": "a4d47bc5c1f38ff6f90d16b8c5a5fdb5e7684e078110cd883ce377244f73bb19"
+          },
+          "test": "test_mature.Tests.test_biquad",
+          "cwd": "p01_p05_mature",
+          "fresh_smoke_batch": 5,
+          "limitations": "Causal phase/startup, off-center response, no latency compensation."
+        }
+      ],
+      "mechanism_or_gap": "linear-phase FIR versus causal IIR peaking",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.eq.dynamic",
+      "target_distinct_routes": 2,
+      "raw_candidates": 4,
+      "candidate_ids": [
+        "p04.causal_dynamic_eq",
+        "p04.multiband_sidechain_duck",
+        "p04.resonance_suppress",
+        "p04.spectral_dynamic_eq"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p04.spectral_dynamic_eq",
+          "source": {
+            "path": "p04_spectral_dynamic_eq/spectral_dynamic_eq.py",
+            "sha256": "52479de629987d0db2440fd91c0cd994399056e939b1f92d90bf059f086ee3fa"
+          },
+          "test": "test_spectral_dynamic_eq.TestDynamicEQ.test_gain_law",
+          "cwd": "p04_spectral_dynamic_eq",
+          "fresh_smoke_batch": 1,
+          "limitations": "Centered noncausal WOLA: near-onset pre-attenuation -3.9406 dB, recovery attenuation; no stereo, natural phonetic, truepeak, streaming or cancellation qualification."
+        },
+        {
+          "id": "p04.causal_dynamic_eq",
+          "source": {
+            "path": "p01_p04_diverse/diverse.py",
+            "sha256": "6cb85323d5410f492092c4b38749700bcd97bf295073b62b79e1b09c21bde432"
+          },
+          "test": "test_diverse.Tests.test_dynamic_target",
+          "cwd": "p01_p04_diverse",
+          "fresh_smoke_batch": 3,
+          "limitations": "Adjacent band gain +.13734 dB observed; no samplewise attenuation, streaming state, truepeak or natural quality guarantee."
+        }
+      ],
+      "mechanism_or_gap": "centered spectral WOLA versus causal band-selective dynamic processing",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.dynamics.compress",
+      "target_distinct_routes": 2,
+      "raw_candidates": 12,
+      "candidate_ids": [
+        "p04.calibrated_transfer",
+        "p04.external_sidechain_duck",
+        "p04.feedback_compress",
+        "p04.highpass_sidechain_compress",
+        "p04.mid_side_block_compress",
+        "p04.multiband_rms",
+        "p04.parallel_rms_compress",
+        "p04.quantile_dynamics_match",
+        "p04.rms_lookahead_compress",
+        "p04.sample_envelope_compress",
+        "p04.sliding_peak_compressor",
+        "p04.upward_rms_compress"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p04.sliding_peak_compressor",
+          "source": {
+            "path": "p04_peak_compressor/r44_peak_compressor.py",
+            "sha256": "ebe12d8143bab324cf25b7d8fd77b6b2f7959a22138373d912953fb99305b836"
+          },
+          "test": "test_r44_peak_compressor.PeakTests.test_static_hard_knee",
+          "cwd": "p04_peak_compressor",
+          "fresh_smoke_batch": 1,
+          "limitations": "No lookahead or makeup; recovery attenuation/pumping; not a limiter; fresh state each call; 60s stereo cost unmeasured."
+        },
+        {
+          "id": "p04.multiband_rms",
+          "source": {
+            "path": "p04_multiband/multiband.py",
+            "sha256": "df1405239cca17d6ff600806605829672cbdb1a6c7365298d3f648fbc63d2e92"
+          },
+          "test": "test_multiband.Tests.test_selective",
+          "cwd": "p04_multiband",
+          "fresh_smoke_batch": 1,
+          "limitations": "Centered FIR context 512 frames; measured pre-onset peak .04628, crossover leakage; no causal/streaming, truepeak, listening or actual DEV qualification; stereo link tested, 10s stereo resource cost not measured."
+        }
+      ],
+      "mechanism_or_gap": "sliding peak wideband versus RMS multiband",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.dynamics.deess",
+      "target_distinct_routes": 2,
+      "raw_candidates": 3,
+      "candidate_ids": [
+        "p04.ffmpeg_deess",
+        "p04.noise_deess",
+        "p04.relative_energy_deess"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p04.relative_energy_deess",
+          "source": {
+            "path": "p04_relative_deess/relative_deess.py",
+            "sha256": "d55d124e25dea901d8c4a0754511005ac4fd301fdce7dcc9bc64f8836de3fc62"
+          },
+          "test": "test_relative_deess.RelativeDeessTests.test_target_and_protected",
+          "cwd": "p04_relative_deess",
+          "fresh_smoke_batch": 2,
+          "limitations": "Not phonetic detection; sustained high tone false positive -12 dB; centered 256-frame context, recovery residual; no stereo/streaming/truepeak/natural quality or actual DEV qualification."
+        },
+        {
+          "id": "p04.ffmpeg_deess",
+          "source": {
+            "path": "p01_p05_library/library.py",
+            "sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845"
+          },
+          "test": "test_library.LibraryTests.test_deess",
+          "cwd": "p01_p05_library",
+          "fresh_smoke_batch": 5,
+          "limitations": "Normalized filter controls, not Hz; whole-span action, normal treble and lower band affected."
+        }
+      ],
+      "mechanism_or_gap": "relative-band energy detector versus external FFmpeg deesser; no phonetic discrimination proof",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "audio.limit.truepeak",
+      "target_distinct_routes": 1,
+      "raw_candidates": 3,
+      "candidate_ids": [
+        "p04.block_truepeak",
+        "p04.oversampled_domain_limit",
+        "p04.uniform_peak_headroom"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p04.oversampled_domain_limit",
+          "source": {
+            "path": "p04_production/production.py",
+            "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+          },
+          "test": "test_production.Tests.test_oversampled_domain_limit",
+          "cwd": "p04_production",
+          "fresh_smoke_batch": 6,
+          "limitations": "4x processing then decimation, 8x guard and separate 16x test; not certified truepeak, possible refusal."
+        }
+      ],
+      "mechanism_or_gap": "oversampled domain limiter; finite-grid evidence only, not certified true peak",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.deplosive",
+      "target_distinct_routes": 1,
+      "raw_candidates": 2,
+      "candidate_ids": [
+        "p04.explicit_span_deplosive",
+        "p04.transient_low_cut"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p04.explicit_span_deplosive",
+          "source": {
+            "path": "p04_local_deplosive/local_deplosive.py",
+            "sha256": "c43752677a95119b694df3e499f22b3f041376cabf9604bcb0a738d834c58c0d"
+          },
+          "test": "test_local_deplosive.Tests.test_target",
+          "cwd": "p04_local_deplosive",
+          "fresh_smoke_batch": 2,
+          "limitations": "Caller must supply valid event intervals; incorrect span attenuates legitimate bass 11.995dB; centered support 512 frames; not phonetic detection, causal/streaming, stereo, truepeak or natural quality qualified."
+        }
+      ],
+      "mechanism_or_gap": "explicit span suppression; labels must be provided",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.breath.control",
+      "target_distinct_routes": 1,
+      "raw_candidates": 2,
+      "candidate_ids": [
+        "p04.explicit_breath_target",
+        "p04.noise_breath_control"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p04.explicit_breath_target",
+          "source": {
+            "path": "p04_breath_target/breath_target.py",
+            "sha256": "57337fbe3e8f58e84b780b50dbf17b464cf78ecea96555cbbcc24d0507e8e9eb"
+          },
+          "test": "test_breath_target.TestBreath.test_target",
+          "cwd": "p04_breath_target",
+          "fresh_smoke_batch": 2,
+          "limitations": "Explicit spans only; pooled central RMS is not isolated breath or LUFS. Incorrect labels suppress desired signal. No natural quality, streaming, cancellation or actual DEV qualification."
+        }
+      ],
+      "mechanism_or_gap": "explicit breath event gain; no semantic breath detection",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "audio.defect.detect",
+      "target_distinct_routes": 1,
+      "raw_candidates": 8,
+      "candidate_ids": [
+        "p05.click_innovations",
+        "p05.compound_defect_evidence",
+        "p05.dropout_runs",
+        "p05.hampel_evidence",
+        "p05.plateau_evidence",
+        "p05.rail_asymmetry",
+        "p05.reference_coherence",
+        "p05.stereo_glitch_coincidence"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p05.compound_defect_evidence",
+          "source": {
+            "path": "p01_p05_focused/focused.py",
+            "sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3"
+          },
+          "test": "test_focused.FocusedTests.test_compound_defect_evidence",
+          "cwd": "p01_p05_focused",
+          "fresh_smoke_batch": 5,
+          "limitations": "Read-only union of acoustic proposals; intentional silence/attack misclassification."
+        }
+      ],
+      "mechanism_or_gap": "read-only proposals, not validated defect classifier",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "audio.denoise",
+      "target_distinct_routes": 2,
+      "raw_candidates": 27,
+      "candidate_ids": [
+        "p05.calibrated_fir_cancel",
+        "p05.calibrated_piecewise_baseline",
+        "p05.cycle_spun_haar",
+        "p05.damped_ring_remove",
+        "p05.dc_block",
+        "p05.decision_directed_wiener",
+        "p05.fft_noise_reduce",
+        "p05.frequency_median_suppress",
+        "p05.haar_reference_shrink",
+        "p05.harmonic_hum_projection",
+        "p05.kalman_smooth",
+        "p05.known_narrowband_notch",
+        "p05.local_hum_projection",
+        "p05.local_polynomial_smooth",
+        "p05.lower_quantile_denoise",
+        "p05.nlms_cancel",
+        "p05.noise_profile_gate",
+        "p05.nonlocal_noise_reduce",
+        "p05.protected_spectral_subtract",
+        "p05.reference_spectral_subtraction",
+        "p05.reference_wiener",
+        "p05.robust_baseline",
+        "p05.stereo_covariance_denoise",
+        "p05.sure_dct_denoise",
+        "p05.temporal_median_spectral",
+        "p05.tracked_narrowband",
+        "p05.wavelet_noise_reduce"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p05.reference_wiener",
+          "source": {
+            "path": "p05_repair/repair.py",
+            "sha256": "560bb2e34306f67b7779f9d01786e4285c2fe5c5983bda80aed1603cae12c9a8"
+          },
+          "test": "test_repair.Tests.test_wiener_improvement",
+          "cwd": "p05_repair",
+          "fresh_smoke_batch": 3,
+          "limitations": "Contaminated reference harms clean tone; no blind denoise, stationarity/provenance required."
+        },
+        {
+          "id": "p05.haar_reference_shrink",
+          "source": {
+            "path": "p01_p05_adaptive/adaptive.py",
+            "sha256": "9dc13dff810637b0cf519eeccc994a11ad22c64db52fec6a62b9c523b589c0b8"
+          },
+          "test": "test_adaptive.Tests.test_wavelet",
+          "cwd": "p01_p05_adaptive",
+          "fresh_smoke_batch": 4,
+          "limitations": "Noise reference contamination harms wanted content; shift variant; not speech separation."
+        }
+      ],
+      "mechanism_or_gap": "reference spectral Wiener versus Haar shrinkage; reference contamination hazard",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "audio.declip",
+      "target_distinct_routes": 1,
+      "raw_candidates": 5,
+      "candidate_ids": [
+        "p05.ffmpeg_declip",
+        "p05.inverse_softclip",
+        "p05.local_quadratic_declip",
+        "p05.projected_declip",
+        "p05.shoulder_hermite_declip"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p05.projected_declip",
+          "source": {
+            "path": "p05_repair/repair.py",
+            "sha256": "560bb2e34306f67b7779f9d01786e4285c2fe5c5983bda80aed1603cae12c9a8"
+          },
+          "test": "test_repair.Tests.test_declip",
+          "cwd": "p05_repair",
+          "fresh_smoke_batch": 3,
+          "limitations": "Caller-known clipping ceiling and bandlimit; >30% mask or run >128 refuses; periodic FFT boundary; no wideband guarantee."
+        }
+      ],
+      "mechanism_or_gap": "bounded bandlimited projection with known clipping ceiling",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "audio.declick",
+      "target_distinct_routes": 1,
+      "raw_candidates": 8,
+      "candidate_ids": [
+        "p05.bidirectional_ar_declick",
+        "p05.explicit_median_click",
+        "p05.ffmpeg_declick",
+        "p05.hermite_declick",
+        "p05.pchip_gap",
+        "p05.repeated_donor_gap",
+        "p05.robust_poly_gap",
+        "p05.template_click_remove"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p05.bidirectional_ar_declick",
+          "source": {
+            "path": "p05_repair/repair.py",
+            "sha256": "560bb2e34306f67b7779f9d01786e4285c2fe5c5983bda80aed1603cae12c9a8"
+          },
+          "test": "test_repair.Tests.test_ar",
+          "cwd": "p05_repair",
+          "fresh_smoke_batch": 3,
+          "limitations": "Explicit gap only, no detector; noise/unpredictable context refuses; false annotation can harm."
+        }
+      ],
+      "mechanism_or_gap": "explicit gap AR repair; no automatic click classification",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "audio.spectral.repair",
+      "target_distinct_routes": 2,
+      "raw_candidates": 9,
+      "candidate_ids": [
+        "p05.ar_spectral_inpaint",
+        "p05.bandlimited_gap",
+        "p05.explicit_multisine_gap",
+        "p05.hankel_gap",
+        "p05.harmonic_am_gap",
+        "p05.local_spectral_inpaint",
+        "p05.matrix_pencil_gap",
+        "p05.sparse_dct_gap",
+        "p05.stft_phase_bridge"
+      ],
+      "representative_route_shortlist": [
+        {
+          "id": "p05.local_spectral_inpaint",
+          "source": {
+            "path": "p05_repair/repair.py",
+            "sha256": "560bb2e34306f67b7779f9d01786e4285c2fe5c5983bda80aed1603cae12c9a8"
+          },
+          "test": "test_repair.Tests.test_spectral",
+          "cwd": "p05_repair",
+          "fresh_smoke_batch": 3,
+          "limitations": "Explicit rectangle only; phase ambiguity, nonstationary signal and incorrect mask can harm. No nonmasked STFT consistency guarantee."
+        },
+        {
+          "id": "p05.ar_spectral_inpaint",
+          "source": {
+            "path": "p05_alternatives/alternatives.py",
+            "sha256": "33b62c6ad0de90c0071847ba68a027659338db4763ae90a8681bc95e1abcdc27"
+          },
+          "test": "test_alternatives.Tests.test_ar_pairs_and_protection",
+          "cwd": "p05_alternatives",
+          "fresh_smoke_batch": 3,
+          "limitations": "Explicit rectangle only; incoherent context refuses; wrong mask and nonstationarity may harm."
+        }
+      ],
+      "mechanism_or_gap": "local spectral interpolation versus AR spectral inpaint; explicit mask and different assumptions",
+      "research_disposition": "REPRESENTATIVE_PASS_ORIGINAL_SCOPE",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "PENDING_INDEPENDENT_EXACT_SCOPE_RECONCILIATION"
+    },
+    {
+      "unit": "vocal.dereverb",
+      "target_distinct_routes": 2,
+      "raw_candidates": 0,
+      "candidate_ids": [],
+      "representative_route_shortlist": [],
+      "mechanism_or_gap": "historical explicit sparse reflection inverse; second route and unknown-room applicability not reconciled",
+      "research_disposition": "HOLD_HISTORICAL_LOCATOR_ONLY",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "HOLD"
+    },
+    {
+      "unit": "vocal.bleed.remove",
+      "target_distinct_routes": 2,
+      "raw_candidates": 0,
+      "candidate_ids": [],
+      "representative_route_shortlist": [],
+      "mechanism_or_gap": "historical reference cancellation; independent adaptive route not reconciled",
+      "research_disposition": "HOLD_HISTORICAL_LOCATOR_ONLY",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "HOLD"
+    },
+    {
+      "unit": "vocal.stem.restore",
+      "target_distinct_routes": 2,
+      "raw_candidates": 0,
+      "candidate_ids": [],
+      "representative_route_shortlist": [],
+      "mechanism_or_gap": "historical specialized residual suppression after fixed-mask separation; no second route or real separation baseline qualified",
+      "research_disposition": "HOLD_HISTORICAL_LOCATOR_ONLY",
+      "shared_natural_scope_and_formal_gate": "NOT_ASSESSED",
+      "engineering_gate": "HOLD"
+    }
+  ],
+  "historical_p06_locator": "p01_p05_focused/P06-INHERITANCE.json",
+  "latest_regression": {
+    "head": "2edaee820caabe0cf5257f16d7880291242b602b",
+    "receipt": "https://github.com/kaicreator-mm/audio-kg/issues/402#issuecomment-7660462391",
+    "use": 151,
+    "catalog": 15,
+    "experience": 44,
+    "total": 210,
+    "reexecuted_this_closeout": false
+  },
+  "use_pass_manifests": [
+    {
+      "path": "docs/architecture/v020/v02/r4.4/FOCUSED01-USE-PASS1-SHA256SUMS",
+      "git_blob": "4975b679c4c07a96f76d85946ce986e8b2488a74",
+      "sha256": "c387af4f0e2cb224cfd1e275693d74f6b6c1c8bda75adb26f0167b185a60268a"
+    },
+    {
+      "path": "docs/architecture/v020/v02/r4.4/FOCUSED01-USE-PASS2-SHA256SUMS",
+      "git_blob": "5e05c53e8a2b2a594573e6b26ab285a1101d18ff",
+      "sha256": "f4ecf6608394acbaa2b16427acc7e31b7d6016036af220be0a114231771dd2f4"
+    },
+    {
+      "path": "docs/architecture/v020/v02/r4.4/FOCUSED01-USE-PASS3-SHA256SUMS",
+      "git_blob": "46a25f2d5292cf8848202fa30af941d2b474ab96",
+      "sha256": "35fa76a86a1c1f412be7173c7f21b595d8470bc46ad42db341ca32925c1d7ae3"
+    },
+    {
+      "path": "docs/architecture/v020/v02/r4.4/FOCUSED01-USE-PASS4-SHA256SUMS",
+      "git_blob": "053fbf3cbf7705989bb3a959e0250895a50626a9",
+      "sha256": "d61c00724c5efb5f7088094ecb5a87096017d6665eb65f973ca76699190fb17d"
+    },
+    {
+      "path": "docs/architecture/v020/v02/r4.4/FOCUSED01-USE-PASS5-SHA256SUMS",
+      "git_blob": "5387bce62dfb3bd07f681c6e89cc34f91beb30f6",
+      "sha256": "c0f60609cb59218e63107ae11ed2adefcb716a6f02882e182f8b40726846b2ec"
+    },
+    {
+      "path": "docs/architecture/v020/v02/r4.4/FOCUSED01-USE-PASS6-SHA256SUMS",
+      "git_blob": "3fb4673122f91cbe3a6052a4d4b95fac76848f67",
+      "sha256": "5e4652a91bed2fd393b4a5fd80e7291495720f5c9448578820c9b5eedf77e844"
+    },
+    {
+      "path": "docs/architecture/v020/v02/r4.4/FOCUSED01-USE-PASS7-SHA256SUMS",
+      "git_blob": "a473f690b76e8594e838fe6054c433a6c4bcaa0c",
+      "sha256": "389a43f57977e753389956d38f388e7f07666b3e6eeacd33c4d1fa2ebf2a8aca"
+    },
+    {
+      "path": "docs/architecture/v020/v02/r4.4/FOCUSED01-USE-PASS8-SHA256SUMS",
+      "git_blob": "142a65817be1a3378301241469163730290f4707",
+      "sha256": "27903a55e74a9db51b5cde8737ae959aeb38da23a002a97afeea3448cab9a979"
+    },
+    {
+      "path": "docs/architecture/v020/v02/r4.4/FOCUSED01-USE-PASS9-SHA256SUMS",
+      "git_blob": "de0d13ea1ccad9734829aab945649a9e637e1ed4",
+      "sha256": "1cff554aaf8c1c43c66f3f3d2ffd775d99ecd4daa458e7d0e912ddb6780429cc"
+    },
+    {
+      "path": "docs/architecture/v020/v02/r4.4/FOCUSED01-USE-PASS10-SHA256SUMS",
+      "git_blob": "08820e378133856c9162dd7cd9fb1be1d931723d",
+      "sha256": "7f2c863ce4965dd42e80cc06d93498ba08d461533aa69de0e53746df63ee1bbd"
+    }
+  ],
+  "source_fingerprints": [
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/AGENT-USAGE.md",
+      "git_blob": "2dbcff632802bac03a5760f53da2d71767d58482",
+      "sha256": "127d6693ca4458351b2db55d2bb52a7e122813ab6064a615992ebc304abeef3f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/ASSOCIATION-BASE-BLOBS.json",
+      "git_blob": "c3c0905b70a6f138cbaa9e34057f7fd81d9edea0",
+      "sha256": "945992f184de8d064fdef4703d52232992e59c72e9a021fd160f102479673891"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/ASSOCIATIONS.json",
+      "git_blob": "7f79283dc15fc79c3d85ed40971efb68abd2d134",
+      "sha256": "86831db22dc9f14f9ef72a92d02193dac100161819a321825354fa1abb4a36b8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH02-TESTS.txt",
+      "git_blob": "c6c9b5b22689b2c49e55e36da8d76667ac9b2f6b",
+      "sha256": "e6b9f6bd084e94ecbf6bedf80c258b9f5b51026e25178739a7772ca37e6a1456"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH03-TESTS.txt",
+      "git_blob": "4cc1d296bcfc79a9140ff45c82a8995624f08422",
+      "sha256": "db5c4c9371e74016dcadd46db01f8fa16d5385cd9fb5ee7ac3987c11ce47d4d1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH04-TESTS.txt",
+      "git_blob": "bbd2680a0a5701626ea9d88c2ff8eee8949eb0de",
+      "sha256": "6cec50a8dc89da7af75bd090a2a2924ae5132c216ba7f14eb3ac7d57b29f2b45"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH05-TESTS.txt",
+      "git_blob": "71d3f7ed1744c5382d3e728210c2321fe199f403",
+      "sha256": "e2155239b69bdd42ac5fdb9cf6e932bc0c811f27956809d775e3396f31ecdbb0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH06-TESTS.txt",
+      "git_blob": "f98053a9c8f312d1ddf7afb6bac08d3abcdfbcb2",
+      "sha256": "e76fd9350deab809dfe11b98bbdd893cdef7af5f49ca606009e45b5579ca85e2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH07-TESTS.txt",
+      "git_blob": "ce7812b98cbe9377ee175ce66506ef43797cf9c8",
+      "sha256": "c866162d8ba3b6d5896a2d87addb16d91e1dec65b91bbaa444ce59dd9ce3ad91"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH08-TESTS.txt",
+      "git_blob": "7d61a5919509c2e8750b1dc7706b1838500f0709",
+      "sha256": "ccadbaff019189ca2ac3b05c152de40fac1ed8c2c0f729293201c2ec86d6d29a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH09-TESTS.txt",
+      "git_blob": "2d2d2108112a0fb3fca0e3da8bca1c426e6fabaa",
+      "sha256": "8121f73228c05eeccc4ed010ada7d9d5f126901c76e639957cfd36aa3b09b24f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH10-TESTS.txt",
+      "git_blob": "24b953d70d3f56a15e08d08d934debfee7c6171f",
+      "sha256": "ecfae916686875d27558809fdd0b369cbe5c57dd6a68595dbaa45474cd846e86"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH11-TESTS.txt",
+      "git_blob": "67bc0ac866023623a279f6ae471b5c66b777d010",
+      "sha256": "3b300165d6b07b83c3157c44e6d4b74c2ed66e77c27e7a845a843e835de128a3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH12-TESTS.txt",
+      "git_blob": "3b0ccbfd4dd385e0f4462e6569a00af3d2f28e5b",
+      "sha256": "a75a560c8000680f9b1561140d520739cd85918d7a9e69a2997a6e2f9e3f8823"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH13-TESTS.txt",
+      "git_blob": "b6b6338223f9aa350ad3ed1632a4f767d37bf0fc",
+      "sha256": "fc1872d60cb45ab0b779e545dc50683ff659097f22f53e8663dcfee41c8464ee"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH14-TESTS.txt",
+      "git_blob": "9a2fd2fe2a54c45ea9b92e3b884bfbbc7174d008",
+      "sha256": "2830f8928d54d15958abe2169f2573f0de15ae49331d97a2891f26e0ba2e1292"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH15-TESTS.txt",
+      "git_blob": "e93b57a27de8640e061147e5e1705537b3dc5757",
+      "sha256": "b7e20f4edb3ad4c47bc6c7c35eda5d57997ef35b668277dc278d9ccbfd83b790"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH16-TESTS.txt",
+      "git_blob": "a214c6629f775da8a88a92dbd89d3c1471c4b71e",
+      "sha256": "9e03333338b874cf112283a24990164a4449a3e56d1666c4394b305cf49270a1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH17-TESTS.txt",
+      "git_blob": "74ba9689bb0f0a585fd4f096c64a5050228edb4d",
+      "sha256": "36f4867bbeaaa3b90af0e25e46a7965f1dcefab55fc3568007462dadac7f561c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH18-TESTS.txt",
+      "git_blob": "83cba8301f8c85cb09ec8c8695db1e91ecc68891",
+      "sha256": "ee869d4bc6208aa72b99d35349070a0f76bbf55a4f45a387622227c123f51d87"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH19-RELATED-TESTS.txt",
+      "git_blob": "8c8c5d6b799fb26118f5b879f31f1cb47f1cc239",
+      "sha256": "0cedc817977763a3ac39ab768ad937d20f8b45d6171d614b5f2bbbe999dcb523"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH19-SMOKE-1.txt",
+      "git_blob": "62a78c1a220115e7e575e8a000e2a56a752d1d24",
+      "sha256": "4ab16750dddaedfc27896b5f64c0ae6dabefe07c5e952c211dba44d5f921fd29"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH19-SMOKE-2.txt",
+      "git_blob": "8599be35b3bd0284dbcaf4b539d03f289a0d4ea0",
+      "sha256": "c7e0ff9c840d0eb79d275b1cc3048b797853c4c6817d82cebee3f702fdaef5f4"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH19-SMOKE-3-RESUMED.txt",
+      "git_blob": "4620fc6f85507726406341c70647d3b404e76f89",
+      "sha256": "df30ccea5881adfb349806359956cb41feea6d5f1a59986d03ab2566754c0cca"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH19-SMOKE-3.txt",
+      "git_blob": "2315d89ebc7bdc82bd5bff841d93caefa5e66a87",
+      "sha256": "84e322f49337c61423ae9e5b7ecc8f0d694d22c470c4a3a35e6c188cc0f7750c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH19-SMOKE.txt",
+      "git_blob": "fc2a53a23f9a73c4edd4d4d8f5df9481e0b3d299",
+      "sha256": "b4180a2b39781a553aea2e3f7e56427c2dab67f7f0245e12b05537178de0c928"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH20-TESTS-1.txt",
+      "git_blob": "7c9d62ef49ed05d3cc11823f2fc25f673c41398e",
+      "sha256": "927c3774f73f9a73cc8367a48aacf8f0d90d515c554c712ac2e996de933e05f0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH20-TESTS-2.txt",
+      "git_blob": "8d363c978c31312fd5ba383f5842d59194a5b984",
+      "sha256": "41695a146c0564f4b91234df109926f2b4a322eb9ea0fb05da8a739b23f4ffae"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH20-TESTS-3.txt",
+      "git_blob": "0192963159b54df376d64e70b7038d9bb8fe0ea6",
+      "sha256": "1184f5b7f5e50ecd34ea37fa03c6b71e73c860d192594ad6e67b1475d5d2f3fd"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH20-TESTS-4.txt",
+      "git_blob": "ed95f0d05edecdec6c4ee73b1f420a8875105b84",
+      "sha256": "29782a788e5d332398b62e911dd07ff5eacf51f37a7632e33880ef20cf1cfc62"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH21-TESTS-1.txt",
+      "git_blob": "0397c093a12d4e9ccad45432fe48e1ae7f5d6a13",
+      "sha256": "64c5d09ec70a7e1544b9469587507722b4b008ef02735e81d96dcb00bdde96fe"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH21-TESTS-2.txt",
+      "git_blob": "00216785f92988fa9ac8f5ffedc0aebdeaa6596b",
+      "sha256": "f89ff640322b53333cde2680b0001c1c78112693ed9c937fc722cc32fae50cd8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH21-TESTS-3.txt",
+      "git_blob": "779cb536389fa490b291a6703defd098489c2b12",
+      "sha256": "458108074c5bef003d893b8fe8a230b9bc1ef78b5981d2081b8f1074d708405a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH21-TESTS-4.txt",
+      "git_blob": "a93f0cca5e34c1fdbedc800205785535069e06a7",
+      "sha256": "6f9e3a92151ac8dd8ac9154d620ce155ef427ab0b6f6e10e7b589a6be100ce6b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH22-TESTS-1.txt",
+      "git_blob": "50891734ec908df0ebc20b7759183b0800d8ed98",
+      "sha256": "99187d6da0472976f0b28a8bfc27bf155a4d4c04b7983fcc1ad2963d178d8cae"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH22-TESTS-2.txt",
+      "git_blob": "e5ef63c5d07b7b5d59f9df5343f235a41b616f27",
+      "sha256": "a7596f21c202cd2dc562726491621b1b349fc6425ac3960a6574439c6a611abf"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH22-TESTS-3.txt",
+      "git_blob": "bdefb068d75375a5bfab463901991205ec76f388",
+      "sha256": "ebbc48643e82aca4a22344ef997cc2a3992d12316edcef7cc36f970f44c38b7f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH22-TESTS-4.txt",
+      "git_blob": "e8b8a2d6370f98aa0edba6440307372508e680ff",
+      "sha256": "ad71cb649a8403093cb79cbff617d4cb77ed37ef3829348c59e8d74f1acd3f51"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH23-TESTS-1.txt",
+      "git_blob": "e86ab333d40c6a3e21c4ba3a9981ca7e925529fa",
+      "sha256": "7cac595ad7562cffe66ccc49106399116c7e57cc6753788f20130feff8b2b5a9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH23-TESTS-2.txt",
+      "git_blob": "6e794c79ed8dbf8609f8f042fa357cf38117dd39",
+      "sha256": "6c5a35f594f0c5572bb3ef4d1e61ceeff8cd1c0226c9c1cd05466bde0af0dd45"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH23-TESTS-3.txt",
+      "git_blob": "3561e602781245f0d71e709627c74712ad233afc",
+      "sha256": "30d97228d0a24dfec72fb6ae7c548a8ac4f7e5a83d896fdd0dbc3ec09c1cc376"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH23-TESTS-4.txt",
+      "git_blob": "0edd0eb524d3b40e1653e120f0096ac8229649bc",
+      "sha256": "baac2d9b34245acf2dc3d208c45f540a555b831914dce923e937eb3a527ee942"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH24-TESTS-1.txt",
+      "git_blob": "dc8684f8ca69470ce68306ed4301660d1b842d4c",
+      "sha256": "ef2e12ced4d05446fc87c47567a112b1406fba697e8355f886707fbe3198f2d7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH24-TESTS-2.txt",
+      "git_blob": "33dda4259a9be84b2fd46ec60f4564943b769c4f",
+      "sha256": "f2c8e2b50ae023061fe7e507eb159618b7e3094a307bc48005a0029c0e5d6c48"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH24-TESTS-3.txt",
+      "git_blob": "e907c551d83cfd42fb96bffb03ebc5b08b3c4b8f",
+      "sha256": "d2102ca6fdf16321fa39f581784f088bc9b522384dd5caed0a1bc0526e6f670c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH24-TESTS-4.txt",
+      "git_blob": "7ed6c5ecfd321b73027295538add4c788b15dc63",
+      "sha256": "8a5cdc21de4e03736a424fc22a469df77ef203c16db5cdf0c8ff0f78c6f42e16"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH25-TESTS-1.txt",
+      "git_blob": "ff007cbd620a5b501ff39c907b3ea4cca6585c5e",
+      "sha256": "1c03a48399a2a85b870ac45b1baaaaf8a5cff569d0b8ed44f49a56dca87ba7b7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH25-TESTS-2.txt",
+      "git_blob": "a1a1bcb5e280feeeb1d66e4a3110c6e2c25533ca",
+      "sha256": "0a9f334a44f527c222b53344b58cb8a2ceddaa2d42fcabfb38d40042a12d2b73"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH25-TESTS-3.txt",
+      "git_blob": "3eb438f75d78944ba9730de4b30f55a213bb4ef7",
+      "sha256": "1a58c7388b2876aba141f44198b405a0b27d58a63f86b954aed57e1ae9cfc218"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH25-TESTS-4.txt",
+      "git_blob": "ba8c626f237bf5a55be56d047b6099d47ff1c137",
+      "sha256": "8bba24cbc4720a6179a60d943de5af04f99578a7eff8fad291ca6c9ed1f65298"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH26-TESTS-1.txt",
+      "git_blob": "8f2b4f32acb8aae006e8f1e3caa028943072f03e",
+      "sha256": "18ba72cfdf36cb83e8da08a46bc344aafe91672259004687dffa4ea4fee60729"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH26-TESTS-2.txt",
+      "git_blob": "6ed92603b5f0695232961e2c601d9d2716e3dcc6",
+      "sha256": "1f4218d4ab39944c2bc5dd30d2bee3f9d2838ac4867e382e35cefa854b0cfddd"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH26-TESTS-3.txt",
+      "git_blob": "bd81278c46cf339729da841da5425b4fdc150691",
+      "sha256": "36b9cf6b3d37f24deafb4c77f4957ca6578cb2328809edbee691fff5aab92cc8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH26-TESTS-4.txt",
+      "git_blob": "84aea8a1527478eddb1b3c79ee8802486b68d0e4",
+      "sha256": "2d8f8c1e3c47d56914cd424fa84891f0897cac2a0294119e2836abb61c5e4a2b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH27-TESTS-1.txt",
+      "git_blob": "674fe460bb628eb69d7f31fc5a019d57aa53830a",
+      "sha256": "3dde7e39a2994696ca9649acb2e65102f306dc6f049cb2b21cae12ea26d823f8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH27-TESTS-2.txt",
+      "git_blob": "f1cfd7c62248e1762897af7a22b15f62898f869c",
+      "sha256": "52f053fd646531a558e9e5c011893c5362482f40d9ece474827a2e48be0edaec"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH27-TESTS-3.txt",
+      "git_blob": "76a5d3ac3501973784834ec4c26ef452aca53fc4",
+      "sha256": "c576255a156fbf3b06045e8c280f90b2a7b1c1374b57f3aa82d0d1710d3ce56d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH27-TESTS-4.txt",
+      "git_blob": "8b47b267241084a092204734806526a04c99f31e",
+      "sha256": "3fdacc38b9161e37d0a4b5355c4af989f203e8721f38c4486331202da6164193"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH27-TESTS-5.txt",
+      "git_blob": "f2f0243f5759a3673611f29effd02f41911d0881",
+      "sha256": "aa56d61402cc330ca6f4ee57ea3b96ed06c448830468d1c9a9a49ad42a5beed4"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH28-TESTS-1.txt",
+      "git_blob": "515fa2000cce2624f45f6648cbd0de87cd887d54",
+      "sha256": "2554eb8f46821a8a260926f17663b2fc2d32b5ffbfe0236b9d94fd168207e7db"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH28-TESTS-2.txt",
+      "git_blob": "7b6e52c4ca05463678a89f8acccb1404f7bdb875",
+      "sha256": "aa2309dea126be63b9d31316e956c4a0ebc3a242dd8d74af097859b405483805"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH28-TESTS-3.txt",
+      "git_blob": "d98a55042f88af9f3c4ae0ebceeabb4d6f54a437",
+      "sha256": "deb64d366268b8a91337064259b63784ed9166a49eb9dd3667aa531f56b43e51"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH28-TESTS-4.txt",
+      "git_blob": "30655c0ace9b5bfe8d21566b51908568ff79abe3",
+      "sha256": "523945aa9e91de60e16ef1b7d3759e25ce5595421ca19ad0e9e7fbe6f4bcfc71"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH28-TESTS-5.txt",
+      "git_blob": "7e822f58efdd2f516eab380db2744fa205a74ee0",
+      "sha256": "75e1456b9f17272a5ed2f85a60bb7f43c263ca7edd1931298b0ffcbb8a5f855b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH29-TESTS-1.txt",
+      "git_blob": "85fec5cf98e7ed9ab71a105afe29c8b902d3eed5",
+      "sha256": "132f8d420df6d38dd9ad2e10c9a1e2f2d94d25e5706b25bfcc7812e129187d66"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH29-TESTS-2.txt",
+      "git_blob": "e3ddd0b9bed809c32c46fc22554d19c34ae8c04e",
+      "sha256": "de61edd5a569c612add4dc6a485b588c1a4a51eca8ef8ad4bf246ed6c95b7ed0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH29-TESTS-3.txt",
+      "git_blob": "dc705422375c273bfff21fdf74e843db0bd3b4d5",
+      "sha256": "119bdecc9109ff5db5f5de9aa79bb740abc34d75d6ffc11de268c778588eb2c0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH29-TESTS-4.txt",
+      "git_blob": "904cf62a48643bd4da72cca32b43ca23a3e0b292",
+      "sha256": "866568b1fc32df9883977e2d0d002d3eb7c1d2c64d4464670fd7f7e29f66cf9c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH29-TESTS-5.txt",
+      "git_blob": "1fe6791378e38ba54f321cef4eb641de3f446dcd",
+      "sha256": "1bcf82cf6b9a1e93521224b7ecab0dff90826ba561276b131a83617db89c5567"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH30-TESTS-1.txt",
+      "git_blob": "1ea31ca31b85013b3067ce69b34aab3da7053051",
+      "sha256": "043e012ed49b6104439b68fe664c83a5df08d8327e5f3d2c71e7f3628771abe0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH30-TESTS-2.txt",
+      "git_blob": "6ba5904818a3a8a39d7e814fb8f08d778148bb7b",
+      "sha256": "de0a84d0bb9388b269e6b539c9d44166d1e63e998bcb38ea6ebf8914f3d9e3b1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH30-TESTS-3.txt",
+      "git_blob": "84491fb69bf7333c5844cf5ea054f92f0b70a6c5",
+      "sha256": "2cdc934c5fd5c03154591f22ad496f678a9efbbd98570523c3e90d091531b57f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH30-TESTS-4.txt",
+      "git_blob": "62d8226323818b01d4d93569cd8bdf2008f44659",
+      "sha256": "06eae7c631ade46e3f52169656e317373d5146bed729456d22ab2ce5ed5d23a5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH30-TESTS-5.txt",
+      "git_blob": "1b5e3d110c84b25b6a5aba140ffde9d00096897b",
+      "sha256": "949de538995b8aaab377d923c34497182ec2b3c149a0967a7b37b85511c257ad"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH31-ASSOCIATION-FINAL.txt",
+      "git_blob": "1041c1c56bf4f0b91af1e367fd388fd015cede8f",
+      "sha256": "6f80d72032fcc8fb3fd078cf1d6a5bc308491c9d4f9f75ca010ccfd0b6a91b72"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH31-INITIAL-1.txt",
+      "git_blob": "9b1a2d637576a5c62215af25e8c67221202cc856",
+      "sha256": "681fa117d758dae852c6d803be40373cff6dd8de20cdb1404855e106d0dd74e5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH31-INITIAL-3.txt",
+      "git_blob": "29f1048dde9483c51bf36ebcd920dfcf2f7d1a1a",
+      "sha256": "6fb9b99950f65fcdebce88f6405dce8522b854e74e811777f405df12a1dbca07"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH31-INITIAL-4.txt",
+      "git_blob": "f6ec8524d4fb44cdbc61f9e8ea7297bdec63e15e",
+      "sha256": "6326540a710d069ff7d5e2e4636e1717d558c41d217ebcf8ddde5ea7ee1d1946"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH31-INITIAL-5.txt",
+      "git_blob": "da523a00a3ae58412b1e938d619bf4e36a8468c8",
+      "sha256": "7dc6eef1af28f3b3ee1f74ac249bf10ee042e3101c3a0ec9316f127066b3615c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH31-TESTS-1.txt",
+      "git_blob": "13fd7e705ef25425e1dfc81679e68cf5516cde2c",
+      "sha256": "e0f2c6d729ffd75765e896da470c2fc96a598568288fd5ae71ed70598741e114"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH31-TESTS-2.txt",
+      "git_blob": "12f25764d6a13860a9530d1990cc645fba592903",
+      "sha256": "c2fb13ecbf40a2d49a0f882322ce9579ebf1b080b20cfc400b255f1f51be3918"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH31-TESTS-3.txt",
+      "git_blob": "99e23729304e89d4b4f17422b7f712e9b49a878c",
+      "sha256": "3af81e75b2d1355737cad31a5fc3c71cbed14f16687d73b5604e2db28baa1e0b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH31-TESTS-4.txt",
+      "git_blob": "ea61aed0480068c0a40c734088bd1698bd47f3c5",
+      "sha256": "ef45a65c09c3398086d203f4b0202d9c26bfcbee05d853b6a0a9448b96fa2ca0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/BATCH31-TESTS-5.txt",
+      "git_blob": "ce866268ad662a3f1008adf8a86b55ac175a8b2e",
+      "sha256": "d4b9b81dc1c61d7e680d375b0296adfa635d62d778d7fc4ecc8e3aacd7c2845b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/CAPABILITIES.json",
+      "git_blob": "d17cd3fe99c755d3394a4b307c099500d67e0c8b",
+      "sha256": "8ebd794d9a4dc4dea8992cb3e07c98e56d7c9d093a2d89e1ea0851dad9609aab"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED01-EX-TESTS.txt",
+      "git_blob": "285840dc7d762b1b8e82c619b206f8fd7de2a7ff",
+      "sha256": "7572557d25f82ff2dcab42b55ea454da8a908f8ca14486c25ecf6711bbf45204"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED01-INTEGRATION.txt",
+      "git_blob": "4308f6fda96542031c2f05676b2fd81ab4aefe98",
+      "sha256": "c4f5c807afd9486e5cd3ffb62b1be279acce2d35432f94dd7bdcf03cf4f50002"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED01-TESTS-1.txt",
+      "git_blob": "2c2ed8a146585899b965a31e03de8c0382eb04d8",
+      "sha256": "362dd63f81a2170a25abf80a5bf83d5cd66b31dcce910551f78b1de84dbb9af6"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED01-TESTS-2.txt",
+      "git_blob": "50f0c1711a91aedaa6e2028b6a1f100a68d1ca21",
+      "sha256": "db26fd1b31d27329c57861f870f5e80bbb1a09757a56e898b2f30ed747f3b736"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED01-TESTS-3.txt",
+      "git_blob": "c95a3a947d44052ce564bcc135a26d46b196f4fd",
+      "sha256": "9d4c4bb8f9da58d07606b6bbd55761a78b97b72a645a62bd74fbcfdb7a8ec64c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED01-TESTS-4.txt",
+      "git_blob": "23295713904f6777d092aa520f7ad2c44b72cce9",
+      "sha256": "48b3a6029e87569970b1c63a3bd037f04d9f4b55df24329a7e68739bbd1d6173"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED01-TESTS-5.txt",
+      "git_blob": "a9f1b1df8523de6efefa63fe7ece53e369a133f5",
+      "sha256": "877d0d59f887b8ddb9b78dcc2a0f48a0d7f933ea2d0aef8d9291cc12d94db4d9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED02-EX-TESTS.txt",
+      "git_blob": "250d5e2e552599114c7577dd319fcdff9112b257",
+      "sha256": "019ce75499f7a58a9fcf75721b02c7bb0818160f7c43155cf6baafdbedeff172"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED02-INITIAL-2.txt",
+      "git_blob": "d7965e10db4728331efd93504f6f9e54cd9741e7",
+      "sha256": "41d8f578edbb2275e2995e60e8eb51472793d1ad7d7c88f95e6f15de89333418"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED02-INITIAL-3.txt",
+      "git_blob": "aa1ee00d6bbad41aed02c1dd5d3011cef43f38aa",
+      "sha256": "47c22a5dabf5eb163f743d6242a3feaea8fbec45103d4c92236be807ea41558a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED02-INITIAL-5.txt",
+      "git_blob": "8d7db61cc2f110aa79bf4c28d48ef3bf9c2710bb",
+      "sha256": "93db00a7306836e03c1e328a2b2f968d5db3077babc1142c49d976017f225cf6"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED02-INTEGRATION.txt",
+      "git_blob": "92518938017458bfa31d9a76d40f6765ad29aa32",
+      "sha256": "2206d15ff51e691758eb9a3198995140fc2dc1b3a57b294b389991636594ea0c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED02-TESTS-1.txt",
+      "git_blob": "06807b9c0097ff8069c013a82c2b603c361cc397",
+      "sha256": "c0935e134c6ad158cc00dca6089a36c44ddd2161b87b3fcc82a1ab636b3349ec"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED02-TESTS-2.txt",
+      "git_blob": "683d190f91536d5c66c9e6ee108ad81dc258fddb",
+      "sha256": "4761b2cbb5ca943207486e0859e223b5aa8a736732443dca832fd83f5657e2a1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED02-TESTS-3.txt",
+      "git_blob": "0421b10adba140b11a96e341ce6a964a43c9db58",
+      "sha256": "14499152fd83ed9f4c0008a2334683c1a02170698ac861d27de95818a708ac26"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED02-TESTS-4.txt",
+      "git_blob": "df366462694a528aef1c0dd88c34182acd2bf887",
+      "sha256": "393d4c0231ceac47aa6e90c70e49b7e643cabb8ebe181b865ee1c7c95b42bccf"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED02-TESTS-5.txt",
+      "git_blob": "12dc090e066129167df869193a0c69ed8ca4d550",
+      "sha256": "e25589b687a076263e3b9860262dae9c1fe9a41d7449105bca23dda6fdc63ddc"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-FINAL-6.txt",
+      "git_blob": "c0f01d14bf1aa62446809402ad7abace2473d792",
+      "sha256": "fac7650e66752786760a6a051e2ca7a0d5d76a717bcd4b7b7f0c5f2e04f9e518"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-INTEGRATION.txt",
+      "git_blob": "823174c688c1468c24ddd0b2b72c68566b3987cc",
+      "sha256": "0a2c5f5d104016c5e2dc65035c2f33f6a50e1fae7bc2b79b892313d2e8a0b9b9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-REPLAY-p01_p05_focused.txt",
+      "git_blob": "7ad01cbc1636bf7981507cd1f42dbde52c37f402",
+      "sha256": "428c79fa3b39c307887d49da6277323b17f685afb30974f7b83a3f2e335824f5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-REPLAY-p01_p05_library.txt",
+      "git_blob": "edc50a7771c7a279bed272253644d529f422df3f",
+      "sha256": "6178a9bbad2d654adcde9495a141eb2e3612952f1f23174ce6178586ffa5061c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-REPLAY-p03_anchored_wsola.txt",
+      "git_blob": "204949b2d96f7a0e696bd08695d1d0757bf27554",
+      "sha256": "0340565b1fd4c1410617c3d5855954294c444cc1244ce98020156792c887fa61"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-REPLAY-p04_multiband.txt",
+      "git_blob": "fbd12deba6ed07a1309c5f83781d2d7454cb29bb",
+      "sha256": "8546288c2bc459389f52c02e3d55a356a97da6d07491fab7398f339df59f7491"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-REPLAY-p04_p05_focused.txt",
+      "git_blob": "51d55abc6de3c34fe63ac11ab3d09e1f9cb9d88b",
+      "sha256": "d8f24b59013be770cad82aa2183531b54034d89405cc4c35510db69fa190a42f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-SMOKE-6.txt",
+      "git_blob": "eb677aa841d3dad6e03032a1f518852a06beb743",
+      "sha256": "636d710659cf067ad390c4c4410f1cc0a860a608f0d3bf93dbaf9fee736c9d0c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-TESTS-1.txt",
+      "git_blob": "e8846a05a6c7bdc5d9c297d1d30764d9f0d99636",
+      "sha256": "4e620923783887ee10d93be564173b9f2daa01cbac0d9b9370fed2c7d6bbe664"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-TESTS-2.txt",
+      "git_blob": "c834ed4fefda928000ab4071bdd544d31833870c",
+      "sha256": "64d1dada251426573e3ca7e9ee84cc0073303bcc7f37fd5948f804bb97d36b65"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-TESTS-3.txt",
+      "git_blob": "aa8c1e10a571d69adb08d3dff80f2e4fd9471726",
+      "sha256": "9f8310c7c9885f504c95e86456126f2cedfa1e57ac7ef25323801b42dbac59c2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-TESTS-4.txt",
+      "git_blob": "7bef8c3fdf987888a2c0a7b4fc4232b149503a9a",
+      "sha256": "21131fe38adaccf78e67bc5dfbedde5a80ecc461d84b518269930af354455fc1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-TESTS-5.txt",
+      "git_blob": "bf9fa7369f91d95ff780ab198c0bae4a8ddddff7",
+      "sha256": "fa32b9a586a1fa827ee429acc64ef9372bf0638e2b2462ffea084c063053ee6b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED03-TESTS-6.txt",
+      "git_blob": "3b92843a91fbda2596ba500c6520f526ba76e3e0",
+      "sha256": "668ac893b64fb1ef9e42750cf87b917069ffe7b0833c3df39ac72bcdb8b19e61"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED04-INTEGRATION.txt",
+      "git_blob": "f8e7d799763e840ec74523c938111b3758d75698",
+      "sha256": "0dfab99e2aeccf2b5918be9a054ad1926604f0ee2099a1896515d7a9643786d9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED04-SMOKE-6.txt",
+      "git_blob": "9d4d12f387098b0358f8e83367aad64d9e486026",
+      "sha256": "22e9f2726e8a4e1a7f6f378745d1f972ec874c1ffa16d1cb5b8dd278f92ea8df"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED04-TESTS-6.txt",
+      "git_blob": "4c244694b6d99c46daee756d7caaf3373f8cd9dc",
+      "sha256": "50f2c1e29de952bc88008207aa10ee3e3622dbae2e1c7141505af9b4e2ee2f6c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED05-TESTS-6.txt",
+      "git_blob": "743c8d0e55da9374edcb4972deebbf0e795ab88c",
+      "sha256": "766aeac1e4d729c8721594f255e04747b3aa3f849cecfda0e037d328e9698931"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED06-TESTS-6.txt",
+      "git_blob": "e5d8f9a258899e0c2bf61f4031f2cce7ddec6543",
+      "sha256": "31f34519fe09703a809f016885ce6081d0b11a4e1813d3c1d99dafcf75e68598"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED07-EX-TESTS.txt",
+      "git_blob": "10dd53bf2347175e12cc2c437e421b07d510ef61",
+      "sha256": "f1c9753a78aac8450c677a87a0218aa1305e47dc8cd6dd5f2b19079a761e939d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED07-TESTS-6.txt",
+      "git_blob": "9d406912242bfb1d770276f8fadef4427fde4afa",
+      "sha256": "a2063b2019b0cae3bfc77b85b1aef08161c9281d44495ca473b306a726290dc7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED08-EX-TESTS.txt",
+      "git_blob": "50e38ee191e56abc5e2c695f0c255bf90d1e79b1",
+      "sha256": "850bb7a432b5534340fab51ece0ef994ea1c4694d4c1797bcba2d53254a53f17"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED08-INTEGRATION.txt",
+      "git_blob": "32bf59076f1c722fdd6657e89bea60aab9e1c2fe",
+      "sha256": "939f4b4e9fe7aa4772dabd1240c5899e37edfda80651ecffa923d00514578d9f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED08-MIX-TESTS.txt",
+      "git_blob": "596e34eab683265a7da335619179e63fb4bac9f4",
+      "sha256": "9018fc486d5a340aae9cedf74c93aeda8b8f2f5981f556f975ab7797ca07c001"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED08-PRODUCTION-TESTS.txt",
+      "git_blob": "94023a7441614c125497b355bbd9c7d028550088",
+      "sha256": "caa4b85fe9ba95b547ed03cf6c717548fdadd180d5c1c8b19ca24d76d0577c85"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED08-USE-TESTS.txt",
+      "git_blob": "13e7c805166fb477b02168784dc894a8c5754e08",
+      "sha256": "502b6bd3a9f45cbab69ade013cc0902a8021cc1f8e1499f6db5d74d30afebc4a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED09-EX-TESTS.txt",
+      "git_blob": "92804401ca3b5d65aa3635aef11a20aeefdb97a1",
+      "sha256": "9b8aff2a18b0346dcc4014f304be6e64f40ef40f0d38123b340db1bf0ac4ac57"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED09-FOCUSED-TESTS.txt",
+      "git_blob": "298dfebe918b7e8eb7e8151c04d8fe670a1ebd9a",
+      "sha256": "403cfbc3f114a26426bc0ced39a2e002dabf35d71cc209d55738174465e8771f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED09-INTEGRATION.txt",
+      "git_blob": "4af2af3d1269ba594e8a018b6f9d6158875bc998",
+      "sha256": "d1b86db9979b7bac1d713e7c5023719634143c79d701dddcf6075a10a6462046"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED09-USE-TESTS.txt",
+      "git_blob": "2d40d0fa58b8d19f5d33619c6c18c61b6f26b38d",
+      "sha256": "b6a3ffb3210e6f24fbb45bae7d436b5217c1656107b888e0c436cc9494731d0d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED10-EX-TESTS.txt",
+      "git_blob": "8bb57c1e63ff1a3b191cb32382c65663b5987076",
+      "sha256": "d58b97d99377b7e6e075b241b326fd885531c38956f31e9c39ff0e8a45d98ed2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED10-INTEGRATION.txt",
+      "git_blob": "6f0607350a31fd848a1b0e2db675b5e336326892",
+      "sha256": "de89bf2d9d21223747f77c1fc45bf87002b7a1a3b511cb088e199569550a4479"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED10-USE-TESTS.txt",
+      "git_blob": "7e8ea404de08a3898aa83a6aaa79afe4d2caf7fd",
+      "sha256": "a6e7c574cd028394da06bea23858c9b34150686aae5f4a69af413d9ee2dafc24"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED10-p03_anchored_pv-TESTS.txt",
+      "git_blob": "d8feea42fd93803f1c90d084345e470d084b61e8",
+      "sha256": "4dc3a57d562986c40ac7633ec4af4bc346016c0b477c28f8fca34661a313ebfd"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED10-p03_anchored_wsola-TESTS.txt",
+      "git_blob": "4de312a1e5fa8aa5347a460e36d70eba651535db",
+      "sha256": "9ef15cdce78379b0bbb148d77648ec3e9241d878e194ac91d6701203489aac75"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED11-EX-TESTS.txt",
+      "git_blob": "dbebf014981128c3853a938f87a8bf59cde79ec2",
+      "sha256": "18475c4a4ce930abc4b066e26bca7bb21e3fcba70447667d13f6de098d0ea2e3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED11-INTEGRATION.txt",
+      "git_blob": "d03d375f155083c5cbeb38c1b9ec8f6d6eccb84b",
+      "sha256": "2447a5e12d43ca6dd0597f66206f6c833107b954cc9a58074a9c56f2f959c538"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED11-USE-TESTS.txt",
+      "git_blob": "522c4985524cbaa846a7a6428cb9c5c7734e2928",
+      "sha256": "269caecfa1202f343c961e4db4a48439690a409e247f89107cc43b91ecfb6327"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED12-EX-TESTS.txt",
+      "git_blob": "ff32cce974ae9953d7b141427164c3765f009bb8",
+      "sha256": "3b8ca45e8fad7cf420a71c7b6beaf2c58a2a005b51ad72b366c3392e9147c75b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED12-INTEGRATION.txt",
+      "git_blob": "82d261fc069c24ff3e6921a8bff88c9c372ec2b5",
+      "sha256": "de836e8e79fe47ab05532ce6cb6aeaacae9f5c39098b2c8d6cbe098e85eb47f7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED12-MATURE-TESTS.txt",
+      "git_blob": "3c76406c5ed9f17c55fda1b36761ee3570127a75",
+      "sha256": "d534b28eee7e00c43a921546c40ad6e065d13e27672eb95481867f388f9abf71"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED12-PRODUCTION-TESTS.txt",
+      "git_blob": "abeb4fbe89fede6987ba6d88b1ffeb3c8d7b1627",
+      "sha256": "2b5899a7f8e4bf426793d59421e3c10a23f8b065cf12da863af63c90b43103f4"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED12-USE-TESTS.txt",
+      "git_blob": "3ed2ad5f6718ec9518612a829c1e3d1dbae0ca74",
+      "sha256": "0b5527638a2c9752c62a7a91ba3be1df237c0dd28e6dca5c203bf2acc5533b84"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED13-EX-TESTS.txt",
+      "git_blob": "9521e15f530d40ddd9dfacbc3a32f1137e13d105",
+      "sha256": "18ced36202a91fab32acb27f40265463d7179ab4a54de7bd788e8355ecab3766"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED13-INTEGRATION.txt",
+      "git_blob": "5a46d19253a7c370e76354e96e6981f33c94e4a8",
+      "sha256": "9c2cfcb4c149570017bcc9d41d96ec88af45d7f4c8f0cd7addae2cd72383afb3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED13-USE-TESTS.txt",
+      "git_blob": "fbd10c15d8cb82c47ffef2fed96f6dc142b75448",
+      "sha256": "4716941480dbff4b9c33ae5af426c54124aa0396b23a3ffef2175d13aadd96fe"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED14-EX-TESTS.txt",
+      "git_blob": "8600763e3cc3e5e98cf1d817482b9b72e95e057e",
+      "sha256": "09506852acb91ffadaabd72e713ce316cafe11b76cd5224897ed1f534b963591"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED14-INTEGRATION.txt",
+      "git_blob": "8a1c08ba63326b923a2fec95add0cac7e44f002d",
+      "sha256": "1aedf874a4338b3f4cda02c7cedc7231e43155dc56f66fac6b7c2d8992463650"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED14-USE-TESTS-A.txt",
+      "git_blob": "00a0bea266849c2326493348852e279701289f6f",
+      "sha256": "8c31c6be9056a572e7cb69795be6efa9b333c23f018860f412f48339241d3525"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED14-USE-TESTS-B.txt",
+      "git_blob": "d3a50efb6405f5e42958ceb16d3adb342e9b45da",
+      "sha256": "3f69538543f37d6ab7d959eec25dc5651f5e46509a99047c85415cd7bfe9cb76"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/FOCUSED14-USE-TESTS-C.txt",
+      "git_blob": "15ac40399bbd4925fb41c0de6db7288230ce1c83",
+      "sha256": "53fde98854e80eeceea3e5d0a845d53ad0e513c4849f18cf9d4c58159c92e631"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/INTEGRATION-TESTS.txt",
+      "git_blob": "8a2be0def029968b8a0e36c2f46dee7448f2b81c",
+      "sha256": "785c5c7ea9429a4d0a341fe13f19a79fe2f52bd9a2c382dd22369365155d911b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/README.md",
+      "git_blob": "9edd9e9c6f6528b9f150c7f3607b5cc093bdb736",
+      "sha256": "35cfa28424cb100af2c6989edf3eee27cd44918f61b58a6124b67fba65bb7423"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/RELATED-CONTENT.md",
+      "git_blob": "0338e7c23f21f4e5ca3eff71fec55f7131910e92",
+      "sha256": "b6285220a824278983674a7897440db8e4cab64b2b5ef0ac323fd9fe5b938471"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/build_associations.py",
+      "git_blob": "830a33bb08a9f071d19e7aa9475e4a999db0849d",
+      "sha256": "5a206eed35cd8951d3ad73cfeb3ddc8144f764ff64078c8f12dd1ac6b9dffc4c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/candidate_catalog.py",
+      "git_blob": "5dbb4bf32447ceb78e6c2b9d7248216db6686098",
+      "sha256": "98dfeefe1bd13e589350e2ffb1795037d40c98cff4c045f8991591c04efffa06"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/BASE-PINS.json",
+      "git_blob": "3cda4104171587d83593020b0d33795d22fda85a",
+      "sha256": "f2dae23b57a062836c8f37a4db7cd7a920c4df640a19e9b3c54175c4163fa11e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/BASELINE.json",
+      "git_blob": "8d8dbf0a625c7bbe102a1d8327d29e9ff5d95760",
+      "sha256": "5947ec58404f34abdbe18c7164636b711e6feb6ab670c66d719b8f5200058474"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/COMPOSITION-REPLAY.txt",
+      "git_blob": "69a9037ec81cd471c324afaf2aea4d801b08db52",
+      "sha256": "e5f03b6d45b45fd72d63bb628e64f6792ccae75db85e32064eb2f78dd7be8189"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/EX02-INTEGRATION-TESTS.txt",
+      "git_blob": "86dfaef4fa7c68f1cbe93e269d1110f49c54a217",
+      "sha256": "ec78199967bb6d281e96dfb9643033d81a7a08738906ff9d5472a75a79063413"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/EX02-TESTS.txt",
+      "git_blob": "ec9b4732a649c2fe4be6a5bf11c45309215cc5d7",
+      "sha256": "a034bf6a49405c2ff43adc20bb2771410b6cec7bc47d09045112157eb143f11e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/INITIAL-EX02-TESTS.txt",
+      "git_blob": "259010ebdd453c1ad727a30996e30c334b388669",
+      "sha256": "60c14418d8c0170a4f46f42336d36b753943e6a41ae3e6fe8379d412e9c601aa"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/INITIAL-TESTS.txt",
+      "git_blob": "b823973b3108a70edf6dd6d470468a7182195a00",
+      "sha256": "47c0cff0802bc6e21b89d53b8d0a8a541c6fa125d4456c6f974122f563f3d539"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/INTEGRATION-TESTS.txt",
+      "git_blob": "821ee900a3b265ed3d598e7edd1d659af84e36c8",
+      "sha256": "bc9e0389877a98538346d19bfe7c336a8a395c5bd70a78bb650f96eb1f9700b8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/QUERY-USE.json",
+      "git_blob": "d309d3c3205a0c968e7d76b8378e97de8120c110",
+      "sha256": "e9fabd5f5bc75b284a8d4df7b422769eb17fce6ba0b6491e6a94a546ec583089"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/README.md",
+      "git_blob": "f672fff4a5ea66937e52927942517942b57d4b71",
+      "sha256": "10af202adcaa33d319d223626f2b6ce10717733507479d590757fcdc2345badf"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/REPLAY-VERIFY.txt",
+      "git_blob": "8f5741a9f27cb923f3cd1627bc9ba72423a4391d",
+      "sha256": "97a96d94d693f1005004c22a98148e969be67cbd41337ddfeb1fe864c788bb9c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/SUCCESSOR.json",
+      "git_blob": "8d574b77edcdcefdb7bd2901d3c223b7c3096f91",
+      "sha256": "bba170e790de2bd3a8e6aa6c61185ea01c89ab9d0b131faae8642f0f5c4fbf01"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/TASKS.json",
+      "git_blob": "790ec1fa4c0a86d1bf5e6bc405a11cb50a3f5c45",
+      "sha256": "1ee8499617df36fea3ae197e73c163519f6954cf5b2eb9feffb831614893e673"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/TESTS.txt",
+      "git_blob": "86314cd72fe7d72a45b15c7257d9bb5a9ee27acf",
+      "sha256": "f7eb0046f2e281621034c5092b8d5c097c803dc3018e5464433b2af1f2210ee2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/USE-RECEIPT.json",
+      "git_blob": "8311efe4e7a45851ffcfbce1407a3b5fd7f12410",
+      "sha256": "57b16e54533333130da66a120cbcc285736d14cab6df7e55d42ad3cba6459ef4"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/build_rules.py",
+      "git_blob": "9e63ab66d22c2a6ad7424032696a86b7a1a60c8e",
+      "sha256": "24dfc7d0d6b0cce8030961eb3a29c101c4a20e53eb3ea18ce75b072460ab058d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/experience_index.py",
+      "git_blob": "353f6ce35330544a587e1accad7e5f1bbc7ab966",
+      "sha256": "972d923c6b6ac91f03a3275c55145ab6e1344e9f86909fd55ec0fe642980b411"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/experience_successor.py",
+      "git_blob": "59a6c300ea0e62e9876fbb5158d0fdbe4e47fe2c",
+      "sha256": "8dffffb4c817f4be87448f489922add7a591ca8d22b1b5d4ab4e1858c1fb3cc5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/semantic_groups.py",
+      "git_blob": "077e203a0a4c44f3ac11fe6fcd8994f6f925a3ea",
+      "sha256": "a80cc3ab3f5346da126e366722af2ffb180d011bd82e66436069933d60bdee57"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/test_experience_index.py",
+      "git_blob": "3bac943fb1dfb27965b952834665dd4dd3652c1d",
+      "sha256": "93cac0cf45af415f86025eaf744870e4d3dfda32ab310d061e4f2658015eaa61"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/test_experience_successor.py",
+      "git_blob": "b2f7189ed06ec0a2a5417642f91d5cdf3c05a437",
+      "sha256": "7222bb1cf63b84cc67b0fe7a77b0c46cf7fa59a9d22fb2dffc7e08b00ffb8993"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/use_feedback.py",
+      "git_blob": "e9eb0b348e80b47b4b2aaa2adc73f21be67cb6d1",
+      "sha256": "07e27c7f24ae38ff98ebe6b948f834a08828161dca75fbb14fca34bad7b19ba5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/CONTEXT-EVIDENCE.json",
+      "git_blob": "119c03aa9146ced7d43cb5381059f11b7edc3992",
+      "sha256": "f5d451a344516c25c8c93390e1d77b599b90936d531f6b7ee11af39f5f36d609"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/CONTEXT-EXPERIENCE.md",
+      "git_blob": "6beadc3b7ffed0b5893eb1c079c93595b1ea279b",
+      "sha256": "af8dfb13e40bb90e925c93f8da5ad9adb1d5d5fe27dc72fcf697466acb543544"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/EVIDENCE.json",
+      "git_blob": "3443ea7cf1eae3d81bd75e8db7fcf11cb71f538d",
+      "sha256": "af3c19b388ca216c736efa9e4751202a26150354a1e074343c8ae04eaa376694"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/EXPERIENCE.md",
+      "git_blob": "9c49844fba441733fc2bddf4f2913eb68c36ba54",
+      "sha256": "ca1a930a3ac861b8b773668bd7a5b54109aa0729b1de37a2c8e46b297daa5085"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/OBSERVED-EVIDENCE.json",
+      "git_blob": "4bab7fc661103a5307f79ec68213cbd5aa0a2319",
+      "sha256": "ae91d399656ac66700c3061c3c42b9a88b1f067fd3aadf1be9ab4024eee3a1ff"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/OBSERVED-EXPERIENCE.md",
+      "git_blob": "cbf5aa68bcdb1edbd72adafa3f77bc33c22e7499",
+      "sha256": "62733dc74026b2d145d148a454cecd3dcdb9049658ea03d9523980c1eef1286e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/SHA256SUMS",
+      "git_blob": "851802d835c3fa10650b0eab56f31d1b93adac17",
+      "sha256": "01b5d03aabc4ebcb85ac7141cfd2263e904e81fcdb405a8a3f48a7c95cfeccec"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/TESTS.txt",
+      "git_blob": "9fe14f9a9cb8d562b62c4b7ac8d204dad3bb3d49",
+      "sha256": "4c51ce48f7ecfd6a1ad5b951284668e33a710872f102442a36ea9800e7f35fff"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/benchmark_context.py",
+      "git_blob": "2ace45c663a02d2cb07daa8f385fd2ae12f34b3d",
+      "sha256": "f645fc3b2abe16b840f033d8d5d65e6758284afc6e5e40a53f30ab301c387857"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/benchmark_observed.py",
+      "git_blob": "cb6a3aa8c2e7d06b4e778a9e1da84c4f6e20ca96",
+      "sha256": "1ed3715c23a931d276505e0857539e5505beebbfdcaf8ed5e0343d4bd2ebd4f8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/context_notes.py",
+      "git_blob": "be8560e71e71e6435ddea0b9c26a3dcb83be312d",
+      "sha256": "43bd2f81b7926a3b97e81da49204cda77c037aec4ce51c69e1b5731764841a8d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/experiment.py",
+      "git_blob": "ba1f850e8a33abaf74f84e75ccef20f5f67be268",
+      "sha256": "e0eb1f51bcc787a32f7cc42dcd48fe06ad81379efda7fb82adc370594d8ada85"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/observed_notes.py",
+      "git_blob": "c671211d031f7a4928c56183121640e99b97cc37",
+      "sha256": "235cb82b96a10adb3f3e322a5e99c54200bbd5e25b3f69a1e27f597b3d2cfa43"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/p02_p03_reused.py",
+      "git_blob": "d3db4289fd852d7d3bbecf1b84b895c05d2db957",
+      "sha256": "0d129fec755ba926411e680993cd942db186b67ea4ca1614b727a307dc15f7a7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/pitch.py",
+      "git_blob": "d998163cfbfbfe86c3ec1e8d71a8a67ef9947c19",
+      "sha256": "fea4f15dbbb7cf2444abcfc80f9aee338d8c409d7087141ecc953e1883cfd247"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/test_context_notes.py",
+      "git_blob": "d7ccadbf3cba12789aad5da0c0bad96fb16f91f6",
+      "sha256": "602d6a933671660ddfbb1bfef496d3e25534dfb59c335986b20c7dc14fe5905a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/test_observed_notes.py",
+      "git_blob": "13e6e4313a3c56cbbd0576094ad47db17c4b891b",
+      "sha256": "e7fc95050ab1d66fd2052c771e72a9aa9240150e91835ee43a3f52766af6d525"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01/test_pitch.py",
+      "git_blob": "6fb15433ad0d83b92b0e6bf5765bb9f8f8a896bd",
+      "sha256": "a7ec0a66e186f1dd93b2b244d73d27ad1c3585afb604dda27f09b04003e3d249"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_diverse/EXPERIENCE.md",
+      "git_blob": "06a26a366986ee22409bd1b7f0152dc081dcba1a",
+      "sha256": "d0046a0cc3e7c3abd0f7dd89ebec7256b3f26ce5446be458b7a05183847bbb49"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_diverse/TESTS.txt",
+      "git_blob": "8ca7cde6d6e2ef9115945fbfb1d96434018836b9",
+      "sha256": "0fe3c5ccaba3f2fee74a0b73325bc16231259c8d1a8c77bcd29ab65844f4e297"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_diverse/benchmark.py",
+      "git_blob": "e8b45452564fac47a9344faaca14df2f1c88fff5",
+      "sha256": "0fc13f38204e288530ccf68df021f8d980bf66686fed8f816cc66c5e769cc42b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_diverse/diverse.py",
+      "git_blob": "fd4a5f00063aed29f535527af6edab8946aa77ad",
+      "sha256": "6cb85323d5410f492092c4b38749700bcd97bf295073b62b79e1b09c21bde432"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_diverse/evidence.json",
+      "git_blob": "06066f8f0ce851edd423ff68c9923072da638995",
+      "sha256": "e6a8a1113a20ee3946604485f81527944ac0f69ab5cc018170c32d2153ac8bf3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_diverse/test_diverse.py",
+      "git_blob": "838080a21bee717a37fb7563a6a0f264a4042552",
+      "sha256": "b7a3b12244de892a328fad9e08fc013bcb1c4f4d04302f9ad22d0662da685031"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_events/EXPERIENCE.md",
+      "git_blob": "1a2dedefee239083c20af8e986adc72bbaac4999",
+      "sha256": "fa3c1c6bc11e295fb6f023c45d389f7272297c18f61eb90dbf547c1ac5cc5870"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_events/TESTS.txt",
+      "git_blob": "1288e1180aad823831b923576d1660840b4afd31",
+      "sha256": "696e743cf62e1c12417fa554c327f0797b1a8d912afa85fc99d41862933a1ad2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_events/baseline_preopt.py",
+      "git_blob": "cfc2cc19235e7d240f646ea6c097d22dcd3b3d8d",
+      "sha256": "25c4d9a7c38b8714e1394cfc0898386e118b11f8c6722a43617617bde4f2b240"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_events/benchmark.py",
+      "git_blob": "aca50d0c8eb6542773b6f710202db582baf49586",
+      "sha256": "14a3ba5cdb9fe4ce3535e7b90337499b7adbd1ae1ae754eabb41e675c75124e7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_events/events.py",
+      "git_blob": "b3190356937561f4efdb010f196ea0726e7a10bc",
+      "sha256": "d775c475b22c38107cceede6b8f9f7498967cf3415422d463c9f3fbb988f4233"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_events/evidence.json",
+      "git_blob": "202e899de150abd312f5c025b79c55dbb5d4371b",
+      "sha256": "496bdfe02d0bcfb211ab07eb861f5d5d66dca5544d9a240ad6d10fa2f0127572"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p04_events/test_events.py",
+      "git_blob": "e4a7a7543324a9d556bfcc9d20dc0bb7df7b95e8",
+      "sha256": "0ddc99e6d18bc37c4e7a90a05af3a5faa215f7e7247e5a6727a41dd7f701ee6d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_adaptive/EXPERIENCE.md",
+      "git_blob": "8350f5f45ce90e8aea7e5cc7a9dc9437424a5efd",
+      "sha256": "058db1dc560900e9fe434215232630956a419a3b0cc8c9066901172f251eb395"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_adaptive/INITIAL-TESTS.txt",
+      "git_blob": "2c2b5f3996e49a519e861d515583e7bb12f7b866",
+      "sha256": "90ba424553eada20fbd099fa41a438280edd623139b4db0a1fc974a80a653f37"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_adaptive/TESTS.txt",
+      "git_blob": "bd2235c33e071767064b3fccfb299c61639006c1",
+      "sha256": "ff626075a1b9a54c2fcd015a0d9fc07dd7a775f3021aabbd1611fec742a0fbf9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_adaptive/adaptive.py",
+      "git_blob": "99ac5e92840d8b7dfd14612d05e3dbfc159cd77b",
+      "sha256": "9dc13dff810637b0cf519eeccc994a11ad22c64db52fec6a62b9c523b589c0b8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_adaptive/benchmark.py",
+      "git_blob": "2ca4323bd5550f627847d80af7b231d4d8a5b250",
+      "sha256": "620d438deb50f8607d1121a406a58ed60c5711d7290ec67acef926c66642e3ff"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_adaptive/evidence.json",
+      "git_blob": "356bfdc8f5c10796b0e0978951d741ef9b601d52",
+      "sha256": "597575c58e617e09abcb9239dc56eb67bd006f5977ddc7581ec1de9b9f86cb49"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_adaptive/test_adaptive.py",
+      "git_blob": "0e31074030bd7497816e08934ed07cb28c012dbf",
+      "sha256": "03588e0c2f25935ddeae579c8d7b9775b303d4c4b55b2d2a43168b812e8613ce"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_alignment/EXPERIENCE.md",
+      "git_blob": "b1e8a9b122bb7256b42cfc4e7d33c54916b9c15d",
+      "sha256": "22fb571b3004120506695ae7b5240520bbac1856ded66892994ac02a41f4ec7b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_alignment/TESTS.txt",
+      "git_blob": "be8209d0cf8f2f0abb9e8ed6ed78ba328b8e1da4",
+      "sha256": "24da161eebb2ae2c176a85eea99bbb4732bbac19cf2a5ead797e495984e38265"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_alignment/alignment.py",
+      "git_blob": "062536feb8f69c2e3b8deb7d3b8341bcb4a10a7e",
+      "sha256": "fa6f39f68f7637be26d37f49fa9b7775d8650ebbedfe821d0e26e03c2028e22b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_alignment/benchmark.py",
+      "git_blob": "4edbc44550428b1022e47d1b11de276dc9e49262",
+      "sha256": "801623e410a8be84e9d4ae2b07ad72661f443f8c12ed2d76598f0220d88ceff1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_alignment/evidence.json",
+      "git_blob": "fe82c6bc3512d0742e5f528f2e7b594d5f4b1047",
+      "sha256": "750232d4f0eb944c1bf696591d3c3aa5aae5bf71560d7506c6154118612f6b16"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_alignment/test_alignment.py",
+      "git_blob": "fb8ca91f00e068069c57f75a3f57594707bbc881",
+      "sha256": "91c4f281307f26b29fae48cba7601d8bd38fc0eacdc7df813807c082591d39d1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_composition/EXPERIENCE.md",
+      "git_blob": "ba2c053cdc3f0aaa4ab92db0a0dc5bf81f2409e8",
+      "sha256": "934ea4c3dd02175e49e3ba6e71cba4a2693229f12c55ecbc606fee08736877ec"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_composition/TESTS.txt",
+      "git_blob": "209cdb916b1df8723bdf21986f7f86654ca5a4de",
+      "sha256": "4c2ba2ea2dfdfdde736c83fee230eebde0f16eb70ead6d39f8fa0cb347390487"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_composition/benchmark.py",
+      "git_blob": "fd46e8046430c0db759f4a95f03e8f0715eb0581",
+      "sha256": "2a1b09306e983ee1eefed6c681502ba88255a7354b59be36be4a2d473f2124f7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_composition/composition.py",
+      "git_blob": "2e0da1014af4a8d0a4ed02345396e3be07cc53ae",
+      "sha256": "ace2807c7415807e9be6dcd0b0445922610e002840e42453f17592c5211e1845"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_composition/evidence.json",
+      "git_blob": "215e0e7dd9f2ce67af113fa355dcd3d69edd59ba",
+      "sha256": "1d4318ae9e7a5945b0944d4795c1d65f52c132671613f0af80760592c01c34f8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_composition/test_composition.py",
+      "git_blob": "b49fefe22d1f92a8f9c505bb828da7968da52a3f",
+      "sha256": "8602377ca88fcd35c1da10f4747c303d259aee318099314a5d993f1db20064de"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_conditioning/EXPERIENCE.md",
+      "git_blob": "4b35002176f096ea9fc0a4a67af8ca2d3a81de59",
+      "sha256": "d6ac1fdc647a0ce851c0058f4dcab40b341938e6cd8b7d053da4a99b079412db"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_conditioning/TESTS.txt",
+      "git_blob": "672dd0cbf0cd371dcba2a98bfed8cb04e66bb0d8",
+      "sha256": "c36955463918c2dbbb0304497568b3992eb3430c98d4e7f58bbbb6290c369215"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_conditioning/benchmark.py",
+      "git_blob": "699cf61bb830049e350c628d9d4d8c8bee7d1727",
+      "sha256": "72294760dbd604ff7f63240407e73f8701f0e64bd382f9f2e83511e9dca245fc"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_conditioning/conditioning.py",
+      "git_blob": "f5b92b91c0c2e16a0adcdc52efc2114edee1617b",
+      "sha256": "c7c00085d23a694b493f20547037109e7df124dfeeffefe2056652aa247338dd"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_conditioning/evidence.json",
+      "git_blob": "9f2096d4e2609e320026f0761cd3f4428a59eccd",
+      "sha256": "6b09cc64b2a27a84a05b8153d2d379df8c6940df4e94c19bab4befcf85761d09"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_conditioning/test_conditioning.py",
+      "git_blob": "ab4ce5d1cac13e63877e3884d6d90038b1ac5302",
+      "sha256": "717d7886f36aa007a2d9adeb0da1f7903fbf2f180f04cc943c8b3136a9db2504"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_context/EXPERIENCE.md",
+      "git_blob": "b5e74c9f433cb9b7c5fbabcb4ef1257f950d11ed",
+      "sha256": "d2a39f14aa9cc03fc64c3a3b3b1d038b008f421f8bcb064285117b26239dcafd"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_context/INITIAL-TESTS.txt",
+      "git_blob": "a44acc8cd266d591804c5e8b81c336dc4a432fc2",
+      "sha256": "eb82bfb8da16a0adc703b04c92c4c0d9abeb76b5948d5cb549c062059a3a241a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_context/TESTS.txt",
+      "git_blob": "03f6bdb1df2003459128b4bd7814a1c53be9e729",
+      "sha256": "f45ba0bde4d2a50598463cdef30cf4fcee05e0477c41f79640b4b72dc271f77a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_context/baseline_preopt.py",
+      "git_blob": "c67167e833b0cda1cc2837e17303251c13f3b6a2",
+      "sha256": "e76214d0aaf211e531a8edcfdbf6a0c93bfa9d99ad8bc748f18921a0ab0d6c04"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_context/benchmark.py",
+      "git_blob": "2a65938e2df558fe49e0108bd5d7d37bb3c62cd7",
+      "sha256": "512ad62f250a90e65766f7a16f72b262d032fa71d3059ad0e7556c58c57383ea"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_context/context.py",
+      "git_blob": "cf169035d867c0d0bd60e645e934fcbe28674f86",
+      "sha256": "84be0f35792d60572fbd467bfde3cf4e311bf596bfd531ba418a96cc355ac495"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_context/evidence.json",
+      "git_blob": "125ae7f2c98f6ecbe77588042744ae46c1789743",
+      "sha256": "d91357201a016faf1c82f8062b65d00d3b7c90c63875be5240bb80218d8c984e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_context/test_context.py",
+      "git_blob": "9e88c531ba4b2a808f4383dc2fc6fc5885373858",
+      "sha256": "df15358bc58942d189cff2c10b8e8382163b1ef3d8accbe4272e81d372334c51"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_editing/EXPERIENCE.md",
+      "git_blob": "7a1f0aacce6c56471ca2022b04b4ec4fe6d4888d",
+      "sha256": "d4818ff432a54f017f4b37b290f84d9cbcd8c89755e54257fe12b3c06fb60ac4"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_editing/INITIAL-TESTS.txt",
+      "git_blob": "50697ba1afbdd883eb49fd9aa70a6a710fae1e21",
+      "sha256": "e8d89a7c3d54e3b5cd496033fbe5b640a09cb46db4d0e0dcb76aef78dced3a8e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_editing/TESTS.txt",
+      "git_blob": "594c8c606afeb0b7fcf73a86f4f9c7eae6d93e83",
+      "sha256": "37d694f254dd95cc8a6f5ab91d3aa48e8e2b9c21c60db61e50764bc93d28f746"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_editing/benchmark.py",
+      "git_blob": "8181ff4b8240e8c8475fe6301a43fb50332ddd18",
+      "sha256": "e31ff80244729be9634f200d9facf46ba88406f09643119df8d4a9f61766e5ec"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_editing/editing.py",
+      "git_blob": "570bc1dcfbc5816bb667b8593efc458817e8a2c6",
+      "sha256": "df48ba76ed896157af6bccd842135c46b237d7d20ca6856b1b917616c05e2d75"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_editing/evidence.json",
+      "git_blob": "ef3bf8c425d73223f69760ee3e005f203950cd7d",
+      "sha256": "7f0cebe0ae881764ee293916c10eb147ffaefe980f9fc77b304cc6a066c85a15"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_editing/test_editing.py",
+      "git_blob": "1354e359ac0728390a4a553b580bea4dcdb7bb6b",
+      "sha256": "f592e5b668973452988da504e5ab66bfc331c75b65024c2870395cab05078512"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_extended/EXPERIENCE.md",
+      "git_blob": "d5be63d546be20ca0e1b70e2dfcec53c93018e4d",
+      "sha256": "6bd497b21683469d390868d146cc75607fd13dee3b56c6869aeedf58ddc12e9a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_extended/INITIAL-TESTS.txt",
+      "git_blob": "9bd042e3698122385457dad7df97fa322d4b0ef4",
+      "sha256": "998d643c9440bec7d5a5b3fb8520eb86610c9029254aad4e8851624ea228a7c1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_extended/TESTS.txt",
+      "git_blob": "2be6f5bf019cab770ab7ba9ff41265b49f1bf306",
+      "sha256": "6eb47c8948b9879099d24cb026494b85ef2df484750e853d0d3ba245836adb13"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_extended/benchmark.py",
+      "git_blob": "b1152c40b06f93d07abd6545e4aed458253fc502",
+      "sha256": "621e844a51c67e46bdfd9c9322bcae7fdc91a237ee43215ce835a1b70757d6d2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_extended/evidence.json",
+      "git_blob": "af75e74c695386e66407f6908af325bbafc4b0d7",
+      "sha256": "1901f374313878f193b6c6f0c6c406029455af24e3025ae47e3bbf03809a281a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_extended/extended.py",
+      "git_blob": "1e6de96390855feedb30a25c9f5d00d8c86dbbda",
+      "sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_extended/test_extended.py",
+      "git_blob": "214b1e8bc7750e2faaa3550f1eb13fd818a6d5da",
+      "sha256": "b49e4c8b61b8c58e8192bacb56101ae59006d53599b38ff7733476eb03b5fb3b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/BENCHMARK-TESTS.txt",
+      "git_blob": "f42d664e9c0a799e55372e05e10d99970c249a00",
+      "sha256": "bbcb605a249e31ee3382342b31ab04bfb2fd9ad343238316c647614121f941c2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/EX-QUERY.json",
+      "git_blob": "753c039e46b8a4e7a69838002f97d9c1227aa064",
+      "sha256": "b59ec3b737dd94d0a5e070587b96ce52f00c96e75473b0dc7bf126e21e9ffa43"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/EXPERIENCE.md",
+      "git_blob": "02d9868e784dc2383156ba10a114d60794a37386",
+      "sha256": "d4503e7d54b555c7fe68eabbccda73342bd78275de68394678ee0525b47ab0e1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/INITIAL-TESTS.txt",
+      "git_blob": "fd6b4e6dfe7311391d0335102dcc8fd36a35d34b",
+      "sha256": "f2edcaa3c914612f75a7d1c968f586ea02605a614e2b201d433d2ce22bed024a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/P06-INHERITANCE.json",
+      "git_blob": "12fb64ae3a5ba53eda92db8668552c86f30e79db",
+      "sha256": "4cef3958a292bb8fb1202151e6763c35ad2f9f955785ddb61c3c283765b80523"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/TESTS.txt",
+      "git_blob": "0b07432d11ce33532f7efac76da195b7722b5b80",
+      "sha256": "6cad0af146d2ac5b3635fa7e4e4c7960bd0f08d263566c8acc8b69efb1d79c42"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/baseline_preopt.py",
+      "git_blob": "ff08b6eb760e7b5130e6508b6947a3c324356172",
+      "sha256": "e132e9fe51725ec48a77870941396c94a41f557424c6d6e9cd4988d2d52e8bcb"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/benchmark.py",
+      "git_blob": "0db17060c273f6800d333cb6ec5930548365e4bf",
+      "sha256": "84da73648645167ae70f65834f0e8115d6184cda9d9b62b8a98878202e4e6e0b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/evidence.json",
+      "git_blob": "3369ff66fdbed1e1e03f4f53b20a336e7dc9bdd1",
+      "sha256": "3243b8554224fcff7ad2625ad47c1cdea6c58413234d64776910be86b5568c0b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/focused.py",
+      "git_blob": "ed1df21334d869526bbc1b8ed1b4d964f9590753",
+      "sha256": "d6ff0e981eaf0ad4b20a0dfc146caeff21b7d7643be434eb8f03a8372e02d7c3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_focused/test_focused.py",
+      "git_blob": "b7734472be437dcb2572650554e2a800e059991f",
+      "sha256": "24430b0c4d123f7afeddc5eea77fd2b79a349bc0b0f1734498ac30d0cf93dfae"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/EXPERIENCE.md",
+      "git_blob": "d81250ca56fb2f9bc205028ba195ef7222a40693",
+      "sha256": "3673372df33f58a726712fb36d695dd37187594a30a995bcef7bdac64853b53f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/FFMPEG-REPLAY.txt",
+      "git_blob": "7f27ec4c961b8bb393b9a6d6b59d68c9971654e4",
+      "sha256": "3ce7d289bc3336f4120f5a1ff7f5b2b33a9a1da76e0d88fc935cfc097eefcecb"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/INITIAL-TESTS.txt",
+      "git_blob": "2f3cee0dc1172e390967e6b63529c163fc6261df",
+      "sha256": "6e48b30a3ff50e579eb0bc6cfacc5eed708d172536d7ea4daa1601657b949e00"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/TESTS.txt",
+      "git_blob": "e500a7b0fd2f54b596e4daa7804c43a9bc317711",
+      "sha256": "b74d9e347ef6967f381653cb759bce002ce0b879eb86c386d262599b633d6971"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/benchmark.py",
+      "git_blob": "413cb59050ebe2ac019670415ff99fe197b7c6d5",
+      "sha256": "4487bfa3b22cdf5a88833aafe1382bb2deef3976e09381e2a36c8766a4366f50"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/evidence.json",
+      "git_blob": "89c705d8594fecfee35a3ed86dc0021ebac6e03b",
+      "sha256": "09456dcf4dedf819504c254e705908ea9a91c62b9bc4873b50acd2ca0b79517f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/library.py",
+      "git_blob": "8df627a33bd1558818684799a60e49eaba2347fb",
+      "sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/test_library.py",
+      "git_blob": "79c68bd48565d280291f8ec85691bb136418fb60",
+      "sha256": "4466ce7d9aa188c412306a766851d6b614d52ae19a289bda51b7a8879cbf55c5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_mature/EXPERIENCE.md",
+      "git_blob": "c0c5acd305d782de86d5c651c1947b29924409e6",
+      "sha256": "7f44e457cf9a81b1bbead351ba1447cd63be2033122b3c03d32adbaa5f150884"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_mature/FFMPEG-REPLAY.txt",
+      "git_blob": "123dd2b9d02aabc0d7a750b7d6778d32f8443a9b",
+      "sha256": "4045741a894800c621690df166759d326806fc48106398c9bc072c9e6f8cec1e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_mature/INITIAL-TESTS.txt",
+      "git_blob": "56adf62f3bfe2f4e51c781bc5e7003d4e6c65fa2",
+      "sha256": "e441e4fedcf9aaa8f5385527e5a0dc4c96c6b503228fd72198443ff01d943fb8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_mature/TESTS.txt",
+      "git_blob": "9db414c3e601ff0be6d0a05d65eba6677a47d0ce",
+      "sha256": "d675c765417e7d72334252c51fbddb0e2de08931d45d3c3fcddff1d7c8efefe9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_mature/benchmark.py",
+      "git_blob": "5bf202831f65d09ed49a1b1be3e5c4978c76a065",
+      "sha256": "bf3dd6110f129731fa9d8188904d681b8345b3b550a67476d1c5dc0e742ae2cf"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_mature/evidence.json",
+      "git_blob": "86fa1d72b44af544534bc166ab8556a323214f59",
+      "sha256": "ed3ea8655ffec62eda9f50c18adb145cfbb45ba45e4daf260abaad8e9c07ac3d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_mature/mature.py",
+      "git_blob": "b6a2a2cc38fa74810e7244522413684a0b1a7274",
+      "sha256": "a4d47bc5c1f38ff6f90d16b8c5a5fdb5e7684e078110cd883ce377244f73bb19"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_mature/test_mature.py",
+      "git_blob": "c41a1054796b7dbba67264ea8287d972f0aff0ce",
+      "sha256": "fbf38ec7fe3576a52ecdb58fbe16704ac3a36f3e6d695156c5805ca307037640"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_practical/EXPERIENCE.md",
+      "git_blob": "0ceae0e933fb27c868c751c47cf9b715ede53564",
+      "sha256": "4252dd6ff1dc14559971ec5d0f6bdae29e0997fb017f7cd3aaa07ebb29206ede"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_practical/INITIAL-TESTS.txt",
+      "git_blob": "021c1d5b8c2557b58bc8888647d25c5abd317c28",
+      "sha256": "4c7121b8ccb6ffd4fe561ddd7f6b38de23ab9d8c6d83d7bd923e8d9e7c5a8037"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_practical/TESTS.txt",
+      "git_blob": "ac2ba8b46ff1ef230f55bdfec5e24dd2b849d592",
+      "sha256": "6b22e33e40b767b4a77e146ba2992a943f055f9d40ee6e6c1f7b03d2178ced61"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_practical/benchmark.py",
+      "git_blob": "3a13baa04edf754e26672bbd02d7d10d55d3d464",
+      "sha256": "dd32abe6e1822b69045f3e3e8608bf0fa3e915fdf9adba6fc6ae69b4f2589f49"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_practical/evidence.json",
+      "git_blob": "05702cd4c57e3d6ba992cd86a4f6e20e92fceb27",
+      "sha256": "6de565c4e0ad1324d8025012ab13d6e1c2bec0ae626a4ac9a3927d48452104ae"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_practical/practical.py",
+      "git_blob": "18a4c74a27d2c1569f39561ba86cb8b21a92dabe",
+      "sha256": "fe2dc9407503e8959c8773843ec1c2120ac4bc5e1dfff38a8aa9b56f826ff0a5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_practical/test_practical.py",
+      "git_blob": "2f7514b0455b6b74c597db7e3c9edba1e815e0d1",
+      "sha256": "71f56dc6479826e132a7c56258a7439dc126e983385efc177a9658f3a9f95335"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_render_support/EXPERIENCE.md",
+      "git_blob": "628dae1544959b9f63c42a48e6ada8fce234f7c5",
+      "sha256": "f1205af119b093c74019c972b32a465fa4abbfcb60bda3451ad5f56fcb769260"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_render_support/INITIAL-TESTS.txt",
+      "git_blob": "46bccaf249a55e19ed9caa750a27cfd78ad66cb5",
+      "sha256": "045bca910a1cbffc2cd2b6fc26a22302645bd467cbfc56dfa6db3418596071ca"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_render_support/TESTS.txt",
+      "git_blob": "a52eed8518ee4fc339115abee9e3f95ebf205fb0",
+      "sha256": "0cc64c186b5994954315277f50759fe8fabd92c636d07f8ed0fb6bbdbf77c44b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_render_support/benchmark.py",
+      "git_blob": "ca4d01807cdf8befd66ce19bc3b6b038cd98e2f0",
+      "sha256": "beeaf871dcc72989c4b3cd6a47337ef55b9b257442d72771ef9f87db7562c6c9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_render_support/evidence.json",
+      "git_blob": "622d5d8e3790409c7d802a4de33b4106071c4909",
+      "sha256": "eea8f430b838f99ae8058685b6f3e2a40d4cd74ccde6439a6805a9f59faf37ce"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_render_support/render_support.py",
+      "git_blob": "b30a62600ef23456287de9ab8e5441d1a8dec612",
+      "sha256": "191ad0c5c631257bdde52e9a61defa0d95f31de373aba5c1935f423247754ca1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_render_support/test_render_support.py",
+      "git_blob": "ccbfef4f5aba77bc5e069ee58d2d9775a04ff676",
+      "sha256": "fbcb10770c4d0c005f91ebe32ea3a68595e9cc5ab0ea48abee082e906515d654"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_spatial/EXPERIENCE.md",
+      "git_blob": "bc19677ee5f19e49b2f97661d14147d2ca110c92",
+      "sha256": "064de6fafc099990ed964f4409155e5a00844db08ae3e8f6e66c3c405ffb6aaa"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_spatial/INITIAL-TESTS.txt",
+      "git_blob": "6b583c4cb01498eedb3d8bf2db0dc0d661106724",
+      "sha256": "6646ccb4f62273bd5529a96ec99a241a89b647134c22daecee774a638dd46189"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_spatial/TESTS.txt",
+      "git_blob": "c623d032b6085f4066716eaf02c271d963c70ca6",
+      "sha256": "9527541618a0efdb6f9fa06f1d84fc79536240db3d929a6352c90f08910b7b0d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_spatial/baseline_preopt.py",
+      "git_blob": "480987f202aaef64254a1e76fa00657a92a324fc",
+      "sha256": "99e59047043d8142b07ba3b2dbb837f4244c7b4d1213f1ce7a17900b2c32d701"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_spatial/benchmark.py",
+      "git_blob": "12976ad89747688aeab783049feb15a4e6963cc7",
+      "sha256": "5d23622d2fcbf96cf53a546519bd84c3520f217928239a5a9b29f855ea4cabf9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_spatial/evidence.json",
+      "git_blob": "edb7ceed3c1c2e87b047b4e253a4929f94cb994c",
+      "sha256": "2c10ae25d2587fcd28e29a37adbadb3cdc050d561b9e310668645fc2e74e964d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_spatial/spatial.py",
+      "git_blob": "80de3ebd402d12369fd053d6927b08aaaa8913d2",
+      "sha256": "1c0e83f3dd25ef02a4d79006102bfab3c3c30470caf59486ba23a1c7b05bbeb1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_spatial/test_spatial.py",
+      "git_blob": "df698c1a9424cd7347ac68f350b756223d8a2c51",
+      "sha256": "dcc5186f05d21c23741713a2c91bbac83e9f0a244e9c28671be6b6bba17a3705"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_utilities/EXPERIENCE.md",
+      "git_blob": "93cb4d1bc733bde6dd7c8762894b41c99748452a",
+      "sha256": "2166ab752421325650dadec0879754e4a2b49810e67332c66e9dbd41f0c6a8e2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_utilities/INITIAL-TESTS.txt",
+      "git_blob": "30da5a5c708bc1987995cf2ae13d6acab71b9601",
+      "sha256": "8ef4a7f898a832f488a895facd296930245da8b376091e672e03ecb63ae1e9b7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_utilities/TESTS.txt",
+      "git_blob": "91b1aed8cec5c3252c8fddaa5f58e0c326feb99b",
+      "sha256": "a8b206669f5ee1eb60267e0070994b6033bda84170efe621c29cd39fc74c3921"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_utilities/benchmark.py",
+      "git_blob": "538d57332b21b4d66c7585a79330c79ffd9336a0",
+      "sha256": "14e8e826ce7596fe28508ce24fb01bacad15ea33663b96c795f0d70807b0ac74"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_utilities/evidence.json",
+      "git_blob": "398103fa22d716cf530b98deb2c2c11cd59fa43f",
+      "sha256": "58f29fcaf590d715e09976990a74e5ee70795da59e3a154e3f67ce1d9a89545f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_utilities/test_utilities.py",
+      "git_blob": "66e7acfde5cfd572f6461a894c103539131cdbe8",
+      "sha256": "25dc1275c81ba6e4759c131fe9fd8330444d38d61309bb35279e72faea485af5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_utilities/utilities.py",
+      "git_blob": "219ff227fa141836229bbd14459817f42f35287f",
+      "sha256": "7db2c1f790c34ca38a6c044d13abeb489e17be381a129a87231519c9b8a2d09a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_workflow/EXPERIENCE.md",
+      "git_blob": "ba182d601a171ef003295963eabe3454c6a866bc",
+      "sha256": "cc58a454635f66c447763f0e10c26e76be89690845473a1ca7f448ccf424ab66"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_workflow/INITIAL-TESTS.txt",
+      "git_blob": "7abd47787d8c9b9073616d8ae3e3366bbdc56e6e",
+      "sha256": "f71438d51ac97fce3e1f1e54dbfcacb97c9387537b272b9ec1d83ddf142d457b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_workflow/TESTS.txt",
+      "git_blob": "fcb13105825728ce46ba402de952f9588587a8d0",
+      "sha256": "3080ab2c6065cb702ea1f301102317f64bd77b3d5474a9605109dbf4553e87f0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_workflow/benchmark.py",
+      "git_blob": "ede403c01a6db857c0fe50dd704fd53a79b67826",
+      "sha256": "ddbf010e5d788a0912389627a57c9b306a7072d0511d51378316b81bf75660b2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_workflow/evidence.json",
+      "git_blob": "eea23dd7f594302939abd7f41d8dc1d99e91c67b",
+      "sha256": "b406e7e58a31ed60bbd7e04a344187b392b2069f95c943a1e04096d35a94996d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_workflow/test_workflow.py",
+      "git_blob": "10a9f960c0dd8d10bc4e5b8fe7c4188a3cdd6987",
+      "sha256": "3a6a0e235e4248e3b8a1c52d3c47cffba30eb16b1a46a163adbb5edf3a97c955"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_workflow/workflow.py",
+      "git_blob": "0b6aa5e95f244b8f7a5d4b5ee7820d4e161abe58",
+      "sha256": "c13f05eedcae26f79fa0dfa72b9136e810340a2597b9a57a695444f8ddae56a6"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_lpc_transfer/EXPERIENCE.md",
+      "git_blob": "7efa15756bcde62573d093fca1a3e3913633de97",
+      "sha256": "3ea14ad98f57fce83b06e2c9beaa6681ae0dc31a9192751c1cf1346d6c5f2088"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_lpc_transfer/baseline_preopt.py",
+      "git_blob": "ee53bf98702d975c249baa77c238e9d91a0cc0a7",
+      "sha256": "294ce37bc57df972a430943d39bf6f01ae19035de829891b90ee5d0a27b20e3f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_lpc_transfer/benchmark.py",
+      "git_blob": "903f4b557df9736ab6b724ced18c044c0343cb69",
+      "sha256": "27501768a718d667c1e99383876c9b2466059714c12697404216ba4bad476e1d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_lpc_transfer/evidence.json",
+      "git_blob": "e6988fc9583781a504ed09e16cfb3a25e05522fc",
+      "sha256": "6396e3365c7c44d9831b4aa6e95be0031be3c15f6dd68bb4e2959ad50cafcc93"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_lpc_transfer/lpc_transfer.py",
+      "git_blob": "13684784b54beb2c3757ca47adb49d036d89ed9c",
+      "sha256": "42033a4b2f3b807748b647eca279f6abdffc349a7100bfcfccf316913e5accb5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_lpc_transfer/test_lpc_transfer.py",
+      "git_blob": "e2b7a8e800300ed0a058d8b5d2f288fb19adbcf9",
+      "sha256": "9d6bb14d1d6ff4c4a0c980bc43e17c183155af763bdadeb0c7ebc98afe9bfcfa"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p03/EVIDENCE.json",
+      "git_blob": "bd429eb7336b18ba6d28dd6df2e0dae0a39e1f81",
+      "sha256": "834dde125869ed578912a227810a6f0935cf167c758b5d8d5a760fe2f158fc69"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p03/EXPERIENCE.md",
+      "git_blob": "554e6121f94fb232878b001aa37cd629acd30b7c",
+      "sha256": "c549ba21aee1ac79f1edd656bcebca9aa1b5b0da04395fddb1b3e31f7ce366ad"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p03/SHA256SUMS",
+      "git_blob": "5218f68a46890dee3e93b340c8635cbc74a46f6b",
+      "sha256": "246f4bae79fc13ce0ab07ff029bd45add94dba8df4c57bc14e18d1b12be51370"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p03/TESTS.txt",
+      "git_blob": "53fcb3ca88571692c01cf484c5a6d8e1e7415bea",
+      "sha256": "e75d89faee42b904470bf2b7780e6a403ea65ebf09b93f14d20e196a6977260d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p03/algorithms.py",
+      "git_blob": "d3db4289fd852d7d3bbecf1b84b895c05d2db957",
+      "sha256": "0d129fec755ba926411e680993cd942db186b67ea4ca1614b727a307dc15f7a7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p03/baseline_preopt.py",
+      "git_blob": "daa0e062f639c107b1bcc43b6f9e55a100f9bcb2",
+      "sha256": "2798ebdb5b3e87aef379b161474749d8f22ae986cc8d1fb9b43c2b8355d64167"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p03/experiment.py",
+      "git_blob": "049af889360a531eec7bc719c055cbb39b07b714",
+      "sha256": "fe539580b7cad04185578a1cd3950dca0f6d814e22ee57b85c7117b103fd6b2e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p03/test_algorithms.py",
+      "git_blob": "9dcff85b3f05a1550ad81a5488fd8763f7dfef3c",
+      "sha256": "b9b80834c04cb8fe675c5429a3aa406dc11ed49d5fe84a02951643d54f1ea6ba"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p05_mix/EXPERIENCE.md",
+      "git_blob": "84dc83d8cf5eb48c5f9569bdcb3aa05c889e492e",
+      "sha256": "887101aa2a13f8102f24561a16dfdc79b3bb483575e18664f561663502d209ce"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p05_mix/INITIAL-TESTS.txt",
+      "git_blob": "b51cd48481c8bc19d42111a30d647e2a861dd272",
+      "sha256": "b11428d18157d3a925e479301690608a7a499eac3f1d61a318e19cd43e4b4815"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p05_mix/TESTS.txt",
+      "git_blob": "a29c57c9f7f56d87ca8960dcc6a869a51c872de3",
+      "sha256": "c8ee7db3b1b44b4ef82750c54d9ea9d7f8dafa152d3b4f75c58edc9fd16878d0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p05_mix/benchmark.py",
+      "git_blob": "410fd20a9858fc474b73348d60135a68c718203b",
+      "sha256": "078e517e7a8c26c1413e0f23c60acd803b53fa669adc886f8ec81f37a1ce6d87"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p05_mix/evidence.json",
+      "git_blob": "2cbe3db7fa27d1fa3bb92eaa7955fea61e63851a",
+      "sha256": "ba42faff51799632e7c434d623f514b8b20c1c207f011bff30322b53ba13bb77"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p05_mix/mix.py",
+      "git_blob": "f8fbb9ecd6e0e01541b0c739e20201e73eb53186",
+      "sha256": "75cd4f0e23b7764685c95f1def5b06981bc196cedcf975e905a500b51d9dfff7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_p05_mix/test_mix.py",
+      "git_blob": "08a28826e0651eed61e09b25da13079fc20e3be7",
+      "sha256": "fe2a52a2f01c5495c8a558e72e9453abe397e2f4af92b51a49761d211049e595"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_reference_timbre/EXPERIENCE.md",
+      "git_blob": "c0d75ea5635a28e5281391b10cbf38e5b4202143",
+      "sha256": "0ae4631754c4b91a72d97bf06f410069801b916b76f8d0c2abadeaa34b737641"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_reference_timbre/TESTS.txt",
+      "git_blob": "f28beaa2ce48526c74c2fa366c32551c6384e98d",
+      "sha256": "c5cf3cebc0e503330e28f90acc036bcd3092da0adf02c963edab695cc813009f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_reference_timbre/baseline_preopt.py",
+      "git_blob": "865afbf080d692679741fcb51082abcf2ba589d0",
+      "sha256": "54e04b30d8d98b73b8b31ad2feb152e35ebbcc3fc6ef5e4529ebf12e885be0f2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_reference_timbre/benchmark.py",
+      "git_blob": "59f11b56f7b580d5d70de8506d8222a65988ca69",
+      "sha256": "8dd2eba8f33da32954df6a5a0d95decb83f9e1bad855a3a3688acfd248486f50"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_reference_timbre/evidence.json",
+      "git_blob": "548c00a2cc9d78f7926d335b0a9f1a32477cf575",
+      "sha256": "8425a25a16bf614a305042743be15006a32d05ea06890faafd9936c7fc3b09fd"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_reference_timbre/reference_timbre.py",
+      "git_blob": "6200fd5ea3dd66cbc1565c25197eaa5301e442ca",
+      "sha256": "f7b71f9657a66ff7de2bb68388f578fca04a2af757a3b067e6eb13e1f67bee2c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p02_reference_timbre/test_reference_timbre.py",
+      "git_blob": "567e47f5b7cedc690a935a9dcf5c07b407153bad",
+      "sha256": "06c0e5de1eade5678aef42e7f459ef2d210e74c91f5712d50def7316e22832a4"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_pv/EXPERIENCE.md",
+      "git_blob": "be0b6bd0bb623eaa560c22a0bbd7eca8098db555",
+      "sha256": "4fad19c218711a1f94b5c262f60fd7f844ccde722b3bdf0b8ce74e280690077e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_pv/TESTS.txt",
+      "git_blob": "1a1c06a0441f07dde8d5d2651762568a6a77562b",
+      "sha256": "41ef578e66c95f4f84bd2ebff9d49b2ef3feaf6d82c09d827b2cbf05fc95e8fc"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_pv/anchored_pv.py",
+      "git_blob": "82e9dbabff6553c59ae383f70cbf499b875de2ea",
+      "sha256": "49618ae5c02f0ddac5b8546d732b857f1ceec3efa7d2d3eb38566e03c98681dc"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_pv/benchmark.py",
+      "git_blob": "71da966bd3b8f3acef4ca16c316d66d7ae0417d4",
+      "sha256": "7c94d0aaf9b5356f803ca711ef719faf2f740688668a5bbe6d44c5790a870c4b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_pv/evidence.json",
+      "git_blob": "7c84b1362f74202e5b48e13fc47ed51b53bfcfb6",
+      "sha256": "a72727387e4941dabde945bc74f2fdbb098009af814d27c295acaef804f26622"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_pv/test_anchored_pv.py",
+      "git_blob": "1967ef74baf8106bef7dafbd8390057d9e3e57bf",
+      "sha256": "5782955c7404fb9f7e6b6ed73e249b6bafd166c5ec8c95731e636b6db06153b7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_wsola/EXPERIENCE.md",
+      "git_blob": "f073ba6c129aa2700a40dbd9cb908147533ea4ec",
+      "sha256": "6b5ac74ec798a9886aabd019b34c3239b98efe233c1ef679236083db835b84a0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_wsola/anchored_wsola.py",
+      "git_blob": "ebb3bd43e85d453990d9d397c071216aeb5944a7",
+      "sha256": "33603d51c93322a4c6cf5112f495d2ed20e6830302f5aecac6b0ffb4df4df09d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_wsola/benchmark.py",
+      "git_blob": "639f87ddddb1e28453a5c2acb7227d73a736eaf3",
+      "sha256": "1cf66392e3e19e8bf1b0c6f7184999062e8815d12be4181ba3193d33a9467559"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_wsola/evidence.json",
+      "git_blob": "e0cb7d3b6c6560675777cce74d9bf1663814943b",
+      "sha256": "f7b6309706d3fe8969822c643d4e079d92250ee22cc3f04f060adfe7f59f1950"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p03_anchored_wsola/test_anchored_wsola.py",
+      "git_blob": "d02c1130a07ea7026f403eee1ae47da815599dff",
+      "sha256": "1a16bc8b5c67384f460b6bb7ec5b801f01b627a075e603c4f11181a737403b60"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_block_truepeak/EXPERIENCE.md",
+      "git_blob": "7b660fc753d5750e9aaa827abc5eb6749be5194b",
+      "sha256": "b6cd18ffcafa94dbe15ada0a9b3779c23be55a3bdd709fd030c44cb0179cd985"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_block_truepeak/TESTS.txt",
+      "git_blob": "64200af0281999ea05bbab8d374845feef99a4aa",
+      "sha256": "9d7dc1a48cdf444afa600e5059baeb9b2995d189ae99553dc7edcece98fe1904"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_block_truepeak/benchmark.py",
+      "git_blob": "e959881c0a6ba67e14ca9f4a147ee88027854782",
+      "sha256": "349c617e71fea39a1b9abf16e97a43784dd355773fd18f471863527e59218818"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_block_truepeak/block_truepeak.py",
+      "git_blob": "088f1291e63979ef87e57ae0da2952ed604d0d13",
+      "sha256": "4d5dbd47f4eb5d61ad1ecaa4f053abe5e7508e9eece6a2c171524bbbf34d398a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_block_truepeak/evidence.json",
+      "git_blob": "e2c5a21eb6e630bf02647dfdde98bf6f887e2d1c",
+      "sha256": "7525be2608104ccc5c0c9928ea5a3cfede97df020bf12da9050f29b14bee29b6"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_block_truepeak/test_block_truepeak.py",
+      "git_blob": "b6fa806ad0f18ef2ff11f7881b47bef91856bbfe",
+      "sha256": "eafbbb1bc9efee4db6fdc35cf95ad359270188e072ee33dfee23fc987dff2da1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_breath_target/EXPERIENCE.md",
+      "git_blob": "aae9920a6d92018c39225d8b46c3dfaf23184800",
+      "sha256": "88388cb08e8d99d6e7272471bc4e82fd8cf9c55c59418450cc8b714dda9e1d60"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_breath_target/TESTS.txt",
+      "git_blob": "f45f2d3dd8fb930e7a1f650a94d9ebc496f2c936",
+      "sha256": "cc35f30845b7e5ee07dc331c7679d176599faf6f48fd19b99249b468096d4cf8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_breath_target/benchmark.py",
+      "git_blob": "5ec759c705cfdfd45860bcbf0a4d8cb75ea119ae",
+      "sha256": "60b1fde6174402259054d7414349b21b658cd32147eac40d5c80108178e91ded"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_breath_target/breath_target.py",
+      "git_blob": "ed055108edb1122cc6206cb4a2edc4f6fdfbeac5",
+      "sha256": "57337fbe3e8f58e84b780b50dbf17b464cf78ecea96555cbbcc24d0507e8e9eb"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_breath_target/evidence.json",
+      "git_blob": "555365a28dee8062a8975b99a183bd670ee721e4",
+      "sha256": "036f9c6fdb79cf6d9d6b2bc40b364d92e89d9b451dcda2472f6cce539141da2b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_breath_target/test_breath_target.py",
+      "git_blob": "bbde23a8a34ed69088611eb03e5af5df2b4805bf",
+      "sha256": "d118891df02e71cf811d693ef7b205974a8ac01cde117017be524a5a9988e498"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_fir_eq/EXPERIENCE.md",
+      "git_blob": "b5a6ef9729312bc0589fab8a1bf9ab2c16959a83",
+      "sha256": "778d60a24120024ea419a8694036752df28143ddfaa631a5e1c6b68968494bb2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_fir_eq/SHA256SUMS",
+      "git_blob": "086d9a3526cd290c9836e6bc909504f54112835d",
+      "sha256": "e4a93ac694f0946d1e5201c57b6d608f0e2f7fdbb93f04914ef2126e78bcddde"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_fir_eq/baseline.json",
+      "git_blob": "68bfe961ec4333a06a4700bd234ac4ddb9cfeba4",
+      "sha256": "b0455ded93de4fb16bdaa918c32eab8fd4b76ba7f62bec36cd017d78b80da6d0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_fir_eq/benchmark.py",
+      "git_blob": "8b3d13bb709aeb4d49537977fdb4b789c88d66a5",
+      "sha256": "00fb1a120383dbe9931701bdbaf271f7fa8113ee4aac691ea5131f65b0b1d2b5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_fir_eq/evidence.json",
+      "git_blob": "a7ebc6318e4d251f4079ce257dbc0a5ac493c46d",
+      "sha256": "5d354a70d164fce2037b74748584c2ddf0b37ef52e24de4d561458a05d296a04"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_fir_eq/r44_fir_eq.py",
+      "git_blob": "63b70893c319a3a456bdf492f490039ac9a803bc",
+      "sha256": "a53c187028e63de78be912fd8bffa49435138d5fa59931cff7dfa43eb5b2464b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_fir_eq/test.log",
+      "git_blob": "f5123f5bd356b8e5656be681317137215d8dff22",
+      "sha256": "dc5a8b57de3930a569f0a180773db367ad3862e01960ee3a14e4a8246ce9a89e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_fir_eq/test_r44_fir_eq.py",
+      "git_blob": "06684c26e76afae417e78cb31e5e37dddae0d928",
+      "sha256": "bf37cf780158da80fccb2b8c79202416990c4755ece6c406e3aa432a56f9502f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_local_deplosive/EXPERIENCE.md",
+      "git_blob": "02ad74c61aaafad0d0ee6c0dda0d6d78e542187e",
+      "sha256": "10d30e42aa6c4c3695706d84579de3d322ef95315137cf7e4ab2f89e70c49d14"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_local_deplosive/TESTS.txt",
+      "git_blob": "6feaf501c3e53a168d7472fe50b4edd5c1f4ee98",
+      "sha256": "ef153c0dcd011c37b35db27a635094c9f4df840bb6f1f2ac7a0c05853c24a315"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_local_deplosive/benchmark.py",
+      "git_blob": "e9f4d1dd4ae0e617202abf604406aaa6211cf65a",
+      "sha256": "880d449350dd56e38f123b60a279a4446a4c21401dc2694bf3ebbb80edb0473f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_local_deplosive/evidence.json",
+      "git_blob": "008fc339ab91ae687be40a13314c6dde6271b409",
+      "sha256": "8f6d92aec640ab062f365ce9339686d0f173abcd1805dc5173a2f276732d16fa"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_local_deplosive/local_deplosive.py",
+      "git_blob": "38381a35a71293aeabdd9e9ff6906a015c97a7d4",
+      "sha256": "c43752677a95119b694df3e499f22b3f041376cabf9604bcb0a738d834c58c0d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_local_deplosive/test_local_deplosive.py",
+      "git_blob": "60973c1dc6021a88b237a6292a2d2284490db252",
+      "sha256": "e037dd27828ad872ed53abf3eb49281d8c6aeb0601464bdd504baf12ee2b19d1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_multiband/EXPERIENCE.md",
+      "git_blob": "6a22c18752a9dfccb84b3636fedb5ff98fdc1c52",
+      "sha256": "619d40da12e344075addde2892833971c35d713793ab4afb1bd70f4a9ef2393f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_multiband/TESTS.txt",
+      "git_blob": "0eadb89a921a9f8b54c3994dfb00058f7651bfb1",
+      "sha256": "c8f65357098acc4c5f43d2b9eec0cc41311ea335a75b0fa62e727e6d4587f6ef"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_multiband/baseline_preopt.py",
+      "git_blob": "856d537518a2cdf17552672fd1c207cfda16dc66",
+      "sha256": "bb10e21ad4f692c89d38f8cab37f5475acdc365ab9b584d3459b682d85c842ed"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_multiband/benchmark.py",
+      "git_blob": "4bd3cb39a57e21befc459e2a35746822e7742eeb",
+      "sha256": "df25d35a4e90d6365c1620d5719c52b3f90aad1638e7a24d9ab1c2d79d128bff"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_multiband/evidence.json",
+      "git_blob": "3a90ea499c5102eecbccef4053015ea3ba3aeb81",
+      "sha256": "99d1d9e1efc1054527b3ec6d9dde0e11e876fd14630a0a39637b1507617d431e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_multiband/multiband.py",
+      "git_blob": "d89e4a48c12302ab67a26dd9f917c0fbf445d6bc",
+      "sha256": "df1405239cca17d6ff600806605829672cbdb1a6c7365298d3f648fbc63d2e92"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_multiband/test_multiband.py",
+      "git_blob": "3852e199ea37f6c54e77f4ac83e19f9609167c1c",
+      "sha256": "c3a421924c05ab06a80d99430f46d9eeedfa8bc535c8bd68c658b2313aac5fec"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/BENCHMARK-TESTS.txt",
+      "git_blob": "aecdac7f62bdbfcfe783e3d89094a77b39945471",
+      "sha256": "42c5d931b5f5ba34ac3478930cbdec9ddcfd45f74c8bdfedf42c24948ebd33b7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/EX-QUERY.json",
+      "git_blob": "f9ffa032f02e170f510ff293df3dc4c2db9e29f6",
+      "sha256": "25ffed6dea066ecdcc42eb691cd2b13fd7863a008c593666d64e24824b6d1b50"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/EXPERIENCE.md",
+      "git_blob": "8901c416e834dbf217254a039d8eb2d7c2f162a9",
+      "sha256": "8970c7d40b04e2207f09fc1bce12d74775db04f63acdebc32a74a2b5c762aa09"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/INITIAL-TESTS.txt",
+      "git_blob": "f8d164af0e42d885660b97b2b43ec8217991e6a0",
+      "sha256": "50f886f25d4da1c175a44e87817ba79a1a50a7dc5d1724fa6ff5907572314ba5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/TESTS.txt",
+      "git_blob": "bdc06072a6fef3bc5617a736f0a89059ba91ade8",
+      "sha256": "920dd52174e9f30d1c4134002d4b21682cb2820f3298a4959d233f3424504551"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/benchmark.py",
+      "git_blob": "6fb4954a5b0dbc959d758a51fc1c830e51a88d8d",
+      "sha256": "b06f6df423496c1caa84bb2e37efc55155a97fbf2ba0d900641d87cb898e46fa"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/evidence.json",
+      "git_blob": "217d00bedb600e3c1f6e7f99cb486a9b1096d950",
+      "sha256": "68173283e6b6f8804576e9813e34f031f5b0be4615acbdd0b0162d05aad4c092"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/mixcraft.py",
+      "git_blob": "a84f72de89c65aa8d19fe0576e7163a70551f6c5",
+      "sha256": "fe0e610ba099ab4379aa004847a1d1cd46bcfa5b80ed7483e5d290bda7765cae"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p01_mixcraft/test_mixcraft.py",
+      "git_blob": "f1d8377183931592b488cb1414518612ae4f4a72",
+      "sha256": "d7d6605adbf94a25a001ff03966bcf3ad4bd862791fb24606626abf7d1ce5812"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/BENCHMARK-TESTS.txt",
+      "git_blob": "414af83b4c28af052bbd59a65b9df50846b294f6",
+      "sha256": "5bf42e9654882e0ffcf8cd12561c33a3daa8af187fe8e67b6239a48d4cbbfb3f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/EX-QUERY.json",
+      "git_blob": "c5a91151b346f77ce5409eff1b9eb61cc2ba9b15",
+      "sha256": "24b1837398bfcf3f679daffc24eeb7e6ac6247fb040a6320c81a423ac0c577fd"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/EXPERIENCE.md",
+      "git_blob": "bd973eeda96b788a8a3b2d92707ddf98edea5fec",
+      "sha256": "3a5dd7ccd44ddca64ba2ca089b66ee1bdb38db4c9bfa8f3649e5c42c048564dc"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/INITIAL-BENCHMARK.txt",
+      "git_blob": "fc24fcc2d8521874a3c3b3f413cef1b4249492b9",
+      "sha256": "7e09457d41d0c2d9ee98aeb8c6e21f87e5baf10731b3eec21ec6bbebaa73b8e4"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/INITIAL-TESTS.txt",
+      "git_blob": "fad42db58b3d8ec5ac126abc6267198ba5dc325b",
+      "sha256": "726f7d9a17472e9ec3fae637de791203b8a8bf07a20afc906871b9bed73a9c8d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/TESTS.txt",
+      "git_blob": "b900f304fc03661076e7ce9760ddfdc5b988460d",
+      "sha256": "6d45a510095a590d318d119f5668b8d7008284c6d1c4b90fdb2791f2fdb32257"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/adaptive_repair.py",
+      "git_blob": "d40924aa2e5a92c791766dea1aed082499110d32",
+      "sha256": "b794d1b7f408b616d080ef945c3aaf979cc310fb3e4058000e13134bd16d0e5b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/benchmark.py",
+      "git_blob": "050f147a669c0ed8f4b219f0abb1905540223784",
+      "sha256": "adc68e3669b00d449a04e6795e3b0b4a63d92da78610d052fb92960b3a02a2c5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/evidence.json",
+      "git_blob": "21d38fc3b92dc919d25b13013b26b44a27f90c69",
+      "sha256": "d7330ff1545216a213451ffb5feae42915748c6a9d8ef3be4d442d991a14d4e0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_p05_focused/test_adaptive_repair.py",
+      "git_blob": "dd9f1433c94ead199025eac75475f8ea4cdea11c",
+      "sha256": "7995fc90203534146cafa53741a8d213b5bb285b207f17569d124974d1578c18"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_peak_compressor/EXPERIENCE.md",
+      "git_blob": "3321cc9b8fe97225fc8bc0807e32f1604ba5adbe",
+      "sha256": "340744c19884e3a7d4e1001619ac8f46e3c4d882937b125e4a4941250162bcf3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_peak_compressor/SHA256SUMS",
+      "git_blob": "cc2a39bfe91d068aab595c7d36154b5c1d423b28",
+      "sha256": "4ff224dba6899b3f6e71c74f08e8244bc722610c119d60ac389027dd39c8fc91"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_peak_compressor/baseline.json",
+      "git_blob": "edd8aa4bdaeb2dad3c90684386a432093f89007c",
+      "sha256": "ae2c80eb77e2fd21452f4b84569c275002d0cc7fefc8110b8cabb951fb66ddcb"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_peak_compressor/benchmark.py",
+      "git_blob": "5923780f4e083d2f47fd63a954704d9e245b9fd3",
+      "sha256": "9d10f9aadaa0a1faf8a7f14db7d9f62ad7a0f14a2bc0c40c112de2eec102c52e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_peak_compressor/evidence.json",
+      "git_blob": "0df6322c0b192eb4ba23c3987f95dde082461373",
+      "sha256": "ee163ca2fc59386a32973845622774f60601722682418e6f273a5ea616e2deb3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_peak_compressor/r44_peak_compressor.py",
+      "git_blob": "a6dc477db1605a7317733c5fe69b71913586aa3b",
+      "sha256": "ebe12d8143bab324cf25b7d8fd77b6b2f7959a22138373d912953fb99305b836"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_peak_compressor/test.log",
+      "git_blob": "6dd4e89409588ce92a40f90d7a14e8061b90ed12",
+      "sha256": "6ed0f904a83485ca57003911c5357e16c618c70ae92881724f399094ece76201"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_peak_compressor/test_r44_peak_compressor.py",
+      "git_blob": "7a0557b09dbd08d70ba0dc7cfc27af8b54158bce",
+      "sha256": "e8a5254c1af44760ef6bee0a9fe2f9f14683380a0b11f740a5fc794d4a036d40"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/BENCHMARK-TESTS.txt",
+      "git_blob": "bb1a4e9f0615f93e9a243d61e7a604e1a0491f81",
+      "sha256": "6d57e6c1c9c882ebd6681868f357e5016689bdfa28985c2402412fbe29738650"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/EX-QUERY-INITIAL.json",
+      "git_blob": "a8a83cc59186b863e5ad674bfaeb96b8d4cefb65",
+      "sha256": "5f20b50ea838237eeb1843220b548ce33971d362d94f33b2d5ebc5c5831ddc09"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/EX-QUERY.json",
+      "git_blob": "b057b53840bc2d6e3089e0aaafb0e3cbcd457612",
+      "sha256": "57c46f49014b67deea297d7f84e098c31ae1a9c8494474412a2a605e8ae2fdc6"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/EXPERIENCE.md",
+      "git_blob": "eacb5ea699c4a69ade3c7d4c53bd2a5e6e6fd240",
+      "sha256": "cbf82fed4a022b80083d6238066af848a11b1bfad1639ba6780c341e36d0c943"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/FFMPEG-REPLAY.txt",
+      "git_blob": "6d1649bf4aa48743ea4757855a3699d8d723bd6e",
+      "sha256": "b241942a091ee91966e5b04017a34f1f2a3bcfb1cf80a195e274db03874459d9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/GUARD-INITIAL-TESTS.txt",
+      "git_blob": "41b67ded8dc8a065d5bf25b0c28e5da21a901a9e",
+      "sha256": "23c34f7008f8abf47714d9e2999fd867ee28e43ec027ea8f3f3e10d69c964ce1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/INITIAL-TESTS.txt",
+      "git_blob": "da5f34e8ad590654d1d5e6984aca98ec9e5220a7",
+      "sha256": "2f5e3bafe00c60def42204a6d1d5bc6df0ce0312de08fc869a2d02ec97ff6b09"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/PRE-REFINEMENT-BENCHMARK-TESTS.txt",
+      "git_blob": "09dbbe2280a02a4e4b27714454979572f0c174f0",
+      "sha256": "e256c1f70cdf01b2698d6e51bd5dd335b41490c94a225bc03c01fd2b619940d7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/PRE-REFINEMENT-EVIDENCE.json",
+      "git_blob": "36342e4a02330635e9b35877b9661cbd167d791a",
+      "sha256": "478d37934230caa4f85aa41978d1f8973de74054507720e03da1e49950d380f7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/PRE-REFINEMENT-TESTS.txt",
+      "git_blob": "ea41a27913ad97429d773caa3e1266b4013c69bd",
+      "sha256": "25a55cecb9f6be501d4d4773b2aa54e82c6117693cde318207dcfea2b8bd20f5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/TESTS.txt",
+      "git_blob": "bfa2534788f3ae66b6e458adf018ddbad83fcee5",
+      "sha256": "3310c664e5f3edcbe6f070aa27b9e8b10a86bb0e211d23d650ae7a4b011acbab"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/benchmark.py",
+      "git_blob": "ebc1fa928070d25a9fb0060b86860b0ecb272fdd",
+      "sha256": "54425efc38ea70e31ddba40fbbc2a864f6a98cca50472a8e239c3c9389b27c1f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/evidence.json",
+      "git_blob": "61a92763313efadbe9903f37aacf24829f85089f",
+      "sha256": "28c0871719650aac278da0723befe1e071c33bed141a87b2be87fb5b27a88949"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/production.py",
+      "git_blob": "4c21c946b8e8fb96cb7865ad447616a48f8a1dcd",
+      "sha256": "67c4152cb323fe00d9dabff86b3619f2bbdd352fbc9d5a8e5379a7117c1199ed"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_production/test_production.py",
+      "git_blob": "20009de1e3439916976aeb3474d41d8e83159b11",
+      "sha256": "7262319abc52ea0da3f6ab9ab1fda57a40828c9d9349ac92ca927ac70f609831"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_relative_deess/EXPERIENCE.md",
+      "git_blob": "ee3d5941329ae91ea5a1433cb0a7f4148e09b4e1",
+      "sha256": "c9e2540895d7f3631cd1ffce1a5a6f010eb0919459422ff28c34044ee4efe771"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_relative_deess/TESTS.txt",
+      "git_blob": "dbc06d63e703b25538460906ac718a3da9266ae2",
+      "sha256": "fb7972a92db1de20013e3c41ede916c346559b5b9baf19b816886b21795254f2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_relative_deess/benchmark.py",
+      "git_blob": "8e5ecc9e1caa428fd1fa02da310332fce66f7327",
+      "sha256": "3bc474f2d623220e21d7176297760c4a044f884ca0ad6c6df21945bc77385185"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_relative_deess/evidence.json",
+      "git_blob": "139f4950703d0830aade553522c5eef8bc1200cc",
+      "sha256": "f06bd061da9fd0463f79f56ed780a27a20e878064aaba292445a05a73ced350f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_relative_deess/relative_deess.py",
+      "git_blob": "ce243b508aeef0327d8570ef96546bf9f9e2a56c",
+      "sha256": "d55d124e25dea901d8c4a0754511005ac4fd301fdce7dcc9bc64f8836de3fc62"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_relative_deess/test_relative_deess.py",
+      "git_blob": "e8e6d2f57c0e07bbb2ed628f46fd3cb907f9499c",
+      "sha256": "ea90e15b290384f4caaab697d2fe1198eb7d9040174650fc20b60c3ea9aa48dd"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_spectral_dynamic_eq/EXPERIENCE.md",
+      "git_blob": "19df34e71e569ffe845c60adb581c8865cdb76fc",
+      "sha256": "561df8d96176c988c1c7f402744fd1dd53d804dbe3cdd7d6b068a71e8b419023"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_spectral_dynamic_eq/TESTS.txt",
+      "git_blob": "935b581e6a9ac301693259d355c2be3d925ffb9f",
+      "sha256": "8b0d96068f77c44a47fef9eb0184b4bea948d8617caf7aa13f93cef8e581d9a9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_spectral_dynamic_eq/benchmark.py",
+      "git_blob": "ccce4d85ab9077c6a153dea16154076b12f702d6",
+      "sha256": "3972aa60bf14f3a14f06790f9ab24a2bf3aa8a8092ca4df949f8eabd0638e1f5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_spectral_dynamic_eq/evidence.json",
+      "git_blob": "2cc2d08f9ad872cd56269fde62b263ca84ba555b",
+      "sha256": "455fd0bdd48a53d0130bbeb4ed0e164be3427ba4998a45e01658cef87ef19661"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_spectral_dynamic_eq/spectral_dynamic_eq.py",
+      "git_blob": "54935c4bc4be2de28c47ecf302a3ef609c74b0ae",
+      "sha256": "52479de629987d0db2440fd91c0cd994399056e939b1f92d90bf059f086ee3fa"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p04_spectral_dynamic_eq/test_spectral_dynamic_eq.py",
+      "git_blob": "9396d1fedd86ca6d950ec40c017c5f92d396d602",
+      "sha256": "977b9e55ffeeba56d45e1c5de039bd47e323e13dff5cbc74ec37dba489662f98"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_alternatives/EXPERIENCE.md",
+      "git_blob": "64472b738ef8464f44d1c65cf4ffac4f741cb817",
+      "sha256": "96337c4f90f5c5e666dbb1f44f736589667aef1d3c65618c8c92d7fea792f735"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_alternatives/TESTS.txt",
+      "git_blob": "57d7b0303a4f0cb85866e2dccf1f511859ac546f",
+      "sha256": "49dbe4d100b58a74c9849054f4ff5ce86349b7412d6314dd5b2f88836d2d8020"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_alternatives/alternatives.py",
+      "git_blob": "d1fe47906471eb5bae890bdb662082ce392a0b9f",
+      "sha256": "33b62c6ad0de90c0071847ba68a027659338db4763ae90a8681bc95e1abcdc27"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_alternatives/baseline_preopt.py",
+      "git_blob": "6452e4a04d93e9af3e3108f6163149e42765da0a",
+      "sha256": "1e292a0b76e9747845f070a1530a0adc6829e653e1ba6a80805e7c051681225b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_alternatives/benchmark.py",
+      "git_blob": "df395c90a380ed59705f832d23605ae64e916d2a",
+      "sha256": "5802fa74c3d965d6947a2c134d7eab15f0e192f3d37341912323a4348e03c4ad"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_alternatives/evidence.json",
+      "git_blob": "c55b1d64c4c5641b97b51dc267eea3ba22098da0",
+      "sha256": "a8732ac0b858ba61803d91ffb00df5c841af72f3b27f6d9df60b4cd2bd9c828b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_alternatives/test_alternatives.py",
+      "git_blob": "8453766ec28794b7f9d3149859ba8d0f9bc8d2cd",
+      "sha256": "659f0c86f7316c6067a7e7a380e9715838ab3fd95a5d5b3d91ef223099de4b4f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_repair/EXPERIENCE.md",
+      "git_blob": "42573606e5fbcfc7a5c6e0bdad1520cccf350833",
+      "sha256": "88e1ada2754e9df6ac3ba7813fd98d9ff21c9847eaf5e782d3e04ebb079adf1b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_repair/TESTS.txt",
+      "git_blob": "49028e650e7294435fec9673119ef2b2ff57fcfb",
+      "sha256": "70d01540129329834b26da9d39760232b3194f7aaa8288f195afd26de40dc98d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_repair/baseline_preopt.py",
+      "git_blob": "c93fa766b16cee97098ab3df69ca98b1251fa5aa",
+      "sha256": "6e539154a19d5af587af00f8508e90deb98e7f45b9a76096f6f112aadbff355a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_repair/benchmark.py",
+      "git_blob": "3d440ea2fe4309344367ec115ffb278dbc0c1183",
+      "sha256": "f6dbbec238ce2555409ce2d5a3e01e937795fc1d6139affc1290b5b24a11d958"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_repair/evidence.json",
+      "git_blob": "288f153fe619ae7dbe204b78c576d12424cc91d4",
+      "sha256": "998f40260f9d6f88a0cc62371ee400ed181a34ca3fd90efcbb9f63bbdceb801f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_repair/repair.py",
+      "git_blob": "e9163b3666d84f7312a5c422ac61b367e273ab5a",
+      "sha256": "560bb2e34306f67b7779f9d01786e4285c2fe5c5983bda80aed1603cae12c9a8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/p05_repair/test_repair.py",
+      "git_blob": "2fb7bd72f5e4829d4f692a385ad9da81f316d1af",
+      "sha256": "a905ab3985af636bcbd174ed24db22b9811738e09d1d92c447667f1434e33da1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/requirements-replay.txt",
+      "git_blob": "871c966c09f89af68c058514f0f7ecce9f1578d3",
+      "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/run_related_smoke.py",
+      "git_blob": "c55f8d8a0d2037fabaafc87f7d7ed16a5de12128",
+      "sha256": "338f36dbafea370df37d7b8b22d345e6b837b09eb85bd2102d82065151d9698c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/run_tests.py",
+      "git_blob": "95615eda8f522195b013c436227fc3015c40eab1",
+      "sha256": "ccde69a848da13f852d8b997491038b37083cb010da429c3238de835be012711"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/test_candidate_catalog.py",
+      "git_blob": "4b6aceef10ef5c03abcdc6f2b6d206d1b483aaa3",
+      "sha256": "336737f7f5305f12ae6bef09f5a9d248332366e4df68ed0e26133f06c1a79094"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/test_cross_folder_composition.py",
+      "git_blob": "c81129f9c8fd863110e768e5493d2ff9ba7d5d1f",
+      "sha256": "7a73cc28819935595e22a8aa910a351de99e294a3757cceca1ead58fefc62d15"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/test_related.py",
+      "git_blob": "a017493b717d20fd92b838430f51d9048ede4928",
+      "sha256": "43ea8401c3c6a7cab47ee221f3870260be2645233d5d85fb56c7e4e8ef4a7c7a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/BLOCK-EX-QUERY.json",
+      "git_blob": "4d511bf036520f46030359e23cac4587a464d291",
+      "sha256": "5572a1479e98527fed16c2d95f946868128414df74ec6d9e762756b0c815e610"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/BLOCK-EXPERIENCE.json",
+      "git_blob": "ceef707dafd23c769fa1f4e1e09a2c1af6b013dd",
+      "sha256": "ddd770f48584b4e30a57386a53debfc170bcee6a40a8affb58c2cc1d7c246851"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/BLOCK-EXPERIENCE.md",
+      "git_blob": "cbc5c2353c12036d86338063019dd2679f8e3a91",
+      "sha256": "927ef9f616cf7a8a7f88a33fad8124d77905770e46ac87776cd56d200ccbf316"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/BLOCK-PERFORMANCE.json",
+      "git_blob": "ebcd393b561bfd819982c8dfff6a89a5aa299c7b",
+      "sha256": "d8825fd30c8964deff5869cb57199561291e9de464e093809d95f412f0d9763b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/BLOCK-QUERY.json",
+      "git_blob": "78b5cb7612e3792c6eca18be80905c9034027b25",
+      "sha256": "ae300a2602e5959fa3eeb85a0d82d96e7e513d748ea690f573fef0255eccfdc8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/BLOCK-REPLAY.txt",
+      "git_blob": "cbb26700d01ebccf65ed81ee8524ca2c9db70fae",
+      "sha256": "91d266a4d9d8dc7e21ac12e68d7d27e268da6ec9b5756d6fe5cca232d1c0570b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/BLOCK-RESULTS.json",
+      "git_blob": "e9a5bf197d12f0897fac2461d7eff0fe076a748b",
+      "sha256": "019aa60f942baf27842dafe088277031a1a30978bbe42bba5ec1edaa50bea66c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/BLOCK-TESTS.txt",
+      "git_blob": "7c165bc39a54a7bf6eeb485ffc4ccec0769c88dc",
+      "sha256": "ca55b9859e0850a021bf8d04618d4f5db782b2651c806b2c95340b5ec8ace332"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/CROSS-STAGE-EXPERIENCE.json",
+      "git_blob": "bbf71ade805f904252f973907f54580fd9641ea6",
+      "sha256": "1b2633bc586dc5ddbe16bc17f37f9c117d2ff3f9157f3fc3284918ef1be1cac4"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/CROSS-STAGE-EXPERIENCE.md",
+      "git_blob": "2801617e4003395fca125f623613c0f784a80864",
+      "sha256": "8845797d54e9d76fd70c2b435d9fb0c6cb444ca95da0fc654ed2adc488b3fbeb"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/CROSS-STAGE-INITIAL.json",
+      "git_blob": "14ddeb62f7084c6bd7554a8a679236a08617eb25",
+      "sha256": "38cabe98ea0915b4279f6eb2c8e75a8f00a4d568543a0ad8b006413c1dd302c0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/CROSS-STAGE-PERFORMANCE.json",
+      "git_blob": "6b75ffef56cae4cb588a8632eb0989cec9cbfd5a",
+      "sha256": "b228187495326600c12de5d9d07ea5ec6af2680a132c26b8692fc3238b1fe6cf"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/CROSS-STAGE-QUERY.json",
+      "git_blob": "502d7e616e23f2fa34e672bce5287a81bd8a3a51",
+      "sha256": "2662db5fbc0e4934585b9350e0761eb660688dac8ef6ba4aa72b8a89761e6df1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/CROSS-STAGE-REPLAY.txt",
+      "git_blob": "e6ac3cbfe276d2cea3a472d9c5d045d349047021",
+      "sha256": "257597119ef80762dba1035aa530165a6a5b0c49c6cb51a41db89e29be546acc"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/CROSS-STAGE-RESULTS.json",
+      "git_blob": "ec977d8d6ccbe40869f40711ccf91886f97c1d40",
+      "sha256": "4157b9de80c81dcbf6dbec9dda427b793ce95a6e9f4f71b1c4cbb7fcb98a48c8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/CROSS-STAGE-TESTS.txt",
+      "git_blob": "6ac3e85b8c063e9b4ef3c07abfd465495a042a26",
+      "sha256": "7aae7fb2a5df40a85ddf5e7989708f6d3af75a3109afa98145b5754892d96974"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/EX-QUERY.json",
+      "git_blob": "8e066504b338c8920dc79ae8fcd80c29d1148f00",
+      "sha256": "aea538e12ffb898144919610d45c7ef13a874b1e9328db88552bd34f0bb5f3c6"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/FILE-EXPERIENCE.json",
+      "git_blob": "00a02f961fedc4dfc8505610d7aa6875158e212b",
+      "sha256": "c20e4ed53c910de1bf673d177622e8865370a0592998046ebcb89c46ceadfd9f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/FILE-EXPERIENCE.md",
+      "git_blob": "c80a64af1bf46e43f4ad948865f5f740680eafae",
+      "sha256": "d6fec8041ef1ddf1118b630956b760af4f4d61a4fd697606b4de5837a2606fc4"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/FILE-PERFORMANCE.json",
+      "git_blob": "3835ff058c5e2cdcdb598a2b2060fcbfc14445d4",
+      "sha256": "6fdfebc5087792f87b14f721a761fb099d255bfc6fda03b3931be1232368c06b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/FILE-QUERY.json",
+      "git_blob": "907da0b8a074567a90cacde0e280015e8789df1e",
+      "sha256": "f503325acf7104f7411dcecf2ceca039906e8d4e4d45615657ecb7e2ccf58536"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/FILE-REPLAY.txt",
+      "git_blob": "677baaf5a81cbe2768ffd104ede13be2adf91c20",
+      "sha256": "d426d620db5ccbbea2db4ed753cb0ef536be6dd2bf8abc5e38f2d264180c4018"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/FILE-RESULTS.json",
+      "git_blob": "7fc0c9bf70aaf2255165ee6e94fdc25d9da3100d",
+      "sha256": "b3dfb0f1086a736cc56c9a6b01733a7763b7c35489707b71932927d8ee2f332b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/FILE-TESTS.txt",
+      "git_blob": "8858c4a7b66d15b59604463a17b3b9a90c01b2cc",
+      "sha256": "1b3b04524f6e9c3c99e723affee760381d39980e18bc595a94e2a6afed4374db"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/INITIAL-ERROR.txt",
+      "git_blob": "da328f9dcf1ddcc584d7a1744279e0cc2830920d",
+      "sha256": "1545ba0abcdebfb23fb554ef42d2823d7bc31ae06b86a9843f161fecf7f18911"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/LINKED-EX-QUERY.json",
+      "git_blob": "55545b86e0c7b47018ab6d8e6513ff1f497d1347",
+      "sha256": "3ba57a47490c85ac9114be9cdd253a79e41280e9c5f0367b06dfab7feaaadb45"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/LINKED-EXPERIENCE.json",
+      "git_blob": "108ae7f1498b2bb7861922b73dac8abcb650990e",
+      "sha256": "bc3c73b6037ce2c165d92fe16c6dcd9ac27c281b1f3b759ff913da2e5fdf3100"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/LINKED-EXPERIENCE.md",
+      "git_blob": "956a01bdb12111c5966f429bc4924d30ac58812b",
+      "sha256": "002270aa820e7db26de3e40fa974b64f7a1535f78135eacfe8fa7958d96e134b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/LINKED-PERFORMANCE.json",
+      "git_blob": "506f18ae47485d7cc5c918644bd0dc0408ee8a24",
+      "sha256": "a5f7987fddbabbcf4e9472090ed734dddebe60a860c2ff4609224607b26d040c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/LINKED-QUERY.json",
+      "git_blob": "0f8b2508e2e70dba941721cbb19bcef6531be582",
+      "sha256": "523bec908117dd385f8d82fd5dc934a674b99032d40ce337fd0b74a3b6439d20"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/LINKED-REPLAY.txt",
+      "git_blob": "bfa2b0017614f59879acdd5621abb8e0be82293f",
+      "sha256": "3afa1f2ba5443301127080f2766449a3a3c4daa1317349a1283a36d85405c4e8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/LINKED-RESULTS.json",
+      "git_blob": "2a1d77e5e15d2c463f6459ca64ea4ffaaa6d98c0",
+      "sha256": "d13a4f52c3581cf4d93c958016109cbbf01f08b5b683e19ce077532ea3eaad00"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/LINKED-TESTS-INITIAL.txt",
+      "git_blob": "0b68431bb7d4f0a3f40bec9d4144f5a4c659a43a",
+      "sha256": "7e2fc5327f4323bfefdc08e71fc700ba3794a660a13ce1d343c780fca250c611"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/LINKED-TESTS.txt",
+      "git_blob": "71b12c3198fabfc659ce2e131e78556a07a6351c",
+      "sha256": "18bf091342fc5af3423d7250fc4f5d4d655e1c4f290df0977d4bedb462a046af"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/PATTERNS.json",
+      "git_blob": "de3aa383f69e19339ddffe737c4c9dcd88c7b7af",
+      "sha256": "6bf021665be6afb2e59df4d5eda9731dc9efae49ea2c6784c35f32c1e7ca0727"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/PERFORMANCE.json",
+      "git_blob": "a9e0224efbbbb2608a1df936c0b171ee4a1570cf",
+      "sha256": "38524daa8bdbf7de326639f44d66d675f5dd0cb95b319412d6aa900bfb93aa23"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/QUALITY-EXPERIENCE.json",
+      "git_blob": "1fc9c1c02ce7deac80bebadc4b9d2837bffbaacd",
+      "sha256": "53bad9f6a935956c22c4ec0769deaa168f812274fb13d6fc73bf03d2d7a6b7cc"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/QUALITY-EXPERIENCE.md",
+      "git_blob": "ec2209f38e6edb857e075d8046a3b9d36a87eb23",
+      "sha256": "7e7bbc9b5856fe1e8147834f9734485a4c445946718931b348bf4b55226daf30"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/QUALITY-INITIAL.json",
+      "git_blob": "d279fe23bcc30ee697a6bfe7551753e3c7f0af3e",
+      "sha256": "bac0121041ab654955db9ff31f7ebb55cd5d8e96f01f7674ef637e78ae8657ba"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/QUALITY-PERFORMANCE.json",
+      "git_blob": "ab953648b5c7d1ebf38e974328fad8dcbfc07ee6",
+      "sha256": "f2e12fc1851cddfdd4801014d82810ce1a5240821f90550c428516c27b8976e0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/QUALITY-QUERY.txt",
+      "git_blob": "c5737da6b37cc3c9a59e10825ee2f9e2e7ef725a",
+      "sha256": "635a87b8a292cf069ea317a1443df85d77d347ce459c2680e88584bc9afd4d8f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/QUALITY-REPLAY.txt",
+      "git_blob": "861a9d0980b111c46ef30f0add39ac1f1a1e9604",
+      "sha256": "571657644ed92e77ea5310277f705cb8c098401679f0a09211626258dc32ac17"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/QUALITY-RESULTS.json",
+      "git_blob": "0cfec594668b6e0505888f5c5eb9f9cdb213a251",
+      "sha256": "cf574e4dde3d4a265045fe670788779e960d49434e46dc8dbd6dd4b42f4ce620"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/QUALITY-TESTS.txt",
+      "git_blob": "7c4a5c2168d69301b8c672966a8aff14aed3cb73",
+      "sha256": "3e08da93fa055481307a6f0a7a2c50bed2e2bf10e67d137dcf08fcb59ef4c304"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/QUERY-USE.json",
+      "git_blob": "b9aef509422e3891cf4d21e16b6a35c00183fe16",
+      "sha256": "7565b91e8a774f06af0b4da74d70351e313ba83d33e7571c601f123df06f9f73"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/README.md",
+      "git_blob": "2ac0f3b3e10f8c9fdb965e89705b13804d434b1f",
+      "sha256": "6b74e11544bd6558e7ef383adcad8f202628d2e30ce5216d43c9b526392857fc"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/REPLAY.txt",
+      "git_blob": "e627120ac57a2307549658bda81feca501ed2590",
+      "sha256": "094ff7d49319ade6ef8e62a04b6b1ae686c9aab3c867afcb00994c807b6bbd2f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/RESULTS.json",
+      "git_blob": "7fdb0adf59c9a17b7d37672168f0c2968552a99d",
+      "sha256": "5cc34386f735d4dbfe9bff89da8e1dd8bb5e0fc3c5057ddf8eb87051582d0671"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/SELECTION-EXPERIENCE.json",
+      "git_blob": "57c899c97ed466e853bd589fec06aac4abcf84b9",
+      "sha256": "8d4044b473e093dbcf630f3dc2e40b0c6dd2bf2b6a06489f3d8ebb751c9c378b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/SELECTION-EXPERIENCE.md",
+      "git_blob": "c5df38fffdddb5f2ff616f5052f66c5c548a451b",
+      "sha256": "0c713e399d6192cbd8e1a677c5559a64d111abce991300c5dcead7919e4ad256"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/SELECTION-INITIAL.json",
+      "git_blob": "d0c0607b36165bb89f111eb7390316e9912ddb81",
+      "sha256": "b1d2f96715928812c85b57785de9ef7f4696b3a2dcd9ca24340b388d642b9ad5"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/SELECTION-PERFORMANCE.json",
+      "git_blob": "cc9b955d5c4e62ceaa524838332f5f2a98ec9ca9",
+      "sha256": "eba611ce7c636c505a446a716c23ca0ae35b8502603303f5f032532ac9119815"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/SELECTION-QUERY.json",
+      "git_blob": "25c90395b36bc4684cfed310733033135e4a1270",
+      "sha256": "0109d41089d3702d3f8ada31661eb9d27f1681e1c18fc61fd8fcdc64e4b69e5b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/SELECTION-REPLAY.txt",
+      "git_blob": "15f078ff258e78f3fe66255664f2fc36a83f619d",
+      "sha256": "f4a4b580b3013a58065973d894f6fa3cb2bfda9e0c8b4aeef18447d2b59f46b2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/SELECTION-RESULTS.json",
+      "git_blob": "5dc28bbe51bfe4147d5bbcefb9d39e227f55aa32",
+      "sha256": "c13a6b2cb8f852ed1b47230069a0b3e89e7a4a84775599e81b6ef213728bd143"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/SELECTION-TESTS.txt",
+      "git_blob": "6fe1f3a44237d0cde0d9edde385bc69923b6756c",
+      "sha256": "36209dfb1ef2a866ecd62bde245c3f8a7d6b7ce1281df1dd17b0736d47febb40"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/STREAM-PRIOR-QUERY.json",
+      "git_blob": "1c2ed8ece9f593ae6a9f5eb20d9f26c3b2bf7315",
+      "sha256": "803da05155b6e1fae7fff18d02f4de8fc5889dec48ed6780e54ea200abaf78b3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TEMPORAL-EXPERIENCE.json",
+      "git_blob": "452a08948d7fc628df8615b0555827a2be11758a",
+      "sha256": "1f9c03c8ead4c49ca1594e77eb4983fb7445cee7aeafe24e9993b27b8b496da6"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TEMPORAL-EXPERIENCE.md",
+      "git_blob": "f2e9c09a9dd0a4d53d5ec0514023c5f6bb055dba",
+      "sha256": "d0bd8e11a6eab986316568bf7527d06c36c2e19df7753c09534f043fe5446376"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TEMPORAL-INITIAL.json",
+      "git_blob": "6237018629a4593c23c7b8ee183ae569b551aed5",
+      "sha256": "f0e2e9182e7f52af4eb96c8a54362e48a2ed8723bd761f951c9f0f5932fded3a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TEMPORAL-PERFORMANCE.json",
+      "git_blob": "30292cede32fdc2a57e51d296b11ce3d5cd4e2bd",
+      "sha256": "31fbf5d8b56f8c83d412793859405f21f08f4b381bb8ec2b829413e1aaf6bcc1"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TEMPORAL-QUERY.json",
+      "git_blob": "f170e630a090f14b316504def0c8d88a710da303",
+      "sha256": "90f1a72331915627c2c320e0c18f85a35ba995e20199f7a60607740485508f7a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TEMPORAL-REPLAY.txt",
+      "git_blob": "5c2a9d639aec4bf44d24a53996b159a17dcd99a5",
+      "sha256": "30eec3af0e539f29061e5ba4558f51bc8aaf3f2e4ce58251e545cbca698407b3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TEMPORAL-RESULTS.json",
+      "git_blob": "0408dfa0282da84cf202a39b9151112aa4e39d34",
+      "sha256": "d43dc77426c26d89cbd6030365c7f8785eb5146aa57fe504a9d599571c414988"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TEMPORAL-TESTS.txt",
+      "git_blob": "3179d414af450d84a01c0bd67c87f2c69f3bd2bc",
+      "sha256": "71aa79d60774c1574d8f6017b5becf11d3caac947e630291852e8b9b2b5faa30"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TESTS.txt",
+      "git_blob": "bccc8ca9c07dc68814f6401852942589cbbeca72",
+      "sha256": "df5b30d26b3f8d1f51029bc4034cf4a88463febd908f2d2506359147ed6ff29d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TIMING-EX-QUERY.json",
+      "git_blob": "d9dbf9c400150a5e636929cfb3cf2e129cd42aed",
+      "sha256": "0ced92db9d247ae08bff290337641ea9585cf0fb80fca60efa17549240c997e3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TIMING-EXPERIENCE.json",
+      "git_blob": "4b62654013b150670e124ebe3399f53fa95800ae",
+      "sha256": "49671ac86ed1ff4dbc9c513a509a3c361a99ac5165a95ca999b3309d20ae569b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TIMING-EXPERIENCE.md",
+      "git_blob": "8948ea469cf0c432a08c9933001e6b928cd94d15",
+      "sha256": "ec75a11b73a7c3845b8975b1d82054233b5e111007ffa8c5e0b8dd4d74dc1b49"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TIMING-INITIAL.json",
+      "git_blob": "470d6065ce5e353c60b01d991340b2ad57d32e35",
+      "sha256": "1190626cbcb804d66000cdc28d020ee2e3e94d38d52697e7b1368554a609df7c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TIMING-PERFORMANCE.json",
+      "git_blob": "108d91616310ef4e4371412af6af078645cbd4ce",
+      "sha256": "c6e0a900dd20036d88f19f928ebfaee0df86c6fdef1a60f561c690ef2f2bc407"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TIMING-QUERY.json",
+      "git_blob": "4e8ed9ee27f6dbaa521bb8c243d382236457b794",
+      "sha256": "25a5d422ac4c105e6869eafe67ccaf34a97554021e556100115f2d708a978bf9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TIMING-REPLAY.txt",
+      "git_blob": "51be1b51f1b70c97cfbce7ecfe6197d98cbd1811",
+      "sha256": "d4ce9ab7734ef4f10a2d1e77bd25ecc947938a0e311a05ad997e0ff0d6305552"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TIMING-RESULTS.json",
+      "git_blob": "f3db3e6ee872b75172958e647adfbafdcfa2025c",
+      "sha256": "63cbc21aec675ba7a4601d8e458195896c179911f42fe34fbe3a0fce1d9d892b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/TIMING-TESTS.txt",
+      "git_blob": "d6820ff05ea16e99832e17288782473295a48f9f",
+      "sha256": "f405bd5e289ab9f5e4ec99bf96b12a51cf4fe709eb87609e2b2fe879a36ec82a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/VOCAL-TIMBRE-EX-QUERY.json",
+      "git_blob": "a26c43f2ac2d551597e6aecc396c0a8b0dbaee7e",
+      "sha256": "8e2e09478a6f4d91dc80508c91e611f59e0e789147a66402c0cdc308359db90f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/VOCAL-TIMBRE-EXPERIENCE.json",
+      "git_blob": "e1fd821b91deecc8e7a334d01eaf04ce2658b5ad",
+      "sha256": "03e164c23c39148981fcc497f3941ff8554d342d17f9aa92158d68cb6006b7a3"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/VOCAL-TIMBRE-EXPERIENCE.md",
+      "git_blob": "d265995f51b298c9b909f25639f72943ba842a3c",
+      "sha256": "c6ce32a2bf4bd4179e940ed54b631f675be4c1df5fbb6c54616cce7ddbe08516"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/VOCAL-TIMBRE-INITIAL.json",
+      "git_blob": "74b143885be2a7b2ef4ccb84e8344a713c9643c5",
+      "sha256": "8d554ca294ef33cfcb83fc591f48d19cc49a3688bff8a81c5dc1cb3f9f345a4b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/VOCAL-TIMBRE-PERFORMANCE.json",
+      "git_blob": "22bc254aad529b378805a5fceb0a0fe6003762b6",
+      "sha256": "1c8ed6b6cf598af82c5c6c5d6cd8a0668527ac6cb2ddcdb25dc34df9a5768aea"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/VOCAL-TIMBRE-QUERY.json",
+      "git_blob": "0b74bccfd6a35c4864416a36a7ffbe4c036b79b4",
+      "sha256": "15309f5893dae25ac1fc5d06497304bbb97068a317230e0e4e8da16377fb6a97"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/VOCAL-TIMBRE-REPLAY.txt",
+      "git_blob": "d20cf75a3d4f55bedffc2cd44ac0d197d10bc46f",
+      "sha256": "37d9b445e84b5e5358671ec42c4f7880d8932a65b582b5d022a85c476ccf0ff0"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/VOCAL-TIMBRE-RESULTS.json",
+      "git_blob": "9bcee3d06c909137dc07db5846e185eb10555b4e",
+      "sha256": "c0e3295e032afda9c72e729f6a9c953ac4e7192761d08ddb7461838848841112"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/VOCAL-TIMBRE-TESTS.txt",
+      "git_blob": "fdefb894f65718d16e4e7171a527166e925f9118",
+      "sha256": "fbab88246a00602f18a57dec9883e3cbd539eaa00c194e91bfd64d3a393f2a1c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/benchmark.py",
+      "git_blob": "ca92bfc5a2c4112e63c05bf498fdb491bf1c50ee",
+      "sha256": "44e79a8406489419f06c4cc441533e7f1d23985046b1990009fb99efdeadc079"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/block_benchmark.py",
+      "git_blob": "13e241769a20061df6b3cd95a5afe30d10e93ea5",
+      "sha256": "b46b177f030b761ebb65341f9d95a241f30e76c3e68e71eb1b2246d3bb3edafd"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/block_chain.py",
+      "git_blob": "2f0bf0cfba72ca6cc915ff1962e2ca008726077b",
+      "sha256": "38975bd94ac2e6821bf479ddf5c3127b18f8b342b7bee4c43d9045bfbad7d20c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/block_index.py",
+      "git_blob": "3e0a64839ffbc644db08507bc7709b5b7ab92266",
+      "sha256": "69fee56891f56d1adfadf6bb78c88c7f8463fe13e4251abf6105c4ef53911648"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/cross_stage.py",
+      "git_blob": "99971f6824f4745a3d779e79b5c40ebeaecbcee3",
+      "sha256": "785ba21f3cd202cc831df2f82c980e83a74c3db2438cbc4c2b64dbd71e16ee17"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/cross_stage_benchmark.py",
+      "git_blob": "2e9d3c222422921cf0779c707829e2ae32576391",
+      "sha256": "f925fb0d87c62600df58178651129060407c81a68d047cdd1213d94003308583"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/cross_stage_index.py",
+      "git_blob": "5bf19c1e59ee5acea5fc0d8d3354f28bacc51e20",
+      "sha256": "cd1b9a63cd34f091b9a5f0321d3d1438d6ef8a2f7a2cf6df1e0e01a3be5f629f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/cross_stage_initial.py",
+      "git_blob": "d8a2e670fd6a806fa562887491802d18fd45b3a7",
+      "sha256": "8dec356070d1c540e513c2e41e55a2105223215aa1a97ce6f89037e76c2d3a8b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/file_benchmark.py",
+      "git_blob": "f369fdbc093a2e220cf36d3ba2c42016edb58e35",
+      "sha256": "1bb61e955e373882619c3373f3001aa0c51f53a54e17d00296923e5090484bea"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/file_chain.py",
+      "git_blob": "17367f65671791990b51b26d9470bd56d1eb8baa",
+      "sha256": "dcc190137f957564bec6e85affe8421ec9ad65ddc72f4fe052924e6716ad995a"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/file_index.py",
+      "git_blob": "859d8322e8ea0bb34ad853b660d934b05c47dcdf",
+      "sha256": "ecbd540bf9be2cdcfb43cc735821f05b3525482b44a914d8ab46e664b0f3ef3d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/linked_benchmark.py",
+      "git_blob": "77e27ebd744dfea8fa2d4d0f043a1d1e4325537a",
+      "sha256": "d3bef8660faa04f074a831795f0c23efca1be10be43b8d0c129d15c832aa9a83"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/linked_block.py",
+      "git_blob": "d55b27cdad874eeab6e0f115af1528c23a7f0a66",
+      "sha256": "e0366182b7bdf0c5b89cb02022c0c40bc3da1d0b83335a36fe0034c6cb9d5d61"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/linked_index.py",
+      "git_blob": "847481e26fa9b63d7460bf74c35872b00eeeed2c",
+      "sha256": "8cf4860b9a5e81d50167a6ecafe315f04e21b790acf42369bb5965fcc9a26b5f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/quality.py",
+      "git_blob": "c712fbd8bca5222ab32a489c658e4743561422ad",
+      "sha256": "7fdc8dedb193a5abde91c0982de2398db2bc507b088131f0a743a52a406348fc"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/quality_benchmark.py",
+      "git_blob": "98b66e5fc332ee8db392b244542f9a6946420795",
+      "sha256": "9590a2e4593887d9857c8d4a048e2a374ffe5e570a5a5fb2928451c47cf44e84"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/quality_index.py",
+      "git_blob": "445f567847ad9858c32d65577a287fe486e4de14",
+      "sha256": "c0aabb2b4a1aacc46fcf6f9e1c4e8be09532960fe975a492ae7e1bfbade5a8b8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/quality_initial.py",
+      "git_blob": "b13860bb0c6c7b73efb681855e450044ab1b2bf3",
+      "sha256": "1172fcabe021c8dc22547d292e7eac7faf521cbbc4a15a07bc132c55b8741622"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/selection.py",
+      "git_blob": "06d14e8f59a59df54f21ce61a9d1d2cf8533bffa",
+      "sha256": "582aab8d4006e18ce83271525e19637cf279d44b390c7b925c4b36b5e9a31063"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/selection_benchmark.py",
+      "git_blob": "c76f2dd538e633b8ea15754e891102c4a6a49be9",
+      "sha256": "16b95bf688601cd56ce7c8bd2d42d85daebb554c4778bb438376fd3f7e7486da"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/selection_index.py",
+      "git_blob": "b53e2bec3519fcb67cb583c8027a0f351a1bb478",
+      "sha256": "dd7a66944f5ba3bf7a10ecb7cd1fd1a534937df07a4b798e5c0290d85f81c1f8"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/temporal_benchmark.py",
+      "git_blob": "82e7b8d94648fe4ccfd1d3f714880192e13843e6",
+      "sha256": "74e7fe96695a490ee30faa149141de228a4f7d14fcb666f6e63185d65394a718"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/temporal_budget.py",
+      "git_blob": "41ef85b001bcf48a9007623d1f4c2fa2bb89784e",
+      "sha256": "fdc9e492054042e728b4d02040301cd31da243bbb980a96f0a69aab8c51a613d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/temporal_index.py",
+      "git_blob": "d46b60d1c98f6e84bd337c9e4b3fe30a7e21af17",
+      "sha256": "9d075efba1b10e655942e079c38474a8e7320cb764e6492e73ea386dee9f2ecd"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/temporal_initial.py",
+      "git_blob": "6c015bed6bf0bf0f1a5ff345c1d5dac24255e1d2",
+      "sha256": "14fff36af3a553b25e790a1e4105cece20bd03804208b188da3531d52d76c2a9"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_block_chain.py",
+      "git_blob": "6b0211478d8c40d8d5b9f5b76a8845a38da084f9",
+      "sha256": "5850cb5342ff03d7617fef5385f103d15a899c014ab6f156aa583956b3c43672"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_block_index.py",
+      "git_blob": "e1457698ccfda5c3f4a216b9795363f731575273",
+      "sha256": "4404b6d986833232b38afb71d4d15d675511fecab913c6fb9bf2fce5a1b4f116"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_cross_stage.py",
+      "git_blob": "d57efdab6181a1432378355811f612eb3f599a1b",
+      "sha256": "9d2ad12511140891824ed3f311d1fc575cd6c1daec6434eb1a71fb4c5e5fc335"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_file_chain.py",
+      "git_blob": "5cb7b48790e8cd24606a4cea884adf490908cfe5",
+      "sha256": "c59da239aa298d81b8451c3559d06173f695623aa4b6093fbe3bdee5c601456c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_file_index.py",
+      "git_blob": "d5e534aac83dd8290466ce75ecb7ae855f5cd57e",
+      "sha256": "a4a4f4c69442e21b12a9694c720f026a371fcb0d04fea32748e59e010b83d144"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_linked_block.py",
+      "git_blob": "f37f4d329355deca17a9671a6f0b3626b0cfee40",
+      "sha256": "3b848a9144c1139d41d3314e0862c798e1a6d878d1a211cb43f3a1150e80fb22"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_linked_index.py",
+      "git_blob": "229e805f8ff88a9e98ea3cbcb2c96cb78cf33d8e",
+      "sha256": "30e304eff1960b304f8039ecc74dbc42637ef2fcfb572fb6ff00567448d31e49"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_quality.py",
+      "git_blob": "7b54400e31eb5fb93cad824c7623eb44cce4b80c",
+      "sha256": "60c6a6aed897f14c21d8d0bc16e5d8a5477e7953745220513fb5230bef8d4132"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_selection.py",
+      "git_blob": "25a98410e6a35c6d6d8ed6404e6909a0dafbc0a4",
+      "sha256": "4f1b6de59b80b1ee959ba602c9d006b76328200d9000b793a0cde7d519a2c327"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_temporal_budget.py",
+      "git_blob": "860d87d6dcde66782cea2b9787715c603f974d1e",
+      "sha256": "3ab913c17e8396f6eb9ec7bad34f6a1efe54990903ac96c8dfc78020a42db504"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_timing.py",
+      "git_blob": "6ae6a8374f430aa0d521edd7fe5256b2a17ef97f",
+      "sha256": "9fb52ad4312bf0db6bc963c174460467cbcc5c58ec6b23d94a308375770f7918"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_vocal_timbre.py",
+      "git_blob": "7c29d89f16887acfadd9054db6cf52a8aa7417f0",
+      "sha256": "f4ca1b2f9a4036521044a16af652bed7e08a367594009aa59fc2d396fc74db3f"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/test_workflows.py",
+      "git_blob": "5d9b28d3d0ebe6e3831e72e0488db299c855d0c6",
+      "sha256": "a31204f0d05fddbe00251526a31c0a3562896eea4ec35c734730eb3a044ee1e7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/timing.py",
+      "git_blob": "77677504ee27757f7bfe49a1c9edeb810756297d",
+      "sha256": "02e70e2f5c893bf814d3f7383c698287f4e4b86a5b62dca5d3dbd69bc41dbce7"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/timing_benchmark.py",
+      "git_blob": "0a2c7f0fdbf432511c90e80e102523e5ab319673",
+      "sha256": "41c61a4c99f7a45ac896a6807630480a42f66a49351c608f9d0d55b4e120b0da"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/timing_index.py",
+      "git_blob": "7c7cff3d65bca1069af8412cb5476e3cb71299de",
+      "sha256": "bd1e12ad4f40fb53167155d859c56fde4133cb6ff5d14ac3c42d38ac7810e723"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/timing_initial.py",
+      "git_blob": "811bc6ff4e86a32728979ff7eb4791b392a8fb7c",
+      "sha256": "e273ba4b9b721d6d3c670ff2405063a43dab501c246f985bb2a4cac545d7236c"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/vocal_timbre.py",
+      "git_blob": "dcdf6ae81405849acc888a6335158a39b2f6ab03",
+      "sha256": "f924565c4b19dec355c4e855164dc68361185f8de53eab5904a78b114038c7e2"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/vocal_timbre_benchmark.py",
+      "git_blob": "fe7fe01747a1f5a4ae672b4ed7194249020d4f06",
+      "sha256": "00839117648ae4344d9061007602977ec26493b10c37d5c5f8d0f751de6dec3b"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/vocal_timbre_index.py",
+      "git_blob": "e62a405d38551cf830d56bb927b14a29c13e4ea3",
+      "sha256": "5f14116910f4dfa12a8ab046ebf5dbcb59f18d7d17f213d46ab68501ea100d18"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/vocal_timbre_initial.py",
+      "git_blob": "ca28abbb20a36366f147949510c58b7b5cceedb7",
+      "sha256": "d67ec53a9b3efcf19b89255aadd9fdcffe03e128c65f116928142bc243d0757d"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/workflow_index.py",
+      "git_blob": "1630a717f665bc135061073ba2fc967516781fde",
+      "sha256": "288bc0f840cc267dbd632b5db4901feed467705032d96df3bf32f741db0b889e"
+    },
+    {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/workflows.py",
+      "git_blob": "b78f7985ef124800d5bfb2ecb0ff933837d15259",
+      "sha256": "68f725d5f1b3571822135217671a27075400a5935008a137932670047938485f"
+    }
+  ],
+  "local_only_exclusions": [
+    "pipelines/music-analysis/music_algorithms/r44_candidates/p01_p05_library/BENCHMARK-ERROR.txt",
+    "pipelines/music-analysis/music_algorithms/r44_candidates/use_lab/CHAIN-EX-QUERY.json"
+  ],
+  "limits": [
+    "Representative fixture scope only; 12 mechanism pairs are reviewer shortlists, not proven distinct alternatives on a common natural-use contract. Some units require semantic inference, independent references or certified metering not established by these tests.",
+    "P06 existing locators inherited read-only, all six route slots remain unreconciled for R44. No new P06 experiment or replay.",
+    "No full historical suite rerun this closeout. No real-song/DEV execution, formal ACU qualification, natural quality, independent acceptance, native graph changes or execution authority.",
+    "R4.4 NOT_ACTIVE; PR479/480 unmerged as of review; preserve supported serialized transition and all previous gate/claim constraints. This handoff does not close Z01 or mark native tasks completed.",
+    "No R4.5 definition or activation in this handoff. Stop additional count-driven expansion; successor may inherit exact assets only subject to existing authority and gates."
+  ]
+}
