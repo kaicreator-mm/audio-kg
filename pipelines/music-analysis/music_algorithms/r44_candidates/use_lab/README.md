@@ -43,3 +43,7 @@ See [SELECTION-EXPERIENCE.md](SELECTION-EXPERIENCE.md). `selection.py verify` re
 ## Pass 3: quality and bounded gain budgets
 
 Run `python quality.py verify` and `python -m unittest -v test_quality` from this folder. `quality_index.py query budget|near-gap|fade` provides advisory evidence. [QUALITY-EXPERIENCE.md](QUALITY-EXPERIENCE.md) records both trade-offs and negative results; compare contracts separately. `quality_benchmark.py` measures shared preprocessing only. Built-in fixtures, no actual song dispatcher.
+
+## Use pass 4 — time-varying mix budget
+
+`temporal_budget.py run|verify` compares constant and bounded piecewise-linear band gains on six generated scenes. `temporal_index.py query temporal-budget|shared-preparation` exposes actual retention, modulation costs and exact shared-preparation evidence. Use the constant route when strict modulation protection is required; no universal winner. See `TEMPORAL-EXPERIENCE.md`. This remains an isolated generated-fixture lab, not a real-source dispatcher.

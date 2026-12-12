@@ -133,3 +133,5 @@ FOCUSED-01 use pass 2: [constraint-first recipe selection and protected composit
 ### Use-driven pass 3 — quality trade-offs
 
 `use_lab/quality.py` implements explicit foreground/background peak budgets, near-context repair validation and protection-constrained fade selection; `quality_index.py` queries evidence. See [quality experience](use_lab/QUALITY-EXPERIENCE.md). Shared request preprocessing preserves exact solver output. Synthetic only, no promotion; strict foreground and bounded foreground are different contracts.
+
+Use pass 4: `use_lab/temporal_budget.py` adds slope-bounded temporal band gain allocation as a composite research route. Compare under the same foreground and finite-grid peak constraints, explicitly check gain modulation and post-dither peak. Query `use_lab/temporal_index.py` before choosing; preserve constant gain when modulation or cost outweighs benefit. See `use_lab/TEMPORAL-EXPERIENCE.md`. Candidate count unchanged (248).
