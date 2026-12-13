@@ -48,7 +48,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 525,
+        "node": "E01",
+        "claim": "R46-G1-E01-525-02",
+        "state": "RESERVED",
+        "base": "411da8560041894e353700357284ce8a61b884dc",
+        "task_base": "44b4a9cd5f45351c58a6d23f8e02fd83940d6ed4",
+        "branch": "task/r46-e01-525-1",
+        "scope": "retry blocked generated CPU observation unit tests on exact source; record runtime evidence, no algorithm changes or real media/model/GPU",
+        "write_scope": [
+          "docs/architecture/v020/v02/r4.6/implementation/E01-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9R9NMJ600JHKXM9Q1T1DG0B",
+        "network_recovery_job": "job_01M9R9N41200NCJVYQMKWJ0GY7"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
