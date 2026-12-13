@@ -48,23 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 525,
-        "node": "E01",
-        "claim": "R46-G1-E01-525-01",
-        "state": "RESERVED",
-        "base": "411da8560041894e353700357284ce8a61b884dc",
-        "branch": "task/r46-e01-525-1",
-        "scope": "generated paired mono48k PCM leakage diagnosis, native clock and multi-F0 agreement with unknown state; no real media or model/GPU",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_vocal_observation.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_vocal_observation.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E01-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9R9BYF500S47CEMZGW3N67D"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -183,6 +167,26 @@
         "pr": 546,
         "head": "3695ba9236510f2728be4643642c25f23de88997",
         "test_job": "job_01M9R6ZJDT00X1ASCTCDEFW46P"
+      },
+      {
+        "task": 525,
+        "node": "E01",
+        "claim": "R46-G1-E01-525-01",
+        "state": "PARTIAL_IMPLEMENTATION_RUNTIME_BLOCKED",
+        "base": "411da8560041894e353700357284ce8a61b884dc",
+        "branch": "task/r46-e01-525-1",
+        "scope": "generated paired mono48k PCM leakage diagnosis, native clock and multi-F0 agreement with unknown state; no real media or model/GPU",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_vocal_observation.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_vocal_observation.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E01-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9R9BYF500S47CEMZGW3N67D",
+        "receipt": "525/7677518360",
+        "pr": 547,
+        "head": "44b4a9cd5f45351c58a6d23f8e02fd83940d6ed4",
+        "test_job": "job_01M9R9E1E5000911BJG0TQK74D",
+        "tests_executed": 0
       }
     ]
   },
