@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 534,
-        "node": "E10",
-        "claim": "R46-G1-E10-534-02",
-        "state": "RESERVED",
-        "base": "4be76495b121af6276cb226008258448fa68b129",
-        "task_base": "18c805dcb61a4a92588e7c9a5956f75cf0241fb6",
-        "branch": "task/r46-e10-534-1",
-        "scope": "actual Drive native source preflight with pinned decoder, bounded read-only subprocess, exact PCM and clock revalidation; no real edit or authority expansion",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r46_drive_preflight.py",
-          "pipelines/music-analysis/song_assets/test_r46_drive_preflight.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9RN28T500C3J5JSV6XS8M7V"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -428,6 +411,29 @@
         "head": "18c805dcb61a4a92588e7c9a5956f75cf0241fb6",
         "test_job": "job_01M9RJJJDC00X6BH45J922DZ1T",
         "experience_blob": "b885438709a8c75407d6d62a98a7773042844660"
+      },
+      {
+        "task": 534,
+        "node": "E10",
+        "claim": "R46-G1-E10-534-02",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "4be76495b121af6276cb226008258448fa68b129",
+        "task_base": "18c805dcb61a4a92588e7c9a5956f75cf0241fb6",
+        "branch": "task/r46-e10-534-1",
+        "scope": "actual Drive native source preflight with pinned decoder, bounded read-only subprocess, exact PCM and clock revalidation; no real edit or authority expansion",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_drive_preflight.py",
+          "pipelines/music-analysis/song_assets/test_r46_drive_preflight.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RN28T500C3J5JSV6XS8M7V",
+        "receipt": "534/7680801954",
+        "pr": 552,
+        "head": "ff706139b99e2f5b4ccd0b87f05741a9e5ebce05",
+        "experience_blob": "070b59dca5712c2ae8f863f366e3405793fe385f",
+        "tests_executed": 9,
+        "actual_source_preflight": 3,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -481,13 +487,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest 100 jobs since E08 cutoff",
-      "checked_project_jobs": 6,
-      "previously_recorded": 1,
-      "current_recorded": 5,
+      "scope": "latest 100 jobs since E08 cutoff; local and Drive attempts in task experience",
+      "checked_project_jobs": 7,
+      "previously_recorded": 6,
+      "current_recorded": 1,
       "omissions": 0,
-      "receipt": "534/7680717026",
-      "experience_blob": "b885438709a8c75407d6d62a98a7773042844660"
+      "receipt": "534/7680801954",
+      "experience_blob": "070b59dca5712c2ae8f863f366e3405793fe385f"
     }
   }
 }
