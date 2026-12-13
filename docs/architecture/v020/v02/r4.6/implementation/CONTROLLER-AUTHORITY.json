@@ -48,7 +48,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 529,
+        "node": "E05",
+        "claim": "R46-G1-E05-529-01",
+        "state": "RESERVED",
+        "base": "4be76495b121af6276cb226008258448fa68b129",
+        "branch": "task/r46-e05-529-1",
+        "scope": "generated CPU bounded phrase-relative dynamics with protected accents and gaps, no real media or GPU",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_expression_dynamics.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_expression_dynamics.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E05-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RG4AS5003KTTK5Y2MGJ2YV"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -349,5 +365,14 @@
       "merged_head": "4be76495b121af6276cb226008258448fa68b129",
       "scope": "generated engineering only"
     }
-  ]
+  ],
+  "experience_policy": {
+    "scope": "ALL_SUBSTANTIVE_ATTEMPTS",
+    "backfill_path": "docs/architecture/v020/v02/r4.6/implementation/ATTEMPT-EXPERIENCE-20261214.md",
+    "backfill_blob": "b69487ea758154e7e982374004c2f0d5906a7db6",
+    "observed_jobs": 61,
+    "unlinked_backfilled": 11,
+    "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
+    "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate"
+  }
 }
