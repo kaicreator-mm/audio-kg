@@ -48,23 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 532,
-        "node": "E08",
-        "claim": "R46-G1-E08-532-01",
-        "state": "RESERVED",
-        "base": "4be76495b121af6276cb226008258448fa68b129",
-        "branch": "task/r46-e08-532-1",
-        "scope": "native stereo linked uniform headroom planning using inherited P04 finite-grid meter and FFmpeg independent meter, generated-only rendering tests; read-only Drive MM01/MM02/E08-04 source diagnostics and proposals, NO actual render or media write, no GPU; exact protections and E10 gate unchanged",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_mix_headroom.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_mix_headroom.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E08-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9RHT8V000VJ4WVPAX4AN95X"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -384,6 +368,29 @@
         "actual_source_observations": 3,
         "source_runtime": "session-local CPU FFmpeg7.1.5 NumPy2.3.5",
         "actual_edit_count": 0
+      },
+      {
+        "task": 532,
+        "node": "E08",
+        "claim": "R46-G1-E08-532-01",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "4be76495b121af6276cb226008258448fa68b129",
+        "branch": "task/r46-e08-532-1",
+        "scope": "native stereo linked uniform headroom planning using inherited P04 finite-grid meter and FFmpeg independent meter, generated-only rendering tests; read-only Drive MM01/MM02/E08-04 source diagnostics and proposals, NO actual render or media write, no GPU; exact protections and E10 gate unchanged",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_mix_headroom.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_mix_headroom.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E08-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RHT8V000VJ4WVPAX4AN95X",
+        "receipt": "532/7679947078",
+        "pr": 551,
+        "head": "15b59d8b8a3b3216421549275207d18c2fb571a8",
+        "experience_blob": "bd5102f2c6e4f68f502c2a0bab1e853868a13b2d",
+        "actual_source_observations": 3,
+        "actual_edit_count": 0,
+        "tests_executed": 8,
+        "test_runtime": "session-local CPU FFmpeg7.1.5 NumPy2.3.5 SciPy1.17.0"
       }
     ]
   },
@@ -437,13 +444,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest 100 aliyun-sg jobs since previous audit cutoff, Drive and local decode attempts in U00 experience",
-      "checked_project_jobs": 7,
-      "previously_recorded": 4,
+      "scope": "latest 100 aliyun-sg jobs since U00 boundary plus session local and Drive attempts",
+      "checked_project_jobs": 6,
+      "previously_recorded": 3,
       "current_recorded": 3,
       "omissions": 0,
-      "receipt": "535/7679820529",
-      "experience_blob": "404e88165584f44464e9a2c7f933667606f4085a"
+      "receipt": "532/7679947078",
+      "experience_blob": "bd5102f2c6e4f68f502c2a0bab1e853868a13b2d"
     }
   }
 }
