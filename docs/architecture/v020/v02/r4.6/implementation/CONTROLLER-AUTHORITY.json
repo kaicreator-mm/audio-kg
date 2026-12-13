@@ -48,7 +48,25 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 534,
+        "node": "E10",
+        "claim": "R46-G1-E10-534-05",
+        "state": "RESERVED",
+        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
+        "task_base": "89a19ee9114b3b551440b313fb95c803e94b31c9",
+        "branch": "task/r46-e10-534-1",
+        "scope": "deterministic current source-specific grant verification against live GitHub native graph, exact accepted reviews and source-specific recipe/quota; read-only real source preflight, no real render with open dependencies; document narrowly scoped dispatch/closure conflict",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_current_grant.py",
+          "pipelines/music-analysis/song_assets/test_r46_current_grant.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md",
+          "docs/architecture/v020/v02/r4.6/implementation/SELECTED-ROUTE-DISPATCH-DELTA.md"
+        ],
+        "jit_readback": "job_01M9RQXH5P001WGMZA3QXCX8S7"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -604,7 +622,10 @@
       "pr": 552,
       "head": "89a19ee9114b3b551440b313fb95c803e94b31c9",
       "review_request": "534/7681447745",
-      "state": "PENDING_FOCUSED_ACCEPTANCE"
+      "state": "ACCEPT_SCOPED_ENGINEERING",
+      "review": "534/7681492902",
+      "source_blob": "145f4958d151af6f7f03e301436e52a77fcc4b92",
+      "real_external_grant": "NOT_VALIDATED"
     }
   }
 }
