@@ -48,23 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 534,
-        "node": "E10",
-        "claim": "R46-G1-E10-534-01",
-        "state": "RESERVED",
-        "base": "4be76495b121af6276cb226008258448fa68b129",
-        "branch": "task/r46-e10-534-1",
-        "scope": "private recipe preflight and generated E03 actual selected route invocation through bounded CLI, immutable source/receipt and current grant, no real render; actual Drive source receipt eligibility checks only; I01P/I01E unchanged, no shared adapter promotion",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r46_recipe_runner.py",
-          "pipelines/music-analysis/song_assets/test_r46_recipe_runner.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9RJF2T400JH9N0K10KT4NVS"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -407,6 +391,26 @@
         "actual_edit_count": 0,
         "tests_executed": 8,
         "test_runtime": "session-local CPU FFmpeg7.1.5 NumPy2.3.5 SciPy1.17.0"
+      },
+      {
+        "task": 534,
+        "node": "E10",
+        "claim": "R46-G1-E10-534-01",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "4be76495b121af6276cb226008258448fa68b129",
+        "branch": "task/r46-e10-534-1",
+        "scope": "private recipe preflight and generated E03 actual selected route invocation through bounded CLI, immutable source/receipt and current grant, no real render; actual Drive source receipt eligibility checks only; I01P/I01E unchanged, no shared adapter promotion",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_recipe_runner.py",
+          "pipelines/music-analysis/song_assets/test_r46_recipe_runner.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RJF2T400JH9N0K10KT4NVS",
+        "receipt": "534/7680717026",
+        "pr": 552,
+        "head": "18c805dcb61a4a92588e7c9a5956f75cf0241fb6",
+        "test_job": "job_01M9RJJJDC00X6BH45J922DZ1T",
+        "experience_blob": "b885438709a8c75407d6d62a98a7773042844660"
       }
     ]
   },
@@ -460,13 +464,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest 100 aliyun-sg jobs since U00 boundary plus session local and Drive attempts",
+      "scope": "latest 100 jobs since E08 cutoff",
       "checked_project_jobs": 6,
-      "previously_recorded": 3,
-      "current_recorded": 3,
+      "previously_recorded": 1,
+      "current_recorded": 5,
       "omissions": 0,
-      "receipt": "532/7679947078",
-      "experience_blob": "bd5102f2c6e4f68f502c2a0bab1e853868a13b2d"
+      "receipt": "534/7680717026",
+      "experience_blob": "b885438709a8c75407d6d62a98a7773042844660"
     }
   }
 }
