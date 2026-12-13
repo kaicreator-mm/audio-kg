@@ -48,23 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 528,
-        "node": "E04",
-        "claim": "R46-G1-E04-528-01",
-        "state": "RESERVED",
-        "base": "4be76495b121af6276cb226008258448fa68b129",
-        "branch": "task/r46-e04-528-1",
-        "scope": "generated CPU local time-varying envelope restoration, protection and final waveform measurements; no real media, model or GPU",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_timbre_control.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_timbre_control.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E04-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9RETDKQ00KS47ZQ4XQGQKPG"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -263,6 +247,25 @@
         "pr": 547,
         "head": "244e2d983981c4132ab7607e79ca3fee8a370f0a",
         "test_job": "job_01M9RE6VNC000CJZWS5QJ9QZ3N"
+      },
+      {
+        "task": 528,
+        "node": "E04",
+        "claim": "R46-G1-E04-528-01",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "4be76495b121af6276cb226008258448fa68b129",
+        "branch": "task/r46-e04-528-1",
+        "scope": "generated CPU local time-varying envelope restoration, protection and final waveform measurements; no real media, model or GPU",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_timbre_control.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_timbre_control.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E04-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RETDKQ00KS47ZQ4XQGQKPG",
+        "receipt": "528/7679106659",
+        "pr": 548,
+        "head": "c4a668cf2ff47b69154e5511e11d7dd06debfea5",
+        "test_job": "job_01M9REWHR200DQ76TMS0Q70VDY"
       }
     ]
   },
