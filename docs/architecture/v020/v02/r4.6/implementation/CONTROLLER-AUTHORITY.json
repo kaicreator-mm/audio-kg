@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 526,
-        "node": "E02",
-        "claim": "R46-G1-E02-526-02",
-        "state": "RESERVED",
-        "base": "93b9ffb05e11f0fa586c40d2344728836250ee2e",
-        "task_base": "3debbd31ebedbf7b73d2269cef3377e35505417e",
-        "branch": "task/r46-e02-526-1",
-        "scope": "generated SMF and mono PCM only: monotonic score/audio clock alignment, mismatch and transposition refusal; no real media or GPU",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r46_score_alignment.py",
-          "pipelines/music-analysis/song_assets/test_r46_score_alignment.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E02-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9R6W0RB00NPBW8CFGBCSRCB"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -164,6 +147,26 @@
         "pr": 546,
         "head": "3debbd31ebedbf7b73d2269cef3377e35505417e",
         "test_job": "job_01M9R0GBTX00SNRT4526HJHVR4"
+      },
+      {
+        "task": 526,
+        "node": "E02",
+        "claim": "R46-G1-E02-526-02",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "93b9ffb05e11f0fa586c40d2344728836250ee2e",
+        "task_base": "3debbd31ebedbf7b73d2269cef3377e35505417e",
+        "branch": "task/r46-e02-526-1",
+        "scope": "generated SMF and mono PCM only: monotonic score/audio clock alignment, mismatch and transposition refusal; no real media or GPU",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_score_alignment.py",
+          "pipelines/music-analysis/song_assets/test_r46_score_alignment.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E02-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9R6W0RB00NPBW8CFGBCSRCB",
+        "receipt": "526/7676841626",
+        "pr": 546,
+        "head": "3695ba9236510f2728be4643642c25f23de88997",
+        "test_job": "job_01M9R6ZJDT00X1ASCTCDEFW46P"
       }
     ]
   },
