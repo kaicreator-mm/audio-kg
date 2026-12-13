@@ -48,7 +48,7 @@ def preflight(recipe,raw,expected_recipe_sha256,authorize=None):
         return dict(state="READY_GENERATED",recipe_sha256=expected_recipe_sha256,execution_authority=False)
     except (ValueError,TypeError,KeyError,OverflowError) as exc:return refuse(str(exc))
 
-def invoke_generated(recipe,raw,expected_recipe_sha256,authorize):
+def invoke_generated(recipe,raw,expected_recipe_sha256,authorize,output_dir=None):
     q=preflight(recipe,raw,expected_recipe_sha256,authorize)
     if q["state"]!="READY_GENERATED":return q
     try:
@@ -68,7 +68,11 @@ def invoke_generated(recipe,raw,expected_recipe_sha256,authorize):
         a,b=recipe["editable"][0]
         need(x[:a].tobytes()==y[:a].tobytes() and x[b:].tobytes()==y[b:].tobytes() and all(x[i:j].tobytes()==y[i:j].tobytes() for i,j in recipe["protected"]),"OUTPUT_PROTECTION")
         need(authorize(expected_recipe_sha256,recipe["route"]) is True,"GRANT_RECHECK")
-        return dict(state="RENDERED_GENERATED_IN_MEMORY",recipe_sha256=expected_recipe_sha256,
+        output=None
+        if output_dir is not None:
+            from .r46_private_output import persist_generated
+            output=persist_generated(output_dir,y,raw=raw,recipe=recipe,recipe_sha256=expected_recipe_sha256,output_sha256=sha(y.tobytes()),authorize=authorize)
+        return dict(state="RENDERED_GENERATED_IN_MEMORY" if output is None else "COMMITTED_GENERATED_PRIVATE",output=output,recipe_sha256=expected_recipe_sha256,
                     source_sha256=sha(raw),output_sha256=sha(y.tobytes()),frames=len(y),
                     backend=r,execution_authority=False,quality="NOT_ASSESSED",published=False)
     except (ValueError,OSError,RuntimeError,TypeError,ImportError) as exc:return refuse(str(exc))
@@ -78,6 +82,7 @@ def main():
     p.add_argument("mode",choices=("plan","generated"))
     p.add_argument("--recipe",required=True);p.add_argument("--recipe-sha256",required=True)
     p.add_argument("--source",required=True);p.add_argument("--grant")
+    p.add_argument("--output-dir");p.add_argument("--native-receipt");p.add_argument("--native-receipt-sha256")
     a=p.parse_args()
     try:
         rp=pathlib.Path(a.recipe);sp=pathlib.Path(a.source)
@@ -88,9 +93,16 @@ def main():
             gp=pathlib.Path(a.grant)
             if not gp.is_file() or gp.stat().st_size>4096:return False
             return json.loads(gp.read_text())==dict(scope="OPERATOR_GENERATED_FIXTURE_ONLY",recipe_sha256=pin,route=route)
-        q=preflight(recipe,raw,a.recipe_sha256,authorize) if a.mode=="plan" else invoke_generated(recipe,raw,a.recipe_sha256,authorize)
+        q=preflight(recipe,raw,a.recipe_sha256,authorize) if a.mode=="plan" else invoke_generated(recipe,raw,a.recipe_sha256,authorize,a.output_dir)
+        if a.mode=="plan" and q.get("reason")=="REAL_ROUTE_NOT_ADMITTED" and a.native_receipt:
+            from .r46_drive_preflight import native_preflight
+            np=pathlib.Path(a.native_receipt)
+            need(np.is_file() and np.stat().st_size<=32768,"NATIVE_RECEIPT_BOUND")
+            rr=json.loads(np.read_text());s=recipe["source"]
+            need(all(rr.get(k)==s[k if k!="source_sha256" else "sha256"] for k in ("source_sha256","pcm_sha256","clock_id","rate","channels","frames","role","rights")) and rr.get("protected")==recipe["protected"] and not recipe["editable"],"NATIVE_RECIPE_BINDING")
+            q=native_preflight(sp,rr,a.native_receipt_sha256,max_seconds=recipe["budget"]["max_seconds"])
     except (OSError,ValueError,TypeError) as exc:q=refuse(str(exc))
     print(canonical(q).decode())
-    return 0 if q["state"] in ("READY_GENERATED","RENDERED_GENERATED_IN_MEMORY") else 2
+    return 0 if q["state"] in ("READY_GENERATED","RENDERED_GENERATED_IN_MEMORY","COMMITTED_GENERATED_PRIVATE") else 2
 
 if __name__=="__main__":sys.exit(main())
