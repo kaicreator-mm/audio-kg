@@ -1,5 +1,5 @@
 import copy,unittest
-from .r46_current_grant import native_check,verify,sha,canon,IDS,U00,CALLER,ROUTE,MANIFEST,REVIEWS
+from .r46_current_grant import native_check,verify,sha,canon,IDS,U00,CALLER,ROUTE,MANIFEST,REVIEWS,DISPATCH_DELTA
 
 def fixture():
     g={str(n):dict(state='CLOSED',blocked_by=[],blocking=[]) for n in IDS}
@@ -25,6 +25,13 @@ class GrantTests(unittest.TestCase):
         self.assertEqual(verify(s,r,sha(canon(r)),phase='BEFORE_STAGE',destination='private/MM01',now=10)['reason'],'CURRENT_EXTERNAL_GRANT')
     def recipe(self):
         return dict(scope='PRIVATE_RESEARCH_DERIVATIVE',route='E08_LINKED_UNIFORM_GAIN',source=dict(id='MM01'),budget=dict(candidates=1),authority=dict(controller_ref='pre-reservation',caller_review=REVIEWS['caller'],e08_review=REVIEWS['route'],u00_review=REVIEWS['u00'],manifest_blob=MANIFEST,current_claim='claim1',native_dependency_receipt='native1'))
+    def test_scope_delta_inactive(self):
+        s=fixture();s['graph']['534']['state']='OPEN';s['graph']['532']['state']='OPEN';r=self.recipe()
+        self.assertEqual(verify(s,r,sha(canon(r)),phase='BEFORE_STAGE',destination='private/MM01',now=10)['reason'],'NATIVE_DEPENDENCIES')
+        s['ledger']['private_derivative_policy']['dispatch_delta']=dict(state='ACCEPT_SCOPED_ACTIVE',blob=DISPATCH_DELTA,review='test-only-review')
+        self.assertEqual(verify(s,r,sha(canon(r)),phase='BEFORE_STAGE',destination='private/MM01',now=10)['reason'],'CURRENT_EXTERNAL_GRANT')
+        s['graph']['525']['state']='OPEN'
+        self.assertEqual(verify(s,r,sha(canon(r)),phase='BEFORE_STAGE',destination='private/MM01',now=10)['reason'],'NATIVE_DEPENDENCIES')
     def test_reserved_then_revoked(self):
         s=fixture();r=self.recipe();pin=sha(canon(r))
         s['ledger']['private_experiment_grants']={'MM01':dict(state='RESERVED',recipe_sha256=pin,destination='private/MM01',claim='claim1',native_dependency_receipt='native1',remaining_candidates=1,expires_unix=11,authorization_base_ref='pre-reservation',accepted_caller_head=CALLER,accepted_route_head=ROUTE)}

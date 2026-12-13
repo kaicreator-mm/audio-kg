@@ -13,6 +13,7 @@ LEDGER='docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json
 CALLER='89a19ee9114b3b551440b313fb95c803e94b31c9'
 ROUTE='15b59d8b8a3b3216421549275207d18c2fb571a8'
 MANIFEST='4b0951ccf74328e01fa25877680eacac762e31f4'
+DISPATCH_DELTA='200ae309992a257f24f6b353362c345753c72d77'
 U00='b9e7de938317a913fdcd771dcb20c0a062d27561'
 IDS=tuple(range(524,545))
 REVIEWS={'u00':'535/7681304576','route':'532/7681308475','caller':'534/7681492902'}
@@ -81,7 +82,11 @@ def verify(s,recipe,pin,*,phase,destination,now):
     Actual loaded caller/runtime and one-shot dispatch remain external duties.
     """
     n=native_check(s)
-    if n['state']!='READY_NATIVE':return n
+    if n['state']!='READY_NATIVE':
+        # Only after an independently accepted exact scope scheduling delta.
+        d=s.get('ledger',{}).get('private_derivative_policy',{}).get('dispatch_delta',{})
+        if not (n.get('reason')=='NATIVE_DEPENDENCIES' and n.get('open_predecessors')==[532,534] and n.get('missing_selected_edges')==[] and d.get('state')=='ACCEPT_SCOPED_ACTIVE' and d.get('blob')==DISPATCH_DELTA and type(d.get('review')) is str and d['review']):return n
+        if s['graph']['525']['state']!='CLOSED' or s['graph']['535']['state']!='CLOSED':return n
     try:
         require(phase in ('BEFORE_STAGE','BEFORE_COMMIT','PUBLISH_MARKER'),'PHASE')
         require(sha(canon(recipe))==pin,'RECIPE_PIN')
@@ -99,6 +104,16 @@ def verify(s,recipe,pin,*,phase,destination,now):
         require(len(claims)==1 and claims[0].get('recipe_sha256')==pin and claims[0].get('source_id')==track and claims[0].get('authorization_base_ref')==auth['controller_ref'],'CURRENT_CLAIM')
         return dict(state='GRANT_VERIFIED',execution_authority=True,phase=phase,recipe_sha256=pin,claim=v['claim'],control=s['control'])
     except (ValueError,KeyError,TypeError) as exc:return hold(str(exc))
+
+def authorize_current(pin,recipe,phase,*,destination,remaining_seconds,cancel):
+    """Live callback only, no grant issuance. Caller owns deadline/one-shot use."""
+    start=time.monotonic()
+    try:
+        if cancel() or remaining_seconds<=0:return False
+        s=fetch_live(max_seconds=min(12,remaining_seconds))
+        q=verify(s,recipe,pin,phase=phase,destination=destination,now=time.time())
+        return q['state']=='GRANT_VERIFIED' and not cancel() and time.monotonic()-start<remaining_seconds
+    except (ValueError,KeyError,TypeError,OSError,subprocess.SubprocessError):return False
 
 def live_native():
     try:return native_check(fetch_live())
