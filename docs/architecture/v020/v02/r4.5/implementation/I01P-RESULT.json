@@ -1,0 +1,217 @@
+{
+  "case_count": 13,
+  "cases": [
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "verified_replay",
+      "result": {
+        "output_ref": "f6cf8398393d6c0eb77c45de71eac47aefef3989bdb4f1465382072e23c81064",
+        "replayed": true,
+        "status": "RENDERED"
+      },
+      "status": "RENDERED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "cancel_before_read",
+      "result": {
+        "reason": "cancelled before replay readback",
+        "status": "CANCELLED"
+      },
+      "status": "CANCELLED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "cancel_during_readback",
+      "result": {
+        "reason": "cancelled before replay terminal",
+        "status": "CANCELLED"
+      },
+      "status": "CANCELLED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "terminal_wins_concurrent_cancel",
+      "result": {
+        "output_ref": "f6cf8398393d6c0eb77c45de71eac47aefef3989bdb4f1465382072e23c81064",
+        "replayed": true,
+        "status": "RENDERED"
+      },
+      "status": "RENDERED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "stale_grant",
+      "result": {
+        "reason": "current grant unresolved",
+        "status": "BLOCKED"
+      },
+      "status": "BLOCKED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "revoked_during_readback",
+      "result": {
+        "reason": "current grant unresolved",
+        "status": "BLOCKED"
+      },
+      "status": "BLOCKED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "authority_exception",
+      "result": {
+        "reason": "current grant unresolved",
+        "status": "BLOCKED"
+      },
+      "status": "BLOCKED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "readback_fault_retains_bundle",
+      "result": {
+        "possible_committed_ref": "f6cf8398393d6c0eb77c45de71eac47aefef3989bdb4f1465382072e23c81064",
+        "reason": "existing bundle readback unresolved",
+        "reconciliation_required": true,
+        "status": "FAILED"
+      },
+      "status": "FAILED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "readback_reconciliation",
+      "result": {
+        "output_ref": "f6cf8398393d6c0eb77c45de71eac47aefef3989bdb4f1465382072e23c81064",
+        "replayed": true,
+        "status": "RENDERED"
+      },
+      "status": "RENDERED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "actual_digest_corruption",
+      "result": {
+        "possible_committed_ref": "f6cf8398393d6c0eb77c45de71eac47aefef3989bdb4f1465382072e23c81064",
+        "reason": "existing bundle readback unresolved",
+        "reconciliation_required": true,
+        "status": "FAILED"
+      },
+      "status": "FAILED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "retry_after_repair",
+      "result": {
+        "output_ref": "f6cf8398393d6c0eb77c45de71eac47aefef3989bdb4f1465382072e23c81064",
+        "replayed": true,
+        "status": "RENDERED"
+      },
+      "status": "RENDERED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "late_cancel": false,
+      "name": "invalid_expected_digest",
+      "result": {
+        "reason": "invalid expected bundle",
+        "status": "REJECTED"
+      },
+      "status": "REJECTED",
+      "terminal": true
+    },
+    {
+      "bundle_unchanged": true,
+      "name": "reject_reused_terminal_lifecycle",
+      "status": "REJECTED",
+      "terminal": true
+    }
+  ],
+  "gpu": 0,
+  "observed": {
+    "bundles": 1,
+    "bytes": 768197,
+    "existing_ref": "f6cf8398393d6c0eb77c45de71eac47aefef3989bdb4f1465382072e23c81064",
+    "immutable_file_hashes": {
+      "f6cf8398393d6c0eb77c45de71eac47aefef3989bdb4f1465382072e23c81064/pcm.f32": "351a8054b23144894668c6a51d5dbba82f56523ef43cc45b6f4d7060a969c31a",
+      "f6cf8398393d6c0eb77c45de71eac47aefef3989bdb4f1465382072e23c81064/receipt.json": "f6cf8398393d6c0eb77c45de71eac47aefef3989bdb4f1465382072e23c81064"
+    },
+    "source_sha256": "351a8054b23144894668c6a51d5dbba82f56523ef43cc45b6f4d7060a969c31a"
+  },
+  "python": "3.13.18 | packaged by conda-forge | (main, Oct 26 2026, 11:38:18) [GCC 15.3.0]",
+  "result": "PASS",
+  "rss_bytes": 26820608,
+  "scope": "fixed generated existing-ref replay only",
+  "temporary_store_removed": true,
+  "wall_seconds": 0.035465280001517385,
+  "subject": {
+    "task": "#505",
+    "claim": "#505/7668416939",
+    "reservation": "#505/7668416250",
+    "pack": "#505/7668412033",
+    "base": "0714eddab8ea9c71faf8d65540ea986c9d7d6a4d",
+    "base_tree": "366cd0a55e695a88e628ebad0363b57e348246b5",
+    "branch": "task/r45-i01p-505-1",
+    "executed_source_blobs": {
+      "pipelines/music-analysis/song_assets/acu_replay_lifecycle.py": "7148b40d53406acc9f672b83f7d7fcb778c6e933",
+      "pipelines/music-analysis/song_assets/test_acu_replay_lifecycle.py": "5a461b541085ed1fbb7b59b5d6c05fadb0c26646"
+    },
+    "source_readback_job": "job_01M9Q600TQ00K6DXZB1Q9Z0QZR",
+    "runtime_job": "job_01M9Q5YNMK00DYENXG1J1C61H1",
+    "exit_code": 0,
+    "raw_stdout_bytes": 4035,
+    "host": "CC-LAN200",
+    "interpreter": "/home/cc/venvs/akg-c03-r1/bin/python",
+    "environment": "CPU only, thread env=1; Python standard library/actual Store and Lifecycle, no NumPy/SciPy DSP invoked",
+    "source_transfer_jobs": [
+      "job_01M9Q5X4PH00TGESC6E875SECT",
+      "job_01M9Q5XC9300MK9HFDPQF3T6QQ"
+    ],
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "cpu_seconds": 60,
+      "subprocess_timeout_seconds": 60
+    },
+    "historical_source_pins": {
+      "acu_live_consumer.py": "364652850393e7a35c4bc638942ed708e519a716",
+      "acu_live_cancel.py": "78bdc5854234145e5ff47eee0af775122ad6bae0",
+      "acu_consumer.py": "843252faedeed3e2a835e3dcb2eb5c90d49c2dbf",
+      "acu_contract.py": "1aec06243ff45bed1f93a6e9457eb74d5259a6e1",
+      "sap_v2_contract.py": "747f17ad74f34636687fc8657ca7226354ff6ff0",
+      "acu_timing_readback.py": "7d0f4a26f375bb158fd96e45aa6a52c3f9ccdecd",
+      "r4_r5_consumption.py": "622dc226d391b61484511ffee02316213b0aa15e",
+      "technical_registry.py": "0e46e3d5fd5ee93ef40a62a48260412ddc0dfe9e"
+    }
+  },
+  "disposition": {
+    "finding": "#485 P2-01",
+    "recommendation": "PASS_FOCUSED_HELPER_PENDING_INDEPENDENT_REVIEW_AND_I01_INTEGRATION",
+    "limits": [
+      "One fresh Lifecycle per invocation, existing Store and expected previously committed exact bundle. No mutation or DSP. Existing Store.put and E01 endpoint unchanged.",
+      "Actual threaded cancellation ordering at readback and terminal lock; test grant resolver is generated fixture, not a distributed authority lock. Caller must bind authoritative current grant and serialized use; resolver must not reenter lifecycle lock.",
+      "Existing-ref response disposition, not physical response transport; I01 must wire helper, suppress cancelled success, verify caller and route authority and exact shared adapter path before generalized use. No broader old-path qualification or natural-song evidence.",
+      "Readback fault injected and actual on-disk fixture corruption detected; fixture restored by test, not helper. No power-loss durability or multi-writer guarantee. 13 scenarios not additive to #485 21; no historical replay."
+    ]
+  }
+}
