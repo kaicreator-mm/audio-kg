@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 527,
-        "node": "E03",
-        "claim": "R46-G1-E03-527-03",
-        "state": "RESERVED",
-        "base": "293b80674fe5620ba94af85ca296e8a90fcd6fce",
-        "task_base": "450065d2d888c00572ee36f26f8e39cbee86fadc",
-        "branch": "task/r46-e03-527-1",
-        "scope": "generated-only CPU bounded fractional PSOLA shifts and formant proxy comparison; reuse existing code, no real media/model/GPU/production",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_pitch_adaptive.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_pitch_adaptive.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E03-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9QZNR28008PQ28B43T4QWH7"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -105,6 +88,26 @@
         "pr": 545,
         "head": "450065d2d888c00572ee36f26f8e39cbee86fadc",
         "test_job": "job_01M9QZJNRX00QNHZ825EA0KMH6"
+      },
+      {
+        "task": 527,
+        "node": "E03",
+        "claim": "R46-G1-E03-527-03",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "293b80674fe5620ba94af85ca296e8a90fcd6fce",
+        "task_base": "450065d2d888c00572ee36f26f8e39cbee86fadc",
+        "branch": "task/r46-e03-527-1",
+        "scope": "generated-only CPU bounded fractional PSOLA shifts and formant proxy comparison; reuse existing code, no real media/model/GPU/production",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_pitch_adaptive.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_pitch_adaptive.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E03-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9QZNR28008PQ28B43T4QWH7",
+        "receipt": "527/7674883586",
+        "pr": 545,
+        "head": "f7d5fe8a4c3b74ea9d59164ef8ce2d1bf9b57fe9",
+        "test_job": "job_01M9QZRHBG00TSFK1VMSZK52P0"
       }
     ]
   },
