@@ -37,6 +37,11 @@ class StereoTests(unittest.TestCase):
         def cancel():calls[0]+=1;return calls[0]>=2
         q=self.call('cancel',cancel=cancel)
         self.assertEqual(q['reason'],'CANCELLED');self.assertFalse((self.p/'cancel').exists());self.assertEqual(list(self.p.glob('.akg-stage-*')),[])
+    def test_actual_deadline(self):
+        r=json.loads(canon(self.r));r['budget']['max_seconds']=1
+        q=self.call('deadline',recipe=r)
+        self.assertEqual(q['reason'],'TIME_BUDGET',q)
+        self.assertFalse((self.p/'deadline').exists());self.assertEqual(list(self.p.glob('.akg-stage-*')),[])
     def test_collision(self):
         p=self.p/'existing';p.mkdir();(p/'sentinel').write_text('keep')
         q=self.call('existing');self.assertEqual(q['reason'],'OUTPUT_EXISTS_OR_PARENT');self.assertEqual((p/'sentinel').read_text(),'keep')

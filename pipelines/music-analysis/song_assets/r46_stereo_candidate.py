@@ -40,6 +40,7 @@ def validate(r,raw,manifest):
         require(len(entries)==1 and s.get('id') in ('MM01','MM02'),'SOURCE_NOT_ADMITTED')
         v=entries[0]
         require(all(s.get(k)==v[k] for k in ('sha256','pcm_sha256','clock_id','frames','rate','channels','role','rights')) and v['candidate_route']==ROUTE and v['proposed_derivative_editable']==r['editable'] and v['original_protected']==r['original_protected'] and v['derivative_protected']==r['protected'] and abs(r['gain_db']-v['suggested_gain_db'])<=1e-6,'SOURCE_SCOPE')
+        require(r['runtime'].get('decoder_sha256')=='e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a' and r['runtime'].get('probe_sha256')=='cefc5f81c0b18429cdbf8fa5a89e1e9c759235e10f93f9b329ff1b2fdff26f46','SOURCE_DECODER_PIN')
         a=r['authority']
         require(type(a) is dict and a.get('u00_review')=='535/7681304576' and a.get('e08_review')=='532/7681308475' and a.get('manifest_blob')==MANIFEST and all(type(a.get(k)) is str and a[k] for k in ('caller_review','current_claim','native_dependency_receipt','controller_ref')),'REVIEW_BINDING')
     else:
@@ -138,6 +139,8 @@ def execute_candidate(source_path,recipe,recipe_sha256,destination,*,manifest=No
             with (dest/'.receipt.pending').open('xb') as out:
                 out.write(canon(q)+b'\n');out.flush();os.fsync(out.fileno())
             live('PUBLISH_MARKER')
+            require(sha(source.read_bytes())==s['sha256'],'SOURCE_DRIFT')
+            require(time.monotonic()<deadline,'TIME_BUDGET')
             os.replace(dest/'.receipt.pending',dest/'COMMITTED.json')
             return q
     except (ValueError,TypeError,KeyError,IndexError,OSError,subprocess.SubprocessError) as exc:
