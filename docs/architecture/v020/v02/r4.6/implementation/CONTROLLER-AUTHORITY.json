@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 528,
-        "node": "E04",
-        "claim": "R46-G1-E04-528-02",
-        "state": "RESERVED",
-        "base": "4be76495b121af6276cb226008258448fa68b129",
-        "task_base": "c4a668cf2ff47b69154e5511e11d7dd06debfea5",
-        "branch": "task/r46-e04-528-1",
-        "scope": "generated CPU bounded event processing with explicit consonant protection, reuse C01 DSP, no real media or GPU",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_vocal_events.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_vocal_events.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E04-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9RF0BVE00RAWHD6PJTNZAB2"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -283,6 +266,26 @@
         "pr": 548,
         "head": "c4a668cf2ff47b69154e5511e11d7dd06debfea5",
         "test_job": "job_01M9REWHR200DQ76TMS0Q70VDY"
+      },
+      {
+        "task": 528,
+        "node": "E04",
+        "claim": "R46-G1-E04-528-02",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "4be76495b121af6276cb226008258448fa68b129",
+        "task_base": "c4a668cf2ff47b69154e5511e11d7dd06debfea5",
+        "branch": "task/r46-e04-528-1",
+        "scope": "generated CPU bounded event processing with explicit consonant protection, reuse C01 DSP, no real media or GPU",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_vocal_events.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_vocal_events.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E04-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RF0BVE00RAWHD6PJTNZAB2",
+        "receipt": "528/7679179648",
+        "pr": 548,
+        "head": "eb39d2b36f59c12c48e92e91580f939c744e34a3",
+        "test_job": "job_01M9RF4W8B00NTDZ91DR7AQAFX"
       }
     ]
   },
