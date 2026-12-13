@@ -1,0 +1,89 @@
+{
+  "actual_reference_transfers": 0,
+  "case_count": 28,
+  "cases": [
+    "relative_pitch_level_and_timing",
+    "center_preserved",
+    "target_geometry_and_no_execution",
+    "half_strength",
+    "neutral",
+    "absolute_pitch_not_copied",
+    "unknown_authority",
+    "wrong_clock",
+    "wrong_role",
+    "wrong_alignment",
+    "same_source_alias",
+    "descriptor_tampering",
+    "negative_strength",
+    "pitch_budget",
+    "level_budget",
+    "timing_budget",
+    "insufficient_frames",
+    "gap_refusal",
+    "missing_edge_support",
+    "nonmonotonic",
+    "invalid_f0",
+    "unvoiced_level",
+    "unstable_pitch",
+    "actual_b01_generated_f0",
+    "actual_rms_relative_envelope",
+    "actual_relative_proposal",
+    "generated_pcm_immutable",
+    "silence_refused"
+  ],
+  "gpu": 0,
+  "metrics": {
+    "actual_observation_frames": 181,
+    "f0_rmse_cents": 0.0027206839951147968,
+    "guide_level_span_db": 3.907259257638025,
+    "guide_pitch_span": 43.645832860953305,
+    "pcm_sha256": "786614ab8567c2c374ce834cd90669792746927ccbbf3c829d0f2f9047bdb778"
+  },
+  "numpy": "2.3.5",
+  "quality": "NOT_ASSESSED",
+  "result": "PASS",
+  "rss_bytes": 117587968,
+  "scope": "generated PCM and analytic observations only",
+  "wall_seconds": 0.6698285510065034,
+  "subject": {
+    "task": "#516",
+    "logical_owner": "#495",
+    "claim": "#516/7668811521",
+    "reservation": "#516/7668810559",
+    "pack": "#516/7668805548",
+    "dependency_delta": "#482/7668804467",
+    "base": "4bb859b5c491fcf43d18ddaffe653c9d47c728bb",
+    "base_tree": "09815ed80161994886efea67d3426ad4061eb4cc",
+    "branch": "task/r45-r02p-516-1",
+    "executed_source_blobs": {
+      "pipelines/music-analysis/song_assets/r45_expression.py": "6c5aff14e64f51ac523614281f8e63d4b270d393",
+      "pipelines/music-analysis/song_assets/test_r45_expression.py": "e5b472564ec2fe74ffe55c4019c20dd8c309e6d7"
+    },
+    "source_readback_job": "job_01M9Q7S1B300N33WZ3KX8E4JVN",
+    "runtime_job": "job_01M9Q7QECD00GAKQZ1YA1B2ZKC",
+    "exit_code": 0,
+    "host": "CC-LAN200",
+    "interpreter": "/home/cc/venvs/akg-c03-r1/bin/python",
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "cpu_seconds": 60,
+      "subprocess_timeout_seconds": 60
+    },
+    "reused_sources": {
+      "music_algorithms/__init__.py": "a32c2fb9c0ebb5720e912e3675d78906f9560b59",
+      "music_algorithms/vocal_pitch_l1.py": "6e131f51f15357a7e629fe2dc8a2d033bac532b1",
+      "music_algorithms/vocal_local_pitch_edit.py": "b664eb38d45cd7e23b8ea78156070204b2c02b71",
+      "music_algorithms/vocal_note_center_correction.py": "38cfd88e7847e14dde95aa8b0369cd754ce3fe28",
+      "music_algorithms/vocal_phase_epoch_tracking.py": "b6282e9164aeecabf64059946ce174e0245fa0ae"
+    },
+    "source_transfer_job": "job_01M9Q7N49H00MHG4VW60DWFHN4"
+  },
+  "disposition": "PASS_BOUNDED_RELATIVE_EXPRESSION_CONTROL_PROPOSAL",
+  "limits_of_evidence": [
+    "Actual F0 and RMS extraction uses historical B01 Hilbert observer on generated monocomponent waveform only; analytic known instantaneous F0 is engineering control, not a natural voice reference.",
+    "Relative curves are normalized to each note's observed interior extent, then compared on 21 points; this assumes caller-verified note correspondence and comparable observation support. It is not general time alignment or extrapolated onset/tail synthesis.",
+    "Onset offset comes from supplied aligned onset/anchor metadata, not detected acoustic onset. Target control is bounded to +/-50 cents, +/-6 dB, +/-1920 samples; these are candidate engineering limits, not renderer qualification or safety under composition. Protected regions and actual application support must be checked by R02/I01 before render.",
+    "Pair resolver must bind authoritative current rights, family and alignment; generated callbacks do not grant permission. No real reference, direct waveform copying, independent listening, waveform transfer, naturalness or identity qualification.",
+    "No DSP renderer invocation or R44 promotion; R02 original actual rights/alignment/identity/renderer/budget/independent truth obligations remain."
+  ]
+}
