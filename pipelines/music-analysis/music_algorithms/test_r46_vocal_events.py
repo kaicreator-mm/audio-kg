@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 from .r46_vocal_events import treat_generated
-from .vocal_production_l1 import sha
+from .vocal_production_l1 import sha, classify
 
 def fixture(kind):
     t=np.arange(9600)/48000
@@ -11,12 +11,13 @@ def fixture(kind):
         rng=np.random.default_rng(47)
         f=np.fft.rfftfreq(len(t),1/48000)
         s=np.fft.rfft(rng.normal(size=len(t)))
-        s[(f<2200)|(f>=4800)]=0
+        s[(f<2000)|(f>=9000)]=0
         z=np.fft.irfft(s,n=len(t));z=.065*z/np.std(z)
     elif kind=="ambiguous":
         rng=np.random.default_rng(47)
         f=np.fft.rfftfreq(len(t),1/48000)
-        s=np.fft.rfft(rng.normal(size=len(t)));s[(f<5100)|(f>=8900)]=0
+        s=np.fft.rfft(rng.normal(size=len(t)));s[(f<2000)|(f>=9000)]=0
+        s[(f>=5000)&(f<9000)]*=3
         z=np.fft.irfft(s,n=len(t));z=.07*z/np.std(z)
     else:z=.2*np.sin(2*np.pi*220*t)
     x=(.18*np.sin(2*np.pi*220*np.arange(28800)/48000)).astype("<f4")
@@ -40,6 +41,14 @@ class EventTests(unittest.TestCase):
                 self.assertEqual(x.shape,y.shape)
                 self.assertFalse(r["execution_authority"])
                 print("event",k,r["band_reduction_db"],"peak",r["oversampled_peak"])
+    def test_fixture_classification(self):
+        # Explicitly verify that the synthetic signals exercise the intended
+        # C01 predicates, not just their nominal labels.
+        b=fixture("breath")[9600:19200];a=fixture("ambiguous")[9600:19200]
+        self.assertTrue(classify(b,"vocal.breath.control"))
+        self.assertFalse(classify(b,"vocal.dynamics.deess"))
+        self.assertTrue(classify(a,"vocal.breath.control"))
+        self.assertTrue(classify(a,"vocal.dynamics.deess"))
     def test_ambiguous(self):
         x=fixture("ambiguous");y,r=self.call(x,"sibilance")
         self.assertEqual(r["reason"],"EVENT_CLASS_CONFLICT");self.assertEqual(x.tobytes(),y.tobytes())
