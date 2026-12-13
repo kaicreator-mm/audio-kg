@@ -48,7 +48,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 527,
+        "node": "E03",
+        "claim": "R46-G1-E03-527-02",
+        "state": "RESERVED",
+        "base": "293b80674fe5620ba94af85ca296e8a90fcd6fce",
+        "task_base": "6b2417e60776f91b71723c12b8e793e9bbe387df",
+        "branch": "task/r46-e03-527-1",
+        "scope": "generated-only CPU automatic observation and epoch consensus, rendered vibrato assessment; no real media, external models, GPU or production",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_pitch_observe.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_pitch_observe.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E03-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9QZGGFB00DATJPHD81PP1T3"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
