@@ -1,0 +1,64 @@
+{
+  "schema": "audio-kg-project-admission-authority/1",
+  "project": "kaicreator-mm/audio-kg",
+  "authority_id": "AUDIO_KG_V02_R46_CONTROLLER_G1",
+  "generation": 1,
+  "owner": "kaicreator-mm",
+  "controller": "current R4.6 controller conversation (continuation of #522 frozen-design and E00 migration)",
+  "state": "HANDOFF_RECORDED_PENDING_INDEPENDENT_ACCEPTANCE",
+  "dispatch_enabled": false,
+  "predecessor": {
+    "issue": 482,
+    "generation": 0,
+    "state": "RETIRED_FOR_NEW_ADMISSIONS",
+    "fence": "482/7673035679",
+    "historical_closed": 7,
+    "historical_open": 19
+  },
+  "successor": {
+    "issue": 522,
+    "root": 524,
+    "head": "293b80674fe5620ba94af85ca296e8a90fcd6fce",
+    "dag_blob": "9b677e99cc54de9597622d3920d90db9d45aadb8",
+    "nodes": 21,
+    "edges": 30
+  },
+  "authority_basis": [
+    "Owner upgrade and continue V02-R4.6 in current controller conversation",
+    "#522/7672900528",
+    "#524/7674158207"
+  ],
+  "known_admission_surfaces": [
+    {
+      "surface": "manual GitHub task READY/reserve/CLAIMED workflow",
+      "rule": "old generation rejected; only designated controller may reserve/claim successor; all other conversations reviewer or scoped executor only"
+    },
+    {
+      "surface": "Gateway dispatch including reverse-SSH source-host workers",
+      "rule": "no independent admission authority; require current generation and exact claimed task, receipt, route before dispatch; old generation rejected"
+    },
+    {
+      "surface": "source-host cron/user/system timers",
+      "rule": "no Audio-KG scheduler identified in bounded prior probes; if discovered, do not admit until reconciled"
+    }
+  ],
+  "attestation": "As the current project controller I retire predecessor admission authority on all known actual project admission paths. I delegate no admission authority to another controller. This is project coordination authority, not a claim of infrastructure-wide enforcement or owner identity beyond recorded Owner direction. A future Owner-authorized change must supersede this generation explicitly.",
+  "activation_gate": "Independent focused E00 delta ACCEPT_SCOPED_MIGRATION, fresh readback, E00 closure and explicit controller activation receipt; until then no execution claims.",
+  "concurrency": {
+    "authoritative_ref": "refs/heads/control/audio-kg-admission",
+    "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
+    "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
+    "pending_claims": []
+  },
+  "evidence": {
+    "migration_review": "524/7674158207",
+    "graph_readback": "job_01M9QXEXMM00DM35MVF4653SQS",
+    "prior_claims": "524/7673056276",
+    "source_process_probe": "job_01M9QTY1H100RMC6S3E17F8ZPH",
+    "source_schedule_probe": "job_01M9QWKBZG00DD6ZSYG5N62AH3"
+  },
+  "limitations": [
+    "No cryptographic conversation identity exposed; logical controller identity bound to project receipts and explicit role.",
+    "No assertion of enforcement against arbitrary out-of-protocol external actors; no new route rights or product qualification."
+  ]
+}
