@@ -13,7 +13,7 @@ def _no(reason,**kw):
 
 def _notes(x):
     """Detect separated voiced regions in generated PCM, then estimate F0.
-    Block energy boundaries have 10 ms resolution; no fill through gaps.
+    Block energy finds regions; local sample threshold refines their edges. No gap fill.
     """
     n=len(x)//HOP
     rms=np.sqrt(np.mean(x[:n*HOP].astype(float).reshape(n,HOP)**2,axis=1))
@@ -27,6 +27,17 @@ def _notes(x):
         return None
     rows=[]
     for a,b in zip(starts,stops):
+        # Refine coarse edges only within one adjacent block. This threshold
+        # applies to separated, clean generated notes; not acoustic onset truth.
+        l,r=max(0,a-HOP),min(len(x),a+HOP)
+        first=np.flatnonzero(np.abs(x[l:r])>=.008)
+        l2,r2=max(0,b-HOP),min(len(x),b+HOP)
+        last=np.flatnonzero(np.abs(x[l2:r2])>=.008)
+        if not len(first) or not len(last):
+            return None
+        a,b=l+int(first[0]),l2+int(last[-1])+1
+        if b-a<9600 or (rows and a-rows[-1][1]<960):
+            return None
         f=[]
         for center in np.arange(a+2400,b-2400+1,2400):
             z=x[center-1920:center+1920].astype(float)
@@ -71,7 +82,10 @@ def align_generated(midi,pcm,*,track,channel,score_clock,audio_clock,expected_sc
         return _no("EXPLICIT_VOICE_REQUIRED")
     if any(f in score.uninterpreted for f in ("pitch_bend_not_interpreted","pedal_or_channel_mode_not_interpreted")):
         return _no("UNINTERPRETED_SCORE_EXPRESSION")
-    notes=[(n,a,b) for n,a,b in score.sample_notes(RATE) if n.track==track and n.channel==channel]
+    try:
+        notes=[(n,a,b) for n,a,b in score.sample_notes(RATE) if n.track==track and n.channel==channel]
+    except ValueError:
+        return _no("INVALID_SCORE_GEOMETRY")
     if not 4<=len(notes)<=128 or len({n.pitch for n,_,_ in notes})<3 or any(a2<b for (_,a,b),(_,a2,b2) in zip(notes,notes[1:])):
         return _no("UNQUALIFIED_SCORE_VOICE")
     obs=_notes(x)
