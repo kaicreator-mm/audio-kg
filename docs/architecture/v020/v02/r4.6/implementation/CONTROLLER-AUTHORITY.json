@@ -48,7 +48,40 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 535,
+        "node": "U00",
+        "claim": "R46-G1-U00-535-02",
+        "state": "RESERVED",
+        "base": "4be76495b121af6276cb226008258448fa68b129",
+        "task_base": "bafde96c8527675c9e1846c6709f5cbe7045b16a",
+        "branch": "task/r46-u00-535-1",
+        "scope": "source-specific private derivative scope manifest and cumulative independent review; original immutable, MM01/MM02 owner-authorized private low-risk candidate only, E08-04 observation-only; no real render",
+        "write_scope": [
+          "docs/architecture/v020/v02/r4.6/implementation/U00-PRIVATE-SOURCE-MANIFEST.json",
+          "docs/architecture/v020/v02/r4.6/implementation/U00-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RP3W8E0028PCDRAFS89T3P"
+      },
+      {
+        "task": 534,
+        "node": "E10",
+        "claim": "R46-G1-E10-534-03",
+        "state": "RESERVED",
+        "base": "4be76495b121af6276cb226008258448fa68b129",
+        "task_base": "ff706139b99e2f5b4ccd0b87f05741a9e5ebce05",
+        "branch": "task/r46-e10-534-1",
+        "scope": "minimal generated selected-route non-destructive output and rollback/collision checks; integrate native real read-only preflight in CLI; no real output",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_recipe_runner.py",
+          "pipelines/music-analysis/song_assets/r46_private_output.py",
+          "pipelines/music-analysis/song_assets/test_r46_private_output.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RP3W8E0028PCDRAFS89T3P"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -495,5 +528,11 @@
       "receipt": "534/7680801954",
       "experience_blob": "070b59dca5712c2ae8f863f366e3405793fe385f"
     }
+  },
+  "private_derivative_policy": {
+    "path": "docs/architecture/v020/v02/r4.6/implementation/PRIVATE-DERIVATIVE-POLICY.json",
+    "blob": "2d6df9c6650d46bee5696ccec3ed57c65a2404aa",
+    "owner_authorization_ref": "522/7681043499",
+    "state": "OWNER_AUTHORIZED_TARGETED_IMPLEMENTATION"
   }
 }
