@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 534,
-        "node": "E10",
-        "claim": "R46-G1-E10-534-04",
-        "state": "RESERVED",
-        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
-        "task_base": "c07b6444524fde0d4de454bce718b47cc7d1aefd",
-        "branch": "task/r46-e10-534-1",
-        "scope": "E08 selected stereo caller, exact accepted route/manifest, bounded worker and verified private output; generated stereo actual tests only, no real media rendering before focused caller acceptance and external grant",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r46_stereo_candidate.py",
-          "pipelines/music-analysis/song_assets/test_r46_stereo_candidate.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9RQ5WN000S3FBKW6HQZF5NG"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -494,6 +477,31 @@
         "experience_blob": "3c9874d8f010cb1fea22b5ae7b0b45513868ed17",
         "test_job": "job_01M9RPB7T600XK59KXFT2XECT6",
         "prior_test_job": "job_01M9RP8MXD00Y79DFFK2NJQ7JR"
+      },
+      {
+        "task": 534,
+        "node": "E10",
+        "claim": "R46-G1-E10-534-04",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
+        "task_base": "c07b6444524fde0d4de454bce718b47cc7d1aefd",
+        "branch": "task/r46-e10-534-1",
+        "scope": "E08 selected stereo caller, exact accepted route/manifest, bounded worker and verified private output; generated stereo actual tests only, no real media rendering before focused caller acceptance and external grant",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_stereo_candidate.py",
+          "pipelines/music-analysis/song_assets/test_r46_stereo_candidate.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RQ5WN000S3FBKW6HQZF5NG",
+        "receipt": "534/7681447745",
+        "pr": 552,
+        "head": "89a19ee9114b3b551440b313fb95c803e94b31c9",
+        "experience_blob": "716a20ef35116e8cfa18ffbfc2fc7f38c1f386ab",
+        "test_job": "job_01M9RQD69J00Y9FDJ1MHHQG278",
+        "prior_test_job": "job_01M9RQ9SF200QERVK5XT2T81FA",
+        "tests_executed": 10,
+        "actual_source_binding_checks": 1,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -557,14 +565,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "owner-directed delta; JIT and both actual test attempts plus policy decisions and per-test outcomes recorded, prior index inherited",
-      "new_gateway_jobs": [
-        "job_01M9RP3W8E0028PCDRAFS89T3P",
-        "job_01M9RP8MXD00Y79DFFK2NJQ7JR",
-        "job_01M9RPB7T600XK59KXFT2XECT6"
-      ],
-      "receipt": "534/7681131132",
-      "experience_blob": "3c9874d8f010cb1fea22b5ae7b0b45513868ed17"
+      "scope": "latest100 since owner delta; local binding and review attempts in task experience",
+      "checked_project_jobs": 8,
+      "previously_recorded": 3,
+      "current_recorded": 5,
+      "omissions": 0,
+      "receipt": "534/7681447745",
+      "experience_blob": "716a20ef35116e8cfa18ffbfc2fc7f38c1f386ab"
     }
   },
   "private_derivative_policy": {
@@ -592,6 +599,12 @@
       "state": "ACCEPT_SCOPED_GENERATED_ONLY",
       "pr": 552,
       "head": "c07b6444524fde0d4de454bce718b47cc7d1aefd"
+    },
+    "selected_caller": {
+      "pr": 552,
+      "head": "89a19ee9114b3b551440b313fb95c803e94b31c9",
+      "review_request": "534/7681447745",
+      "state": "PENDING_FOCUSED_ACCEPTANCE"
     }
   }
 }
