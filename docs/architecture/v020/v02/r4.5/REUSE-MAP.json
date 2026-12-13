@@ -1,0 +1,570 @@
+{
+  "format": "audio-kg-r45-reuse-design/1",
+  "status": "DESIGN_SHORTLIST_NOT_REGISTRY",
+  "execution_authority": false,
+  "product_ref": "5d6d4150fb964ed6df23eb29e029559b38f4ef6d",
+  "catalog": {
+    "path": "pipelines/music-analysis/music_algorithms/r44_candidates/CAPABILITIES.json",
+    "blob": "d17cd3fe99c755d3394a4b307c099500d67e0c8b"
+  },
+  "associations": {
+    "path": "pipelines/music-analysis/music_algorithms/r44_candidates/ASSOCIATIONS.json",
+    "blob": "7f79283dc15fc79c3d85ed40971efb68abd2d134"
+  },
+  "lanes": [
+    {
+      "id": "V01",
+      "title": "自然演唱",
+      "guard": "单声部可靠F0、独立目标音符/乐句、保护辅音与自然滑音；低置信、混音或不支持的声段拒绝。",
+      "route_refs": [
+        {
+          "id": "p01.harmonic_sieve",
+          "unit": "vocal.pitch.observe",
+          "association_entry_sha256": "e6edf9ace7effe81ba6f345a53588f8ca23b6082bb0735fed3c8e87713e67016",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.nsdf_pitch_track",
+          "unit": "vocal.pitch.observe",
+          "association_entry_sha256": "74da3821c64330eb31b125092298e633e0c7d3131e3f461670fe23db58bcfeed",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.note_run_proposals",
+          "unit": "vocal.pitch.observe",
+          "association_entry_sha256": "f546d5a29f0959a241cb947a15d0517bd5bcb8a74da34e9746613f553a6e60fa",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.vibrato_track_observe",
+          "unit": "vocal.pitch.observe",
+          "association_entry_sha256": "f061ac403d106547af734c7a8a0783769091d3fc42bf9d909e317cb076325587",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.context_note_correction",
+          "unit": "vocal.pitch.correct",
+          "association_entry_sha256": "0c0ffbd108d97d7b2693a03f5aec5e342190ca375dd8daf2ed629ec3f02e98e4",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.explicit_contour_correct",
+          "unit": "vocal.pitch.correct",
+          "association_entry_sha256": "b6868b1ebbb1b8de7ad045af0b4b9137af63857169f5f0e1fc45e83ed5ff6483",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.periodic_granular_pitch",
+          "unit": "vocal.pitch.shift",
+          "association_entry_sha256": "7eec43c906c8436edb0662476ae08a37909d3e30deb6f347ba9e77c469c2ecff",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.harmonic_expression",
+          "unit": "vocal.pitch.expression",
+          "association_entry_sha256": "7d03fa15e3ffc49999939ab913f70b4dd6cca73626c23307215af28c866b7de1",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "title": "音色与声音质感",
+      "guard": "音色身份不可由谱代理认证；呼吸与共振峰仅有证据局部处理，参考必须同权利同角色。",
+      "route_refs": [
+        {
+          "id": "p02.lpc_pole_observe",
+          "unit": "vocal.timbre.observe",
+          "association_entry_sha256": "e28814c825b143e9a63f795555ab1fd6fb2d313dcb38ada2936d48f40a0d5b21",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p02.periodicity_hnr",
+          "unit": "vocal.timbre.observe",
+          "association_entry_sha256": "185098d89334306f1c564124e6ff42c2ced4e29341f3b2c914720acff9bbf872",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p02.spectral_shape",
+          "unit": "vocal.timbre.observe",
+          "association_entry_sha256": "ad6487da5f113236eccb3864df3457e88b8646c8dea7a7f30455b50d377c7501",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p02.cepstral_envelope",
+          "unit": "vocal.formant.control",
+          "association_entry_sha256": "9655f487d54a38a1d62be40ed4f8ba16a550edda1983b92e95f8d675cb3a5b31",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p02.lpc_formant_warp",
+          "unit": "vocal.formant.control",
+          "association_entry_sha256": "ba5def49c19a4a7bf23dab5c8e966116c747d7fcfcb54abe88d2b03986d4837b",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p02.harmonic_residual_balance",
+          "unit": "vocal.timbre.harmonic_gain",
+          "association_entry_sha256": "8e19e47a5183578efa65fb4b4eea95eb49b145454805fe80617a8db2900fbb3c",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.explicit_breath_target",
+          "unit": "vocal.breath.control",
+          "association_entry_sha256": "1c6de3211c0acedd99e195a364503a46da399648bdd54000bd61dd5b04dcb029",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.relative_energy_deess",
+          "unit": "vocal.dynamics.deess",
+          "association_entry_sha256": "4cad507c1572c083efafb08ffc77853041122d8b447ca031cd95a2abe9f67832",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        }
+      ]
+    },
+    {
+      "id": "V03",
+      "title": "情感乐句",
+      "guard": "目标来自歌词/乐句与已证实观察；只做轻量局部曲线，保留词重音；未知语义不强制。",
+      "route_refs": [
+        {
+          "id": "p01.am_observe",
+          "unit": "vocal.expression.observe",
+          "association_entry_sha256": "6320350a98c0d937c9470c9f74fa819bb3844af673dcb82362886a9b90799161",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.vibrato_track_observe",
+          "unit": "vocal.pitch.observe",
+          "association_entry_sha256": "f061ac403d106547af734c7a8a0783769091d3fc42bf9d909e317cb076325587",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.explicit_gain_automation",
+          "unit": "audio.level.automation",
+          "association_entry_sha256": "825314bfe215ff3b0a99bd2728856ef70414cf3eedda7db326cb210b694bbdb1",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.smooth_gain_fit",
+          "unit": "audio.level.automation",
+          "association_entry_sha256": "5e8e5ee573c403bef52dff86937267350a41b43f08554ecb71e915ba6f5fe2c5",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.local_rms_gain_rider",
+          "unit": "audio.level.normalize",
+          "association_entry_sha256": "1a7d767f89fbbaa580c889e81f6eb1ec2deb35bf3448f93478e8010140e9bd4e",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.dual_rms_transient_shape",
+          "unit": "vocal.dynamics.transient",
+          "association_entry_sha256": "a8fb02b21d2493df697752e4c33140d11eef4b5252c12c00dee4e7281f3474cf",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        }
+      ]
+    },
+    {
+      "id": "V04",
+      "title": "微时序律动",
+      "guard": "源与输出时钟显式映射；整体段长和伴奏锚点保持，独立测量瞬态，拒绝错位。",
+      "route_refs": [
+        {
+          "id": "p03.positive_spectral_flux",
+          "unit": "vocal.timing.observe",
+          "association_entry_sha256": "9c78c9badc07fcfdfeb8daa2e75ef5532b87086b52ec105b453859a080ac3561",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.beat_path",
+          "unit": "vocal.timing.observe",
+          "association_entry_sha256": "92972223bd6ce09c0932830c09c46cab228bd512478a96179775fec4bf443b9d",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.monotone_anchor_map",
+          "unit": "vocal.timing.observe",
+          "association_entry_sha256": "b90602a6d961f4c7d851fdf8c2cb0b585f1a57b36f9dcb83dcf9a75f56ac36de",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.anchored_wsola",
+          "unit": "vocal.timing.transient",
+          "association_entry_sha256": "483f3f3d3bf9a55e940b04563c80fcceccd5b8c52810865beb7e94af2221ed71",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.anchored_phase_vocoder",
+          "unit": "vocal.timing.transient",
+          "association_entry_sha256": "c04b469e51ac9e3f529176a260108cd948dd78c08dae01744d5f9b87f55c19f0",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.transient_move",
+          "unit": "vocal.timing.transient",
+          "association_entry_sha256": "85de793d10d28a5cd2319e8f271ebd03e6c72d065b60fee7898dd24f5570b078",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        }
+      ]
+    },
+    {
+      "id": "V05",
+      "title": "Hook与乐段反差",
+      "guard": "重复和和声观察不是Hook真值；原有分段和用户意图优先，基于段落层次/动态/空间，不改旋律歌词。",
+      "route_refs": [
+        {
+          "id": "p01.harmonic_chroma",
+          "unit": "music.harmony.observe",
+          "association_entry_sha256": "7ff917f0a5fdb5faa854f292a479124330328f1f40791e6b433e4a50a933e70b",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.chord_template",
+          "unit": "music.harmony.observe",
+          "association_entry_sha256": "0e012a0a3424aa34d8d868176088ddb6e8bb7e8280fe7dcdf50facbf3acd91da",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.weighted_span_level",
+          "unit": "audio.level.normalize",
+          "association_entry_sha256": "fc20031bb48faeed889d04cc3ba097f290b06cfc25230047fb946ae7c80ffeb7",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.explicit_gain_automation",
+          "unit": "audio.level.automation",
+          "association_entry_sha256": "825314bfe215ff3b0a99bd2728856ef70414cf3eedda7db326cb210b694bbdb1",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.priority_energy_mix",
+          "unit": "audio.mix.priority",
+          "association_entry_sha256": "641adc2bdd6343a3f6f6d1a0e56ecdea4440e6e399cae7aeffc24db79db75089",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.ducked_multitap_echo",
+          "unit": "audio.space.delay",
+          "association_entry_sha256": "5fd3d23d563559eb465629970459e5ddfd3dd0f337146676c784d818ba6d55f8",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        }
+      ]
+    },
+    {
+      "id": "V06",
+      "title": "智能混音",
+      "guard": "有合法独立stem才做跨stem混音；只有混音时限定全局低风险处理；真峰值独立测量，不把候选有限网格当认证。",
+      "route_refs": [
+        {
+          "id": "p04.spectral_carve",
+          "unit": "audio.mix.masking",
+          "association_entry_sha256": "208a81f44db7facc4faa6dfbb2f14d3a2052152facf374c73721572936aa0aa5",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.mix_gain_fit",
+          "unit": "audio.mix.gain",
+          "association_entry_sha256": "d65007ff8363a5244a469e327e6d37088a1ace38b14b0eda085f748fa042ff8f",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.priority_peak_mix",
+          "unit": "audio.mix.priority",
+          "association_entry_sha256": "64f947e8b8df23cdd3069bde08b14e45e5fdc6898a4ad9207ea540b5cda61320",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.biquad_peaking",
+          "unit": "vocal.eq.parametric",
+          "association_entry_sha256": "be389dbbba9f4babd011d9c344ec5e408761475f5659d94724865a68db6286c2",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.multiband_rms",
+          "unit": "vocal.dynamics.compress",
+          "association_entry_sha256": "a0a52b85eb3ff74040958b67a7e41eb5540c41b9da0953e51fee8b7a189f395c",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.mid_side_width",
+          "unit": "audio.stereo.width",
+          "association_entry_sha256": "6c57dbd25f640e73831ea743f87b9346f361e32882b7a72cef036033828267f4",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.convolution_room",
+          "unit": "vocal.space.reverb",
+          "association_entry_sha256": "8c6a26a0efd1e6489efe16a594f4f0ffa340afb2f5996511c5f7a1f9ee01f12b",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.loudnorm_two_pass",
+          "unit": "audio.level.loudness",
+          "association_entry_sha256": "463b1892393418f99821640148bc68db8dff87736129b01c77e6a14f1c8c6b4c",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        }
+      ]
+    },
+    {
+      "id": "V07",
+      "title": "AI伪影修复",
+      "guard": "只有可定位真实缺陷、可信掩膜与适用参考才执行；不盲目生成缺失发音或干声。P06 HOLD 不使用。",
+      "route_refs": [
+        {
+          "id": "p05.click_innovations",
+          "unit": "audio.defect.detect",
+          "association_entry_sha256": "064acb4cdf69dfa729f5ea2a5c4625ae1cb441b645b245b339d9535673cc08f5",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p05.plateau_evidence",
+          "unit": "audio.defect.detect",
+          "association_entry_sha256": "8e46152eb6b397b157bdfa061af541827fc7a81704599e303e1de5656ec6ca28",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p05.dropout_runs",
+          "unit": "audio.defect.detect",
+          "association_entry_sha256": "c3c25ccd2f7c36f6089b778b50b02dee49448e8669384ba22940ce9bc2b821f3",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p05.hermite_declick",
+          "unit": "audio.declick",
+          "association_entry_sha256": "4a6ff916a9e1284508961c242573c58eb9d3a50f848fe77aa7c5e97998be7c73",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p05.projected_declip",
+          "unit": "audio.declip",
+          "association_entry_sha256": "0297390bf05f3f56a40e0fe4b440441fb5a64f6733b6d87d9a94e04dd4dcedab",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p05.local_spectral_inpaint",
+          "unit": "audio.spectral.repair",
+          "association_entry_sha256": "b0411c7ea94539fd22bd12348037728e2c7d9d643fbfa24cf14e37d150f951af",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p05.reference_wiener",
+          "unit": "audio.denoise",
+          "association_entry_sha256": "146000ce7dca955cb8e0e9d66014c7331f0d601c06c60370fa67f3dcdfa2f594",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "title": "MIDI/乐谱与源音频对齐",
+      "guard": "仅辅助观测/映射；MIDI解析、tempo map、版本/词句约束与对齐置信需要补足；DTW不能单独证明匹配。",
+      "route_refs": [
+        {
+          "id": "p01.nsdf_pitch_track",
+          "unit": "vocal.pitch.observe",
+          "association_entry_sha256": "74da3821c64330eb31b125092298e633e0c7d3131e3f461670fe23db58bcfeed",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.note_run_proposals",
+          "unit": "vocal.pitch.observe",
+          "association_entry_sha256": "f546d5a29f0959a241cb947a15d0517bd5bcb8a74da34e9746613f553a6e60fa",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.positive_spectral_flux",
+          "unit": "vocal.timing.observe",
+          "association_entry_sha256": "9c78c9badc07fcfdfeb8daa2e75ef5532b87086b52ec105b453859a080ac3561",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.beat_path",
+          "unit": "vocal.timing.observe",
+          "association_entry_sha256": "92972223bd6ce09c0932830c09c46cab228bd512478a96179775fec4bf443b9d",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.banded_feature_dtw",
+          "unit": "vocal.timing.observe",
+          "association_entry_sha256": "b1a32fb44ca6bc659364bdb5bbcfad27be8795f8c6b61cd3935f70fca3b7eaec",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.monotone_anchor_map",
+          "unit": "vocal.timing.observe",
+          "association_entry_sha256": "b90602a6d961f4c7d851fdf8c2cb0b585f1a57b36f9dcb83dcf9a75f56ac36de",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "相对表现力参考",
+      "guard": "相对残差与力度/时序目标而非真人PCM/身份迁移；stationary F0限制保留；目标表达提取与音素映射待验证。",
+      "route_refs": [
+        {
+          "id": "p01.vibrato_track_observe",
+          "unit": "vocal.pitch.observe",
+          "association_entry_sha256": "f061ac403d106547af734c7a8a0783769091d3fc42bf9d909e317cb076325587",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.harmonic_expression",
+          "unit": "vocal.pitch.expression",
+          "association_entry_sha256": "7d03fa15e3ffc49999939ab913f70b4dd6cca73626c23307215af28c866b7de1",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.explicit_gain_automation",
+          "unit": "audio.level.automation",
+          "association_entry_sha256": "825314bfe215ff3b0a99bd2728856ef70414cf3eedda7db326cb210b694bbdb1",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.smooth_gain_fit",
+          "unit": "audio.level.automation",
+          "association_entry_sha256": "5e8e5ee573c403bef52dff86937267350a41b43f08554ecb71e915ba6f5fe2c5",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.monotone_anchor_map",
+          "unit": "vocal.timing.observe",
+          "association_entry_sha256": "b90602a6d961f4c7d851fdf8c2cb0b585f1a57b36f9dcb83dcf9a75f56ac36de",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p04.explicit_breath_target",
+          "unit": "vocal.breath.control",
+          "association_entry_sha256": "1c6de3211c0acedd99e195a364503a46da399648bdd54000bd61dd5b04dcb029",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p02.periodicity_hnr",
+          "unit": "vocal.timbre.observe",
+          "association_entry_sha256": "185098d89334306f1c564124e6ff42c2ced4e29341f3b2c914720acff9bbf872",
+          "role": "observation",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "片段精修及有条件重建",
+      "guard": "选定局部修音/修复；显式原声上下文与目标支持，参考身份不得被复制；缺失语音重建、真实重录、伴奏替换不是现有算法已实现能力。",
+      "route_refs": [
+        {
+          "id": "p01.context_note_correction",
+          "unit": "vocal.pitch.correct",
+          "association_entry_sha256": "0c0ffbd108d97d7b2693a03f5aec5e342190ca375dd8daf2ed629ec3f02e98e4",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p01.explicit_contour_correct",
+          "unit": "vocal.pitch.correct",
+          "association_entry_sha256": "b6868b1ebbb1b8de7ad045af0b4b9137af63857169f5f0e1fc45e83ed5ff6483",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.anchored_wsola",
+          "unit": "vocal.timing.transient",
+          "association_entry_sha256": "483f3f3d3bf9a55e940b04563c80fcceccd5b8c52810865beb7e94af2221ed71",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p03.correlation_crossfade",
+          "unit": "vocal.timing.edit",
+          "association_entry_sha256": "1a73bc1e47f3145a72894d9a7d14e4d15efe0f455cfd8676601bc3205cb2f5ee",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p05.local_spectral_inpaint",
+          "unit": "audio.spectral.repair",
+          "association_entry_sha256": "b0411c7ea94539fd22bd12348037728e2c7d9d643fbfa24cf14e37d150f951af",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p05.repeated_donor_gap",
+          "unit": "audio.declick",
+          "association_entry_sha256": "a44fe968c5fac3dc5d4679aa972f4d9b6c937c8ae936a33d70adbc9702e2563a",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        },
+        {
+          "id": "p02.aligned_local_timbre",
+          "unit": "vocal.timbre.restore",
+          "association_entry_sha256": "40a401d1deca631926d653c4ceec609425f8b21db9aec5a342c9298fd1da4f53",
+          "role": "candidate_edit",
+          "qualification": "SYNTHETIC_ONLY_NOT_ADMITTED"
+        }
+      ]
+    }
+  ],
+  "inherited_design_head": "19294c82cf4119236df453dbd496f5a8a53c6633"
+}

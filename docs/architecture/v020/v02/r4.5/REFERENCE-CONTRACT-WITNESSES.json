@@ -1,0 +1,118 @@
+{
+  "format": "audio-kg-r45-reference-contract-arithmetic-witness/1",
+  "status": "LOCAL_DESIGN_ARITHMETIC_ONLY",
+  "runtime": "JavaScript isolated evaluation",
+  "product": "5d6d4150fb964ed6df23eb29e029559b38f4ef6d",
+  "method": "analytical reference functions on invented scalar values, no audio/MIDI parser or existing algorithm execution; tests demonstrate contract feasibility only",
+  "examples": [
+    {
+      "name": "constant tempo 480 ticks",
+      "actual": 24000,
+      "expected": 24000,
+      "pass": true
+    },
+    {
+      "name": "tempo change 480+480 ticks",
+      "actual": 60000,
+      "expected": 60000,
+      "pass": true
+    },
+    {
+      "name": "bad duplicate tempo",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "invalid PPQ",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "piecewise alignment",
+      "actual": 60,
+      "expected": 60,
+      "pass": true
+    },
+    {
+      "name": "nonmonotone target",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "outside support",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "transposition-safe relative residual",
+      "actual": 6025,
+      "expected": 6025,
+      "pass": true
+    },
+    {
+      "name": "cap residual",
+      "actual": 6035,
+      "expected": 6035,
+      "pass": true
+    },
+    {
+      "name": "neutral weight",
+      "actual": 5988,
+      "expected": 5988,
+      "pass": true
+    },
+    {
+      "name": "invalid weight",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "reference role distinct",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "scoring leak rejection",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "no permission",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "missing optional reference",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "no-ref preserved",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "results": {
+    "pass": 16,
+    "total": 16
+  },
+  "not_proven": [
+    "U1 adapter lifecycle",
+    "actual MIDI parsing or alignment",
+    "F0 detection or waveform rendering",
+    "real rights verification",
+    "natural quality",
+    "R44 route admission"
+  ],
+  "execution_authority": false
+}

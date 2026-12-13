@@ -1,0 +1,401 @@
+{
+  "format": "audio-kg-r45-task-definition-candidate/1",
+  "status": "L2_REVIEW_CANDIDATE_NOT_FROZEN",
+  "product_head": "5d6d4150fb964ed6df23eb29e029559b38f4ef6d",
+  "execution_authority": false,
+  "integration_target": "planning/sap-v2-learning-pipeline (candidate, actual exact target decided by existing controller)",
+  "conditional_edges": {
+    "scope": "per_song_per_candidate",
+    "I00": "G01 only if selected; R01/R02 results only for reference-guided plans; otherwise explicit no-reference or rejection. R02 consumes R01 when score-conditioned. Expand instances before JIT; no global wait.",
+    "I01": "Expand selected V and R03 dependencies per candidate; terminal receipts required, consume only qualified outputs. No implicit fallback. Missing optional reference never blocks unrelated candidate or counts as reference success.",
+    "E01": "all fixed candidate dispositions including abstentions; no success-only denominator",
+    "E02": "new A01-equivalent rights/member contract per batch, no reuse of initial grant",
+    "R03": "I00 selects R03; any selected R01/R02/V01–V07 artifact must be bound to same source/candidate and current clock; reject stale/failed output or use preregistered eligible branch; no cycle with I00 or I01."
+  },
+  "nodes": [
+    {
+      "id": "R00",
+      "title": "基线与能力实际准入",
+      "dependencies": [],
+      "input": "精确产品/L2、#402 原控制器和候选清单",
+      "output": "当前集成、历史义务、实际可用路线及阻塞清单",
+      "acceptance": "原资格、source/runtime/rights/claim回读；不执行P06；逐路线准入不以候选数量计；逐路线绑定实际runtime与资格；首批集成仅证明Python3.13.18/NumPy2.3.5/SciPy1.17.0，未证明路径拒绝，新增runtime及几何需准入和边界验证；不继承R44执行许可",
+      "required_validation": "原资格、source/runtime/rights/claim回读；不执行P06；逐路线准入不以候选数量计；逐路线绑定实际runtime与资格；首批集成仅证明Python3.13.18/NumPy2.3.5/SciPy1.17.0，未证明路径拒绝，新增runtime及几何需准入和边界验证；不继承R44执行许可",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "integration/authority",
+      "executor": "Controller + Web Builder",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "A01",
+      "title": "固定五首来源及权利",
+      "dependencies": [],
+      "input": "冻结PRD、合法AI来源",
+      "output": "固定5首、源/clock/stems/rights/保留区与批次预算",
+      "acceptance": "成员不替换；无素材权利不读PCM；缺失保留; separate score/reference/target/scoring roles and grants, no inferred authority",
+      "required_validation": "成员不替换；无素材权利不读PCM；缺失保留; separate score/reference/target/scoring roles and grants, no inferred authority",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "source manifest private",
+      "executor": "Owner + source-local agent",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "A02",
+      "title": "评价与基线协议",
+      "dependencies": [],
+      "input": "冻结PRD与评价合同",
+      "output": "锁定听者、盲码、主维度、B基线、最小差异、护栏",
+      "acceptance": "固定分母、盲听规则、无偏好/未知、真实听者和独立集；不实际试听前变更",
+      "required_validation": "固定分母、盲听规则、无偏好/未知、真实听者和独立集；不实际试听前变更",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "evaluation contract",
+      "executor": "Web Builder + independent Validator",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "O01",
+      "title": "真实观察与音乐结构证据",
+      "dependencies": [
+        "R00",
+        "A01"
+      ],
+      "input": "已准入观察器、合法source",
+      "output": "source-bound F0/节拍/乐句/歌词/缺陷观测，置信/覆盖/未知",
+      "acceptance": "实际观察、时钟、可信度、原seal；不以候选冒充真值",
+      "required_validation": "实际观察、时钟、可信度、原seal；不以候选冒充真值",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "observation adapter",
+      "executor": "CPU Builder + Validator",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "G01",
+      "title": "可选Gemini/LLM音乐意图",
+      "dependencies": [
+        "O01"
+      ],
+      "input": "实际观测、另行逐批授权",
+      "output": "受限语义意图/反馈证据或显式未调用",
+      "acceptance": "R2 schema、无授权不调用、无假音频听辨，不作人听评",
+      "required_validation": "R2 schema、无授权不调用、无假音频听辨，不作人听评",
+      "review_policy": "required",
+      "risk": "medium",
+      "write_scope": "semantic proposal adapter",
+      "executor": "Web/Gemini if authorized",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "R01",
+      "title": "MIDI/乐谱与音频对齐",
+      "dependencies": [
+        "O01",
+        "A01",
+        "R00"
+      ],
+      "input": "合法参考、目标观测、已准入分析器",
+      "output": "带参考与源时钟的可信对齐或拒绝、音符目标候选",
+      "acceptance": "tempo/拍号/调及版本差异；正反例/独立标注；单调映射、未映射区、低置信拒绝；禁止把转录当权威谱；实际MIDI解析/tempo map与真实对齐另证，#485仅显式合成乐谱控制；禁止以合成结果冒充真实对齐",
+      "required_validation": "tempo/拍号/调及版本差异；正反例/独立标注；单调映射、未映射区、低置信拒绝；禁止把转录当权威谱；实际MIDI解析/tempo map与真实对齐另证，#485仅显式合成乐谱控制；禁止以合成结果冒充真实对齐",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "lane/R01 score alignment",
+      "executor": "CPU Builder + independent Validator",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "R02",
+      "title": "真人原唱与相对表达参考",
+      "dependencies": [
+        "O01",
+        "A01",
+        "R00"
+      ],
+      "input": "合法表演参考与目标观测，若用乐谱则消费已选R01结果",
+      "output": "有支持的F0残差、相对起音/力度等目标或拒绝",
+      "acceptance": "独立角色许可；错词/错版/身份不适用拒绝；同渲染器同预算比较；保留目标声线；实际相对表达提取与迁移另证；#485的guide residual仅兼容性护栏，score cents驱动修音；参考角色及family真实核验",
+      "required_validation": "独立角色许可；错词/错版/身份不适用拒绝；同渲染器同预算比较；保留目标声线；实际相对表达提取与迁移另证；#485的guide residual仅兼容性护栏，score cents驱动修音；参考角色及family真实核验",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "lane/R02 expressive features",
+      "executor": "CPU Builder + independent Validator",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "I00",
+      "title": "最小组合计划及每歌路线锁定",
+      "dependencies": [
+        "O01",
+        "A02"
+      ],
+      "input": "观察、候选目录、固定对照; if selected, qualified R01/R02 target refs",
+      "output": "每首N/E/H候选recipe、选择的lane/依赖、作用域/预算/保护区；必要时消费已返回G01",
+      "acceptance": "声明条件依赖、不能由LLM执行、计划不可自授权、每个候选锁定主要维度",
+      "required_validation": "声明条件依赖、不能由LLM执行、计划不可自授权、每个候选锁定主要维度",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "recipe contract + planner",
+      "executor": "Web Builder",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "V01",
+      "title": "自然演唱",
+      "dependencies": [
+        "I00",
+        "R00"
+      ],
+      "input": "已锁定的对应候选recipe、当前准入路线、观测",
+      "output": "该lane局部渲染收据/拒绝及独立配对结果",
+      "acceptance": "单声部可靠F0、独立目标音符/乐句、保护辅音与自然滑音；低置信、混音或不支持的声段拒绝。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "required_validation": "单声部可靠F0、独立目标音符/乐句、保护辅音与自然滑音；低置信、混音或不支持的声段拒绝。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "review_policy": "required",
+      "risk": "medium",
+      "write_scope": "lane/V01",
+      "executor": "CPU Builder; authorized local-only if necessary",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "V02",
+      "title": "音色与声音质感",
+      "dependencies": [
+        "I00",
+        "R00"
+      ],
+      "input": "已锁定的对应候选recipe、当前准入路线、观测",
+      "output": "该lane局部渲染收据/拒绝及独立配对结果",
+      "acceptance": "音色身份不可由谱代理认证；呼吸与共振峰仅有证据局部处理，参考必须同权利同角色。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "required_validation": "音色身份不可由谱代理认证；呼吸与共振峰仅有证据局部处理，参考必须同权利同角色。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "review_policy": "required",
+      "risk": "medium",
+      "write_scope": "lane/V02",
+      "executor": "CPU Builder; authorized local-only if necessary",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "V03",
+      "title": "情感乐句",
+      "dependencies": [
+        "I00",
+        "R00"
+      ],
+      "input": "已锁定的对应候选recipe、当前准入路线、观测",
+      "output": "该lane局部渲染收据/拒绝及独立配对结果",
+      "acceptance": "目标来自歌词/乐句与已证实观察；只做轻量局部曲线，保留词重音；未知语义不强制。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "required_validation": "目标来自歌词/乐句与已证实观察；只做轻量局部曲线，保留词重音；未知语义不强制。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "review_policy": "required",
+      "risk": "medium",
+      "write_scope": "lane/V03",
+      "executor": "CPU Builder; authorized local-only if necessary",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "V04",
+      "title": "微时序律动",
+      "dependencies": [
+        "I00",
+        "R00"
+      ],
+      "input": "已锁定的对应候选recipe、当前准入路线、观测",
+      "output": "该lane局部渲染收据/拒绝及独立配对结果",
+      "acceptance": "源与输出时钟显式映射；整体段长和伴奏锚点保持，独立测量瞬态，拒绝错位。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "required_validation": "源与输出时钟显式映射；整体段长和伴奏锚点保持，独立测量瞬态，拒绝错位。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "review_policy": "required",
+      "risk": "medium",
+      "write_scope": "lane/V04",
+      "executor": "CPU Builder; authorized local-only if necessary",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "V05",
+      "title": "Hook与乐段反差",
+      "dependencies": [
+        "I00",
+        "R00"
+      ],
+      "input": "已锁定的对应候选recipe、当前准入路线、观测",
+      "output": "该lane局部渲染收据/拒绝及独立配对结果",
+      "acceptance": "重复和和声观察不是Hook真值；原有分段和用户意图优先，基于段落层次/动态/空间，不改旋律歌词。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "required_validation": "重复和和声观察不是Hook真值；原有分段和用户意图优先，基于段落层次/动态/空间，不改旋律歌词。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "review_policy": "required",
+      "risk": "medium",
+      "write_scope": "lane/V05",
+      "executor": "CPU Builder; authorized local-only if necessary",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "V06",
+      "title": "智能混音",
+      "dependencies": [
+        "I00",
+        "R00"
+      ],
+      "input": "已锁定的对应候选recipe、当前准入路线、观测",
+      "output": "该lane局部渲染收据/拒绝及独立配对结果",
+      "acceptance": "有合法独立stem才做跨stem混音；只有混音时限定全局低风险处理；真峰值独立测量，不把候选有限网格当认证。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "required_validation": "有合法独立stem才做跨stem混音；只有混音时限定全局低风险处理；真峰值独立测量，不把候选有限网格当认证。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "review_policy": "required",
+      "risk": "medium",
+      "write_scope": "lane/V06",
+      "executor": "CPU Builder; authorized local-only if necessary",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "V07",
+      "title": "AI伪影修复",
+      "dependencies": [
+        "I00",
+        "R00"
+      ],
+      "input": "已锁定的对应候选recipe、当前准入路线、观测",
+      "output": "该lane局部渲染收据/拒绝及独立配对结果",
+      "acceptance": "只有可定位真实缺陷、可信掩膜与适用参考才执行；不盲目生成缺失发音或干声。P06 HOLD 不使用。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "required_validation": "只有可定位真实缺陷、可信掩膜与适用参考才执行；不盲目生成缺失发音或干声。P06 HOLD 不使用。 只在选中且合格时执行；真实输入、同源对照、护栏、资源及失败验证",
+      "review_policy": "required",
+      "risk": "medium",
+      "write_scope": "lane/V07",
+      "executor": "CPU Builder; authorized local-only if necessary",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "R03",
+      "title": "多参考片段精修与有限重建",
+      "dependencies": [
+        "I00",
+        "R00"
+      ],
+      "input": "冻结的候选计划、已选R01/R02目标、实际合格V输出或显式无参考",
+      "output": "非破坏性片段结果、时钟/支持/接缝/恢复收据或拒绝",
+      "acceptance": "常规修音优先；所选依赖明确；条件重建/真人重录独立许可与模型资格；独立技术+整曲听评",
+      "required_validation": "常规修音优先；所选依赖明确；条件重建/真人重录独立许可与模型资格；独立技术+整曲听评",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "lane/R03 segment decision/repair",
+      "executor": "CPU Builder; separate authorized model only if justified",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "I01",
+      "title": "端到端组合与非破坏渲染",
+      "dependencies": [
+        "I00",
+        "R00"
+      ],
+      "input": "逐候选选择的V01–V07终态/合格产物、当前权利及可用runner; selected R03 output and reference lineage",
+      "output": "A/B/N/E/H音频/保护区与clock map/rollback收据",
+      "acceptance": "所选依赖必须显式实例化且合格；失败依赖导致该候选拒绝或预登记可替代分支；未选lane不阻塞；同源独立输出；必须关闭#485 P2-01：existing-ref replay的取消/终态线性化，取消前后及读回故障/恢复的focused实际测试，已提交不可变bundle不删除不重复，旧grant拒绝；泛化前验证实际输入几何、clock、source、runtime、权利及选定路线，不直接提升研究worker为生产",
+      "required_validation": "所选依赖必须显式实例化且合格；失败依赖导致该候选拒绝或预登记可替代分支；未选lane不阻塞；同源独立输出；必须关闭#485 P2-01：existing-ref replay的取消/终态线性化，取消前后及读回故障/恢复的focused实际测试，已提交不可变bundle不删除不重复，旧grant拒绝；泛化前验证实际输入几何、clock、source、runtime、权利及选定路线，不直接提升研究worker为生产",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "shared runner integration",
+      "executor": "CPU Builder + independent Validator",
+      "execution_authority": false,
+      "dependency_semantics": "conditional_selected_lane_success_or_explicit_rejection"
+    },
+    {
+      "id": "E01",
+      "title": "5首真实试点与实际盲听",
+      "dependencies": [
+        "I01",
+        "A01",
+        "A02"
+      ],
+      "input": "每歌每候选终态及监听副本",
+      "output": "固定五首完整计数、真实A/B、评分及负结果",
+      "acceptance": "≥3/5探索目标或明确未达；至少3名有效独立听者，固定名单严格多数；无真评不通过; local + whole song, H6–H8 matched controls, missing references not success",
+      "required_validation": "≥3/5探索目标或明确未达；至少3名有效独立听者，固定名单严格多数；无真评不通过; local + whole song, H6–H8 matched controls, missing references not success",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "private evaluation receipts",
+      "executor": "Independent Validator + human listeners",
+      "execution_authority": false,
+      "dependency_semantics": "terminal_with_all_dispositions_not_all_success"
+    },
+    {
+      "id": "X01",
+      "title": "反馈与有界改进",
+      "dependencies": [
+        "E01"
+      ],
+      "input": "实际失败/偏好/收益、历史经验",
+      "output": "1–3项有价值修订或有据NO_CHANGE、实际受影响复验",
+      "acceptance": "问题归因、同源比较及成本，保留退化；不重复全库实验",
+      "required_validation": "问题归因、同源比较及成本，保留退化；不重复全库实验",
+      "review_policy": "required",
+      "risk": "medium",
+      "write_scope": "affected modules only",
+      "executor": "Web Builder + Validator",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "E02",
+      "title": "后续20首与独立确认",
+      "dependencies": [
+        "X01",
+        "A02"
+      ],
+      "input": "新批次权利/固定新成员、锁定策略及独立集",
+      "output": "20首批次终态/确认集结果及选择边界",
+      "acceptance": "重新授权和分组，旧B5不开启；不以本轮选择与确认混用；每批失败保留",
+      "required_validation": "重新授权和分组，旧B5不开启；不以本轮选择与确认混用；每批失败保留",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "private evaluation receipts",
+      "executor": "Independent Validator + human listeners",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    },
+    {
+      "id": "Z01",
+      "title": "综合限定交付与遗留义务",
+      "dependencies": [
+        "E02",
+        "R00"
+      ],
+      "input": "完整实际证据/历史剩余义务",
+      "output": "限定采用或HOLD、独立验收、后继交接",
+      "acceptance": "保留原R44/Z01/P06义务；不以探索产品成功替代原ACU资格或生产发布；核定#485限定证据及I01 P2-01实际关闭，未支持runtime/真实参考/几何不得冒充通过",
+      "required_validation": "保留原R44/Z01/P06义务；不以探索产品成功替代原ACU资格或生产发布；核定#485限定证据及I01 P2-01实际关闭，未支持runtime/真实参考/几何不得冒充通过",
+      "review_policy": "required",
+      "risk": "high",
+      "write_scope": "closeout contract",
+      "executor": "Independent Reviewer + Controller",
+      "execution_authority": false,
+      "dependency_semantics": "explicit_current_native_and_task_specific_gate"
+    }
+  ],
+  "inherited_design_head": "19294c82cf4119236df453dbd496f5a8a53c6633",
+  "research_evidence": {
+    "issue": "#485",
+    "pr": "#488",
+    "head": "10863fca1f519b93c7c68d2bfcbf84427d3a51f7",
+    "tree": "78b57050b36cce163ae9ae7a1af214bb21f53cee",
+    "review": "#485/7667653169",
+    "disposition": "ACCEPT_SCOPED",
+    "u1": "RESOLVED_BOUNDED",
+    "u5": "RESOLVED_BOUNDED",
+    "u4": "ADOPT_SINGLE_DEMONSTRATED_RUNTIME_PATH",
+    "p2": "I01 existing-ref cancellation/terminal linearization before generalized use",
+    "execution_authority": false
+  }
+}
