@@ -32,15 +32,17 @@ def persist_generated(directory, pcm, *, raw, recipe, recipe_sha256, output_sha2
         wav=dest/'candidate.wav'
         wavfile.write(wav,48000,pcm)
         os.chmod(wav,0o600)
+        with wav.open('rb') as fd:os.fsync(fd.fileno())
         rate,actual=wavfile.read(wav)
         require(rate==48000 and actual.shape==pcm.shape and actual.dtype==pcm.dtype and actual.tobytes()==pcm.tobytes(),'OUTPUT_READBACK')
         wav_hash=sha(wav.read_bytes())
         receipt=dict(schema='r46-generated-private-output/1',scope='GENERATED_ONLY',recipe_sha256=recipe_sha256,source_sha256=sha(raw),output_pcm_sha256=output_sha256,wav_sha256=wav_hash,rate=rate,frames=len(actual),channels=1,quality='NOT_ASSESSED',execution_authority=False,rollback='ORIGINAL_IMMUTABLE')
         require(authorize(recipe_sha256,recipe['route']) is True,'OUTPUT_GRANT_REVOKED')
         # Receipt last. Readers must not consume incomplete directories.
-        with (dest/'COMMITTED.json').open('xb') as out:
+        with (dest/'.receipt.pending').open('xb') as out:
             out.write(canonical(receipt)+b'\n')
             out.flush();os.fsync(out.fileno())
+        os.replace(dest/'.receipt.pending',dest/'COMMITTED.json')
         return receipt
     except BaseException:
         shutil.rmtree(dest)
