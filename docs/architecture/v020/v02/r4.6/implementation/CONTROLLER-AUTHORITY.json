@@ -48,7 +48,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 525,
+        "node": "E01",
+        "claim": "R46-G1-E01-525-01",
+        "state": "RESERVED",
+        "base": "411da8560041894e353700357284ce8a61b884dc",
+        "branch": "task/r46-e01-525-1",
+        "scope": "generated paired mono48k PCM leakage diagnosis, native clock and multi-F0 agreement with unknown state; no real media or model/GPU",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_vocal_observation.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_vocal_observation.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E01-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9R9BYF500S47CEMZGW3N67D"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -194,6 +210,13 @@
       "receipt": "527/7675047439",
       "pr": 545,
       "merged_head": "93b9ffb05e11f0fa586c40d2344728836250ee2e",
+      "scope": "generated engineering only"
+    },
+    {
+      "task": 526,
+      "receipt": "526/7677464695",
+      "pr": 546,
+      "merged_head": "411da8560041894e353700357284ce8a61b884dc",
       "scope": "generated engineering only"
     }
   ]
