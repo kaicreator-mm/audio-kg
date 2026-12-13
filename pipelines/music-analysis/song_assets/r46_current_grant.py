@@ -75,24 +75,28 @@ def native_check(s):
 def verify(s,recipe,pin,*,phase,destination,now):
     """Pure fail-closed check; production caller must supply fetch_live() freshly
     at each phase. A valid grant must already be reserved by external controller.
+    recipe.controller_ref is the pre-reservation authorization base, not the
+    new commit containing the recipe hash (which would be circular). A live
+    reservation binds both the authorization base and immutable recipe pin.
+    Actual loaded caller/runtime and one-shot dispatch remain external duties.
     """
     n=native_check(s)
     if n['state']!='READY_NATIVE':return n
     try:
         require(phase in ('BEFORE_STAGE','BEFORE_COMMIT','PUBLISH_MARKER'),'PHASE')
         require(sha(canon(recipe))==pin,'RECIPE_PIN')
-        require(s['version']==U00 and s['route']==ROUTE and s['caller']==CALLER,'ACCEPTED_REF_DRIFT')
+        require(s['version']==U00 and s['route']==ROUTE,'ACCEPTED_REF_DRIFT')
         a=s['ledger'];p=a['private_derivative_policy']
         require(a['state']=='ACTIVE' and a['generation']==1,'CONTROLLER_INACTIVE')
-        require(p['manifest']['state']=='ACCEPT_SCOPED_INTEGRATED' and p['manifest']['review']==REVIEWS['u00'] and p['manifest']['blob']==MANIFEST and p['selected_route']['review']==REVIEWS['route'] and p['selected_route']['state']=='ACCEPT_SCOPED_CANDIDATE' and p['selected_caller']['review']==REVIEWS['caller'] and p['selected_caller']['state']=='ACCEPT_SCOPED_ENGINEERING','REVIEW_BINDING')
+        require(p['manifest']['state']=='ACCEPT_SCOPED_INTEGRATED' and p['manifest']['review']==REVIEWS['u00'] and p['manifest']['blob']==MANIFEST and p['selected_route']['review']==REVIEWS['route'] and p['selected_route']['state']=='ACCEPT_SCOPED_CANDIDATE' and p['selected_caller']['review']==REVIEWS['caller'] and p['selected_caller']['state']=='ACCEPT_SCOPED_ENGINEERING' and p['selected_caller']['head']==CALLER and p['selected_caller'].get('source_blob')=='145f4958d151af6f7f03e301436e52a77fcc4b92','REVIEW_BINDING')
         source=recipe['source'];auth=recipe['authority'];track=source['id']
         require(recipe['scope']=='PRIVATE_RESEARCH_DERIVATIVE' and recipe['route']=='E08_LINKED_UNIFORM_GAIN' and track in ('MM01','MM02'),'SOURCE_SCOPE')
-        require(recipe['budget']['candidates']==1 and auth['controller_ref']==s['control'] and auth['caller_review']==REVIEWS['caller'] and auth['e08_review']==REVIEWS['route'] and auth['u00_review']==REVIEWS['u00'] and auth['manifest_blob']==MANIFEST,'RECIPE_AUTHORITY')
+        require(recipe['budget']['candidates']==1 and auth['caller_review']==REVIEWS['caller'] and auth['e08_review']==REVIEWS['route'] and auth['u00_review']==REVIEWS['u00'] and auth['manifest_blob']==MANIFEST,'RECIPE_AUTHORITY')
         grants=a.get('private_experiment_grants',{})
         v=grants.get(track)
-        require(type(v) is dict and v.get('state')=='RESERVED' and v.get('recipe_sha256')==pin and v.get('destination')==destination and v.get('claim')==auth['current_claim'] and v.get('native_dependency_receipt')==auth['native_dependency_receipt'] and v.get('remaining_candidates')==1 and v.get('expires_unix',0)>now,'CURRENT_EXTERNAL_GRANT')
+        require(type(v) is dict and v.get('state')=='RESERVED' and v.get('recipe_sha256')==pin and v.get('destination')==destination and v.get('claim')==auth['current_claim'] and v.get('native_dependency_receipt')==auth['native_dependency_receipt'] and v.get('remaining_candidates')==1 and v.get('expires_unix',0)>now and v.get('authorization_base_ref')==auth['controller_ref'] and v.get('accepted_caller_head')==CALLER and v.get('accepted_route_head')==ROUTE,'CURRENT_EXTERNAL_GRANT')
         claims=[c for c in a['concurrency']['pending_claims'] if c.get('claim')==auth['current_claim'] and c.get('task')==537 and c.get('state')=='RESERVED']
-        require(len(claims)==1 and claims[0].get('recipe_sha256')==pin and claims[0].get('source_id')==track,'CURRENT_CLAIM')
+        require(len(claims)==1 and claims[0].get('recipe_sha256')==pin and claims[0].get('source_id')==track and claims[0].get('authorization_base_ref')==auth['controller_ref'],'CURRENT_CLAIM')
         return dict(state='GRANT_VERIFIED',execution_authority=True,phase=phase,recipe_sha256=pin,claim=v['claim'],control=s['control'])
     except (ValueError,KeyError,TypeError) as exc:return hold(str(exc))
 
