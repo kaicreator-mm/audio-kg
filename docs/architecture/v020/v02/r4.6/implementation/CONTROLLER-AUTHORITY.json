@@ -48,7 +48,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 534,
+        "node": "E10",
+        "claim": "R46-G1-E10-534-04",
+        "state": "RESERVED",
+        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
+        "task_base": "c07b6444524fde0d4de454bce718b47cc7d1aefd",
+        "branch": "task/r46-e10-534-1",
+        "scope": "E08 selected stereo caller, exact accepted route/manifest, bounded worker and verified private output; generated stereo actual tests only, no real media rendering before focused caller acceptance and external grant",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_stereo_candidate.py",
+          "pipelines/music-analysis/song_assets/test_r46_stereo_candidate.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RQ5WN000S3FBKW6HQZF5NG"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
