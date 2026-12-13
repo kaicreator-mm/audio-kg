@@ -1,0 +1,677 @@
+{
+  "schema": "audio-kg-r46-successor-design/1",
+  "status": "PROPOSED_NOT_ACTIVATED",
+  "parent_issue": 522,
+  "predecessor": 482,
+  "ads": "4.19.0@933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "baseline": {
+    "head": "c53fd798932e6081f61e80573de50b47487fc4d9",
+    "tree": "e4114e530587add5808e64ff878815a902d88f9a",
+    "prior_frozen_head": "a4abac144fc31c24044daddfa4f51e0ce7422836",
+    "last_reported": "7/26",
+    "base_native_items": 26
+  },
+  "counts": {
+    "nodes": 21,
+    "base_edges": 30,
+    "topological": 21,
+    "levels": {
+      "L1": 11,
+      "L2": 6,
+      "L3": 4
+    }
+  },
+  "nodes": [
+    {
+      "id": "E00",
+      "level": "L1",
+      "title": "迁移、准入与单控制器交接",
+      "dependencies": [],
+      "acceptance": "逐项核验7个已关闭R4.5工作项及全部补充证据，冻结继承清单；源码/许可/运行时/权限明确；新旧控制器交接，禁止重复执行。历史未闭义务保留。",
+      "review": "independent_required",
+      "execution_state": "PLANNED",
+      "write_scope": "migration/authority"
+    },
+    {
+      "id": "E01",
+      "level": "L1",
+      "title": "统一观测与分离能力",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "集成人声分离、F0/节拍/歌词/周期标记接口，明确未知和拒绝；单元及配对波形测试，统一原生时钟。无需真实听者或全五首成功；保留泄漏负结果。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "lane/E01",
+      "algorithm_scope": [
+        "分离主唱/伴奏、主唱与和声可分时分离；泄漏敏感的残差/谐波一致性检测",
+        "多算法F0、声区/音符分段、置信及八度冲突拒绝",
+        "歌词/音素边界、节拍/乐句、多尺度缺陷定位；缅语声调及辅音保护，缺乏独立对齐则保守拒绝"
+      ],
+      "implementation_priority": "P0",
+      "reuse_and_gap_policy": "复用 Demucs、既有F0观察器与周期标记；优先独立F0对照及伴奏泄漏诊断，不训练大型分离模型。",
+      "additional_validation": "配对已知信号/干扰、原生时钟与缺失状态；真实泄漏和发音准确性留U01/U02验证。"
+    },
+    {
+      "id": "E02",
+      "level": "L1",
+      "title": "可选多参考适配",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "继承R01P/R02P，MIDI解析、score/guide角色、独立时钟对齐、缺失及错配拒绝；有合格参考才使用，不把转录或重复歌词当真值。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "lane/E02",
+      "algorithm_scope": [
+        "MIDI tempo map/音符与人声单调对齐，版本/转调检测",
+        "真人原唱相对音高、力度、时序及装饰音提取与目标声线保护",
+        "多参考冲突消解、分区可信权重、无参考目标及拒绝策略"
+      ],
+      "implementation_priority": "P0",
+      "reuse_and_gap_policy": "复用R01P/R02P和成熟MIDI解析/对齐；差异化研发多参考融合，不要求所有歌曲有参考。",
+      "additional_validation": "同源与错版对照、已知对齐及缺失参考拒绝；真实参考验证归U03。"
+    },
+    {
+      "id": "E03",
+      "level": "L1",
+      "title": "V01 自然演唱与音高",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "集成PSOLA/Rubber Band/旧pitch route和目标规划；实测等时长、外部保护、音高/频谱/颤音、错误标记拒绝；不把oracle测试当真实资格。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "lane/E03",
+      "algorithm_scope": [
+        "音符中心与滑音/颤音/装饰音残差分解",
+        "置信、语境及局部偏差驱动的自适应修音强度",
+        "PSOLA/频谱/重采样路线的有界选择，动态共振峰保护和局部无缝衔接",
+        "受控滑音、颤音、装饰音重塑，不抹平缅语声调"
+      ],
+      "implementation_priority": "P0",
+      "reuse_and_gap_policy": "先集成R4.5目标规划、PSOLA、自动标记与Rubber Band负结果，复用旧pitch route；补足音符级控制和动态共振峰保护。",
+      "additional_validation": "等时长、保护区、音高与频谱、音色代理/颤音保持、错误标记及无参考拒绝；不能把生成器真值或一致性当真实主唱真值。"
+    },
+    {
+      "id": "E04",
+      "level": "L1",
+      "title": "V02 音色与声音质感",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "继承可用formant/EQ/气息能力；有界幅度、身份与音色保护、信号测试，明确不支持项。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "lane/E04",
+      "algorithm_scope": [
+        "动态共振峰/频谱包络校正、声区转换平滑",
+        "气声、呼吸、齿音、爆破音与辅音的分类保护/有界处理",
+        "局部音色连续性与原声身份保持；多参考只迁移适用表达特征"
+      ],
+      "implementation_priority": "P0",
+      "reuse_and_gap_policy": "优先复用cepstral/LPC/EQ、de-ess、deplosive、breath能力；补足时变包络与跨区连续性。",
+      "additional_validation": "匹配波形/频谱对照、边界与泄漏拒绝；声线身份不得由谱代理认证。"
+    },
+    {
+      "id": "E05",
+      "level": "L1",
+      "title": "V03 情感乐句与动态",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "有界力度/局部动态曲线与原曲保护；相对表达可用时消费，不强制情感推断。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "lane/E05",
+      "algorithm_scope": [
+        "乐句力度轮廓、词重音与呼吸留白保持",
+        "局部情感张力、渐强渐弱和高潮释放曲线",
+        "可选参考引导的相对动态迁移，与音高/音色控制互不破坏"
+      ],
+      "implementation_priority": "P1",
+      "reuse_and_gap_policy": "复用R02P及现有envelope/compressor；补足上下文目标和多尺度有界曲线。",
+      "additional_validation": "同源能量/瞬态/响度匹配；未知意图拒绝或弱处理，主观感染力留Q。"
+    },
+    {
+      "id": "E06",
+      "level": "L1",
+      "title": "V04 微时序与律动",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "继承原有局部时序算法，验证长度、锚点、瞬态、失败回退；不要求MIDI。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "lane/E06",
+      "algorithm_scope": [
+        "音符/音素边界保护的局部时序",
+        "微时序、自然律动及节拍/伴奏锚点约束",
+        "不改变整段时长的局部对齐与表达迁移"
+      ],
+      "implementation_priority": "P1",
+      "reuse_and_gap_policy": "复用anchored WSOLA/PV与历史local timing，先验证现有路线再补算法。",
+      "additional_validation": "时钟、样本数、瞬态偏移、接缝和保护区对照；未知拍点不硬对齐。"
+    },
+    {
+      "id": "E07",
+      "level": "L1",
+      "title": "V05 Hook与段落反差",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "基于段落动态/空间的可逆候选，保护旋律歌词；重复结构仅作提示，非Hook真值。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "lane/E07",
+      "algorithm_scope": [
+        "主副歌层次、Hook候选、高潮张力和段落反差",
+        "动态/空间/音色的可逆局部增强；重复乐句对照不强制同旋律"
+      ],
+      "implementation_priority": "P1",
+      "reuse_and_gap_policy": "优先复用动态与空间处理；补足乐段级目标规划。",
+      "additional_validation": "同源段落对照，保留旋律、歌词和时钟；不将重复模式认定为Hook真值。"
+    },
+    {
+      "id": "E08",
+      "level": "L1",
+      "title": "V06 智能混音与母带",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "继承真峰值余量恢复、动态EQ、限幅等；原生几何、真峰值复测、响度和相位；无合法独立stem只用全局低风险路由。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "lane/E08",
+      "algorithm_scope": [
+        "上下文感知主唱突出、频段冲突与遮蔽减轻",
+        "动态EQ、压缩、去齿、空间与相位控制、自适应参数选择",
+        "全局真峰值/响度余量与母带保持"
+      ],
+      "implementation_priority": "P1",
+      "reuse_and_gap_policy": "复用R44混音/母带、linked limiter及真实headroom；补足上下文参数搜索，不重复基础滤波器。",
+      "additional_validation": "独立真峰值/响度、相位与瞬态保护；无合格stem只走低风险mix路线，不将估计stem当原生stem。"
+    },
+    {
+      "id": "E09",
+      "level": "L1",
+      "title": "V07 AI伪影修复",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "显式掩膜、可定位缺陷、适用路由及拒绝测试；P06 HOLD保留；不盲目重建歌词/干声。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "lane/E09",
+      "algorithm_scope": [
+        "金属/机械音、局部频谱伪影和过度平滑的定位候选",
+        "有界频谱修复、音色连续性/瞬态与气息恢复",
+        "有合格参考及独立许可的局部重建候选，常规修复优先"
+      ],
+      "implementation_priority": "P1",
+      "reuse_and_gap_policy": "复用现有repair/inpainting候选；无证据不使用生成式修复，P06仍HOLD；高成本重建留后续。",
+      "additional_validation": "已知缺陷配对、掩膜外逐样本保护、误修负例；不盲目重建缺失歌词或干声。"
+    },
+    {
+      "id": "E10",
+      "level": "L1",
+      "title": "组合、SDK/CLI与非破坏渲染",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "继承I01P/I01E及R03P，实际调用端校验、权限/时钟/保护区、失败与取消恢复；组合入口可独立实现，逐选路由验收后才调用，不等全能力池。 任何L2候选渲染或其他修改音频的副作用之前，必须以不可变私有recipe receipt锁定源hash/native clock、实际权限与角色、所选已合格路线/观察/参考、primary intent、参数/作用域/保护区、预算、同源对照和回滚，外部控制器独立核验当前执行权限；LLM只提议，不执行或自授权。核验精确代码、runtime、几何、rights及E10实际调用/transport收据，使用新共享adapter前精确I01P通过；具体选择的lane和参考/观察依赖实际native双向实例化，检查无环及当前claim，缺失拒绝或预登记合格替代。无需未选lane或Q00。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "composition/transport",
+      "algorithm_scope": [
+        "缺陷定位到目标、能力目录检索、算法适用域选择",
+        "多算法候选、参数自适应优化、同源技术指标与退化回滚",
+        "局部非破坏渲染、跨算法组合、迭代预算、SDK/CLI与经验反馈"
+      ],
+      "implementation_priority": "P0",
+      "reuse_and_gap_policy": "继承ACU/Store/Lifecycle/I01P/I01E/R03P和R44选择与组合；优先确定性路由，LLM仅提出语义建议。",
+      "additional_validation": "实际调用/取消/恢复、同源匹配、候选拒绝、预算与保护测试；不得以代理指标宣称主观改善。"
+    },
+    {
+      "id": "U00",
+      "level": "L2",
+      "title": "素材与内部使用合同",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "继承固定Muse五首A01，缅语生成素材另册；来源/权利/模型权重/派生用途/保留区/预算分开；缺失显式登记。不得替换固定分母、不得使用MM16–20独立候选调参。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "private/U00"
+    },
+    {
+      "id": "U01",
+      "level": "L2",
+      "title": "Muse五首内部处理",
+      "dependencies": [
+        "U00",
+        "E01",
+        "E10"
+      ],
+      "acceptance": "固定5/5逐首真实观测及候选处置；复用已有mix结果，补足F0、beat、phrase、lyrics、defect或可信未知及原因。至少尝试一条合格实际处理路由，其他明确拒绝；不能虚报处理成功。无质量声称。 执行前强制private_recipe_gate；无合格路线时允许有据NO_ELIGIBLE_ROUTE/HOLD研究处置，零成功；有合格路线必须尝试。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "private/U01"
+    },
+    {
+      "id": "U02",
+      "level": "L2",
+      "title": "缅语音乐内部处理",
+      "dependencies": [
+        "U00",
+        "E01",
+        "E10"
+      ],
+      "acceptance": "MM01/MM02优先，继承真实分离及consensus，完成17个周期标记区间验证、泄漏敏感观察及候选渲染或有据拒绝；扩充仅限已核权DEV成员，先两首；不将字幕当音素，不用独立集调参。 执行前强制private_recipe_gate；无合格路线时允许有据NO_ELIGIBLE_ROUTE/HOLD研究处置，零成功。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "private/U02"
+    },
+    {
+      "id": "U03",
+      "level": "L2",
+      "title": "实际可选MIDI/真人参考精修",
+      "dependencies": [
+        "U00",
+        "E02"
+      ],
+      "acceptance": "至少一个可获得合法参考的实际对齐试验；缺失时记录实际检索/取得尝试及不可用原因、结束本次研发处置但不称实际参考成功；不阻塞普通精修，原R01/R02未完成义务列入Q03。 只读参考对齐不等E10；任何实际渲染必须先实例化E10、所选lane及参考控制依赖并满足private_recipe_gate。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "private/U03"
+    },
+    {
+      "id": "U04",
+      "level": "L2",
+      "title": "使用反馈与有界改进",
+      "dependencies": [
+        "E00"
+      ],
+      "acceptance": "由首个实际U01/U02批次终态触发（显式选择依赖）；选1–3项高价值缺陷，真实同源复验，负结果/成本纳入经验；非选中批次不阻塞。 允许有据NO_CHANGE，避免无意义修改；不取代正式评价后的X01义务。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "private/U04"
+    },
+    {
+      "id": "U05",
+      "level": "L2",
+      "title": "内部交付与批量处理",
+      "dependencies": [
+        "E10",
+        "U00"
+      ],
+      "acceptance": "按选中已完成U批次与合格路由组装私有可恢复交付；每次最多5首，按实际资源扩展，不承诺20首成功。保留全部拒绝/失败/未知、源哈希、回滚；至少一项实际候选产物才称内部处理交付。 先执行private_recipe_gate；可结束研究处置但零候选不得称内部交付成功。",
+      "review": "exact_scope_review_batched",
+      "execution_state": "PLANNED",
+      "write_scope": "private/U05"
+    },
+    {
+      "id": "Q00",
+      "level": "L3",
+      "title": "独立评价协议与真实听者锁定",
+      "dependencies": [
+        "U00"
+      ],
+      "acceptance": "继承A02 #513准备；真实独立听者/盲码/阈值/角色/固定分母锁定，在正式评分前完成。无听者HOLD，不阻塞L1/L2。不得基于已听候选后改门槛。 Q00独立保管者在正式候选选择/评价及确认集暴露之前不可变锁定候选集合/recipe/版本、reference mode/roles、B及H6–H8匹配渲染器/预算对照、primary/min delta、固定原始roster/分母、盲码seed。正式选择不依赖已见正式结果。已有私有候选只能在前瞻锁定的合格对照中使用，披露DEV来源；Muse5是探索集而非独立确认；仅在必要时重渲染受影响候选。Q01/Q02正式评分或采用前必须消费实际合格的所选V/R03/I01收据及全部固定槽终态，不允许Q03事后补资格。严格沿用#491/7668610190及冻结R4.5 E01：Muse5/15槽、原roster严格多数、≥3有效且≥1语言/风格熟悉（原无歌词例外）、no preference/invalid/missing语义、local/whole响度差≤0.2LU、独立真峰值/权利/clock/保护/非退化、H6–H8、每歌至多一胜、3/5探索目标非生产。Q02新权利/固定20/选择与独立确认拆分，在确认暴露前锁策略与版本；不打开旧B5，不调独立集。Q01发现实质问题时Q02前记录1–3项有界正式反馈改进与受影响复验或有据NO_CHANGE，不以U04私有反馈代替X01义务。",
+      "review": "independent_required",
+      "execution_state": "PLANNED",
+      "write_scope": "evaluation/Q00"
+    },
+    {
+      "id": "Q01",
+      "level": "L3",
+      "title": "固定Muse五首独立正式评价",
+      "dependencies": [
+        "Q00",
+        "U01"
+      ],
+      "acceptance": "继承E01固定5、15 N/E/H槽、>=3名有效独立听者及3/5探索目标或明确未达，独立技术保护与整曲听评，所有终态计入；缺听者或合格候选不称通过。已用于DEV的素材不充当独立确认。 执行formal_candidate_gate，先验锁定及实际V/R03/I01合格终态收据，不允许事后补资格。",
+      "review": "independent_required",
+      "execution_state": "PLANNED",
+      "write_scope": "evaluation/Q01"
+    },
+    {
+      "id": "Q02",
+      "level": "L3",
+      "title": "后续20首及独立确认",
+      "dependencies": [
+        "Q00",
+        "Q01",
+        "U04"
+      ],
+      "acceptance": "继承E02新批次权利和固定20分母；预先锁定选择/独立确认分组，独立集不得用于优化；MM16–20仅候选，不能冒充已核权/已锁定独立集。真实评价未完成保留HOLD。 执行formal_candidate_gate，正式反馈受影响复验或NO_CHANGE；不得接触旧B5或以独立集调参。",
+      "review": "independent_required",
+      "execution_state": "PLANNED",
+      "write_scope": "evaluation/Q02"
+    },
+    {
+      "id": "Q03",
+      "level": "L3",
+      "title": "限定采用与历史义务交接",
+      "dependencies": [
+        "Q01",
+        "Q02"
+      ],
+      "acceptance": "逐条回写R4.5 19个未闭工作项及R44/P06遗留义务的实际完成/拒绝/HOLD；I01P精确门槛及I01真实调用验证不降低。未达到正式质量要求不准生产；独立接受或HOLD。",
+      "review": "independent_required",
+      "execution_state": "PLANNED",
+      "write_scope": "evaluation/Q03"
+    }
+  ],
+  "inherited_closed": [
+    {
+      "issue": "#489",
+      "node": "R00",
+      "consumer": "E00",
+      "status": "INHERIT_SCOPED_EVIDENCE_NOT_AUTO_CLOSE"
+    },
+    {
+      "issue": "#505",
+      "node": "I01P",
+      "consumer": "E10",
+      "status": "INHERIT_SCOPED_EVIDENCE_NOT_AUTO_CLOSE"
+    },
+    {
+      "issue": "#514",
+      "node": "R01P",
+      "consumer": "E02",
+      "status": "INHERIT_SCOPED_EVIDENCE_NOT_AUTO_CLOSE"
+    },
+    {
+      "issue": "#516",
+      "node": "R02P",
+      "consumer": "E02",
+      "status": "INHERIT_SCOPED_EVIDENCE_NOT_AUTO_CLOSE"
+    },
+    {
+      "issue": "#518",
+      "node": "R03P",
+      "consumer": "E10",
+      "status": "INHERIT_SCOPED_EVIDENCE_NOT_AUTO_CLOSE"
+    },
+    {
+      "issue": "#520",
+      "node": "I01E",
+      "consumer": "E10",
+      "status": "INHERIT_SCOPED_EVIDENCE_NOT_AUTO_CLOSE"
+    },
+    {
+      "issue": "#490",
+      "node": "A01",
+      "consumer": "U00",
+      "status": "INHERIT_SCOPED_EVIDENCE_NOT_AUTO_CLOSE"
+    }
+  ],
+  "remaining_obligations": [
+    {
+      "issue": "#491",
+      "node": "A02",
+      "consumer": "Q00",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#492",
+      "node": "O01",
+      "consumer": "E01,U01",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#493",
+      "node": "G01",
+      "consumer": "U05 optional authorized",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#494",
+      "node": "R01",
+      "consumer": "E02,U03",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#495",
+      "node": "R02",
+      "consumer": "E02,U03",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#496",
+      "node": "I00",
+      "consumer": "E10 + each U01/U02/U03-render/U05 candidate immutable pre-side-effect recipe; Q00 formal lock",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#497",
+      "node": "V01",
+      "consumer": "E03,selected U01/U02",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#498",
+      "node": "V02",
+      "consumer": "E04,selected U01/U02",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#499",
+      "node": "V03",
+      "consumer": "E05,selected U01/U02",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#500",
+      "node": "V04",
+      "consumer": "E06,selected U01/U02",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#501",
+      "node": "V05",
+      "consumer": "E07,selected U01/U02",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#502",
+      "node": "V06",
+      "consumer": "E08,selected U01/U02",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#503",
+      "node": "V07",
+      "consumer": "E09,selected U01/U02",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#504",
+      "node": "R03",
+      "consumer": "E10,U03,U05",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#506",
+      "node": "I01",
+      "consumer": "E10,U05",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#507",
+      "node": "E01",
+      "consumer": "Q01",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#508",
+      "node": "X01",
+      "consumer": "U04 private + Q01→Q02 formal feedback, bounded affected retest or NO_CHANGE",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#509",
+      "node": "E02",
+      "consumer": "Q02",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    },
+    {
+      "issue": "#510",
+      "node": "Z01",
+      "consumer": "Q03",
+      "status": "OPEN_UNTIL_EVIDENCED_DISPOSITION"
+    }
+  ],
+  "evidence": {
+    "accepted": "#482/7669630450, #482/7670554108, #482/7670635252",
+    "supplemental": [
+      "#492/7670830466",
+      "#492/7670877891",
+      "#492/7670899187",
+      "#492/7671387913",
+      "#492/7671519938",
+      "#492/7671871737",
+      "#492/7672019971",
+      "#492/7672083458",
+      "#492/7672170206",
+      "#492/7672441332"
+    ],
+    "status": "verify source bundle SHA, exact repository paths, test evidence and actual scopes before integration; no rerun accepted history without discrepancy; private Drive zip not repository integration"
+  },
+  "execution": {
+    "single_controller": "E00 controller handoff after independent review; old claims must be terminal or explicitly reconciled; no authority now E00先隔离旧控制器新admission，实际核对旧claim终态/协调资源释放或明确转移，再双向回读旧/新native图及唯一控制器，后发新claim；迁移不得标记未完成任务完成。",
+    "conditional_edges": "Before each candidate dispatch instantiate selected engineering route(s) and required reference/observation dependencies, bind same source/clock and exact runtime. Optional unselected reference or lane never blocks. U04 must choose at least one actual terminal U01/U02 batch. U05 selects at least one actual U01/U02 batch and U04 if revised route used; no success-only denominators. Materialize both native directions and recheck acyclicity before activation/claim. Q02 cannot treat DEV corpus as independent confirmation.",
+    "completion": "L1 closure = implementation+tests+repo integration or explicitly unsupported capability boundary with real engineering deliverable; L2 closure = finite actual execution and dispositions, separate success count; L3 = real independent evidence or explicit HOLD (not PASS). No synthetic or candidate count as adoption. No expanding DAG for routine substeps; close node before new unbounded research.",
+    "rights": "R45 rights and original source seals preserved; no new authorization from plan, no private media in Git; derived edit only with source-specific applicable scope; missing reference/unknown voiced spans preserved. No old R44/P06 bypass. Preserve exact I01P gate and actual caller/transport obligations. GPU only when justified and release immediately; local agent only unavailable execution, Drive full bundle + visibility + SHA.",
+    "private_recipe_gate": "任何L2候选渲染或其他修改音频的副作用之前，必须以不可变私有recipe receipt锁定源hash/native clock、实际权限与角色、所选已合格路线/观察/参考、primary intent、参数/作用域/保护区、预算、同源对照和回滚，外部控制器独立核验当前执行权限；LLM只提议，不执行或自授权。核验精确代码、runtime、几何、rights及E10实际调用/transport收据，使用新共享adapter前精确I01P通过；具体选择的lane和参考/观察依赖实际native双向实例化，检查无环及当前claim，缺失拒绝或预登记合格替代。无需未选lane或Q00。",
+    "formal_candidate_gate": "Q00独立保管者在正式候选选择/评价及确认集暴露之前不可变锁定候选集合/recipe/版本、reference mode/roles、B及H6–H8匹配渲染器/预算对照、primary/min delta、固定原始roster/分母、盲码seed。正式选择不依赖已见正式结果。已有私有候选只能在前瞻锁定的合格对照中使用，披露DEV来源；Muse5是探索集而非独立确认；仅在必要时重渲染受影响候选。Q01/Q02正式评分或采用前必须消费实际合格的所选V/R03/I01收据及全部固定槽终态，不允许Q03事后补资格。严格沿用#491/7668610190及冻结R4.5 E01：Muse5/15槽、原roster严格多数、≥3有效且≥1语言/风格熟悉（原无歌词例外）、no preference/invalid/missing语义、local/whole响度差≤0.2LU、独立真峰值/权利/clock/保护/非退化、H6–H8、每歌至多一胜、3/5探索目标非生产。Q02新权利/固定20/选择与独立确认拆分，在确认暴露前锁策略与版本；不打开旧B5，不调独立集。Q01发现实质问题时Q02前记录1–3项有界正式反馈改进与受影响复验或有据NO_CHANGE，不以U04私有反馈代替X01义务。",
+    "finite_disposition": "U01/U02无合格路线时以NO_ELIGIBLE_ROUTE/HOLD及原因结束有限研究处置，零成功，不虚构执行；有合格路线必须实际尝试。U03缺参考可有据结束不称实际参考成功。U04无高价值改进允许有据NO_CHANGE。U05可结束研究处置但无实际候选产物不得称内部交付成功；正式HOLD与采用标准不变。"
+  },
+  "algorithm_expansion": {
+    "owner_direction": "加入4.6",
+    "principle": "每条线同时负责能力补充、成熟实现复用、工程集成及实际使用反馈；不是单纯收尾或追求算法数量。P0/P1表示实施优先级，不是额外审核阻塞。",
+    "bounded_policy": "每条线先核验历史实现与运行时、许可和适用边界；对每组核心能力给出已复用/新实现/明确不支持的有据处置。优先实现常用路径，至少一项可运行核心交付方可称工程可用；不能把全部缺口标记不支持来关闭。替代实现优先使用成熟库；新算法以匹配对照和实际使用价值筛选；不要求穷举所有算法、模型或低概率case，不默认大型训练。未解决前沿候选记录后续边界。L1完成不等于L2成功或L3通过。",
+    "lanes": [
+      {
+        "node": "E01",
+        "priority": "P0",
+        "groups": [
+          "分离主唱/伴奏、主唱与和声可分时分离；泄漏敏感的残差/谐波一致性检测",
+          "多算法F0、声区/音符分段、置信及八度冲突拒绝",
+          "歌词/音素边界、节拍/乐句、多尺度缺陷定位；缅语声调及辅音保护，缺乏独立对齐则保守拒绝"
+        ],
+        "reuse": "复用 Demucs、既有F0观察器与周期标记；优先独立F0对照及伴奏泄漏诊断，不训练大型分离模型。",
+        "validation": "配对已知信号/干扰、原生时钟与缺失状态；真实泄漏和发音准确性留U01/U02验证。"
+      },
+      {
+        "node": "E02",
+        "priority": "P0",
+        "groups": [
+          "MIDI tempo map/音符与人声单调对齐，版本/转调检测",
+          "真人原唱相对音高、力度、时序及装饰音提取与目标声线保护",
+          "多参考冲突消解、分区可信权重、无参考目标及拒绝策略"
+        ],
+        "reuse": "复用R01P/R02P和成熟MIDI解析/对齐；差异化研发多参考融合，不要求所有歌曲有参考。",
+        "validation": "同源与错版对照、已知对齐及缺失参考拒绝；真实参考验证归U03。"
+      },
+      {
+        "node": "E03",
+        "priority": "P0",
+        "groups": [
+          "音符中心与滑音/颤音/装饰音残差分解",
+          "置信、语境及局部偏差驱动的自适应修音强度",
+          "PSOLA/频谱/重采样路线的有界选择，动态共振峰保护和局部无缝衔接",
+          "受控滑音、颤音、装饰音重塑，不抹平缅语声调"
+        ],
+        "reuse": "先集成R4.5目标规划、PSOLA、自动标记与Rubber Band负结果，复用旧pitch route；补足音符级控制和动态共振峰保护。",
+        "validation": "等时长、保护区、音高与频谱、音色代理/颤音保持、错误标记及无参考拒绝；不能把生成器真值或一致性当真实主唱真值。"
+      },
+      {
+        "node": "E04",
+        "priority": "P0",
+        "groups": [
+          "动态共振峰/频谱包络校正、声区转换平滑",
+          "气声、呼吸、齿音、爆破音与辅音的分类保护/有界处理",
+          "局部音色连续性与原声身份保持；多参考只迁移适用表达特征"
+        ],
+        "reuse": "优先复用cepstral/LPC/EQ、de-ess、deplosive、breath能力；补足时变包络与跨区连续性。",
+        "validation": "匹配波形/频谱对照、边界与泄漏拒绝；声线身份不得由谱代理认证。"
+      },
+      {
+        "node": "E05",
+        "priority": "P1",
+        "groups": [
+          "乐句力度轮廓、词重音与呼吸留白保持",
+          "局部情感张力、渐强渐弱和高潮释放曲线",
+          "可选参考引导的相对动态迁移，与音高/音色控制互不破坏"
+        ],
+        "reuse": "复用R02P及现有envelope/compressor；补足上下文目标和多尺度有界曲线。",
+        "validation": "同源能量/瞬态/响度匹配；未知意图拒绝或弱处理，主观感染力留Q。"
+      },
+      {
+        "node": "E06",
+        "priority": "P1",
+        "groups": [
+          "音符/音素边界保护的局部时序",
+          "微时序、自然律动及节拍/伴奏锚点约束",
+          "不改变整段时长的局部对齐与表达迁移"
+        ],
+        "reuse": "复用anchored WSOLA/PV与历史local timing，先验证现有路线再补算法。",
+        "validation": "时钟、样本数、瞬态偏移、接缝和保护区对照；未知拍点不硬对齐。"
+      },
+      {
+        "node": "E07",
+        "priority": "P1",
+        "groups": [
+          "主副歌层次、Hook候选、高潮张力和段落反差",
+          "动态/空间/音色的可逆局部增强；重复乐句对照不强制同旋律"
+        ],
+        "reuse": "优先复用动态与空间处理；补足乐段级目标规划。",
+        "validation": "同源段落对照，保留旋律、歌词和时钟；不将重复模式认定为Hook真值。"
+      },
+      {
+        "node": "E08",
+        "priority": "P1",
+        "groups": [
+          "上下文感知主唱突出、频段冲突与遮蔽减轻",
+          "动态EQ、压缩、去齿、空间与相位控制、自适应参数选择",
+          "全局真峰值/响度余量与母带保持"
+        ],
+        "reuse": "复用R44混音/母带、linked limiter及真实headroom；补足上下文参数搜索，不重复基础滤波器。",
+        "validation": "独立真峰值/响度、相位与瞬态保护；无合格stem只走低风险mix路线，不将估计stem当原生stem。"
+      },
+      {
+        "node": "E09",
+        "priority": "P1",
+        "groups": [
+          "金属/机械音、局部频谱伪影和过度平滑的定位候选",
+          "有界频谱修复、音色连续性/瞬态与气息恢复",
+          "有合格参考及独立许可的局部重建候选，常规修复优先"
+        ],
+        "reuse": "复用现有repair/inpainting候选；无证据不使用生成式修复，P06仍HOLD；高成本重建留后续。",
+        "validation": "已知缺陷配对、掩膜外逐样本保护、误修负例；不盲目重建缺失歌词或干声。"
+      },
+      {
+        "node": "E10",
+        "priority": "P0",
+        "groups": [
+          "缺陷定位到目标、能力目录检索、算法适用域选择",
+          "多算法候选、参数自适应优化、同源技术指标与退化回滚",
+          "局部非破坏渲染、跨算法组合、迭代预算、SDK/CLI与经验反馈"
+        ],
+        "reuse": "继承ACU/Store/Lifecycle/I01P/I01E/R03P和R44选择与组合；优先确定性路由，LLM仅提出语义建议。",
+        "validation": "实际调用/取消/恢复、同源匹配、候选拒绝、预算与保护测试；不得以代理指标宣称主观改善。"
+      }
+    ]
+  },
+  "design_delta": {
+    "review": " #522/7672567802 HOLD P1=2 P2=1",
+    "addresses": [
+      "P1-01: mandatory L2 pre-side-effect recipe, selected-route qualification and U03 render gate",
+      "P1-02: prospective formal lock, qualified selected dispositions, DEV provenance, formal feedback before confirmation",
+      "P2-01: finite NO_CHANGE/NO_ELIGIBLE_ROUTE dispositions"
+    ],
+    "status": "PROPOSED_PENDING_DELTA_REVIEW"
+  }
+}
