@@ -48,7 +48,21 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 535,
+        "node": "U00",
+        "claim": "R46-G1-U00-535-01",
+        "state": "RESERVED",
+        "base": "4be76495b121af6276cb226008258448fa68b129",
+        "branch": "task/r46-u00-535-1",
+        "scope": "Owner-requested private Drive MM01/MM02 full-recording source acquisition/read-only native decode and aggregate diagnostics; inherited fixed Muse5 separate; no edits, holdout, model, GPU, audio in Git; actual source rights and reference qualification separate",
+        "write_scope": [
+          "docs/architecture/v020/v02/r4.6/implementation/U00-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RHB1NJ00BDSKQH5ENN9JF8"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
