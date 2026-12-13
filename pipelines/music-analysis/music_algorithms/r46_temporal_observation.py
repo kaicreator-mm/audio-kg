@@ -5,10 +5,11 @@ from .r46_pitch_observe import observe_note
 
 RATE=48000
 HOP=480
+ACTIVITY_HOP=240
 
-def _spans(mask):
+def _spans(mask,hop):
     e=np.diff(np.r_[False,mask,False].astype(np.int8))
-    return list(zip((np.flatnonzero(e==1)*HOP).tolist(),(np.flatnonzero(e==-1)*HOP).tolist()))
+    return list(zip((np.flatnonzero(e==1)*hop).tolist(),(np.flatnonzero(e==-1)*hop).tolist()))
 
 def _beat_grid(x):
     n=len(x)//HOP
@@ -40,9 +41,9 @@ def observe_temporal(mix,vocal,other,*,clock_id,expected_hashes,clean_pair=None,
                        clean_pair=clean_pair,generated_dev=generated_dev)
     if obs["state"]!="OBSERVATION":
         return obs
-    n=len(vocal)//HOP
-    rms=np.sqrt(np.mean(vocal[:n*HOP].astype(float).reshape(n,HOP)**2,axis=1))
-    spans=_spans(rms>=max(.008,.12*float(rms.max())))
+    n=len(vocal)//ACTIVITY_HOP
+    rms=np.sqrt(np.mean(vocal[:n*ACTIVITY_HOP].astype(float).reshape(n,ACTIVITY_HOP)**2,axis=1))
+    spans=_spans(rms>=max(.008,.12*float(rms.max())),ACTIVITY_HOP)
     notes=[];phrases=[];defects=[]
     for a,b in spans:
         if b-a<12000:
@@ -75,7 +76,7 @@ def observe_temporal(mix,vocal,other,*,clock_id,expected_hashes,clean_pair=None,
             phrases.append([a,b])
     return dict(state="OBSERVATION",clock_id=clock_id,rate=RATE,frames=len(vocal),
                 source_hashes=obs["source_hashes"],beat=_beat_grid(other),
-                activity_spans=[list(v) for v in spans],note_candidates=notes,
+                activity_spans=[list(v) for v in spans],activity_resolution_samples=ACTIVITY_HOP,note_candidates=notes,
                 phrase_activity_groups=phrases,defect_candidates=defects,
                 lyric_alignment=dict(state="UNKNOWN",reason="NO_INDEPENDENT_ALIGNMENT"),
                 phoneme_alignment=dict(state="UNKNOWN",reason="NO_INDEPENDENT_ALIGNMENT"),
