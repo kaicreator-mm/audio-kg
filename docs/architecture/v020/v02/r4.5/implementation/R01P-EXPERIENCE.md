@@ -1,0 +1,7 @@
+# R01P — MIDI score and nominal source-clock engineering experience
+Actual job job_01M9Q74QZQ00BHR9ZTA35BDHJN, exit0, 35/35 generated binary SMF tests. Wall 0.004187478974927217s, RSS 27840512 bytes. Exact two source blobs read back. No real audio alignment, GPU, media or external model.
+- Prioritize common standard SMF 0/1 PPQ rather than a generic DAW parser. Parse variable-length deltas and running status, channel/pitch/track identity, note-on velocity zero as note-off, note boundaries, explicit tempo/meter/key. Reject malformed, unsupported SMPTE/format2, unclosed/orphan/zero-length and ambiguous overlapping same-key events. Maintain input SHA and bounds.
+- Integrate tempo segments with exact integer tick-microseconds; round once on sample conversion. The 912-tick two-tempo fixture maps to 49,920 at 48k and 45,864 at 44.1k, with independent known anchors. No inferred audio tempo/warp or key.
+- Preserve uninterpreted pedal/bend/controller/program/SysEx flags; key-down interval is not acoustic duration or expressive F0. Cross-track voice/port ambiguity and reference/target alignment remain explicit R01 obligations; no automatic pitch correction, source rights or adoption from parser tests.
+- Extract independent engineering from media-dependent work, not its acceptance gates. Native R01 keeps original R00/A01/O01 dependencies and consumes exact R01P; A02 actual lock remains HOLD. Use actual lawful score and observations only after current gate. No re-run of accepted #485 or A02 evidence.
+
