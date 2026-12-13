@@ -48,25 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 534,
-        "node": "E10",
-        "claim": "R46-G1-E10-534-05",
-        "state": "RESERVED",
-        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
-        "task_base": "89a19ee9114b3b551440b313fb95c803e94b31c9",
-        "branch": "task/r46-e10-534-1",
-        "scope": "deterministic current source-specific grant verification against live GitHub native graph, exact accepted reviews and source-specific recipe/quota; read-only real source preflight, no real render with open dependencies; document narrowly scoped dispatch/closure conflict",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r46_current_grant.py",
-          "pipelines/music-analysis/song_assets/test_r46_current_grant.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md",
-          "docs/architecture/v020/v02/r4.6/implementation/SELECTED-ROUTE-DISPATCH-DELTA.md"
-        ],
-        "jit_readback": "job_01M9RQXH5P001WGMZA3QXCX8S7"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -520,6 +502,30 @@
         "tests_executed": 10,
         "actual_source_binding_checks": 1,
         "actual_edit_count": 0
+      },
+      {
+        "task": 534,
+        "node": "E10",
+        "claim": "R46-G1-E10-534-05",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
+        "task_base": "89a19ee9114b3b551440b313fb95c803e94b31c9",
+        "branch": "task/r46-e10-534-1",
+        "scope": "deterministic current source-specific grant verification against live GitHub native graph, exact accepted reviews and source-specific recipe/quota; read-only real source preflight, no real render with open dependencies; document narrowly scoped dispatch/closure conflict",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_current_grant.py",
+          "pipelines/music-analysis/song_assets/test_r46_current_grant.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E10-EXPERIENCE.md",
+          "docs/architecture/v020/v02/r4.6/implementation/SELECTED-ROUTE-DISPATCH-DELTA.md"
+        ],
+        "jit_readback": "job_01M9RQXH5P001WGMZA3QXCX8S7",
+        "receipt": "534/7681662179",
+        "pr": 552,
+        "head": "a6c8d607dfeed4c28d48d9172b5b3ddd5dcdb37b",
+        "experience_blob": "55b5ff1d021128d96e43c1a670af5bcdc034b73b",
+        "test_job": "job_01M9RR7964009KE8Y74ZMRD7CA",
+        "tests_executed": 7,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -583,13 +589,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest100 since owner delta; local binding and review attempts in task experience",
-      "checked_project_jobs": 8,
-      "previously_recorded": 3,
-      "current_recorded": 5,
+      "scope": "latest100 since owner delta cutoff; local and review attempts included in task experience",
+      "checked_project_jobs": 16,
+      "previously_recorded": 8,
+      "current_recorded": 8,
       "omissions": 0,
-      "receipt": "534/7681447745",
-      "experience_blob": "716a20ef35116e8cfa18ffbfc2fc7f38c1f386ab"
+      "receipt": "534/7681662179",
+      "experience_blob": "55b5ff1d021128d96e43c1a670af5bcdc034b73b"
     }
   },
   "private_derivative_policy": {
@@ -626,6 +632,18 @@
       "review": "534/7681492902",
       "source_blob": "145f4958d151af6f7f03e301436e52a77fcc4b92",
       "real_external_grant": "NOT_VALIDATED"
+    },
+    "dispatch_delta": {
+      "state": "PROPOSED_INACTIVE",
+      "blob": "200ae309992a257f24f6b353362c345753c72d77",
+      "review_request": "534/7681662179",
+      "scope": "U02 MM01/MM02 selected linked gain only",
+      "conditional_edge": {
+        "from": 532,
+        "to": 537,
+        "readback": "job_01M9RR57NQ00GDZ3GDNVE0SC7W"
+      },
+      "native_state": "HOLD_OPEN_532_534"
     }
   }
 }
