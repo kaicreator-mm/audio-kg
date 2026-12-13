@@ -1,0 +1,88 @@
+{
+  "actual_song_alignments": 0,
+  "case_count": 35,
+  "cases": [
+    "actual_binary_format0_default_tempo",
+    "source_sha_binding",
+    "tempo_boundary_912_tick_49920",
+    "same_clock_44100",
+    "running_status_polyphony_velocity_zero",
+    "format1_global_tempo_map",
+    "explicit_meter_key_metadata",
+    "no_inferred_meter_key",
+    "duplicate_identical_tempo",
+    "uninterpreted_expression_metadata",
+    "bounded_sysex_skip",
+    "rational_round_once",
+    "half_sample_round_up",
+    "conflicting_tempos_rejected",
+    "format2_rejected",
+    "smpte_rejected",
+    "zero_division_rejected",
+    "format0_multiple_tracks_rejected",
+    "truncated_rejected",
+    "trailing_bytes_rejected",
+    "oversize_rejected",
+    "missing_eot_rejected",
+    "after_eot_rejected",
+    "overlapping_same_key_rejected",
+    "orphan_note_off_rejected",
+    "unclosed_note_rejected",
+    "zero_length_note_rejected",
+    "bad_running_status_rejected",
+    "running_status_reset_after_meta",
+    "overlong_vlq_rejected",
+    "channel_data_high_bit_rejected",
+    "zero_tempo_rejected",
+    "malformed_meter_rejected",
+    "malformed_key_rejected",
+    "empty_score_rejected"
+  ],
+  "quality": "NOT_ASSESSED",
+  "result": "PASS",
+  "rss_bytes": 27840512,
+  "scope": "generated actual binary MIDI only",
+  "wall_seconds": 0.004187478974927217,
+  "subject": {
+    "task": "#514",
+    "logical_owner": "#494",
+    "claim": "#514/7668693780",
+    "reservation": "#514/7668693159",
+    "pack": "#514/7668688873",
+    "dependency_delta": "#482/7668688179",
+    "base": "4379143a5c8d6ce1654ae49041bcfe63c744363c",
+    "base_tree": "c85d5af56b507c08166f2b5c9483c903fcfdfbb4",
+    "branch": "task/r45-r01p-514-1",
+    "executed_source_blobs": {
+      "pipelines/music-analysis/song_assets/r45_midi_score.py": "f37af8d75b3a234af2060412d588a61f3bcf840f",
+      "pipelines/music-analysis/song_assets/test_r45_midi_score.py": "5218be137008a63043e51f125a042bc376745add"
+    },
+    "source_readback_job": "job_01M9Q761CT00C7DF004A91S399",
+    "runtime_job": "job_01M9Q74QZQ00BHR9ZTA35BDHJN",
+    "exit_code": 0,
+    "host": "CC-LAN200",
+    "interpreter": "/home/cc/venvs/akg-c03-r1/bin/python",
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "cpu_seconds": 60,
+      "subprocess_timeout_seconds": 60
+    }
+  },
+  "disposition": "PASS_BOUNDED_SMF_PARSER_AND_NOMINAL_SCORE_CLOCK",
+  "gpu": 0,
+  "anchors": {
+    "ppq": 480,
+    "tempo_changes_us_per_quarter": [
+      500000,
+      600000
+    ],
+    "tick_912_48000": 49920,
+    "tick_912_44100": 45864
+  },
+  "not_proven": [
+    "Actual song/audio alignment, note transcription, key/tempo matching, real source/reference rights, expressive pitch trajectory or music quality.",
+    "Scope format 0/1 positive PPQ; refuses SMPTE, format 2, ambiguous same-track/channel/key overlaps, malformed input; notes represent key-down intervals, not acoustic note durations. Pedals, bends, controllers, programs and SysEx not interpreted.",
+    "Format 1 track/channel identities preserved; caller must resolve voice/port and ambiguous overlapping notes across tracks; meter/key metadata not interpreted as validated alignment.",
+    "Generated actual binary SMF fixtures; no real user MIDI/audio, external package, provider or GPU. Historical #485 explicit-clock evidence inherited, not rerun."
+  ]
+}
