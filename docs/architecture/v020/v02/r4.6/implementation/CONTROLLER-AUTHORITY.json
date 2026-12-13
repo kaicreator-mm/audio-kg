@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 529,
-        "node": "E05",
-        "claim": "R46-G1-E05-529-02",
-        "state": "RESERVED",
-        "base": "4be76495b121af6276cb226008258448fa68b129",
-        "task_base": "cd1b973131eaa0740b9a862ca86fe99769118993",
-        "branch": "task/r46-e05-529-1",
-        "scope": "generated CPU E02 relative expression consumer, bind target waveform RMS, level-only control and independent outcome, no real media or GPU",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r46_relative_dynamics.py",
-          "pipelines/music-analysis/song_assets/test_r46_relative_dynamics.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E05-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9RGSDCM001XX9S0D3N4PABS"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -343,6 +326,27 @@
         "head": "cd1b973131eaa0740b9a862ca86fe99769118993",
         "test_job": "job_01M9RG9JFV00PV3WDMFEBGGEVM",
         "experience_blob": "45d4c108c689141e71f92a5a345d987625dc86cf"
+      },
+      {
+        "task": 529,
+        "node": "E05",
+        "claim": "R46-G1-E05-529-02",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "4be76495b121af6276cb226008258448fa68b129",
+        "task_base": "cd1b973131eaa0740b9a862ca86fe99769118993",
+        "branch": "task/r46-e05-529-1",
+        "scope": "generated CPU E02 relative expression consumer, bind target waveform RMS, level-only control and independent outcome, no real media or GPU",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_relative_dynamics.py",
+          "pipelines/music-analysis/song_assets/test_r46_relative_dynamics.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E05-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9RGSDCM001XX9S0D3N4PABS",
+        "receipt": "529/7679641033",
+        "pr": 549,
+        "head": "0b4ddef6e7356abe344b3c6bc51c0bceb728b8b5",
+        "test_job": "job_01M9RGVPY3002CC7V1P98W0H47",
+        "experience_blob": "bab4bb69afa7427c82e1e67fc9d9f91576537e48"
       }
     ]
   },
@@ -394,6 +398,13 @@
     "observed_jobs": 61,
     "unlinked_backfilled": 11,
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
-    "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate"
+    "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
+    "latest_reconciliation": {
+      "scope": "last 100 aliyun-sg jobs since previous audit cutoff",
+      "checked_project_jobs": 2,
+      "omissions": 0,
+      "receipt": "529/7679641033",
+      "experience_blob": "bab4bb69afa7427c82e1e67fc9d9f91576537e48"
+    }
   }
 }
