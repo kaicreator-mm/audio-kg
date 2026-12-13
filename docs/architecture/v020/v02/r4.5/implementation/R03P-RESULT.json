@@ -1,0 +1,98 @@
+{
+  "case_count": 21,
+  "cases": [
+    "actual_relative_pitch_gain_render",
+    "immutable_outside_and_fade",
+    "geometry_and_no_promotion",
+    "independent_pitch_contour",
+    "independent_relative_gain",
+    "both_inputs_immutable",
+    "zero_strength",
+    "unknown_pair",
+    "unknown_render_grant",
+    "protected_overlap",
+    "stale_clock",
+    "stale_hash",
+    "nonzero_timing_separate",
+    "polyharmonic_not_rendered",
+    "unsafe_peak_rollback",
+    "actual_b03_-1920",
+    "actual_b03_1920",
+    "no_rounding",
+    "timing_no_grant",
+    "timing_protected",
+    "timing_stale"
+  ],
+  "gpu": 0,
+  "metrics": {
+    "max_gain_error_db": 0.04577417191758748,
+    "measured_interior_crossings": 320,
+    "median_pitch_delta_cents": 0.6223325395362499,
+    "output_pitch_span_cents": 43.640098242960875,
+    "pitch_rmse_cents": 0.0010939855668191103,
+    "timing_results": [
+      {
+        "error_samples": 0,
+        "peak": 46080,
+        "route": "B03_LOCAL_WSOLA",
+        "shift": -1920
+      },
+      {
+        "error_samples": 0,
+        "peak": 49920,
+        "route": "B03_LOCAL_WSOLA",
+        "shift": 1920
+      }
+    ]
+  },
+  "numpy": "2.3.5",
+  "quality": "NOT_ASSESSED",
+  "real_song_renders": 0,
+  "result": "PASS",
+  "rss_bytes": 127115264,
+  "scope": "generated mono48k controlled PCM only",
+  "wall_seconds": 0.34844459098530933,
+  "subject": {
+    "task": "#518",
+    "logical_owner": "#504",
+    "claim": "#518/7669010297",
+    "reservation": "#518/7669009513",
+    "pack": "#518/7669002785",
+    "dependency_delta": "#482/7669001903",
+    "base": "7f2afec63b5d89a320c2c61eb6aa1fe15135c7fa",
+    "base_tree": "4967dd5ed44dd9354a5b929354d2ff99ea98d9a1",
+    "branch": "task/r45-r03p-518-1",
+    "executed_source_blobs": {
+      "pipelines/music-analysis/song_assets/r45_local_render.py": "17a51064f6583aee6dacb53f486c878c65be0a70",
+      "pipelines/music-analysis/song_assets/test_r45_local_render.py": "16c577ef90e39b6d576fb9289f8cfd1dec10087a"
+    },
+    "source_readback_job": "job_01M9Q8MQ9F00A8WNM2M5CWD1HW",
+    "runtime_job": "job_01M9Q8K6AZ003DR1WG70YYNNJP",
+    "exit_code": 0,
+    "host": "CC-LAN200",
+    "interpreter": "/home/cc/venvs/akg-c03-r1/bin/python",
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "cpu_seconds": 60,
+      "subprocess_timeout_seconds": 60
+    },
+    "reused_sources": {
+      "music_algorithms/__init__.py": "a32c2fb9c0ebb5720e912e3675d78906f9560b59",
+      "music_algorithms/vocal_pitch_l1.py": "6e131f51f15357a7e629fe2dc8a2d033bac532b1",
+      "music_algorithms/vocal_local_pitch_edit.py": "b664eb38d45cd7e23b8ea78156070204b2c02b71",
+      "music_algorithms/vocal_note_center_correction.py": "38cfd88e7847e14dde95aa8b0369cd754ce3fe28",
+      "music_algorithms/vocal_phase_epoch_tracking.py": "b6282e9164aeecabf64059946ce174e0245fa0ae",
+      "music_algorithms/vocal_local_timing.py": "83b13dec3ce582b596270300cc42503ba91d521d",
+      "song_assets/r45_expression.py": "6c5aff14e64f51ac523614281f8e63d4b270d393"
+    },
+    "source_transfer_job": "job_01M9Q8GH3C00MZFWYZTY0S6CZH"
+  },
+  "disposition": "PASS_BOUNDED_GENERATED_LOCAL_RENDER",
+  "limits_of_evidence": [
+    "Actual mono48k float32 generated waveform, narrow monocomponent target and analytic guide; no real voice qualification. Variable phase integration is a new limited implementation, not general harmonic-preserving PSOLA or natural timbre/formant preservation.",
+    "Pitch error measured using independent output positive zero crossings relative to proposed target curve, not perceptual quality, not a natural F0 benchmark. Gain error is maximum over four sampled interior RMS windows, not a complete envelope error. Pitch median measured on settled interior differs from original by about 0.62 cents; no exact rendered median preservation claim.",
+    "Both timing directions run the existing B03 renderer on a generated Gaussian-envelope carrier. Nominal map and measured envelope peak only, no phoneme or beat timing generalization. Arbitrary proposal shifts are not rounded. Nonzero timing in relative pitch/gain arm abstains; combined timing and phase/gain render not implemented or qualified.",
+    "Generated callback/grant only; actual media/role/rights/source/family/alignment/protection/real renderer/independent listening and I01 integrated caller/authority remain open. Polyharmonic negative case may refuse at observation or render guard, not generalized detection. Unsafe peak rolls back without limiting. Sample peak only, truepeak not assessed.",
+    "No external source, real song, guide PCM copying, production adoption, new shared adapter, GPU, model, registry modification or R44 promotion. Existing B01/B03 sources unchanged, import-closure sources not additional render qualifications."
+  ]
+}
