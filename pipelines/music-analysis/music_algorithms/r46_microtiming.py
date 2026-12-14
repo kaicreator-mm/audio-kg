@@ -34,7 +34,7 @@ def render_generated(x,*,clock_id,expected_sha256,support,anchors,protected=(),a
         z=gap(x[i:j],v-u)
         if z is None:return no('GAP_RENDER')
         z[:fade]=(x[i:i+fade]*(1-w)+z[:fade]*w).astype('<f4')
-        z[-fade:]=(z[-fade:]*(1-w[::-1])+x[j-fade:j]*w[::-1]).astype('<f4')
+        z[-fade:]=(z[-fade:]*(1-w)+x[j-fade:j]*w).astype('<f4')
         y[u:v]=z
     for s,t in anchors:y[t-h:t+h+1]=x[s-h:s+h+1]
     if not np.isfinite(y).all() or np.max(np.abs(y))>1 or y.shape!=x.shape:return no('OUTPUT_GEOMETRY')
