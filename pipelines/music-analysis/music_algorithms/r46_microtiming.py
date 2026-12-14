@@ -4,9 +4,10 @@ import numpy as np
 from .r44_candidates.p03_anchored_wsola.anchored_wsola import gap
 
 def digest(x):return hashlib.sha256(x.tobytes()).hexdigest()
-def render_generated(x,*,clock_id,expected_sha256,support,anchors,protected=(),authorize=None,generated_dev=False):
+def render_generated(x,*,clock_id,expected_sha256,support,anchors,protected=(),authorize=None,generated_dev=False,route='WSOLA'):
     def no(reason,**kw):return x.copy(),dict(state='ABSTAIN',reason=reason,execution_authority=False,**kw)
     if generated_dev is not True:return no('GENERATED_SCOPE')
+    if route not in ('WSOLA','PV'):return no('ROUTE')
     if not isinstance(x,np.ndarray) or x.dtype!=np.dtype('<f4') or x.ndim!=1 or not 24000<=len(x)<=1440000 or not np.isfinite(x).all() or np.max(np.abs(x))>1:return no('GEOMETRY')
     if not isinstance(clock_id,str) or not clock_id or digest(x)!=expected_sha256:return no('SOURCE_BINDING')
     if not isinstance(support,(tuple,list)) or len(support)!=2 or any(type(i) is not int for i in support):return no('SUPPORT')
@@ -25,13 +26,18 @@ def render_generated(x,*,clock_id,expected_sha256,support,anchors,protected=(),a
         gaps.append((l,s-h,r,t-h));l=s+h+1;r=t+h+1
     if any(min(j-i,v-u)<4800 or not .8<=(v-u)/(j-i)<=1.25 for i,j,u,v in gaps):return no('GAP_SUPPORT')
     if any(j-i!=v-u and np.max(np.abs(np.diff(x[i:j].astype(float))))>.35 for i,j,u,v in gaps):return no('UNMARKED_ABRUPT_EVENT')
-    request=dict(source_sha256=expected_sha256,clock_id=clock_id,support=[a,b],anchors=[list(z) for z in anchors],protected=[list(z) for z in protected],scope='GENERATED_ONLY')
+    request=dict(source_sha256=expected_sha256,clock_id=clock_id,support=[a,b],anchors=[list(z) for z in anchors],protected=[list(z) for z in protected],scope='GENERATED_ONLY',route=route)
     try:ok=callable(authorize) and authorize(request) is True
     except Exception:ok=False
     if not ok:return no('AUTHORITY')
     y=x.copy();fade=240;w=.5-.5*np.cos(np.linspace(0,np.pi,fade))
     for i,j,u,v in gaps:
-        z=gap(x[i:j],v-u)
+        if route=='PV':
+            if j-i<12000:return no('PV_GAP_SUPPORT')
+            from .r44_candidates.p02_p03.algorithms import phase_vocoder
+            rr=phase_vocoder(x[i:j],(v-u)/(j-i))
+            z=rr.audio.copy() if rr.status!='ABSTAIN' and len(rr.audio)==v-u else None
+        else:z=gap(x[i:j],v-u)
         if z is None:return no('GAP_RENDER')
         z[:fade]=(x[i:i+fade]*(1-w)+z[:fade]*w).astype('<f4')
         z[-fade:]=(z[-fade:]*(1-w)+x[j-fade:j]*w).astype('<f4')
@@ -50,4 +56,4 @@ def render_generated(x,*,clock_id,expected_sha256,support,anchors,protected=(),a
     from scipy.signal import resample_poly
     peak=float(np.max(np.abs(resample_poly(y.astype(float),4,1,window=('kaiser',8)))))
     if peak>1:return no('PEAK_PROXY')
-    return y,dict(state='RENDERED_GENERATED',execution_authority=False,clock_id=clock_id,source_sha256=expected_sha256,output_sha256=digest(y),support=[a,b],anchors=[list(z) for z in anchors],transient_error_samples=shifts,peak4x=peak,quality='NOT_ASSESSED')
+    return y,dict(state='RENDERED_GENERATED',execution_authority=False,clock_id=clock_id,source_sha256=expected_sha256,output_sha256=digest(y),support=[a,b],anchors=[list(z) for z in anchors],transient_error_samples=shifts,peak4x=peak,route=route,quality='NOT_ASSESSED')
