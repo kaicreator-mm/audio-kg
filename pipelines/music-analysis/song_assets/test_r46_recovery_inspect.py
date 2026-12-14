@@ -1,5 +1,5 @@
 import unittest,tempfile,pathlib,json,copy
-from r46_recovery_inspect import inspect,sha
+from .r46_recovery_inspect import inspect,sha
 
 class TestRecovery(unittest.TestCase):
     def setUp(self):
