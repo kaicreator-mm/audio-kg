@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 531,
-        "node": "E07",
-        "claim": "R46-G1-E07-531-02",
-        "state": "RESERVED",
-        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
-        "task_base": "311d1426c1455e0d05bb2a1ba8d9923266109696",
-        "branch": "task/r46-e07-531-1",
-        "scope": "local reversible stereo width with mono-sum and seam guards, explicit repetition descriptor advisory only; generated tests and reuse actual Drive MM01 measured window evidence; no real edit",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_section_space.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_section_space.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E07-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9T3Q5410000MS95BGEFC1BQ"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -640,6 +623,30 @@
         "tests_executed": 9,
         "actual_source_observations": 1,
         "actual_edit_count": 0
+      },
+      {
+        "task": 531,
+        "node": "E07",
+        "claim": "R46-G1-E07-531-02",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
+        "task_base": "311d1426c1455e0d05bb2a1ba8d9923266109696",
+        "branch": "task/r46-e07-531-1",
+        "scope": "local reversible stereo width with mono-sum and seam guards, explicit repetition descriptor advisory only; generated tests and reuse actual Drive MM01 measured window evidence; no real edit",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_section_space.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_section_space.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E07-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T3Q5410000MS95BGEFC1BQ",
+        "receipt": "531/7696743318",
+        "pr": 554,
+        "head": "2685a4c831cf194aba9dd81277ae07c6cd4118c7",
+        "experience_blob": "c6da95372a723e316470c7c578a726b42b39adf3",
+        "test_job": "job_01M9T3W4Z000KBQCC8EQT6KDGG",
+        "tests_executed": 19,
+        "actual_source_observations": 1,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -703,13 +710,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest100 bounded since E06 recovery; prior failed write recorded",
-      "checked_project_jobs": 4,
+      "scope": "latest100 bounded since previous E07 test; local exploratory observation in experience",
+      "checked_project_jobs": 3,
       "previously_recorded": 1,
-      "current_recorded": 3,
+      "current_recorded": 2,
       "omissions": 0,
-      "receipt": "531/7696484903",
-      "experience_blob": "b72d06f36cf687645fab5dd052c8f4e994be3bc7"
+      "receipt": "531/7696743318",
+      "experience_blob": "c6da95372a723e316470c7c578a726b42b39adf3"
     }
   },
   "private_derivative_policy": {
