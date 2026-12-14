@@ -48,23 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 532,
-        "node": "E08",
-        "claim": "R46-G1-E08-532-02",
-        "state": "RESERVED",
-        "base": "2f11e4003b65b9304c596199e93f1d022348deca",
-        "branch": "task/r46-e08-532-2",
-        "scope": "separate generated stereo adaptive linked compressor candidate, preserve exact accepted PR551 selected route; explicit source-bound protected span, bounded parameter comparison, no real edit; Drive source read-only context where accessible",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_adaptive_compression.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_adaptive_compression.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E08-COMPRESSION-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9T6ZYHD00B16X541TVKYC7G"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -710,6 +694,29 @@
         "tests_executed": 18,
         "actual_source_observations": 1,
         "actual_edit_count": 0
+      },
+      {
+        "task": 532,
+        "node": "E08",
+        "claim": "R46-G1-E08-532-02",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "2f11e4003b65b9304c596199e93f1d022348deca",
+        "branch": "task/r46-e08-532-2",
+        "scope": "separate generated stereo adaptive linked compressor candidate, preserve exact accepted PR551 selected route; explicit source-bound protected span, bounded parameter comparison, no real edit; Drive source read-only context where accessible",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_adaptive_compression.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_adaptive_compression.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E08-COMPRESSION-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T6ZYHD00B16X541TVKYC7G",
+        "receipt": "532/7698258008",
+        "pr": 556,
+        "head": "e5e8a7e96c801a80aaa44a64ad6190b3bc73e42c",
+        "experience_blob": "0564fa31f714663e9fb3a92a6e8ef28e25619642",
+        "test_job": "job_01M9T74FYV00T88B5KW6T9E1HV",
+        "tests_executed": 9,
+        "actual_source_observations": 1,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -797,13 +804,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest100 bounded since E09 first readback; local native exploration and historical reuse in experience",
-      "checked_project_jobs": 3,
+      "scope": "latest100 bounded since prior E09 spectral test; integration and local actual observations recorded",
+      "checked_project_jobs": 5,
       "previously_recorded": 1,
-      "current_recorded": 2,
+      "current_recorded": 4,
       "omissions": 0,
-      "receipt": "533/7697776246",
-      "experience_blob": "fb3c0b2c1d1440f99dc34e0b79a54f01a5e8cbea"
+      "receipt": "532/7698258008",
+      "experience_blob": "0564fa31f714663e9fb3a92a6e8ef28e25619642"
     }
   },
   "private_derivative_policy": {
