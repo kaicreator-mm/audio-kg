@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 532,
-        "node": "E08",
-        "claim": "R46-G1-E08-532-03",
-        "state": "RESERVED",
-        "base": "2f11e4003b65b9304c596199e93f1d022348deca",
-        "task_base": "e5e8a7e96c801a80aaa44a64ad6190b3bc73e42c",
-        "branch": "task/r46-e08-532-2",
-        "scope": "generated explicit stereo linked dynamic EQ and high-band attenuation, reuse historical mask and WOLA constants; real Drive spectral observations read-only, no inferred vocal stem or actual render",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_linked_dynamic_eq.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_linked_dynamic_eq.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E08-COMPRESSION-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9T7H9DK00641E7EQSZXG0GW"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -734,6 +717,30 @@
         "tests_executed": 9,
         "actual_source_observations": 1,
         "actual_edit_count": 0
+      },
+      {
+        "task": 532,
+        "node": "E08",
+        "claim": "R46-G1-E08-532-03",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "2f11e4003b65b9304c596199e93f1d022348deca",
+        "task_base": "e5e8a7e96c801a80aaa44a64ad6190b3bc73e42c",
+        "branch": "task/r46-e08-532-2",
+        "scope": "generated explicit stereo linked dynamic EQ and high-band attenuation, reuse historical mask and WOLA constants; real Drive spectral observations read-only, no inferred vocal stem or actual render",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_linked_dynamic_eq.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_linked_dynamic_eq.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E08-COMPRESSION-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T7H9DK00641E7EQSZXG0GW",
+        "receipt": "532/7698559890",
+        "pr": 556,
+        "head": "aebf7a5d4780a322b037cbf6bc8b845a5d219c21",
+        "experience_blob": "5fe3652b68f088945524f1284a396b658eaa6d26",
+        "test_job": "job_01M9T7NDQ000WHTPST3K5CR9SE",
+        "tests_executed": 19,
+        "actual_source_observations": 1,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -821,13 +828,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest100 bounded since prior E09 spectral test; integration and local actual observations recorded",
-      "checked_project_jobs": 5,
+      "scope": "latest100 bounded since prior E08 compressor test; native source observation and all tests recorded",
+      "checked_project_jobs": 3,
       "previously_recorded": 1,
-      "current_recorded": 4,
+      "current_recorded": 2,
       "omissions": 0,
-      "receipt": "532/7698258008",
-      "experience_blob": "0564fa31f714663e9fb3a92a6e8ef28e25619642"
+      "receipt": "532/7698559890",
+      "experience_blob": "5fe3652b68f088945524f1284a396b658eaa6d26"
     }
   },
   "private_derivative_policy": {
