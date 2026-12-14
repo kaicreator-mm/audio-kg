@@ -48,7 +48,27 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "claim": "task537-mm01-22e58f32b2bf",
+        "task": 537,
+        "state": "RESERVED",
+        "recipe_sha256": "64ac0f73a239d40d79b4d246d43382ea36d0b5eb26668c4b2de960c8777f5cfe",
+        "source_id": "MM01",
+        "authorization_base_ref": "5ca9f92946a9b64b8c5c3d6a3822f2a81eeaa390",
+        "version_head": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+        "issuer_receipt": "537/7705137514",
+        "runtime_sha256": "239014b4d2e5d07da5b452b41b7f762f709d1b49e5d301c685ec8ef74f64444e",
+        "code_pins": {
+          "runner": "6689b154e276dba6af265b0afec0a56c23bebd6f",
+          "caller": "145f4958d151af6f7f03e301436e52a77fcc4b92",
+          "verifier": "c21bb50a78c5a5b6d665e61f5df770f7e32ebe93"
+        },
+        "dispatch": {
+          "state": "READY_ONCE"
+        }
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -1020,6 +1040,31 @@
       "reviewed_tree": "6eb5388977fa4db5273628c907d9587cff2dbfac",
       "activation_readback": "job_01M9TEC02100YCHJSJQS1NV5GN",
       "real_dispatch": "EXTERNAL_GRANT_REQUIRED"
+    }
+  },
+  "private_experiment_grants": {
+    "MM01": {
+      "state": "RESERVED",
+      "claim": "task537-mm01-22e58f32b2bf",
+      "recipe_sha256": "64ac0f73a239d40d79b4d246d43382ea36d0b5eb26668c4b2de960c8777f5cfe",
+      "destination": "/home/cc/private-mm01/mm01-candidate",
+      "native_dependency_receipt": "961fbc769e97583b87a1ef552dd432be890e7570e9b0d02bc70d1606d83ae92d",
+      "remaining_candidates": 1,
+      "expires_unix": 1797267580,
+      "authorization_base_ref": "5ca9f92946a9b64b8c5c3d6a3822f2a81eeaa390",
+      "accepted_caller_head": "89a19ee9114b3b551440b313fb95c803e94b31c9",
+      "accepted_route_head": "15b59d8b8a3b3216421549275207d18c2fb571a8",
+      "version_head": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+      "issuer_receipt": "537/7705137514",
+      "runtime_sha256": "239014b4d2e5d07da5b452b41b7f762f709d1b49e5d301c685ec8ef74f64444e",
+      "code_pins": {
+        "runner": "6689b154e276dba6af265b0afec0a56c23bebd6f",
+        "caller": "145f4958d151af6f7f03e301436e52a77fcc4b92",
+        "verifier": "c21bb50a78c5a5b6d665e61f5df770f7e32ebe93"
+      },
+      "dispatch": {
+        "state": "READY_ONCE"
+      }
     }
   }
 }
