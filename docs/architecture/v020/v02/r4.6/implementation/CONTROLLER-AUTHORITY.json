@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 533,
-        "node": "E09",
-        "claim": "R46-G1-E09-533-02",
-        "state": "RESERVED",
-        "base": "424bdd3d8c10228e4a9bd08f73d6e9b66e7b2681",
-        "task_base": "39def3fcdf36fcd9214f277cdb39af650434b140",
-        "branch": "task/r46-e09-533-1",
-        "scope": "explicit narrow spectral dropout mask and continuity validation using P05 spectral_inpaint, paired generated positive and wrong-mask negative; actual Drive read-only diagnostics if source accessible; P06 HOLD unchanged",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_spectral_repair.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_spectral_repair.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E09-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9T5Y3ZE0034JHYZ9P208ZQG"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -687,6 +670,30 @@
         "tests_executed": 9,
         "actual_source_observations": 1,
         "actual_edit_count": 0
+      },
+      {
+        "task": 533,
+        "node": "E09",
+        "claim": "R46-G1-E09-533-02",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "424bdd3d8c10228e4a9bd08f73d6e9b66e7b2681",
+        "task_base": "39def3fcdf36fcd9214f277cdb39af650434b140",
+        "branch": "task/r46-e09-533-1",
+        "scope": "explicit narrow spectral dropout mask and continuity validation using P05 spectral_inpaint, paired generated positive and wrong-mask negative; actual Drive read-only diagnostics if source accessible; P06 HOLD unchanged",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_spectral_repair.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_spectral_repair.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E09-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T5Y3ZE0034JHYZ9P208ZQG",
+        "receipt": "533/7697776246",
+        "pr": 555,
+        "head": "fc37861f052978472eff77de0ff0cf376626618b",
+        "experience_blob": "fb3c0b2c1d1440f99dc34e0b79a54f01a5e8cbea",
+        "test_job": "job_01M9T619QR00DEF0WK8ZJMS02F",
+        "tests_executed": 18,
+        "actual_source_observations": 1,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -762,13 +769,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest100 bounded since prior E07 test; closure readbacks and local observations recorded",
-      "checked_project_jobs": 7,
+      "scope": "latest100 bounded since E09 first readback; local native exploration and historical reuse in experience",
+      "checked_project_jobs": 3,
       "previously_recorded": 1,
-      "current_recorded": 6,
+      "current_recorded": 2,
       "omissions": 0,
-      "receipt": "533/7697612168",
-      "experience_blob": "4c57ef0d10ee3accba1750d4adbfe7741d675198"
+      "receipt": "533/7697776246",
+      "experience_blob": "fb3c0b2c1d1440f99dc34e0b79a54f01a5e8cbea"
     }
   },
   "private_derivative_policy": {
