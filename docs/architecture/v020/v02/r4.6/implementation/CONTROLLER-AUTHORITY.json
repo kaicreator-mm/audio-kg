@@ -48,7 +48,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 532,
+        "node": "E08",
+        "claim": "R46-G1-E08-532-02",
+        "state": "RESERVED",
+        "base": "2f11e4003b65b9304c596199e93f1d022348deca",
+        "branch": "task/r46-e08-532-2",
+        "scope": "separate generated stereo adaptive linked compressor candidate, preserve exact accepted PR551 selected route; explicit source-bound protected span, bounded parameter comparison, no real edit; Drive source read-only context where accessible",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_adaptive_compression.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_adaptive_compression.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E08-COMPRESSION-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T6ZYHD00B16X541TVKYC7G"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
