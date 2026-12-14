@@ -48,7 +48,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 530,
+        "node": "E06",
+        "claim": "R46-G1-E06-530-01",
+        "state": "RESERVED",
+        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
+        "branch": "task/r46-e06-530-1",
+        "scope": "reuse anchored WSOLA gap for explicit bounded local fixed-length microtiming, transient and protected interval checks; generated fixture only; real Drive observation read-only if available, no real edit",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_microtiming.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_microtiming.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E06-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9SHE7N500CGMYMQM40MXF6P"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
