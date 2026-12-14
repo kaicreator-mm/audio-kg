@@ -50,7 +50,7 @@
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
     "pending_claims": [
       {
-        "state": "RESERVED",
+        "state": "CONSUMED",
         "claim": "task537-mm02-c976f7efa1b0",
         "recipe_sha256": "2b4ea7b50e2be1cc4ed360d40bce6fc03ea94b04d3da69a03b8903f14877aedf",
         "authorization_base_ref": "5ea955ecd73b0ab57b55933d07beb44f217da41f",
@@ -63,9 +63,27 @@
           "verifier": "c21bb50a78c5a5b6d665e61f5df770f7e32ebe93"
         },
         "dispatch": {
-          "state": "IN_FLIGHT",
+          "state": "CONSUMED",
           "run_id": "36108af5924a7536147f4974109631bbaa047f39224bcae2ce84ff356d70d295",
-          "started_unix": 1797267197.019373
+          "terminal_unix": 1797267252.0183072,
+          "outcome": {
+            "state": "COMMITTED_PRIVATE_CANDIDATE",
+            "recipe_sha256": "2b4ea7b50e2be1cc4ed360d40bce6fc03ea94b04d3da69a03b8903f14877aedf",
+            "source_sha256": "3548c0e8228d1365fed19f30d56db53066de94ead74e52c55506960855672bea",
+            "wav_sha256": "34c67ca5647fe6d5f3174a334336cb094a87f51a0849a2019c5a966eab18cf97",
+            "output_pcm_sha256": "57ed51b1fd6c02de953cd1312ca7b43b4ff3b1d7e922c684b31b394433cbe588",
+            "clock_id": "961fd83105dedbda8457522882cdd3ab006a31e69630452df878806d92a84ab9",
+            "rate": 44100,
+            "frames": 7905280,
+            "channels": 2,
+            "gain_db": -2.118497178,
+            "input_peak": 0.9184971781408758,
+            "output_peak": -1.2,
+            "input_lufs": -11.9,
+            "output_lufs": -14.0,
+            "matched_control_max_residual": 3.803383374911817e-08,
+            "stereo_correlation_delta": -8.2448492477738e-12
+          }
         },
         "task": 537,
         "source_id": "MM02"
@@ -1151,7 +1169,7 @@
       }
     },
     "MM02": {
-      "state": "RESERVED",
+      "state": "CONSUMED",
       "claim": "task537-mm02-c976f7efa1b0",
       "recipe_sha256": "2b4ea7b50e2be1cc4ed360d40bce6fc03ea94b04d3da69a03b8903f14877aedf",
       "authorization_base_ref": "5ea955ecd73b0ab57b55933d07beb44f217da41f",
@@ -1164,13 +1182,31 @@
         "verifier": "c21bb50a78c5a5b6d665e61f5df770f7e32ebe93"
       },
       "dispatch": {
-        "state": "IN_FLIGHT",
+        "state": "CONSUMED",
         "run_id": "36108af5924a7536147f4974109631bbaa047f39224bcae2ce84ff356d70d295",
-        "started_unix": 1797267197.019373
+        "terminal_unix": 1797267252.0183072,
+        "outcome": {
+          "state": "COMMITTED_PRIVATE_CANDIDATE",
+          "recipe_sha256": "2b4ea7b50e2be1cc4ed360d40bce6fc03ea94b04d3da69a03b8903f14877aedf",
+          "source_sha256": "3548c0e8228d1365fed19f30d56db53066de94ead74e52c55506960855672bea",
+          "wav_sha256": "34c67ca5647fe6d5f3174a334336cb094a87f51a0849a2019c5a966eab18cf97",
+          "output_pcm_sha256": "57ed51b1fd6c02de953cd1312ca7b43b4ff3b1d7e922c684b31b394433cbe588",
+          "clock_id": "961fd83105dedbda8457522882cdd3ab006a31e69630452df878806d92a84ab9",
+          "rate": 44100,
+          "frames": 7905280,
+          "channels": 2,
+          "gain_db": -2.118497178,
+          "input_peak": 0.9184971781408758,
+          "output_peak": -1.2,
+          "input_lufs": -11.9,
+          "output_lufs": -14.0,
+          "matched_control_max_residual": 3.803383374911817e-08,
+          "stereo_correlation_delta": -8.2448492477738e-12
+        }
       },
       "destination": "/home/cc/private-mm02/mm02-candidate",
       "native_dependency_receipt": "17c7a481e4bc411fc5d4aafc67dd8cfc98ad3db248a60feaf26ba05d7c26e12b",
-      "remaining_candidates": 1,
+      "remaining_candidates": 0,
       "expires_unix": 1797270762,
       "accepted_caller_head": "89a19ee9114b3b551440b313fb95c803e94b31c9",
       "accepted_route_head": "15b59d8b8a3b3216421549275207d18c2fb571a8"
