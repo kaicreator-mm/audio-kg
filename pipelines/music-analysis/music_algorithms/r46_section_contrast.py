@@ -57,6 +57,7 @@ def render_generated(x,c,pin,*,authorize=None,generated_dev=False):
     pk=peak4(y);before=peak4(x)
     if pk>10**(-1/20):return x.copy(),hold('PEAK_PROXY',peak4x=pk,input_peak4x=before)
     core=rms_db(y[i+fade:j-fade]);ref=rms_db(y[a:b])
+    if core is None or ref is None:return x.copy(),hold('LOW_ENERGY_AFTER_RENDER')
     err=abs(core-ref-p['target_contrast_db'])
     residual=float(np.max(np.abs(y[i:j].astype(float)/env[:,None]-x[i:j].astype(float))))
     if err>1e-5 or residual>2e-7 or not np.array_equal(np.signbit(y),np.signbit(x)):return x.copy(),hold('MATCHED_CONTROL')
