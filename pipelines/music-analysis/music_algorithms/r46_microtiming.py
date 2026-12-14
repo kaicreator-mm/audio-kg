@@ -1,15 +1,22 @@
 """Bounded explicit local nonuniform microtiming; generated engineering only."""
-import hashlib
+import hashlib,json
 import numpy as np
 from .r44_candidates.p03_anchored_wsola.anchored_wsola import gap
 
 def digest(x):return hashlib.sha256(x.tobytes()).hexdigest()
-def render_generated(x,*,clock_id,expected_sha256,support,anchors,protected=(),authorize=None,generated_dev=False,route='WSOLA'):
+def generated_clock(x,rate):
+    """Zero-origin generated mono clock; does not qualify real decoded media."""
+    v=dict(scope='GENERATED_MONO_ZERO_ORIGIN',pcm_sha256=digest(x),rate=rate,frames=len(x),channels=1,format='f32le')
+    return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+
+def render_generated(x,*,rate,clock_id,expected_sha256,support,anchors,protected=(),authorize=None,generated_dev=False,route='WSOLA'):
     def no(reason,**kw):return x.copy(),dict(state='ABSTAIN',reason=reason,execution_authority=False,**kw)
     if generated_dev is not True:return no('GENERATED_SCOPE')
     if route not in ('WSOLA','PV'):return no('ROUTE')
+    if type(rate) is not int or rate!=48000:return no('SAMPLE_RATE')
     if not isinstance(x,np.ndarray) or x.dtype!=np.dtype('<f4') or x.ndim!=1 or not 24000<=len(x)<=1440000 or not np.isfinite(x).all() or np.max(np.abs(x))>1:return no('GEOMETRY')
-    if not isinstance(clock_id,str) or not clock_id or digest(x)!=expected_sha256:return no('SOURCE_BINDING')
+    if digest(x)!=expected_sha256:return no('SOURCE_BINDING')
+    if clock_id!=generated_clock(x,rate):return no('CLOCK_BINDING')
     if not isinstance(support,(tuple,list)) or len(support)!=2 or any(type(i) is not int for i in support):return no('SUPPORT')
     a,b=support
     if not 0<=a<b<=len(x) or not 24000<=b-a<=144000:return no('SUPPORT')
@@ -26,7 +33,7 @@ def render_generated(x,*,clock_id,expected_sha256,support,anchors,protected=(),a
         gaps.append((l,s-h,r,t-h));l=s+h+1;r=t+h+1
     if any(min(j-i,v-u)<4800 or not .8<=(v-u)/(j-i)<=1.25 for i,j,u,v in gaps):return no('GAP_SUPPORT')
     if any(j-i!=v-u and np.max(np.abs(np.diff(x[i:j].astype(float))))>.35 for i,j,u,v in gaps):return no('UNMARKED_ABRUPT_EVENT')
-    request=dict(source_sha256=expected_sha256,clock_id=clock_id,support=[a,b],anchors=[list(z) for z in anchors],protected=[list(z) for z in protected],scope='GENERATED_ONLY',route=route)
+    request=dict(source_sha256=expected_sha256,clock_id=clock_id,rate=rate,support=[a,b],anchors=[list(z) for z in anchors],protected=[list(z) for z in protected],scope='GENERATED_ONLY',route=route)
     try:ok=callable(authorize) and authorize(request) is True
     except Exception:ok=False
     if not ok:return no('AUTHORITY')
@@ -56,4 +63,4 @@ def render_generated(x,*,clock_id,expected_sha256,support,anchors,protected=(),a
     from scipy.signal import resample_poly
     peak=float(np.max(np.abs(resample_poly(y.astype(float),4,1,window=('kaiser',8)))))
     if peak>1:return no('PEAK_PROXY')
-    return y,dict(state='RENDERED_GENERATED',execution_authority=False,clock_id=clock_id,source_sha256=expected_sha256,output_sha256=digest(y),support=[a,b],anchors=[list(z) for z in anchors],transient_error_samples=shifts,peak4x=peak,route=route,quality='NOT_ASSESSED')
+    return y,dict(state='RENDERED_GENERATED',execution_authority=False,clock_id=clock_id,rate=rate,source_sha256=expected_sha256,output_sha256=digest(y),support=[a,b],anchors=[list(z) for z in anchors],transient_error_samples=shifts,peak4x=peak,route=route,quality='NOT_ASSESSED')

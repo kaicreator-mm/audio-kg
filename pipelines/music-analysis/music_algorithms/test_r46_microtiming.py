@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from .r46_microtiming import render_generated,digest
+from .r46_microtiming import render_generated,digest,generated_clock
 
 def fixture():
     t=np.arange(96000)/48000
@@ -11,7 +11,7 @@ def fixture():
 class TimingTests(unittest.TestCase):
     def setUp(self):self.x=fixture()
     def call(self,**kw):
-        a=dict(clock_id='native',expected_sha256=digest(self.x),support=(9600,86400),anchors=((30000,31920),(66000,64560)),protected=((0,9600),(86400,96000)),authorize=lambda r:True,generated_dev=True)
+        a=dict(rate=48000,clock_id=generated_clock(self.x,48000),expected_sha256=digest(self.x),support=(9600,86400),anchors=((30000,31920),(66000,64560)),protected=((0,9600),(86400,96000)),authorize=lambda r:True,generated_dev=True)
         a.update(kw);return render_generated(self.x,**a)
     def test_actual(self):
         y,r=self.call();self.assertEqual(r['state'],'RENDERED_GENERATED',r)
@@ -35,4 +35,15 @@ class TimingTests(unittest.TestCase):
     def test_binding(self):
         self.assertEqual(self.call(expected_sha256='bad')[1]['reason'],'SOURCE_BINDING')
         self.assertEqual(self.call(generated_dev=False)[1]['reason'],'GENERATED_SCOPE')
+    def test_rate_clock(self):
+        req=[]
+        y,r=self.call(authorize=lambda q:req.append(q) or True)
+        self.assertEqual(r['state'],'RENDERED_GENERATED')
+        self.assertEqual(req[0]['rate'],48000)
+        self.assertEqual(req[0]['clock_id'],generated_clock(self.x,48000))
+        self.assertEqual(r['rate'],48000)
+        y,r=self.call(rate=44100,clock_id=generated_clock(self.x,44100))
+        self.assertEqual(r['reason'],'SAMPLE_RATE');self.assertEqual(y.tobytes(),self.x.tobytes())
+        y,r=self.call(clock_id=generated_clock(self.x,44100))
+        self.assertEqual(r['reason'],'CLOCK_BINDING');self.assertEqual(y.tobytes(),self.x.tobytes())
 if __name__=='__main__':unittest.main()

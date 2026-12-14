@@ -1,7 +1,7 @@
 """Explicit context-relative timing plan; never infer real vocal timing."""
 import hashlib,json
 import numpy as np
-from .r46_microtiming import digest,render_generated
+from .r46_microtiming import digest,generated_clock,render_generated
 
 def canon(v):return json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
 def seal(v):return hashlib.sha256(canon(v)).hexdigest()
@@ -11,8 +11,10 @@ def plan_generated(x,context,context_sha256,*,authorize_context=None,generated_d
     if generated_dev is not True:return refuse('GENERATED_SCOPE')
     try:
         if seal(context)!=context_sha256:return refuse('CONTEXT_PIN')
-        if set(context)!=set(('source_sha256','clock_id','support','protected','beat_state','beat_anchors','events','role','intent')):return refuse('CONTEXT_FIELDS')
-        if context['source_sha256']!=digest(x) or not isinstance(context['clock_id'],str) or not context['clock_id']:return refuse('SOURCE_BINDING')
+        if set(context)!=set(('source_sha256','clock_id','rate','support','protected','beat_state','beat_anchors','events','role','intent')):return refuse('CONTEXT_FIELDS')
+        if type(context['rate']) is not int or context['rate']!=48000:return refuse('SAMPLE_RATE')
+        if context['source_sha256']!=digest(x):return refuse('SOURCE_BINDING')
+        if context['clock_id']!=generated_clock(x,context['rate']):return refuse('CLOCK_BINDING')
         if context['role']!='GENERATED_EXPLICIT_CONTEXT' or context['intent']!='RELATIVE_MICROTIMING':return refuse('CONTEXT_ROLE')
         if context['beat_state']!='EXPLICIT_ANCHORS':return refuse('UNKNOWN_BEAT_PHASE')
         a,b=context['support'];beats=context['beat_anchors'];events=context['events']
@@ -29,9 +31,11 @@ def plan_generated(x,context,context_sha256,*,authorize_context=None,generated_d
             pairs.append((s,t))
         pairs.sort()
         if any(t2-t1<5761 or s2-s1<5761 for (s1,t1),(s2,t2) in zip(pairs,pairs[1:])):return refuse('ANCHOR_CONFLICT')
-        if not callable(authorize_context) or authorize_context(context_sha256,json.loads(canon(context))) is not True:return refuse('CONTEXT_AUTHORITY')
+        try:ok=callable(authorize_context) and authorize_context(context_sha256,json.loads(canon(context))) is True
+        except Exception:ok=False
+        if not ok:return refuse('CONTEXT_AUTHORITY')
         if all(s==t for s,t in pairs):return dict(state='NO_CHANGE',execution_authority=False,context_sha256=context_sha256)
-        return dict(state='PLAN_GENERATED',execution_authority=False,context_sha256=context_sha256,clock_id=context['clock_id'],source_sha256=context['source_sha256'],support=[a,b],protected=context['protected'],anchors=[list(z) for z in pairs])
+        return dict(state='PLAN_GENERATED',execution_authority=False,context_sha256=context_sha256,clock_id=context['clock_id'],rate=context['rate'],source_sha256=context['source_sha256'],support=[a,b],protected=context['protected'],anchors=[list(z) for z in pairs])
     except (TypeError,KeyError,ValueError,IndexError):return refuse('CONTEXT_GEOMETRY')
 
 def _peak_freq(x):
@@ -44,6 +48,7 @@ def _peak_freq(x):
     return (k+(.5*(v[0]-v[2])/den if den<0 else 0))*48000/65536
 
 def assess(x,y,plan):
+    if plan['rate']!=48000 or plan['clock_id']!=generated_clock(x,plan['rate']):return refuse('CLOCK_BINDING')
     a,b=plan['support'];pairs=plan['anchors'];h=480
     l=r=a;errors=[];seams=[]
     for s,t in pairs+[[b+h,b+h]]:
@@ -62,10 +67,17 @@ def compare_generated(x,context,context_sha256,*,authorize_context,authorize_cur
     if plan['state']!='PLAN_GENERATED':return x.copy(),plan
     options=[];valid=[]
     for route in ('WSOLA','PV'):
-        y,r=render_generated(x,clock_id=plan['clock_id'],expected_sha256=plan['source_sha256'],support=plan['support'],anchors=plan['anchors'],protected=plan['protected'],authorize=authorize_curve,generated_dev=True,route=route)
-        m=assess(x,y,plan) if r['state']=='RENDERED_GENERATED' else None
-        options.append(dict(route=route,render=r,measurement=m))
-        if m and m['state']=='PASS':valid.append((max(m['pitch_error_cents']),m['max_seam_edit_step'],route,y))
+        # Each route gets its own source and plan copy. A failed backend cannot
+        # contaminate the next candidate or the original rollback bytes.
+        stage='RENDER'
+        try:
+            y,r=render_generated(x.copy(),rate=plan['rate'],clock_id=plan['clock_id'],expected_sha256=plan['source_sha256'],support=plan['support'].copy(),anchors=json.loads(canon(plan['anchors'])),protected=json.loads(canon(plan['protected'])),authorize=authorize_curve,generated_dev=True,route=route)
+            stage='ASSESS'
+            m=assess(x.copy(),y.copy(),json.loads(canon(plan))) if r['state']=='RENDERED_GENERATED' else None
+            if m and m['state']=='PASS':valid.append((max(m['pitch_error_cents']),m['max_seam_edit_step'],route,y))
+            options.append(dict(route=route,render=r,measurement=m))
+        except Exception as exc:
+            options.append(dict(route=route,render=refuse('ROUTE_EXCEPTION'),measurement=None,exception_stage=stage,exception_type=type(exc).__name__))
     if not valid:return x.copy(),dict(state='ABSTAIN',reason='NO_ELIGIBLE_ROUTE',options=options,plan=plan,execution_authority=False)
     p,s,route,y=min(valid,key=lambda v:(v[0],v[1],v[2]))
     return y,dict(state='RENDERED_GENERATED',selected=route,options=options,plan=plan,execution_authority=False,quality='NOT_ASSESSED')
