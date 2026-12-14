@@ -48,7 +48,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 533,
+        "node": "E09",
+        "claim": "R46-G1-E09-533-01",
+        "state": "RESERVED",
+        "base": "424bdd3d8c10228e4a9bd08f73d6e9b66e7b2681",
+        "branch": "task/r46-e09-533-1",
+        "scope": "explicit masked short click repair reusing P05 AR; generated defect/clean comparator; actual Drive MM01 read-only impulse observations",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_masked_repair.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_masked_repair.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E09-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T5GGJ600GVN8ZQHJVK26MZ"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
