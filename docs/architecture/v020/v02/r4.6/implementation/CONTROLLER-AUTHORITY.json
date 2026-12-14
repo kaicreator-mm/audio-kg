@@ -48,23 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 538,
-        "node": "U03",
-        "claim": "R46-G1-U03-538-01",
-        "state": "CLAIMED",
-        "base": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
-        "task_base": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
-        "branch": "task/r46-u03-538-1",
-        "scope": "Read-only scoped reference availability and finite U03 research disposition; no guide audio inference/rendering, no new rights, no isolated-set access",
-        "write_scope": [
-          "docs/architecture/v020/v02/r4.6/implementation/U03-REFERENCE-DISPOSITION.md"
-        ],
-        "jit_readback": "GitHub REST native issue 538 blocked_by [535 CLOSED,526 CLOSED], blocking []; exact control e5c4ac28 and version bf9be772, no pending claim; previous SSH timeout/handshake failures retained",
-        "predecessor_receipt": "538/7709481136"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -912,6 +896,30 @@
         "terminal_acceptance": "537/7707400529",
         "terminal_control": "1aaf82f30df861440d9dbed740916b52e5686774",
         "artifact_receipt_sha256": "62b3ac5ed87d37fddbc247f6923c4b58844d58e83cee9a9635784c188488c16a"
+      },
+      {
+        "task": 538,
+        "node": "U03",
+        "claim": "R46-G1-U03-538-01",
+        "state": "COMPLETED_SCOPED_TASK_DELIVERY",
+        "base": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+        "task_base": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+        "branch": "task/r46-u03-538-1",
+        "scope": "Read-only scoped reference availability and finite U03 research disposition; no guide audio inference/rendering, no new rights, no isolated-set access",
+        "write_scope": [
+          "docs/architecture/v020/v02/r4.6/implementation/U03-REFERENCE-DISPOSITION.md"
+        ],
+        "jit_readback": "GitHub REST native issue 538 blocked_by [535 CLOSED,526 CLOSED], blocking []; exact control e5c4ac28 and version bf9be772, no pending claim; previous SSH timeout/handshake failures retained",
+        "predecessor_receipt": "538/7709481136",
+        "receipt": "538/7710976660",
+        "pr": 560,
+        "head": "405fc94a4066e572103a88462528d32549748878",
+        "experience_blob": "00bf612f95cf21abd003b612a16f0ecb6ae23d30",
+        "disposition": "NO_ELIGIBLE_REFERENCE_IN_EXAMINED_SCOPE",
+        "actual_folder_fetches": 4,
+        "actual_alignments": 0,
+        "actual_edit_count": 0,
+        "formal_closure": "PENDING_INDEPENDENT_ACCEPTANCE_AND_INTEGRATION"
       }
     ]
   },
