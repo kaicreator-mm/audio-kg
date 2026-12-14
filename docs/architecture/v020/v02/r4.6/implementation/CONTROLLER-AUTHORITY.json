@@ -48,7 +48,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 532,
+        "node": "E08",
+        "claim": "R46-G1-E08-532-03",
+        "state": "RESERVED",
+        "base": "2f11e4003b65b9304c596199e93f1d022348deca",
+        "task_base": "e5e8a7e96c801a80aaa44a64ad6190b3bc73e42c",
+        "branch": "task/r46-e08-532-2",
+        "scope": "generated explicit stereo linked dynamic EQ and high-band attenuation, reuse historical mask and WOLA constants; real Drive spectral observations read-only, no inferred vocal stem or actual render",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_linked_dynamic_eq.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_linked_dynamic_eq.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E08-COMPRESSION-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T7H9DK00641E7EQSZXG0GW"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
