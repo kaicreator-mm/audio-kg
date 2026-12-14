@@ -48,7 +48,25 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 534,
+        "node": "E10",
+        "claim": "R46-G1-E10-534-08",
+        "state": "CLAIMED",
+        "base": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+        "task_base": "9adda8c58743544951a1974f2a3e893ef6a5e940",
+        "branch": "task/r46-e10-534-1",
+        "scope": "consolidate existing selected transport and recovery delta, correct package test import, cumulative delivery only; no real execution or new grant",
+        "write_scope": [
+          "docs/architecture/v020/v02/r4.6/implementation/E10-RECOVERY-INSPECTION-EXPERIENCE.md",
+          "pipelines/music-analysis/song_assets/r46_recovery_inspect.py",
+          "pipelines/music-analysis/song_assets/test_r46_recovery_inspect.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E10-CUMULATIVE-DELIVERY.md"
+        ],
+        "jit_readback": "GitHub REST #534 blocked_by [524 CLOSED]; exact control c632a91, current version bf9be772, task 9adda8c; #558 direct child ddd803e, 3 added files"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
