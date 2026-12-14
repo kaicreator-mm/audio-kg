@@ -48,23 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 533,
-        "node": "E09",
-        "claim": "R46-G1-E09-533-01",
-        "state": "RESERVED",
-        "base": "424bdd3d8c10228e4a9bd08f73d6e9b66e7b2681",
-        "branch": "task/r46-e09-533-1",
-        "scope": "explicit masked short click repair reusing P05 AR; generated defect/clean comparator; actual Drive MM01 read-only impulse observations",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_masked_repair.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_masked_repair.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E09-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9T5GGJ600GVN8ZQHJVK26MZ"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -663,6 +647,29 @@
         "tests_executed": 19,
         "actual_source_observations": 1,
         "actual_edit_count": 0
+      },
+      {
+        "task": 533,
+        "node": "E09",
+        "claim": "R46-G1-E09-533-01",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "424bdd3d8c10228e4a9bd08f73d6e9b66e7b2681",
+        "branch": "task/r46-e09-533-1",
+        "scope": "explicit masked short click repair reusing P05 AR; generated defect/clean comparator; actual Drive MM01 read-only impulse observations",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_masked_repair.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_masked_repair.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E09-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T5GGJ600GVN8ZQHJVK26MZ",
+        "receipt": "533/7697612168",
+        "pr": 555,
+        "head": "39def3fcdf36fcd9214f277cdb39af650434b140",
+        "experience_blob": "4c57ef0d10ee3accba1750d4adbfe7741d675198",
+        "test_job": "job_01M9T5P3X5004S2ECYW4SFSG9M",
+        "tests_executed": 9,
+        "actual_source_observations": 1,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -738,13 +745,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest100 bounded since previous E07 test; local exploratory observation in experience",
-      "checked_project_jobs": 3,
+      "scope": "latest100 bounded since prior E07 test; closure readbacks and local observations recorded",
+      "checked_project_jobs": 7,
       "previously_recorded": 1,
-      "current_recorded": 2,
+      "current_recorded": 6,
       "omissions": 0,
-      "receipt": "531/7696743318",
-      "experience_blob": "c6da95372a723e316470c7c578a726b42b39adf3"
+      "receipt": "533/7697612168",
+      "experience_blob": "4c57ef0d10ee3accba1750d4adbfe7741d675198"
     }
   },
   "private_derivative_policy": {
