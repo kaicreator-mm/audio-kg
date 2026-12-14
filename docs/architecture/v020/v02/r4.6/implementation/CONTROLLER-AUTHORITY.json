@@ -48,7 +48,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 531,
+        "node": "E07",
+        "claim": "R46-G1-E07-531-01",
+        "state": "RESERVED",
+        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
+        "branch": "task/r46-e07-531-1",
+        "scope": "bounded source-local section contrast plan and reversible linked dynamics/space candidate, generated fixtures; actual Drive MM01 read-only section observations, not verified chorus labels; no real edit",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_section_contrast.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_section_contrast.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E07-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T38N2M00Z3C0PYTP1TFB39"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
