@@ -48,26 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 530,
-        "node": "E06",
-        "claim": "R46-G1-E06-530-03",
-        "state": "RESERVED",
-        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
-        "task_base": "e42f99adc536c2a3926974d7fe63e31509cb258a",
-        "branch": "task/r46-e06-530-1",
-        "scope": "focused two P1 from #530/7689883406: explicit pinned generated 48k sample clock, fail-closed context callback and per-route rendering/evaluator isolation; actual affected regression only; inherit actual Drive observations, no real edit",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_microtiming.py",
-          "pipelines/music-analysis/music_algorithms/r46_timing_context.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_microtiming.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_timing_context.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E06-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9SNWS280028Q9FMZE2KP5GG"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -594,6 +575,31 @@
         "tests_executed": 17,
         "actual_source_observations": 1,
         "actual_edit_count": 0
+      },
+      {
+        "task": 530,
+        "node": "E06",
+        "claim": "R46-G1-E06-530-03",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
+        "task_base": "e42f99adc536c2a3926974d7fe63e31509cb258a",
+        "branch": "task/r46-e06-530-1",
+        "scope": "focused two P1 from #530/7689883406: explicit pinned generated 48k sample clock, fail-closed context callback and per-route rendering/evaluator isolation; actual affected regression only; inherit actual Drive observations, no real edit",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_microtiming.py",
+          "pipelines/music-analysis/music_algorithms/r46_timing_context.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_microtiming.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_timing_context.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E06-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9SNWS280028Q9FMZE2KP5GG",
+        "receipt": "530/7696305383",
+        "pr": 553,
+        "head": "384a9f7d14263adb82bae4c7db6309124a39d8f4",
+        "experience_blob": "ffd46fc62ff09d71a72be0fea949d4d579ad1b19",
+        "test_job": "job_01M9SP06WV008M24R6KNKVSF30",
+        "tests_executed": 23,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -657,13 +663,11 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest100 bounded since E06 inc01 cutoff; Drive and local observations in experience",
+      "scope": "latest100 bounded plus original test recovery by ID; prior failed documentation write recorded",
       "checked_project_jobs": 3,
-      "previously_recorded": 1,
-      "current_recorded": 2,
-      "omissions": 0,
-      "receipt": "530/7689344666",
-      "experience_blob": "4dcea082d5e589610c2d25b6705a776ac262b0ae"
+      "current_recorded": 3,
+      "receipt": "530/7696305383",
+      "experience_blob": "ffd46fc62ff09d71a72be0fea949d4d579ad1b19"
     }
   },
   "private_derivative_policy": {
