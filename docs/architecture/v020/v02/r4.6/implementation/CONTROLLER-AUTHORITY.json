@@ -48,7 +48,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 532,
+        "node": "E08",
+        "claim": "R46-G1-E08-532-04",
+        "state": "RESERVED",
+        "base": "2f11e4003b65b9304c596199e93f1d022348deca",
+        "task_base": "aebf7a5d4780a322b037cbf6bc8b845a5d219c21",
+        "branch": "task/r46-e08-532-2",
+        "scope": "explicit generated independent lead/accompaniment masking attenuation, exact composition and source clock, inherited spectral constants, read-only actual MM01/MM02 stem inventory and center/side evidence; no real stem estimation or edit",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_stem_unmask.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_stem_unmask.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E08-COMPRESSION-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T939TB00HV316Y97Q03A6M"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
