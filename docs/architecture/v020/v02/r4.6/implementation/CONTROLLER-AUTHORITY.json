@@ -48,23 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 530,
-        "node": "E06",
-        "claim": "R46-G1-E06-530-01",
-        "state": "RESERVED",
-        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
-        "branch": "task/r46-e06-530-1",
-        "scope": "reuse anchored WSOLA gap for explicit bounded local fixed-length microtiming, transient and protected interval checks; generated fixture only; real Drive observation read-only if available, no real edit",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_microtiming.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_microtiming.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E06-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9SHE7N500CGMYMQM40MXF6P"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -542,6 +526,30 @@
         "test_job": "job_01M9RR7964009KE8Y74ZMRD7CA",
         "tests_executed": 7,
         "actual_edit_count": 0
+      },
+      {
+        "task": 530,
+        "node": "E06",
+        "claim": "R46-G1-E06-530-01",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "b9e7de938317a913fdcd771dcb20c0a062d27561",
+        "branch": "task/r46-e06-530-1",
+        "scope": "reuse anchored WSOLA gap for explicit bounded local fixed-length microtiming, transient and protected interval checks; generated fixture only; real Drive observation read-only if available, no real edit",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_microtiming.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_microtiming.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E06-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9SHE7N500CGMYMQM40MXF6P",
+        "receipt": "530/7689093982",
+        "pr": 553,
+        "head": "ffe35af00063deab8d1cd99e42e95bebde479726",
+        "experience_blob": "79003b785bb2918743c03a65fe711476c528cb55",
+        "test_job": "job_01M9SHJJPY00T7WWW6J6DME0DT",
+        "prior_test_job": "job_01M9SHGZGZ00Q6CN4HY8GNG1RB",
+        "tests_executed": 9,
+        "actual_source_observations": 1,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -605,13 +613,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest100 since owner delta cutoff; local and review attempts included in task experience",
-      "checked_project_jobs": 16,
-      "previously_recorded": 8,
-      "current_recorded": 8,
+      "scope": "latest100 bounded since previous E10 cutoff; local observations and failed queries in E06 experience",
+      "checked_project_jobs": 6,
+      "previously_recorded": 1,
+      "current_recorded": 5,
       "omissions": 0,
-      "receipt": "534/7681662179",
-      "experience_blob": "55b5ff1d021128d96e43c1a670af5bcdc034b73b"
+      "receipt": "530/7689093982",
+      "experience_blob": "79003b785bb2918743c03a65fe711476c528cb55"
     }
   },
   "private_derivative_policy": {
