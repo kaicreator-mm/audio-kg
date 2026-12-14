@@ -48,7 +48,25 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 534,
+        "node": "E10",
+        "claim": "R46-G1-E10-534-06",
+        "state": "RESERVED",
+        "base": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+        "task_base": "a6c8d607dfeed4c28d48d9172b5b3ddd5dcdb37b",
+        "branch": "task/r46-e10-534-1",
+        "scope": "Focused pending dispatch delta update for actual E08 CLOSED, native U02 predecessor 534 only and exact integrated version/manifest/route grant pin; no activation or grant issuance, no actual render",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_current_grant.py",
+          "pipelines/music-analysis/song_assets/test_r46_current_grant.py",
+          "docs/architecture/v020/v02/r4.6/implementation/SELECTED-ROUTE-DISPATCH-DELTA.md",
+          "docs/architecture/v020/v02/r4.6/implementation/E10-LINEAGE-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9TDKVF000W3S8QD9FVJ3E9J"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
