@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 534,
-        "node": "E10",
-        "claim": "R46-G1-E10-534-07",
-        "state": "RESERVED",
-        "base": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
-        "task_base": "1d170863184e1b80af4ff57ae61c0d04ead1d363",
-        "branch": "task/r46-e10-534-1",
-        "scope": "external grant consumption runner, exact loaded-code and runtime binding, atomic single execution CAS and terminal receipt; no grant issuance or real dispatch in implementer session; actual MM01 runtime/source readiness",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r46_dispatch_once.py",
-          "pipelines/music-analysis/song_assets/test_r46_dispatch_once.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E10-DISPATCH-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9TEF5SS0094A8BAB6GRM3MT"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -806,6 +789,29 @@
         "test_job": "job_01M9TDQNXA00WWGC54C15NTE13",
         "tests_executed": 9,
         "actual_edit_count": 0
+      },
+      {
+        "task": 534,
+        "node": "E10",
+        "claim": "R46-G1-E10-534-07",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+        "task_base": "1d170863184e1b80af4ff57ae61c0d04ead1d363",
+        "branch": "task/r46-e10-534-1",
+        "scope": "external grant consumption runner, exact loaded-code and runtime binding, atomic single execution CAS and terminal receipt; no grant issuance or real dispatch in implementer session; actual MM01 runtime/source readiness",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r46_dispatch_once.py",
+          "pipelines/music-analysis/song_assets/test_r46_dispatch_once.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E10-DISPATCH-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9TEF5SS0094A8BAB6GRM3MT",
+        "receipt": "534/7702057609",
+        "pr": 552,
+        "head": "9adda8c58743544951a1974f2a3e893ef6a5e940",
+        "experience_blob": "f1074f5fce59c1033602f29cdc54a217ebc56b9e",
+        "test_job": "job_01M9TEMHY500WMBNKMJN7WCQNW",
+        "tests_executed": 18,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -922,12 +928,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "activation exact review and live ref readback; prior 12-job audit inherited",
-      "checked_project_jobs": 1,
-      "current_recorded": 1,
-      "reviewer_connector_attempts": "one initial fetch_file parameter mismatch corrected, from #534/7701644744; no new reviewer Gateway job",
-      "receipt": "534/7701644744",
-      "activation_job": "job_01M9TEC02100YCHJSJQS1NV5GN"
+      "scope": "latest100 bounded since previous E10 lineage test; activation, issuer consumer and MM01 runtime check",
+      "checked_project_jobs": 4,
+      "previously_recorded": 1,
+      "current_recorded": 3,
+      "omissions": 0,
+      "receipt": "534/7702057609",
+      "experience_blob": "f1074f5fce59c1033602f29cdc54a217ebc56b9e"
     }
   },
   "private_derivative_policy": {
@@ -969,7 +976,15 @@
       "state": "ACCEPT_SCOPED_ENGINEERING",
       "review": "534/7681492902",
       "source_blob": "145f4958d151af6f7f03e301436e52a77fcc4b92",
-      "real_external_grant": "NOT_VALIDATED"
+      "real_external_grant": "NOT_VALIDATED",
+      "one_shot_consumer": {
+        "state": "IMPLEMENTED_TESTED_PENDING_INDEPENDENT_ISSUER",
+        "head": "9adda8c58743544951a1974f2a3e893ef6a5e940",
+        "blob": "6689b154e276dba6af265b0afec0a56c23bebd6f",
+        "receipt": "534/7702057609",
+        "experience_blob": "f1074f5fce59c1033602f29cdc54a217ebc56b9e",
+        "real_grant": "NOT_ISSUED"
+      }
     },
     "dispatch_delta": {
       "state": "ACCEPT_SCOPED_ACTIVE",
