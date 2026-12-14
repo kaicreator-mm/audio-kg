@@ -48,7 +48,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 538,
+        "node": "U03",
+        "claim": "R46-G1-U03-538-01",
+        "state": "CLAIMED",
+        "base": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+        "task_base": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+        "branch": "task/r46-u03-538-1",
+        "scope": "Read-only scoped reference availability and finite U03 research disposition; no guide audio inference/rendering, no new rights, no isolated-set access",
+        "write_scope": [
+          "docs/architecture/v020/v02/r4.6/implementation/U03-REFERENCE-DISPOSITION.md"
+        ],
+        "jit_readback": "GitHub REST native issue 538 blocked_by [535 CLOSED,526 CLOSED], blocking []; exact control e5c4ac28 and version bf9be772, no pending claim; previous SSH timeout/handshake failures retained",
+        "predecessor_receipt": "538/7709481136"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -847,7 +863,7 @@
             "output_peak": -1.2,
             "input_lufs": -11.7,
             "output_lufs": -13,
-            "matched_control_max_residual": 3.4613672927896744e-08,
+            "matched_control_max_residual": 3.4613672927896744e-8,
             "stereo_correlation_delta": 7.062572748850471e-12
           }
         },
@@ -886,8 +902,8 @@
             "input_peak": 0.9184971781408758,
             "output_peak": -1.2,
             "input_lufs": -11.9,
-            "output_lufs": -14.0,
-            "matched_control_max_residual": 3.803383374911817e-08,
+            "output_lufs": -14,
+            "matched_control_max_residual": 3.803383374911817e-8,
             "stereo_correlation_delta": -8.2448492477738e-12
           }
         },
@@ -1165,7 +1181,7 @@
           "output_peak": -1.2,
           "input_lufs": -11.7,
           "output_lufs": -13,
-          "matched_control_max_residual": 3.4613672927896744e-08,
+          "matched_control_max_residual": 3.4613672927896744e-8,
           "stereo_correlation_delta": 7.062572748850471e-12
         }
       }
@@ -1201,8 +1217,8 @@
           "input_peak": 0.9184971781408758,
           "output_peak": -1.2,
           "input_lufs": -11.9,
-          "output_lufs": -14.0,
-          "matched_control_max_residual": 3.803383374911817e-08,
+          "output_lufs": -14,
+          "matched_control_max_residual": 3.803383374911817e-8,
           "stereo_correlation_delta": -8.2448492477738e-12
         }
       },
