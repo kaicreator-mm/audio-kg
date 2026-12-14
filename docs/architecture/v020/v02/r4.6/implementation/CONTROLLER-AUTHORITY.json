@@ -48,7 +48,27 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "state": "RESERVED",
+        "claim": "task537-mm02-c976f7efa1b0",
+        "recipe_sha256": "2b4ea7b50e2be1cc4ed360d40bce6fc03ea94b04d3da69a03b8903f14877aedf",
+        "authorization_base_ref": "5ea955ecd73b0ab57b55933d07beb44f217da41f",
+        "version_head": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+        "issuer_receipt": "537/7706804087",
+        "runtime_sha256": "239014b4d2e5d07da5b452b41b7f762f709d1b49e5d301c685ec8ef74f64444e",
+        "code_pins": {
+          "runner": "6689b154e276dba6af265b0afec0a56c23bebd6f",
+          "caller": "145f4958d151af6f7f03e301436e52a77fcc4b92",
+          "verifier": "c21bb50a78c5a5b6d665e61f5df770f7e32ebe93"
+        },
+        "dispatch": {
+          "state": "READY_ONCE"
+        },
+        "task": 537,
+        "source_id": "MM02"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -1127,6 +1147,29 @@
           "stereo_correlation_delta": 7.062572748850471e-12
         }
       }
+    },
+    "MM02": {
+      "state": "RESERVED",
+      "claim": "task537-mm02-c976f7efa1b0",
+      "recipe_sha256": "2b4ea7b50e2be1cc4ed360d40bce6fc03ea94b04d3da69a03b8903f14877aedf",
+      "authorization_base_ref": "5ea955ecd73b0ab57b55933d07beb44f217da41f",
+      "version_head": "bf9be7724b3cb3bc18c4f0a11887b543042eabbe",
+      "issuer_receipt": "537/7706804087",
+      "runtime_sha256": "239014b4d2e5d07da5b452b41b7f762f709d1b49e5d301c685ec8ef74f64444e",
+      "code_pins": {
+        "runner": "6689b154e276dba6af265b0afec0a56c23bebd6f",
+        "caller": "145f4958d151af6f7f03e301436e52a77fcc4b92",
+        "verifier": "c21bb50a78c5a5b6d665e61f5df770f7e32ebe93"
+      },
+      "dispatch": {
+        "state": "READY_ONCE"
+      },
+      "destination": "/home/cc/private-mm02/mm02-candidate",
+      "native_dependency_receipt": "17c7a481e4bc411fc5d4aafc67dd8cfc98ad3db248a60feaf26ba05d7c26e12b",
+      "remaining_candidates": 1,
+      "expires_unix": 1797270762,
+      "accepted_caller_head": "89a19ee9114b3b551440b313fb95c803e94b31c9",
+      "accepted_route_head": "15b59d8b8a3b3216421549275207d18c2fb571a8"
     }
   }
 }
