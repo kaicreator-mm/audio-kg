@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 532,
-        "node": "E08",
-        "claim": "R46-G1-E08-532-04",
-        "state": "RESERVED",
-        "base": "2f11e4003b65b9304c596199e93f1d022348deca",
-        "task_base": "aebf7a5d4780a322b037cbf6bc8b845a5d219c21",
-        "branch": "task/r46-e08-532-2",
-        "scope": "explicit generated independent lead/accompaniment masking attenuation, exact composition and source clock, inherited spectral constants, read-only actual MM01/MM02 stem inventory and center/side evidence; no real stem estimation or edit",
-        "write_scope": [
-          "pipelines/music-analysis/music_algorithms/r46_stem_unmask.py",
-          "pipelines/music-analysis/music_algorithms/test_r46_stem_unmask.py",
-          "docs/architecture/v020/v02/r4.6/implementation/E08-COMPRESSION-EXPERIENCE.md"
-        ],
-        "jit_readback": "job_01M9T939TB00HV316Y97Q03A6M"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -758,6 +741,30 @@
         "tests_executed": 19,
         "actual_source_observations": 1,
         "actual_edit_count": 0
+      },
+      {
+        "task": 532,
+        "node": "E08",
+        "claim": "R46-G1-E08-532-04",
+        "state": "COMPLETED_SCOPED_INCREMENT",
+        "base": "2f11e4003b65b9304c596199e93f1d022348deca",
+        "task_base": "aebf7a5d4780a322b037cbf6bc8b845a5d219c21",
+        "branch": "task/r46-e08-532-2",
+        "scope": "explicit generated independent lead/accompaniment masking attenuation, exact composition and source clock, inherited spectral constants, read-only actual MM01/MM02 stem inventory and center/side evidence; no real stem estimation or edit",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r46_stem_unmask.py",
+          "pipelines/music-analysis/music_algorithms/test_r46_stem_unmask.py",
+          "docs/architecture/v020/v02/r4.6/implementation/E08-COMPRESSION-EXPERIENCE.md"
+        ],
+        "jit_readback": "job_01M9T939TB00HV316Y97Q03A6M",
+        "receipt": "532/7699345231",
+        "pr": 556,
+        "head": "9edf14b7acee186764e91ecc6a31cdb1cf7b742f",
+        "experience_blob": "05984655995f46ff49f7ce1555ce521e8eabfc88",
+        "test_job": "job_01M9T98FTB001F6E9QWF63V0GZ",
+        "tests_executed": 29,
+        "actual_source_observations": 1,
+        "actual_edit_count": 0
       }
     ]
   },
@@ -845,13 +852,13 @@
     "scope_limit": "recoverable project-attributable records; untraceable history UNKNOWN",
     "rule": "Append result/lesson for each test, failed retry, probe, rejected candidate and review finding; no additional gate",
     "latest_reconciliation": {
-      "scope": "latest100 bounded since prior E08 compressor test; native source observation and all tests recorded",
+      "scope": "latest100 bounded since prior E08 EQ test; Drive inventory and actual local source observation included",
       "checked_project_jobs": 3,
       "previously_recorded": 1,
       "current_recorded": 2,
       "omissions": 0,
-      "receipt": "532/7698559890",
-      "experience_blob": "5fe3652b68f088945524f1284a396b658eaa6d26"
+      "receipt": "532/7699345231",
+      "experience_blob": "05984655995f46ff49f7ce1555ce521e8eabfc88"
     }
   },
   "private_derivative_policy": {
