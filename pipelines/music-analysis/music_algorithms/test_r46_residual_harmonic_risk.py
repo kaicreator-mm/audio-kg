@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from r46_residual_harmonic_risk import observe, _digest
+from .r46_residual_harmonic_risk import observe, _digest
 
 class TestRisk(unittest.TestCase):
     def setUp(self):
