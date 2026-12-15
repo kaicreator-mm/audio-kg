@@ -77,7 +77,26 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 575,
+        "node": "E01",
+        "claim": "R48-G2-E01-575-01",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "51bf541c49325df0dd4918d0cd23fd69c33b0476",
+        "task_base": "51bf541c49325df0dd4918d0cd23fd69c33b0476",
+        "branch": "task/r48-e01-575-experience",
+        "scope": "Experience successor and consumer, historical traceable evidence only, D01 feedback preview; no real media, no formal quality, no external task or grant",
+        "write_scope": [
+          "docs/architecture/v020/v02/r4.8/implementation/E01-EXPERIENCE-SUCCESSOR.json",
+          "docs/architecture/v020/v02/r4.8/implementation/E01-DELIVERY.md",
+          "pipelines/music-analysis/song_assets/r48_experience.py",
+          "pipelines/music-analysis/song_assets/test_r48_experience.py"
+        ],
+        "jit_readback": "Native #565 closed and reciprocal exact refs job_01M9WZYPA2004G83JJNV6P3S47 EXIT0, G2 active pending0; C00 closed; Gemini generation owner-reported not verified."
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
