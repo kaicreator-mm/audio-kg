@@ -224,6 +224,8 @@ def _prepare(recipe, recipe_pin, source, b01, b02, b01_pin, b02_pin):
     stages=recipe["stages"]
     need(type(stages) is list and 1<=len(stages)<=MAX_STAGES,"STAGE_COUNT")
     need(recipe["scope"]==FIXTURE_SCOPE,"REAL_ROUTE_NOT_ADMITTED")
+    # Even a forged generated-scope tag cannot plan against arbitrary media.
+    need(source==fixture()[1],"FIXTURE_SOURCE_PIN")
     protected=ranges(p["protected"],n)
     editable=ranges(p["editable"],n)
     all_local=()
@@ -257,10 +259,8 @@ def dry_run(recipe, recipe_pin, source, b01, b02, *, b01_pin,b02_pin):
         p,plan,local=_prepare(recipe,recipe_pin,source,b01,b02,b01_pin,b02_pin)
         return dict(state="READY_GENERATED_FIXTURE",map_sha256=p["map_sha256"],stages=plan,
                     composed_local_footprint=[list(x) for x in local],execution_authority=False)
-    except (ValueError,TypeError,KeyError,IndexError,OverflowError):
-        # Keep stable reason on normal contract errors; caller cannot use result as grant.
-        import sys
-        return hold(str(sys.exc_info()[1]))
+    except (ValueError,TypeError,KeyError,IndexError,OverflowError) as exc:
+        return hold(str(exc))
 
 
 def fixture():
@@ -320,8 +320,9 @@ def _execute_fixture(recipe,recipe_pin,b01,b02,*,b01_pin,b02_pin,cancel=lambda:F
         return cur,dict(state="RENDERED_GENERATED_IN_MEMORY",recipe_sha256=recipe_pin,
                         source_sha256=digest(raw),output_sha256=digest(cur),witnesses=witnesses,
                         map_sha256=p["map_sha256"],execution_authority=False,quality="NOT_ASSESSED")
-    except (ValueError,TypeError,KeyError,IndexError,OverflowError) as exc:
-        return raw,hold(str(exc),rollback="ORIGINAL_IMMUTABLE",source_sha256=digest(raw),
+    except Exception as exc:
+        # Callback/backend exceptions must also discard the entire staged result.
+        return raw,hold(str(exc) if isinstance(exc, (ValueError,TypeError,KeyError,IndexError,OverflowError)) else "CALLBACK_OR_BACKEND_ERROR",rollback="ORIGINAL_IMMUTABLE",source_sha256=digest(raw),
                         output_sha256=digest(raw),candidate_published=False)
 
 

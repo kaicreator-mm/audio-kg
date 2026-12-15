@@ -104,6 +104,23 @@ class ProtectionTests(unittest.TestCase):
         self.assertEqual(self.plan(r)["reason"],"ROUTE_NOT_QUALIFIED_G2")
         r=self.recipe();r["scope"]="PRIVATE_REAL_SOURCE"
         self.assertEqual(self.plan(r)["reason"],"REAL_ROUTE_NOT_ADMITTED")
+    def test_forged_generated_scope_refused(self):
+        source=dict(self.s,source_sha256="a"*64)
+        source["clock_id"]=p.seal({k:v for k,v in source.items() if k!="clock_id"})
+        a=dict(self.b1,source=source);b=dict(self.b2,source=source)
+        h1,h2=p.seal(a),p.seal(b)
+        m=p.reconcile(source,a,b,b01_pin=h1,b02_pin=h2)
+        r=self.recipe();r.update(source=source,map_sha256=m["map_sha256"])
+        for row in r["stages"]:
+            row["input_clock"]=row["output_clock"]=source["clock_id"]
+        q=p.dry_run(r,p.seal(r),source,a,b,b01_pin=h1,b02_pin=h2)
+        self.assertEqual(q["reason"],"FIXTURE_SOURCE_PIN")
+    def test_callback_exception_rolls_back(self):
+        def fail():raise RuntimeError("test callback")
+        z,w=self.run_recipe(self.recipe(),cancel=fail)
+        self.assertEqual(z,self.raw)
+        self.assertEqual(w["reason"],"CALLBACK_OR_BACKEND_ERROR")
+        self.assertFalse(w["candidate_published"])
     def test_missing_coverage_and_budget(self):
         self.b1["eligible"]=[[0,2400]];self.b1["coverage"]=[[0,100]]
         with self.assertRaisesRegex(ValueError,"ELIGIBILITY_WITHOUT_COVERAGE"):
