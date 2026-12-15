@@ -77,7 +77,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 572,
+        "node": "C02",
+        "claim": "R48-G2-C02-572-01",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "73a32d1e24eab6629501ad971c8d3b41656e39c7",
+        "task_base": "73a32d1e24eab6629501ad971c8d3b41656e39c7",
+        "scope": "G_SELF_REFERENCE deterministic non-ML DSP; reuse E08 measurement and G2 staged caller; adaptive minimum common attenuation to conservative -1 dB peak ceiling with 0.2 dB margin and 3 dB budget, matched E control, five real R outputs when eligible; no H or vocal-sensitive edits",
+        "write_scope": [
+          "G2 adaptive R delta code/tests/experience",
+          "private R candidates",
+          "control R grants and receipts"
+        ],
+        "jit_readback": "job_01M9X9H7NX00TKY8MFVSQ9694N EXIT0; 568/569/570 closed; C01 5/5 actual and all E grants consumed; owner 563/7741703855"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
