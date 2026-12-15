@@ -77,23 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 566,
-        "node": "A01",
-        "claim": "R48-G2-A01-566-03",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "f7ea44a63aaafe4c0ed5b3951d70f2a0266f6bb5",
-        "task_base": "f7ea44a63aaafe4c0ed5b3951d70f2a0266f6bb5",
-        "scope": "Owner supplied completed original expression-only generated G01–G05; bounded read-only technical staging and receipt reconciliation of those G outputs only, no H audio/lyrics, no A02 dispatch or closure, no derivative/render, no holdout or GPU",
-        "write_scope": [
-          "issue566 anonymous G technical staging and provenance evidence",
-          "private temporary generated source staging only"
-        ],
-        "jit_readback": "A00 closed and reciprocal exact refs job_01M9X1YKK6007WNMBZATVXXGSN EXIT0; A01 rights HOLD remains; separate actual G pre-intake not formal A02. Manifest reports commercial H without derivative licenses and original expression-only G. No old grant replay."
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1318,6 +1302,36 @@
         "admitted_generated": 0,
         "actual_source_bytes_read": 0,
         "disposition": "HOLD_PENDING_SOURCE_PROVENANCE_AND_USE_SCOPE",
+        "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 566,
+        "node": "A01",
+        "claim": "R48-G2-A01-566-03",
+        "generation": 2,
+        "state": "COMPLETED_G_ONLY_TECHNICAL_STAGING_HOLD_TASK_OPEN",
+        "base": "f7ea44a63aaafe4c0ed5b3951d70f2a0266f6bb5",
+        "task_base": "f7ea44a63aaafe4c0ed5b3951d70f2a0266f6bb5",
+        "scope": "Owner supplied completed original expression-only generated G01–G05; bounded read-only technical staging and receipt reconciliation of those G outputs only, no H audio/lyrics, no A02 dispatch or closure, no derivative/render, no holdout or GPU",
+        "write_scope": [
+          "issue566 anonymous G technical staging and provenance evidence",
+          "private temporary generated source staging only"
+        ],
+        "jit_readback": "A00 closed and reciprocal exact refs job_01M9X1YKK6007WNMBZATVXXGSN EXIT0; A01 rights HOLD remains; separate actual G pre-intake not formal A02. Manifest reports commercial H without derivative licenses and original expression-only G. No old grant replay.",
+        "receipt": "566/7738543036",
+        "claim_receipt": "566/7738465883",
+        "g_files_observed": 5,
+        "g_raw_bytes_verified": 21690284,
+        "g_pcm_frames": 39068672,
+        "g_pcm_bytes": 312549376,
+        "g_native_clock_technical_seals": 5,
+        "g_ebu_observations": 5,
+        "g_expression_only_producer_reported": 5,
+        "admitted_human_families": 0,
+        "admitted_generated": 0,
+        "actual_h_source_bytes_read": 0,
+        "actual_renders": 0,
+        "disposition": "HOLD_PENDING_H_SOURCE_PROVENANCE_AND_PRIVATE_ANALYSIS_SCOPE",
         "quality": "NOT_ASSESSED"
       }
     ]
