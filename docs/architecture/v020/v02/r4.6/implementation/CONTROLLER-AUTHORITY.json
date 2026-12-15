@@ -77,7 +77,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 566,
+        "node": "A01",
+        "claim": "R48-G2-A01-566-04",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "f703cb6706fd092c38f450a7312179d81fd60639",
+        "task_base": "f703cb6706fd092c38f450a7312179d81fd60639",
+        "scope": "Finalize fixed five G roster for private deterministic signal-processing test media ONLY, separate H restrictions, no ML training or development of related AI technology using G, no public distribution, no new generation, no real route grant; metadata/evidence inheritance only",
+        "write_scope": [
+          "issue566 scoped admission receipt and anonymous roster",
+          "control completed claim"
+        ],
+        "jit_readback": "G-first active #563/7739996689, native JIT job_01M9X4WEGN00HB0YVZQ9RFFP5R EXIT0; prior actual G raw/PCM and clocks #566/7738543036; five producer receipts #566/7738787606; owner #563/7739220172. Official Google general terms reviewed, scoped deterministic DSP only, no use to develop ML/related AI technology."
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
