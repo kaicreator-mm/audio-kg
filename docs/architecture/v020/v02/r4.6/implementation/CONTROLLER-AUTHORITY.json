@@ -77,7 +77,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 574,
+        "node": "D01",
+        "claim": "R48-G2-D01-574-01",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "cbb7d3ab164325349d68c8f9d7118c7b5c058dc5",
+        "task_base": "cbb7d3ab164325349d68c8f9d7118c7b5c058dc5",
+        "scope": "Fixed 20 slot actual technical delivery and task-local experience feedback consumption; preserve H restrictions, explicit unknown listening, exact immutable E/R artifacts and negative C03 result; no new render or media",
+        "write_scope": [
+          "D01 fixed slot ledger and reviewed feedback delta",
+          "existing E01 reader integration and tests",
+          "control D01 receipt"
+        ],
+        "jit_readback": "job_01M9XBFDXA007HQE9N0KETQ85E EXIT0; C03 closed, reciprocal deps and exact refs"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
