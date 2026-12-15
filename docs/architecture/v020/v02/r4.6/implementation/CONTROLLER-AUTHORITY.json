@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 530,
-        "node": "E06",
-        "claim": "R47-G1-E06-530-CLOSE",
-        "state": "CLAIMED",
-        "base": "39be80c94d5e20dcdde38a6628fc8448243c6c40",
-        "task_base": "384a9f7d14263adb82bae4c7db6309124a39d8f4",
-        "branch": "task/r46-e06-530-1",
-        "scope": "exact generated microtiming and two P1 fixes integration; inherit actual Drive rhythm observations; no real edit or new grant",
-        "write_scope": [
-          "PR553 exact integration",
-          "integration_receipts",
-          "issue530 closure"
-        ],
-        "jit_readback": "E00 closed; five nonconflicting additions, three inherited dependency pins exact; actual23/23 job, seam failure and corrected9/9, recovery job directly read; post-test delta experience only; both P1 implementations inspected"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1111,6 +1094,31 @@
         "tests_inherited": 17,
         "actual_edit_count": 0,
         "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 530,
+        "node": "E06",
+        "claim": "R47-G1-E06-530-CLOSE",
+        "state": "COMPLETED_SCOPED_ENGINEERING_INTEGRATED",
+        "base": "39be80c94d5e20dcdde38a6628fc8448243c6c40",
+        "task_base": "384a9f7d14263adb82bae4c7db6309124a39d8f4",
+        "branch": "task/r46-e06-530-1",
+        "scope": "exact generated microtiming and two P1 fixes integration; inherit actual Drive rhythm observations; no real edit or new grant",
+        "write_scope": [
+          "PR553 exact integration",
+          "integration_receipts",
+          "issue530 closure"
+        ],
+        "jit_readback": "E00 closed; five nonconflicting additions, three inherited dependency pins exact; actual23/23 job, seam failure and corrected9/9, recovery job directly read; post-test delta experience only; both P1 implementations inspected",
+        "receipt": "530/7729834150",
+        "pr": 553,
+        "head": "40b31bb1832406acec14611251d22cb18617b72d",
+        "tree": "107e3606a18f285bf1a7d9e21104f4dcee20362e",
+        "experience_blob": "ffd46fc62ff09d71a72be0fea949d4d579ad1b19",
+        "tests_inherited": 23,
+        "p1_resolved": 2,
+        "actual_edit_count": 0,
+        "quality": "NOT_ASSESSED"
       }
     ]
   },
@@ -1331,6 +1339,25 @@
         "mismatch": 0
       },
       "bounded_obligation": "No real emotion/alignment/phonetic or perceptual quality qualification, no new edit or authority."
+    },
+    {
+      "task": 530,
+      "node": "E06",
+      "pr": 553,
+      "receipt": "530/7729834150",
+      "head": "40b31bb1832406acec14611251d22cb18617b72d",
+      "tree": "107e3606a18f285bf1a7d9e21104f4dcee20362e",
+      "candidate_head": "384a9f7d14263adb82bae4c7db6309124a39d8f4",
+      "prior_head": "39be80c94d5e20dcdde38a6628fc8448243c6c40",
+      "review_policy": "R47_OWNER_APPROVED_CONTROLLER_EVIDENCE",
+      "scope": "generated fixed-duration microtiming and two focused P1 corrections; actual rhythm observations inherited",
+      "exact_union": {
+        "before": 5059,
+        "additions": 5,
+        "after": 5064,
+        "mismatch": 0
+      },
+      "bounded_obligation": "No real vocal timing/beat phase, actual edit or formal quality qualification; 48k generated mono only."
     }
   ],
   "experience_policy": {
