@@ -1,0 +1,12 @@
+# U02 read-only residual harmonic risk capability proposal
+
+Scope: research candidate, not an activated DAG claim or formal catalog integration. Base bf9be7724b3cb3bc18c4f0a11887b543042eabbe. Inherit #537/7708359235 and #492/7708360272 (17, not 30, verified runs); no audio in Git, no new rendering, no new source authority.
+
+## Actual executions
+- job_01M9TTRYB30081DNFDE0GEVX9V, exit 0: 14/14 generated tests, 0.112s; exact module SHA256 151479b99551fda3d3ccda302b5eca3daaa6324a2c39c44ac86c738f8d0d9b36 and tests SHA256 7794b91ffa57f83a4d40550436d63da6045a1b7f55136a1619a59c39d6eb2b5c. Standalone test command from module directory: python -m unittest -v test_r46_residual_harmonic_risk.
+- job_01M9TTSVCW00KCHCYBQ4N67BNQ, exit 0: same module hash, original Drive-provenanced MM01/MM02, pinned original/raw PCM, stem WAV and consensus/marks JSON hash verification inherited and repeated; original and stems unchanged. 12+5 intervals, 3927+781 marks, 1234+437 centers, 69+59 flagged centers; risk 1+1 intervals; 1.905s total CPU, no GPU. scipy WAV non-data chunk warning retained; geometry and hashes pass.
+- Programmatic comparison to job_01M9TTFJ0R00R7W4RNDMCRYFNR: 235/235 common fields exactly equal, all 17 intervals; no metric drift. New explicit native center frames and stem PCM hashes in result. Previous job is inherited baseline, not new test count.
+- Branch preparation after successful tests; no source modification or controller grant consumption.
+
+## Limitations and decisions
+44.1k stereo float32 only, 60ms Hann, FFT8192, harmonics 1–8 <=4k; same exploratory thresholds (ratio >= -10 dB, residual harmonic fraction >=0.2, interval >=25% flagged centers). No calibration or vocal truth. Residual may contain accompaniment, leaked vocal or decode/model discrepancy. Clock string and digests bind caller-supplied metadata/arrays only; caller verifies source provenance and native clock separately. No proof of actual vocal purity, no affirmative edit eligibility. Input digest checks require array-sized temporary byte copies; bounded 300s. Nonfinite checked in analyzed windows only. No catalog activation, no formal adoption, no E10/U02 closure. No repeated separation or gain rendering. Prior negative results, network and historical omissions inherited from #537/7708359235; untraceable expired history unknown. Next review and integration when formal predecessor/claim conditions allow.
