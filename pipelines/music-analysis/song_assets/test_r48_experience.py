@@ -41,3 +41,9 @@ class Tests(unittest.TestCase):
         v=self.event()
         for patch in (dict(slot="HOLDOUT"),dict(source_sha256="fake"),dict(negative=None),dict(scope="FORMAL"),dict(cost_seconds=-1)):
             with self.subTest(patch=patch),self.assertRaises(ValueError):e.preview([dict(v,**patch)])
+    def test_missing_slot_unknowns(self):
+        v=dict(self.event(),route="UNSELECTED",source_sha256=None,implementation_sha256=None,recipe_sha256=None,negative="missing admitted human source")
+        q=e.preview([v])
+        self.assertIsNone(q["events"][0]["event"]["source_sha256"])
+        for patch in (dict(result="RENDERED"),dict(result="NO_CHANGE"),dict(receipt_sha256=None)):
+            with self.subTest(patch=patch),self.assertRaises(ValueError):e.preview([dict(v,**patch)])

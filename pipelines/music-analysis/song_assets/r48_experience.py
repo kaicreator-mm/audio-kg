@@ -98,8 +98,12 @@ def preview(events):
         need(type(e) is dict and set(e)==set("slot route source_sha256 implementation_sha256 recipe_sha256 receipt_sha256 version parameters cost_seconds result negative scope".split()),"FEEDBACK_FIELDS")
         need(type(e["slot"]) is str and re.fullmatch(r"R48-DEV-0[1-5]-[HGER]",e["slot"]) is not None,"DEV_SLOT")
         need(type(e["route"]) is str and 0<len(e["route"])<=128 and type(e["version"]) is str and re.fullmatch(r"[a-f0-9]{40}",e["version"]) is not None,"ROUTE_VERSION")
-        need(all(pin(e[k]) for k in ("source_sha256","implementation_sha256","recipe_sha256","receipt_sha256")),"FEEDBACK_PINS")
         need(e["scope"]=="DEV_UNREVIEWED" and e["result"] in ("RENDERED","FAILED","HOLD","NO_CHANGE","ROLLED_BACK"),"FEEDBACK_SCOPE")
+        # Missing-source/refused slots have no invented source, route or recipe hash.
+        # Every event still needs a real terminal receipt digest for later resolution.
+        missing_ok=e["result"] in ("FAILED","HOLD")
+        need(pin(e["receipt_sha256"]) and all(pin(e[k]) or (missing_ok and e[k] is None)
+             for k in ("source_sha256","implementation_sha256","recipe_sha256")),"FEEDBACK_PINS")
         need(e["negative"] is None or (type(e["negative"]) is str and 0<len(e["negative"])<=512),"NEGATIVE")
         need(e["result"] not in ("FAILED","HOLD","ROLLED_BACK") or e["negative"] is not None,"NEGATIVE_REQUIRED")
         need(e["cost_seconds"] is None or (type(e["cost_seconds"]) in (int,float) and 0<=e["cost_seconds"]<=86400),"COST")
