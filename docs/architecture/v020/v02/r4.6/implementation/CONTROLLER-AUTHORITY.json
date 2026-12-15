@@ -77,7 +77,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 566,
+        "node": "A01",
+        "claim": "R48-G2-A01-566-01",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "e09282d916fa8eab3f12d5dedf9f2ba5844c2f61",
+        "task_base": "e09282d916fa8eab3f12d5dedf9f2ba5844c2f61",
+        "scope": "Drive project-scoped metadata and source/provenance/permission records only; 5 DEV family roster eligibility and bounded missing disposition; no unqualified PCM access, no holdout, no Gemini submission or audio effects",
+        "write_scope": [
+          "docs/architecture/v020/v02/r4.8/implementation/A01-SOURCE-ADMISSION.md",
+          "private roster metadata only if verified qualified",
+          "issue566 experience"
+        ],
+        "jit_readback": "A00 closed, exact native dependency and reciprocal readback job_01M9WX65JH00BJJ88Y40A4NEAN EXIT0, product/control exact; no other pending claim; owner continue R4.8. No source-specific generation grant inferred."
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
