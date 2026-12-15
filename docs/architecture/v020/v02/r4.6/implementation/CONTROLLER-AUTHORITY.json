@@ -77,7 +77,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 568,
+        "node": "B01",
+        "claim": "R48-G2-B01-568-01",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "f703cb6706fd092c38f450a7312179d81fd60639",
+        "task_base": "f703cb6706fd092c38f450a7312179d81fd60639",
+        "scope": "Read-only conventional deterministic DSP observations on five admitted G test signals; actual source/PCM clock verification, bounded multiscale energy/peak/stereo/periodicity observations, no AI/ML development, no H content, no render or generation",
+        "write_scope": [
+          "issue568 aggregate technical observations and experience",
+          "private transient observation evidence",
+          "control B01 bindings"
+        ],
+        "jit_readback": "A02 closed, reciprocal edges and exact refs job_01M9X5S7AA00ZQ49CTJTKJWBSR EXIT0; A01/02 scope non-ML DSP test media only"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
