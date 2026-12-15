@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 537,
-        "node": "U02",
-        "claim": "R47-G1-U02-537-CLOSE",
-        "state": "CLAIMED",
-        "base": "8037461fb119c5e0a00d908b2d8a35f2dd3f94d9",
-        "task_base": "e88639964339ac5c6fb9b74f23e4dc9cd17bdede",
-        "branch": "research/r46-u02-residual-harmonic-risk",
-        "scope": "exact observer integration and finite actual batch closure; no new audio side effect, grant or replay",
-        "write_scope": [
-          "PR557 test import correction",
-          "U02 cumulative delivery document",
-          "exact version integration and terminal receipt"
-        ],
-        "jit_readback": "535,525,534,532 closed; two archived consumed grants; 3 new paths no overlap; existing real results and direct historical jobs recovered, local package import correction 14/14"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -983,6 +966,33 @@
         "tree": "74e5c900e4aede5b90dc96838900575e1c2c49ac",
         "actual_edit_count": 0,
         "formal_quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 537,
+        "node": "U02",
+        "claim": "R47-G1-U02-537-CLOSE",
+        "state": "COMPLETED_SCOPED_ACTUAL_BATCH_INTEGRATED",
+        "base": "8037461fb119c5e0a00d908b2d8a35f2dd3f94d9",
+        "task_base": "e88639964339ac5c6fb9b74f23e4dc9cd17bdede",
+        "branch": "research/r46-u02-residual-harmonic-risk",
+        "scope": "exact observer integration and finite actual batch closure; no new audio side effect, grant or replay",
+        "write_scope": [
+          "PR557 test import correction",
+          "U02 cumulative delivery document",
+          "exact version integration and terminal receipt"
+        ],
+        "jit_readback": "535,525,534,532 closed; two archived consumed grants; 3 new paths no overlap; existing real results and direct historical jobs recovered, local package import correction 14/14",
+        "receipt": "537/7728543713",
+        "pr": 557,
+        "head": "90046e70821c9b6073a38c941b7ef06593bcadb6",
+        "tree": "6ce497df9ac3652f827c90ed61934378e33932df",
+        "experience_blob": "e4426c54792fa898b13e63ef9b9f4c86366fca50",
+        "actual_selected": 2,
+        "actual_prior_candidates": 2,
+        "new_render_count": 0,
+        "quality": "NOT_ASSESSED",
+        "risk_intervals": 2,
+        "verified_intervals": 17
       }
     ]
   },
@@ -1107,6 +1117,25 @@
         "mismatch": 0
       },
       "bounded_obligation": "No broad SDK, new route qualification, real crash recovery or formal quality; no grant replay."
+    },
+    {
+      "task": 537,
+      "node": "U02",
+      "pr": 557,
+      "receipt": "537/7728543713",
+      "head": "90046e70821c9b6073a38c941b7ef06593bcadb6",
+      "tree": "6ce497df9ac3652f827c90ed61934378e33932df",
+      "candidate_head": "3f0312ab950e1a3c16968f7a33552c0ce7ca88bf",
+      "prior_head": "8037461fb119c5e0a00d908b2d8a35f2dd3f94d9",
+      "review_policy": "R47_OWNER_APPROVED_CONTROLLER_EVIDENCE",
+      "scope": "finite actual MM01/MM02 batch and read-only observer, no new render",
+      "exact_union": {
+        "before": 5037,
+        "additions": 4,
+        "after": 5041,
+        "mismatch": 0
+      },
+      "bounded_obligation": "All 17 vocal intervals protected, no purity or expressive quality qualification, no grant replay."
     }
   ],
   "experience_policy": {
