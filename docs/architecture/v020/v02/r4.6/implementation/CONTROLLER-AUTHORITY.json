@@ -48,7 +48,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 539,
+        "node": "U04",
+        "claim": "R47-G1-U04-539-01",
+        "state": "CLAIMED",
+        "base": "90046e70821c9b6073a38c941b7ef06593bcadb6",
+        "task_base": "04df6b1a9176f74ae41bdfd588f6a23486b20c3d",
+        "branch": "research/r46-e07-floor-recurrence",
+        "scope": "selected U02 closed batch; read-only same-source feedback on archived candidates; integrate existing E07 floor correction and finite observations; no audio output, grant or replay",
+        "write_scope": [
+          "PR559 existing E07 floor delta",
+          "U04 cumulative feedback document",
+          "version integration and terminal receipt"
+        ],
+        "jit_readback": "E00/U02 closed, reciprocal 537→539, full 21/32 acyclic native graph job_01M9WD4HBM00790X9B8GS1KWP7; both grants consumed, pending0; initial wrong numeric dependency id HTTP404 corrected with exact REST id"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
