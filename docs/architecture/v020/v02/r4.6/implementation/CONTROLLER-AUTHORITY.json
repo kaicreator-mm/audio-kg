@@ -77,24 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 574,
-        "node": "D01",
-        "claim": "R48-G2-D01-574-01",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "cbb7d3ab164325349d68c8f9d7118c7b5c058dc5",
-        "task_base": "cbb7d3ab164325349d68c8f9d7118c7b5c058dc5",
-        "scope": "Fixed 20 slot actual technical delivery and task-local experience feedback consumption; preserve H restrictions, explicit unknown listening, exact immutable E/R artifacts and negative C03 result; no new render or media",
-        "write_scope": [
-          "D01 fixed slot ledger and reviewed feedback delta",
-          "existing E01 reader integration and tests",
-          "control D01 receipt"
-        ],
-        "jit_readback": "job_01M9XBFDXA007HQE9N0KETQ85E EXIT0; C03 closed, reciprocal deps and exact refs"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1517,6 +1500,29 @@
         "active_windows": 877,
         "new_candidates": 0,
         "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 574,
+        "node": "D01",
+        "claim": "R48-G2-D01-574-01",
+        "generation": 2,
+        "state": "COMPLETED_ACCEPT_SCOPED_ACTUAL_TECHNICAL_DELIVERY_AND_FEEDBACK",
+        "base": "cbb7d3ab164325349d68c8f9d7118c7b5c058dc5",
+        "task_base": "cbb7d3ab164325349d68c8f9d7118c7b5c058dc5",
+        "scope": "Fixed 20 slot actual technical delivery and task-local experience feedback consumption; preserve H restrictions, explicit unknown listening, exact immutable E/R artifacts and negative C03 result; no new render or media",
+        "write_scope": [
+          "D01 fixed slot ledger and reviewed feedback delta",
+          "existing E01 reader integration and tests",
+          "control D01 receipt"
+        ],
+        "jit_readback": "job_01M9XBFDXA007HQE9N0KETQ85E EXIT0; C03 closed, reciprocal deps and exact refs",
+        "receipt": "574/7743686559",
+        "claim_receipt": "574/7743533453",
+        "fixed_slots": 20,
+        "actual_groups": 5,
+        "feedback_events": 20,
+        "new_renders": 0,
+        "quality": "NOT_ASSESSED"
       }
     ]
   },
@@ -1880,6 +1886,19 @@
       "scope": "C03 read-only paired diagnostics and actual ablation; no new candidate",
       "exact_delta": 3,
       "bounded_obligation": "D01 consume actual 5 groups and retained negative"
+    },
+    {
+      "task": 574,
+      "node": "D01",
+      "pr": 586,
+      "receipt": "574/7743686559",
+      "head": "f841ee084d8dbe177ca1d4cd6409aba9e0fc132b",
+      "candidate_head": "cacf3d2bef6495809ef1aa830ccdc6e87e264f81",
+      "prior_head": "cbb7d3ab164325349d68c8f9d7118c7b5c058dc5",
+      "review_policy": "SCOPED_CONTROLLER_ENGINEERING",
+      "scope": "Fixed20 actual delivery and E01 task-local feedback; no canonical adoption or quality claim",
+      "exact_delta": 3,
+      "bounded_obligation": "Z01 scoped handoff"
     }
   ],
   "experience_policy": {
@@ -5980,6 +5999,33 @@
     "max_er_normalized_error": 8.308717769356377e-8,
     "max_active_envelope_delta_db": 7.432731763401534e-9,
     "new_candidates": 0,
+    "quality": "NOT_ASSESSED"
+  },
+  "g_first_d01_delivery": {
+    "state": "ACCEPT_SCOPED_ACTUAL_TECHNICAL_DELIVERY_AND_FEEDBACK",
+    "receipt": "574/7743686559",
+    "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+    "product": "f841ee084d8dbe177ca1d4cd6409aba9e0fc132b",
+    "delivery_blob": "fdca491e3f29d275bac180904a20895e82bfe0c3",
+    "delivery_path": "docs/architecture/v020/v02/r4.8/implementation/D01-DELIVERY-FEEDBACK.json",
+    "actual_job": "job_01M9XBP43200CCMEZ8WCWQ6ACT",
+    "summary": {
+      "fixed_slots": 20,
+      "actual_groups": 5,
+      "feedback_events": 20,
+      "counts": {
+        "RENDERED": 10,
+        "HOLD": 5,
+        "NO_CHANGE": 5
+      },
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    "actual_queries": 3,
+    "negative_checks": 5,
+    "h_objective": "UNFULFILLED",
+    "subjective_status": "UNKNOWN_NOT_RUN",
+    "execution_authority": false,
     "quality": "NOT_ASSESSED"
   }
 }
