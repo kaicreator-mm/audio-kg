@@ -1,0 +1,323 @@
+{
+  "schema": "audio-kg.r48.planning-dag.v1",
+  "status": "PROPOSED_NOT_FROZEN_NOT_NATIVE",
+  "parent_issue": 563,
+  "ads": "4.19.0@933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "base": {
+    "ref": "version/v0.2.0-r4.6",
+    "head": "55a41a040550cf1a63814036a72c55cedf62ca75",
+    "control": "a95c4bf6a3db02c69ebf14f17a69c8f848f4f14b",
+    "r47_receipt": "522/7731062252",
+    "legacy_issues": "524–544 (exact original DAG blob 9b677e99cc54de9597622d3920d90db9d45aadb8; no changes)",
+    "r47_policy_blob": "26d9ba91a6a85ee560108293757c2ffd3679c015",
+    "research_closed": 17,
+    "research_total": 17,
+    "formal_pass": 0,
+    "formal_total": 4
+  },
+  "counts": {
+    "nodes": 15,
+    "base_edges": 21,
+    "research": 12,
+    "formal": 3,
+    "topological_order": [
+      "A00",
+      "A01",
+      "A02",
+      "B01",
+      "B02",
+      "C00",
+      "C01",
+      "C02",
+      "C03",
+      "D01",
+      "E01",
+      "Z01",
+      "Q00",
+      "Q01",
+      "Q02"
+    ],
+    "parallel_waves": [
+      [
+        "A00"
+      ],
+      [
+        "A01",
+        "C00",
+        "E01"
+      ],
+      [
+        "A02",
+        "Q00"
+      ],
+      [
+        "B01",
+        "B02"
+      ],
+      [
+        "C01",
+        "C02"
+      ],
+      [
+        "C03"
+      ],
+      [
+        "D01"
+      ],
+      [
+        "Z01"
+      ],
+      [
+        "Q01"
+      ],
+      [
+        "Q02"
+      ]
+    ]
+  },
+  "nodes": [
+    {
+      "id": "A00",
+      "level": "L1",
+      "title": "历史继承、单控制器迁移与实际入口",
+      "dependencies": [],
+      "acceptance": "继承17项有限交付及Q00–Q03未闭义务，核对现行产品/control、原生依赖、终态claim与能力目录；实测至少一个已有ACU只读调用及实际运行时，冻结新旧准入边界；不重跑无关测试。",
+      "write_scope": "migration/runtime",
+      "executor": "controller+runtime validator",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "handoff_independent_required",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "A01",
+      "level": "L2",
+      "title": "Drive真人参考与固定五首资产",
+      "dependencies": [
+        "A00"
+      ],
+      "acceptance": "选择5个独立歌曲族，源/歌词/录音/派生与生成服务适用权限、角色、hash、原生clock、预算、缺失、MIDI可选；锁定五首分母、候补名单先于结果，未核权不读取PCM或提交Gemini。可留HOLD但不可宣称五首就绪。",
+      "write_scope": "private/roster",
+      "executor": "owner+source custodian",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "A02",
+      "level": "L2",
+      "title": "Gemini对应AI生成及配对",
+      "dependencies": [
+        "A01"
+      ],
+      "acceptance": "对5首逐首生成或有据失败；私有Drive任务包、明确输入许可、每首默认1次生成+至多1次有因重试（另行预算批准），原始G保留，模型/日期/prompt/hash/歌词及实际输出收据，禁止仿冒歌手声线；没有实际G不得称生成成功。",
+      "write_scope": "private/generation",
+      "executor": "Gemini operator",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "B01",
+      "level": "L2",
+      "title": "多尺度差异及对应模式",
+      "dependencies": [
+        "A02"
+      ],
+      "acceptance": "逐首H/G实际观察、歌词/结构/节拍/音高候选、时钟、单调对齐与冲突；SAME_SONG或EXPRESSION_ONLY或UNCOMPARABLE；缺失不推断，保留实际失败。MIDI非必需，语义模型只作建议。 Output exact G source/PCM/stream/clock and observation digest, G-native half-open coverage/unknown intervals, verified local anchors and alignment conflicts; separate H clock; never project uncertain anchors as verified G.",
+      "write_scope": "observation/alignment",
+      "executor": "CPU builder",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "B02",
+      "level": "L2",
+      "title": "缅语发音、声调和保护区",
+      "dependencies": [
+        "A02"
+      ],
+      "acceptance": "实际双端语音/声学证据与母语专家可选诊断；歌词/音节及音素边界、词汇声调与歌唱变化区别；未可靠对齐的发音保护、拒绝改词/声调/未证实辅音；不能把字幕或混合F0当真值。 Output G-native linguistic protection contribution with source/stream/clock and evidence digest, covered/unknown partitions, lexical tone/phoneme/onset and lead/harmony uncertainty; no authority to independently admit a recipe.",
+      "write_scope": "language/protection",
+      "executor": "CPU builder+language consultant",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "C00",
+      "level": "L1",
+      "title": "已有ACU组合入口与选路准入",
+      "dependencies": [
+        "A00"
+      ],
+      "acceptance": "复用R4.7 E10、E01–E09；实现/复用 route registry、typed recipe、预算、dry-run、单/多步保护、取消回滚；受影响测试与至少一条实际可调用非破坏性入口，生成夹具不代表真实媒体资格。真正选中路线分别做exact资格与外部grant。 Provide deterministic reconciliation/footprint/time-map/protection-verifier contract in L2 delta; fail closed on missing or stale observations, influence footprint or time-map. Actual finite technical witness suite: safe eligible edit passes; nominal edit intersects protected/unknown only via window/crossfade footprint refuses; stale/mismatched map refuses; conflicting intentional time-map or sequential composed footprint refuses; localized before/after violation rejects and rolls back. Safe common gain/mix with declared invariant allowed only with actual witness, not universal permission. Tests use generated truth for engineering only; selected real caller must verify actual evidence.",
+      "write_scope": "planner/transport",
+      "executor": "builder",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "C01",
+      "level": "L2",
+      "title": "常规精修基线E",
+      "dependencies": [
+        "B01",
+        "B02",
+        "C00"
+      ],
+      "acceptance": "同G源、预定可用成熟算法、无参考自适应或有限常规处理，固定预算和匹配渲染器；每首E/NO_CHANGE/FAILED/REFUSED；至少一项真实候选，否则HOLD。 Before E recipe, reconcile exact B01/B02 inputs into immutable G-native ProtectionMap; route-specific full influence footprint and any approved map/sequence must pass; actual localized before/after witness per selected candidate and reject/rollback if unknown/out-of-scope, same hard protection as R.",
+      "write_scope": "private/baseline",
+      "executor": "CPU builder",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "C02",
+      "level": "L2",
+      "title": "参考驱动智能精修R",
+      "dependencies": [
+        "B01",
+        "B02",
+        "C00"
+      ],
+      "acceptance": "实际执行reference-guided组合，SAME_SONG局部目标或EXPRESSION_ONLY相对特征，先常用音高/时序/乐句/音色/混音中选有证据者；逐首结果/recipe、匹配预算对照、至少一真实R候选；全部拒绝只能HOLD。 Before R recipe, reconcile exact B01/B02 inputs into same G-native protection contract; assess full influence footprint per stage and composition incl. mapped support and seams; actual localized before/after witness and reject/rollback on unverifiable or violated protection. Numerical F0 equality is not linguistic truth.",
+      "write_scope": "private/refine",
+      "executor": "CPU builder",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "C03",
+      "level": "L2",
+      "title": "实际使用反馈与参数优化",
+      "dependencies": [
+        "C01",
+        "C02"
+      ],
+      "acceptance": "同源E/R/G诊断，选1–3高价值缺口，实际受影响复验、失败归因/消融/回滚；每首最多2个优化候选，默认先一轮；有据NO_CHANGE允许，未运行不得称优化成功。 Every optimization or changed stage/parameter recomputes footprint, map propagation and recipe binding; repeat actual affected localized witnesses against same G and reject/rollback if protections fail, no optimization by relaxing unknown protection. Reuse unchanged evidence only if exact input/route/parameter/map pins still match.",
+      "write_scope": "optimization",
+      "executor": "builder",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "D01",
+      "level": "L2",
+      "title": "首批五首探索对比与实际交付",
+      "dependencies": [
+        "C03"
+      ],
+      "acceptance": "H/G/E/R固定20槽状态及技术保护、匹配响度/渲染/预算对照、整曲/局部探索；主观评分缺失显式未知；至少一组完整实际G/E/R交付，否则研究HOLD；H非同曲不纳入同曲优势统计。 Per fixed 20 slots retain authoritative protection digest, route/stage footprint and actual before/after witness or failure/refusal; no protected-scope or unverifiable candidate counted as successful. Distinguish technical protection from linguistic correctness; preserve H/G comparison eligibility.",
+      "write_scope": "private/delivery",
+      "executor": "controller+DEV listeners",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "E01",
+      "level": "L1",
+      "title": "尝试经验化与能力演进",
+      "dependencies": [
+        "A00"
+      ],
+      "acceptance": "复用既有Task Learning/Golden资产，定义source/route/version/参数/成本/证据/结果/反例和决策适用范围；在历史可追溯证据上回填，未知不猜；真实D01反馈持续写入，不能把E01当唯一经验门。",
+      "write_scope": "experience",
+      "executor": "builder",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "Z01",
+      "level": "L2",
+      "title": "五首收敛与20/100扩展判定",
+      "dependencies": [
+        "D01",
+        "E01"
+      ],
+      "acceptance": "核对真实候选、保护、成本、经验覆盖、失败和遗漏；无真实闭环不得宣布成功；20及100为独立后续批次的go/no-go建议，需实际批准、固定新分母、来源权利和隔离；不虚报处理数量。",
+      "write_scope": "closeout",
+      "executor": "controller",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "controller_evidence_scoped_after_activation",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "Q00",
+      "level": "L3",
+      "title": "前瞻独立评价资格",
+      "dependencies": [
+        "A01"
+      ],
+      "acceptance": "独立保管者锁定新确认集、角色/盲码、母语听者、指标及非劣界、分母、匹配渲染、候选锁定流程；不使用DEV调参，不暴露旧MM16–20；无锁定HOLD。 Independent custodian prospectively seals disjoint song families/source groups and no-overlap DEV rule; fixed denominator, primary endpoint/margin, aggregation/uncertainty, missing/refusal/no-preference and panel/power/effective native competence criteria; pronunciation non-regression hard condition, not offset by preference. H noninferiority SAME_SONG only, EXPRESSION_ONLY separately reported; predeclare strategy/candidate lock procedure and role separation, blind-key custody, no score feedback until decision. No invented numeric margin.",
+      "write_scope": "evaluation/protocol",
+      "executor": "independent custodian",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "independent_required",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "Q01",
+      "level": "L3",
+      "title": "独立确认与真人水平判定",
+      "dependencies": [
+        "Q00",
+        "Z01"
+      ],
+      "acceptance": "实际新独立确认集、策略冻结后生成和处理，消融及H/G/E/R盲评，原始分母、置信区间、保护指标、有效听者门槛；未达或样本不足HOLD，不借五首DEV冒充确认。 Use authorized rendering operator separate from independent custodian/scorers/decision; new confirmation source-specific rights, actual generation, source/clock/observations/reconciled map, exact route/caller/recipe/current external grant and conditional native prerequisites readback, same A01/A02/B01/B02/C00–C02 contracts; fixed DEV-final strategy digest, bounded retries/params predeclared, no reuse old grants or tuning. Custodian seals all H/G/E/R candidate hashes and failures/fixed slot ledger before listener exposure; independent blind key and anonymized matched scoring, no labels/results to builder before decision; no generic evaluator render authorization. No all-DEV rerun.",
+      "write_scope": "evaluation/confirmation",
+      "executor": "independent evaluator",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "independent_required",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    },
+    {
+      "id": "Q02",
+      "level": "L3",
+      "title": "限定采用与历史质量义务",
+      "dependencies": [
+        "Q01"
+      ],
+      "acceptance": "独立裁决真实人类水平声明、适用范围、降级/回滚、旧R4.7 Q00–Q03及R4.5历史义务逐项映射且不自动关闭；未完成继续HOLD，不授予生产资格。 Independent verdict on sealed complete qualified evidence only; explicit HOLD for insufficient sample, noncomparable H claim, rights, unqualified candidates or pronunciation non-regression failure; separate SAME_SONG and EXPRESSION_ONLY, no pooled human-level claim; retain old Q obligations and no production release.",
+      "write_scope": "evaluation/adoption",
+      "executor": "independent reviewer",
+      "execution_state": "PLANNED_NOT_DISPATCHABLE",
+      "review": "independent_required",
+      "experience": "all substantive attempts recorded in existing Task Learning; preserve negatives and costs"
+    }
+  ],
+  "execution": {
+    "canonical_live_dag": "GitHub native blocked_by/blocking, not this JSON; materialize and verify both directions after exact independent design acceptance",
+    "activation": "A00 exclusive migration; no old controller replacement or new source grants by design PR",
+    "conditional_edges": "Before actual selected route, instantiate required source/role, qualified lane, current recipe/caller and source-clock dependencies; independent optional references never global block. Q00 may plan in parallel but must lock new independent set before any exposure; Q01 requires real new confirm execution under frozen strategy.",
+    "failure": "Unknown/refused/failure retained; no success-only denominators. All-refused actual tasks HOLD, not successful refinement. Research process closure separate from actual candidate and formal qualification.",
+    "review": "R4.7 controller scoped L1/L2 evidence policy inherited only after R4.8 activation; independent design/authority and L3 maintained",
+    "budget": "5 DEV initial, 20 then 100 require explicit expansion decision, default one G+one justified retry, E/R one each, <=2 optimization candidates per song, CPU first; external cost/retention approval before operation.",
+    "protection_reconciliation": "Mandatory G-native merged map and full transformed influence footprint, both E/R; exact bindings and actual localized checks/rollback per L2 P1-01.",
+    "formal_confirmation": "Prospective independent protocol, separate authorized renderer and independent custodian/scoring, new per-source gates and immutable complete candidate lock before listener exposure per L2 P1-02."
+  },
+  "design_delta": {
+    "review": "563/7731567036",
+    "product_l1": {
+      "verdict": "ACCEPT_SCOPED_DESIGN",
+      "blob": "6726045e91f86f3eeda22b6801cb9055a0233f5f",
+      "freeze_eligible": true,
+      "actual_freeze": false
+    },
+    "l2": {
+      "status": "TWO_P1_REMEDIATED_PENDING_FOCUSED_REVIEW",
+      "findings": [
+        "P1-01 authoritative G-native protection reconciliation and composition footprint",
+        "P1-02 prospective independent confirmation execution/blind handoff"
+      ]
+    },
+    "topology": "unchanged",
+    "activation": false
+  }
+}
