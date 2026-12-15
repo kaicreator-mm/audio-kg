@@ -77,24 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 571,
-        "node": "C01",
-        "claim": "R48-G2-C01-571-01",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "f703cb6706fd092c38f450a7312179d81fd60639",
-        "task_base": "f703cb6706fd092c38f450a7312179d81fd60639",
-        "scope": "Incremental selected E08/E10 G2 adapter, conventional linked attenuation; first G05 then batch under exact per-arm grants; no H, AI/ML, song recreation or publication",
-        "write_scope": [
-          "G2 selected route adapter/test/experience",
-          "private baseline candidates",
-          "controller selected batch receipts"
-        ],
-        "jit_readback": "job_01M9X801G200FFE198A7SW7TXS EXIT0; #568/#569/#570 closed; owner #563/7741703855"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1446,6 +1429,29 @@
         "stale_rejections": 10,
         "actual_media_reads": 0,
         "actual_render": 0,
+        "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 571,
+        "node": "C01",
+        "claim": "R48-G2-C01-571-01",
+        "generation": 2,
+        "state": "COMPLETED_ACCEPT_SCOPED_ACTUAL_FIVE_E_BASELINES",
+        "base": "f703cb6706fd092c38f450a7312179d81fd60639",
+        "task_base": "f703cb6706fd092c38f450a7312179d81fd60639",
+        "scope": "Incremental selected E08/E10 G2 adapter, conventional linked attenuation; first G05 then batch under exact per-arm grants; no H, AI/ML, song recreation or publication",
+        "write_scope": [
+          "G2 selected route adapter/test/experience",
+          "private baseline candidates",
+          "controller selected batch receipts"
+        ],
+        "jit_readback": "job_01M9X801G200FFE198A7SW7TXS EXIT0; #568/#569/#570 closed; owner #563/7741703855",
+        "receipt": "571/7742420304",
+        "claim_receipt": "571/7741720508",
+        "actual_candidates": 5,
+        "actual_frames": 39068672,
+        "localized_blocks": 598,
+        "artifact_bytes": 312549666,
         "quality": "NOT_ASSESSED"
       }
     ]
@@ -3887,8 +3893,8 @@
         "readback_job": "job_01M9X91RZA00CAV6QGD7Y4N9H4"
       },
       "R48-DEV-01-E": {
-        "state": "IN_FLIGHT",
-        "remaining_candidates": 1,
+        "state": "CONSUMED",
+        "remaining_candidates": 0,
         "expires_unix": 1797353656,
         "recipe_sha256": "85954e437ca9dc0a4a26e2b600a4185b8988e7cd8b809d26955d492a33185818",
         "destination": "/home/cc/private-r48-gfirst/G01-E-v1",
@@ -3948,11 +3954,68 @@
             "controller_ref": "2b29d9211f7e8780845ebf3fbd2929e881e2d5ca"
           },
           "rollback": "ORIGINAL_IMMUTABLE"
-        }
+        },
+        "terminal_receipt": "571/7742420304",
+        "outcome": {
+          "channels": 2,
+          "clock_id": "cea71e371bcf239d7d50bd6f5b67e01138cb7bf9d25873c63dd110e4d69b2eee",
+          "common_scalar_invariant": true,
+          "editable": [],
+          "elapsed_seconds": 44.05845039199994,
+          "energy_delta_db": -3.000000000117013,
+          "execution_authority": false,
+          "footprint": [
+            [
+              0,
+              7956480
+            ]
+          ],
+          "formal_adoption": false,
+          "frames": 7956480,
+          "gain_db": -3,
+          "input_lufs": -11.4,
+          "input_peak": 0.2,
+          "localized_blocks_checked": 122,
+          "matched_control_max_residual": 4.2095147256837606e-8,
+          "output_lufs": -14.4,
+          "output_pcm_sha256": "307bb006555c214459bb91bfc39aa352c6efedacd81c00e18c692fb37c089a89",
+          "output_peak": -2.8,
+          "pcm_sha256": "5122bd4a8d27fbd2d3ab70a503e1492195cb465e3f33f284c900b260ba5c45bf",
+          "protected": [
+            [
+              0,
+              7956480
+            ]
+          ],
+          "protection_map_sha256": "14a70b2a82ba64b1b3ac70bd6791a44697b85c5a6e43e2986c6fd6dfb8c965e8",
+          "quality": "NOT_ASSESSED",
+          "rate": 44100,
+          "recipe_sha256": "85954e437ca9dc0a4a26e2b600a4185b8988e7cd8b809d26955d492a33185818",
+          "run_id": "a697792b6dddf88db253493748b78ce4f528937df9dd0c2c70b62533ee85c659",
+          "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+          "source_sha256": "770dfa83afff6c515b4e773b0a4117be9c58bd62c2d064372af14e5fa67a4879",
+          "state": "COMMITTED_PRIVATE_CANDIDATE",
+          "stereo_correlation_delta": -1.3339329640871256e-12,
+          "wav_sha256": "e078461ebec3aace092673ead64ee9cda9be83ab53cf8c16b639744391aaddba"
+        },
+        "artifact_readback": {
+          "slot": "G01",
+          "status": "PRIVATE_ARTIFACT_READBACK_PASS",
+          "receipt_sha256": "3abdf1552c863f59f1b34cf82ebfa199501ced859d7223dc82ee0d0f69a4b9b9",
+          "wav_sha256": "e078461ebec3aace092673ead64ee9cda9be83ab53cf8c16b639744391aaddba",
+          "pcm_sha256": "307bb006555c214459bb91bfc39aa352c6efedacd81c00e18c692fb37c089a89",
+          "source_sha256": "770dfa83afff6c515b4e773b0a4117be9c58bd62c2d064372af14e5fa67a4879",
+          "frames": 7956480,
+          "bytes": 63651898,
+          "mode": "0700/0600",
+          "run_id": "a697792b6dddf88db253493748b78ce4f528937df9dd0c2c70b62533ee85c659"
+        },
+        "job": "job_01M9X96PDQ00A0NBXMGSJFRC2W",
+        "readback_job": "job_01M9X9AK7400HRWBPFNZ7F6JGA"
       },
       "R48-DEV-02-E": {
-        "state": "IN_FLIGHT",
-        "remaining_candidates": 1,
+        "state": "CONSUMED",
+        "remaining_candidates": 0,
         "expires_unix": 1797353656,
         "recipe_sha256": "0bacfc74ad47426710c66b1f69acd7e5d870af170062cc51cd67fd39589aeca6",
         "destination": "/home/cc/private-r48-gfirst/G02-E-v1",
@@ -4012,11 +4075,68 @@
             "controller_ref": "2b29d9211f7e8780845ebf3fbd2929e881e2d5ca"
           },
           "rollback": "ORIGINAL_IMMUTABLE"
-        }
+        },
+        "terminal_receipt": "571/7742420304",
+        "outcome": {
+          "channels": 2,
+          "clock_id": "2c5b0006469a632b93239d3f3250571c33be8636af6f031d8e99790492b6a5f4",
+          "common_scalar_invariant": true,
+          "editable": [],
+          "elapsed_seconds": 44.236418270000286,
+          "energy_delta_db": -2.9999999999087255,
+          "execution_authority": false,
+          "footprint": [
+            [
+              0,
+              7906304
+            ]
+          ],
+          "formal_adoption": false,
+          "frames": 7906304,
+          "gain_db": -3,
+          "input_lufs": -11.7,
+          "input_peak": -0.08339291275990397,
+          "localized_blocks_checked": 121,
+          "matched_control_max_residual": 4.2095367192018784e-8,
+          "output_lufs": -14.7,
+          "output_pcm_sha256": "87396cfa13fcb56b9e7471ed494813045c94a25c9f2bee76599a3d759b1bcdbf",
+          "output_peak": -3.0833928024345862,
+          "pcm_sha256": "3d5da97f68e61d5f1c1faf302d6fc1386a1ea16cb1aad7af266b4d1aedcabc49",
+          "protected": [
+            [
+              0,
+              7906304
+            ]
+          ],
+          "protection_map_sha256": "eee4a40704fbee15617c021c1022b90e514e40aaad493561f162f89737eae4bf",
+          "quality": "NOT_ASSESSED",
+          "rate": 44100,
+          "recipe_sha256": "0bacfc74ad47426710c66b1f69acd7e5d870af170062cc51cd67fd39589aeca6",
+          "run_id": "67d310a523ab99d794d36722ebb99a682e7e8afe5b9d671c816fc77bca8ba1ee",
+          "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+          "source_sha256": "30978366402524119c7ae3943ddf5335d116f8fe438665d431e16fa37d6176b2",
+          "state": "COMMITTED_PRIVATE_CANDIDATE",
+          "stereo_correlation_delta": 1.5396350860896746e-11,
+          "wav_sha256": "118976d3c4a52529d32bd31379d6b0212d8874fd12e9d6ee8951e17bf8dc108e"
+        },
+        "artifact_readback": {
+          "slot": "G02",
+          "status": "PRIVATE_ARTIFACT_READBACK_PASS",
+          "receipt_sha256": "37487b7da177101539ed2b62bc1b992861211660c56c68dba1e168bac883ad5e",
+          "wav_sha256": "118976d3c4a52529d32bd31379d6b0212d8874fd12e9d6ee8951e17bf8dc108e",
+          "pcm_sha256": "87396cfa13fcb56b9e7471ed494813045c94a25c9f2bee76599a3d759b1bcdbf",
+          "source_sha256": "30978366402524119c7ae3943ddf5335d116f8fe438665d431e16fa37d6176b2",
+          "frames": 7906304,
+          "bytes": 63250490,
+          "mode": "0700/0600",
+          "run_id": "67d310a523ab99d794d36722ebb99a682e7e8afe5b9d671c816fc77bca8ba1ee"
+        },
+        "job": "job_01M9X96PDQ00A0NBXMGSJFRC2W",
+        "readback_job": "job_01M9X9AK7400HRWBPFNZ7F6JGA"
       },
       "R48-DEV-03-E": {
-        "state": "IN_FLIGHT",
-        "remaining_candidates": 1,
+        "state": "CONSUMED",
+        "remaining_candidates": 0,
         "expires_unix": 1797353656,
         "recipe_sha256": "3037ed780332675907a516a725d94031c776534ddf4e80da6fbb33a36df2e7f1",
         "destination": "/home/cc/private-r48-gfirst/G03-E-v1",
@@ -4076,11 +4196,68 @@
             "controller_ref": "2b29d9211f7e8780845ebf3fbd2929e881e2d5ca"
           },
           "rollback": "ORIGINAL_IMMUTABLE"
-        }
+        },
+        "terminal_receipt": "571/7742420304",
+        "outcome": {
+          "channels": 2,
+          "clock_id": "4dd0d85a1e2a7b59751b3f95f32f5722b5b107a21f6c46846a0cbde7564f9603",
+          "common_scalar_invariant": true,
+          "editable": [],
+          "elapsed_seconds": 44.87224511000022,
+          "energy_delta_db": -2.9999999999252225,
+          "execution_authority": false,
+          "footprint": [
+            [
+              0,
+              7922688
+            ]
+          ],
+          "formal_adoption": false,
+          "frames": 7922688,
+          "gain_db": -3,
+          "input_lufs": -11.6,
+          "input_peak": 0.14253583423915767,
+          "localized_blocks_checked": 121,
+          "matched_control_max_residual": 4.209614501426984e-8,
+          "output_lufs": -14.6,
+          "output_pcm_sha256": "2fe46342b8db7642f82c061aaca79be40de6f967367e21d57c9709a0c7537566",
+          "output_peak": -2.857463973262347,
+          "pcm_sha256": "32f3253ee1a0b80689b0b0fc5d162e9478b9ede1f9c818c40d535452ab715bca",
+          "protected": [
+            [
+              0,
+              7922688
+            ]
+          ],
+          "protection_map_sha256": "04cdd3ba39ed454b928646a539e1ecd074526e7bfbe0eb83a38ec0ea229d4b9a",
+          "quality": "NOT_ASSESSED",
+          "rate": 44100,
+          "recipe_sha256": "3037ed780332675907a516a725d94031c776534ddf4e80da6fbb33a36df2e7f1",
+          "run_id": "0247ce997fcab255180ce9f175c1439c5c7411d7b65b2a5ff1e649211efe7ff5",
+          "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+          "source_sha256": "3009233154fa8c148224c3197ef58fc4dca958a7d3b1ce99216732bfcb9501cc",
+          "state": "COMMITTED_PRIVATE_CANDIDATE",
+          "stereo_correlation_delta": 2.089106665437157e-11,
+          "wav_sha256": "c502e954ed27d45d494652713e076d052a2f1bbc2e11af9faf1836066254f7ae"
+        },
+        "artifact_readback": {
+          "slot": "G03",
+          "status": "PRIVATE_ARTIFACT_READBACK_PASS",
+          "receipt_sha256": "49831f12c7b5f8a8322628256d41f6ceeb10711a1814ec7882aba27d9857cfa1",
+          "wav_sha256": "c502e954ed27d45d494652713e076d052a2f1bbc2e11af9faf1836066254f7ae",
+          "pcm_sha256": "2fe46342b8db7642f82c061aaca79be40de6f967367e21d57c9709a0c7537566",
+          "source_sha256": "3009233154fa8c148224c3197ef58fc4dca958a7d3b1ce99216732bfcb9501cc",
+          "frames": 7922688,
+          "bytes": 63381562,
+          "mode": "0700/0600",
+          "run_id": "0247ce997fcab255180ce9f175c1439c5c7411d7b65b2a5ff1e649211efe7ff5"
+        },
+        "job": "job_01M9X96PDQ00A0NBXMGSJFRC2W",
+        "readback_job": "job_01M9X9AK7400HRWBPFNZ7F6JGA"
       },
       "R48-DEV-04-E": {
-        "state": "IN_FLIGHT",
-        "remaining_candidates": 1,
+        "state": "CONSUMED",
+        "remaining_candidates": 0,
         "expires_unix": 1797353656,
         "recipe_sha256": "2c82cf78711292bd6e81d7f6c9cead01bec5138fe041714ad4ee5be214d7c604",
         "destination": "/home/cc/private-r48-gfirst/G04-E-v1",
@@ -4140,7 +4317,64 @@
             "controller_ref": "2b29d9211f7e8780845ebf3fbd2929e881e2d5ca"
           },
           "rollback": "ORIGINAL_IMMUTABLE"
-        }
+        },
+        "terminal_receipt": "571/7742420304",
+        "outcome": {
+          "channels": 2,
+          "clock_id": "735410f8ba2f0163d49de19b64d02cb504c5bba113846e621bea9c782d8abedc",
+          "common_scalar_invariant": true,
+          "editable": [],
+          "elapsed_seconds": 42.02706466900054,
+          "energy_delta_db": -2.9999999999606954,
+          "execution_authority": false,
+          "footprint": [
+            [
+              0,
+              7315456
+            ]
+          ],
+          "formal_adoption": false,
+          "frames": 7315456,
+          "gain_db": -3,
+          "input_lufs": -11.5,
+          "input_peak": 0,
+          "localized_blocks_checked": 112,
+          "matched_control_max_residual": 4.2096725660911716e-8,
+          "output_lufs": -14.5,
+          "output_pcm_sha256": "3c0b5042cad58f7348704434e909d29c1d4026ea19b0e1b9372ecee3e25d107d",
+          "output_peak": -3,
+          "pcm_sha256": "ab0d031ee23cbf6fb6f766c5a4a641cbb4859ae1bf7c38eeb1d4ba2500bdbcb0",
+          "protected": [
+            [
+              0,
+              7315456
+            ]
+          ],
+          "protection_map_sha256": "957309763f53356868da572d14bc10b52fc60179e9a7c2ccce7ee1bb7f306a7c",
+          "quality": "NOT_ASSESSED",
+          "rate": 44100,
+          "recipe_sha256": "2c82cf78711292bd6e81d7f6c9cead01bec5138fe041714ad4ee5be214d7c604",
+          "run_id": "6b59c2c22ac4930ef9465648949acf8b46d5e9290a74b3e96857dad574dbe183",
+          "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+          "source_sha256": "c55030415e84e80aaa85aa88b450736fe4397b0d0d8cff2e36f5ad6eceda620a",
+          "state": "COMMITTED_PRIVATE_CANDIDATE",
+          "stereo_correlation_delta": -1.73794312274822e-12,
+          "wav_sha256": "7bdeb24640dc28c545c0f0fa36e535332592d4e594004dc2fe0da51546fc06df"
+        },
+        "artifact_readback": {
+          "slot": "G04",
+          "status": "PRIVATE_ARTIFACT_READBACK_PASS",
+          "receipt_sha256": "d57eec871c3cc3bdfccd585cb92f6233aec77ff7de9767ef28995a80d78ad0bd",
+          "wav_sha256": "7bdeb24640dc28c545c0f0fa36e535332592d4e594004dc2fe0da51546fc06df",
+          "pcm_sha256": "3c0b5042cad58f7348704434e909d29c1d4026ea19b0e1b9372ecee3e25d107d",
+          "source_sha256": "c55030415e84e80aaa85aa88b450736fe4397b0d0d8cff2e36f5ad6eceda620a",
+          "frames": 7315456,
+          "bytes": 58523706,
+          "mode": "0700/0600",
+          "run_id": "6b59c2c22ac4930ef9465648949acf8b46d5e9290a74b3e96857dad574dbe183"
+        },
+        "job": "job_01M9X96PDQ00A0NBXMGSJFRC2W",
+        "readback_job": "job_01M9X9AK7400HRWBPFNZ7F6JGA"
       }
     },
     "quality": "NOT_ASSESSED",
@@ -4158,5 +4392,311 @@
       "source": "R48-DEV-05",
       "run": "28b451247b3fe902350f004e9ea7406b9cd040ad959d3d707cebb752c9907063"
     }
+  },
+  "g_first_c01_baseline": {
+    "state": "ACCEPT_SCOPED_ACTUAL_FIVE_E_BASELINES",
+    "receipt": "571/7742420304",
+    "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+    "product": "73a32d1e24eab6629501ad971c8d3b41656e39c7",
+    "policy": "FIXED_LINKED_UNIFORM_GAIN_MINUS_3_DB",
+    "results": [
+      {
+        "slot": "G01",
+        "family": "R48-DEV-01",
+        "outcome": {
+          "channels": 2,
+          "clock_id": "cea71e371bcf239d7d50bd6f5b67e01138cb7bf9d25873c63dd110e4d69b2eee",
+          "common_scalar_invariant": true,
+          "editable": [],
+          "elapsed_seconds": 44.05845039199994,
+          "energy_delta_db": -3.000000000117013,
+          "execution_authority": false,
+          "footprint": [
+            [
+              0,
+              7956480
+            ]
+          ],
+          "formal_adoption": false,
+          "frames": 7956480,
+          "gain_db": -3,
+          "input_lufs": -11.4,
+          "input_peak": 0.2,
+          "localized_blocks_checked": 122,
+          "matched_control_max_residual": 4.2095147256837606e-8,
+          "output_lufs": -14.4,
+          "output_pcm_sha256": "307bb006555c214459bb91bfc39aa352c6efedacd81c00e18c692fb37c089a89",
+          "output_peak": -2.8,
+          "pcm_sha256": "5122bd4a8d27fbd2d3ab70a503e1492195cb465e3f33f284c900b260ba5c45bf",
+          "protected": [
+            [
+              0,
+              7956480
+            ]
+          ],
+          "protection_map_sha256": "14a70b2a82ba64b1b3ac70bd6791a44697b85c5a6e43e2986c6fd6dfb8c965e8",
+          "quality": "NOT_ASSESSED",
+          "rate": 44100,
+          "recipe_sha256": "85954e437ca9dc0a4a26e2b600a4185b8988e7cd8b809d26955d492a33185818",
+          "run_id": "a697792b6dddf88db253493748b78ce4f528937df9dd0c2c70b62533ee85c659",
+          "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+          "source_sha256": "770dfa83afff6c515b4e773b0a4117be9c58bd62c2d064372af14e5fa67a4879",
+          "state": "COMMITTED_PRIVATE_CANDIDATE",
+          "stereo_correlation_delta": -1.3339329640871256e-12,
+          "wav_sha256": "e078461ebec3aace092673ead64ee9cda9be83ab53cf8c16b639744391aaddba"
+        },
+        "readback": {
+          "slot": "G01",
+          "status": "PRIVATE_ARTIFACT_READBACK_PASS",
+          "receipt_sha256": "3abdf1552c863f59f1b34cf82ebfa199501ced859d7223dc82ee0d0f69a4b9b9",
+          "wav_sha256": "e078461ebec3aace092673ead64ee9cda9be83ab53cf8c16b639744391aaddba",
+          "pcm_sha256": "307bb006555c214459bb91bfc39aa352c6efedacd81c00e18c692fb37c089a89",
+          "source_sha256": "770dfa83afff6c515b4e773b0a4117be9c58bd62c2d064372af14e5fa67a4879",
+          "frames": 7956480,
+          "bytes": 63651898,
+          "mode": "0700/0600",
+          "run_id": "a697792b6dddf88db253493748b78ce4f528937df9dd0c2c70b62533ee85c659"
+        },
+        "destination": "/home/cc/private-r48-gfirst/G01-E-v1"
+      },
+      {
+        "slot": "G02",
+        "family": "R48-DEV-02",
+        "outcome": {
+          "channels": 2,
+          "clock_id": "2c5b0006469a632b93239d3f3250571c33be8636af6f031d8e99790492b6a5f4",
+          "common_scalar_invariant": true,
+          "editable": [],
+          "elapsed_seconds": 44.236418270000286,
+          "energy_delta_db": -2.9999999999087255,
+          "execution_authority": false,
+          "footprint": [
+            [
+              0,
+              7906304
+            ]
+          ],
+          "formal_adoption": false,
+          "frames": 7906304,
+          "gain_db": -3,
+          "input_lufs": -11.7,
+          "input_peak": -0.08339291275990397,
+          "localized_blocks_checked": 121,
+          "matched_control_max_residual": 4.2095367192018784e-8,
+          "output_lufs": -14.7,
+          "output_pcm_sha256": "87396cfa13fcb56b9e7471ed494813045c94a25c9f2bee76599a3d759b1bcdbf",
+          "output_peak": -3.0833928024345862,
+          "pcm_sha256": "3d5da97f68e61d5f1c1faf302d6fc1386a1ea16cb1aad7af266b4d1aedcabc49",
+          "protected": [
+            [
+              0,
+              7906304
+            ]
+          ],
+          "protection_map_sha256": "eee4a40704fbee15617c021c1022b90e514e40aaad493561f162f89737eae4bf",
+          "quality": "NOT_ASSESSED",
+          "rate": 44100,
+          "recipe_sha256": "0bacfc74ad47426710c66b1f69acd7e5d870af170062cc51cd67fd39589aeca6",
+          "run_id": "67d310a523ab99d794d36722ebb99a682e7e8afe5b9d671c816fc77bca8ba1ee",
+          "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+          "source_sha256": "30978366402524119c7ae3943ddf5335d116f8fe438665d431e16fa37d6176b2",
+          "state": "COMMITTED_PRIVATE_CANDIDATE",
+          "stereo_correlation_delta": 1.5396350860896746e-11,
+          "wav_sha256": "118976d3c4a52529d32bd31379d6b0212d8874fd12e9d6ee8951e17bf8dc108e"
+        },
+        "readback": {
+          "slot": "G02",
+          "status": "PRIVATE_ARTIFACT_READBACK_PASS",
+          "receipt_sha256": "37487b7da177101539ed2b62bc1b992861211660c56c68dba1e168bac883ad5e",
+          "wav_sha256": "118976d3c4a52529d32bd31379d6b0212d8874fd12e9d6ee8951e17bf8dc108e",
+          "pcm_sha256": "87396cfa13fcb56b9e7471ed494813045c94a25c9f2bee76599a3d759b1bcdbf",
+          "source_sha256": "30978366402524119c7ae3943ddf5335d116f8fe438665d431e16fa37d6176b2",
+          "frames": 7906304,
+          "bytes": 63250490,
+          "mode": "0700/0600",
+          "run_id": "67d310a523ab99d794d36722ebb99a682e7e8afe5b9d671c816fc77bca8ba1ee"
+        },
+        "destination": "/home/cc/private-r48-gfirst/G02-E-v1"
+      },
+      {
+        "slot": "G03",
+        "family": "R48-DEV-03",
+        "outcome": {
+          "channels": 2,
+          "clock_id": "4dd0d85a1e2a7b59751b3f95f32f5722b5b107a21f6c46846a0cbde7564f9603",
+          "common_scalar_invariant": true,
+          "editable": [],
+          "elapsed_seconds": 44.87224511000022,
+          "energy_delta_db": -2.9999999999252225,
+          "execution_authority": false,
+          "footprint": [
+            [
+              0,
+              7922688
+            ]
+          ],
+          "formal_adoption": false,
+          "frames": 7922688,
+          "gain_db": -3,
+          "input_lufs": -11.6,
+          "input_peak": 0.14253583423915767,
+          "localized_blocks_checked": 121,
+          "matched_control_max_residual": 4.209614501426984e-8,
+          "output_lufs": -14.6,
+          "output_pcm_sha256": "2fe46342b8db7642f82c061aaca79be40de6f967367e21d57c9709a0c7537566",
+          "output_peak": -2.857463973262347,
+          "pcm_sha256": "32f3253ee1a0b80689b0b0fc5d162e9478b9ede1f9c818c40d535452ab715bca",
+          "protected": [
+            [
+              0,
+              7922688
+            ]
+          ],
+          "protection_map_sha256": "04cdd3ba39ed454b928646a539e1ecd074526e7bfbe0eb83a38ec0ea229d4b9a",
+          "quality": "NOT_ASSESSED",
+          "rate": 44100,
+          "recipe_sha256": "3037ed780332675907a516a725d94031c776534ddf4e80da6fbb33a36df2e7f1",
+          "run_id": "0247ce997fcab255180ce9f175c1439c5c7411d7b65b2a5ff1e649211efe7ff5",
+          "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+          "source_sha256": "3009233154fa8c148224c3197ef58fc4dca958a7d3b1ce99216732bfcb9501cc",
+          "state": "COMMITTED_PRIVATE_CANDIDATE",
+          "stereo_correlation_delta": 2.089106665437157e-11,
+          "wav_sha256": "c502e954ed27d45d494652713e076d052a2f1bbc2e11af9faf1836066254f7ae"
+        },
+        "readback": {
+          "slot": "G03",
+          "status": "PRIVATE_ARTIFACT_READBACK_PASS",
+          "receipt_sha256": "49831f12c7b5f8a8322628256d41f6ceeb10711a1814ec7882aba27d9857cfa1",
+          "wav_sha256": "c502e954ed27d45d494652713e076d052a2f1bbc2e11af9faf1836066254f7ae",
+          "pcm_sha256": "2fe46342b8db7642f82c061aaca79be40de6f967367e21d57c9709a0c7537566",
+          "source_sha256": "3009233154fa8c148224c3197ef58fc4dca958a7d3b1ce99216732bfcb9501cc",
+          "frames": 7922688,
+          "bytes": 63381562,
+          "mode": "0700/0600",
+          "run_id": "0247ce997fcab255180ce9f175c1439c5c7411d7b65b2a5ff1e649211efe7ff5"
+        },
+        "destination": "/home/cc/private-r48-gfirst/G03-E-v1"
+      },
+      {
+        "slot": "G04",
+        "family": "R48-DEV-04",
+        "outcome": {
+          "channels": 2,
+          "clock_id": "735410f8ba2f0163d49de19b64d02cb504c5bba113846e621bea9c782d8abedc",
+          "common_scalar_invariant": true,
+          "editable": [],
+          "elapsed_seconds": 42.02706466900054,
+          "energy_delta_db": -2.9999999999606954,
+          "execution_authority": false,
+          "footprint": [
+            [
+              0,
+              7315456
+            ]
+          ],
+          "formal_adoption": false,
+          "frames": 7315456,
+          "gain_db": -3,
+          "input_lufs": -11.5,
+          "input_peak": 0,
+          "localized_blocks_checked": 112,
+          "matched_control_max_residual": 4.2096725660911716e-8,
+          "output_lufs": -14.5,
+          "output_pcm_sha256": "3c0b5042cad58f7348704434e909d29c1d4026ea19b0e1b9372ecee3e25d107d",
+          "output_peak": -3,
+          "pcm_sha256": "ab0d031ee23cbf6fb6f766c5a4a641cbb4859ae1bf7c38eeb1d4ba2500bdbcb0",
+          "protected": [
+            [
+              0,
+              7315456
+            ]
+          ],
+          "protection_map_sha256": "957309763f53356868da572d14bc10b52fc60179e9a7c2ccce7ee1bb7f306a7c",
+          "quality": "NOT_ASSESSED",
+          "rate": 44100,
+          "recipe_sha256": "2c82cf78711292bd6e81d7f6c9cead01bec5138fe041714ad4ee5be214d7c604",
+          "run_id": "6b59c2c22ac4930ef9465648949acf8b46d5e9290a74b3e96857dad574dbe183",
+          "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+          "source_sha256": "c55030415e84e80aaa85aa88b450736fe4397b0d0d8cff2e36f5ad6eceda620a",
+          "state": "COMMITTED_PRIVATE_CANDIDATE",
+          "stereo_correlation_delta": -1.73794312274822e-12,
+          "wav_sha256": "7bdeb24640dc28c545c0f0fa36e535332592d4e594004dc2fe0da51546fc06df"
+        },
+        "readback": {
+          "slot": "G04",
+          "status": "PRIVATE_ARTIFACT_READBACK_PASS",
+          "receipt_sha256": "d57eec871c3cc3bdfccd585cb92f6233aec77ff7de9767ef28995a80d78ad0bd",
+          "wav_sha256": "7bdeb24640dc28c545c0f0fa36e535332592d4e594004dc2fe0da51546fc06df",
+          "pcm_sha256": "3c0b5042cad58f7348704434e909d29c1d4026ea19b0e1b9372ecee3e25d107d",
+          "source_sha256": "c55030415e84e80aaa85aa88b450736fe4397b0d0d8cff2e36f5ad6eceda620a",
+          "frames": 7315456,
+          "bytes": 58523706,
+          "mode": "0700/0600",
+          "run_id": "6b59c2c22ac4930ef9465648949acf8b46d5e9290a74b3e96857dad574dbe183"
+        },
+        "destination": "/home/cc/private-r48-gfirst/G04-E-v1"
+      },
+      {
+        "slot": "G05",
+        "family": "R48-DEV-05",
+        "outcome": {
+          "channels": 2,
+          "clock_id": "b6cc9ee266193a25b3bc8baef7e1f51322c747d9751ce77391ce0a46873888da",
+          "common_scalar_invariant": true,
+          "editable": [],
+          "elapsed_seconds": 43.200103793999006,
+          "energy_delta_db": -2.9999999998536264,
+          "execution_authority": false,
+          "footprint": [
+            [
+              0,
+              7967744
+            ]
+          ],
+          "formal_adoption": false,
+          "frames": 7967744,
+          "gain_db": -3,
+          "input_lufs": -11.2,
+          "input_peak": 1.638788086092077,
+          "localized_blocks_checked": 122,
+          "matched_control_max_residual": 4.20940965417671e-8,
+          "output_lufs": -14.2,
+          "output_pcm_sha256": "729b80100f9ddb21d371cd0c472d25f78208129ff585ea7b5ee89ac306b9fc19",
+          "output_peak": -1.361211896139796,
+          "pcm_sha256": "9910c5b388812fb52f64e32ae74caf0a393d73e1f09ac414929d3416c374339a",
+          "protected": [
+            [
+              0,
+              7967744
+            ]
+          ],
+          "protection_map_sha256": "5c5e13fc9a85948559c77e7e3cb0fb07c98e33edbcf70fd7f2640a807e5b6fcc",
+          "quality": "NOT_ASSESSED",
+          "rate": 44100,
+          "recipe_sha256": "a908853f5fdd64d5f7820afed7bd6924faccbfb434a236bc8129c29daa569c67",
+          "run_id": "28b451247b3fe902350f004e9ea7406b9cd040ad959d3d707cebb752c9907063",
+          "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+          "source_sha256": "fc6e848551ae3295ccc1bcfb8256d73f60e89e6966d1da3bc464c655b249b45e",
+          "state": "COMMITTED_PRIVATE_CANDIDATE",
+          "stereo_correlation_delta": 5.088263144159555e-12,
+          "wav_sha256": "f357a1d6d44236e15ef463a6bcf54b0845b15b254a90a9d0ffa17aa9fe9c092e"
+        },
+        "readback": {
+          "status": "PRIVATE_ARTIFACT_READBACK_PASS",
+          "receipt_sha256": "968e39a301aff9d311ada6eedcdeb2219e6f38f9ad773066b2c141e7175d8adf",
+          "wav_sha256": "f357a1d6d44236e15ef463a6bcf54b0845b15b254a90a9d0ffa17aa9fe9c092e",
+          "pcm_sha256": "729b80100f9ddb21d371cd0c472d25f78208129ff585ea7b5ee89ac306b9fc19",
+          "source_sha256": "fc6e848551ae3295ccc1bcfb8256d73f60e89e6966d1da3bc464c655b249b45e",
+          "frames": 7967744,
+          "bytes": 63742010,
+          "mode": "0700/0600",
+          "run_id": "28b451247b3fe902350f004e9ea7406b9cd040ad959d3d707cebb752c9907063"
+        },
+        "destination": "/home/cc/private-r48-gfirst/G05-E-v1"
+      }
+    ],
+    "actual_e": 5,
+    "actual_r": 0,
+    "quality": "NOT_ASSESSED"
   }
 }
