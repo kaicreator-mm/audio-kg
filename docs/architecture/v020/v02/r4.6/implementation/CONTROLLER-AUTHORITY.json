@@ -48,7 +48,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 529,
+        "node": "E05",
+        "claim": "R47-G1-E05-529-CLOSE",
+        "state": "CLAIMED",
+        "base": "7eb76b0cc38aac9ffbd1a542e7782a058996570f",
+        "task_base": "0b4ddef6e7356abe344b3c6bc51c0bceb728b8b5",
+        "branch": "task/r46-e05-529-1",
+        "scope": "exact generated phrase dynamics and reference-relative level engineering integration and closure; no real audio edit, grant or replay",
+        "write_scope": [
+          "PR549 exact integration",
+          "integration_receipts",
+          "issue529 closure"
+        ],
+        "jit_readback": "E00 closed, five nonconflicting additions, five inherited dependency pins exact; direct actual 17/17 cumulative and earlier 8/8/JIT logs recovered"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
