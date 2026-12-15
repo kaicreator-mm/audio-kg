@@ -77,24 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 568,
-        "node": "B01",
-        "claim": "R48-G2-B01-568-01",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "f703cb6706fd092c38f450a7312179d81fd60639",
-        "task_base": "f703cb6706fd092c38f450a7312179d81fd60639",
-        "scope": "Read-only conventional deterministic DSP observations on five admitted G test signals; actual source/PCM clock verification, bounded multiscale energy/peak/stereo/periodicity observations, no AI/ML development, no H content, no render or generation",
-        "write_scope": [
-          "issue568 aggregate technical observations and experience",
-          "private transient observation evidence",
-          "control B01 bindings"
-        ],
-        "jit_readback": "A02 closed, reciprocal edges and exact refs job_01M9X5S7AA00ZQ49CTJTKJWBSR EXIT0; A01/02 scope non-ML DSP test media only"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1399,6 +1382,30 @@
         "actual_new_generation": 0,
         "actual_new_decodes": 0,
         "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 568,
+        "node": "B01",
+        "claim": "R48-G2-B01-568-01",
+        "generation": 2,
+        "state": "COMPLETED_ACCEPT_SCOPED_ACTUAL_G_OBSERVATION",
+        "base": "f703cb6706fd092c38f450a7312179d81fd60639",
+        "task_base": "f703cb6706fd092c38f450a7312179d81fd60639",
+        "scope": "Read-only conventional deterministic DSP observations on five admitted G test signals; actual source/PCM clock verification, bounded multiscale energy/peak/stereo/periodicity observations, no AI/ML development, no H content, no render or generation",
+        "write_scope": [
+          "issue568 aggregate technical observations and experience",
+          "private transient observation evidence",
+          "control B01 bindings"
+        ],
+        "jit_readback": "A02 closed, reciprocal edges and exact refs job_01M9X5S7AA00ZQ49CTJTKJWBSR EXIT0; A01/02 scope non-ML DSP test media only",
+        "receipt": "568/7740639006",
+        "claim_receipt": "568/7740529455",
+        "actual_g_observed": 5,
+        "frames": 39068672,
+        "measurement_windows": 9840,
+        "energy_anchors": 32,
+        "verified_vocal_anchors": 0,
+        "quality": "NOT_ASSESSED"
       }
     ]
   },
@@ -2273,5 +2280,768 @@
     ],
     "actual_render_authority": false,
     "new_generation_budget": 0
+  },
+  "g_first_b01_observations": {
+    "state": "ACCEPT_SCOPED_ACTUAL_G_OBSERVATION",
+    "receipt": "568/7740639006",
+    "source_binding": "567/7740447736",
+    "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+    "method": "Native multiscale RMS/peak, stereo correlation, energy-change and envelope periodicity candidates; no verified tempo, pitch, structure or H alignment",
+    "rows": [
+      {
+        "slot": "R48-DEV-01-G",
+        "source": {
+          "role": "G",
+          "source_sha256": "770dfa83afff6c515b4e773b0a4117be9c58bd62c2d064372af14e5fa67a4879",
+          "pcm_sha256": "5122bd4a8d27fbd2d3ab70a503e1492195cb465e3f33f284c900b260ba5c45bf",
+          "stream": "a:0",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7956480,
+          "clock_id": "decffa645504ed33d0f69933ee2677e19e76151048c452057f3a0da342355068"
+        },
+        "technical_clock": "cea71e371bcf239d7d50bd6f5b67e01138cb7bf9d25873c63dd110e4d69b2eee",
+        "observation_sha256": "d10bd2492c0725b71185d0da7598688634ab0b698fc1967bb96fdcd07afbdda6",
+        "protection_sha256": "f2cbec5a29f77b084fe44dcfb99662be2382550df2e221bf0afad5b3fc0d4c98",
+        "local_observation_file_sha256": "3965773a4e8339436c435f32865d0511b669fde05144a7885091c442ef16179f",
+        "technical_coverage": [
+          [
+            0,
+            7956480
+          ]
+        ],
+        "alignment_coverage": [],
+        "verified_alignment_anchors": [],
+        "vocal_unknown": [
+          [
+            0,
+            7956480
+          ]
+        ],
+        "h_comparison": "UNCOMPARABLE",
+        "producer_mode": "EXPRESSION_ONLY",
+        "pitch": "UNKNOWN_FULL_MIX",
+        "lyrics": "UNKNOWN_NOT_READ",
+        "structure": "UNKNOWN_ENERGY_ANCHORS_ONLY",
+        "tempo": "UNKNOWN_ENVELOPE_PERIODICITY_ONLY",
+        "energy_anchors": [
+          [
+            132300,
+            19.7552
+          ],
+          [
+            220500,
+            -12.0242
+          ],
+          [
+            264600,
+            13.2534
+          ],
+          [
+            396900,
+            -6.1765
+          ],
+          [
+            441000,
+            6.259
+          ],
+          [
+            7717500,
+            6.6608
+          ],
+          [
+            7805700,
+            -13.3596
+          ],
+          [
+            7849800,
+            -14.0761
+          ],
+          [
+            7893900,
+            -15.846
+          ],
+          [
+            7938000,
+            -41.0764
+          ]
+        ],
+        "periodicity_candidates": [
+          {
+            "lag_100ms": 12,
+            "correlation": 0.207141,
+            "bpm_proxy": 50
+          },
+          {
+            "lag_100ms": 8,
+            "correlation": 0.200003,
+            "bpm_proxy": 75
+          },
+          {
+            "lag_100ms": 4,
+            "correlation": 0.168561,
+            "bpm_proxy": 150
+          }
+        ],
+        "scales": {
+          "100": {
+            "windows": 1805,
+            "rms_p10_p50_p90": [
+              -22.8398,
+              -14.3702,
+              -11.6395
+            ],
+            "near_silent_windows": 17,
+            "peak_windows_above_zero": 2
+          },
+          "1000": {
+            "windows": 181,
+            "rms_p10_p50_p90": [
+              -20.97,
+              -14.3256,
+              -11.9855
+            ],
+            "near_silent_windows": 2,
+            "peak_windows_above_zero": 2
+          },
+          "10000": {
+            "windows": 19,
+            "rms_p10_p50_p90": [
+              -22.2947,
+              -14.2322,
+              -12.2968
+            ],
+            "near_silent_windows": 1,
+            "peak_windows_above_zero": 2
+          }
+        },
+        "sample_peak_dbfs": 0.17238,
+        "peak_frame": 5975987,
+        "peak_channel": 0,
+        "samples_abs_gt_1": 2,
+        "stereo_corr": 0.71012691,
+        "side_mid_db": -7.708505,
+        "elapsed_s": 2.029,
+        "original_unchanged": true,
+        "protection_contribution": {
+          "role": "B01",
+          "source": {
+            "role": "G",
+            "source_sha256": "770dfa83afff6c515b4e773b0a4117be9c58bd62c2d064372af14e5fa67a4879",
+            "pcm_sha256": "5122bd4a8d27fbd2d3ab70a503e1492195cb465e3f33f284c900b260ba5c45bf",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7956480,
+            "clock_id": "decffa645504ed33d0f69933ee2677e19e76151048c452057f3a0da342355068"
+          },
+          "coverage": [
+            [
+              0,
+              7956480
+            ]
+          ],
+          "eligible": [],
+          "protected": [],
+          "unknown": [
+            [
+              0,
+              7956480
+            ]
+          ]
+        },
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      {
+        "slot": "R48-DEV-02-G",
+        "source": {
+          "role": "G",
+          "source_sha256": "30978366402524119c7ae3943ddf5335d116f8fe438665d431e16fa37d6176b2",
+          "pcm_sha256": "3d5da97f68e61d5f1c1faf302d6fc1386a1ea16cb1aad7af266b4d1aedcabc49",
+          "stream": "a:0",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7906304,
+          "clock_id": "6d6798443cccf0ad0cd9d37bca2ece1be91d5d1ed082e2e9b89875fea2ecb1c9"
+        },
+        "technical_clock": "2c5b0006469a632b93239d3f3250571c33be8636af6f031d8e99790492b6a5f4",
+        "observation_sha256": "0d2b1379d9bee0ffb966c3f9ead92c62ddff893172a29be48da814a641eed070",
+        "protection_sha256": "c821d930f176ae892285e228ecc7299d525680f82e86aafb0c04daf86e70ec29",
+        "local_observation_file_sha256": "208aa29194c655e617b08ed5a8e2d3ae55bdd2e5442088d781c2ce146b47ebd6",
+        "technical_coverage": [
+          [
+            0,
+            7906304
+          ]
+        ],
+        "alignment_coverage": [],
+        "verified_alignment_anchors": [],
+        "vocal_unknown": [
+          [
+            0,
+            7906304
+          ]
+        ],
+        "h_comparison": "UNCOMPARABLE",
+        "producer_mode": "EXPRESSION_ONLY",
+        "pitch": "UNKNOWN_FULL_MIX",
+        "lyrics": "UNKNOWN_NOT_READ",
+        "structure": "UNKNOWN_ENERGY_ANCHORS_ONLY",
+        "tempo": "UNKNOWN_ENVELOPE_PERIODICITY_ONLY",
+        "energy_anchors": [
+          [
+            573300,
+            6.0354
+          ],
+          [
+            2954700,
+            6.0062
+          ],
+          [
+            6570900,
+            -6.2221
+          ],
+          [
+            7761600,
+            -12.3263
+          ],
+          [
+            7805700,
+            -12.6996
+          ],
+          [
+            7849800,
+            -12.4302
+          ],
+          [
+            7893900,
+            -27.5632
+          ]
+        ],
+        "periodicity_candidates": [
+          {
+            "lag_100ms": 9,
+            "correlation": 0.14162,
+            "bpm_proxy": 66.667
+          },
+          {
+            "lag_100ms": 8,
+            "correlation": 0.118744,
+            "bpm_proxy": 75
+          },
+          {
+            "lag_100ms": 6,
+            "correlation": 0.103858,
+            "bpm_proxy": 100
+          }
+        ],
+        "scales": {
+          "100": {
+            "windows": 1793,
+            "rms_p10_p50_p90": [
+              -23.9395,
+              -15.4458,
+              -10.8174
+            ],
+            "near_silent_windows": 14,
+            "peak_windows_above_zero": 0
+          },
+          "1000": {
+            "windows": 180,
+            "rms_p10_p50_p90": [
+              -21.4618,
+              -15.1693,
+              -11.0583
+            ],
+            "near_silent_windows": 2,
+            "peak_windows_above_zero": 0
+          },
+          "10000": {
+            "windows": 18,
+            "rms_p10_p50_p90": [
+              -20.4624,
+              -15.1299,
+              -11.3866
+            ],
+            "near_silent_windows": 0,
+            "peak_windows_above_zero": 0
+          }
+        },
+        "sample_peak_dbfs": -0.135841,
+        "peak_frame": 5786838,
+        "peak_channel": 0,
+        "samples_abs_gt_1": 0,
+        "stereo_corr": 0.76080832,
+        "side_mid_db": -8.669514,
+        "elapsed_s": 2.562,
+        "original_unchanged": true,
+        "protection_contribution": {
+          "role": "B01",
+          "source": {
+            "role": "G",
+            "source_sha256": "30978366402524119c7ae3943ddf5335d116f8fe438665d431e16fa37d6176b2",
+            "pcm_sha256": "3d5da97f68e61d5f1c1faf302d6fc1386a1ea16cb1aad7af266b4d1aedcabc49",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7906304,
+            "clock_id": "6d6798443cccf0ad0cd9d37bca2ece1be91d5d1ed082e2e9b89875fea2ecb1c9"
+          },
+          "coverage": [
+            [
+              0,
+              7906304
+            ]
+          ],
+          "eligible": [],
+          "protected": [],
+          "unknown": [
+            [
+              0,
+              7906304
+            ]
+          ]
+        },
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      {
+        "slot": "R48-DEV-03-G",
+        "source": {
+          "role": "G",
+          "source_sha256": "3009233154fa8c148224c3197ef58fc4dca958a7d3b1ce99216732bfcb9501cc",
+          "pcm_sha256": "32f3253ee1a0b80689b0b0fc5d162e9478b9ede1f9c818c40d535452ab715bca",
+          "stream": "a:0",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7922688,
+          "clock_id": "9a72c6562a9e7a2ec1a180fac7edea9dd8380e9b2c747e84739f02f289571fd8"
+        },
+        "technical_clock": "4dd0d85a1e2a7b59751b3f95f32f5722b5b107a21f6c46846a0cbde7564f9603",
+        "observation_sha256": "bbbca4023e7fafcfad57c7abd6037cd4881887fa39e0dbfca3c33da1c4958bae",
+        "protection_sha256": "51f0c978ebb11b3d143f373240fc69852229c01385c0c75cc3ab3eed08c9bb41",
+        "local_observation_file_sha256": "0fe7113bb9c8ab575a68f8b0ee5d88616ffbaed2f61626ded6942250f5de6d22",
+        "technical_coverage": [
+          [
+            0,
+            7922688
+          ]
+        ],
+        "alignment_coverage": [],
+        "verified_alignment_anchors": [],
+        "vocal_unknown": [
+          [
+            0,
+            7922688
+          ]
+        ],
+        "h_comparison": "UNCOMPARABLE",
+        "producer_mode": "EXPRESSION_ONLY",
+        "pitch": "UNKNOWN_FULL_MIX",
+        "lyrics": "UNKNOWN_NOT_READ",
+        "structure": "UNKNOWN_ENERGY_ANCHORS_ONLY",
+        "tempo": "UNKNOWN_ENVELOPE_PERIODICITY_ONLY",
+        "energy_anchors": [
+          [
+            4983300,
+            6.1368
+          ],
+          [
+            7805700,
+            -41.907
+          ],
+          [
+            7849800,
+            -27.1053
+          ],
+          [
+            7893900,
+            -20.5424
+          ]
+        ],
+        "periodicity_candidates": [
+          {
+            "lag_100ms": 9,
+            "correlation": 0.279456,
+            "bpm_proxy": 66.667
+          },
+          {
+            "lag_100ms": 11,
+            "correlation": 0.272349,
+            "bpm_proxy": 54.545
+          },
+          {
+            "lag_100ms": 13,
+            "correlation": 0.196918,
+            "bpm_proxy": 46.154
+          }
+        ],
+        "scales": {
+          "100": {
+            "windows": 1797,
+            "rms_p10_p50_p90": [
+              -21.045,
+              -14.3421,
+              -11.9524
+            ],
+            "near_silent_windows": 25,
+            "peak_windows_above_zero": 1
+          },
+          "1000": {
+            "windows": 180,
+            "rms_p10_p50_p90": [
+              -19.4526,
+              -14.0224,
+              -12.8129
+            ],
+            "near_silent_windows": 3,
+            "peak_windows_above_zero": 1
+          },
+          "10000": {
+            "windows": 18,
+            "rms_p10_p50_p90": [
+              -17.2606,
+              -13.8931,
+              -12.9984
+            ],
+            "near_silent_windows": 0,
+            "peak_windows_above_zero": 1
+          }
+        },
+        "sample_peak_dbfs": 0.105112,
+        "peak_frame": 5206065,
+        "peak_channel": 1,
+        "samples_abs_gt_1": 1,
+        "stereo_corr": 0.77001551,
+        "side_mid_db": -8.861958,
+        "elapsed_s": 1.849,
+        "original_unchanged": true,
+        "protection_contribution": {
+          "role": "B01",
+          "source": {
+            "role": "G",
+            "source_sha256": "3009233154fa8c148224c3197ef58fc4dca958a7d3b1ce99216732bfcb9501cc",
+            "pcm_sha256": "32f3253ee1a0b80689b0b0fc5d162e9478b9ede1f9c818c40d535452ab715bca",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7922688,
+            "clock_id": "9a72c6562a9e7a2ec1a180fac7edea9dd8380e9b2c747e84739f02f289571fd8"
+          },
+          "coverage": [
+            [
+              0,
+              7922688
+            ]
+          ],
+          "eligible": [],
+          "protected": [],
+          "unknown": [
+            [
+              0,
+              7922688
+            ]
+          ]
+        },
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      {
+        "slot": "R48-DEV-04-G",
+        "source": {
+          "role": "G",
+          "source_sha256": "c55030415e84e80aaa85aa88b450736fe4397b0d0d8cff2e36f5ad6eceda620a",
+          "pcm_sha256": "ab0d031ee23cbf6fb6f766c5a4a641cbb4859ae1bf7c38eeb1d4ba2500bdbcb0",
+          "stream": "a:0",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7315456,
+          "clock_id": "73765385665dd0440c63183f385fe87852d894e2238338853dfaca9f8629d622"
+        },
+        "technical_clock": "735410f8ba2f0163d49de19b64d02cb504c5bba113846e621bea9c782d8abedc",
+        "observation_sha256": "3a533c013a7744c9b3d3f97cc2cde2ce5393ab9eb6d59affb9e836ba6baf0fc2",
+        "protection_sha256": "f1b196eb7c8b99de95c9b799d577df945dac64e0b02b6130480859195bb14b21",
+        "local_observation_file_sha256": "16d0b39b65246b505ffdd07a07baa8439235d0ca9fa11f75f2b819fb1ed4d1d1",
+        "technical_coverage": [
+          [
+            0,
+            7315456
+          ]
+        ],
+        "alignment_coverage": [],
+        "verified_alignment_anchors": [],
+        "vocal_unknown": [
+          [
+            0,
+            7315456
+          ]
+        ],
+        "h_comparison": "UNCOMPARABLE",
+        "producer_mode": "EXPRESSION_ONLY",
+        "pitch": "UNKNOWN_FULL_MIX",
+        "lyrics": "UNKNOWN_NOT_READ",
+        "structure": "UNKNOWN_ENERGY_ANCHORS_ONLY",
+        "tempo": "UNKNOWN_ENVELOPE_PERIODICITY_ONLY",
+        "energy_anchors": [
+          [
+            7100100,
+            -7.3753
+          ],
+          [
+            7144200,
+            -7.6474
+          ],
+          [
+            7188300,
+            -10.3564
+          ],
+          [
+            7232400,
+            -15.9507
+          ],
+          [
+            7276500,
+            -35.3765
+          ]
+        ],
+        "periodicity_candidates": [
+          {
+            "lag_100ms": 8,
+            "correlation": 0.151261,
+            "bpm_proxy": 75
+          },
+          {
+            "lag_100ms": 12,
+            "correlation": 0.115238,
+            "bpm_proxy": 50
+          },
+          {
+            "lag_100ms": 4,
+            "correlation": 0.059099,
+            "bpm_proxy": 150
+          }
+        ],
+        "scales": {
+          "100": {
+            "windows": 1659,
+            "rms_p10_p50_p90": [
+              -19.1138,
+              -14.4909,
+              -11.8478
+            ],
+            "near_silent_windows": 22,
+            "peak_windows_above_zero": 0
+          },
+          "1000": {
+            "windows": 166,
+            "rms_p10_p50_p90": [
+              -18.1296,
+              -14.3257,
+              -12.2725
+            ],
+            "near_silent_windows": 2,
+            "peak_windows_above_zero": 0
+          },
+          "10000": {
+            "windows": 17,
+            "rms_p10_p50_p90": [
+              -17.4627,
+              -14.2699,
+              -12.5458
+            ],
+            "near_silent_windows": 0,
+            "peak_windows_above_zero": 0
+          }
+        },
+        "sample_peak_dbfs": -0.094483,
+        "peak_frame": 5686767,
+        "peak_channel": 1,
+        "samples_abs_gt_1": 0,
+        "stereo_corr": 0.76796362,
+        "side_mid_db": -8.817703,
+        "elapsed_s": 1.49,
+        "original_unchanged": true,
+        "protection_contribution": {
+          "role": "B01",
+          "source": {
+            "role": "G",
+            "source_sha256": "c55030415e84e80aaa85aa88b450736fe4397b0d0d8cff2e36f5ad6eceda620a",
+            "pcm_sha256": "ab0d031ee23cbf6fb6f766c5a4a641cbb4859ae1bf7c38eeb1d4ba2500bdbcb0",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7315456,
+            "clock_id": "73765385665dd0440c63183f385fe87852d894e2238338853dfaca9f8629d622"
+          },
+          "coverage": [
+            [
+              0,
+              7315456
+            ]
+          ],
+          "eligible": [],
+          "protected": [],
+          "unknown": [
+            [
+              0,
+              7315456
+            ]
+          ]
+        },
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      {
+        "slot": "R48-DEV-05-G",
+        "source": {
+          "role": "G",
+          "source_sha256": "fc6e848551ae3295ccc1bcfb8256d73f60e89e6966d1da3bc464c655b249b45e",
+          "pcm_sha256": "9910c5b388812fb52f64e32ae74caf0a393d73e1f09ac414929d3416c374339a",
+          "stream": "a:0",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7967744,
+          "clock_id": "d90f7b2d76171fc86cb85ac81cafdcc8a36e29243d3a9db3bb60f3dc309e9c84"
+        },
+        "technical_clock": "b6cc9ee266193a25b3bc8baef7e1f51322c747d9751ce77391ce0a46873888da",
+        "observation_sha256": "baa498d0a57cdff972ba0f20aa1a1c13e8a224e4d7be5b347169fc0f025644b2",
+        "protection_sha256": "efe108986af2de732f9ee4f1dde103069f06692800bdfc0bba8238575ccee27d",
+        "local_observation_file_sha256": "409ada372a0e3b03b4eb97feece2c2c3a1d1e77763a89e8a786b6a36f7e02820",
+        "technical_coverage": [
+          [
+            0,
+            7967744
+          ]
+        ],
+        "alignment_coverage": [],
+        "verified_alignment_anchors": [],
+        "vocal_unknown": [
+          [
+            0,
+            7967744
+          ]
+        ],
+        "h_comparison": "UNCOMPARABLE",
+        "producer_mode": "EXPRESSION_ONLY",
+        "pitch": "UNKNOWN_FULL_MIX",
+        "lyrics": "UNKNOWN_NOT_READ",
+        "structure": "UNKNOWN_ENERGY_ANCHORS_ONLY",
+        "tempo": "UNKNOWN_ENVELOPE_PERIODICITY_ONLY",
+        "energy_anchors": [
+          [
+            44100,
+            17.6511
+          ],
+          [
+            352800,
+            9.8702
+          ],
+          [
+            7805700,
+            -9.1711
+          ],
+          [
+            7849800,
+            -21.739
+          ],
+          [
+            7893900,
+            -34.4119
+          ],
+          [
+            7938000,
+            -24.5624
+          ]
+        ],
+        "periodicity_candidates": [
+          {
+            "lag_100ms": 5,
+            "correlation": 0.552685,
+            "bpm_proxy": 120
+          },
+          {
+            "lag_100ms": 10,
+            "correlation": 0.497938,
+            "bpm_proxy": 60
+          },
+          {
+            "lag_100ms": 15,
+            "correlation": 0.496541,
+            "bpm_proxy": 40
+          }
+        ],
+        "scales": {
+          "100": {
+            "windows": 1807,
+            "rms_p10_p50_p90": [
+              -18.7124,
+              -14.1958,
+              -12.4261
+            ],
+            "near_silent_windows": 26,
+            "peak_windows_above_zero": 6
+          },
+          "1000": {
+            "windows": 181,
+            "rms_p10_p50_p90": [
+              -16.1713,
+              -14.0866,
+              -13.0892
+            ],
+            "near_silent_windows": 2,
+            "peak_windows_above_zero": 6
+          },
+          "10000": {
+            "windows": 19,
+            "rms_p10_p50_p90": [
+              -17.2942,
+              -14.1436,
+              -13.3759
+            ],
+            "near_silent_windows": 1,
+            "peak_windows_above_zero": 4
+          }
+        },
+        "sample_peak_dbfs": 1.633727,
+        "peak_frame": 664047,
+        "peak_channel": 0,
+        "samples_abs_gt_1": 11,
+        "stereo_corr": 0.79670527,
+        "side_mid_db": -9.46447,
+        "elapsed_s": 1.509,
+        "original_unchanged": true,
+        "protection_contribution": {
+          "role": "B01",
+          "source": {
+            "role": "G",
+            "source_sha256": "fc6e848551ae3295ccc1bcfb8256d73f60e89e6966d1da3bc464c655b249b45e",
+            "pcm_sha256": "9910c5b388812fb52f64e32ae74caf0a393d73e1f09ac414929d3416c374339a",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7967744,
+            "clock_id": "d90f7b2d76171fc86cb85ac81cafdcc8a36e29243d3a9db3bb60f3dc309e9c84"
+          },
+          "coverage": [
+            [
+              0,
+              7967744
+            ]
+          ],
+          "eligible": [],
+          "protected": [],
+          "unknown": [
+            [
+              0,
+              7967744
+            ]
+          ]
+        },
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      }
+    ],
+    "actual_render_authority": false
   }
 }
