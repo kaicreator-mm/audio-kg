@@ -48,22 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 540,
-        "node": "U05",
-        "claim": "R47-G1-U05-540-01",
-        "state": "CLAIMED",
-        "base": "0bcccc3332fa8667a7838c03ce80ee4c8f06a337",
-        "scope": "assemble private recoverable batch index referencing existing MM01/MM02 archived artifacts, read-only verification, no new audio output or transfer/grant/replay",
-        "write_scope": [
-          "private owner-only delivery index on source host",
-          "U05 delivery code/tests and sanitized evidence document",
-          "version integration and terminal receipt"
-        ],
-        "jit_readback": "E10/U00/U02/U04 closed; native 537→540 and 539→540 both directions verified, full graph 21/34 reciprocal acyclic job_01M9WDD6BH00SX6YH1SDHKQ2FB; two immutable consumed grants"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1036,6 +1021,31 @@
         "actual_elapsed_seconds": 4.592,
         "new_render_count": 0,
         "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 540,
+        "node": "U05",
+        "claim": "R47-G1-U05-540-01",
+        "state": "COMPLETED_SCOPED_PRIVATE_BATCH_DELIVERY_INTEGRATED",
+        "base": "0bcccc3332fa8667a7838c03ce80ee4c8f06a337",
+        "scope": "assemble private recoverable batch index referencing existing MM01/MM02 archived artifacts, read-only verification, no new audio output or transfer/grant/replay",
+        "write_scope": [
+          "private owner-only delivery index on source host",
+          "U05 delivery code/tests and sanitized evidence document",
+          "version integration and terminal receipt"
+        ],
+        "jit_readback": "E10/U00/U02/U04 closed; native 537→540 and 539→540 both directions verified, full graph 21/34 reciprocal acyclic job_01M9WDD6BH00SX6YH1SDHKQ2FB; two immutable consumed grants",
+        "receipt": "540/7728814579",
+        "pr": 561,
+        "head": "0c0468e4dd78a5d3a4760dda66825f8271f4c7d7",
+        "tree": "cbaccc8fb8c9906429789905c2920edb3dce973a",
+        "experience_blob": "25c512a62861c2e1ec14492315c3e44bcd74e43e",
+        "index_sha256": "56885fb73be46c60174f0c750b66f290daa68c3965b22a832febb41e2b270c05",
+        "index_bytes": 4118,
+        "actual_selected": 2,
+        "existing_candidates": 2,
+        "new_renders": 0,
+        "quality": "NOT_ASSESSED"
       }
     ]
   },
@@ -1199,6 +1209,25 @@
         "mismatch": 0
       },
       "bounded_obligation": "No change to observer; all vocal intervals protected; generated floor fix only, no formal quality or new render."
+    },
+    {
+      "task": 540,
+      "node": "U05",
+      "pr": 561,
+      "receipt": "540/7728814579",
+      "head": "0c0468e4dd78a5d3a4760dda66825f8271f4c7d7",
+      "tree": "cbaccc8fb8c9906429789905c2920edb3dce973a",
+      "candidate_head": "0f39bc70023662ede924498752fcdd2c108cca6c",
+      "prior_head": "0bcccc3332fa8667a7838c03ce80ee4c8f06a337",
+      "review_policy": "R47_OWNER_APPROVED_CONTROLLER_EVIDENCE",
+      "scope": "private index of two existing actual archived candidates; no new audio or grant",
+      "exact_union": {
+        "before": 5044,
+        "additions": 3,
+        "after": 5047,
+        "mismatch": 0
+      },
+      "bounded_obligation": "No audio backup, formal quality, distribution, new route or grant replay."
     }
   ],
   "experience_policy": {
