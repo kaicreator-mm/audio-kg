@@ -33,6 +33,7 @@ def validate(r,raw):
     require(type(r) is dict and set(r)==set('scope source technical_clock route arm gain_db ceiling_db map_sha256 b01_pin b02_pin budget runtime authority rollback'.split()),'RECIPE_FIELDS')
     require(r['scope']==SCOPE and r['route']==ROUTE and r['arm']=='E','ROUTE_SCOPE')
     s=r['source'];n=source_check(s)
+    run=r['authority']['run_id'];require(type(run) is str and len(run)==64 and all(c in '0123456789abcdef' for c in run),'RUN_ID')
     require(s['rate']==44100 and s['channels']==2 and s['rate']<=n<=300*s['rate'] and 0<len(raw)<=64*1024**2 and sha(raw)==s['source_sha256'],'SOURCE_PIN')
     require(r['gain_db']==-3 and r['ceiling_db']==-1 and r['rollback']=='ORIGINAL_IMMUTABLE','FIXED_BASELINE_POLICY')
     require(r['budget']=={'candidates':1,'max_seconds':120,'gpu_bytes':0},'BUDGET')
@@ -59,6 +60,8 @@ def fetch_live(max_seconds=20):
         rev=get(REPO+'/issues/'+str(v['number'])+'/dependencies/blocking?per_page=100')
         require(len(rev)<100 and 571 in {q['number'] for q in rev},'NATIVE_REVERSE')
     require(get(REPO+'/issues/571')['state']=='open','TASK_NOT_OPEN')
+    adapter=get(REPO+'/contents/pipelines/music-analysis/'+CODE_PATHS['adapter']+'?ref='+p['version'])
+    require(adapter['sha']==code_pins()['adapter'],'CURRENT_ADAPTER_PIN')
     require(refs()==p,'LIVE_REF_DRIFT')
     return dict(p,ledger=json.loads(raw),native_ready=True)
 
@@ -144,9 +147,9 @@ def execute_candidate(source_path,recipe,recipe_sha256,destination,*,cancel=lamb
     start=time.monotonic();dest=pathlib.Path(destination);owned=False
     try:
         require(sha(canon(recipe))==recipe_sha256,'RECIPE_PIN')
-        source=pathlib.Path(source_path);require(source.is_file() and 0<source.stat().st_size<=64*1024**2,'SOURCE_FILE')
+        source=pathlib.Path(source_path);require(source.is_file() and not source.is_symlink() and 0<source.stat().st_size<=64*1024**2,'SOURCE_FILE')
         raw=source.read_bytes();s=validate(recipe,raw)
-        require(dest.parent.is_dir() and not dest.parent.is_symlink() and dest.parent.stat().st_uid==os.getuid() and dest.parent.stat().st_mode & 0o777==0o700 and not dest.exists() and not dest.is_symlink(),'OUTPUT_EXISTS_OR_PARENT')
+        require(dest.is_absolute() and dest.parent.is_dir() and not dest.parent.is_symlink() and dest.parent.stat().st_uid==os.getuid() and dest.parent.stat().st_mode & 0o777==0o700 and not dest.exists() and not dest.is_symlink(),'OUTPUT_EXISTS_OR_PARENT')
         deadline=start+recipe['budget']['max_seconds']
         def live(phase):
             require(not cancel(),'CANCELLED')
@@ -154,6 +157,12 @@ def execute_candidate(source_path,recipe,recipe_sha256,destination,*,cancel=lamb
             require(authorize_live(recipe_sha256,json.loads(canon(recipe)),phase,dest) is True,'EXTERNAL_GRANT')
             require(time.monotonic()<deadline,'TIME_BUDGET')
         live('BEFORE_STAGE')
+        # Durable exclusive local one-shot guard, even on refusal/rollback.
+        lock=dest.parent/('.r48-attempt-'+recipe['authority']['run_id'])
+        with lock.open('xb') as fd:
+            fd.write(canon({'recipe_sha256':recipe_sha256,'destination':str(dest)})+b'\n')
+            fd.flush();os.fsync(fd.fileno())
+        os.chmod(lock,0o600)
         with tempfile.TemporaryDirectory(prefix='.akg-stage-',dir=dest.parent) as td:
             stage=pathlib.Path(td);(stage/'source.audio').write_bytes(raw);(stage/'recipe.json').write_bytes(canon(recipe))
             with (stage/'worker.log').open('wb') as log:
@@ -176,7 +185,7 @@ def execute_candidate(source_path,recipe,recipe_sha256,destination,*,cancel=lamb
             with (dest/'candidate.wav').open('rb') as fd:os.fsync(fd.fileno())
             rate,z=wavfile.read(dest/'candidate.wav')
             require(rate==s['rate'] and z.shape==(s['frames'],2) and z.dtype==np.dtype('<f4') and sha(z.tobytes())==q['output_pcm_sha256'] and sha((dest/'candidate.wav').read_bytes())==q['wav_sha256'],'COMMIT_READBACK')
-            q.update(state='COMMITTED_PRIVATE_CANDIDATE',recipe_sha256=recipe_sha256,scope=recipe['scope'],elapsed_seconds=time.monotonic()-start,formal_adoption=False)
+            q.update(run_id=recipe['authority']['run_id'],state='COMMITTED_PRIVATE_CANDIDATE',recipe_sha256=recipe_sha256,scope=recipe['scope'],elapsed_seconds=time.monotonic()-start,formal_adoption=False)
             with (dest/'.receipt.pending').open('xb') as out:
                 out.write(canon(q)+b'\n');out.flush();os.fsync(out.fileno())
             live('PUBLISH_MARKER')
