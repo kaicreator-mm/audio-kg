@@ -77,24 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 573,
-        "node": "C03",
-        "claim": "R48-G2-C03-573-01",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "ff4d0a4ef4bcd6b96a67585f8debcaf50878fdd1",
-        "task_base": "ff4d0a4ef4bcd6b96a67585f8debcaf50878fdd1",
-        "scope": "Actual read-only paired G/E/R diagnostic and gain ablation, exact private DSP media and consumed outputs, evaluate 1–3 gaps; no new candidate without justified eligible route, recipe and current grant; no H or ML development",
-        "write_scope": [
-          "issue573 actual aggregate diagnostics and experience",
-          "control C03 receipt",
-          "reusable deterministic diagnostic utility if justified"
-        ],
-        "jit_readback": "job_01M9XAK9DS00M2TWFG2SJ8ND1P EXIT0; 571/572 closed, reciprocal dependencies; fixed5 matched triples"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1493,6 +1476,30 @@
         "localized_blocks": 598,
         "artifact_bytes": 312549666,
         "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 573,
+        "node": "C03",
+        "claim": "R48-G2-C03-573-01",
+        "generation": 2,
+        "state": "COMPLETED_ACCEPT_SCOPED_EVIDENCED_NO_CHANGE",
+        "base": "ff4d0a4ef4bcd6b96a67585f8debcaf50878fdd1",
+        "task_base": "ff4d0a4ef4bcd6b96a67585f8debcaf50878fdd1",
+        "scope": "Actual read-only paired G/E/R diagnostic and gain ablation, exact private DSP media and consumed outputs, evaluate 1–3 gaps; no new candidate without justified eligible route, recipe and current grant; no H or ML development",
+        "write_scope": [
+          "issue573 actual aggregate diagnostics and experience",
+          "control C03 receipt",
+          "reusable deterministic diagnostic utility if justified"
+        ],
+        "jit_readback": "job_01M9XAK9DS00M2TWFG2SJ8ND1P EXIT0; 571/572 closed, reciprocal dependencies; fixed5 matched triples",
+        "receipt": "573/7743180802",
+        "claim_receipt": "573/7743074321",
+        "actual_paired_groups": 5,
+        "source_frames": 39068672,
+        "windows": 888,
+        "active_windows": 877,
+        "new_candidates": 0,
+        "quality": "NOT_ASSESSED"
       }
     ]
   },
@@ -1843,6 +1850,19 @@
       "scope": "G2 adaptive R engineering; 6/6 tests, not real candidate",
       "exact_delta": 3,
       "bounded_obligation": "actual G05 R pilot and four remaining terminal receipts"
+    },
+    {
+      "task": 573,
+      "node": "C03",
+      "pr": 585,
+      "receipt": "573/7743180802",
+      "head": "cbb7d3ab164325349d68c8f9d7118c7b5c058dc5",
+      "candidate_head": "5d3782198f0d67d5efef6619fff065022c8c14ce",
+      "prior_head": "ff4d0a4ef4bcd6b96a67585f8debcaf50878fdd1",
+      "review_policy": "OWNER_SELECTED_ROUTE_REUSE_SCOPED_CONTROLLER_ENGINEERING",
+      "scope": "C03 read-only paired diagnostics and actual ablation; no new candidate",
+      "exact_delta": 3,
+      "bounded_obligation": "D01 consume actual 5 groups and retained negative"
     }
   ],
   "experience_policy": {
@@ -5695,6 +5715,254 @@
     "actual_r": 5,
     "actual_e": 5,
     "mean_gain_retained_db": 1.420413798485734,
+    "quality": "NOT_ASSESSED"
+  },
+  "g_first_c03_optimization": {
+    "state": "ACCEPT_SCOPED_EVIDENCED_NO_CHANGE",
+    "receipt": "573/7743180802",
+    "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+    "product": "cbb7d3ab164325349d68c8f9d7118c7b5c058dc5",
+    "actual_job": "job_01M9XAPJX200HDD960Z1S3R6PQ",
+    "rows": [
+      {
+        "slot": "G01",
+        "diagnostic": {
+          "frames": 7956480,
+          "windows": 181,
+          "active_windows": 179,
+          "e_normalized_max_error": 4.2095147256837606e-8,
+          "r_normalized_max_error": 3.501429324259675e-8,
+          "er_normalized_max_error": 7.689066838789671e-8,
+          "envelope_delta_max_db": [
+            4.124368402358414e-9,
+            7.432731763401534e-9
+          ],
+          "source_channel_dc_to_rms_db": [
+            -38.12666246079448,
+            -40.406676385429364
+          ],
+          "source_channel_balance_db": 0.055043632961581046,
+          "source_crest_db": 14.528818801643496,
+          "source_max_adjacent_step": 0.5489174127578735,
+          "endpoint_abs": [
+            3.5602409909074595e-11,
+            0
+          ],
+          "sample_peak_dbfs": [
+            0.17237988011962613,
+            -2.827619830922283,
+            -1.2276198330843473
+          ],
+          "samples_over_unity": [
+            2,
+            0,
+            0
+          ],
+          "scalar_equivalent": true,
+          "quality": "NOT_ASSESSED"
+        },
+        "map_sha256": "14a70b2a82ba64b1b3ac70bd6791a44697b85c5a6e43e2986c6fd6dfb8c965e8",
+        "e_receipt": "3abdf1552c863f59f1b34cf82ebfa199501ced859d7223dc82ee0d0f69a4b9b9",
+        "r_receipt": "5f7721cb2d7c3488f37da0399906a882775dd44460374f1fe5d5d3fb21a6af1a",
+        "e_peak": -2.8,
+        "r_peak": -1.2,
+        "e_gain": -3,
+        "r_gain": -1.4,
+        "elapsed_seconds": 1.3392102959987824
+      },
+      {
+        "slot": "G02",
+        "diagnostic": {
+          "frames": 7906304,
+          "windows": 180,
+          "active_windows": 178,
+          "e_normalized_max_error": 4.2095367192018784e-8,
+          "r_normalized_max_error": 3.389065095227295e-8,
+          "er_normalized_max_error": 7.547389402340343e-8,
+          "envelope_delta_max_db": [
+            3.8511966948817644e-9,
+            4.135007003469582e-9
+          ],
+          "source_channel_dc_to_rms_db": [
+            -39.910640931309295,
+            -42.11993116964052
+          ],
+          "source_channel_balance_db": 0.06910055514427564,
+          "source_crest_db": 14.240937717750805,
+          "source_max_adjacent_step": 0.5642807185649872,
+          "endpoint_abs": [
+            8.522484107320594e-11,
+            1.8049976791001399e-10
+          ],
+          "sample_peak_dbfs": [
+            -0.13584132947141644,
+            -3.135841040927155,
+            -1.2524482548859892
+          ],
+          "samples_over_unity": [
+            0,
+            0,
+            0
+          ],
+          "scalar_equivalent": true,
+          "quality": "NOT_ASSESSED"
+        },
+        "map_sha256": "eee4a40704fbee15617c021c1022b90e514e40aaad493561f162f89737eae4bf",
+        "e_receipt": "37487b7da177101539ed2b62bc1b992861211660c56c68dba1e168bac883ad5e",
+        "r_receipt": "5b52dd53950438b5492574c753b10b59257fe27eb431d7fad41f9fff95f223d7",
+        "e_peak": -3.0833928024345862,
+        "r_peak": -1.1999998083807615,
+        "e_gain": -3,
+        "r_gain": -1.116607087240096,
+        "elapsed_seconds": 1.3057839069988404
+      },
+      {
+        "slot": "G03",
+        "diagnostic": {
+          "frames": 7922688,
+          "windows": 180,
+          "active_windows": 177,
+          "e_normalized_max_error": 4.209614501426984e-8,
+          "r_normalized_max_error": 3.4783641744695615e-8,
+          "er_normalized_max_error": 7.663095968890588e-8,
+          "envelope_delta_max_db": [
+            3.945181958897592e-9,
+            4.309221424136922e-9
+          ],
+          "source_channel_dc_to_rms_db": [
+            -35.259561013087406,
+            -36.9781573751862
+          ],
+          "source_channel_balance_db": 0.1337550110143942,
+          "source_crest_db": 14.45363249184038,
+          "source_max_adjacent_step": 0.5826456099748611,
+          "endpoint_abs": [
+            9.351279472991081e-11,
+            2.241166974226161e-11
+          ],
+          "sample_peak_dbfs": [
+            0.10511181748043857,
+            -2.8948880110785873,
+            -1.2374240048238363
+          ],
+          "samples_over_unity": [
+            1,
+            0,
+            0
+          ],
+          "scalar_equivalent": true,
+          "quality": "NOT_ASSESSED"
+        },
+        "map_sha256": "04cdd3ba39ed454b928646a539e1ecd074526e7bfbe0eb83a38ec0ea229d4b9a",
+        "e_receipt": "49831f12c7b5f8a8322628256d41f6ceeb10711a1814ec7882aba27d9857cfa1",
+        "r_receipt": "9df8dc8190a2dc301cfae344cf132449d6ae003e32c00500e0e94ed7f930650a",
+        "e_peak": -2.857463973262347,
+        "r_peak": -1.2,
+        "e_gain": -3,
+        "r_gain": -1.3425358342391576,
+        "elapsed_seconds": 1.3378787980000197
+      },
+      {
+        "slot": "G04",
+        "diagnostic": {
+          "frames": 7315456,
+          "windows": 166,
+          "active_windows": 164,
+          "e_normalized_max_error": 4.2096725660911716e-8,
+          "r_normalized_max_error": 3.421728400621049e-8,
+          "er_normalized_max_error": 7.55062452562072e-8,
+          "envelope_delta_max_db": [
+            5.175932571432895e-9,
+            4.289400834522894e-9
+          ],
+          "source_channel_dc_to_rms_db": [
+            -39.232521414861885,
+            -42.20097285395332
+          ],
+          "source_channel_balance_db": 0.12943982495840275,
+          "source_crest_db": 14.231825375627258,
+          "source_max_adjacent_step": 0.44711169600486755,
+          "endpoint_abs": [
+            0,
+            0
+          ],
+          "sample_peak_dbfs": [
+            -0.09448326844361823,
+            -3.0944833435402677,
+            -1.2944830735137272
+          ],
+          "samples_over_unity": [
+            0,
+            0,
+            0
+          ],
+          "scalar_equivalent": true,
+          "quality": "NOT_ASSESSED"
+        },
+        "map_sha256": "957309763f53356868da572d14bc10b52fc60179e9a7c2ccce7ee1bb7f306a7c",
+        "e_receipt": "d57eec871c3cc3bdfccd585cb92f6233aec77ff7de9767ef28995a80d78ad0bd",
+        "r_receipt": "924e818dded889a2d9ea92b42de5bac0d91bc8564f15ccce2849fc9429e5d5a6",
+        "e_peak": -3,
+        "r_peak": -1.2,
+        "e_gain": -3,
+        "r_gain": -1.2,
+        "elapsed_seconds": 1.2235600359999808
+      },
+      {
+        "slot": "G05",
+        "diagnostic": {
+          "frames": 7967744,
+          "windows": 181,
+          "active_windows": 179,
+          "e_normalized_max_error": 4.20940965417671e-8,
+          "r_normalized_max_error": 4.132248265786842e-8,
+          "er_normalized_max_error": 8.308717769356377e-8,
+          "envelope_delta_max_db": [
+            4.6044021928537404e-9,
+            3.9164991250117964e-9
+          ],
+          "source_channel_dc_to_rms_db": [
+            -34.683397996929564,
+            -36.8510307315766
+          ],
+          "source_channel_balance_db": -0.03585061190102501,
+          "source_crest_db": 15.970892971597637,
+          "source_max_adjacent_step": 1.358111560344696,
+          "endpoint_abs": [
+            5.543798753393503e-11,
+            0
+          ],
+          "sample_peak_dbfs": [
+            1.6337268790235602,
+            -1.3662731047814805,
+            -1.2050613535798373
+          ],
+          "samples_over_unity": [
+            11,
+            0,
+            0
+          ],
+          "scalar_equivalent": true,
+          "quality": "NOT_ASSESSED"
+        },
+        "map_sha256": "5c5e13fc9a85948559c77e7e3cb0fb07c98e33edbcf70fd7f2640a807e5b6fcc",
+        "e_receipt": "968e39a301aff9d311ada6eedcdeb2219e6f38f9ad773066b2c141e7175d8adf",
+        "r_receipt": "10d8aee2825b6cff175670442d2501e6c72464ba5cf8519015f03008b25fa62f",
+        "e_peak": -1.361211896139796,
+        "r_peak": -1.2,
+        "e_gain": -3,
+        "r_gain": -2.8387880860920767,
+        "elapsed_seconds": 1.3383036839986744
+      }
+    ],
+    "selected_gaps": [
+      "HEADROOM_ALREADY_MET",
+      "LEVEL_MATCHED_SCALAR_EQUIVALENCE_NO_EXPRESSIVE_IMPROVEMENT",
+      "LOCAL_EDITS_UNQUALIFIED_FULL_PROTECTION"
+    ],
+    "max_er_normalized_error": 8.308717769356377e-8,
+    "max_active_envelope_delta_db": 7.432731763401534e-9,
+    "new_candidates": 0,
     "quality": "NOT_ASSESSED"
   }
 }
