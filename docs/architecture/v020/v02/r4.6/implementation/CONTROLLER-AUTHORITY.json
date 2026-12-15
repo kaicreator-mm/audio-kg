@@ -5,8 +5,8 @@
   "generation": 2,
   "owner": "kaicreator-mm",
   "controller": "current continuing R4.8 controller for parent #563; sole project admission controller after independent A00 acceptance and activation",
-  "state": "HANDOFF_RECORDED_PENDING_INDEPENDENT_ACCEPTANCE",
-  "dispatch_enabled": false,
+  "state": "ACTIVE",
+  "dispatch_enabled": true,
   "predecessor": {
     "issue": 522,
     "generation": 1,
@@ -71,8 +71,8 @@
       "rule": "no Audio-KG scheduler identified in bounded prior probes; if discovered, do not admit until reconciled"
     }
   ],
-  "attestation": "I retire generation 1 admission on all known project dispatch paths; no other controller is delegated. Generation 2 recorded but disabled until focused independent A00 acceptance, exact fresh readback, activation and A00 closure. Reviewers/operators have only their scoped roles, no admission authority. This is project coordination, not infrastructure-wide enforcement or cryptographic identity. Old G1-only callers cannot be used as G2 render authority; C00 and each selected route must verify the current authority binding.",
-  "activation_gate": "Independent A00 focused ACCEPT_SCOPED_MIGRATION, fresh exact native graph/product/control readback, explicit generation2 activation and A00 closure before any downstream READY/CLAIMED or external execution. No execution claims now; new media/source/route/recipe/grant gates independent.",
+  "attestation": "G1 retired for new admissions; current continuing R4.8 controller sole G2 admission controller after independent acceptance. No other controller delegated. Downstream dispatch requires A00 closed and current exact JIT reservation. Reviewers/operators only scoped roles; no infrastructure-wide enforcement or cryptographic identity assertion. G1-only callers require current G2 binding verification.",
+  "activation_gate": "Independent A00 ACCEPT_SCOPED_MIGRATION 565/7735787983; explicit G2 activation; A00 closure and current exact JIT reservation/native dependencies before downstream claims. All separate media/route/rights/current grant/recipe gates unchanged.",
   "concurrency": {
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
@@ -1223,12 +1223,15 @@
   "limitations": [
     "No cryptographic conversation identity exposed; logical controller identity bound to project receipts and explicit role.",
     "No assertion of enforcement against arbitrary out-of-protocol external actors; no new route rights or product qualification.",
-    "G2 pending, dispatch disabled. No G2 runtime stress test, no source-host fresh scheduler claim, no actual audio/render qualification. Old selected G1 caller not automatically G2-capable."
+    "G2 activation is project coordination only. No G2 runtime stress test, no source-host fresh scheduler claim, no actual audio/render qualification. Old selected G1 caller not automatically G2-capable."
   ],
   "activation": {
-    "state": "PENDING_INDEPENDENT_ACCEPTANCE",
-    "previous_head": "a95c4bf6a3db02c69ebf14f17a69c8f848f4f14b",
-    "gate": "No downstream dispatch before explicit activation and A00 closure"
+    "state": "ACTIVE_G2",
+    "acceptance": "565/7735787983",
+    "parent_acceptance": "563/7735789338",
+    "previous_head": "513396180460cc89ffbe350338541941faf1b949",
+    "live_ref_readback": "job_01M9WWWRDT0016SYGS7NYWP2P4",
+    "gate": "A00 must be closed and fresh exact current generation task claim reserved before any downstream effects; no media/route authorization by activation"
   },
   "integration_receipts": [
     {
@@ -1699,7 +1702,7 @@
   },
   "execution_revision": {
     "id": "V02-R4.8",
-    "state": "FROZEN_NATIVE_VERIFIED_HANDOFF_PENDING",
+    "state": "ACTIVE_OWNER_APPROVED_FROZEN_R48",
     "product_ref": "version/v0.2.0-r4.6",
     "product_head_at_freeze": "e09282d916fa8eab3f12d5dedf9f2ba5844c2f61",
     "dag_blob": "915420e75d76ef0b03a631a31b160c79a6cc1820",
