@@ -77,7 +77,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 566,
+        "node": "A01",
+        "claim": "R48-G2-A01-566-02",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "f7ea44a63aaafe4c0ed5b3951d70f2a0266f6bb5",
+        "task_base": "f7ea44a63aaafe4c0ed5b3951d70f2a0266f6bb5",
+        "scope": "Fixed five candidate metadata and existing source provenance/rights evidence search; Gemini batch delivery directory metadata only; no raw audio, no lyrics, no holdout, no generation dispatch; keep original denominator",
+        "write_scope": [
+          "issue566 anonymous metadata evidence and experience",
+          "private roster if qualification evidence exists"
+        ],
+        "jit_readback": "A00 closed and reciprocal native edge, exact product/control job_01M9X0VJGS00CE4SJ673YWY866 EXIT0; C00/E01 closed; owner reports generation underway; no verified output yet"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
