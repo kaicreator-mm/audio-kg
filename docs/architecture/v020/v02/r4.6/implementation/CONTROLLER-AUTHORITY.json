@@ -77,23 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 576,
-        "node": "Z01",
-        "claim": "R48-G2-Z01-576-01",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "f841ee084d8dbe177ca1d4cd6409aba9e0fc132b",
-        "task_base": "f841ee084d8dbe177ca1d4cd6409aba9e0fc132b",
-        "scope": "Finite scoped G-only research closeout: exact D01/E01 receipts, all real G/E/R outcomes, protection and budget, attempts and limitations; 20/100 recommendation only, no new grant, no formal quality or release",
-        "write_scope": [
-          "R4.8 closeout record",
-          "control Z01 receipt"
-        ],
-        "jit_readback": "job_01M9XEMP8H0091HVX77DCVKGXZ EXIT0; 565–575 closed; 576–579 open; D01/E01 native reciprocal edges verified"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1539,6 +1523,38 @@
         "feedback_events": 20,
         "new_renders": 0,
         "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 576,
+        "node": "Z01",
+        "claim": "R48-G2-Z01-576-01",
+        "generation": 2,
+        "state": "COMPLETED_ACCEPT_SCOPED_G_ONLY_RESEARCH_CLOSEOUT",
+        "base": "f841ee084d8dbe177ca1d4cd6409aba9e0fc132b",
+        "task_base": "f841ee084d8dbe177ca1d4cd6409aba9e0fc132b",
+        "scope": "Finite scoped G-only research closeout: exact D01/E01 receipts, all real G/E/R outcomes, protection and budget, attempts and limitations; 20/100 recommendation only, no new grant, no formal quality or release",
+        "write_scope": [
+          "R4.8 closeout record",
+          "control Z01 receipt"
+        ],
+        "jit_readback": "job_01M9XEMP8H0091HVX77DCVKGXZ EXIT0; 565–575 closed; 576–579 open; D01/E01 native reciprocal edges verified",
+        "receipt": "576/7745207530",
+        "claim_receipt": "576/7745145601",
+        "fixed_slots": 20,
+        "actual_g": 5,
+        "actual_e": 5,
+        "actual_r": 5,
+        "restricted_h": 5,
+        "actual_complete_groups": 5,
+        "candidate_frames": 78137344,
+        "artifact_bytes": 625099332,
+        "local_protection_checks": 1196,
+        "aggregate_candidate_elapsed_seconds": 445.54563901099755,
+        "max_candidate_elapsed_seconds": 46.48968952599898,
+        "max_normalized_residual": 4.2096725660911716e-8,
+        "feedback_events": 20,
+        "formal_quality": "NOT_ASSESSED",
+        "h_objective": "UNFULFILLED"
       }
     ]
   },
@@ -6043,5 +6059,40 @@
     "subjective_status": "UNKNOWN_NOT_RUN",
     "execution_authority": false,
     "quality": "NOT_ASSESSED"
+  },
+  "g_first_z01_closeout": {
+    "state": "ACCEPT_SCOPED_G_ONLY_RESEARCH_CLOSEOUT",
+    "receipt": "576/7745207530",
+    "product": "f841ee084d8dbe177ca1d4cd6409aba9e0fc132b",
+    "delivery_receipt": "574/7743686559",
+    "delivery_blob": "fdca491e3f29d275bac180904a20895e82bfe0c3",
+    "experience_manifest_blob": "643946442e26a73a82697d6bee673d899c750e6d",
+    "stats": {
+      "fixed_slots": 20,
+      "actual_g": 5,
+      "actual_e": 5,
+      "actual_r": 5,
+      "restricted_h": 5,
+      "actual_complete_groups": 5,
+      "candidate_frames": 78137344,
+      "artifact_bytes": 625099332,
+      "local_protection_checks": 1196,
+      "aggregate_candidate_elapsed_seconds": 445.54563901099755,
+      "max_candidate_elapsed_seconds": 46.48968952599898,
+      "max_normalized_residual": 4.2096725660911716e-8,
+      "feedback_events": 20,
+      "formal_quality": "NOT_ASSESSED",
+      "h_objective": "UNFULFILLED"
+    },
+    "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+    "batch20": "GO_SCOPED_INCREMENTAL_DEV_SEPARATE_BATCH_NO_NEW_RENDER_GRANT",
+    "batch100": "HOLD_PENDING_NONSCALAR_USEFULNESS_AND_DIVERSE_EVIDENCE",
+    "formal_nodes_open": [
+      577,
+      578,
+      579
+    ],
+    "execution_authority": false,
+    "release": false
   }
 }
