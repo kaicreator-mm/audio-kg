@@ -1,0 +1,739 @@
+{
+  "format": "audio-kg-r48-experience-successor/1",
+  "base": "51bf541c49325df0dd4918d0cd23fd69c33b0476",
+  "scope": "TASK_LOCAL_SUCCESSOR_NOT_NEW_CANONICAL_LEDGER",
+  "canonical_exp_count": 44,
+  "legacy_candidate_count": 168,
+  "legacy_rule_count": 34,
+  "legacy_supplement_count": 6,
+  "pins": {
+    "canonical": {
+      "path": "docs/architecture/v020/song-assets/experience.json",
+      "git_blob": "82e1d523373c20a2137b6ab5cd5da69badb500a8"
+    },
+    "baseline": {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/BASELINE.json",
+      "git_blob": "8d8dbf0a625c7bbe102a1d8327d29e9ff5d95760"
+    },
+    "successor": {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/SUCCESSOR.json",
+      "git_blob": "8d574b77edcdcefdb7bd2901d3c223b7c3096f91"
+    },
+    "receipt": {
+      "path": "pipelines/music-analysis/music_algorithms/r44_candidates/experience/USE-RECEIPT.json",
+      "git_blob": "8311efe4e7a45851ffcfbce1407a3b5fd7f12410"
+    },
+    "pitch": {
+      "path": "docs/architecture/v020/v02/r4.6/implementation/E03-EXPERIENCE.md",
+      "git_blob": "e06019338aae662a4d0a2cbe21edfeb5c8e6e43c"
+    },
+    "timing": {
+      "path": "docs/architecture/v020/v02/r4.6/implementation/E06-EXPERIENCE.md",
+      "git_blob": "ffd46fc62ff09d71a72be0fea949d4d579ad1b19"
+    },
+    "dynamics": {
+      "path": "docs/architecture/v020/v02/r4.6/implementation/E05-EXPERIENCE.md",
+      "git_blob": "bab4bb69afa7427c82e1e67fc9d9f91576537e48"
+    },
+    "headroom": {
+      "path": "docs/architecture/v020/v02/r4.6/implementation/E08-EXPERIENCE.md",
+      "git_blob": "bd5102f2c6e4f68f502c2a0bab1e853868a13b2d"
+    },
+    "muse": {
+      "path": "docs/architecture/v020/v02/r4.6/implementation/U01-FIXED-MUSE-DISPOSITION.md",
+      "git_blob": "f34910633e565fe5d8782dc2a5efae78b272ebee"
+    },
+    "protection": {
+      "path": "docs/architecture/v020/v02/r4.8/implementation/C00-DELIVERY.md",
+      "git_blob": "3b2ea3925a8d4c8a8e7d61c9e2a25a9de06ea495"
+    },
+    "design": {
+      "path": "docs/architecture/v020/v02/r4.8/DESIGN-EXPERIENCE.md",
+      "git_blob": "1ba07b3c9de83efd6bcffbf6336572b3a101a861"
+    }
+  },
+  "attempts": [
+    {
+      "id": "R48-HIST-EX09-01",
+      "route": "p05.pchip_gap",
+      "unit": "audio.declick",
+      "source_sha256": "5bce6e1a42443559c6e3cccacb3ab5617de51d564a9ef93a1c86e1c7601a0e13",
+      "implementation_sha256": "bba854d951102fe93d108f3e5d6ee4f6362e653a2e250a7c7b41a7687886c845",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          30123,
+          30139
+        ],
+        "kwargs": {}
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/0"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "mask_verified": true,
+        "model_matches_context": true
+      },
+      "limitations": "Known short gap only; no hidden oscillatory content inference; caller independently supports mask.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-02",
+      "route": "p05.hermite_declick",
+      "unit": "audio.declick",
+      "source_sha256": "5bce6e1a42443559c6e3cccacb3ab5617de51d564a9ef93a1c86e1c7601a0e13",
+      "implementation_sha256": "33b62c6ad0de90c0071847ba68a027659338db4763ae90a8681bc95e1abcdc27",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          [
+            [
+              30123,
+              30139
+            ]
+          ]
+        ],
+        "kwargs": {}
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/1"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "mask_verified": true,
+        "model_matches_context": true
+      },
+      "limitations": "Incorrect spans can harm; no automatic detection or prediction quality guard.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-03",
+      "route": "p04.explicit_gain_automation",
+      "unit": "audio.level.automation",
+      "source_sha256": "f350c2efdc0a1fff214668f93a612856ec96bd811f892109b79ed145763db0f7",
+      "implementation_sha256": "84be0f35792d60572fbd467bfde3cf4e311bf596bfd531ba418a96cc355ac495",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          [
+            0,
+            95999
+          ],
+          [
+            -3,
+            -6
+          ]
+        ],
+        "kwargs": {}
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/2"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {},
+      "limitations": "May amplify unwanted content; output range refusal, not peak certification.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-04",
+      "route": "p05.haar_reference_shrink",
+      "unit": "audio.denoise",
+      "source_sha256": "62298f7e7abfbe3a18ce38f957f25ca32d9f58f51ef25cbc84ecfb4b512af27f",
+      "implementation_sha256": "9dc13dff810637b0cf519eeccc994a11ad22c64db52fec6a62b9c523b589c0b8",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          {
+            "pcm": {
+              "sha256": "a95ca06eb83c9ec2a1afb469ee94b6715bb644735fcfd77b0c0c57af6bbda05b",
+              "frames": 96000,
+              "channels": 1,
+              "sample_peak": 0.14777861535549164
+            }
+          }
+        ],
+        "kwargs": {
+          "strength": 1,
+          "levels": 3
+        }
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/3"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "reference_target_free": true,
+        "reference_compatible": true
+      },
+      "limitations": "Noise reference contamination harms wanted content; shift variant; not speech separation.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-05",
+      "route": "p05.cycle_spun_haar",
+      "unit": "audio.denoise",
+      "source_sha256": "62298f7e7abfbe3a18ce38f957f25ca32d9f58f51ef25cbc84ecfb4b512af27f",
+      "implementation_sha256": "fe2dc9407503e8959c8773843ec1c2120ac4bc5e1dfff38a8aa9b56f826ff0a5",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          {
+            "pcm": {
+              "sha256": "a95ca06eb83c9ec2a1afb469ee94b6715bb644735fcfd77b0c0c57af6bbda05b",
+              "frames": 96000,
+              "channels": 1,
+              "sample_peak": 0.14777861535549164
+            }
+          }
+        ],
+        "kwargs": {
+          "levels": 3,
+          "shifts": 4
+        }
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/4"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "reference_target_free": true,
+        "reference_compatible": true
+      },
+      "limitations": "Contaminated reference, high-frequency loss, added transform cost.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-06",
+      "route": "p05.cycle_spun_haar",
+      "unit": "audio.denoise",
+      "source_sha256": "62298f7e7abfbe3a18ce38f957f25ca32d9f58f51ef25cbc84ecfb4b512af27f",
+      "implementation_sha256": "fe2dc9407503e8959c8773843ec1c2120ac4bc5e1dfff38a8aa9b56f826ff0a5",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          {
+            "pcm": {
+              "sha256": "93f00bb00501797180bf94b1d9545f88b9450e633fbdcac8b3ac5ba0bc612b94",
+              "frames": 96000,
+              "channels": 1,
+              "sample_peak": 0.23412784934043884
+            }
+          }
+        ],
+        "kwargs": {
+          "levels": 3,
+          "shifts": 4
+        }
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/5"
+      },
+      "result": "RENDERED",
+      "negative": "deliberate contaminated reference, diagnostic only",
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "reference_target_free": false,
+        "reference_compatible": false
+      },
+      "limitations": "Contaminated reference, high-frequency loss, added transform cost.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-07",
+      "route": "p03.fractional_delay",
+      "unit": "vocal.timing.edit",
+      "source_sha256": "622e6b4f0241d66e304175ee5821eda408c39335f2615001da0d6d7b0e824f2e",
+      "implementation_sha256": "fa6f39f68f7637be26d37f49fa9b7775d8650ebbedfe821d0e26e03c2028e22b",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          3
+        ],
+        "kwargs": {}
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/6"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "reference_compatible": true,
+        "matched_comparator": true
+      },
+      "limitations": "Fixed-length, zero extension loses edge content; centered sinc pre/post ringing, no lag detection or time-stretch.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-08",
+      "route": "p03.cubic_fractional_delay",
+      "unit": "vocal.timing.edit",
+      "source_sha256": "622e6b4f0241d66e304175ee5821eda408c39335f2615001da0d6d7b0e824f2e",
+      "implementation_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          3
+        ],
+        "kwargs": {}
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/7"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "reference_compatible": true,
+        "matched_comparator": true
+      },
+      "limitations": "18 kHz attenuation 5.26 dB; edge loss; not allpass.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-09",
+      "route": "p03.fractional_delay",
+      "unit": "vocal.timing.edit",
+      "source_sha256": "622e6b4f0241d66e304175ee5821eda408c39335f2615001da0d6d7b0e824f2e",
+      "implementation_sha256": "fa6f39f68f7637be26d37f49fa9b7775d8650ebbedfe821d0e26e03c2028e22b",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          0.5
+        ],
+        "kwargs": {}
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/8"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "reference_compatible": true,
+        "matched_comparator": true
+      },
+      "limitations": "Fixed-length, zero extension loses edge content; centered sinc pre/post ringing, no lag detection or time-stretch.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-10",
+      "route": "p03.cubic_fractional_delay",
+      "unit": "vocal.timing.edit",
+      "source_sha256": "622e6b4f0241d66e304175ee5821eda408c39335f2615001da0d6d7b0e824f2e",
+      "implementation_sha256": "8af39f0e5274791d9f11e9a29c74881df8571d34e34bec2f16452f1881e204fa",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          0.5
+        ],
+        "kwargs": {}
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/9"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "reference_compatible": true,
+        "matched_comparator": true
+      },
+      "limitations": "18 kHz attenuation 5.26 dB; edge loss; not allpass.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-11",
+      "route": "p04.mid_side_width",
+      "unit": "audio.stereo.width",
+      "source_sha256": "e06cd8b67411ed1023360ed9ccd140028b0dd96b5d29a5cda9a9e20f588de65c",
+      "implementation_sha256": "7db2c1f790c34ca38a6c044d13abeb489e17be381a129a87231519c9b8a2d09a",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          0.5
+        ],
+        "kwargs": {}
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/10"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "intent_verified": true,
+        "matched_comparator": true
+      },
+      "limitations": "Anti-phase content removed at width=0; overflow abstains; no perceptual or mono compatibility guarantee.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-EX09-12",
+      "route": "p04.bass_stereo_width",
+      "unit": "audio.stereo.width",
+      "source_sha256": "e06cd8b67411ed1023360ed9ccd140028b0dd96b5d29a5cda9a9e20f588de65c",
+      "implementation_sha256": "9dc13dff810637b0cf519eeccc994a11ad22c64db52fec6a62b9c523b589c0b8",
+      "version": "7fd0b3b04fda9da21a9bff12f16d624217f802cf",
+      "parameters": {
+        "args": [
+          0.5
+        ],
+        "kwargs": {
+          "crossover_hz": 180
+        }
+      },
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "receipt",
+        "selector": "rows/11"
+      },
+      "result": "RENDERED",
+      "negative": null,
+      "scope": "HISTORICAL_GENERATED_ENGINEERING",
+      "facts": {
+        "intent_verified": true,
+        "matched_comparator": true
+      },
+      "limitations": "Wanted antiphase bass lost; centered support and range refusal.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-E03-ENV",
+      "route": "E03_FRACTIONAL_PSOLA",
+      "unit": "vocal.pitch.shift",
+      "source_sha256": null,
+      "implementation_sha256": null,
+      "version": null,
+      "parameters": null,
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "pitch",
+        "selector": "job_01M9QZBAHC00PY1D4ZE3NS797F"
+      },
+      "result": "FAILED",
+      "negative": "Missing NumPy before DSP; no quality result",
+      "scope": "HISTORICAL_ENGINEERING_ATTEMPT",
+      "facts": {},
+      "limitations": "Original receipt scope; missing exact structured fields UNKNOWN, cost if present uses recorded runner/elapsed basis, not comparable.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-E06-JIT",
+      "route": "E06_WSOLA",
+      "unit": "vocal.timing.edit",
+      "source_sha256": null,
+      "implementation_sha256": null,
+      "version": null,
+      "parameters": null,
+      "cost_seconds": null,
+      "evidence": {
+        "asset": "timing",
+        "selector": "job_01M9SHDV98008BAVJ82ZD327F7"
+      },
+      "result": "FAILED",
+      "negative": "Invalid gh -f key; no mutation",
+      "scope": "HISTORICAL_ENGINEERING_ATTEMPT",
+      "facts": {},
+      "limitations": "Original receipt scope; missing exact structured fields UNKNOWN, cost if present uses recorded runner/elapsed basis, not comparable.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-E06-SEAM",
+      "route": "E06_WSOLA",
+      "unit": "vocal.timing.edit",
+      "source_sha256": null,
+      "implementation_sha256": null,
+      "version": null,
+      "parameters": null,
+      "cost_seconds": 0.141,
+      "evidence": {
+        "asset": "timing",
+        "selector": "job_01M9SHGZGZ00Q6CN4HY8GNG1RB"
+      },
+      "result": "FAILED",
+      "negative": "Reversed right fade, OUTSIDE_OR_SEAM",
+      "scope": "HISTORICAL_ENGINEERING_ATTEMPT",
+      "facts": {},
+      "limitations": "Original receipt scope; missing exact structured fields UNKNOWN, cost if present uses recorded runner/elapsed basis, not comparable.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-E06-FIX",
+      "route": "E06_WSOLA",
+      "unit": "vocal.timing.edit",
+      "source_sha256": null,
+      "implementation_sha256": null,
+      "version": null,
+      "parameters": null,
+      "cost_seconds": 0.153,
+      "evidence": {
+        "asset": "timing",
+        "selector": "job_01M9SHJJPY00T7WWW6J6DME0DT"
+      },
+      "result": "PASSED_SCOPED",
+      "negative": null,
+      "scope": "HISTORICAL_ENGINEERING_ATTEMPT",
+      "facts": {},
+      "limitations": "Original receipt scope; missing exact structured fields UNKNOWN, cost if present uses recorded runner/elapsed basis, not comparable.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-C00-INITIAL",
+      "route": "C00_PROTECTION",
+      "unit": "composition.protection",
+      "source_sha256": null,
+      "implementation_sha256": null,
+      "version": null,
+      "parameters": null,
+      "cost_seconds": 0.105,
+      "evidence": {
+        "asset": "protection",
+        "selector": "job_01M9WZ6GSM00HD4KBPF6RF1E9M"
+      },
+      "result": "PASSED_SCOPED",
+      "negative": "Later self-check found fixture tag and callback guards missing",
+      "scope": "HISTORICAL_ENGINEERING_ATTEMPT",
+      "facts": {},
+      "limitations": "Original receipt scope; missing exact structured fields UNKNOWN, cost if present uses recorded runner/elapsed basis, not comparable.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    },
+    {
+      "id": "R48-HIST-C00-FINAL",
+      "route": "C00_PROTECTION",
+      "unit": "composition.protection",
+      "source_sha256": null,
+      "implementation_sha256": null,
+      "version": null,
+      "parameters": null,
+      "cost_seconds": 0.218,
+      "evidence": {
+        "asset": "protection",
+        "selector": "job_01M9WZAJKH00A5WC5Y3ZYXQ7Q6"
+      },
+      "result": "PASSED_SCOPED",
+      "negative": null,
+      "scope": "HISTORICAL_ENGINEERING_ATTEMPT",
+      "facts": {},
+      "limitations": "Original receipt scope; missing exact structured fields UNKNOWN, cost if present uses recorded runner/elapsed basis, not comparable.",
+      "quality": "NOT_ASSESSED",
+      "execution_authority": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "R48-E01-PITCH",
+      "unit": "vocal.pitch.shift",
+      "route": "E03_FRACTIONAL_PSOLA",
+      "evidence": {
+        "asset": "pitch",
+        "selector": null
+      },
+      "required": [
+        "verified_f0",
+        "editable_support",
+        "target_intent"
+      ],
+      "guidance": "Use bounded note-center correction, preserve expressive residual; do not flatten uncertain lexical tone.",
+      "negative": "Generated +/-25/full and +/-40/half fractional PSOLA measured; no natural voice validation. Shared estimators can share errors.",
+      "canonical_refs": [
+        "EXP24"
+      ],
+      "scope": "SCOPED_HISTORICAL_ADVICE",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "R48-E01-TIMING",
+      "unit": "vocal.timing.edit",
+      "route": "E06_WSOLA",
+      "evidence": {
+        "asset": "timing",
+        "selector": null
+      },
+      "required": [
+        "verified_anchors",
+        "editable_support",
+        "target_intent"
+      ],
+      "guidance": "Use explicit bounded anchors and compensate duration; recheck both dry endpoints and core neighbors.",
+      "negative": "Initial right crossfade reversal failed OUTSIDE_OR_SEAM (8/9), corrected 9/9. MM02 pulse ambiguity is not beat or phoneme alignment.",
+      "canonical_refs": [
+        "EXP44"
+      ],
+      "scope": "SCOPED_HISTORICAL_ADVICE",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "R48-E01-DYNAMICS",
+      "unit": "vocal.dynamics",
+      "route": "E05_PHRASE_GAIN",
+      "evidence": {
+        "asset": "dynamics",
+        "selector": null
+      },
+      "required": [
+        "verified_phrase",
+        "editable_support",
+        "target_intent"
+      ],
+      "guidance": "Use explicit sparse bounded gain, neutral endpoints and slew limits; compare identically transformed control.",
+      "negative": "Generated ±3dB cap, 24dB/s slew; no automatic emotion or calibrated listening quality. Refuse missing intent.",
+      "canonical_refs": [
+        "EXP24"
+      ],
+      "scope": "SCOPED_HISTORICAL_ADVICE",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "R48-E01-HEADROOM",
+      "unit": "mix.headroom",
+      "route": "E08_LINKED_UNIFORM_GAIN",
+      "evidence": {
+        "asset": "headroom",
+        "selector": null
+      },
+      "required": [
+        "native_clock",
+        "source_rights",
+        "current_route_grant",
+        "verified_headroom"
+      ],
+      "guidance": "Measure native stereo; consider common scalar only with qualified source-specific permission and verified invariant.",
+      "negative": "MM01/MM02/E08-04 read-only observations refused protected global gain, not universal mix qualification. Existing old grants consumed.",
+      "canonical_refs": [
+        "EXP44"
+      ],
+      "scope": "SCOPED_HISTORICAL_ADVICE",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "R48-E01-MUSE",
+      "unit": "mix.headroom",
+      "route": "E08_LINKED_UNIFORM_GAIN",
+      "evidence": {
+        "asset": "muse",
+        "selector": null
+      },
+      "required": [
+        "native_clock",
+        "source_rights",
+        "current_route_grant"
+      ],
+      "guidance": "Do not force a render when no eligible route exists; retain denominator and NO_ELIGIBLE_ROUTE.",
+      "negative": "Fixed Muse5 inherited actual observations, zero new renders; three no cut needed, two headroom review only.",
+      "canonical_refs": [
+        "EXP40"
+      ],
+      "scope": "SCOPED_HISTORICAL_ADVICE",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "R48-E01-PROTECT",
+      "unit": "composition.protection",
+      "route": "C00_PROTECTION",
+      "evidence": {
+        "asset": "protection",
+        "selector": null
+      },
+      "required": [
+        "verified_footprint",
+        "editable_support",
+        "native_clock"
+      ],
+      "guidance": "Merge protection and unknown intervals in G-native clock, recheck original-coordinate footprint at each stage and final output.",
+      "negative": "Generated-only 14/14; nonidentity routes and actual DSP support remain unqualified; forged fixture tag and callback failure guarded.",
+      "canonical_refs": [
+        "EXP44"
+      ],
+      "scope": "SCOPED_HISTORICAL_ADVICE",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    },
+    {
+      "id": "R48-E01-ADMISSION",
+      "unit": "source.admission",
+      "route": "DRIVE_METADATA",
+      "evidence": {
+        "asset": "design",
+        "selector": null
+      },
+      "required": [
+        "source_rights",
+        "human_provenance",
+        "native_clock"
+      ],
+      "guidance": "Distinguish metadata identity from byte/clock verification and file ownership from recording/lyrics/generation permission.",
+      "negative": "Design explicitly requires source-specific qualification; no rights or generation authority from a prompt.",
+      "canonical_refs": [
+        "EXP44"
+      ],
+      "scope": "SCOPED_HISTORICAL_ADVICE",
+      "execution_authority": false,
+      "quality": "NOT_ASSESSED"
+    }
+  ],
+  "feedback_policy": {
+    "mode": "PREVIEW_ONLY",
+    "source": "D01 actual fixed-slot receipts",
+    "no_global_gate": true,
+    "unknown": null,
+    "automatic_adoption": false
+  },
+  "execution_authority": false,
+  "quality": "NOT_ASSESSED"
+}
