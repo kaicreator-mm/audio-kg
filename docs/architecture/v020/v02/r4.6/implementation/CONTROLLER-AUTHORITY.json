@@ -77,7 +77,23 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 576,
+        "node": "Z01",
+        "claim": "R48-G2-Z01-576-01",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "f841ee084d8dbe177ca1d4cd6409aba9e0fc132b",
+        "task_base": "f841ee084d8dbe177ca1d4cd6409aba9e0fc132b",
+        "scope": "Finite scoped G-only research closeout: exact D01/E01 receipts, all real G/E/R outcomes, protection and budget, attempts and limitations; 20/100 recommendation only, no new grant, no formal quality or release",
+        "write_scope": [
+          "R4.8 closeout record",
+          "control Z01 receipt"
+        ],
+        "jit_readback": "job_01M9XEMP8H0091HVX77DCVKGXZ EXIT0; 565–575 closed; 576–579 open; D01/E01 native reciprocal edges verified"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
