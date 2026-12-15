@@ -48,7 +48,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 537,
+        "node": "U02",
+        "claim": "R47-G1-U02-537-CLOSE",
+        "state": "CLAIMED",
+        "base": "8037461fb119c5e0a00d908b2d8a35f2dd3f94d9",
+        "task_base": "e88639964339ac5c6fb9b74f23e4dc9cd17bdede",
+        "branch": "research/r46-u02-residual-harmonic-risk",
+        "scope": "exact observer integration and finite actual batch closure; no new audio side effect, grant or replay",
+        "write_scope": [
+          "PR557 test import correction",
+          "U02 cumulative delivery document",
+          "exact version integration and terminal receipt"
+        ],
+        "jit_readback": "535,525,534,532 closed; two archived consumed grants; 3 new paths no overlap; existing real results and direct historical jobs recovered, local package import correction 14/14"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
