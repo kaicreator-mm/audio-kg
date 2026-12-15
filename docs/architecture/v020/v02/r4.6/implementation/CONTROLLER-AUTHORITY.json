@@ -77,23 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 569,
-        "node": "B02",
-        "claim": "R48-G2-B02-569-01",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "f703cb6706fd092c38f450a7312179d81fd60639",
-        "task_base": "f703cb6706fd092c38f450a7312179d81fd60639",
-        "scope": "Conservative G-native linguistic uncertainty/protection contribution from verified B01 non-ML DSP observations and A01/02 receipts; actual C00 reconciliation of five bound maps; no H, lyrics, AI/ML development, renders or new grants",
-        "write_scope": [
-          "issue569 protection evidence and experience",
-          "control B02 and reconciled map bindings"
-        ],
-        "jit_readback": "A02 closed, B01 closed, reciprocal native edges and exact refs job_01M9X6K2ND00ZGFZ8WN5EDBGFJ EXIT0; G-only deterministic DSP scope"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1421,6 +1405,30 @@
         "measurement_windows": 9840,
         "energy_anchors": 32,
         "verified_vocal_anchors": 0,
+        "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 569,
+        "node": "B02",
+        "claim": "R48-G2-B02-569-01",
+        "generation": 2,
+        "state": "COMPLETED_ACCEPT_SCOPED_CONSERVATIVE_PROTECTION",
+        "base": "f703cb6706fd092c38f450a7312179d81fd60639",
+        "task_base": "f703cb6706fd092c38f450a7312179d81fd60639",
+        "scope": "Conservative G-native linguistic uncertainty/protection contribution from verified B01 non-ML DSP observations and A01/02 receipts; actual C00 reconciliation of five bound maps; no H, lyrics, AI/ML development, renders or new grants",
+        "write_scope": [
+          "issue569 protection evidence and experience",
+          "control B02 and reconciled map bindings"
+        ],
+        "jit_readback": "A02 closed, B01 closed, reciprocal native edges and exact refs job_01M9X6K2ND00ZGFZ8WN5EDBGFJ EXIT0; G-only deterministic DSP scope",
+        "receipt": "569/7740998181",
+        "claim_receipt": "569/7740965471",
+        "actual_maps": 5,
+        "protected_frames": 39068672,
+        "editable_frames": 0,
+        "stale_rejections": 10,
+        "actual_media_reads": 0,
+        "actual_render": 0,
         "quality": "NOT_ASSESSED"
       }
     ]
@@ -3059,5 +3067,626 @@
       }
     ],
     "actual_render_authority": false
+  },
+  "g_first_b02_protection": {
+    "state": "ACCEPT_SCOPED_CONSERVATIVE_PROTECTION",
+    "receipt": "569/7740998181",
+    "b01_receipt": "568/7740639006",
+    "scope": "PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY",
+    "actual_reconciliation_job": "job_01M9X6MRPR00J2J8C2E7E2DRDM",
+    "rows": [
+      {
+        "slot": "R48-DEV-01-G",
+        "technical_clock": "cea71e371bcf239d7d50bd6f5b67e01138cb7bf9d25873c63dd110e4d69b2eee",
+        "source": {
+          "role": "G",
+          "source_sha256": "770dfa83afff6c515b4e773b0a4117be9c58bd62c2d064372af14e5fa67a4879",
+          "pcm_sha256": "5122bd4a8d27fbd2d3ab70a503e1492195cb465e3f33f284c900b260ba5c45bf",
+          "stream": "a:0",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7956480,
+          "clock_id": "decffa645504ed33d0f69933ee2677e19e76151048c452057f3a0da342355068"
+        },
+        "b01_pin": "f2cbec5a29f77b084fe44dcfb99662be2382550df2e221bf0afad5b3fc0d4c98",
+        "b02_pin": "57faa4e19f161761aa7a609ffba16aba4d748d5df956dbf3ad74439f46123f37",
+        "map_sha256": "14a70b2a82ba64b1b3ac70bd6791a44697b85c5a6e43e2986c6fd6dfb8c965e8",
+        "protection_contribution": {
+          "role": "B02",
+          "source": {
+            "role": "G",
+            "source_sha256": "770dfa83afff6c515b4e773b0a4117be9c58bd62c2d064372af14e5fa67a4879",
+            "pcm_sha256": "5122bd4a8d27fbd2d3ab70a503e1492195cb465e3f33f284c900b260ba5c45bf",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7956480,
+            "clock_id": "decffa645504ed33d0f69933ee2677e19e76151048c452057f3a0da342355068"
+          },
+          "coverage": [],
+          "eligible": [],
+          "protected": [
+            {
+              "range": [
+                0,
+                7956480
+              ],
+              "reason": "PHONEME_AND_LEXICAL_TONE_UNVERIFIED"
+            },
+            {
+              "range": [
+                0,
+                7956480
+              ],
+              "reason": "ONSET_RELEASE_AND_LEAD_HARMONY_UNVERIFIED"
+            }
+          ],
+          "unknown": [
+            [
+              0,
+              7956480
+            ]
+          ]
+        },
+        "reconciled": {
+          "policy": "r48-g-native-protection/1",
+          "source": {
+            "role": "G",
+            "source_sha256": "770dfa83afff6c515b4e773b0a4117be9c58bd62c2d064372af14e5fa67a4879",
+            "pcm_sha256": "5122bd4a8d27fbd2d3ab70a503e1492195cb465e3f33f284c900b260ba5c45bf",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7956480,
+            "clock_id": "decffa645504ed33d0f69933ee2677e19e76151048c452057f3a0da342355068"
+          },
+          "b01_pin": "f2cbec5a29f77b084fe44dcfb99662be2382550df2e221bf0afad5b3fc0d4c98",
+          "b02_pin": "57faa4e19f161761aa7a609ffba16aba4d748d5df956dbf3ad74439f46123f37",
+          "protected": [
+            [
+              0,
+              7956480
+            ]
+          ],
+          "editable": [],
+          "reasons": [
+            {
+              "role": "B01",
+              "range": [
+                0,
+                7956480
+              ],
+              "reason": "UNKNOWN"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7956480
+              ],
+              "reason": "ONSET_RELEASE_AND_LEAD_HARMONY_UNVERIFIED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7956480
+              ],
+              "reason": "PHONEME_AND_LEXICAL_TONE_UNVERIFIED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7956480
+              ],
+              "reason": "UNCOVERED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7956480
+              ],
+              "reason": "UNKNOWN"
+            }
+          ],
+          "map_sha256": "14a70b2a82ba64b1b3ac70bd6791a44697b85c5a6e43e2986c6fd6dfb8c965e8"
+        },
+        "linguistic_coverage": "UNKNOWN_FULL_MIX",
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      {
+        "slot": "R48-DEV-02-G",
+        "technical_clock": "2c5b0006469a632b93239d3f3250571c33be8636af6f031d8e99790492b6a5f4",
+        "source": {
+          "role": "G",
+          "source_sha256": "30978366402524119c7ae3943ddf5335d116f8fe438665d431e16fa37d6176b2",
+          "pcm_sha256": "3d5da97f68e61d5f1c1faf302d6fc1386a1ea16cb1aad7af266b4d1aedcabc49",
+          "stream": "a:0",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7906304,
+          "clock_id": "6d6798443cccf0ad0cd9d37bca2ece1be91d5d1ed082e2e9b89875fea2ecb1c9"
+        },
+        "b01_pin": "c821d930f176ae892285e228ecc7299d525680f82e86aafb0c04daf86e70ec29",
+        "b02_pin": "d0091578e6683d016292f9f90e538a0d6b2de9879934ad038b9d996d0c719868",
+        "map_sha256": "eee4a40704fbee15617c021c1022b90e514e40aaad493561f162f89737eae4bf",
+        "protection_contribution": {
+          "role": "B02",
+          "source": {
+            "role": "G",
+            "source_sha256": "30978366402524119c7ae3943ddf5335d116f8fe438665d431e16fa37d6176b2",
+            "pcm_sha256": "3d5da97f68e61d5f1c1faf302d6fc1386a1ea16cb1aad7af266b4d1aedcabc49",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7906304,
+            "clock_id": "6d6798443cccf0ad0cd9d37bca2ece1be91d5d1ed082e2e9b89875fea2ecb1c9"
+          },
+          "coverage": [],
+          "eligible": [],
+          "protected": [
+            {
+              "range": [
+                0,
+                7906304
+              ],
+              "reason": "PHONEME_AND_LEXICAL_TONE_UNVERIFIED"
+            },
+            {
+              "range": [
+                0,
+                7906304
+              ],
+              "reason": "ONSET_RELEASE_AND_LEAD_HARMONY_UNVERIFIED"
+            }
+          ],
+          "unknown": [
+            [
+              0,
+              7906304
+            ]
+          ]
+        },
+        "reconciled": {
+          "policy": "r48-g-native-protection/1",
+          "source": {
+            "role": "G",
+            "source_sha256": "30978366402524119c7ae3943ddf5335d116f8fe438665d431e16fa37d6176b2",
+            "pcm_sha256": "3d5da97f68e61d5f1c1faf302d6fc1386a1ea16cb1aad7af266b4d1aedcabc49",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7906304,
+            "clock_id": "6d6798443cccf0ad0cd9d37bca2ece1be91d5d1ed082e2e9b89875fea2ecb1c9"
+          },
+          "b01_pin": "c821d930f176ae892285e228ecc7299d525680f82e86aafb0c04daf86e70ec29",
+          "b02_pin": "d0091578e6683d016292f9f90e538a0d6b2de9879934ad038b9d996d0c719868",
+          "protected": [
+            [
+              0,
+              7906304
+            ]
+          ],
+          "editable": [],
+          "reasons": [
+            {
+              "role": "B01",
+              "range": [
+                0,
+                7906304
+              ],
+              "reason": "UNKNOWN"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7906304
+              ],
+              "reason": "ONSET_RELEASE_AND_LEAD_HARMONY_UNVERIFIED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7906304
+              ],
+              "reason": "PHONEME_AND_LEXICAL_TONE_UNVERIFIED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7906304
+              ],
+              "reason": "UNCOVERED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7906304
+              ],
+              "reason": "UNKNOWN"
+            }
+          ],
+          "map_sha256": "eee4a40704fbee15617c021c1022b90e514e40aaad493561f162f89737eae4bf"
+        },
+        "linguistic_coverage": "UNKNOWN_FULL_MIX",
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      {
+        "slot": "R48-DEV-03-G",
+        "technical_clock": "4dd0d85a1e2a7b59751b3f95f32f5722b5b107a21f6c46846a0cbde7564f9603",
+        "source": {
+          "role": "G",
+          "source_sha256": "3009233154fa8c148224c3197ef58fc4dca958a7d3b1ce99216732bfcb9501cc",
+          "pcm_sha256": "32f3253ee1a0b80689b0b0fc5d162e9478b9ede1f9c818c40d535452ab715bca",
+          "stream": "a:0",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7922688,
+          "clock_id": "9a72c6562a9e7a2ec1a180fac7edea9dd8380e9b2c747e84739f02f289571fd8"
+        },
+        "b01_pin": "51f0c978ebb11b3d143f373240fc69852229c01385c0c75cc3ab3eed08c9bb41",
+        "b02_pin": "7e7c0ab141bea0cffa35c46562e4886b8658ab5a2e656f87b8532633bfdd0325",
+        "map_sha256": "04cdd3ba39ed454b928646a539e1ecd074526e7bfbe0eb83a38ec0ea229d4b9a",
+        "protection_contribution": {
+          "role": "B02",
+          "source": {
+            "role": "G",
+            "source_sha256": "3009233154fa8c148224c3197ef58fc4dca958a7d3b1ce99216732bfcb9501cc",
+            "pcm_sha256": "32f3253ee1a0b80689b0b0fc5d162e9478b9ede1f9c818c40d535452ab715bca",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7922688,
+            "clock_id": "9a72c6562a9e7a2ec1a180fac7edea9dd8380e9b2c747e84739f02f289571fd8"
+          },
+          "coverage": [],
+          "eligible": [],
+          "protected": [
+            {
+              "range": [
+                0,
+                7922688
+              ],
+              "reason": "PHONEME_AND_LEXICAL_TONE_UNVERIFIED"
+            },
+            {
+              "range": [
+                0,
+                7922688
+              ],
+              "reason": "ONSET_RELEASE_AND_LEAD_HARMONY_UNVERIFIED"
+            }
+          ],
+          "unknown": [
+            [
+              0,
+              7922688
+            ]
+          ]
+        },
+        "reconciled": {
+          "policy": "r48-g-native-protection/1",
+          "source": {
+            "role": "G",
+            "source_sha256": "3009233154fa8c148224c3197ef58fc4dca958a7d3b1ce99216732bfcb9501cc",
+            "pcm_sha256": "32f3253ee1a0b80689b0b0fc5d162e9478b9ede1f9c818c40d535452ab715bca",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7922688,
+            "clock_id": "9a72c6562a9e7a2ec1a180fac7edea9dd8380e9b2c747e84739f02f289571fd8"
+          },
+          "b01_pin": "51f0c978ebb11b3d143f373240fc69852229c01385c0c75cc3ab3eed08c9bb41",
+          "b02_pin": "7e7c0ab141bea0cffa35c46562e4886b8658ab5a2e656f87b8532633bfdd0325",
+          "protected": [
+            [
+              0,
+              7922688
+            ]
+          ],
+          "editable": [],
+          "reasons": [
+            {
+              "role": "B01",
+              "range": [
+                0,
+                7922688
+              ],
+              "reason": "UNKNOWN"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7922688
+              ],
+              "reason": "ONSET_RELEASE_AND_LEAD_HARMONY_UNVERIFIED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7922688
+              ],
+              "reason": "PHONEME_AND_LEXICAL_TONE_UNVERIFIED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7922688
+              ],
+              "reason": "UNCOVERED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7922688
+              ],
+              "reason": "UNKNOWN"
+            }
+          ],
+          "map_sha256": "04cdd3ba39ed454b928646a539e1ecd074526e7bfbe0eb83a38ec0ea229d4b9a"
+        },
+        "linguistic_coverage": "UNKNOWN_FULL_MIX",
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      {
+        "slot": "R48-DEV-04-G",
+        "technical_clock": "735410f8ba2f0163d49de19b64d02cb504c5bba113846e621bea9c782d8abedc",
+        "source": {
+          "role": "G",
+          "source_sha256": "c55030415e84e80aaa85aa88b450736fe4397b0d0d8cff2e36f5ad6eceda620a",
+          "pcm_sha256": "ab0d031ee23cbf6fb6f766c5a4a641cbb4859ae1bf7c38eeb1d4ba2500bdbcb0",
+          "stream": "a:0",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7315456,
+          "clock_id": "73765385665dd0440c63183f385fe87852d894e2238338853dfaca9f8629d622"
+        },
+        "b01_pin": "f1b196eb7c8b99de95c9b799d577df945dac64e0b02b6130480859195bb14b21",
+        "b02_pin": "73ec140912afaa038b8c968e9f01de8b76f702d4211e9d05c0f658b81698b6cc",
+        "map_sha256": "957309763f53356868da572d14bc10b52fc60179e9a7c2ccce7ee1bb7f306a7c",
+        "protection_contribution": {
+          "role": "B02",
+          "source": {
+            "role": "G",
+            "source_sha256": "c55030415e84e80aaa85aa88b450736fe4397b0d0d8cff2e36f5ad6eceda620a",
+            "pcm_sha256": "ab0d031ee23cbf6fb6f766c5a4a641cbb4859ae1bf7c38eeb1d4ba2500bdbcb0",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7315456,
+            "clock_id": "73765385665dd0440c63183f385fe87852d894e2238338853dfaca9f8629d622"
+          },
+          "coverage": [],
+          "eligible": [],
+          "protected": [
+            {
+              "range": [
+                0,
+                7315456
+              ],
+              "reason": "PHONEME_AND_LEXICAL_TONE_UNVERIFIED"
+            },
+            {
+              "range": [
+                0,
+                7315456
+              ],
+              "reason": "ONSET_RELEASE_AND_LEAD_HARMONY_UNVERIFIED"
+            }
+          ],
+          "unknown": [
+            [
+              0,
+              7315456
+            ]
+          ]
+        },
+        "reconciled": {
+          "policy": "r48-g-native-protection/1",
+          "source": {
+            "role": "G",
+            "source_sha256": "c55030415e84e80aaa85aa88b450736fe4397b0d0d8cff2e36f5ad6eceda620a",
+            "pcm_sha256": "ab0d031ee23cbf6fb6f766c5a4a641cbb4859ae1bf7c38eeb1d4ba2500bdbcb0",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7315456,
+            "clock_id": "73765385665dd0440c63183f385fe87852d894e2238338853dfaca9f8629d622"
+          },
+          "b01_pin": "f1b196eb7c8b99de95c9b799d577df945dac64e0b02b6130480859195bb14b21",
+          "b02_pin": "73ec140912afaa038b8c968e9f01de8b76f702d4211e9d05c0f658b81698b6cc",
+          "protected": [
+            [
+              0,
+              7315456
+            ]
+          ],
+          "editable": [],
+          "reasons": [
+            {
+              "role": "B01",
+              "range": [
+                0,
+                7315456
+              ],
+              "reason": "UNKNOWN"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7315456
+              ],
+              "reason": "ONSET_RELEASE_AND_LEAD_HARMONY_UNVERIFIED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7315456
+              ],
+              "reason": "PHONEME_AND_LEXICAL_TONE_UNVERIFIED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7315456
+              ],
+              "reason": "UNCOVERED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7315456
+              ],
+              "reason": "UNKNOWN"
+            }
+          ],
+          "map_sha256": "957309763f53356868da572d14bc10b52fc60179e9a7c2ccce7ee1bb7f306a7c"
+        },
+        "linguistic_coverage": "UNKNOWN_FULL_MIX",
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      },
+      {
+        "slot": "R48-DEV-05-G",
+        "technical_clock": "b6cc9ee266193a25b3bc8baef7e1f51322c747d9751ce77391ce0a46873888da",
+        "source": {
+          "role": "G",
+          "source_sha256": "fc6e848551ae3295ccc1bcfb8256d73f60e89e6966d1da3bc464c655b249b45e",
+          "pcm_sha256": "9910c5b388812fb52f64e32ae74caf0a393d73e1f09ac414929d3416c374339a",
+          "stream": "a:0",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7967744,
+          "clock_id": "d90f7b2d76171fc86cb85ac81cafdcc8a36e29243d3a9db3bb60f3dc309e9c84"
+        },
+        "b01_pin": "efe108986af2de732f9ee4f1dde103069f06692800bdfc0bba8238575ccee27d",
+        "b02_pin": "a323e5e785af4153c99d254dca0f4c3f8abda5e8e36cf5d8715f0f1376bfe723",
+        "map_sha256": "5c5e13fc9a85948559c77e7e3cb0fb07c98e33edbcf70fd7f2640a807e5b6fcc",
+        "protection_contribution": {
+          "role": "B02",
+          "source": {
+            "role": "G",
+            "source_sha256": "fc6e848551ae3295ccc1bcfb8256d73f60e89e6966d1da3bc464c655b249b45e",
+            "pcm_sha256": "9910c5b388812fb52f64e32ae74caf0a393d73e1f09ac414929d3416c374339a",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7967744,
+            "clock_id": "d90f7b2d76171fc86cb85ac81cafdcc8a36e29243d3a9db3bb60f3dc309e9c84"
+          },
+          "coverage": [],
+          "eligible": [],
+          "protected": [
+            {
+              "range": [
+                0,
+                7967744
+              ],
+              "reason": "PHONEME_AND_LEXICAL_TONE_UNVERIFIED"
+            },
+            {
+              "range": [
+                0,
+                7967744
+              ],
+              "reason": "ONSET_RELEASE_AND_LEAD_HARMONY_UNVERIFIED"
+            }
+          ],
+          "unknown": [
+            [
+              0,
+              7967744
+            ]
+          ]
+        },
+        "reconciled": {
+          "policy": "r48-g-native-protection/1",
+          "source": {
+            "role": "G",
+            "source_sha256": "fc6e848551ae3295ccc1bcfb8256d73f60e89e6966d1da3bc464c655b249b45e",
+            "pcm_sha256": "9910c5b388812fb52f64e32ae74caf0a393d73e1f09ac414929d3416c374339a",
+            "stream": "a:0",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7967744,
+            "clock_id": "d90f7b2d76171fc86cb85ac81cafdcc8a36e29243d3a9db3bb60f3dc309e9c84"
+          },
+          "b01_pin": "efe108986af2de732f9ee4f1dde103069f06692800bdfc0bba8238575ccee27d",
+          "b02_pin": "a323e5e785af4153c99d254dca0f4c3f8abda5e8e36cf5d8715f0f1376bfe723",
+          "protected": [
+            [
+              0,
+              7967744
+            ]
+          ],
+          "editable": [],
+          "reasons": [
+            {
+              "role": "B01",
+              "range": [
+                0,
+                7967744
+              ],
+              "reason": "UNKNOWN"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7967744
+              ],
+              "reason": "ONSET_RELEASE_AND_LEAD_HARMONY_UNVERIFIED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7967744
+              ],
+              "reason": "PHONEME_AND_LEXICAL_TONE_UNVERIFIED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7967744
+              ],
+              "reason": "UNCOVERED"
+            },
+            {
+              "role": "B02",
+              "range": [
+                0,
+                7967744
+              ],
+              "reason": "UNKNOWN"
+            }
+          ],
+          "map_sha256": "5c5e13fc9a85948559c77e7e3cb0fb07c98e33edbcf70fd7f2640a807e5b6fcc"
+        },
+        "linguistic_coverage": "UNKNOWN_FULL_MIX",
+        "quality": "NOT_ASSESSED",
+        "execution_authority": false
+      }
+    ],
+    "actual_render_authority": false,
+    "linguistic_quality": "UNKNOWN"
   }
 }
