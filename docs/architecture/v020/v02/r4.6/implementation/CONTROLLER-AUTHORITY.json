@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 528,
-        "node": "E04",
-        "claim": "R47-G1-E04-528-CLOSE",
-        "state": "CLAIMED",
-        "base": "0c0468e4dd78a5d3a4760dda66825f8271f4c7d7",
-        "task_base": "5be6ea685423275daf9007b499a7dd30acc59661",
-        "branch": "task/r46-e04-528-1",
-        "scope": "exact generated-domain timbre/event/transition engineering integration and closure; no real audio edit, grant or replay",
-        "write_scope": [
-          "PR548 exact integration",
-          "integration_receipts",
-          "issue528 closure"
-        ],
-        "jit_readback": "E00 closed, 7 nonconflicting additions, 9 inherited dependencies exact, direct 25/25 actual job and initial negative fixture + corrected17/17 recovered"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1063,6 +1046,30 @@
         "existing_candidates": 2,
         "new_renders": 0,
         "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 528,
+        "node": "E04",
+        "claim": "R47-G1-E04-528-CLOSE",
+        "state": "COMPLETED_SCOPED_ENGINEERING_INTEGRATED",
+        "base": "0c0468e4dd78a5d3a4760dda66825f8271f4c7d7",
+        "task_base": "5be6ea685423275daf9007b499a7dd30acc59661",
+        "branch": "task/r46-e04-528-1",
+        "scope": "exact generated-domain timbre/event/transition engineering integration and closure; no real audio edit, grant or replay",
+        "write_scope": [
+          "PR548 exact integration",
+          "integration_receipts",
+          "issue528 closure"
+        ],
+        "jit_readback": "E00 closed, 7 nonconflicting additions, 9 inherited dependencies exact, direct 25/25 actual job and initial negative fixture + corrected17/17 recovered",
+        "receipt": "528/7728998445",
+        "pr": 548,
+        "head": "7eb76b0cc38aac9ffbd1a542e7782a058996570f",
+        "tree": "209695e05b6606e6a1e22ef18a1daf4ab3ef2e17",
+        "experience_blob": "bee78a96076599e566be5b3576ea35e53d925fda",
+        "tests_inherited": 25,
+        "actual_edit_count": 0,
+        "quality": "NOT_ASSESSED"
       }
     ]
   },
@@ -1245,6 +1252,25 @@
         "mismatch": 0
       },
       "bounded_obligation": "No audio backup, formal quality, distribution, new route or grant replay."
+    },
+    {
+      "task": 528,
+      "node": "E04",
+      "pr": 548,
+      "receipt": "528/7728998445",
+      "head": "7eb76b0cc38aac9ffbd1a542e7782a058996570f",
+      "tree": "209695e05b6606e6a1e22ef18a1daf4ab3ef2e17",
+      "candidate_head": "5be6ea685423275daf9007b499a7dd30acc59661",
+      "prior_head": "0c0468e4dd78a5d3a4760dda66825f8271f4c7d7",
+      "review_policy": "R47_OWNER_APPROVED_CONTROLLER_EVIDENCE",
+      "scope": "generated same-source timbre restoration, bounded vocal event and adjacent contrast correction only",
+      "exact_union": {
+        "before": 5047,
+        "additions": 7,
+        "after": 5054,
+        "mismatch": 0
+      },
+      "bounded_obligation": "No real identity/register/phonetic truth, actual edit or formal quality qualification; preserve source protection."
     }
   ],
   "experience_policy": {
