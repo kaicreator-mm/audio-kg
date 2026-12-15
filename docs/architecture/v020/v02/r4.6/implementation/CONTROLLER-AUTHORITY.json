@@ -48,24 +48,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 539,
-        "node": "U04",
-        "claim": "R47-G1-U04-539-01",
-        "state": "CLAIMED",
-        "base": "90046e70821c9b6073a38c941b7ef06593bcadb6",
-        "task_base": "04df6b1a9176f74ae41bdfd588f6a23486b20c3d",
-        "branch": "research/r46-e07-floor-recurrence",
-        "scope": "selected U02 closed batch; read-only same-source feedback on archived candidates; integrate existing E07 floor correction and finite observations; no audio output, grant or replay",
-        "write_scope": [
-          "PR559 existing E07 floor delta",
-          "U04 cumulative feedback document",
-          "version integration and terminal receipt"
-        ],
-        "jit_readback": "E00/U02 closed, reciprocal 537→539, full 21/32 acyclic native graph job_01M9WD4HBM00790X9B8GS1KWP7; both grants consumed, pending0; initial wrong numeric dependency id HTTP404 corrected with exact REST id"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1010,6 +993,34 @@
         "quality": "NOT_ASSESSED",
         "risk_intervals": 2,
         "verified_intervals": 17
+      },
+      {
+        "task": 539,
+        "node": "U04",
+        "claim": "R47-G1-U04-539-01",
+        "state": "COMPLETED_SCOPED_ACTUAL_FEEDBACK_INTEGRATED",
+        "base": "90046e70821c9b6073a38c941b7ef06593bcadb6",
+        "task_base": "04df6b1a9176f74ae41bdfd588f6a23486b20c3d",
+        "branch": "research/r46-e07-floor-recurrence",
+        "scope": "selected U02 closed batch; read-only same-source feedback on archived candidates; integrate existing E07 floor correction and finite observations; no audio output, grant or replay",
+        "write_scope": [
+          "PR559 existing E07 floor delta",
+          "U04 cumulative feedback document",
+          "version integration and terminal receipt"
+        ],
+        "jit_readback": "E00/U02 closed, reciprocal 537→539, full 21/32 acyclic native graph job_01M9WD4HBM00790X9B8GS1KWP7; both grants consumed, pending0; initial wrong numeric dependency id HTTP404 corrected with exact REST id",
+        "receipt": "539/7728676319",
+        "pr": 559,
+        "head": "0bcccc3332fa8667a7838c03ce80ee4c8f06a337",
+        "tree": "b25e25c63347dc2c7ae5f82e6fd51e5036fc2f04",
+        "experience_blob": "0817eac058f18791845bbd3574833522f53dfcb4",
+        "actual_job": "job_01M9WD6E5Q00FKMXV3R04TS4HX",
+        "selected_batch": 537,
+        "actual_songs": 2,
+        "verified_intervals": 17,
+        "actual_elapsed_seconds": 4.592,
+        "new_render_count": 0,
+        "quality": "NOT_ASSESSED"
       }
     ]
   },
@@ -1153,6 +1164,26 @@
         "mismatch": 0
       },
       "bounded_obligation": "All 17 vocal intervals protected, no purity or expressive quality qualification, no grant replay."
+    },
+    {
+      "task": 539,
+      "node": "U04",
+      "pr": 559,
+      "receipt": "539/7728676319",
+      "head": "0bcccc3332fa8667a7838c03ce80ee4c8f06a337",
+      "tree": "b25e25c63347dc2c7ae5f82e6fd51e5036fc2f04",
+      "candidate_head": "ad901628c68b81a1cf96b9df0939f5083ada7401",
+      "prior_head": "90046e70821c9b6073a38c941b7ef06593bcadb6",
+      "review_policy": "R47_OWNER_APPROVED_CONTROLLER_EVIDENCE",
+      "scope": "actual matched-source feedback and inherited E07 generated floor correction",
+      "exact_union": {
+        "before": 5041,
+        "additions": 3,
+        "modified": 1,
+        "after": 5044,
+        "mismatch": 0
+      },
+      "bounded_obligation": "No change to observer; all vocal intervals protected; generated floor fix only, no formal quality or new render."
     }
   ],
   "experience_policy": {
