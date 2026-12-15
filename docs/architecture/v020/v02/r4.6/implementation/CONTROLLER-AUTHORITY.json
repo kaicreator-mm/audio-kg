@@ -48,7 +48,24 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 538,
+        "node": "U03",
+        "claim": "R47-G1-U03-538-CLOSE",
+        "state": "CLAIMED",
+        "base": "40b31bb1832406acec14611251d22cb18617b72d",
+        "task_base": "405fc94a4066e572103a88462528d32549748878",
+        "branch": "task/r46-u03-538-1",
+        "scope": "Exact document-only finite unavailable-reference integration; no new audio or rights",
+        "write_scope": [
+          "PR560 exact integration",
+          "integration_receipts",
+          "issue538 closure"
+        ],
+        "jit_readback": "Historical native dependency readback #538/7710937211; current 535/526 closed; direct native-edge endpoint not exposed by current connector. Exact document blob 00bf612f95cf21abd003b612a16f0ecb6ae23d30; one added document; no review findings; current PR mergeable; product/control refs identical to recorded heads."
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
