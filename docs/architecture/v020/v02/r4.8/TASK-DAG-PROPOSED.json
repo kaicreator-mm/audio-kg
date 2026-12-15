@@ -95,7 +95,7 @@
       "dependencies": [
         "A00"
       ],
-      "acceptance": "选择5个独立歌曲族，源/歌词/录音/派生与生成服务适用权限、角色、hash、原生clock、预算、缺失、MIDI可选；锁定五首分母、候补名单先于结果，未核权不读取PCM或提交Gemini。可留HOLD但不可宣称五首就绪。",
+      "acceptance": "选择5个独立歌曲族，源/歌词/录音/派生与生成服务适用权限、角色、hash、原生clock、预算、缺失、MIDI可选；锁定五首分母、候补名单先于结果，未核权不读取PCM或提交Gemini。可留HOLD但不可宣称五首就绪。 DEV-only bounded G intake may close with all five fixed H slots explicitly restricted/unknown, separately verified G provenance and permitted research scope, native clock and budget; H reference obligation remains open in ledger, not counted as qualified.",
       "write_scope": "private/roster",
       "executor": "owner+source custodian",
       "execution_state": "PLANNED_NOT_DISPATCHABLE",
@@ -109,7 +109,7 @@
       "dependencies": [
         "A01"
       ],
-      "acceptance": "对5首逐首生成或有据失败；私有Drive任务包、明确输入许可、每首默认1次生成+至多1次有因重试（另行预算批准），原始G保留，模型/日期/prompt/hash/歌词及实际输出收据，禁止仿冒歌手声线；没有实际G不得称生成成功。",
+      "acceptance": "对5首逐首生成或有据失败；私有Drive任务包、明确输入许可、每首默认1次生成+至多1次有因重试（另行预算批准），原始G保留，模型/日期/prompt/hash/歌词及实际输出收据，禁止仿冒歌手声线；没有实际G不得称生成成功。 Consume existing five external expression-only outputs with actual per-track producer receipt, byte/clock evidence, prompt provenance/unknowns; no new call or retroactive authorization.",
       "write_scope": "private/generation",
       "executor": "Gemini operator",
       "execution_state": "PLANNED_NOT_DISPATCHABLE",
@@ -123,7 +123,7 @@
       "dependencies": [
         "A02"
       ],
-      "acceptance": "逐首H/G实际观察、歌词/结构/节拍/音高候选、时钟、单调对齐与冲突；SAME_SONG或EXPRESSION_ONLY或UNCOMPARABLE；缺失不推断，保留实际失败。MIDI非必需，语义模型只作建议。 Output exact G source/PCM/stream/clock and observation digest, G-native half-open coverage/unknown intervals, verified local anchors and alignment conflicts; separate H clock; never project uncertain anchors as verified G.",
+      "acceptance": "逐首H/G实际观察、歌词/结构/节拍/音高候选、时钟、单调对齐与冲突；SAME_SONG或EXPRESSION_ONLY或UNCOMPARABLE；缺失不推断，保留实际失败。MIDI非必需，语义模型只作建议。 Output exact G source/PCM/stream/clock and observation digest, G-native half-open coverage/unknown intervals, verified local anchors and alignment conflicts; separate H clock; never project uncertain anchors as verified G. G-native actual observation and within-G anchors; retain producer EXPRESSION_ONLY separately from H comparison UNCOMPARABLE if restricted. No H note mapping.",
       "write_scope": "observation/alignment",
       "executor": "CPU builder",
       "execution_state": "PLANNED_NOT_DISPATCHABLE",
@@ -137,7 +137,7 @@
       "dependencies": [
         "A02"
       ],
-      "acceptance": "实际双端语音/声学证据与母语专家可选诊断；歌词/音节及音素边界、词汇声调与歌唱变化区别；未可靠对齐的发音保护、拒绝改词/声调/未证实辅音；不能把字幕或混合F0当真值。 Output G-native linguistic protection contribution with source/stream/clock and evidence digest, covered/unknown partitions, lexical tone/phoneme/onset and lead/harmony uncertainty; no authority to independently admit a recipe.",
+      "acceptance": "实际双端语音/声学证据与母语专家可选诊断；歌词/音节及音素边界、词汇声调与歌唱变化区别；未可靠对齐的发音保护、拒绝改词/声调/未证实辅音；不能把字幕或混合F0当真值。 Output G-native linguistic protection contribution with source/stream/clock and evidence digest, covered/unknown partitions, lexical tone/phoneme/onset and lead/harmony uncertainty; no authority to independently admit a recipe. G-native linguistic protection with H unavailable; unknown all affected phoneme/lexical-tone/lead-harmony ranges protected. No H access.",
       "write_scope": "language/protection",
       "executor": "CPU builder+language consultant",
       "execution_state": "PLANNED_NOT_DISPATCHABLE",
@@ -167,7 +167,7 @@
         "B02",
         "C00"
       ],
-      "acceptance": "同G源、预定可用成熟算法、无参考自适应或有限常规处理，固定预算和匹配渲染器；每首E/NO_CHANGE/FAILED/REFUSED；至少一项真实候选，否则HOLD。 Before E recipe, reconcile exact B01/B02 inputs into immutable G-native ProtectionMap; route-specific full influence footprint and any approved map/sequence must pass; actual localized before/after witness per selected candidate and reject/rollback if unknown/out-of-scope, same hard protection as R.",
+      "acceptance": "同G源、预定可用成熟算法、无参考自适应或有限常规处理，固定预算和匹配渲染器；每首E/NO_CHANGE/FAILED/REFUSED；至少一项真实候选，否则HOLD。 Before E recipe, reconcile exact B01/B02 inputs into immutable G-native ProtectionMap; route-specific full influence footprint and any approved map/sequence must pass; actual localized before/after witness per selected candidate and reject/rollback if unknown/out-of-scope, same hard protection as R. G-only real E where selected current G2 route/grant and actual protection witnesses qualify; no H reference requirement for conventional baseline.",
       "write_scope": "private/baseline",
       "executor": "CPU builder",
       "execution_state": "PLANNED_NOT_DISPATCHABLE",
@@ -183,7 +183,7 @@
         "B02",
         "C00"
       ],
-      "acceptance": "实际执行reference-guided组合，SAME_SONG局部目标或EXPRESSION_ONLY相对特征，先常用音高/时序/乐句/音色/混音中选有证据者；逐首结果/recipe、匹配预算对照、至少一真实R候选；全部拒绝只能HOLD。 Before R recipe, reconcile exact B01/B02 inputs into same G-native protection contract; assess full influence footprint per stage and composition incl. mapped support and seams; actual localized before/after witness and reject/rollback on unverifiable or violated protection. Numerical F0 equality is not linguistic truth.",
+      "acceptance": "实际执行reference-guided组合，SAME_SONG局部目标或EXPRESSION_ONLY相对特征，先常用音高/时序/乐句/音色/混音中选有证据者；逐首结果/recipe、匹配预算对照、至少一真实R候选；全部拒绝只能HOLD。 Before R recipe, reconcile exact B01/B02 inputs into same G-native protection contract; assess full influence footprint per stage and composition incl. mapped support and seams; actual localized before/after witness and reject/rollback on unverifiable or violated protection. Numerical F0 equality is not linguistic truth. DEV G_SELF_REFERENCE may use actual G-relative features and authorized abstract guidance, not claim H-guided improvement; retain same G/E/R control and minimum real candidate. No forced change.",
       "write_scope": "private/refine",
       "executor": "CPU builder",
       "execution_state": "PLANNED_NOT_DISPATCHABLE",
@@ -212,7 +212,7 @@
       "dependencies": [
         "C03"
       ],
-      "acceptance": "H/G/E/R固定20槽状态及技术保护、匹配响度/渲染/预算对照、整曲/局部探索；主观评分缺失显式未知；至少一组完整实际G/E/R交付，否则研究HOLD；H非同曲不纳入同曲优势统计。 Per fixed 20 slots retain authoritative protection digest, route/stage footprint and actual before/after witness or failure/refusal; no protected-scope or unverifiable candidate counted as successful. Distinguish technical protection from linguistic correctness; preserve H/G comparison eligibility.",
+      "acceptance": "H/G/E/R固定20槽状态及技术保护、匹配响度/渲染/预算对照、整曲/局部探索；主观评分缺失显式未知；至少一组完整实际G/E/R交付，否则研究HOLD；H非同曲不纳入同曲优势统计。 Per fixed 20 slots retain authoritative protection digest, route/stage footprint and actual before/after witness or failure/refusal; no protected-scope or unverifiable candidate counted as successful. Distinguish technical protection from linguistic correctness; preserve H/G comparison eligibility. Retain restricted H slots in fixed20 ledger; report G/E/R actual technical comparison separately from absent H and formal quality.",
       "write_scope": "private/delivery",
       "executor": "controller+DEV listeners",
       "execution_state": "PLANNED_NOT_DISPATCHABLE",
@@ -241,7 +241,7 @@
         "D01",
         "E01"
       ],
-      "acceptance": "核对真实候选、保护、成本、经验覆盖、失败和遗漏；无真实闭环不得宣布成功；20及100为独立后续批次的go/no-go建议，需实际批准、固定新分母、来源权利和隔离；不虚报处理数量。",
+      "acceptance": "核对真实候选、保护、成本、经验覆盖、失败和遗漏；无真实闭环不得宣布成功；20及100为独立后续批次的go/no-go建议，需实际批准、固定新分母、来源权利和隔离；不虚报处理数量。 G-only exploratory closure only if actual complete G/E/R group and all original technical protections; H objective remains explicitly unfulfilled.",
       "write_scope": "closeout",
       "executor": "controller",
       "execution_state": "PLANNED_NOT_DISPATCHABLE",
@@ -300,7 +300,8 @@
     "review": "R4.7 controller scoped L1/L2 evidence policy inherited only after R4.8 activation; independent design/authority and L3 maintained",
     "budget": "5 DEV initial, 20 then 100 require explicit expansion decision, default one G+one justified retry, E/R one each, <=2 optimization candidates per song, CPU first; external cost/retention approval before operation.",
     "protection_reconciliation": "Mandatory G-native merged map and full transformed influence footprint, both E/R; exact bindings and actual localized checks/rollback per L2 P1-01.",
-    "formal_confirmation": "Prospective independent protocol, separate authorized renderer and independent custodian/scoring, new per-source gates and immutable complete candidate lock before listener exposure per L2 P1-02."
+    "formal_confirmation": "Prospective independent protocol, separate authorized renderer and independent custodian/scoring, new per-source gates and immutable complete candidate lock before listener exposure per L2 P1-02.",
+    "expression_only_dev_delta": "PROPOSED: scoped G-first intake only after explicit owner scope and independent exact focused design acceptance; actual H restrictions retained; no changes to native topology, Q criteria, selected route grants, protection, or minimum real output."
   },
   "design_delta": {
     "review": "563/7731567036",
