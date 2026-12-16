@@ -77,7 +77,46 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-07",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
+        "task_base": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
+        "branch": "task/r49-b01-591-staged-caller",
+        "prior_head": "d2eb9e23372f340ea645466619a0c0e3f4e72bb2",
+        "scope": "Only focused B01-SC-P1-01 durable worker uniqueness repair per #591/7758608395; no real render/grant",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r49_staged_candidate.py",
+          "pipelines/music-analysis/song_assets/test_r49_staged_candidate.py",
+          "issue591 aggregate evidence",
+          "control B01 receipt"
+        ],
+        "jit_readback": "job_01M9YGV13A00NA5F6PJ0SZ42XF EXIT0",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g7",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "task/r49-b01-591-staged-caller",
+          "expected_base_sha": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7758608395",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+          "dispatch_state": "READY",
+          "admission_generation": 7
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-durable-worker-20261216"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
