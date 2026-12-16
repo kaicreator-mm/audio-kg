@@ -77,7 +77,46 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-06",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
+        "task_base": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
+        "branch": "task/r49-b01-591-staged-caller",
+        "scope": "Implement staged caller integrating reviewed gates and exact native algorithm, actual runtime/raw/PCM/footprint binding, durable local attempt and transactional readback/marker. Only synthetic test and actual live read-only denial, no real G render, grant or protection override.",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
+          "pipelines/music-analysis/song_assets/r49_staged_candidate.py",
+          "pipelines/music-analysis/song_assets/test_r49_staged_candidate.py",
+          "issue591 aggregate evidence",
+          "control B01 receipt"
+        ],
+        "jit_readback": "job_01M9YF0W4800RR980KM1G3EN0J EXIT0 exact merged product and control; A01 closed per prior native preflight",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g6",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "task/r49-b01-591-staged-caller",
+          "expected_base_sha": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7758329407",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+          "dispatch_state": "READY",
+          "admission_generation": 6
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-staged-caller-20261216"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -6588,7 +6627,7 @@
       "new_renders": 0
     },
     "b01_caller_gate": {
-      "state": "P1_REPAIRED_PENDING_INDEPENDENT_DELTA",
+      "state": "INTEGRATED_SCOPED_ENGINEERING",
       "receipt": "591/7758203589",
       "pr": 597,
       "head": "2945edad67081aa895bfed2289925683064084af",
@@ -6599,14 +6638,16 @@
       "metadata_discovery_count": 19,
       "observed_count": 7,
       "remaining": [
-        "INDEPENDENT_P1_DELTA",
         "TRUSTED_STAGED_CALLER_RUNTIME_AND_TRANSACTION",
         "ACTUAL_PROTECTION_FOOTPRINT",
         "CURRENT_EXACT_RUN_GRANT"
       ],
       "execution_authority": false,
       "prior_review": "591/7758141989",
-      "prior_head": "808b284938bc469360400f239df47582509fcabb"
+      "prior_head": "808b284938bc469360400f239df47582509fcabb",
+      "independent_review": "591/7758329407",
+      "pr_review": "597/7758330029",
+      "integration": "51b6004ab67a097c98e0d9927e24eb4ae019a652"
     }
   }
 }
