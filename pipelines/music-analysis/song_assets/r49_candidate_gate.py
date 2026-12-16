@@ -1,4 +1,5 @@
 """R49 caller admission/validation candidate. No renderer, grant issuer or publisher."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import math
@@ -158,6 +159,13 @@ def verify(snapshot,recipe,recipe_pin,now,loaded):
         return dict(state='HOLD',reason=str(e),execution_authority=False)
 
 
+def _version_pins(get,version):
+    """Independent immutable-ref reads; get enforces the shared live deadline."""
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures={k:pool.submit(get,'/contents/pipelines/music-analysis/'+v+'?ref='+version) for k,v in PATHS.items()}
+        return {k:f.result()['sha'] for k,f in futures.items()}
+
+
 def live_preflight(recipe,pin):
     """Authenticated read-only currentness check. No injected callback, no side effects."""
     start=time.monotonic()
@@ -175,8 +183,9 @@ def live_preflight(recipe,pin):
         need(592 in {z['number'] for z in get('/issues/591/dependencies/blocking?per_page=100')} and get('/issues/592')['state']=='open','NATIVE_TASK')
         root=pathlib.Path(__file__).resolve().parent.parent
         loaded={k:blob((root/v).read_bytes()) for k,v in PATHS.items()}
-        pins={k:get('/contents/pipelines/music-analysis/'+v+'?ref='+p['version'])['sha'] for k,v in PATHS.items()}
+        pins=_version_pins(get,p['version'])
         need(refs()==p,'REF_DRIFT')
+        need(time.monotonic()-start<20,'LIVE_TIMEOUT')
         return verify(dict(p,ledger=a,task=592,native_ready=True,code_pins=pins),recipe,pin,time.time(),loaded)
     except (KeyError,TypeError,ValueError,OSError,subprocess.SubprocessError) as e:
         return dict(state='HOLD',reason=str(e),execution_authority=False)
