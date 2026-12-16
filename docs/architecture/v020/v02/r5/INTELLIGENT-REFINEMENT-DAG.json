@@ -1,0 +1,258 @@
+{
+  "schema": "AUDIO_KG_V02_R5_TASK_DAG_V1",
+  "status": "PROPOSED_NOT_ACTIVATED",
+  "ads": "4.19.0",
+  "base": "cfe5ddc86edc6cc17e25f415649fae26bc208ce2",
+  "prior_control": "29ca7fd3ddd5df94e946968069b5aa95711265b4",
+  "prior_closeout": "588/7772611813",
+  "fixed_roster": [
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18",
+    "G19",
+    "G20",
+    "G21",
+    "G22",
+    "G23",
+    "G24",
+    "G25"
+  ],
+  "nodes": [
+    {
+      "id": "A00",
+      "name": "产品/L2架构与任务图冻结",
+      "deps": [],
+      "accept": "exact design acceptance; native DAG and closed R4.9 inheritance; activate only R5"
+    },
+    {
+      "id": "A01",
+      "name": "20首真实源及ACU能力准入矩阵",
+      "deps": [
+        "A00"
+      ],
+      "accept": "G06–25 source/hash/clock/rights dispositions; reuse observed20; actual candidate catalog entrypoint/geometry/provenance/qualification; do not mark isolated prototypes live"
+    },
+    {
+      "id": "B01",
+      "name": "自动声学缺陷识别",
+      "deps": [
+        "A01"
+      ],
+      "accept": "native stereo event evidence with calibrated fixture negatives and actual source observations; true peak/clip/DC/noise/artifact/dynamics/tonal balance; distinguish measured condition from defect"
+    },
+    {
+      "id": "B02",
+      "name": "人声与表现力识别",
+      "deps": [
+        "A01"
+      ],
+      "accept": "aligned vocal observation with separation confidence and mixture/reconstruction checks; pitch/vibrato/phrasing/breath/diction/timing/dynamics events with reference and explicit UNKNOWN; mixed-only not vocal edit"
+    },
+    {
+      "id": "C01",
+      "name": "缺陷驱动动态ACU配方规划",
+      "deps": [
+        "B01",
+        "B02"
+      ],
+      "accept": "proposal-only per-song/per-event symbolic capability DAG (or already qualified subset), no dispatch; exact goals/constraints/dependency/conflict/support/halo/cost/rollback; planner fixtures incl NO_CHANGE; actual eligibility bound at D01/E01 join"
+    },
+    {
+      "id": "C02",
+      "name": "高频精修ACU适配与实际资格",
+      "deps": [
+        "B01",
+        "B02"
+      ],
+      "accept": "reuse pinned implementations; actual native stereo or separately qualified stem paths; pitch expressive shaping, breath/diction, vibrato, local gain, timing, artifacts; bounded route validation, negative results and coverage; only necessary gaps implemented; four-family disposition: Melodyne-like note/time/formant, RX-like repair/dry recovery, Nectar-like EQ/dynamics/de-ess/spatial, Ozone-like mix/balance/reference/loudness/peak; missing qualified capability HOLD explicitly; no automatic qualification; exact source-bound qualified adapter manifest and actual eligibility/pins/geometry/limits/footprint/protection/receipt, explicit HOLD, one bounded qualification work packet per song"
+    },
+    {
+      "id": "D01",
+      "name": "真实歌曲首批精修与对照",
+      "deps": [
+        "C01",
+        "C02"
+      ],
+      "accept": "4-song initial batch selection incl G12 regression and G11 if qualified; per eligible new intervention G/E/R matched source/geometry and protection; actual distinct recipe candidates, resource receipts, no forced edits; hold unsupported routes; exact C01+C02 join witness before each execution, stage intermediate pins and transitive native support guards; first-wave terminal local outcomes including HOLD/NOT_RUN, no new render for old G12 regression; pass typed inventory to D02 even if no group"
+    },
+    {
+      "id": "D02",
+      "name": "Gemini实际评价与配方进化",
+      "deps": [
+        "D01"
+      ],
+      "accept": "actual blinded matched comparison, <9MB per file contextual AAC and lossless local excerpt; report/input binding; actual consumed advisory -> supported bounded change or NO_CHANGE; independent objective guard; versioned knowledge; first-wave finite feedback phase terminal handoff PASS/PARTIAL/NOT_RUN/HOLD with per-song evidence, remaining balances and untouched next-wave inventory; actual local outputs remain usable if advisory absent; handoff completion is not feedback PASS, no successful loop credit for missing feedback"
+    },
+    {
+      "id": "E01",
+      "name": "20首分波应用与经验复用",
+      "deps": [
+        "D02"
+      ],
+      "accept": "fixed20 per-song dispositions, eligible songs actually processed in waves<=4, no full batch barrier inside wave; evaluate at least four distinct actual groups and two genuinely different treatment families incl vocal expression on qualified inputs for full scoped completion; missing evidence HOLD not forced render; each attempt experience and rerun affected only; consume exact D02 typed handoff even when PARTIAL/NOT_RUN/HOLD; run same D01 join and D02 feedback protocol for remaining disjoint waves independently, close phase only all20 accounted or explicit terminal exhaustion; each counted new group must have actual same-group consumed feedback and evidenced change/NO_CHANGE, no credit old G12/missing feedback; Z01 HOLD if minimum unmet"
+    },
+    {
+      "id": "Z01",
+      "name": "真实应用累计验收",
+      "deps": [
+        "E01"
+      ],
+      "accept": "coverage/actual group and route diversity, feedback evidence, experience/ACU qualification, held/deferred accounting, separate formal quality, no blanket deployment; scoped accept or HOLD; reconcile all eleven legacy DAG obligations by per-family qualification or explicit HOLD, scoped research closure must not claim four-family professional acceptance unless actual evidence meets each original obligation; verify finite shared counters and terminal phase outcomes; minimum four distinct NEW completed same-group feedback loops/two distinct families including nontrivial qualified vocal expression; unmet HOLD, not fake PASS"
+    }
+  ],
+  "edge_count": 12,
+  "scheduling": "Same accepted 10/12 native topology; B01/B02 and C01/C02 logically parallel; default one actual media process tree at a time on home; finite disjoint wave progression and typed partial handoffs per qualified_handoff and finite_execution, not per-song/full-roster PASS barriers.",
+  "execution_authority": false,
+  "legacy_dag": {
+    "path": "docs/architecture/v020/v02/r5/TASK_DAG.json",
+    "blob": "0cd180322bacd10d9bfeb19d4e1473b9aff8f384",
+    "policy": "Preserve original candidate and all obligations; new plan supersedes execution scheduling only after scoped acceptance. Each legacy capability disposition tracked separately; no waiver of R2/R3/R3.1 gates or professional qualification.",
+    "mapping": {
+      "A00": [
+        "A00"
+      ],
+      "A01": [
+        "A01",
+        "C01"
+      ],
+      "B01": [
+        "B02",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "B02": [
+        "B01",
+        "B02",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "B03": [
+        "B02",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "B04": [
+        "B01",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "C01": [
+        "C01",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "C02": [
+        "D02",
+        "E01"
+      ],
+      "D01": [
+        "D01",
+        "E01"
+      ],
+      "D02": [
+        "D02",
+        "E01",
+        "Z01"
+      ],
+      "Z01": [
+        "Z01"
+      ]
+    }
+  },
+  "finite_execution": {
+    "schema": "R5_FINITE_EXECUTION_V1",
+    "status": "PROPOSED_CAPS_NOT_EXECUTION_GRANT",
+    "roster_size": 20,
+    "max_wave_songs": 4,
+    "max_waves": 5,
+    "wave_assignment": "Freeze five disjoint four-song waves (first contains G11/G12 and two contrasting tracks); HOLD counts as disposition. Same song never moved to reset its balance. Follow-up always charged to original wave and song.",
+    "per_song": {
+      "B01_observation_attempts": 1,
+      "B02_observation_attempts": 1,
+      "C02_adapter_qualification_attempts": 1,
+      "initial_baseline_render_attempts": 1,
+      "initial_selected_recipe_render_attempts": 1,
+      "successor_render_attempts": 1,
+      "max_render_attempts": 3,
+      "max_new_committed_candidates": 3,
+      "max_distinct_initial_render_routes": 2,
+      "max_processing_stages_per_recipe": 4,
+      "advisory_initial_requests": 1,
+      "advisory_successor_requests": 1,
+      "advisory_transport_corrections": 1,
+      "max_advisory_return_or_timeout_attempts": 3,
+      "max_delivery_prep_attempts": 3
+    },
+    "per_wave": {
+      "max_render_attempts": 12,
+      "max_new_committed_candidates": 12,
+      "max_B01": 4,
+      "max_B02": 4,
+      "max_C02": 4,
+      "max_advisory_attempts": 12,
+      "max_delivery_prep_attempts": 12,
+      "media_cpu_seconds": 28800,
+      "gpu_active_seconds": 3600,
+      "elapsed_hours": 96
+    },
+    "roster": {
+      "max_render_attempts": 60,
+      "max_new_committed_candidates": 60,
+      "max_B01": 20,
+      "max_B02": 20,
+      "max_C02": 20,
+      "max_advisory_attempts": 60,
+      "max_delivery_prep_attempts": 60,
+      "media_cpu_seconds": 144000,
+      "gpu_active_seconds": 18000,
+      "elapsed_days": 21
+    },
+    "attempt_wall_seconds_including_cleanup": {
+      "B01": 300,
+      "B02": 600,
+      "C02": 600,
+      "render": 300,
+      "delivery_prep_upload": 120
+    },
+    "resources": {
+      "host": "home only for media, no high load aliyun-sg",
+      "max_cpu_logical_per_tree": 4,
+      "max_memory_bytes_per_tree": 8589934592,
+      "max_gpu_devices_per_tree": 1,
+      "max_gpu_memory_bytes_per_tree": 12884901888,
+      "max_gpu_active_seconds_per_tree": 600,
+      "max_concurrent_media_trees": 1,
+      "watchdog_cleanup_reserve_seconds": 10,
+      "resource_guard": "Verify actual affinity/quota, memory and watchdog process-tree containment before dispatch; GPU only when separately qualified and lease available, release immediately. Do not start if measured memory/CPU headroom insufficient. No unverified resource limit.",
+      "cpu_accounting": "Reserve 4*outer wall cap CPU-s plus GPU bound if applicable before dispatch; reconcile actual whole-tree counters after termination; absent reliable counters charge full reservation; never double-count or refund uncertain consumption. No reset by version, failure or wave handoff. Cap stops even before count maxima.",
+      "scope": "All actual-media diagnostics, adapter qualification, rendering, stage re-observation, guard/readback and evaluation media preparation/transfer count; synthetic dev tests separate and not a media allowance. Actual source scope and fresh execution admission required."
+    },
+    "feedback": {
+      "wait_hours_per_attempt": 24,
+      "clock": "actual dispatch timestamp or evidenced user-mediated dispatch acknowledgement; missing timestamp use handoff UTC as conservative wait start, do not fabricate invocation",
+      "correction": "Only explicit one-time delivery correction per song, counts against total; successor request only after successful justified new candidate and available balance; failed/timeouts consume attempts; no reset or automatic retry."
+    }
+  },
+  "qualified_handoff": {
+    "proposal": "C01 PROPOSAL_ONLY symbolic capability/constraints or already-qualified subset; no runnable entitlement",
+    "qualification": "C02 manifest per source/route with source/clock/geometry, actual eligibility, exact implementation/runtime and dependency pins, support/halo, parameters, limits, comparator, proof/receipt or HOLD",
+    "join": "D01 and E01 bind exact C01 proposal + C02 manifest + actual source/intent/protection + current admission/balance to immutable executable recipe; unsupported/stale refused",
+    "stage": "Every executed stage binds original source and exact upstream PCM/artifact/hash/clock mapping; re-observe output and invalidate/replan affected descendants under same balance. Compute union of native mapped transitive influence incl resampling/separation/recombination/timing/full halos; uncertain mapping HOLD; overlaps serialize/reobserve or reject; final actual comparison against reviewed scalar baseline or original outside composed support/protected region and global caps; rollback on failure",
+    "phase": "Native node completion is accounting/handoff, not per-song PASS. D01 first wave local outcomes; D02 bounded feedback even if missing, same-wave per-song terminal handoff; E01 may consume partial handoff and run remaining eligible waves using same bind/guard/feedback protocol, no new credits. If D01 no eligible group, D02 NOT_RUN with typed handoff, E01 continues eligible later waves. If all exhausted without minimum loop evidence, Z01 HOLD, no scoped PASS."
+  }
+}
