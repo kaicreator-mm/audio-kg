@@ -41,6 +41,40 @@ class Gate(unittest.TestCase):
         self.assertEqual(verify(s,r,seal(r),10,p)['reason'],'PROTECTED_OR_UNKNOWN')
         t['owner_scope']['sources']=[];self.assertEqual(verify(s,r,seal(r),10,p)['reason'],'SOURCE_ROSTER')
 
+    def test_duplicate_qualification_order_independence(self):
+        for kind in ('identical','route','source','map'):
+            for reverse in (False,True):
+                _,r,s,p=setup();rows=s['ledger']['r49_successor_transition']['b01_actual_route_qualification']['rows'];bad=copy.deepcopy(rows[0])
+                if kind=='route':bad['route']='WRONG_ROUTE'
+                if kind=='source':bad['source']['source_sha256']='c'*64
+                if kind=='map':bad['map']['editable']=[]
+                rows.append(bad)
+                if reverse:rows.reverse()
+                q=verify(s,r,seal(r),10,p);self.assertEqual(q['reason'],'AMBIGUOUS_QUALIFICATION',(kind,reverse));self.assertFalse(q['execution_authority'])
+
+    def test_duplicate_grants_order_independence(self):
+        for kind in ('identical','consumed_same_run','competing_run','invalid_consumed_history','other_slot_same_run','other_claim_same_run','other_recipe_same_run'):
+            for reverse in (False,True):
+                _,r,s,p=setup();rows=s['ledger']['r49_successor_transition']['source_route_grants'];bad=copy.deepcopy(rows[0])
+                if kind=='consumed_same_run':bad.update(state='CONSUMED',remaining_candidates=0)
+                if kind=='competing_run':bad['run_id']='other'
+                if kind=='invalid_consumed_history':bad.update(run_id='other',state='CONSUMED',remaining_candidates=1)
+                if kind=='other_slot_same_run':bad['slot']='G12'
+                if kind=='other_claim_same_run':bad['claim']='other'
+                if kind=='other_recipe_same_run':bad['recipe_sha256']='other'
+                rows.append(bad)
+                if reverse:rows.reverse()
+                q=verify(s,r,seal(r),10,p);self.assertEqual(q['state'],'HOLD',(kind,reverse,q));self.assertFalse(q['execution_authority'])
+
+    def test_distinct_consumed_history_and_exact_identity(self):
+        for reverse in (False,True):
+            _,r,s,p=setup();rows=s['ledger']['r49_successor_transition']['source_route_grants'];old=copy.deepcopy(rows[0]);old.update(run_id='old-run',claim='old-claim',recipe_sha256='old-recipe',version='old-version',state='CONSUMED',remaining_candidates=0);rows.append(old)
+            if reverse:rows.reverse()
+            q=verify(s,r,seal(r),10,p);self.assertEqual(q['state'],'PREFLIGHT_ELIGIBLE',q);self.assertFalse(q['execution_authority'])
+            for field,value in (('run_id','missing'),('claim','wrong'),('recipe_sha256','wrong'),('slot','G12')):
+                z=copy.deepcopy(s);g=next(a for a in z['ledger']['r49_successor_transition']['source_route_grants'] if a['run_id']=='run');g[field]=value
+                self.assertEqual(verify(z,r,seal(r),10,p)['state'],'HOLD',field)
+
     def test_output_dual_meter_and_rejections(self):
         x,r,_,_=setup();n=len(x);p=pcm_pin(x);y,q=render_fixture(x,44100,p,[[0,n]],map_pin(44100,n,p,[[0,n]]),synthetic_fixture=True);self.assertEqual(q['state'],'RENDERED_FIXTURE');r['footprint']=q['footprint']
         v=validate_output(x,y,44100,r);self.assertEqual(v['state'],'VALIDATED_IN_MEMORY',v);print('dual_meter',v,flush=True)

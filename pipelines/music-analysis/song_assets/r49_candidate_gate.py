@@ -57,13 +57,23 @@ def verify(snapshot,recipe,recipe_pin,now,loaded):
         need(recipe['budget']=={'candidates':1,'max_seconds':120,'gpu_bytes':0},'BUDGET')
         need(recipe['code_pins']==loaded==snapshot['code_pins'] and set(loaded)==set(PATHS),'CODE_PINS')
         q=t.get('b01_actual_route_qualification',{});need(q.get('state')=='ACCEPT_SCOPED_ACTUAL_ROUTE' and q.get('version')==snapshot['version'] and q.get('independent_review'),'ROUTE_NOT_QUALIFIED')
-        row=next(z for z in q['rows'] if z['slot']==slot and z['arm']==arm);need(row['source']==s and row['route']==recipe['route'] and row['protection_review'] and row['map']==recipe['map'] and seal(row['map'])==recipe['map_pin'],'PROTECTION_BINDING')
+        rows=[z for z in q['rows'] if z['slot']==slot and z['arm']==arm]
+        need(len(rows)==1,'AMBIGUOUS_QUALIFICATION')
+        row=rows[0];need(row['source']==s and row['route']==recipe['route'] and row['protection_review'] and row['map']==recipe['map'] and seal(row['map'])==recipe['map_pin'],'PROTECTION_BINDING')
         m=row['map'];need(m['source']==s and m['provenance']=='ACTUAL_REVIEWED_SOURCE_BOUND','MAP_PROVENANCE')
         editable=spans(m['editable'],n);protected=spans(m['protected'],n);unknown=spans(m['unknown'],n);fp=spans(recipe['footprint'],n)
         need(disjoint(editable,protected) and disjoint(editable,unknown) and fp==row['footprint'] and bool(fp),'FOOTPRINT_BINDING')
         if arm=='R':need(covered(fp,editable),'PROTECTED_OR_UNKNOWN')
         else:need(fp==[[0,n]] and recipe['gain_db']==-3 and row['common_scalar_exception_review'],'SCALAR_EXCEPTION')
-        g=next(z for z in t['source_route_grants'] if z['slot']==slot and z['arm']==arm)
+        grants=t['source_route_grants']
+        # A run ID is unique across the ledger; the remaining identity fields are checked below.
+        exact=[z for z in grants if z['run_id']==recipe['run_id']]
+        need(len(exact)==1,'AMBIGUOUS_OR_MISSING_RUN')
+        g=exact[0];need(g['slot']==slot and g['arm']==arm,'RUN_SCOPE')
+        # Only distinct, fully consumed history may coexist with the current grant.
+        siblings=[z for z in grants if z['slot']==slot and z['arm']==arm]
+        need(len({z['run_id'] for z in siblings})==len(siblings),'AMBIGUOUS_RUN_HISTORY')
+        need(all(z is g or (z['state']=='CONSUMED' and z['remaining_candidates']==0) for z in siblings),'COMPETING_GRANT')
         need(g['state']=='IN_FLIGHT' and g['remaining_candidates']==1 and g['expires_unix']>now and g['recipe_sha256']==recipe_pin and g['run_id']==recipe['run_id'] and g['claim']==recipe['claim'] and g['version']==snapshot['version'] and g['destination']==recipe['destination'] and g['code_pins']==loaded and g['runtime_pin']==recipe['runtime_pin'],'CURRENT_GRANT')
         need(sum(z['task']==592 and z['claim']==recipe['claim'] and z['state']=='RESERVED' for z in a['concurrency']['pending_claims'])==1,'CURRENT_CLAIM')
         return dict(state='PREFLIGHT_ELIGIBLE',execution_authority=False)
