@@ -1,5 +1,9 @@
 # 已讨论决策与研究结论索引
 
+## V02-R4.9 实际精修与 Gemini 双向评价（Owner 方向确认，设计 DRAFT）
+
+2026-12-16 Owner 确认将实际音乐处理优先、Gemini DEV 反馈与正式真人质量评价解耦。[规划 #588](https://github.com/kaicreator-mm/audio-kg/issues/588) · [实际优先设计、七节点规划 DAG 及交付恢复证据](../architecture/v020/v02/r4.9/ACTUAL-REFINEMENT-LOOP.md) · [草案 PR #587](https://github.com/kaicreator-mm/audio-kg/pull/587)。R4.8 研究12/12、正式0/3及全部历史权利、负结果、消耗授权保持不变。直接文件夹回读确认 G06–G15 文件元数据10/20，新增 G11/G12 实际观测，累计5/20；纠正 search 接口未列出音频/JSON导致的误判。未设计冻结/原生激活，无新渲染授权或正式质量声明。
+
 ## V02-R4.5 产品方向（DRAFT，尚未 Product Freeze）
 
 Owner 指定 AI Music Expressiveness & Humanization；[规划 #482](https://github.com/kaicreator-mm/audio-kg/issues/482)，[L1](../architecture/v020/v02/r4.5/L1-PRODUCT-EVIDENCE.md)、[PRD 候选](../architecture/v020/v02/r4.5/PRD.md)、[评价提案](../architecture/v020/v02/r4.5/EVALUATION-PROPOSAL.md)、[继承边界](../architecture/v020/v02/r4.5/INHERITANCE.md)、[非执行路线](../architecture/v020/v02/r4.5/ROADMAP.md)。已接受 R4.4 研究 handoff 保持原范围，不授予正式激活或真实素材处理；待独立产品审核、Owner exact freeze 后进入 L2 和正式 DAG。
