@@ -13,7 +13,7 @@ VERSION='version/v0.2.0-r4.6'
 LEDGER='docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json'
 SCOPE='PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY'
 ROUTES={'E':'E08_LINKED_UNIFORM_GAIN','R':'R49_NATIVE_LINKED_PEAK'}
-PATHS={'gate':'song_assets/r49_candidate_gate.py','peak':'music_algorithms/r49_native_peak.py','meter':'music_algorithms/r44_candidates/p04_block_truepeak/block_truepeak.py','protection':'song_assets/r48_protection.py'}
+PATHS={'gate':'song_assets/r49_candidate_gate.py','peak':'music_algorithms/r49_native_peak.py','meter':'music_algorithms/r44_candidates/p04_block_truepeak/block_truepeak.py','protection':'song_assets/r48_protection.py','caller':'song_assets/r49_staged_candidate.py','algorithm_init':'music_algorithms/__init__.py'}
 
 
 def seal(x):
