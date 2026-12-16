@@ -62,4 +62,35 @@ class AuthorityProjection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'PROJECTION_DERIVATION'):p.validate_derivation(data,bad)
 
 
+    def test_type_strict_derivation(self):
+        for original,altered in ((1,True),(True,1),(1,1.0),(1.0,1)):
+            _,r,s,pins=setup()
+            a=s['ledger'];a['r49_successor_transition']['dispatch_enabled']=original
+            data=raw(a);doc=p.project(data);bad=copy.deepcopy(doc)
+            bad['ledger']['r49_successor_transition']['dispatch_enabled']=altered
+            self.assertEqual(doc,bad)  # precisely the former Python-equality bug
+            self.assertEqual(p.validate_derivation(data,doc)['state'],'SHADOW_VERIFIED')
+            self.assertEqual(g.verify(s,r,g.seal(r),10,pins),
+                g.verify(dict(s,ledger=doc['ledger']),r,g.seal(r),10,pins))
+            with self.assertRaisesRegex(ValueError,'PROJECTION_DERIVATION'):
+                p.validate_derivation(data,p.decode_shadow(response(data,bad)))
+            if type(original) is int and type(altered) is bool:
+                self.assertEqual(g.verify(s,r,g.seal(r),10,pins)['state'],'HOLD')
+                self.assertEqual(g.verify(dict(s,ledger=bad['ledger']),r,g.seal(r),10,pins)['state'],'PREFLIGHT_ELIGIBLE')
+
+    def test_nested_types_and_nonfinite(self):
+        _,_,s,_=setup();a=s['ledger']
+        data=raw(a);doc=p.project(data)
+        for value in (True,1.0):
+            bad=copy.deepcopy(doc)
+            bad['ledger']['r49_successor_transition']['source_route_grants'][0]['remaining_candidates']=value
+            with self.assertRaisesRegex(ValueError,'PROJECTION_DERIVATION'):
+                p.validate_derivation(data,bad)
+        bad=copy.deepcopy(doc);bad['ledger']['generation']=float('nan')
+        with self.assertRaises(ValueError):p.validate_derivation(data,bad)
+        a['r49_successor_transition']['dispatch_enabled']=float('inf')
+        data=raw(a)
+        with self.assertRaises(ValueError):p.validate_derivation(data,p.project(data))
+
+
 if __name__=='__main__':unittest.main()
