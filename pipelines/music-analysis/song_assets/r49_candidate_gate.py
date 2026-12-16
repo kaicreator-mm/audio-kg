@@ -24,7 +24,7 @@ TREATMENT_CAP_DB=0.57
 TREATMENT_TOTAL_DB=2.57
 RESIDUAL_ROUTES=(RESIDUAL_ROUTE,TREATMENT_ROUTE)
 SCALAR_ARITHMETIC='FLOAT64_MULTIPLY_SINGLE_FLOAT32_ROUND'
-PATHS={'gate':'song_assets/r49_candidate_gate.py','peak':'music_algorithms/r49_native_peak.py','meter':'music_algorithms/r44_candidates/p04_block_truepeak/block_truepeak.py','protection':'song_assets/r48_protection.py','caller':'song_assets/r49_staged_candidate.py','algorithm_init':'music_algorithms/__init__.py'}
+PATHS={'projection':'song_assets/r49_authority_projection.py','gate':'song_assets/r49_candidate_gate.py','peak':'music_algorithms/r49_native_peak.py','meter':'music_algorithms/r44_candidates/p04_block_truepeak/block_truepeak.py','protection':'song_assets/r48_protection.py','caller':'song_assets/r49_staged_candidate.py','algorithm_init':'music_algorithms/__init__.py'}
 
 
 def seal(x):
@@ -175,8 +175,13 @@ def live_preflight(recipe,pin):
         return b if raw else json.loads(b)
     def refs():return {k:get('/git/ref/heads/'+v)['object']['sha'] for k,v in [('control',CONTROL),('version',VERSION)]}
     try:
-        p=refs();raw=get('/contents/'+LEDGER+'?ref='+p['control'],True)
-        need(blob(raw)==get('/contents/'+LEDGER+'?ref='+p['control'])['sha'],'LEDGER_BLOB');a=json.loads(raw)
+        from .r49_authority_projection import LIVE_PATH,LIVE_QUERY,decode_live
+        p=refs()
+        left=20-(time.monotonic()-start);need(left>0,'LIVE_TIMEOUT')
+        response=subprocess.check_output(['gh','api','graphql','-f','query='+LIVE_QUERY,
+            '-f','full='+p['control']+':'+LEDGER,
+            '-f','shadow='+p['control']+':'+LIVE_PATH],timeout=left)
+        a=decode_live(json.loads(response),p['version'])['ledger']
         # Fail early when no exact grant; never need a media file to refuse.
         need(bool(a['r49_successor_transition']['source_route_grants']),'NO_CURRENT_GRANTS')
         deps=get('/issues/592/dependencies/blocked_by?per_page=100');need(len(deps)==1 and deps[0]['number']==591 and deps[0]['state']=='closed','NATIVE_DEPENDENCIES')
