@@ -74,7 +74,7 @@ def publish_shadow_pair(adapter,branch,expected_head,full_raw,message):
     plan=prepare_pair(full_raw)
     # The shadow experiment must preserve all actual authority content.
     current=adapter.read_blob(expected_head,LEDGER)
-    current_plan=prepare_pair(current)
+    prepare_pair(current)
     need(json.dumps(_strict_json(current),sort_keys=True,separators=(',',':'),allow_nan=False)==
         json.dumps(_strict_json(full_raw),sort_keys=True,separators=(',',':'),allow_nan=False),'SHADOW_MUTATION')
     base=adapter.tree(expected_head);need(_oid(base),'TREE_ID')
