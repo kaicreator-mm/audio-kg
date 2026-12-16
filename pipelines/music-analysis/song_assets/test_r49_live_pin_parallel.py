@@ -7,6 +7,10 @@ import time
 import unittest
 from unittest.mock import patch
 from . import r49_candidate_gate as g
+from . import r49_authority_projection as p
+
+CONTROL_PIN='c'*40
+VERSION_PIN='a'*40
 
 
 class LivePinParallel(unittest.TestCase):
@@ -27,24 +31,37 @@ class LivePinParallel(unittest.TestCase):
 
     def _fake(self,mode):
         lock=threading.Lock();counts={};root=pathlib.Path(g.__file__).resolve().parent.parent
-        raw=json.dumps({'r49_successor_transition':{'source_route_grants':[] if mode=='no_grants' else [{}]}}).encode()
+        raw=json.dumps(dict(generation=2,state='ACTIVE',concurrency=dict(pending_claims=[]),
+            r49_successor_transition=dict(source_route_grants=[] if mode=='no_grants' else [{}]),
+            r49_compact_transport=dict(state='ACTIVE_COMPACT_R49',schema=p.LIVE_SCHEMA,
+                version=VERSION_PIN,writer_review='592/123'))).encode()
+        doc=p.project_live(raw)
+        if mode=='shadow':doc=p.project(raw)
+        if mode=='stale':doc['full_ledger_blob']='f'*40
+        body=p.canonical_live(doc)
+        graph=dict(data=dict(repository=dict(full=dict(oid=g.blob(raw),byteSize=len(raw)),
+            shadow=dict(oid=g.blob(body),byteSize=len(body),text=body.decode(),isTruncated=False))))
         expected={k:g.blob((root/v).read_bytes()) for k,v in g.PATHS.items()}
         def get(args,timeout):
             self.assertGreater(timeout,0);self.assertLessEqual(timeout,20)
+            if args[2]=='graphql':
+                self.assertIn('full='+CONTROL_PIN+':'+g.LEDGER,args)
+                self.assertIn('shadow='+CONTROL_PIN+':'+p.LIVE_PATH,args)
+                with lock:counts['graphql']=counts.get('graphql',0)+1
+                if mode=='graph_timeout':raise subprocess.TimeoutExpired(args,timeout)
+                return json.dumps(graph).encode()
             path=args[2][len(g.REPO):]
             with lock:
                 counts[path]=counts.get(path,0)+1
                 n=counts[path]
             if path.startswith('/git/ref/heads/'):
-                obj={'sha':'ctrl' if path.endswith(g.CONTROL) else ('drift' if mode=='drift' and n>1 else 'ver')}
+                obj={'sha':CONTROL_PIN if path.endswith(g.CONTROL) else ('d'*40 if mode=='drift' and n>1 else VERSION_PIN)}
                 return json.dumps({'object':obj}).encode()
-            if path=='/contents/'+g.LEDGER+'?ref=ctrl':
-                return raw if '-H' in args else json.dumps({'sha':g.blob(raw)}).encode()
             if path.startswith('/issues/592/dependencies/'):return b'[{"number":591,"state":"closed"}]'
             if path.startswith('/issues/591/dependencies/'):return b'[{"number":592}]'
             if path=='/issues/592':return b'{"state":"open"}'
             for k,v in g.PATHS.items():
-                if path=='/contents/pipelines/music-analysis/'+v+'?ref=ver':
+                if path=='/contents/pipelines/music-analysis/'+v+'?ref='+VERSION_PIN:
                     if mode=='timeout' and k=='peak':raise subprocess.TimeoutExpired(args,timeout)
                     if mode=='malformed' and k=='peak':return b'{}'
                     return json.dumps({'sha':'wrong' if mode=='pin_mismatch' and k=='peak' else expected[k]}).encode()
@@ -58,13 +75,14 @@ class LivePinParallel(unittest.TestCase):
             self.assertEqual(g.live_preflight({},'pin'),sentinel)
         snap,recipe,pin,now,loaded=verify.call_args.args
         self.assertEqual(snap['code_pins'],pins);self.assertEqual(loaded,pins)
-        self.assertEqual(snap['control'],'ctrl');self.assertEqual(snap['version'],'ver');self.assertTrue(snap['native_ready'])
+        self.assertEqual(snap['control'],CONTROL_PIN);self.assertEqual(snap['version'],VERSION_PIN);self.assertTrue(snap['native_ready'])
+        self.assertEqual(counts['graphql'],1)
         self.assertEqual(counts['/git/ref/heads/'+g.CONTROL],2)
         self.assertEqual(counts['/git/ref/heads/'+g.VERSION],2)
-        self.assertEqual(sum(counts.get('/contents/pipelines/music-analysis/'+v+'?ref=ver',0) for v in g.PATHS.values()),6)
+        self.assertEqual(sum(counts.get('/contents/pipelines/music-analysis/'+v+'?ref='+VERSION_PIN,0) for v in g.PATHS.values()),len(g.PATHS))
 
     def test_timeout_malformed_drift_no_grants_fail_closed(self):
-        for mode in ('timeout','malformed','drift','no_grants'):
+        for mode in ('timeout','malformed','drift','no_grants','shadow','stale','graph_timeout'):
             get,counts,pins=self._fake(mode)
             with patch.object(g.subprocess,'check_output',side_effect=get),patch.object(g,'verify') as verify:
                 q=g.live_preflight({},'pin')

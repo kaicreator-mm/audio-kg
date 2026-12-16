@@ -86,3 +86,56 @@ def publish_shadow_pair(adapter,branch,expected_head,full_raw,message):
     verify_readback(adapter.read_blob(commit,LEDGER),adapter.read_blob(commit,SHADOW),plan)
     return dict(state='SHADOW_PAIR_PUBLISHED',commit=commit,full_blob=plan['full_blob'],
         shadow_blob=plan['shadow_blob'],execution_authority=False)
+
+
+def prepare_live_pair(full_raw):
+    """Pure controller preparation, never issues a claim or grant."""
+    from .r49_authority_projection import LIVE_PATH,project_live,canonical_live
+    doc=project_live(full_raw)
+    shadow=canonical_live(doc)
+    from .r49_authority_projection import MAX_SHADOW_BYTES
+    need(0<len(shadow)<=MAX_SHADOW_BYTES,'LIVE_SIZE')
+    return dict(full_blob=blob(full_raw),projection_blob=blob(shadow),
+        tree_elements=[dict(path=LEDGER,mode='100644',type='blob',content=full_raw.decode('utf-8')),
+            dict(path=LIVE_PATH,mode='100644',type='blob',content=shadow.decode('utf-8'))])
+
+
+def verify_live_readback(full_raw,projection_raw,plan):
+    from .r49_authority_projection import project_live,canonical_live,strict_json
+    need(blob(full_raw)==plan['full_blob'] and blob(projection_raw)==plan['projection_blob'],'PAIR_READBACK_BLOB')
+    need(canonical_live(strict_json(projection_raw))==canonical_live(project_live(full_raw)),'PROJECTION_DERIVATION')
+    return dict(state='LIVE_PAIR_VERIFIED',execution_authority=False)
+
+
+def publish_live_pair(adapter,expected_head,full_raw,message,initial=False):
+    """Designated controller only. Caller supplies independently authorized full state.
+
+    Adapter contract is identical to publish_shadow_pair; no REST-only ref PATCH.
+    Initial migration may only add the exact transport activation to a terminal
+    ledger. Subsequent writes require a valid pair at the expected parent.
+    """
+    from .r49_candidate_gate import CONTROL
+    from .r49_authority_projection import LIVE_PATH,LIVE_ACTIVATION,canonical_live,strict_json
+    need(type(initial) is bool and _oid(expected_head) and adapter.ref(CONTROL)==expected_head,'REF_DRIFT')
+    current=adapter.read_blob(expected_head,LEDGER)
+    plan=prepare_live_pair(full_raw)
+    if initial:
+        prepare_pair(current)
+        prior=strict_json(current);new=strict_json(full_raw)
+        need(LIVE_ACTIVATION not in prior,'ALREADY_MIGRATED')
+        new.pop(LIVE_ACTIVATION)
+        need(canonical_live(prior)==canonical_live(new),'MIGRATION_MUTATION')
+    else:
+        prior_plan=prepare_live_pair(current)
+        verify_live_readback(current,adapter.read_blob(expected_head,LIVE_PATH),prior_plan)
+        need(canonical_live(strict_json(current)[LIVE_ACTIVATION])==
+            canonical_live(strict_json(full_raw)[LIVE_ACTIVATION]),'TRANSPORT_ACTIVATION_DRIFT')
+    base=adapter.tree(expected_head);need(_oid(base),'TREE_ID')
+    tree=adapter.create_tree(base,plan['tree_elements']);need(_oid(tree),'TREE_ID')
+    commit=adapter.create_commit(expected_head,tree,message);need(_oid(commit),'COMMIT_ID')
+    verify_live_readback(adapter.read_blob(commit,LEDGER),adapter.read_blob(commit,LIVE_PATH),plan)
+    need(adapter.cas(CONTROL,expected_head,commit,force=False) is True,'CAS_REJECTED')
+    need(adapter.ref(CONTROL)==commit,'REF_READBACK')
+    verify_live_readback(adapter.read_blob(commit,LEDGER),adapter.read_blob(commit,LIVE_PATH),plan)
+    return dict(state='LIVE_PAIR_PUBLISHED',commit=commit,full_blob=plan['full_blob'],
+        projection_blob=plan['projection_blob'],execution_authority=False)
