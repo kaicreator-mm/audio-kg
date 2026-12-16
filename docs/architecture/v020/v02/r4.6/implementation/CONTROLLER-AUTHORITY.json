@@ -77,7 +77,44 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-09",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "dbdcf7a1674512c017fe0786f755e237cfd84451",
+        "task_base": "dbdcf7a1674512c017fe0786f755e237cfd84451",
+        "branch": "task/r49-b01-reviewed-transient",
+        "scope": "Exact accepted PR601 G12 bounded treatment engineering only; synthetic tests; no real media/render/grant",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
+          "pipelines/music-analysis/song_assets/r49_staged_candidate.py",
+          "pipelines/music-analysis/song_assets/test_r49_reviewed_transient.py"
+        ],
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-reviewed-transient-20261216",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g9",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "task/r49-b01-reviewed-transient",
+          "expected_base_sha": "dbdcf7a1674512c017fe0786f755e237cfd84451",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7764914675",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+          "dispatch_state": "CLAIMED",
+          "admission_generation": 9,
+          "claimed_by": "audio-kg-r49-continuing-controller-web"
+        }
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -6933,6 +6970,19 @@
           "execution_authority": false
         }
       }
+    },
+    "bounded_transient_treatment": {
+      "state": "ENGINEERING_ONLY",
+      "design_review": "591/7764914675",
+      "pr_review": "601/7764916043",
+      "design_head": "c9be96494176919c65df86be760d16b2762b4f7d",
+      "design_tree": "1e7b39be652a15da41f20351a5ba3ba9f1e36125",
+      "integration": "dbdcf7a1674512c017fe0786f755e237cfd84451",
+      "slot": "G12",
+      "implementation_attempts": 1,
+      "actual_qualification_attempts": 1,
+      "reset_prior_attempts": false,
+      "execution_authority": false
     }
   }
 }
