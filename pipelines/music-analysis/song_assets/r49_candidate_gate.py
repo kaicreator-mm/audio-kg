@@ -13,6 +13,9 @@ VERSION='version/v0.2.0-r4.6'
 LEDGER='docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json'
 SCOPE='PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY'
 ROUTES={'E':'E08_LINKED_UNIFORM_GAIN','R':'R49_NATIVE_LINKED_PEAK'}
+RESIDUAL_ROUTE='R49_SCALAR_BASE_LOCAL_RESIDUAL'
+RESIDUAL_BASES={'G11':-1.5,'G12':-2.0}
+SCALAR_ARITHMETIC='FLOAT64_MULTIPLY_SINGLE_FLOAT32_ROUND'
 PATHS={'gate':'song_assets/r49_candidate_gate.py','peak':'music_algorithms/r49_native_peak.py','meter':'music_algorithms/r44_candidates/p04_block_truepeak/block_truepeak.py','protection':'song_assets/r48_protection.py','caller':'song_assets/r49_staged_candidate.py','algorithm_init':'music_algorithms/__init__.py'}
 
 
@@ -43,11 +46,54 @@ def disjoint(a,b):
     return all(y<=u or v<=x for x,y in a for u,v in b)
 
 
+def residual_contract(recipe):
+    s=recipe['source'];n=s['frames'];m=recipe['map'];base=recipe['base_db']
+    need(recipe['arm']=='R' and recipe['route']==RESIDUAL_ROUTE and type(base) in (int,float) and base==RESIDUAL_BASES[recipe['slot']],'RESIDUAL_POLICY')
+    need(recipe['ceiling_db']==-1 and recipe['max_cut_db']==3 and recipe['baseline_arithmetic']==SCALAR_ARITHMETIC and recipe['operation_span']==[[0,n]],'RESIDUAL_POLICY')
+    need(m['source']==s and m['provenance']=='ACTUAL_REVIEWED_SOURCE_BOUND' and seal(m)==recipe['map_pin'],'RESIDUAL_MAP')
+    need(type(recipe['protection_review']) is str and bool(recipe['protection_review']),'RESIDUAL_PROTECTION_REVIEW')
+    e=recipe['scalar_exception']
+    need(type(e.get('review')) is str and bool(e['review']),'RESIDUAL_SCALAR_REVIEW')
+    expected=dict(source=s,arm='R',route=RESIDUAL_ROUTE,base_db=base,operation_span=[[0,n]],baseline_arithmetic=SCALAR_ARITHMETIC,review=e['review'],version=recipe['version'])
+    need(e==expected,'RESIDUAL_SCALAR_EXCEPTION')
+    editable=spans(m['editable'],n);protected=spans(m['protected'],n);unknown=spans(m['unknown'],n)
+    cursor=0
+    for a,b in sorted(editable+protected+unknown):
+        need(a==cursor,'RESIDUAL_PARTITION');cursor=b
+    need(cursor==n,'RESIDUAL_PARTITION')
+    fp=spans(recipe['footprint'],n)
+    need(bool(fp) and covered(fp,editable),'PROTECTED_OR_UNKNOWN')
+    return base,fp
+
+
+def residual_expected(x,recipe):
+    """Exact bounded arithmetic shared by staged renderer and output recomputation."""
+    import numpy as np
+    from music_algorithms.r49_native_peak import _envelope,_regions,_merge,HALO,pcm_pin
+    base,fp=residual_contract(recipe);s=recipe['source'];n=s['frames']
+    need(x.dtype==np.dtype('<f4') and x.shape==(n,2) and pcm_pin(x)==s['pcm_sha256'] and np.isfinite(x).all(),'RESIDUAL_INPUT')
+    g=_envelope(x,s['rate'],10**((-1-base)/20))
+    need(np.isfinite(g).all() and np.all(g>0) and np.all(g<=1),'RESIDUAL_ENVELOPE')
+    support=_regions(g<1);actual=_merge([[max(0,a-HALO),min(n,b+HALO)] for a,b in support])
+    need(bool(support) and actual==fp,'FOOTPRINT_DRIFT_OR_PROTECTED')
+    b=10**(base/20);combined=b*g
+    need(np.all(combined>=10**(-3/20)) and np.all(combined<=1),'GAIN_BUDGET')
+    scaled=x.astype(np.float64)*b
+    baseline=scaled.astype('<f4');y=(scaled*g[:,None]).astype('<f4')
+    need(np.isfinite(y).all() and np.array_equal(np.signbit(x),np.signbit(y)),'RESIDUAL_OUTPUT')
+    need(float(np.max(np.abs(y.astype(np.float64)-baseline.astype(np.float64))))>1e-5,'SCALAR_ONLY')
+    return baseline,y
+
+
 def verify(snapshot,recipe,recipe_pin,now,loaded):
     """Pure, testable decision; synthetic snapshots cannot confer execution authority."""
     try:
         a=snapshot['ledger'];t=a['r49_successor_transition'];s=recipe['source'];n=s['frames'];arm=recipe['arm'];slot=recipe['slot']
-        need(seal(recipe)==recipe_pin and recipe['scope']==SCOPE and recipe['route']==ROUTES[arm],'RECIPE')
+        residual=arm=='R' and recipe['route']==RESIDUAL_ROUTE
+        need(seal(recipe)==recipe_pin and recipe['scope']==SCOPE and (residual or recipe['route']==ROUTES[arm]),'RECIPE')
+        if residual:
+            activation=t.get('scalar_residual_route_activation',{})
+            need(activation.get('state')=='ACTIVE_SCOPED_ACTUAL_QUALIFICATION' and activation.get('version')==snapshot['version'] and activation.get('design_review')=='591/7762087543' and activation.get('implementation_review'),'RESIDUAL_NOT_ACTIVATED')
         need(a['generation']==2 and a['state']=='ACTIVE' and t['state']=='ACTIVE_SCOPED_R49' and t['dispatch_enabled'] is True,'CONTROLLER')
         need(snapshot['native_ready'] is True and snapshot['task']==592 and snapshot['version']==recipe['version'],'CURRENT_TASK')
         need(slot in t['initial_cohort'] and t['owner_scope']['state']=='OWNER_AUTHORIZED_CONDITIONAL_PRIVATE_DSP' and t['owner_scope']['receipt']=='591/7756623307','OWNER_SCOPE')
@@ -63,7 +109,10 @@ def verify(snapshot,recipe,recipe_pin,now,loaded):
         m=row['map'];need(m['source']==s and m['provenance']=='ACTUAL_REVIEWED_SOURCE_BOUND','MAP_PROVENANCE')
         editable=spans(m['editable'],n);protected=spans(m['protected'],n);unknown=spans(m['unknown'],n);fp=spans(recipe['footprint'],n)
         need(disjoint(editable,protected) and disjoint(editable,unknown) and fp==row['footprint'] and bool(fp),'FOOTPRINT_BINDING')
-        if arm=='R':need(covered(fp,editable),'PROTECTED_OR_UNKNOWN')
+        if residual:
+            residual_contract(recipe)
+            need(all(row.get(k)==recipe[k] for k in ('base_db','baseline_arithmetic','operation_span','scalar_exception','protection_review')),'RESIDUAL_QUALIFICATION_BINDING')
+        elif arm=='R':need(covered(fp,editable),'PROTECTED_OR_UNKNOWN')
         else:need(fp==[[0,n]] and recipe['gain_db']==-3 and row['common_scalar_exception_review'],'SCALAR_EXCEPTION')
         grants=t['source_route_grants']
         # A run ID is unique across the ledger; the remaining identity fields are checked below.
@@ -75,6 +124,7 @@ def verify(snapshot,recipe,recipe_pin,now,loaded):
         need(len({z['run_id'] for z in siblings})==len(siblings),'AMBIGUOUS_RUN_HISTORY')
         need(all(z is g or (z['state']=='CONSUMED' and z['remaining_candidates']==0) for z in siblings),'COMPETING_GRANT')
         need(g['state']=='IN_FLIGHT' and g['remaining_candidates']==1 and g['expires_unix']>now and g['recipe_sha256']==recipe_pin and g['run_id']==recipe['run_id'] and g['claim']==recipe['claim'] and g['version']==snapshot['version'] and g['destination']==recipe['destination'] and g['code_pins']==loaded and g['runtime_pin']==recipe['runtime_pin'],'CURRENT_GRANT')
+        if residual:need(g.get('qualification_sha256')==seal(row),'RESIDUAL_GRANT_QUALIFICATION')
         need(sum(z['task']==592 and z['claim']==recipe['claim'] and z['state']=='RESERVED' for z in a['concurrency']['pending_claims'])==1,'CURRENT_CLAIM')
         return dict(state='PREFLIGHT_ELIGIBLE',execution_authority=False)
     except (KeyError,TypeError,ValueError,StopIteration,IndexError) as e:
@@ -117,10 +167,14 @@ def validate_output(x,y,rate,recipe):
         need(np.all(gain[valid]>=10**(-3/20)-2e-7) and np.all(np.abs(gain[both,0]-gain[both,1])<=2e-7),'LINKED_GAIN')
         if arm=='E':need(np.array_equal(y,(x.astype(float)*10**(-3/20)).astype('<f4')),'SCALAR_BASELINE')
         else:
+            reference=x
+            if recipe.get('route')==RESIDUAL_ROUTE:
+                reference,expected=residual_expected(x,recipe)
+                need(expected.tobytes()==y.tobytes(),'RESIDUAL_EXPECTED_PCM')
             cursor=0
             for a,b in fp:
-                need(x[cursor:a].tobytes()==y[cursor:a].tobytes(),'OUTSIDE_FOOTPRINT');cursor=b
-            need(x[cursor:].tobytes()==y[cursor:].tobytes(),'OUTSIDE_FOOTPRINT')
+                need(reference[cursor:a].tobytes()==y[cursor:a].tobytes(),'OUTSIDE_FOOTPRINT');cursor=b
+            need(reference[cursor:].tobytes()==y[cursor:].tobytes(),'OUTSIDE_FOOTPRINT')
             xx=x.astype(float);yy=y.astype(float);g=float(np.sum(xx*yy)/np.sum(xx*xx));need(np.isfinite(g) and np.max(np.abs(yy-g*xx))>1e-5,'SCALAR_ONLY')
         grid=20*math.log10(max(_meter(y),float(np.max(np.abs(y))),1e-30))
         p=subprocess.run(['ffmpeg','-hide_banner','-nostdin','-nostats','-threads','1','-f','f32le','-ar',str(rate),'-ac','2','-i','pipe:0','-af','ebur128=peak=true:framelog=verbose','-f','null','-'],input=y.tobytes(),capture_output=True,timeout=90,check=True)

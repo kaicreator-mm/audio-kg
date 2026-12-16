@@ -13,7 +13,7 @@ import sys
 import tempfile
 import time
 
-from .r49_candidate_gate import live_preflight, need, seal, validate_output
+from .r49_candidate_gate import live_preflight, need, seal, validate_output, RESIDUAL_ROUTE, residual_expected
 
 
 def canonical(obj):
@@ -72,6 +72,8 @@ def render_pcm(x,recipe):
     if arm=='E':
         need(recipe['footprint']==[[0,n]] and recipe['gain_db']==-3,'SCALAR_POLICY')
         return (x.astype(float)*10**(-3/20)).astype('<f4')
+    if arm=='R' and recipe.get('route')==RESIDUAL_ROUTE:
+        return residual_expected(x,recipe)[1]
     need(arm=='R','ARM');cap=10**(recipe['ceiling_db']/20)
     need(max(_meter(x),float(np.max(np.abs(x))))>cap,'NO_CHANGE')
     gain=_envelope(x,s['rate'],cap);support=_regions(gain<1.)
