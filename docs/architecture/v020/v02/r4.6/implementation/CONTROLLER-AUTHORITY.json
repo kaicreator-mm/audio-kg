@@ -77,7 +77,36 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 592,
+        "node": "C01",
+        "claim": "R49-G2-C01-592-03",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "1a17f41f3c12a97c95ac09f17367846451fa5f91",
+        "scope": "One accepted G12 R recovery only; no E rerun; no further retries",
+        "write_scope": [
+          "/home/cc/private-r49-b01.1TFrsM/G12/c01-5ddf1bad/R-recovery-1a17f41f"
+        ],
+        "jit_readback": "job_01M9Z6FGRA00EHY067QW4WDVRN",
+        "qualification_review": "591/7766291209",
+        "combined_review": "592/7766872861",
+        "admission_packet_sha256": "90c6aee0703edfcdb78ecc6e2aa7c52f07f514089b011d9d30f921ac95b934d8",
+        "budget": {
+          "prior_actual_wall_s": 246.35585844899833,
+          "prior_actual_attempts": 2,
+          "prior_candidates": 1,
+          "planned_additional_attempts": 1,
+          "max_concurrent_cpu_equivalents_assumed": 4,
+          "conservative_attempt_cpu_s": 10800,
+          "limit_cpu_s": 14400,
+          "measured_cpu_seconds": null,
+          "method": "conservative attempt-cap bound, not CPU utilization measurement"
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -6683,6 +6712,29 @@
         "runtime_pin": "2088027842b89797c4074099b16c28b8058e2ce9ee3592f84994edfa51277888",
         "receipt": "592/7766525051",
         "result": "HOLD_TIME_BUDGET"
+      },
+      {
+        "slot": "G12",
+        "arm": "R",
+        "route": "R49_SCALAR_BASE_REVIEWED_TRANSIENT",
+        "state": "IN_FLIGHT",
+        "remaining_candidates": 1,
+        "expires_unix": 1797418871,
+        "recipe_sha256": "63026da01b29611b7a30b90424fe2430da1e9e658f698757c79faa3a4a988cdd",
+        "qualification_sha256": "baeeaa31d4c5a128de1e48b9869138e9771af9db400e9a4986a5015c9f226048",
+        "run_id": "e778bac0611ed44919e6c74408b8895016c62c71e97f44c76bf8bd6256fe36c5",
+        "claim": "R49-G2-C01-592-03",
+        "version": "1a17f41f3c12a97c95ac09f17367846451fa5f91",
+        "destination": "/home/cc/private-r49-b01.1TFrsM/G12/c01-5ddf1bad/R-recovery-1a17f41f",
+        "code_pins": {
+          "gate": "868680ec22905fd960614d5a536b5b4d89836bcc",
+          "peak": "708e6960c9c0e2d5c41a9d63b5bbc0e1c5466d19",
+          "meter": "088f1291e63979ef87e57ae0da2952ed604d0d13",
+          "protection": "8ded22e8abacb6f8001b739a8bd90b1696c83040",
+          "caller": "31cf2b88e155610d55af855a9822570cd344da92",
+          "algorithm_init": "a32c2fb9c0ebb5720e912e3675d78906f9560b59"
+        },
+        "runtime_pin": "2088027842b89797c4074099b16c28b8058e2ce9ee3592f84994edfa51277888"
       }
     ],
     "parent": 588,
@@ -7103,7 +7155,7 @@
         "tests_passed": 24,
         "test_job": "job_01M9Z1J66C00K4MM9FTMJZP1QS"
       },
-      "version": "5ddf1badfca03070a4656428608b5ce8aeb20355",
+      "version": "1a17f41f3c12a97c95ac09f17367846451fa5f91",
       "implementation_review": "591/7765695677",
       "implementation_pr_review": "602/7765697344",
       "engineering_integration": "5ddf1badfca03070a4656428608b5ce8aeb20355",
@@ -7122,6 +7174,249 @@
       }
     },
     "b01_actual_route_qualification": {
+      "state": "ACCEPT_SCOPED_ACTUAL_ROUTE",
+      "version": "1a17f41f3c12a97c95ac09f17367846451fa5f91",
+      "independent_review": "591/7766291209",
+      "rows": [
+        {
+          "arm": "R",
+          "base_db": -2,
+          "baseline_arithmetic": "FLOAT64_MULTIPLY_SINGLE_FLOAT32_ROUND",
+          "footprint": [
+            [
+              3099878,
+              3100382
+            ]
+          ],
+          "map": {
+            "editable": [],
+            "protected": [
+              [
+                3099878,
+                3100382
+              ]
+            ],
+            "provenance": "ACTUAL_REVIEWED_SOURCE_BOUND",
+            "source": {
+              "channels": 2,
+              "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+              "frames": 7819264,
+              "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+              "rate": 44100,
+              "role": "G",
+              "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+              "stream": "a:0"
+            },
+            "unknown": [
+              [
+                0,
+                3099878
+              ],
+              [
+                3100382,
+                7819264
+              ]
+            ]
+          },
+          "operation_span": [
+            [
+              0,
+              7819264
+            ]
+          ],
+          "protection_review": "591/7766291209:G12-TREATMENT-RISK",
+          "route": "R49_SCALAR_BASE_REVIEWED_TRANSIENT",
+          "scalar_exception": {
+            "arm": "R",
+            "base_db": -2,
+            "baseline_arithmetic": "FLOAT64_MULTIPLY_SINGLE_FLOAT32_ROUND",
+            "operation_span": [
+              [
+                0,
+                7819264
+              ]
+            ],
+            "review": "591/7766291209:G12-R-SCALAR-EXCEPTION",
+            "route": "R49_SCALAR_BASE_REVIEWED_TRANSIENT",
+            "source": {
+              "channels": 2,
+              "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+              "frames": 7819264,
+              "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+              "rate": 44100,
+              "role": "G",
+              "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+              "stream": "a:0"
+            },
+            "version": "1a17f41f3c12a97c95ac09f17367846451fa5f91"
+          },
+          "slot": "G12",
+          "source": {
+            "channels": 2,
+            "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+            "frames": 7819264,
+            "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+            "rate": 44100,
+            "role": "G",
+            "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+            "stream": "a:0"
+          },
+          "treatment": {
+            "arm": "R",
+            "base_db": -2,
+            "boundary_disposition": "FULL_FOOTPRINT_AND_UNCERTAINTY_REVIEWED",
+            "component_attribution": "UNKNOWN_MIXED_PROTECTED",
+            "evidence_sha256": "feae0684685b2e819c93cb08e976e9a88a05b66fe1dffbeccf35fc16e03f610a",
+            "footprint": [
+              [
+                3099878,
+                3100382
+              ]
+            ],
+            "kernel_pin": "708e6960c9c0e2d5c41a9d63b5bbc0e1c5466d19",
+            "local_cap_db": 0.57,
+            "map_pin": "176db45a41864de74c14d2fa39798bbeb7a2962e8cd4c9956309d4e97ec936fa",
+            "purpose": "PRIVATE_DEV_ONLY",
+            "review": "591/7766291209:G12-TREATMENT-RISK",
+            "risk_disposition": "REVIEWED_TOLERABLE_BOUNDED_EXPERIMENT",
+            "route": "R49_SCALAR_BASE_REVIEWED_TRANSIENT",
+            "slot": "G12",
+            "source": {
+              "channels": 2,
+              "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+              "frames": 7819264,
+              "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+              "rate": 44100,
+              "role": "G",
+              "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+              "stream": "a:0"
+            },
+            "total_cap_db": 2.57,
+            "version": "1a17f41f3c12a97c95ac09f17367846451fa5f91"
+          }
+        }
+      ],
+      "packet_sha256": "f0eb15c718342efc8a2018ccad1d3d2ba04145987ecdf9c7b9723d8af9401dbe",
+      "admission_packet_sha256": "90c6aee0703edfcdb78ecc6e2aa7c52f07f514089b011d9d30f921ac95b934d8",
+      "materialization_job": "job_01M9Z441HW00BAFG7VVHQRJXR9",
+      "native_preflight": "job_01M9Z42ZJD00MJ910A5061XWX3",
+      "dispositions": {
+        "G12": "PASS_TWO_QUALIFIED_ARMS",
+        "G11": "HOLD_ACTUAL_PROTECTION_ADVISORY_PENDING"
+      },
+      "qualification_attempts_consumed": 1,
+      "actual_candidates": 0,
+      "execution_authority": false,
+      "historical_E_row": {
+        "slot": "G12",
+        "arm": "E",
+        "source": {
+          "role": "G",
+          "stream": "a:0",
+          "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+          "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+          "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+          "rate": 44100,
+          "channels": 2,
+          "frames": 7819264
+        },
+        "route": "E08_LINKED_UNIFORM_GAIN",
+        "map": {
+          "provenance": "ACTUAL_REVIEWED_SOURCE_BOUND",
+          "editable": [],
+          "protected": [
+            [
+              3099878,
+              3100382
+            ]
+          ],
+          "unknown": [
+            [
+              0,
+              3099878
+            ],
+            [
+              3100382,
+              7819264
+            ]
+          ],
+          "source": {
+            "role": "G",
+            "stream": "a:0",
+            "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+            "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+            "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7819264
+          }
+        },
+        "footprint": [
+          [
+            0,
+            7819264
+          ]
+        ],
+        "protection_review": "591/7766291209:G12-E-SCALAR-EXCEPTION",
+        "common_scalar_exception_review": "591/7766291209:G12-E-SCALAR-EXCEPTION"
+      },
+      "rebind_review": "592/7766872861",
+      "rebind_job": "job_01M9Z6FGRA00EHY067QW4WDVRN",
+      "historical_E_version": "5ddf1badfca03070a4656428608b5ce8aeb20355"
+    },
+    "c01_dispatch": {
+      "state": "IN_FLIGHT_R_RECOVERY",
+      "slot": "G12",
+      "claim": "R49-G2-C01-592-03",
+      "qualification": "591/7766291209",
+      "native_readback": "job_01M9Z45FG400JH7WA1QMBT6QR6",
+      "admission_packet_sha256": "823884c98a6b9dfad3e2d102ae4e087d0694368cacab1b49ebf4d075459bdfb2",
+      "remaining_candidates": 1,
+      "actual_candidates": 1,
+      "execution_authority": "EXACT_ONE_SHOT_R_ONLY",
+      "actual_attempts": 2,
+      "receipt": "592/7766525051",
+      "execution_report_sha256": "c0b1f692219beb21742e38a51ab1e3c7e1c71c1781f03a08d234a7e7c2e59b4a",
+      "dispositions": {
+        "G12_E": "COMMITTED_PRIVATE_CANDIDATE",
+        "G12_R": "HOLD_TIME_BUDGET",
+        "G11": "HOLD_ACTUAL_PROTECTION_ADVISORY_PENDING"
+      }
+    },
+    "c01_timeout_recovery": {
+      "state": "ACTIVE_ONE_R_RECOVERY",
+      "receipt": "592/7766554593",
+      "prior_execution": "592/7766525051",
+      "prior_candidates": 1,
+      "prior_attempts": 2,
+      "execution_authority": "EXACT_ONE_SHOT_R_ONLY",
+      "new_grants": 1,
+      "implementation": {
+        "receipt": "592/7766712988",
+        "pr": 603,
+        "head": "2da384094e4c1559395fe5caed09fe5cd3514ace",
+        "tests_passed": 4,
+        "test_job": "job_01M9Z4V1EC00CQJFDWZBB3032R"
+      },
+      "combined_review": "592/7766872861",
+      "pr_review": "603/7766874076",
+      "integration": "1a17f41f3c12a97c95ac09f17367846451fa5f91",
+      "admission_packet_sha256": "90c6aee0703edfcdb78ecc6e2aa7c52f07f514089b011d9d30f921ac95b934d8",
+      "preflight_job": "job_01M9Z6FGRA00EHY067QW4WDVRN",
+      "budget": {
+        "prior_actual_wall_s": 246.35585844899833,
+        "prior_actual_attempts": 2,
+        "prior_candidates": 1,
+        "planned_additional_attempts": 1,
+        "max_concurrent_cpu_equivalents_assumed": 4,
+        "conservative_attempt_cpu_s": 10800,
+        "limit_cpu_s": 14400,
+        "measured_cpu_seconds": null,
+        "method": "conservative attempt-cap bound, not CPU utilization measurement"
+      },
+      "additional_attempts_limit": 1
+    },
+    "b01_actual_route_qualification_prior_recovery": {
       "state": "ACCEPT_SCOPED_ACTUAL_ROUTE",
       "version": "5ddf1badfca03070a4656428608b5ce8aeb20355",
       "independent_review": "591/7766291209",
@@ -7308,41 +7603,6 @@
       "qualification_attempts_consumed": 1,
       "actual_candidates": 0,
       "execution_authority": false
-    },
-    "c01_dispatch": {
-      "state": "HOLD_PARTIAL_EXECUTION",
-      "slot": "G12",
-      "claim": "R49-G2-C01-592-01",
-      "qualification": "591/7766291209",
-      "native_readback": "job_01M9Z45FG400JH7WA1QMBT6QR6",
-      "admission_packet_sha256": "823884c98a6b9dfad3e2d102ae4e087d0694368cacab1b49ebf4d075459bdfb2",
-      "remaining_candidates": 0,
-      "actual_candidates": 1,
-      "execution_authority": false,
-      "actual_attempts": 2,
-      "receipt": "592/7766525051",
-      "execution_report_sha256": "c0b1f692219beb21742e38a51ab1e3c7e1c71c1781f03a08d234a7e7c2e59b4a",
-      "dispositions": {
-        "G12_E": "COMMITTED_PRIVATE_CANDIDATE",
-        "G12_R": "HOLD_TIME_BUDGET",
-        "G11": "HOLD_ACTUAL_PROTECTION_ADVISORY_PENDING"
-      }
-    },
-    "c01_timeout_recovery": {
-      "state": "COMBINED_FOCUSED_REVIEW_PENDING",
-      "receipt": "592/7766554593",
-      "prior_execution": "592/7766525051",
-      "prior_candidates": 1,
-      "prior_attempts": 2,
-      "execution_authority": false,
-      "new_grants": 0,
-      "implementation": {
-        "receipt": "592/7766712988",
-        "pr": 603,
-        "head": "2da384094e4c1559395fe5caed09fe5cd3514ace",
-        "tests_passed": 4,
-        "test_job": "job_01M9Z4V1EC00CQJFDWZBB3032R"
-      }
     }
   }
 }
