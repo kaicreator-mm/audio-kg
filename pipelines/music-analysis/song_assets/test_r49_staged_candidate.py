@@ -1,5 +1,6 @@
 """Synthetic staged-transaction tests; no actual grants or real song editing."""
 import pathlib
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -11,14 +12,14 @@ from . import r49_staged_candidate as c
 
 
 class Staged(unittest.TestCase):
-    def setup_stage(self,root,arm='R'):
+    def setup_stage(self,root,arm='R',run_id='a'*64):
         x=fixture(44100);n=len(x);p=pcm_pin(x)
         stage=root/'.r49-stage-fixture';stage.mkdir(mode=0o700);source=stage/'source.audio';wavfile.write(source,44100,x)
         src=dict(role='G',source_sha256=c.sha(source.read_bytes()),pcm_sha256=p,stream='a:0',rate=44100,channels=2,frames=n);src['clock_id']=c.seal(src)
         y,q=render_fixture(x,44100,p,[[0,n]],map_pin(44100,n,p,[[0,n]]),synthetic_fixture=True)
         self.assertEqual(q['state'],'RENDERED_FIXTURE')
-        r=dict(source=src,arm=arm,footprint=q['footprint'] if arm=='R' else [[0,n]],map=dict(editable=[[0,n]]),ceiling_db=-1,max_cut_db=3,gain_db=-3,run_id='a'*64,destination=str(root/'out'))
-        pin=c.seal(r);c.write_exclusive(stage/'recipe.json',c.canonical(r));c.write_exclusive(root/('.r49-attempt-'+r['run_id']),c.canonical(dict(recipe_sha256=pin,destination=r['destination'])))
+        r=dict(source=src,arm=arm,footprint=q['footprint'] if arm=='R' else [[0,n]],map=dict(editable=[[0,n]]),ceiling_db=-1,max_cut_db=3,gain_db=-3,run_id=run_id,destination=str(root/'out'))
+        pin=c.seal(r);c.write_exclusive(stage/'recipe.json',c.canonical(r));c.write_exclusive(root/('.r49-attempt-'+r['run_id']),c.run_record(stage,r))
         return stage,r,x,y
 
     def test_live_denial_before_paths(self):
@@ -63,6 +64,27 @@ class Staged(unittest.TestCase):
                 if len(checks)==2:raise ValueError('REVOKED')
             with self.assertRaisesRegex(ValueError,'REVOKED'):c.publish(stage,dest,r,q,revoked)
             self.assertFalse(dest.exists());self.assertTrue((root/('.r49-attempt-'+r['run_id'])).exists())
+
+    def test_durable_worker_uniqueness(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=pathlib.Path(td);stage,r,_,_=self.setup_stage(root)
+            alternate=root/'.r49-stage-other';shutil.copytree(stage,alternate)
+            marker=root/('.r49-worker-attempt-'+r['run_id'])
+            runtime=c.runtime_descriptor()
+            with patch.object(c,'live'),patch.object(c,'require_runtime',return_value=runtime):
+                with self.assertRaisesRegex(ValueError,'ATTEMPT_STAGE_BINDING'):c.stage_worker(alternate)
+                self.assertFalse(marker.exists())
+                self.assertEqual(c.stage_worker(stage)['state'],'STAGED')
+                self.assertEqual(marker.read_bytes(),c.run_record(stage,r))
+                with self.assertRaises(FileExistsError):c.stage_worker(stage)
+                with self.assertRaisesRegex(ValueError,'ATTEMPT_STAGE_BINDING'):c.stage_worker(alternate)
+                shutil.rmtree(stage);shutil.copytree(alternate,stage)
+                self.assertTrue(marker.exists())
+                with self.assertRaises((FileExistsError,ValueError)):c.stage_worker(stage)
+                shutil.rmtree(stage)
+                other,r2,_,_=self.setup_stage(root,run_id='b'*64)
+                self.assertEqual(c.stage_worker(other)['state'],'STAGED')
+                self.assertTrue((root/('.r49-worker-attempt-'+r2['run_id'])).exists())
 
     def test_readback_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as td:

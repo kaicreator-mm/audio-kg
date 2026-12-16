@@ -93,6 +93,14 @@ def write_exclusive(path,raw):
         f.write(raw);f.flush();os.fsync(f.fileno())
 
 
+def run_record(stage,recipe):
+    dest=pathlib.Path(recipe['destination']);run=recipe['run_id']
+    need(re.fullmatch('[0-9a-f]{64}',run) is not None,'RUN_ID')
+    need(stage.is_absolute() and stage.resolve()==stage and stage.parent==dest.parent and stage.name.startswith('.r49-stage-'),'STAGE_DIRECTORY')
+    st=stage.stat();need(stage.is_dir() and st.st_uid==os.getuid() and st.st_mode&0o777==0o700,'STAGE_DIRECTORY')
+    return canonical(dict(recipe_sha256=seal(recipe),destination=str(dest),run_id=run,stage=str(stage),stage_device=st.st_dev,stage_inode=st.st_ino))
+
+
 def readback(wav,receipt,recipe):
     import numpy as np
     from scipy.io import wavfile
@@ -105,9 +113,10 @@ def stage_worker(stage):
     recipe=json.loads((stage/'recipe.json').read_bytes());pin=seal(recipe)
     live(recipe,pin);runtime=require_runtime(recipe)
     dest=pathlib.Path(recipe['destination']);lock=dest.parent/('.r49-attempt-'+recipe['run_id'])
-    need(lock.read_bytes()==canonical(dict(recipe_sha256=pin,destination=str(dest))),'ATTEMPT_LOCK')
-    need(stage.is_absolute() and stage.resolve()==stage and stage.parent==dest.parent and stage.name.startswith('.r49-stage-') and stage.stat().st_uid==os.getuid() and stage.stat().st_mode&0o777==0o700,'STAGE_DIRECTORY')
-    write_exclusive(stage/'.worker-attempt',canonical(dict(recipe_sha256=pin,run_id=recipe['run_id'])))
+    record=run_record(stage,recipe)
+    need(lock.read_bytes()==record,'ATTEMPT_STAGE_BINDING')
+    # The worker marker survives stage cleanup and is exclusive for this run.
+    write_exclusive(dest.parent/('.r49-worker-attempt-'+recipe['run_id']),record);fsync_dir(dest.parent)
     x=decode(stage/'source.audio',recipe,runtime)
     live(recipe,pin);y=render_pcm(x,recipe)
     result=validate_output(x,y,recipe['source']['rate'],recipe)
@@ -164,9 +173,10 @@ def execute_candidate(source_path,recipe,recipe_pin):
             need(sha(source.read_bytes())==recipe['source']['source_sha256'] and require_runtime(recipe)==runtime,'SOURCE_OR_RUNTIME_DRIFT')
             need(time.monotonic()<deadline,'TIME_BUDGET')
         check();lock=dest.parent/('.r49-attempt-'+recipe['run_id'])
-        write_exclusive(lock,canonical(dict(recipe_sha256=recipe_pin,destination=str(dest))));fsync_dir(dest.parent)
         with tempfile.TemporaryDirectory(prefix='.r49-stage-',dir=dest.parent) as td:
-            stage=pathlib.Path(td);write_exclusive(stage/'source.audio',raw);write_exclusive(stage/'recipe.json',canonical(recipe))
+            stage=pathlib.Path(td)
+            write_exclusive(lock,run_record(stage,recipe));fsync_dir(dest.parent)
+            write_exclusive(stage/'source.audio',raw);write_exclusive(stage/'recipe.json',canonical(recipe))
             left=deadline-time.monotonic();need(left>0,'TIME_BUDGET')
             q=run_worker(stage,left);return publish(stage,dest,recipe,q,check)
     except (ValueError,TypeError,KeyError,IndexError,OSError,subprocess.SubprocessError) as e:
