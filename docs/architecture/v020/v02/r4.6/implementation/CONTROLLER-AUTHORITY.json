@@ -77,7 +77,30 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 592,
+        "node": "C01",
+        "claim": "R49-G2-C01-592-01",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "5ddf1badfca03070a4656428608b5ce8aeb20355",
+        "scope": "One actual G12 E and R private candidate each; no G11 substitute, no retry, no H/ML/publication, CPU only",
+        "write_scope": [
+          "/home/cc/private-r49-b01.1TFrsM/G12/c01-5ddf1bad"
+        ],
+        "jit_readback": "job_01M9Z45FG400JH7WA1QMBT6QR6",
+        "qualification_review": "591/7766291209",
+        "admission_packet_sha256": "823884c98a6b9dfad3e2d102ae4e087d0694368cacab1b49ebf4d075459bdfb2",
+        "budget": {
+          "per_arm_candidates": 1,
+          "per_arm_seconds": 120,
+          "gpu_bytes": 0
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-c01-g12-20261216"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -6580,7 +6603,54 @@
     "scope": "Separate R4.9 successor; same designated continuing controller, no new authority until scoped activation. Existing R4.8 execution_revision/successor and Q obligations retained unchanged; do not interpret top-level G2 active dispatch as R4.9 authorization.",
     "dispatch_enabled": true,
     "execution_authority": false,
-    "source_route_grants": [],
+    "source_route_grants": [
+      {
+        "slot": "G12",
+        "arm": "E",
+        "route": "E08_LINKED_UNIFORM_GAIN",
+        "state": "IN_FLIGHT",
+        "remaining_candidates": 1,
+        "expires_unix": 1797416390,
+        "recipe_sha256": "330501a736cafa31cc7f1e27cbda60dec7093950e53db65c0d3af706d13a111d",
+        "qualification_sha256": "688c0995983446f7c090262401cc1a5c1677e8a7b94384339523c957399cd81c",
+        "run_id": "84c2379229ef8dbd4c5f901273808a79e7225e154ab11eae29a61460ecd67318",
+        "claim": "R49-G2-C01-592-01",
+        "version": "5ddf1badfca03070a4656428608b5ce8aeb20355",
+        "destination": "/home/cc/private-r49-b01.1TFrsM/G12/c01-5ddf1bad/E",
+        "code_pins": {
+          "algorithm_init": "a32c2fb9c0ebb5720e912e3675d78906f9560b59",
+          "caller": "31cf2b88e155610d55af855a9822570cd344da92",
+          "gate": "de3ab4319b43bf71ab5e252ad879c6456dbcacbf",
+          "meter": "088f1291e63979ef87e57ae0da2952ed604d0d13",
+          "peak": "708e6960c9c0e2d5c41a9d63b5bbc0e1c5466d19",
+          "protection": "8ded22e8abacb6f8001b739a8bd90b1696c83040"
+        },
+        "runtime_pin": "2088027842b89797c4074099b16c28b8058e2ce9ee3592f84994edfa51277888"
+      },
+      {
+        "slot": "G12",
+        "arm": "R",
+        "route": "R49_SCALAR_BASE_REVIEWED_TRANSIENT",
+        "state": "IN_FLIGHT",
+        "remaining_candidates": 1,
+        "expires_unix": 1797416390,
+        "recipe_sha256": "7b5277c76a56ec6eeb8fb3101cc09f02c7b37f1e1a6b05547cf6f1082dfc6a31",
+        "qualification_sha256": "1aa9698c250e0c2ce8f51068d059dbf41eeae7df07c85a41a06e80cae1c7dd7a",
+        "run_id": "bedb507aeea72fe9d3d78dd8c1355f3cad7e04e23612d7951cce968a0f970282",
+        "claim": "R49-G2-C01-592-01",
+        "version": "5ddf1badfca03070a4656428608b5ce8aeb20355",
+        "destination": "/home/cc/private-r49-b01.1TFrsM/G12/c01-5ddf1bad/R",
+        "code_pins": {
+          "algorithm_init": "a32c2fb9c0ebb5720e912e3675d78906f9560b59",
+          "caller": "31cf2b88e155610d55af855a9822570cd344da92",
+          "gate": "de3ab4319b43bf71ab5e252ad879c6456dbcacbf",
+          "meter": "088f1291e63979ef87e57ae0da2952ed604d0d13",
+          "peak": "708e6960c9c0e2d5c41a9d63b5bbc0e1c5466d19",
+          "protection": "8ded22e8abacb6f8001b739a8bd90b1696c83040"
+        },
+        "runtime_pin": "2088027842b89797c4074099b16c28b8058e2ce9ee3592f84994edfa51277888"
+      }
+    ],
     "parent": 588,
     "root": 589,
     "design": {
@@ -7204,6 +7274,17 @@
       "qualification_attempts_consumed": 1,
       "actual_candidates": 0,
       "execution_authority": false
+    },
+    "c01_dispatch": {
+      "state": "IN_FLIGHT",
+      "slot": "G12",
+      "claim": "R49-G2-C01-592-01",
+      "qualification": "591/7766291209",
+      "native_readback": "job_01M9Z45FG400JH7WA1QMBT6QR6",
+      "admission_packet_sha256": "823884c98a6b9dfad3e2d102ae4e087d0694368cacab1b49ebf4d075459bdfb2",
+      "remaining_candidates": 2,
+      "actual_candidates": 0,
+      "execution_authority": "EXACT_ONE_SHOT_GRANTS_ONLY"
     }
   }
 }
