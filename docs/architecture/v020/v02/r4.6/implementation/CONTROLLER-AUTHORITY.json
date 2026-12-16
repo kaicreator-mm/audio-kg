@@ -77,7 +77,45 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-04",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "43907b1f949b888fbf86089a114c1fc007a3a59e",
+        "task_base": "43907b1f949b888fbf86089a114c1fc007a3a59e",
+        "branch": "task/r49-b01-591-caller-gate",
+        "scope": "Implement isolated trusted R49 caller admission and final-output validation candidate. Synthetic pure guard tests and current live read-only denial only; no actual source edits, grants or protection override.",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
+          "pipelines/music-analysis/song_assets/test_r49_candidate_gate.py",
+          "issue591 aggregate evidence",
+          "control B01 receipt"
+        ],
+        "jit_readback": "job_01M9YCH1FQ00HPC9WZ2XTK7B83 EXIT0; A01 closed; exact product/control",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g4",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "task/r49-b01-591-caller-gate",
+          "expected_base_sha": "43907b1f949b888fbf86089a114c1fc007a3a59e",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7757393639",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+          "dispatch_state": "READY",
+          "admission_generation": 4
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-caller-gate-20261216"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
