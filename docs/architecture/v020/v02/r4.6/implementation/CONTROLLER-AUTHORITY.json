@@ -77,46 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 591,
-        "node": "B01",
-        "claim": "R49-G2-B01-591-08",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "cf320c118ec26d4bb4e5352a182e4d645de564e5",
-        "task_base": "cf320c118ec26d4bb4e5352a182e4d645de564e5",
-        "branch": "task/r49-b01-scalar-residual",
-        "scope": "One bounded scalar-residual implementation, exact approved design PR599; synthetic engineering only; no actual G render, grants or protection override",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
-          "pipelines/music-analysis/song_assets/r49_staged_candidate.py",
-          "pipelines/music-analysis/song_assets/test_r49_scalar_residual.py",
-          "issue591 aggregate evidence",
-          "control B01 receipt"
-        ],
-        "jit_readback": "job_01M9YTAS0400K2DNDQAWD1ABC1 EXIT0",
-        "dispatch": {
-          "dispatch_id": "r49-b01-591-web-g8",
-          "repository": "kaicreator-mm/audio-kg",
-          "version": "V02-R4.9",
-          "task": "B01",
-          "issue": "#591",
-          "role": "builder",
-          "execution_profile": "WEB_BUILDER",
-          "execution_environment": "WEB",
-          "branch": "task/r49-b01-scalar-residual",
-          "expected_base_sha": "cf320c118ec26d4bb4e5352a182e4d645de564e5",
-          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7762087543",
-          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
-          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
-          "dispatch_state": "READY",
-          "admission_generation": 8
-        },
-        "operator_id": "audio-kg-r49-continuing-controller-web",
-        "session_ref": "r49-b01-591-scalar-residual-20261216"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1973,6 +1934,55 @@
         "pr": 598,
         "head": "d5c2b1e070c9dc06821e331c906f3dc3cc2a16a2",
         "tests_passed": 13,
+        "eligible_routes": 0,
+        "new_renders": 0,
+        "new_grants": 0,
+        "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-08",
+        "generation": 2,
+        "state": "COMPLETED_SCOPED_SCALAR_RESIDUAL_IMPLEMENTATION_PENDING_REVIEW_TASK_OPEN",
+        "base": "cf320c118ec26d4bb4e5352a182e4d645de564e5",
+        "task_base": "cf320c118ec26d4bb4e5352a182e4d645de564e5",
+        "branch": "task/r49-b01-scalar-residual",
+        "scope": "One bounded scalar-residual implementation, exact approved design PR599; synthetic engineering only; no actual G render, grants or protection override",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
+          "pipelines/music-analysis/song_assets/r49_staged_candidate.py",
+          "pipelines/music-analysis/song_assets/test_r49_scalar_residual.py",
+          "issue591 aggregate evidence",
+          "control B01 receipt"
+        ],
+        "jit_readback": "job_01M9YTAS0400K2DNDQAWD1ABC1 EXIT0",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g8",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "task/r49-b01-scalar-residual",
+          "expected_base_sha": "cf320c118ec26d4bb4e5352a182e4d645de564e5",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7762087543",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+          "dispatch_state": "COMPLETED",
+          "admission_generation": 8,
+          "result": "PASS",
+          "claimed_by": "audio-kg-r49-continuing-controller-web"
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-scalar-residual-20261216",
+        "claim_receipt": "591/7762157229",
+        "receipt": "591/7762216156",
+        "pr": 600,
+        "head": "2d217d1ee8530a03d316c4f9dc66645ef782e11a",
+        "tests_passed": 19,
         "eligible_routes": 0,
         "new_renders": 0,
         "new_grants": 0,
@@ -6786,7 +6796,7 @@
       "advisory_reply": "doco.zxxmRca-CC32pInRj1ebZw",
       "runtime": "HOME_CPU_EXACT_CALLER_RUNTIME_AND_NATIVE_SOURCE_PREFLIGHT_PASS",
       "execution_authority": false,
-      "latest_receipt": "591/7761450834",
+      "latest_receipt": "591/7762216156",
       "g10_report_sha256": "d5c895381d786bdd8b6a374c7028a473bb388c652ecab6184556541e2b281302",
       "home_preflight": {
         "state": "PASS_SCOPED_READ_ONLY_NATIVE",
@@ -6834,7 +6844,7 @@
       },
       "batch_coordination_reply": "doco.kKCg36d7OFA37xJGPz5syQ",
       "scalar_residual_research": {
-        "state": "SCOPED_IMPLEMENTATION_ACTIVE_NO_RENDER",
+        "state": "IMPLEMENTATION_PENDING_SCOPED_INDEPENDENT_REVIEW",
         "receipt": "591/7761381993",
         "job": "job_01M9YR2BT6003TXNN07KC51SKR",
         "report_sha256": "e23e53e7e45d2a5f4e9a34ce8cae506c6718e8d6205a7a43c2311f98fc12f4ca",
@@ -6885,7 +6895,22 @@
           "actual_candidates_per_arm_total": 1,
           "reset_prior_attempts": false,
           "execution_authority": false
-        }
+        },
+        "implementation": {
+          "state": "ENGINEERING_CANDIDATE_PENDING_REVIEW",
+          "receipt": "591/7762216156",
+          "pr": 600,
+          "head": "2d217d1ee8530a03d316c4f9dc66645ef782e11a",
+          "tree": "43e3f7d6825b3f186da3df7ccfcebe590f9adfc6",
+          "tests_passed": 19,
+          "job": "job_01M9YTFTQV00R9XHQ33BN17RFR",
+          "log_sha256": "e1050a96ceec95cae4a239e9cfcc0694cc7c1af4af971bf413f50a7e6866c38e"
+        },
+        "remaining": [
+          "FOCUSED_IMPLEMENTATION_REVIEW",
+          "ACTUAL_SOURCE_BOUND_SCALAR_EXCEPTION_AND_RESIDUAL_PROTECTION",
+          "CURRENT_EXACT_RUN_GRANT"
+        ]
       }
     }
   }
