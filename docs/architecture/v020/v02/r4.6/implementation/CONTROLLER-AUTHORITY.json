@@ -77,42 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 591,
-        "node": "B01",
-        "claim": "R49-G2-B01-591-01",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "8da4f049a39d27e442a8392342a1ac42708338ab",
-        "task_base": "8da4f049a39d27e442a8392342a1ac42708338ab",
-        "scope": "G11/G12 read-only route and protection qualification, existing ACU source and native geometry checks, no renders, no new grants, no H audio.",
-        "write_scope": [
-          "issue591 aggregate preflight and experience",
-          "control B01 receipt"
-        ],
-        "jit_readback": "job_01M9Y7ZQ6300THCA566BN3YKFS EXIT0; A01 closed; exact product/control",
-        "dispatch": {
-          "dispatch_id": "r49-b01-591-web-g1",
-          "repository": "kaicreator-mm/audio-kg",
-          "version": "V02-R4.9",
-          "task": "B01",
-          "issue": "#591",
-          "role": "builder",
-          "execution_profile": "WEB_BUILDER",
-          "execution_environment": "WEB",
-          "branch": "version/v0.2.0-r4.6",
-          "expected_base_sha": "8da4f049a39d27e442a8392342a1ac42708338ab",
-          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591",
-          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
-          "agent_freedom": "F0_MECHANICAL",
-          "dispatch_state": "READY",
-          "admission_generation": 1
-        },
-        "operator_id": "audio-kg-r49-continuing-controller-web",
-        "session_ref": "r49-b01-591-20261216"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1638,6 +1603,49 @@
         "new_grants": 0,
         "review": "RECOMMENDED_SKIP_READ_ONLY_FACTUAL_NO_CODE_CHANGE",
         "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-01",
+        "generation": 2,
+        "state": "COMPLETED_SCOPED_PREFLIGHT_HOLD_TASK_OPEN",
+        "base": "8da4f049a39d27e442a8392342a1ac42708338ab",
+        "task_base": "8da4f049a39d27e442a8392342a1ac42708338ab",
+        "scope": "G11/G12 read-only route and protection qualification, existing ACU source and native geometry checks, no renders, no new grants, no H audio.",
+        "write_scope": [
+          "issue591 aggregate preflight and experience",
+          "control B01 receipt"
+        ],
+        "jit_readback": "job_01M9Y7ZQ6300THCA566BN3YKFS EXIT0; A01 closed; exact product/control",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g1",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "version/v0.2.0-r4.6",
+          "expected_base_sha": "8da4f049a39d27e442a8392342a1ac42708338ab",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F0_MECHANICAL",
+          "dispatch_state": "BLOCKED",
+          "admission_generation": 1,
+          "claimed_by": "audio-kg-r49-continuing-controller-web"
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-20261216",
+        "claim_receipt": "591/7756037224",
+        "receipt": "591/7756099969",
+        "eligible_routes": 0,
+        "initial_members_hold": 2,
+        "new_renders": 0,
+        "new_grants": 0,
+        "quality": "NOT_ASSESSED",
+        "report_sha256": "cda2a7d6fdf8a5be6537e49109dfb505a827355986298808e5eb07c795246ad1"
       }
     ]
   },
@@ -6299,6 +6307,27 @@
       "render_grant_count": 0,
       "report_sha256": "4e4333729f380d308ba7467176f052a122faed824421a42bcc749c975228b432",
       "limitations": "Source and native clock qualification for read-only B01 preflight only. Both producer EXPRESSION_ONLY; no H derivatives or new render permission. Current source-specific rights, full protection footprint, caller/recipe and grants remain mandatory at B01."
+    },
+    "b01_preflight": {
+      "state": "HOLD_NO_ELIGIBLE_ROUTE",
+      "receipt": "591/7756099969",
+      "claim_receipt": "591/7756037224",
+      "fixed_cohort": [
+        "G11",
+        "G12"
+      ],
+      "route_grants": 0,
+      "eligible_routes": 0,
+      "protected_full_span": 2,
+      "report_sha256": "cda2a7d6fdf8a5be6537e49109dfb505a827355986298808e5eb07c795246ad1",
+      "blockers": [
+        "R49_CURRENT_SOURCE_ROUTE_AUTHORITY_MISSING",
+        "LEGACY_CALLER_R48_ONLY",
+        "NONSCALAR_PROTECTED_UNKNOWN",
+        "LEGACY_DYNAMIC_GEOMETRY_UNSUPPORTED"
+      ],
+      "next": "Bounded native long stereo linked-peak candidate qualification, actual protection evidence and current exact owner/source/route authority; required review before real rendering.",
+      "gemini_advisory": "Drive EXPERIENCE.md doco.ShO4HdmeO7ItYKnT8LWKmg requested, no result"
     }
   }
 }
