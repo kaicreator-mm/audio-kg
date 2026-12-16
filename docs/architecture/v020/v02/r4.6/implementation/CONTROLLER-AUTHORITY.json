@@ -8066,5 +8066,210 @@
     "state": "ACTIVE_COMPACT_R49",
     "version": "cfe5ddc86edc6cc17e25f415649fae26bc208ce2",
     "writer_review": "592/7769070822"
+  },
+  "r5_successor_transition": {
+    "schema": "AUDIO_KG_R5_SCOPED_TRANSITION_V1",
+    "state": "ACTIVE_SCOPED_R5_ENGINEERING",
+    "parent": 607,
+    "root": 609,
+    "prior": {
+      "control": "29ca7fd3ddd5df94e946968069b5aa95711265b4",
+      "r49_closeout": "588/7772611813",
+      "formal_open": [
+        577,
+        578,
+        579
+      ]
+    },
+    "design": {
+      "pr": 608,
+      "head": "50af5b8409a0dbc3472ed8c9240d1212d771fa9f",
+      "tree": "f16b7e86cc86e3061292998971601172dad80ccf",
+      "product": "bc93d6a453d5f100bf379f9a1c9f9ac720f86938",
+      "review": "607/7774236612",
+      "dag_blob": "71d7ff59a65902d6c472e68e1512dd0076a50fae",
+      "design_blob": "bac8fed4ef31123a5f2c3748c905978875f3c448"
+    },
+    "native_graph": {
+      "nodes": {
+        "A00": {
+          "issue": 609,
+          "depends_on": []
+        },
+        "A01": {
+          "issue": 610,
+          "depends_on": [
+            609
+          ]
+        },
+        "B01": {
+          "issue": 611,
+          "depends_on": [
+            610
+          ]
+        },
+        "B02": {
+          "issue": 612,
+          "depends_on": [
+            610
+          ]
+        },
+        "C01": {
+          "issue": 613,
+          "depends_on": [
+            611,
+            612
+          ]
+        },
+        "C02": {
+          "issue": 614,
+          "depends_on": [
+            611,
+            612
+          ]
+        },
+        "D01": {
+          "issue": 615,
+          "depends_on": [
+            613,
+            614
+          ]
+        },
+        "D02": {
+          "issue": 616,
+          "depends_on": [
+            615
+          ]
+        },
+        "E01": {
+          "issue": 617,
+          "depends_on": [
+            616
+          ]
+        },
+        "Z01": {
+          "issue": 618,
+          "depends_on": [
+            617
+          ]
+        }
+      },
+      "edge_count": 12,
+      "readback_job": "job_01M9ZMFSRE00ZJVZBDQ2MQWT39"
+    },
+    "fixed_roster": [
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21",
+      "G22",
+      "G23",
+      "G24",
+      "G25"
+    ],
+    "finite_execution": {
+      "schema": "R5_FINITE_EXECUTION_V1",
+      "status": "PROPOSED_CAPS_NOT_EXECUTION_GRANT",
+      "roster_size": 20,
+      "max_wave_songs": 4,
+      "max_waves": 5,
+      "wave_assignment": "Freeze five disjoint four-song waves (first contains G11/G12 and two contrasting tracks); HOLD counts as disposition. Same song never moved to reset its balance. Follow-up always charged to original wave and song.",
+      "per_song": {
+        "B01_observation_attempts": 1,
+        "B02_observation_attempts": 1,
+        "C02_adapter_qualification_attempts": 1,
+        "initial_baseline_render_attempts": 1,
+        "initial_selected_recipe_render_attempts": 1,
+        "successor_render_attempts": 1,
+        "max_render_attempts": 3,
+        "max_new_committed_candidates": 3,
+        "max_distinct_initial_render_routes": 2,
+        "max_processing_stages_per_recipe": 4,
+        "advisory_initial_requests": 1,
+        "advisory_successor_requests": 1,
+        "advisory_transport_corrections": 1,
+        "max_advisory_return_or_timeout_attempts": 3,
+        "max_delivery_prep_attempts": 3
+      },
+      "per_wave": {
+        "max_render_attempts": 12,
+        "max_new_committed_candidates": 12,
+        "max_B01": 4,
+        "max_B02": 4,
+        "max_C02": 4,
+        "max_advisory_attempts": 12,
+        "max_delivery_prep_attempts": 12,
+        "media_cpu_seconds": 28800,
+        "gpu_active_seconds": 3600,
+        "elapsed_hours": 96
+      },
+      "roster": {
+        "max_render_attempts": 60,
+        "max_new_committed_candidates": 60,
+        "max_B01": 20,
+        "max_B02": 20,
+        "max_C02": 20,
+        "max_advisory_attempts": 60,
+        "max_delivery_prep_attempts": 60,
+        "media_cpu_seconds": 144000,
+        "gpu_active_seconds": 18000,
+        "elapsed_days": 21
+      },
+      "attempt_wall_seconds_including_cleanup": {
+        "B01": 300,
+        "B02": 600,
+        "C02": 600,
+        "render": 300,
+        "delivery_prep_upload": 120
+      },
+      "resources": {
+        "host": "home only for media, no high load aliyun-sg",
+        "max_cpu_logical_per_tree": 4,
+        "max_memory_bytes_per_tree": 8589934592,
+        "max_gpu_devices_per_tree": 1,
+        "max_gpu_memory_bytes_per_tree": 12884901888,
+        "max_gpu_active_seconds_per_tree": 600,
+        "max_concurrent_media_trees": 1,
+        "watchdog_cleanup_reserve_seconds": 10,
+        "resource_guard": "Verify actual affinity/quota, memory and watchdog process-tree containment before dispatch; GPU only when separately qualified and lease available, release immediately. Do not start if measured memory/CPU headroom insufficient. No unverified resource limit.",
+        "cpu_accounting": "Reserve 4*outer wall cap CPU-s plus GPU bound if applicable before dispatch; reconcile actual whole-tree counters after termination; absent reliable counters charge full reservation; never double-count or refund uncertain consumption. No reset by version, failure or wave handoff. Cap stops even before count maxima.",
+        "scope": "All actual-media diagnostics, adapter qualification, rendering, stage re-observation, guard/readback and evaluation media preparation/transfer count; synthetic dev tests separate and not a media allowance. Actual source scope and fresh execution admission required."
+      },
+      "feedback": {
+        "wait_hours_per_attempt": 24,
+        "clock": "actual dispatch timestamp or evidenced user-mediated dispatch acknowledgement; missing timestamp use handoff UTC as conservative wait start, do not fabricate invocation",
+        "correction": "Only explicit one-time delivery correction per song, counts against total; successor request only after successful justified new candidate and available balance; failed/timeouts consume attempts; no reset or automatic retry."
+      }
+    },
+    "qualified_handoff": {
+      "proposal": "C01 PROPOSAL_ONLY symbolic capability/constraints or already-qualified subset; no runnable entitlement",
+      "qualification": "C02 manifest per source/route with source/clock/geometry, actual eligibility, exact implementation/runtime and dependency pins, support/halo, parameters, limits, comparator, proof/receipt or HOLD",
+      "join": "D01 and E01 bind exact C01 proposal + C02 manifest + actual source/intent/protection + current admission/balance to immutable executable recipe; unsupported/stale refused",
+      "stage": "Every executed stage binds original source and exact upstream PCM/artifact/hash/clock mapping; re-observe output and invalidate/replan affected descendants under same balance. Compute union of native mapped transitive influence incl resampling/separation/recombination/timing/full halos; uncertain mapping HOLD; overlaps serialize/reobserve or reject; final actual comparison against reviewed scalar baseline or original outside composed support/protected region and global caps; rollback on failure",
+      "phase": "Native node completion is accounting/handoff, not per-song PASS. D01 first wave local outcomes; D02 bounded feedback even if missing, same-wave per-song terminal handoff; E01 may consume partial handoff and run remaining eligible waves using same bind/guard/feedback protocol, no new credits. If D01 no eligible group, D02 NOT_RUN with typed handoff, E01 continues eligible later waves. If all exhausted without minimum loop evidence, Z01 HOLD, no scoped PASS."
+    },
+    "engineering_dispatch_enabled": true,
+    "actual_media_dispatch_enabled": false,
+    "execution_authority": false,
+    "source_route_grants": [],
+    "attempts": [],
+    "wave_assignments": null,
+    "balance_state": "NOT_RESERVED_NO_ACTUAL_MEDIA_START",
+    "formal": "0/3_UNCHANGED",
+    "release": false,
+    "experience_policy": "Every attempt and negative result; no reset or historical replay",
+    "activation_gate": "Exact merged design, native 10/12 readback, A00 native closure and canonical pair readback. Actual source/route scope, measured limits and fresh one-shot admission separately required. R49 compact activation remains historical R49-only, not R5 execution gate."
   }
 }
