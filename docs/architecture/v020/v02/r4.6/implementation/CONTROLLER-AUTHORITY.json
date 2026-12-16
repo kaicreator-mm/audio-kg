@@ -77,7 +77,46 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-08",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "cf320c118ec26d4bb4e5352a182e4d645de564e5",
+        "task_base": "cf320c118ec26d4bb4e5352a182e4d645de564e5",
+        "branch": "task/r49-b01-scalar-residual",
+        "scope": "One bounded scalar-residual implementation, exact approved design PR599; synthetic engineering only; no actual G render, grants or protection override",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
+          "pipelines/music-analysis/song_assets/r49_staged_candidate.py",
+          "pipelines/music-analysis/song_assets/test_r49_scalar_residual.py",
+          "issue591 aggregate evidence",
+          "control B01 receipt"
+        ],
+        "jit_readback": "job_01M9YTAS0400K2DNDQAWD1ABC1 EXIT0",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g8",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "task/r49-b01-scalar-residual",
+          "expected_base_sha": "cf320c118ec26d4bb4e5352a182e4d645de564e5",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7762087543",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+          "dispatch_state": "READY",
+          "admission_generation": 8
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-scalar-residual-20261216"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -6795,7 +6834,7 @@
       },
       "batch_coordination_reply": "doco.kKCg36d7OFA37xJGPz5syQ",
       "scalar_residual_research": {
-        "state": "DESIGN_DELTA_SUBMITTED_NOT_ACTIVATED",
+        "state": "SCOPED_IMPLEMENTATION_ACTIVE_NO_RENDER",
         "receipt": "591/7761381993",
         "job": "job_01M9YR2BT6003TXNN07KC51SKR",
         "report_sha256": "e23e53e7e45d2a5f4e9a34ce8cae506c6718e8d6205a7a43c2311f98fc12f4ca",
@@ -6830,12 +6869,22 @@
         "actual_editable_frames": 0,
         "execution_authority": false,
         "design_review": {
-          "state": "PENDING_SCOPED_INDEPENDENT_DESIGN",
+          "state": "ACCEPT_SCOPED_DESIGN",
           "receipt": "591/7761450834",
           "pr": 599,
           "head": "32c300ed3e499945d0efbd5ff0fb15d4a850197f",
           "blob": "9476943e04d4f148d2f55fc69551957d2f056450",
-          "base": "243a11e99f1247dd95f32c842ce7b93621780a8f"
+          "base": "243a11e99f1247dd95f32c842ce7b93621780a8f",
+          "independent": "591/7762087543",
+          "pr_review": "599/7762088547",
+          "integration": "cf320c118ec26d4bb4e5352a182e4d645de564e5"
+        },
+        "successor_scope": {
+          "implementation_attempts": 1,
+          "actual_qualification_per_source": 1,
+          "actual_candidates_per_arm_total": 1,
+          "reset_prior_attempts": false,
+          "execution_authority": false
         }
       }
     }
