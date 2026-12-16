@@ -77,36 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 592,
-        "node": "C01",
-        "claim": "R49-G2-C01-592-03",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "1a17f41f3c12a97c95ac09f17367846451fa5f91",
-        "scope": "One accepted G12 R recovery only; no E rerun; no further retries",
-        "write_scope": [
-          "/home/cc/private-r49-b01.1TFrsM/G12/c01-5ddf1bad/R-recovery-1a17f41f"
-        ],
-        "jit_readback": "job_01M9Z6FGRA00EHY067QW4WDVRN",
-        "qualification_review": "591/7766291209",
-        "combined_review": "592/7766872861",
-        "admission_packet_sha256": "90c6aee0703edfcdb78ecc6e2aa7c52f07f514089b011d9d30f921ac95b934d8",
-        "budget": {
-          "prior_actual_wall_s": 246.35585844899833,
-          "prior_actual_attempts": 2,
-          "prior_candidates": 1,
-          "planned_additional_attempts": 1,
-          "max_concurrent_cpu_equivalents_assumed": 4,
-          "conservative_attempt_cpu_s": 10800,
-          "limit_cpu_s": 14400,
-          "measured_cpu_seconds": null,
-          "method": "conservative attempt-cap bound, not CPU utilization measurement"
-        },
-        "operator_id": "audio-kg-r49-continuing-controller-web"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -2114,6 +2085,41 @@
         "test_job": "job_01M9Z4V1EC00CQJFDWZBB3032R",
         "new_candidates": 0,
         "new_grants": 0
+      },
+      {
+        "task": 592,
+        "node": "C01",
+        "claim": "R49-G2-C01-592-03",
+        "generation": 2,
+        "state": "COMPLETED_RECOVERY_ATTEMPT_HOLD_NETWORK_CONTROL_READ",
+        "base": "1a17f41f3c12a97c95ac09f17367846451fa5f91",
+        "scope": "One accepted G12 R recovery only; no E rerun; no further retries",
+        "write_scope": [
+          "/home/cc/private-r49-b01.1TFrsM/G12/c01-5ddf1bad/R-recovery-1a17f41f"
+        ],
+        "jit_readback": "job_01M9Z6FGRA00EHY067QW4WDVRN",
+        "qualification_review": "591/7766291209",
+        "combined_review": "592/7766872861",
+        "admission_packet_sha256": "90c6aee0703edfcdb78ecc6e2aa7c52f07f514089b011d9d30f921ac95b934d8",
+        "budget": {
+          "prior_actual_wall_s": 246.35585844899833,
+          "prior_actual_attempts": 2,
+          "prior_candidates": 1,
+          "planned_additional_attempts": 1,
+          "max_concurrent_cpu_equivalents_assumed": 4,
+          "conservative_attempt_cpu_s": 10800,
+          "limit_cpu_s": 14400,
+          "measured_cpu_seconds": null,
+          "method": "conservative attempt-cap bound, not CPU utilization measurement"
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "receipt": "592/7767532602",
+        "execution_job": "job_01M9Z6GYZC00591EM5DQ6X0MHV",
+        "readback_job": "job_01M9Z6KC7P007K753GZ5SHEHXP",
+        "new_candidates": 0,
+        "actual_attempts": 1,
+        "observed_process_cpu_seconds": 4.286577,
+        "elapsed_seconds": 62.652734942
       }
     ]
   },
@@ -6717,8 +6723,8 @@
         "slot": "G12",
         "arm": "R",
         "route": "R49_SCALAR_BASE_REVIEWED_TRANSIENT",
-        "state": "IN_FLIGHT",
-        "remaining_candidates": 1,
+        "state": "CONSUMED",
+        "remaining_candidates": 0,
         "expires_unix": 1797418871,
         "recipe_sha256": "63026da01b29611b7a30b90424fe2430da1e9e658f698757c79faa3a4a988cdd",
         "qualification_sha256": "baeeaa31d4c5a128de1e48b9869138e9771af9db400e9a4986a5015c9f226048",
@@ -6734,7 +6740,9 @@
           "caller": "31cf2b88e155610d55af855a9822570cd344da92",
           "algorithm_init": "a32c2fb9c0ebb5720e912e3675d78906f9560b59"
         },
-        "runtime_pin": "2088027842b89797c4074099b16c28b8058e2ce9ee3592f84994edfa51277888"
+        "runtime_pin": "2088027842b89797c4074099b16c28b8058e2ce9ee3592f84994edfa51277888",
+        "result": "HOLD_NETWORK_CONTROL_READ",
+        "receipt": "592/7767532602"
       }
     ],
     "parent": 588,
@@ -7365,31 +7373,33 @@
       "historical_E_version": "5ddf1badfca03070a4656428608b5ce8aeb20355"
     },
     "c01_dispatch": {
-      "state": "IN_FLIGHT_R_RECOVERY",
+      "state": "HOLD_PARTIAL_EXECUTION",
       "slot": "G12",
       "claim": "R49-G2-C01-592-03",
       "qualification": "591/7766291209",
       "native_readback": "job_01M9Z45FG400JH7WA1QMBT6QR6",
       "admission_packet_sha256": "823884c98a6b9dfad3e2d102ae4e087d0694368cacab1b49ebf4d075459bdfb2",
-      "remaining_candidates": 1,
+      "remaining_candidates": 0,
       "actual_candidates": 1,
-      "execution_authority": "EXACT_ONE_SHOT_R_ONLY",
-      "actual_attempts": 2,
+      "execution_authority": false,
+      "actual_attempts": 3,
       "receipt": "592/7766525051",
       "execution_report_sha256": "c0b1f692219beb21742e38a51ab1e3c7e1c71c1781f03a08d234a7e7c2e59b4a",
       "dispositions": {
         "G12_E": "COMMITTED_PRIVATE_CANDIDATE",
-        "G12_R": "HOLD_TIME_BUDGET",
+        "G12_R": "HOLD_RECOVERY_NETWORK_CONTROL_READ",
         "G11": "HOLD_ACTUAL_PROTECTION_ADVISORY_PENDING"
-      }
+      },
+      "recovery_receipt": "592/7767532602",
+      "recovery_execution_sha256": "9b514336fac30b7544f76cb85626b8495f951edbd7f1ab850b848b8571c2f1c3"
     },
     "c01_timeout_recovery": {
-      "state": "ACTIVE_ONE_R_RECOVERY",
-      "receipt": "592/7766554593",
+      "state": "TERMINAL_HOLD_NETWORK_CONTROL_READ",
+      "receipt": "592/7767532602",
       "prior_execution": "592/7766525051",
       "prior_candidates": 1,
       "prior_attempts": 2,
-      "execution_authority": "EXACT_ONE_SHOT_R_ONLY",
+      "execution_authority": false,
       "new_grants": 1,
       "implementation": {
         "receipt": "592/7766712988",
@@ -7414,7 +7424,12 @@
         "measured_cpu_seconds": null,
         "method": "conservative attempt-cap bound, not CPU utilization measurement"
       },
-      "additional_attempts_limit": 1
+      "additional_attempts_limit": 1,
+      "actual_additional_attempts": 1,
+      "additional_attempts_remaining": 0,
+      "actual_additional_candidates": 0,
+      "execution_job": "job_01M9Z6GYZC00591EM5DQ6X0MHV",
+      "readback_job": "job_01M9Z6KC7P007K753GZ5SHEHXP"
     },
     "b01_actual_route_qualification_prior_recovery": {
       "state": "ACCEPT_SCOPED_ACTUAL_ROUTE",
