@@ -7004,7 +7004,7 @@
       "implementation_pr_review": "602/7765697344",
       "engineering_integration": "5ddf1badfca03070a4656428608b5ce8aeb20355",
       "qualification_dispatch": {
-        "state": "READY_INDEPENDENT_ACTUAL_TREATMENT_REVIEW",
+        "state": "COMPLETED_ACCEPT_SCOPED_ACTUAL_ROUTE",
         "receipt": "591/7765977695",
         "slot": "G12",
         "packet_sha256": "f0eb15c718342efc8a2018ccad1d3d2ba04145987ecdf9c7b9723d8af9401dbe",
@@ -7012,8 +7012,198 @@
         "max_attempts": 1,
         "actual_candidates": 0,
         "grant_count": 0,
-        "execution_authority": false
+        "execution_authority": false,
+        "review": "591/7766291209",
+        "attempts_consumed": 1
       }
+    },
+    "b01_actual_route_qualification": {
+      "state": "ACCEPT_SCOPED_ACTUAL_ROUTE",
+      "version": "5ddf1badfca03070a4656428608b5ce8aeb20355",
+      "independent_review": "591/7766291209",
+      "rows": [
+        {
+          "slot": "G12",
+          "arm": "E",
+          "source": {
+            "role": "G",
+            "stream": "a:0",
+            "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+            "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+            "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7819264
+          },
+          "route": "E08_LINKED_UNIFORM_GAIN",
+          "map": {
+            "provenance": "ACTUAL_REVIEWED_SOURCE_BOUND",
+            "editable": [],
+            "protected": [
+              [
+                3099878,
+                3100382
+              ]
+            ],
+            "unknown": [
+              [
+                0,
+                3099878
+              ],
+              [
+                3100382,
+                7819264
+              ]
+            ],
+            "source": {
+              "role": "G",
+              "stream": "a:0",
+              "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+              "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+              "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+              "rate": 44100,
+              "channels": 2,
+              "frames": 7819264
+            }
+          },
+          "footprint": [
+            [
+              0,
+              7819264
+            ]
+          ],
+          "protection_review": "591/7766291209:G12-E-SCALAR-EXCEPTION",
+          "common_scalar_exception_review": "591/7766291209:G12-E-SCALAR-EXCEPTION"
+        },
+        {
+          "slot": "G12",
+          "arm": "R",
+          "source": {
+            "role": "G",
+            "stream": "a:0",
+            "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+            "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+            "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+            "rate": 44100,
+            "channels": 2,
+            "frames": 7819264
+          },
+          "route": "R49_SCALAR_BASE_REVIEWED_TRANSIENT",
+          "map": {
+            "provenance": "ACTUAL_REVIEWED_SOURCE_BOUND",
+            "editable": [],
+            "protected": [
+              [
+                3099878,
+                3100382
+              ]
+            ],
+            "unknown": [
+              [
+                0,
+                3099878
+              ],
+              [
+                3100382,
+                7819264
+              ]
+            ],
+            "source": {
+              "role": "G",
+              "stream": "a:0",
+              "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+              "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+              "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+              "rate": 44100,
+              "channels": 2,
+              "frames": 7819264
+            }
+          },
+          "footprint": [
+            [
+              3099878,
+              3100382
+            ]
+          ],
+          "protection_review": "591/7766291209:G12-TREATMENT-RISK",
+          "base_db": -2,
+          "baseline_arithmetic": "FLOAT64_MULTIPLY_SINGLE_FLOAT32_ROUND",
+          "operation_span": [
+            [
+              0,
+              7819264
+            ]
+          ],
+          "scalar_exception": {
+            "source": {
+              "role": "G",
+              "stream": "a:0",
+              "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+              "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+              "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+              "rate": 44100,
+              "channels": 2,
+              "frames": 7819264
+            },
+            "arm": "R",
+            "route": "R49_SCALAR_BASE_REVIEWED_TRANSIENT",
+            "base_db": -2,
+            "operation_span": [
+              [
+                0,
+                7819264
+              ]
+            ],
+            "baseline_arithmetic": "FLOAT64_MULTIPLY_SINGLE_FLOAT32_ROUND",
+            "review": "591/7766291209:G12-R-SCALAR-EXCEPTION",
+            "version": "5ddf1badfca03070a4656428608b5ce8aeb20355"
+          },
+          "treatment": {
+            "source": {
+              "role": "G",
+              "stream": "a:0",
+              "source_sha256": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+              "pcm_sha256": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745",
+              "clock_id": "bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4",
+              "rate": 44100,
+              "channels": 2,
+              "frames": 7819264
+            },
+            "slot": "G12",
+            "arm": "R",
+            "route": "R49_SCALAR_BASE_REVIEWED_TRANSIENT",
+            "footprint": [
+              [
+                3099878,
+                3100382
+              ]
+            ],
+            "base_db": -2,
+            "local_cap_db": 0.57,
+            "total_cap_db": 2.57,
+            "kernel_pin": "708e6960c9c0e2d5c41a9d63b5bbc0e1c5466d19",
+            "map_pin": "176db45a41864de74c14d2fa39798bbeb7a2962e8cd4c9956309d4e97ec936fa",
+            "evidence_sha256": "feae0684685b2e819c93cb08e976e9a88a05b66fe1dffbeccf35fc16e03f610a",
+            "risk_disposition": "REVIEWED_TOLERABLE_BOUNDED_EXPERIMENT",
+            "component_attribution": "UNKNOWN_MIXED_PROTECTED",
+            "boundary_disposition": "FULL_FOOTPRINT_AND_UNCERTAINTY_REVIEWED",
+            "purpose": "PRIVATE_DEV_ONLY",
+            "review": "591/7766291209:G12-TREATMENT-RISK",
+            "version": "5ddf1badfca03070a4656428608b5ce8aeb20355"
+          }
+        }
+      ],
+      "packet_sha256": "f0eb15c718342efc8a2018ccad1d3d2ba04145987ecdf9c7b9723d8af9401dbe",
+      "admission_packet_sha256": "823884c98a6b9dfad3e2d102ae4e087d0694368cacab1b49ebf4d075459bdfb2",
+      "materialization_job": "job_01M9Z441HW00BAFG7VVHQRJXR9",
+      "native_preflight": "job_01M9Z42ZJD00MJ910A5061XWX3",
+      "dispositions": {
+        "G12": "PASS_TWO_QUALIFIED_ARMS",
+        "G11": "HOLD_ACTUAL_PROTECTION_ADVISORY_PENDING"
+      },
+      "qualification_attempts_consumed": 1,
+      "actual_candidates": 0,
+      "execution_authority": false
     }
   }
 }
