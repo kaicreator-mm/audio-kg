@@ -77,7 +77,45 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-02",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "8da4f049a39d27e442a8392342a1ac42708338ab",
+        "task_base": "8da4f049a39d27e442a8392342a1ac42708338ab",
+        "branch": "task/r49-b01-591-native-peak",
+        "scope": "New owner-authorized engineering adaptation of native linked peak control, synthetic fixtures only for renderer; actual G only read-only until protection/route/current grants; no H/ML/publication.",
+        "write_scope": [
+          "pipelines/music-analysis/music_algorithms/r49_native_peak.py",
+          "pipelines/music-analysis/music_algorithms/test_r49_native_peak.py",
+          "issue591 aggregate evidence",
+          "control B01 receipt"
+        ],
+        "jit_readback": "job_01M9Y9TJ8M00HQJ4GZ5Z910YDA EXIT0; A01 closed; exact product/control; prior HOLD retained",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g2",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "task/r49-b01-591-native-peak",
+          "expected_base_sha": "8da4f049a39d27e442a8392342a1ac42708338ab",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7756623307",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+          "dispatch_state": "READY",
+          "admission_generation": 2
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-native-peak-20261216"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -6328,6 +6366,24 @@
       ],
       "next": "Bounded native long stereo linked-peak candidate qualification, actual protection evidence and current exact owner/source/route authority; required review before real rendering.",
       "gemini_advisory": "Drive EXPERIENCE.md doco.ShO4HdmeO7ItYKnT8LWKmg requested, no result"
+    },
+    "owner_scope": {
+      "state": "OWNER_AUTHORIZED_CONDITIONAL_PRIVATE_DSP",
+      "receipt": "591/7756623307",
+      "sources": [
+        {
+          "slot": "G11",
+          "raw": "2c50dce8ff278b18abf53142c3e426bd04d5a09af1eadc258a19ae2769937d6b",
+          "pcm": "47e38a5e966fce0f1dfc149ef4341336f59432e777bc237fa3948467c74144c5"
+        },
+        {
+          "slot": "G12",
+          "raw": "180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2",
+          "pcm": "4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745"
+        }
+      ],
+      "scope": "Private deterministic G-only DSP research and adaptation; E/R only after actual protection, route qualification and exact current grants. No H audio, training, publication. No override of unknown protection, no grant issuance.",
+      "max_initial_candidates_per_arm_per_source": 1
     }
   }
 }
