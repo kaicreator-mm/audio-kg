@@ -77,45 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 591,
-        "node": "B01",
-        "claim": "R49-G2-B01-591-04",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "43907b1f949b888fbf86089a114c1fc007a3a59e",
-        "task_base": "43907b1f949b888fbf86089a114c1fc007a3a59e",
-        "branch": "task/r49-b01-591-caller-gate",
-        "scope": "Implement isolated trusted R49 caller admission and final-output validation candidate. Synthetic pure guard tests and current live read-only denial only; no actual source edits, grants or protection override.",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
-          "pipelines/music-analysis/song_assets/test_r49_candidate_gate.py",
-          "issue591 aggregate evidence",
-          "control B01 receipt"
-        ],
-        "jit_readback": "job_01M9YCH1FQ00HPC9WZ2XTK7B83 EXIT0; A01 closed; exact product/control",
-        "dispatch": {
-          "dispatch_id": "r49-b01-591-web-g4",
-          "repository": "kaicreator-mm/audio-kg",
-          "version": "V02-R4.9",
-          "task": "B01",
-          "issue": "#591",
-          "role": "builder",
-          "execution_profile": "WEB_BUILDER",
-          "execution_environment": "WEB",
-          "branch": "task/r49-b01-591-caller-gate",
-          "expected_base_sha": "43907b1f949b888fbf86089a114c1fc007a3a59e",
-          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7757393639",
-          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
-          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
-          "dispatch_state": "READY",
-          "admission_generation": 4
-        },
-        "operator_id": "audio-kg-r49-continuing-controller-web",
-        "session_ref": "r49-b01-591-caller-gate-20261216"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1778,6 +1740,55 @@
         "new_renders": 0,
         "new_grants": 0,
         "report_sha256": "aca5d1d1eecb43b2ee5513037256a9d764f7dd14036d0f78e10f777755bbd003",
+        "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-04",
+        "generation": 2,
+        "state": "COMPLETED_SCOPED_CANDIDATE_PENDING_REVIEW_TASK_OPEN",
+        "base": "43907b1f949b888fbf86089a114c1fc007a3a59e",
+        "task_base": "43907b1f949b888fbf86089a114c1fc007a3a59e",
+        "branch": "task/r49-b01-591-caller-gate",
+        "scope": "Implement isolated trusted R49 caller admission and final-output validation candidate. Synthetic pure guard tests and current live read-only denial only; no actual source edits, grants or protection override.",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
+          "pipelines/music-analysis/song_assets/test_r49_candidate_gate.py",
+          "issue591 aggregate evidence",
+          "control B01 receipt"
+        ],
+        "jit_readback": "job_01M9YCH1FQ00HPC9WZ2XTK7B83 EXIT0; A01 closed; exact product/control",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g4",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "task/r49-b01-591-caller-gate",
+          "expected_base_sha": "43907b1f949b888fbf86089a114c1fc007a3a59e",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7757393639",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+          "dispatch_state": "COMPLETED",
+          "admission_generation": 4,
+          "result": "PASS",
+          "claimed_by": "audio-kg-r49-continuing-controller-web"
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-caller-gate-20261216",
+        "claim_receipt": "591/7757558970",
+        "receipt": "591/7757612510",
+        "pr": 597,
+        "head": "808b284938bc469360400f239df47582509fcabb",
+        "tests_passed": 4,
+        "actual_live_denial": "job_01M9YCQ3H100NM7BX387J6486G",
+        "eligible_routes": 0,
+        "new_renders": 0,
+        "new_grants": 0,
         "quality": "NOT_ASSESSED"
       }
     ]
@@ -6526,6 +6537,25 @@
         "CURRENT_EXACT_RUN_GRANT"
       ],
       "new_renders": 0
+    },
+    "b01_caller_gate": {
+      "state": "ENGINEERING_CANDIDATE_PENDING_INDEPENDENT_REVIEW",
+      "receipt": "591/7757612510",
+      "pr": 597,
+      "head": "808b284938bc469360400f239df47582509fcabb",
+      "tree": "bc9224928f11d3630b09a43c9eeab8ef9dac0ec5",
+      "tests_passed": 4,
+      "live_denial": "NO_CURRENT_GRANTS",
+      "live_job": "job_01M9YCQ3H100NM7BX387J6486G",
+      "metadata_discovery_count": 18,
+      "observed_count": 7,
+      "remaining": [
+        "INDEPENDENT_GATE_REVIEW",
+        "TRUSTED_STAGED_CALLER_RUNTIME_AND_TRANSACTION",
+        "ACTUAL_PROTECTION_FOOTPRINT",
+        "CURRENT_EXACT_RUN_GRANT"
+      ],
+      "execution_authority": false
     }
   }
 }
