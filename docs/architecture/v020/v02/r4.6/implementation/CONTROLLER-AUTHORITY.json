@@ -77,43 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 591,
-        "node": "B01",
-        "claim": "R49-G2-B01-591-03",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "43907b1f949b888fbf86089a114c1fc007a3a59e",
-        "task_base": "43907b1f949b888fbf86089a114c1fc007a3a59e",
-        "scope": "Independent FFmpeg EBU meter comparison on synthetic fixture outputs and exact prior G11/G12 read-only footprint evidence packaging. No real audio candidate multiplication, no protection override or grant.",
-        "write_scope": [
-          "issue591 aggregate verification and experience",
-          "control B01 receipt",
-          "private Drive advisory evidence"
-        ],
-        "jit_readback": "job_01M9YBYGE400X1AHVGR17Q11FQ EXIT0; prior A01 closure, exact merged product/control",
-        "dispatch": {
-          "dispatch_id": "r49-b01-591-web-g3",
-          "repository": "kaicreator-mm/audio-kg",
-          "version": "V02-R4.9",
-          "task": "B01",
-          "issue": "#591",
-          "role": "builder",
-          "execution_profile": "WEB_BUILDER",
-          "execution_environment": "WEB",
-          "branch": "version/v0.2.0-r4.6",
-          "expected_base_sha": "43907b1f949b888fbf86089a114c1fc007a3a59e",
-          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591",
-          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
-          "agent_freedom": "F0_MECHANICAL",
-          "dispatch_state": "READY",
-          "admission_generation": 3
-        },
-        "operator_id": "audio-kg-r49-continuing-controller-web",
-        "session_ref": "r49-b01-591-meter-protection-20261216"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1729,6 +1693,53 @@
         "eligible_routes": 0,
         "new_renders": 0,
         "new_grants": 0,
+        "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-03",
+        "generation": 2,
+        "state": "COMPLETED_SCOPED_METER_CONTEXT_HOLD_TASK_OPEN",
+        "base": "43907b1f949b888fbf86089a114c1fc007a3a59e",
+        "task_base": "43907b1f949b888fbf86089a114c1fc007a3a59e",
+        "scope": "Independent FFmpeg EBU meter comparison on synthetic fixture outputs and exact prior G11/G12 read-only footprint evidence packaging. No real audio candidate multiplication, no protection override or grant.",
+        "write_scope": [
+          "issue591 aggregate verification and experience",
+          "control B01 receipt",
+          "private Drive advisory evidence"
+        ],
+        "jit_readback": "job_01M9YBYGE400X1AHVGR17Q11FQ EXIT0; prior A01 closure, exact merged product/control",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g3",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "version/v0.2.0-r4.6",
+          "expected_base_sha": "43907b1f949b888fbf86089a114c1fc007a3a59e",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F0_MECHANICAL",
+          "dispatch_state": "BLOCKED",
+          "admission_generation": 3,
+          "claimed_by": "audio-kg-r49-continuing-controller-web"
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-meter-protection-20261216",
+        "claim_receipt": "591/7757366960",
+        "receipt": "591/7757393639",
+        "fixture_cases": 8,
+        "fixture_rendered": 4,
+        "ebu_guard_pass": 4,
+        "fixture_hold": 4,
+        "eligible_routes": 0,
+        "new_renders": 0,
+        "new_grants": 0,
+        "report_sha256": "aca5d1d1eecb43b2ee5513037256a9d764f7dd14036d0f78e10f777755bbd003",
         "quality": "NOT_ASSESSED"
       }
     ]
@@ -6453,6 +6464,30 @@
       "independent_review": "591/7757319385",
       "pr_review": "596/7757320392",
       "integration": "43907b1f949b888fbf86089a114c1fc007a3a59e"
+    },
+    "b01_meter_context": {
+      "state": "SCOPED_SYNTHETIC_CROSS_METER_PASS_ACTUAL_ROUTE_HOLD",
+      "receipt": "591/7757393639",
+      "product": "43907b1f949b888fbf86089a114c1fc007a3a59e",
+      "fixture_cases": 8,
+      "rendered": 4,
+      "ebu_guard_pass": 4,
+      "held": 4,
+      "report_sha256": "aca5d1d1eecb43b2ee5513037256a9d764f7dd14036d0f78e10f777755bbd003",
+      "actual_protection_eligible": 0,
+      "metadata_discovery_count": 17,
+      "observed_count": 7,
+      "context_bins": {
+        "G11": 108,
+        "G12": 139
+      },
+      "advisory_reply": "doco.7N_wYiTQRd7nRwBngyQQOw",
+      "remaining": [
+        "TRUSTED_REAL_CALLER_AND_PER_OUTPUT_EBU_GATE",
+        "ACTUAL_PROTECTION_FOOTPRINT",
+        "CURRENT_EXACT_RUN_GRANT"
+      ],
+      "new_renders": 0
     }
   }
 }
