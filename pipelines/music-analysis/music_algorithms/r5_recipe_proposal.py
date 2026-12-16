@@ -76,6 +76,10 @@ def propose(acoustic, vocal=None, *, ceiling_db=-1.0):
     for family,cap in families.items():
         rows=[e for e in evidence if e['family']==family]
         if rows: hold(cap,rows,'CONTEXT_TARGET_PROTECTION_OR_QUALIFIED_ROUTE_REQUIRED')
+    # B02 phrase/dynamic measurements are vocal context. Do not drop them
+    # from the capability inventory or confuse B01 mix dynamics with vocal intent.
+    phrase_rows=[e for e in evidence if e['origin']=='B02' and e['family'] in ('phrasing','dynamics')]
+    if phrase_rows: hold('VOCAL_DYNAMICS',phrase_rows,'CONTEXT_TARGET_PROTECTION_OR_QUALIFIED_ROUTE_REQUIRED')
     if vocal_state!='OBSERVATION': hold('VOCAL_EXPRESSION',[],'VOCAL_PACKET_'+vocal_state)
     # Context-only measurements do not create processing nodes. A missing noise
     # reference stays explicit but does not force a needless noise treatment.
