@@ -77,46 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 591,
-        "node": "B01",
-        "claim": "R49-G2-B01-591-07",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
-        "task_base": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
-        "branch": "task/r49-b01-591-staged-caller",
-        "prior_head": "d2eb9e23372f340ea645466619a0c0e3f4e72bb2",
-        "scope": "Only focused B01-SC-P1-01 durable worker uniqueness repair per #591/7758608395; no real render/grant",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r49_staged_candidate.py",
-          "pipelines/music-analysis/song_assets/test_r49_staged_candidate.py",
-          "issue591 aggregate evidence",
-          "control B01 receipt"
-        ],
-        "jit_readback": "job_01M9YGV13A00NA5F6PJ0SZ42XF EXIT0",
-        "dispatch": {
-          "dispatch_id": "r49-b01-591-web-g7",
-          "repository": "kaicreator-mm/audio-kg",
-          "version": "V02-R4.9",
-          "task": "B01",
-          "issue": "#591",
-          "role": "builder",
-          "execution_profile": "WEB_BUILDER",
-          "execution_environment": "WEB",
-          "branch": "task/r49-b01-591-staged-caller",
-          "expected_base_sha": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
-          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7758608395",
-          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
-          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
-          "dispatch_state": "READY",
-          "admission_generation": 7
-        },
-        "operator_id": "audio-kg-r49-continuing-controller-web",
-        "session_ref": "r49-b01-591-durable-worker-20261216"
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -1924,6 +1885,55 @@
         "head": "d2eb9e23372f340ea645466619a0c0e3f4e72bb2",
         "tests_passed": 12,
         "actual_live_denial": "job_01M9YF748500P67EZGTT5NH0R8",
+        "eligible_routes": 0,
+        "new_renders": 0,
+        "new_grants": 0,
+        "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-07",
+        "generation": 2,
+        "state": "COMPLETED_FOCUSED_P1_REPAIR_PENDING_INDEPENDENT_REVIEW_TASK_OPEN",
+        "base": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
+        "task_base": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
+        "branch": "task/r49-b01-591-staged-caller",
+        "prior_head": "d2eb9e23372f340ea645466619a0c0e3f4e72bb2",
+        "scope": "Only focused B01-SC-P1-01 durable worker uniqueness repair per #591/7758608395; no real render/grant",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r49_staged_candidate.py",
+          "pipelines/music-analysis/song_assets/test_r49_staged_candidate.py",
+          "issue591 aggregate evidence",
+          "control B01 receipt"
+        ],
+        "jit_readback": "job_01M9YGV13A00NA5F6PJ0SZ42XF EXIT0",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g7",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "task/r49-b01-591-staged-caller",
+          "expected_base_sha": "51b6004ab67a097c98e0d9927e24eb4ae019a652",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7758608395",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+          "dispatch_state": "COMPLETED",
+          "admission_generation": 7,
+          "result": "PASS",
+          "claimed_by": "audio-kg-r49-continuing-controller-web"
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-durable-worker-20261216",
+        "claim_receipt": "591/7758959315",
+        "receipt": "591/7758985882",
+        "pr": 598,
+        "head": "d5c2b1e070c9dc06821e331c906f3dc3cc2a16a2",
+        "tests_passed": 13,
         "eligible_routes": 0,
         "new_renders": 0,
         "new_grants": 0,
@@ -6700,22 +6710,24 @@
       "integration": "51b6004ab67a097c98e0d9927e24eb4ae019a652"
     },
     "b01_staged_caller": {
-      "state": "ENGINEERING_CANDIDATE_PENDING_INDEPENDENT_REVIEW",
-      "receipt": "591/7758435055",
+      "state": "P1_REPAIRED_PENDING_INDEPENDENT_DELTA",
+      "receipt": "591/7758985882",
       "pr": 598,
-      "head": "d2eb9e23372f340ea645466619a0c0e3f4e72bb2",
-      "tree": "f6f87004ca2a747283f78847fda41e608dbe93a8",
-      "tests_passed": 12,
+      "head": "d5c2b1e070c9dc06821e331c906f3dc3cc2a16a2",
+      "tree": "48b74f73f7a0cd2a7b4a6425447c331b6408a8ff",
+      "tests_passed": 13,
       "live_denial": "LIVE:NO_CURRENT_GRANTS",
       "live_job": "job_01M9YF748500P67EZGTT5NH0R8",
-      "metadata_discovery_count": 19,
+      "metadata_discovery_count": 20,
       "observed_count": 7,
       "remaining": [
-        "INDEPENDENT_STAGED_CALLER_REVIEW",
+        "INDEPENDENT_P1_DELTA",
         "ACTUAL_PROTECTION_AND_ROUTE_QUALIFICATION",
         "CURRENT_EXACT_RUN_GRANT"
       ],
-      "execution_authority": false
+      "execution_authority": false,
+      "prior_review": "591/7758608395",
+      "prior_head": "d2eb9e23372f340ea645466619a0c0e3f4e72bb2"
     }
   }
 }
