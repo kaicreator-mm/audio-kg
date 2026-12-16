@@ -65,3 +65,71 @@ def validate_derivation(full_raw,doc):
             ensure_ascii=True,allow_nan=False).encode('utf-8')
     need(canonical(doc)==canonical(project(full_raw)),'PROJECTION_DERIVATION')
     return dict(state='SHADOW_VERIFIED',execution_authority=False)
+
+
+# Separate live schema. Shadow documents are never admissible here.
+LIVE_SCHEMA='R49_LIVE_AUTHORITY_V1'
+LIVE_MODE='CONTROLLER_DERIVED'
+LIVE_PATH='docs/architecture/v020/v02/r4.6/implementation/R49-AUTHORITY-LIVE.json'
+LIVE_ACTIVATION='r49_compact_transport'
+LIVE_QUERY='query($full:String!,$shadow:String!){repository(owner:"kaicreator-mm",name:"audio-kg"){full:object(expression:$full){... on Blob{oid byteSize}} shadow:object(expression:$shadow){... on Blob{oid byteSize text isTruncated}}}}'
+
+
+def strict_json(raw):
+    """Reject duplicate keys and nonfinite numeric values at live boundaries."""
+    import math
+    need(type(raw) is bytes,'JSON_BYTES')
+    def pairs(items):
+        out={}
+        for k,v in items:
+            need(k not in out,'DUPLICATE_JSON_KEY')
+            out[k]=v
+        return out
+    def invalid(_):raise ValueError('NONFINITE_JSON')
+    def finite(s):
+        v=float(s);need(math.isfinite(v),'NONFINITE_JSON')
+        return v
+    return json.loads(raw.decode('utf-8'),object_pairs_hook=pairs,
+        parse_constant=invalid,parse_float=finite)
+
+
+def _activation(a,version):
+    need(type(a) is dict and set(a)=={'state','schema','version','writer_review'},'TRANSPORT_ACTIVATION')
+    need(a['state']=='ACTIVE_COMPACT_R49' and a['schema']==LIVE_SCHEMA and _oid(version)
+        and a['version']==version and type(a['writer_review']) is str
+        and bool(re.fullmatch(r'592/[0-9]+',a['writer_review'])),'TRANSPORT_ACTIVATION')
+    return a
+
+
+def project_live(full_raw):
+    """Only the designated atomic controller writer may publish this projection."""
+    full=strict_json(full_raw)
+    a=full[LIVE_ACTIVATION]
+    _activation(a,a['version'])
+    doc=project(full_raw)
+    doc.update(schema=LIVE_SCHEMA,mode=LIVE_MODE,activation=a)
+    return doc
+
+
+def canonical_live(doc):
+    return json.dumps(doc,sort_keys=True,separators=(',',':'),
+        ensure_ascii=True,allow_nan=False).encode('utf-8')
+
+
+def decode_live(response,version):
+    """Same-commit object binding; caller authenticates exact control ref."""
+    need(type(response) is dict and not response.get('errors'),'GRAPHQL_ERRORS')
+    repo=response['data']['repository'];full=repo['full'];part=repo['shadow']
+    need(_oid(full['oid']) and _oid(part['oid']),'OBJECT_ID')
+    need(type(full['byteSize']) is int and full['byteSize']>0,'FULL_BLOB_SIZE')
+    need(part['isTruncated'] is False and type(part['text']) is str,'LIVE_TRUNCATED')
+    raw=part['text'].encode('utf-8')
+    need(type(part['byteSize']) is int and len(raw)==part['byteSize'] and 0<len(raw)<=MAX_SHADOW_BYTES,'LIVE_SIZE')
+    need(blob(raw)==part['oid'],'LIVE_BLOB')
+    doc=strict_json(raw)
+    need(type(doc) is dict and set(doc)=={'schema','mode','full_ledger_blob','ledger','activation'}
+        and doc['schema']==LIVE_SCHEMA and doc['mode']==LIVE_MODE,'LIVE_SCHEMA')
+    need(doc['full_ledger_blob']==full['oid'],'STALE_PROJECTION')
+    _activation(doc['activation'],version)
+    need(type(doc['ledger']) is dict,'LIVE_LEDGER')
+    return doc
