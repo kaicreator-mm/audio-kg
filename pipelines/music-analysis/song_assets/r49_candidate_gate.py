@@ -15,6 +15,13 @@ SCOPE='PRIVATE_DETERMINISTIC_NON_ML_DSP_TEST_MEDIA_ONLY'
 ROUTES={'E':'E08_LINKED_UNIFORM_GAIN','R':'R49_NATIVE_LINKED_PEAK'}
 RESIDUAL_ROUTE='R49_SCALAR_BASE_LOCAL_RESIDUAL'
 RESIDUAL_BASES={'G11':-1.5,'G12':-2.0}
+TREATMENT_ROUTE='R49_SCALAR_BASE_REVIEWED_TRANSIENT'
+TREATMENT_FOOTPRINT=[[3099878,3100382]]
+TREATMENT_SOURCE=dict(source_sha256='180d3ddaaa1f46ec71c7dafc784d1f6510ab046c8a1252a4f28c47c49d16c5a2',pcm_sha256='4bf4a97bcdd4e47575f1038dcbdba75dd07b280c4612bf89ea6bd7bc9bf4c745',clock_id='bb81936125ea1386834ccbc7fde0e0a06378aa1b49dbaef5362d1040b6e325e4',frames=7819264,rate=44100,channels=2)
+TREATMENT_EVIDENCE='feae0684685b2e819c93cb08e976e9a88a05b66fe1dffbeccf35fc16e03f610a'
+TREATMENT_CAP_DB=0.57
+TREATMENT_TOTAL_DB=2.57
+RESIDUAL_ROUTES=(RESIDUAL_ROUTE,TREATMENT_ROUTE)
 SCALAR_ARITHMETIC='FLOAT64_MULTIPLY_SINGLE_FLOAT32_ROUND'
 PATHS={'gate':'song_assets/r49_candidate_gate.py','peak':'music_algorithms/r49_native_peak.py','meter':'music_algorithms/r44_candidates/p04_block_truepeak/block_truepeak.py','protection':'song_assets/r48_protection.py','caller':'song_assets/r49_staged_candidate.py','algorithm_init':'music_algorithms/__init__.py'}
 
@@ -48,13 +55,13 @@ def disjoint(a,b):
 
 def residual_contract(recipe):
     s=recipe['source'];n=s['frames'];m=recipe['map'];base=recipe['base_db']
-    need(recipe['arm']=='R' and recipe['route']==RESIDUAL_ROUTE and type(base) in (int,float) and base==RESIDUAL_BASES[recipe['slot']],'RESIDUAL_POLICY')
+    need(recipe['arm']=='R' and recipe['route'] in RESIDUAL_ROUTES and type(base) in (int,float) and base==RESIDUAL_BASES[recipe['slot']],'RESIDUAL_POLICY')
     need(recipe['ceiling_db']==-1 and recipe['max_cut_db']==3 and recipe['baseline_arithmetic']==SCALAR_ARITHMETIC and recipe['operation_span']==[[0,n]],'RESIDUAL_POLICY')
     need(m['source']==s and m['provenance']=='ACTUAL_REVIEWED_SOURCE_BOUND' and seal(m)==recipe['map_pin'],'RESIDUAL_MAP')
     need(type(recipe['protection_review']) is str and bool(recipe['protection_review']),'RESIDUAL_PROTECTION_REVIEW')
     e=recipe['scalar_exception']
     need(type(e.get('review')) is str and bool(e['review']),'RESIDUAL_SCALAR_REVIEW')
-    expected=dict(source=s,arm='R',route=RESIDUAL_ROUTE,base_db=base,operation_span=[[0,n]],baseline_arithmetic=SCALAR_ARITHMETIC,review=e['review'],version=recipe['version'])
+    expected=dict(source=s,arm='R',route=recipe['route'],base_db=base,operation_span=[[0,n]],baseline_arithmetic=SCALAR_ARITHMETIC,review=e['review'],version=recipe['version'])
     need(e==expected,'RESIDUAL_SCALAR_EXCEPTION')
     editable=spans(m['editable'],n);protected=spans(m['protected'],n);unknown=spans(m['unknown'],n)
     cursor=0
@@ -62,8 +69,21 @@ def residual_contract(recipe):
         need(a==cursor,'RESIDUAL_PARTITION');cursor=b
     need(cursor==n,'RESIDUAL_PARTITION')
     fp=spans(recipe['footprint'],n)
-    need(bool(fp) and covered(fp,editable),'PROTECTED_OR_UNKNOWN')
+    if recipe['route']==TREATMENT_ROUTE:
+        treatment_contract(recipe,fp,protected)
+    else:
+        need(bool(fp) and covered(fp,editable),'PROTECTED_OR_UNKNOWN')
     return base,fp
+
+
+def treatment_contract(recipe,fp,protected):
+    """A reviewed intervention is not a change to semantic protection."""
+    s=recipe['source'];t=recipe['treatment']
+    need(recipe['slot']=='G12' and all(s.get(k)==v for k,v in TREATMENT_SOURCE.items()) and recipe['base_db']==-2,'TREATMENT_SOURCE')
+    need(fp==TREATMENT_FOOTPRINT and covered(fp,protected),'TREATMENT_FOOTPRINT')
+    need(type(t.get('review')) is str and bool(t['review']) and t['review']==recipe['protection_review'],'TREATMENT_REVIEW')
+    expected=dict(source=s,slot='G12',arm='R',route=TREATMENT_ROUTE,footprint=fp,base_db=-2,local_cap_db=TREATMENT_CAP_DB,total_cap_db=TREATMENT_TOTAL_DB,kernel_pin=recipe['code_pins']['peak'],map_pin=recipe['map_pin'],evidence_sha256=TREATMENT_EVIDENCE,risk_disposition='REVIEWED_TOLERABLE_BOUNDED_EXPERIMENT',component_attribution='UNKNOWN_MIXED_PROTECTED',boundary_disposition='FULL_FOOTPRINT_AND_UNCERTAINTY_REVIEWED',purpose='PRIVATE_DEV_ONLY',review=t['review'],version=recipe['version'])
+    need(t==expected,'TREATMENT_BINDING')
 
 
 def residual_expected(x,recipe):
@@ -78,6 +98,8 @@ def residual_expected(x,recipe):
     need(bool(support) and actual==fp,'FOOTPRINT_DRIFT_OR_PROTECTED')
     b=10**(base/20);combined=b*g
     need(np.all(combined>=10**(-3/20)) and np.all(combined<=1),'GAIN_BUDGET')
+    if recipe['route']==TREATMENT_ROUTE:
+        need(np.all(g>=10**(-TREATMENT_CAP_DB/20)) and np.all(combined>=10**(-TREATMENT_TOTAL_DB/20)),'TREATMENT_GAIN_BUDGET')
     scaled=x.astype(np.float64)*b
     baseline=scaled.astype('<f4');y=(scaled*g[:,None]).astype('<f4')
     need(np.isfinite(y).all() and np.array_equal(np.signbit(x),np.signbit(y)),'RESIDUAL_OUTPUT')
@@ -89,9 +111,13 @@ def verify(snapshot,recipe,recipe_pin,now,loaded):
     """Pure, testable decision; synthetic snapshots cannot confer execution authority."""
     try:
         a=snapshot['ledger'];t=a['r49_successor_transition'];s=recipe['source'];n=s['frames'];arm=recipe['arm'];slot=recipe['slot']
-        residual=arm=='R' and recipe['route']==RESIDUAL_ROUTE
+        residual=arm=='R' and recipe['route'] in RESIDUAL_ROUTES
+        treatment=residual and recipe['route']==TREATMENT_ROUTE
         need(seal(recipe)==recipe_pin and recipe['scope']==SCOPE and (residual or recipe['route']==ROUTES[arm]),'RECIPE')
-        if residual:
+        if treatment:
+            activation=t.get('bounded_transient_treatment',{})
+            need(activation.get('state')=='ACTIVE_SCOPED_ACTUAL_QUALIFICATION' and activation.get('version')==snapshot['version'] and activation.get('design_review')=='591/7764914675' and activation.get('implementation_review') and activation.get('slot')=='G12','TREATMENT_NOT_ACTIVATED')
+        elif residual:
             activation=t.get('scalar_residual_route_activation',{})
             need(activation.get('state')=='ACTIVE_SCOPED_ACTUAL_QUALIFICATION' and activation.get('version')==snapshot['version'] and activation.get('design_review')=='591/7762087543' and activation.get('implementation_review'),'RESIDUAL_NOT_ACTIVATED')
         need(a['generation']==2 and a['state']=='ACTIVE' and t['state']=='ACTIVE_SCOPED_R49' and t['dispatch_enabled'] is True,'CONTROLLER')
@@ -112,6 +138,7 @@ def verify(snapshot,recipe,recipe_pin,now,loaded):
         if residual:
             residual_contract(recipe)
             need(all(row.get(k)==recipe[k] for k in ('base_db','baseline_arithmetic','operation_span','scalar_exception','protection_review')),'RESIDUAL_QUALIFICATION_BINDING')
+            if treatment:need(row.get('treatment')==recipe['treatment'],'TREATMENT_QUALIFICATION_BINDING')
         elif arm=='R':need(covered(fp,editable),'PROTECTED_OR_UNKNOWN')
         else:need(fp==[[0,n]] and recipe['gain_db']==-3 and row['common_scalar_exception_review'],'SCALAR_EXCEPTION')
         grants=t['source_route_grants']
@@ -168,7 +195,7 @@ def validate_output(x,y,rate,recipe):
         if arm=='E':need(np.array_equal(y,(x.astype(float)*10**(-3/20)).astype('<f4')),'SCALAR_BASELINE')
         else:
             reference=x
-            if recipe.get('route')==RESIDUAL_ROUTE:
+            if recipe.get('route') in RESIDUAL_ROUTES:
                 reference,expected=residual_expected(x,recipe)
                 need(expected.tobytes()==y.tobytes(),'RESIDUAL_EXPECTED_PCM')
             cursor=0
