@@ -77,7 +77,42 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 590,
+        "node": "A01",
+        "claim": "R49-G2-A01-590-01",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "8da4f049a39d27e442a8392342a1ac42708338ab",
+        "task_base": "8da4f049a39d27e442a8392342a1ac42708338ab",
+        "scope": "Fixed20 current discovery ledger and G11/G12 private read-only deterministic DSP source/receipt/native clock qualification; B01 planning only; no H audio, no render, no new grant or source rights expansion.",
+        "write_scope": [
+          "issue590 aggregate intake and experience",
+          "control A01 receipt"
+        ],
+        "jit_readback": "job_01M9Y7DC8K0059VAWGBHWVTKBM EXIT0; A00 closed; exact product/control",
+        "dispatch": {
+          "dispatch_id": "r49-a01-590-web-g1",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "A01",
+          "issue": "#590",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "version/v0.2.0-r4.6",
+          "expected_base_sha": "8da4f049a39d27e442a8392342a1ac42708338ab",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/590",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F0_MECHANICAL",
+          "dispatch_state": "READY",
+          "admission_generation": 1
+        },
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-a01-590-20261216"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
