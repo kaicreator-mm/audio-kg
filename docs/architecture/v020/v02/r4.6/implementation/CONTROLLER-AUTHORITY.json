@@ -77,7 +77,25 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [],
+    "pending_claims": [
+      {
+        "task": 592,
+        "node": "C01",
+        "claim": "R49-G2-C01-592-02",
+        "generation": 2,
+        "state": "RESERVED",
+        "base": "5ddf1badfca03070a4656428608b5ce8aeb20355",
+        "branch": "task/r49-c01-live-pin-parallel",
+        "scope": "Engineering-only latency remediation and synthetic/read-only metadata tests; no render or grant; proposed successor requires review",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
+          "pipelines/music-analysis/song_assets/test_r49_live_pin_parallel.py",
+          "docs/architecture/v020/v02/r4.9/C01-TIMEOUT-RECOVERY-DELTA.md"
+        ],
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-c01-timeout-recovery-20261216"
+      }
+    ],
     "completed_claims": [
       {
         "task": 527,
@@ -7303,6 +7321,15 @@
         "G12_R": "HOLD_TIME_BUDGET",
         "G11": "HOLD_ACTUAL_PROTECTION_ADVISORY_PENDING"
       }
+    },
+    "c01_timeout_recovery": {
+      "state": "ENGINEERING_ONLY_PROPOSED_SUCCESSOR",
+      "receipt": "592/7766554593",
+      "prior_execution": "592/7766525051",
+      "prior_candidates": 1,
+      "prior_attempts": 2,
+      "execution_authority": false,
+      "new_grants": 0
     }
   }
 }
