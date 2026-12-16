@@ -77,44 +77,7 @@
     "authoritative_ref": "refs/heads/control/audio-kg-admission",
     "authority_file": "docs/architecture/v020/v02/r4.6/implementation/CONTROLLER-AUTHORITY.json",
     "rule": "No force update; controller must read exact current ref and generation, acquire claim by unique task reservation with atomic expected-head advancement on this ref before issuing READY/CLAIMED or Gateway side effects; competing/stale reservations rejected, re-read on conflict; no claim recorded by this handoff. Only designated controller writes control ledger; worker receipts do not confer authority.",
-    "pending_claims": [
-      {
-        "task": 591,
-        "node": "B01",
-        "claim": "R49-G2-B01-591-09",
-        "generation": 2,
-        "state": "RESERVED",
-        "base": "dbdcf7a1674512c017fe0786f755e237cfd84451",
-        "task_base": "dbdcf7a1674512c017fe0786f755e237cfd84451",
-        "branch": "task/r49-b01-reviewed-transient",
-        "scope": "Exact accepted PR601 G12 bounded treatment engineering only; synthetic tests; no real media/render/grant",
-        "write_scope": [
-          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
-          "pipelines/music-analysis/song_assets/r49_staged_candidate.py",
-          "pipelines/music-analysis/song_assets/test_r49_reviewed_transient.py"
-        ],
-        "operator_id": "audio-kg-r49-continuing-controller-web",
-        "session_ref": "r49-b01-591-reviewed-transient-20261216",
-        "dispatch": {
-          "dispatch_id": "r49-b01-591-web-g9",
-          "repository": "kaicreator-mm/audio-kg",
-          "version": "V02-R4.9",
-          "task": "B01",
-          "issue": "#591",
-          "role": "builder",
-          "execution_profile": "WEB_BUILDER",
-          "execution_environment": "WEB",
-          "branch": "task/r49-b01-reviewed-transient",
-          "expected_base_sha": "dbdcf7a1674512c017fe0786f755e237cfd84451",
-          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7764914675",
-          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
-          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
-          "dispatch_state": "CLAIMED",
-          "admission_generation": 9,
-          "claimed_by": "audio-kg-r49-continuing-controller-web"
-        }
-      }
-    ],
+    "pending_claims": [],
     "completed_claims": [
       {
         "task": 527,
@@ -2020,6 +1983,52 @@
         "pr": 600,
         "head": "2d217d1ee8530a03d316c4f9dc66645ef782e11a",
         "tests_passed": 19,
+        "eligible_routes": 0,
+        "new_renders": 0,
+        "new_grants": 0,
+        "quality": "NOT_ASSESSED"
+      },
+      {
+        "task": 591,
+        "node": "B01",
+        "claim": "R49-G2-B01-591-09",
+        "generation": 2,
+        "state": "COMPLETED_SCOPED_TREATMENT_IMPLEMENTATION_PENDING_REVIEW_TASK_OPEN",
+        "base": "dbdcf7a1674512c017fe0786f755e237cfd84451",
+        "task_base": "dbdcf7a1674512c017fe0786f755e237cfd84451",
+        "branch": "task/r49-b01-reviewed-transient",
+        "scope": "Exact accepted PR601 G12 bounded treatment engineering only; synthetic tests; no real media/render/grant",
+        "write_scope": [
+          "pipelines/music-analysis/song_assets/r49_candidate_gate.py",
+          "pipelines/music-analysis/song_assets/r49_staged_candidate.py",
+          "pipelines/music-analysis/song_assets/test_r49_reviewed_transient.py"
+        ],
+        "operator_id": "audio-kg-r49-continuing-controller-web",
+        "session_ref": "r49-b01-591-reviewed-transient-20261216",
+        "dispatch": {
+          "dispatch_id": "r49-b01-591-web-g9",
+          "repository": "kaicreator-mm/audio-kg",
+          "version": "V02-R4.9",
+          "task": "B01",
+          "issue": "#591",
+          "role": "builder",
+          "execution_profile": "WEB_BUILDER",
+          "execution_environment": "WEB",
+          "branch": "task/r49-b01-reviewed-transient",
+          "expected_base_sha": "dbdcf7a1674512c017fe0786f755e237cfd84451",
+          "task_pack_ref": "https://github.com/kaicreator-mm/audio-kg/issues/591#issuecomment-7764914675",
+          "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+          "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+          "dispatch_state": "COMPLETED",
+          "admission_generation": 9,
+          "claimed_by": "audio-kg-r49-continuing-controller-web",
+          "result": "PASS"
+        },
+        "receipt": "591/7765012848",
+        "pr": 602,
+        "head": "408905b415a8f4ebbe17e563fdde065e7e9288cd",
+        "tests_passed": 24,
+        "test_job": "job_01M9Z1J66C00K4MM9FTMJZP1QS",
         "eligible_routes": 0,
         "new_renders": 0,
         "new_grants": 0,
@@ -6972,7 +6981,7 @@
       }
     },
     "bounded_transient_treatment": {
-      "state": "ENGINEERING_ONLY",
+      "state": "ENGINEERING_REVIEW_PENDING",
       "design_review": "591/7764914675",
       "pr_review": "601/7764916043",
       "design_head": "c9be96494176919c65df86be760d16b2762b4f7d",
@@ -6982,7 +6991,14 @@
       "implementation_attempts": 1,
       "actual_qualification_attempts": 1,
       "reset_prior_attempts": false,
-      "execution_authority": false
+      "execution_authority": false,
+      "implementation": {
+        "receipt": "591/7765012848",
+        "pr": 602,
+        "head": "408905b415a8f4ebbe17e563fdde065e7e9288cd",
+        "tests_passed": 24,
+        "test_job": "job_01M9Z1J66C00K4MM9FTMJZP1QS"
+      }
     }
   }
 }
