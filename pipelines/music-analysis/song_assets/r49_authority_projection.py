@@ -59,5 +59,9 @@ def decode_shadow(response):
 
 def validate_derivation(full_raw,doc):
     """Writer/readback check, not a substitute for same-ref CAS."""
-    need(doc==project(full_raw),'PROJECTION_DERIVATION')
+    # JSON types are significant: Python equality conflates True, 1 and 1.0.
+    def canonical(obj):
+        return json.dumps(obj,sort_keys=True,separators=(',',':'),
+            ensure_ascii=True,allow_nan=False).encode('utf-8')
+    need(canonical(doc)==canonical(project(full_raw)),'PROJECTION_DERIVATION')
     return dict(state='SHADOW_VERIFIED',execution_authority=False)
