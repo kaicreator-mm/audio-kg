@@ -1,0 +1,177 @@
+{
+  "schema": "AUDIO_KG_V02_R5_TASK_DAG_V1",
+  "status": "PROPOSED_NOT_ACTIVATED",
+  "ads": "4.19.0",
+  "base": "cfe5ddc86edc6cc17e25f415649fae26bc208ce2",
+  "prior_control": "29ca7fd3ddd5df94e946968069b5aa95711265b4",
+  "prior_closeout": "588/7772611813",
+  "fixed_roster": [
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18",
+    "G19",
+    "G20",
+    "G21",
+    "G22",
+    "G23",
+    "G24",
+    "G25"
+  ],
+  "nodes": [
+    {
+      "id": "A00",
+      "name": "产品/L2架构与任务图冻结",
+      "deps": [],
+      "accept": "exact design acceptance; native DAG and closed R4.9 inheritance; activate only R5"
+    },
+    {
+      "id": "A01",
+      "name": "20首真实源及ACU能力准入矩阵",
+      "deps": [
+        "A00"
+      ],
+      "accept": "G06–25 source/hash/clock/rights dispositions; reuse observed20; actual candidate catalog entrypoint/geometry/provenance/qualification; do not mark isolated prototypes live"
+    },
+    {
+      "id": "B01",
+      "name": "自动声学缺陷识别",
+      "deps": [
+        "A01"
+      ],
+      "accept": "native stereo event evidence with calibrated fixture negatives and actual source observations; true peak/clip/DC/noise/artifact/dynamics/tonal balance; distinguish measured condition from defect"
+    },
+    {
+      "id": "B02",
+      "name": "人声与表现力识别",
+      "deps": [
+        "A01"
+      ],
+      "accept": "aligned vocal observation with separation confidence and mixture/reconstruction checks; pitch/vibrato/phrasing/breath/diction/timing/dynamics events with reference and explicit UNKNOWN; mixed-only not vocal edit"
+    },
+    {
+      "id": "C01",
+      "name": "缺陷驱动动态ACU配方规划",
+      "deps": [
+        "B01",
+        "B02"
+      ],
+      "accept": "per-song/per-event candidate DAG from qualified registry; dependency/conflict/support/goal/uncertainty/cost/rollback; different recipes for different evidence and valid NO_CHANGE; actual planner fixtures"
+    },
+    {
+      "id": "C02",
+      "name": "高频精修ACU适配与实际资格",
+      "deps": [
+        "B01",
+        "B02"
+      ],
+      "accept": "reuse pinned implementations; actual native stereo or separately qualified stem paths; pitch expressive shaping, breath/diction, vibrato, local gain, timing, artifacts; bounded route validation, negative results and coverage; only necessary gaps implemented; four-family disposition: Melodyne-like note/time/formant, RX-like repair/dry recovery, Nectar-like EQ/dynamics/de-ess/spatial, Ozone-like mix/balance/reference/loudness/peak; missing qualified capability HOLD explicitly; no automatic qualification"
+    },
+    {
+      "id": "D01",
+      "name": "真实歌曲首批精修与对照",
+      "deps": [
+        "C01",
+        "C02"
+      ],
+      "accept": "4-song initial batch selection incl G12 regression and G11 if qualified; per eligible new intervention G/E/R matched source/geometry and protection; actual distinct recipe candidates, resource receipts, no forced edits; hold unsupported routes"
+    },
+    {
+      "id": "D02",
+      "name": "Gemini实际评价与配方进化",
+      "deps": [
+        "D01"
+      ],
+      "accept": "actual blinded matched comparison, <9MB per file contextual AAC and lossless local excerpt; report/input binding; actual consumed advisory -> supported bounded change or NO_CHANGE; independent objective guard; versioned knowledge"
+    },
+    {
+      "id": "E01",
+      "name": "20首分波应用与经验复用",
+      "deps": [
+        "D02"
+      ],
+      "accept": "fixed20 per-song dispositions, eligible songs actually processed in waves<=4, no full batch barrier inside wave; evaluate at least four distinct actual groups and two genuinely different treatment families incl vocal expression on qualified inputs for full scoped completion; missing evidence HOLD not forced render; each attempt experience and rerun affected only"
+    },
+    {
+      "id": "Z01",
+      "name": "真实应用累计验收",
+      "deps": [
+        "E01"
+      ],
+      "accept": "coverage/actual group and route diversity, feedback evidence, experience/ACU qualification, held/deferred accounting, separate formal quality, no blanket deployment; scoped accept or HOLD; reconcile all eleven legacy DAG obligations by per-family qualification or explicit HOLD, scoped research closure must not claim four-family professional acceptance unless actual evidence meets each original obligation"
+    }
+  ],
+  "edge_count": 12,
+  "scheduling": "independent B01/B02; C01/C02 parallel; per-song actual waves <=4 with feedback between waves; dependencies not full-batch barriers",
+  "execution_authority": false,
+  "legacy_dag": {
+    "path": "docs/architecture/v020/v02/r5/TASK_DAG.json",
+    "blob": "0cd180322bacd10d9bfeb19d4e1473b9aff8f384",
+    "policy": "Preserve original candidate and all obligations; new plan supersedes execution scheduling only after scoped acceptance. Each legacy capability disposition tracked separately; no waiver of R2/R3/R3.1 gates or professional qualification.",
+    "mapping": {
+      "A00": [
+        "A00"
+      ],
+      "A01": [
+        "A01",
+        "C01"
+      ],
+      "B01": [
+        "B02",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "B02": [
+        "B01",
+        "B02",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "B03": [
+        "B02",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "B04": [
+        "B01",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "C01": [
+        "C01",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "C02": [
+        "D02",
+        "E01"
+      ],
+      "D01": [
+        "D01",
+        "E01"
+      ],
+      "D02": [
+        "D02",
+        "E01",
+        "Z01"
+      ],
+      "Z01": [
+        "Z01"
+      ]
+    }
+  }
+}

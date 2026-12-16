@@ -23,7 +23,7 @@ Start with a first wave of four distinct fixed-roster songs, G12 regression, G11
 Gemini: existing user-mediated Drive workflow, private folder, blind labels, exact manifest, target <9MB per file, full AAC context and sample-exact local lossless excerpts, preserve matched loudness and disclose codec. One request per group; exceptional correction only explicit and logged. Integrity/read/listen status/uncertainty, TIE/UNKNOWN/HOLD allowed, no evidence fabricated. Actual report -> validated event-specific proposal; deterministic objective and protection guards independent, never grant edits from model output. Retain TIE/NO_CHANGE, failed attempts. Versioned experience: source/clock, defect and uncertainty, selected/rejected route pins, parameters, metrics, actual advisory, disposition, cost, failure/rollback, applicability/contraindications. Promote rule/ACU only on repeatable relevant actual evidence and appropriate qualification; no learned universal rules from single song. Store private audio outside Git; GitHub canonical receipts/decision metadata, Drive user-mediated evidence.
 
 ## 6. Acceptance and sequencing
-10-node proposed DAG, 12 edges; A00 exact combined design review/freeze, then A01, B01/B02 concurrently, C01/C02 concurrently, D01 actual canary, D02 actual feedback, E01 per-wave application, Z01 cumulative. No repeat historical reviews, only material new route/protection risk plus final cumulative review. A01 source/registry matrix and B01 actual detection first; prioritize practical implementation over process. Full completion requires actual coverage and evidence listed in TASK_DAG.json; formal human-quality separate. 
+10-node proposed DAG, 12 edges; A00 exact combined design review/freeze, then A01, B01/B02 concurrently, C01/C02 concurrently, D01 actual canary, D02 actual feedback, E01 per-wave application, Z01 cumulative. No repeat historical reviews, only material new route/protection risk plus final cumulative review. A01 source/registry matrix and B01 actual detection first; prioritize practical implementation over process. Full completion requires actual coverage and evidence listed in INTELLIGENT-REFINEMENT-DAG.json; formal human-quality separate. 
 ## 7. Builder adversarial check (design, not independent acceptance)
 - Prototype count mistaken for runtime registry -> explicit capability-level adapter qualification.
 - Stereo mixed audio passed into generated mono vocal edits -> geometry/stem/alignment gates and abstain.
@@ -34,3 +34,21 @@ Gemini: existing user-mediated Drive workflow, private folder, blind labels, exa
 - Full20 barrier or forced edit -> per-wave incremental, explicit disposition and honest scoped HOLD.
 - Historical rights/control reset -> prior closed scope immutable, new scope, no grant from design.
 Experience: exact R4.9 state, source tree and R44/R46 implementation audits; no new render, GPU, provider call, or formal claim. Decisions: fixed20, first-wave four, minimum four actual groups/two families including vocal, conservative scope, no training. These are proposed design choices pending review, not implemented or measured outcomes.
+
+
+## 8. Earlier R5 candidate preservation and obligation mapping
+During exact PR readback the original R5 TASK_DAG.json (blob 0cd180322bacd10d9bfeb19d4e1473b9aff8f384, 11 nodes/13 edges, candidate pending independent review and activation) was discovered at the same path. Restore it byte-for-byte; new proposed scheduling is **INTELLIGENT-REFINEMENT-DAG.json**. No legacy task or gate is deleted, no legacy professional qualification implied. User-directed intelligent refinement is the first practical R5 application slice; old four professional processing families are explicitly covered by C02 and measured actual use where qualified, not replaced by a peak-only route. A01 records each family's capability matrix and C02 records per-capability actual eligibility, including unsupported status. Z01 accounts all original tasks separately and does not sign professional four-family exit without each original obligation. Inherit R2/R3/R3.1 prerequisites and earlier per-ACU gates.
+
+| Legacy node | New execution coverage | Retained obligation |
+| --- | --- | --- |
+| A00/A01 | A00/A01/C01 | per-consumer scoped qualification, contracts and original geometry/rights |
+| B01 | B02/C02/D01/E01 | Melodyne-like note/time/formant editing; expressive pitch and timing |
+| B02 | B01/B02/C02/D01/E01 | RX-like diagnosis/repair/dry recovery; residue reporting |
+| B03 | B02/C02/D01/E01 | Nectar-like vocal EQ/dynamics/de-ess/spatial; editable params |
+| B04 | B01/C02/D01/E01 | Ozone-like mix/balance/reference/loudness/true peak |
+| C01 | C01/C02/D01/E01 | dynamic chain, non-destructive audio+recipe+local map |
+| C02 | D02/E01 | actual Gemini feedback when scoped; NOT_RUN otherwise, no block on local usable output |
+| D01/D02 | D01/D02/E01/Z01 | actual paired comparison, experience, SAP/KG reference without canonical contamination |
+| Z01 | Z01 | cumulative four-family explicit dispositions and prior qualification gates |
+
+Experience correction: initial draft mistakenly occupied existing TASK_DAG.json path; detected by exact comparison (88 deletions), restored original blob and relocated proposal before acceptance. No product branch or existing historical DAG mutation. New design review must review this mapping in addition to the main contract.
