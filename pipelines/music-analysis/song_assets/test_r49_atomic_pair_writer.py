@@ -1,17 +1,17 @@
 """Atomic shadow writer contract tests; no live authority."""
-import copy
 import json
 import unittest
 from . import r49_atomic_pair_writer as w
 from . import r49_candidate_gate as g
-from .test_r49_candidate_gate import setup
 
 
 def terminal():
-    _,_,s,_=setup();a=s['ledger']
-    a['concurrency']['pending_claims']=[]
-    for z in a['r49_successor_transition']['source_route_grants']:
-        z.update(state='CONSUMED',remaining_candidates=0)
+    # Pure controller fixture; no DSP dependencies.
+    a=dict(generation=2,state='ACTIVE',concurrency=dict(pending_claims=[]),
+        r49_successor_transition=dict(state='ACTIVE_SCOPED_R49',
+            dispatch_enabled=True,initial_cohort=['G12'],
+            source_route_grants=[dict(run_id='historic',state='CONSUMED',
+                remaining_candidates=0)]))
     return json.dumps(a,sort_keys=True,allow_nan=False).encode()
 
 
